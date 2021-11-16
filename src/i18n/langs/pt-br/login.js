@@ -23,6 +23,8 @@ export default {
         title: "Recuperação de senha",
         titleConfirm: "Confirme o codigo",
         orientation: 'Se seu email realmente estiver cadastrado em nosso sistema, você receberá um codigo (caso não apareça na caixa de entrada, verificar caixa de spam) para continuar com a recuperação',
+        orientation_wpp: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu Whatsapp para continuar com a recuperação',
+        orientation_sms: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu celular para continuar com a recuperação',
     },
     signUp: {
         would_like_to_access: 'Gostaria de acessa-lo ?',

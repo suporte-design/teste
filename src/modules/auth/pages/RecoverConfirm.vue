@@ -77,8 +77,8 @@ export default {
 
     if(route.query.channel && route.query.channel){
       text_orientation.value = ({
-        sms: 'login.recover.orientation',
-        whatsapp: 'login.recover.orientation'
+        sms: 'login.recover.orientation_wpp',
+        whatsapp: 'login.recover.orientation_sms'
       })[route.query.channel] || df_text
     }
 
