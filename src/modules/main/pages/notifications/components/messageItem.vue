@@ -1,0 +1,85 @@
+<template>
+  <q-slide-item left-color="blue" @left="onLeft">
+    <template v-if="message.read_at===null" v-slot:left>
+      <q-icon name="done" />
+    </template>
+    <q-item :class="itemClass + ` ${!!(message.read_at) ? 'notify-ready':''}`" @click="setItemAsReady" clickable>
+      <q-item-section v-if="showIcon" avatar>
+        <q-icon v-if="message.read_at" name="checked" class="block"></q-icon>
+        <q-icon v-else name="radio_button_unchecked" class="block"></q-icon>
+      </q-item-section>
+      <q-item-section class="full-width">
+        <q-item-label class="text-cs-title">{{ message.notify_title }}</q-item-label>
+        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle" >{{ message.content }}</q-item-label>
+        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle">{{ message.content }}</q-item-label>
+      </q-item-section>
+      <q-item-section class="q-ml-lg text-cs-subtitle" side>{{ dateFormatted }}</q-item-section>
+    </q-item>
+  </q-slide-item>
+</template>
+<script>
+import moment from 'moment'
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {notifyError, notifyInfo} from "@/shared/helpers/notify";
+const { useActions } = createNamespacedHelpers('notifications')
+export default {
+  props: {
+    itemClass: {
+      type: String,
+    },
+    message: {
+      type: Object,
+      required: true
+    },
+    showIcon: {
+      type: Boolean,
+      required: true,
+    },
+    expandMessage: {
+      type: Boolean,
+      required: true
+    }
+  },
+  setup(props){
+
+    const { putNotificationAsReadAction } = useActions(['putNotificationAsReadAction'])
+
+    function setItemAsReady( action = null ){
+      if(props.message.read_at){
+        return action ? action() : null
+      }
+      putNotificationAsReadAction( props.message )
+          .then( () => {
+            notifyInfo( 'notifications.readySuccess')
+          }).catch( () => {
+            notifyError('notifications.readyError')
+          })
+        .finally( () => {
+          if(action) action()
+        })
+    }
+
+    let startTime = moment(props.message.start_date)
+    const dateFormatted = startTime.isSame(new Date(), "day")
+        ?  startTime.calendar()
+        : startTime.format('LLL')
+
+    return {
+      onLeft ({ reset }) {
+        setItemAsReady(reset)
+      },
+      setItemAsReady,
+      dateFormatted
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+.text-cs-subtitle{
+  font-weight: 300 !important;
+  max-width: 900px;
+}
+.notify-ready{
+  opacity: .5;
+}
+</style>

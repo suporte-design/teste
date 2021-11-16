@@ -1,0 +1,9 @@
+/**
+ * Map name for mutations
+ * @types {string}
+ */
+
+export const SET_ECOMM = 'SALES/SET_ECOMM'
+
+export const SET_IN_REQUEST = 'SALES/SET_IN_REQUEST'
+

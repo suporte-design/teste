@@ -1,0 +1,24 @@
+import faq from './pages/faq/store'
+import sales from './pages/sales/store'
+import commission from './pages/commission/store'
+import account from './pages/account/store'
+import notifications from './pages/notifications/store'
+import home from './pages/home/store'
+import me_store from './pages/me-store/store'
+import products from './pages/products/store'
+import landing_page from './pages/landing-pages/store'
+
+/**
+ * export all the store modules
+ */
+export default {
+    faq,
+    sales,
+    landing_page,
+    commission,
+    account,
+    me_store,
+    products,
+    home,
+    notifications,
+}

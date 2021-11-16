@@ -1,0 +1,141 @@
+import services from '@/shared/http'
+import * as types from './mutation-types'
+
+/**
+ * set products action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setStoreProducts = ({ commit }, payload) => {
+    commit(types.SET_STORE_PRODUCTS, payload)
+}
+
+/**
+ * set products action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setFavoriteProducts = ({ commit }, payload) => {
+    commit(types.SET_FAVORITE_PRODUCTS, payload)
+}
+
+/**
+ * set filter to store products
+ *
+ * @param commit
+ * @param filter
+ */
+export const setStoreFilterValue = ({ commit }, { filter }) => {
+    commit(types.SET_STORE_SEARCH_FILTER, filter)
+}
+/**
+ * set filter to favorite products
+ *
+ * @param commit
+ * @param filter
+ */
+export const setFavoriteFilterValue = ({ commit }, { filter }) => {
+    commit(types.SET_FAVORITE_SEARCH_FILTER, filter)
+}
+
+/**
+ * action to fetch store products
+ *
+ * @param dispatch
+ * @param state
+ * @param payload
+ * @returns {*}
+ */
+export const fetchStoreProductsAction = ({ dispatch, state }, payload) => {
+    return new Promise( (resolve, reject) => {
+        let noPersist = false
+        if(payload && payload.noPersist){
+            noPersist = true
+            delete payload.noPersist
+        }
+        services.products.storeProducts(
+            {...payload, ...{ q: state.store_search_filter }},
+            null,
+            noPersist ? {noPersist}: {}
+        )
+        .then( (resources) => {
+            dispatch('setStoreProducts', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+
+/**
+ * action to fetch favorites products
+ *
+ * @param dispatch
+ * @param state
+ * @param payload
+ * @returns {*}
+ */
+export const fetchFavoriteProductsAction = ({ dispatch, state }, payload) => {
+    return new Promise( (resolve, reject) => {
+        let noPersist = false
+        if(payload && payload.noPersist){
+            noPersist = true
+            delete payload.noPersist
+        }
+        services.products.favoriteProducts(
+            {...payload, ...{ q: state.favorite_search_filter }},
+            null,
+            noPersist ? {noPersist}: {}
+        ).then( (resources) => {
+                dispatch('setFavoriteProducts', resources)
+                resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+
+/**
+ * set product as favorite action
+ *
+ * @param dispatch
+ * @param prod_id
+ */
+export const setProductsAsFavorite = ({dispatch}, { prod_id }) => {
+    new Promise( (resolve, reject) => {
+        services.products.saveFavorite({ prod_ids: [ prod_id ] }).then( () => {
+            dispatch('refreshProducts').finally( () => resolve() )
+        }).catch( () => reject() )
+    })
+}
+
+/**
+ * remove product from favorite action
+ *
+ * @param dispatch
+ * @param prod_id
+ */
+export const removeProductsFromFavorite = ({dispatch}, { prod_id }) => {
+    new Promise( (resolve, reject) => {
+        services.products.removeFavorite({ prod_ids: [ prod_id ] }).then( () => {
+            dispatch('refreshProducts').finally( () => resolve() )
+        }).catch( () => reject() )
+    })
+}
+
+/**
+ * @param state
+ * @param dispatch
+ */
+export const refreshProducts = async ({state, dispatch}) => {
+    let storeParams = { noPersist: true }, favoriteParams = { noPersist: true }
+    if(state.store_products){
+        storeParams.page = state.store_products.current_page
+    }
+    if(state.favorites_products){
+        favoriteParams.page = state.favorites_products.current_page
+    }
+
+    return Promise.all([
+        dispatch('fetchFavoriteProductsAction', favoriteParams),
+        dispatch('fetchStoreProductsAction', storeParams),
+    ])
+}

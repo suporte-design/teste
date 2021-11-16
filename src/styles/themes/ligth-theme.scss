@@ -1,0 +1,76 @@
+.theme-light{
+  /**
+    all items presets style
+   */
+  .q-item {
+    .q-item__label,
+    .q-icon,
+    .q-item__section{
+      font-weight: 500;
+    }
+    &:hover{
+      .q-item__label,
+      .q-item__section,
+      .q-icon{
+        color: #2aa7ff;
+      }
+    }
+  }
+
+  /**
+    drawer menu styling
+   */
+  .q-drawer {
+    background: #f2f5f8;
+    .q-item {
+      color: #3e4956;
+    }
+    .menu-item-active{
+      &:before{
+        background: #2aa7ff;
+      }
+      .q-item__label,
+      .q-item__section,
+      .q-icon{
+        color: #2aa7ff;
+      }
+    }
+    .partner-store-content{
+      border-bottom: 1px solid #e9ecfc;
+    }
+  }
+
+  /** all backgrounds styles */
+  .bg{
+    &-off{
+      background-color: #ffffff9c;
+    }
+    &--admin{
+      background-color: #2aa7ff;
+    }
+    &-system-back{
+      background-color: #f7f7f7;
+    }
+  }
+
+  /** all text styles */
+  .text{
+    &-cs{
+      &-title{
+        color: #3e4956;
+      }
+      &-light{
+        color: #3c495a;
+      }
+      &-black{
+        color: #3e4956;
+      }
+      &-featured{
+        color: #9e9e9e ;
+      }
+    }
+  }
+}
+
+
+

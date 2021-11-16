@@ -1,0 +1,44 @@
+/**
+ * @sales-services
+ */
+export default {
+
+    /**
+     * password validation
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    validatePassword: () => ({ method: "POST", url: 'api/v1/user/validate-password' }),
+
+    /**
+     * update user
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    updateUser: () => ({ method: "POST", url: 'api/v1/user' }),
+
+    /**
+     * list banks
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    listBanks: () => ({ method: "GET", url: 'api/v1/bank' }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    changePassword: () => ({ method: "POST", url: 'api/v1/user/change-password' }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    disable: () => ({ method: "DELETE", url: 'api/v1/user/disable' }),
+
+
+}

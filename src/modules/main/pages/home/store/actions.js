@@ -1,0 +1,325 @@
+import services from '@/shared/http'
+import * as types from './mutation-types'
+import moment from 'moment'
+
+/**
+ * @param commit
+ * @param dt
+ */
+export const setDateRange = ({ commit }, dt) => {
+    commit(types.SET_DATE_RANGE, dt)
+}
+
+/**
+ * @param commit
+ * @param on
+ */
+export const setOnRequest = ({ commit }, on) => {
+    commit(types.SET_ON_REQUEST, on)
+}
+/**
+ * @param commit
+ * @param ecomm
+ */
+export const setEcomm = ({ commit }, ecomm) => {
+    commit(types.SET_ECOMM, ecomm)
+}
+
+/**
+ * set show up action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setShowUp = ({ commit }, payload) => {
+    commit(types.SET_SHOW_UP, payload)
+}
+
+/**
+ * set show up action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setSpread = ({ commit }, payload) => {
+    commit(types.SET_SPREAD, payload)
+}
+
+/**
+ * set order totals
+ *
+ * @param commit
+ * @param payload
+ */
+export const setOrderTotals = ({ commit }, payload) => {
+    commit(types.SET_ORDER_TOTALS, payload)
+}
+
+/**
+/**
+ * set voucher
+ *
+ * @param commit
+ * @param payload
+ */
+export const setVoucher = ({ commit }, payload) => {
+    commit(types.SET_VOUCHER, payload)
+}
+
+/**
+ * set commission opened
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCommissionOpened = ({ commit }, payload) => {
+    commit(types.SET_COMMISSION_OPENED, payload)
+}
+
+/**
+/**
+ * set invites
+ *
+ * @param commit
+ * @param payload
+ */
+export const setInvites = ({ commit }, payload) => {
+    commit(types.SET_INVITES, payload)
+}
+/**
+ * set partner accepted totals
+ *
+ * @param commit
+ * @param payload
+ */
+export const setPartnerAccepted = ({ commit }, payload) => {
+    commit(types.SET_PARTNER_ACCEPTED, payload)
+}
+/**
+ * set visitor graph
+ *
+ * @param commit
+ * @param payload
+ */
+export const setVisitorGraph = ({ commit }, payload) => {
+    commit(types.SET_VISITOR_GRAPH, payload)
+}
+
+/**
+ * set visitors totals
+ *
+ * @param commit
+ * @param payload
+ */
+export const setVisitorTotals = ({ commit }, payload) => {
+    commit(types.SET_VISITOR_TOTALS, payload)
+}
+/**
+ * set show up watched action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setShowUpWatched = ({ commit }, payload) => {
+    commit(types.SET_SHOW_UP_WATCHED, payload)
+}
+
+/**
+ * fetch show up
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchShowUp = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.home.showUp().then( async (resource) => {
+            await dispatch('setShowUp', resource)
+            if(! resource.content){
+                await dispatch('setShowUpWatched', true)
+            }
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+
+/**
+ * mark show up as watched
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const showUpWatched = async ({ dispatch }) => {
+    return await services.home.showUpWatched().then( async () => {
+        await dispatch('setShowUp', null)
+        await dispatch('setShowUpWatched', true)
+    })
+}
+
+/**
+ * @param dispatch
+ * @param date_range
+ * @return {Promise<*>}
+ */
+export const changeDateRange = async ({ dispatch }, date_range) => {
+    await dispatch('setDateRange', date_range)
+    return dispatch('fetchAllWidgets')
+}
+
+/**
+ * @param dispatch
+ * @return {Promise<[]>}
+ */
+export const fetchAllWidgets = ({ dispatch, state }) => {
+
+    if(state.date_range === null)
+        return Promise.resolve();
+
+    dispatch('setOnRequest', true)
+
+    return Promise.all([
+        dispatch('fetchTotalVisitors'),
+        dispatch('fetchCommissionOpened'),
+        dispatch('fetchTotalOrders'),
+        dispatch('setPartnerAccepted'),
+    ]).finally( () => dispatch('setOnRequest', false))
+}
+
+/**
+ * @param dispatch
+ * @param state
+ * @return {*}
+ */
+export const fetchTotalOrders = ({ dispatch, state }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.orderTotals({
+            range: {
+                begin: state.date_range.start,
+                end: state.date_range.end,
+            }
+        }).then( async (resource) => {
+            await dispatch('setOrderTotals', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @param state
+ * @return {*}
+ */
+export const fetchTotalVisitors = ({ dispatch, state }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.visitorsTotal({
+            range: {
+                begin: state.date_range.start,
+                end: state.date_range.end,
+            }
+        }).then( async (resource) => {
+            await dispatch('setVisitorTotals', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchGraphVisitor = ({ dispatch}) => {
+    return new Promise( (resolve, reject) => {
+        services.home.visitorsGraph({
+            range: {
+                begin: moment().subtract(14, 'days').format('YYYY-MM-DD'),
+                end: moment().format('YYYY-MM-DD'),
+            }
+        }).then( async (resource) => {
+            await dispatch('setVisitorGraph', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @param state
+ * @return {*}
+ */
+export const fetchTotalPartnerAccepted = ({ dispatch, state }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.visitorsGraph({
+            range: {
+                begin: state.date_range.start,
+                end: state.date_range.end,
+            }
+        }).then( async (resource) => {
+            await dispatch('setPartnerAccepted', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchCommissionOpened = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.commissionOpened().then( async (resource) => {
+            await dispatch('setCommissionOpened', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchVoucher = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.voucher().then( async (resource) => {
+            await dispatch('setVoucher', resource)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchInvites = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.invites().then( async (resource) => {
+            await dispatch('setInvites', resource.data)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchEcomm = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.ecomm().then( async (resource) => {
+            await dispatch('setEcomm', resource)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}
+
+/**
+ * @param dispatch
+ * @return {*}
+ */
+export const fetchSpread = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.home.spread().then( async (resource) => {
+            await dispatch('setSpread', resource)
+            return resolve()
+        }).catch( (err) => reject(err) )
+    })
+}

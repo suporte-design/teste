@@ -1,0 +1,63 @@
+<template>
+  <div class="row justify-center q-ma-lg">
+    <search-bar
+        @updated="onSearchValueUpdated"
+        :expanded="true"
+        :disabled="in_request"
+        :placeholder="$t('products.search_product')" />
+  </div>
+  <products-skeleton v-if="in_request"></products-skeleton>
+  <products v-if="! in_request" :products="products"/>
+  <card-info v-if="products.length === 0 && !in_request"
+             :title="$t('products.no_products_title')"
+             :subtitle="$t('products.no_products_subtitle')"
+  ></card-info>
+  <div class="q-pa-lg flex flex-center">
+    <pagination :disabled="in_request" :resource="pagination" :repository="fetch"/>
+  </div>
+</template>
+<script>
+import SearchBar from "@/modules/main/components/search-bar";
+import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
+import Products from "@/modules/main/pages/products/components/products";
+import CardInfo from "@/modules/main/pages/me-store/components/card-info";
+import {ref} from "vue";
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import Pagination from "@/modules/main/components/pagination";
+const { useGetters, useActions } = createNamespacedHelpers('products')
+export default {
+  components: {Pagination, CardInfo, Products, ProductsSkeleton, SearchBar},
+  setup(){
+
+    const { products, pagination } = useGetters({
+      products: 'getStoreProducts',
+      pagination: 'getStoreProductsPagination',
+    }), { fetchStoreProductsAction, setStoreFilterValue } =
+            useActions(['setStoreFilterValue', 'fetchStoreProductsAction']),
+        in_request = ref(true)
+
+    function fetch( payload = {} ){
+      in_request.value = true
+      fetchStoreProductsAction( payload ).finally( () => in_request.value = false )
+    }
+
+    function onSearchValueUpdated( value ){
+      setStoreFilterValue({ filter: value })
+      fetch()
+    }
+
+    fetch()
+
+    return {
+      in_request,
+      products,
+      pagination,
+      fetch,
+      onSearchValueUpdated
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+
+</style>

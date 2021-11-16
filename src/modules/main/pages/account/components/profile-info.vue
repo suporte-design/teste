@@ -1,0 +1,119 @@
+cc<template>
+  <div class="default-shadow default-rounded bg-white">
+    <div class="column items-center q-pa-sm">
+      <avatar class="q-mb-sm" size="100px"/>
+      <upload-photo />
+      <q-list bordered>
+        <q-item-label header class="text-weight-medium">Ações</q-item-label>
+        <q-item clickable :to="{ name: 'account.change-email' }">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="email" />
+          </q-item-section>
+          <q-item-section>Alterar E-mail</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Conta&Segurança</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable :to="{ name: 'account.change-password' }">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="lock" />
+          </q-item-section>
+          <q-item-section>Alterar Senha</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Conta&Segurança</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable  :to="{ name: 'account.personal-info' }">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="face" />
+          </q-item-section>
+          <q-item-section>Conta</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Informações pessoais</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable  :to="{ name: 'account.address' }">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="streetview" />
+          </q-item-section>
+          <q-item-section>Endereço</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Informações pessoais</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable :to="{name: 'account.bank-account'}">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="account_balance" />
+          </q-item-section>
+          <q-item-section>Dados bancarios</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Contas&Pagamentos</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable :to="{name: 'account.social-account'}">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="share" />
+          </q-item-section>
+          <q-item-section>Redes Socais</q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Compartilhados</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item v-if="! slugReadyOnly" clickable :to="{name: 'account.change-space'}">
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="store" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Meu Espaço</q-item-label>
+            <q-item-label caption lines="2">
+              Altere o nome de seu espaço
+            </q-item-label>
+          </q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Loja</q-item-label>
+          </q-item-section>
+        </q-item>
+        <q-separator spaced inset="item" />
+        <q-item clickable :to="{name: 'account.disable-account'}">
+          <q-item-section avatar>
+            <q-icon color="red" name="public_off" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label class="text-negative">Desativar Conta</q-item-label>
+            <q-item-label class="text-justify" caption :style="{'max-width': '200px'}">
+              Novas vendas na sua loja não irão mais gerar bonicações e você não será mais pago por elas
+            </q-item-label>
+          </q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Conta&Segurança</q-item-label>
+          </q-item-section>
+        </q-item>
+      </q-list>
+    </div>
+  </div>
+</template>
+
+<script>
+import Avatar from "@/modules/main/components/avatar";
+import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
+import {createNamespacedHelpers} from 'vuex-composition-helpers'
+const { useGetters } = createNamespacedHelpers('partner')
+export default {
+  components: {UploadPhoto, Avatar},
+  setup(){
+    const {slugReadyOnly} = useGetters({
+      slugReadyOnly: 'getSlugIsReadyOnly'
+    })
+
+    return {
+      slugReadyOnly
+    }
+  }
+}
+</script>

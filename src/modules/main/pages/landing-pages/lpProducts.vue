@@ -1,0 +1,77 @@
+<template>
+  <div class="content">
+    <div class="lp-public-content">
+      <div class="q-pa-md row justify-center">
+        <div class="full-width" style="max-width: 1200px">
+          <div v-if="!in_request">
+            <carousel-banner :banners="Object.values(lp.carousel || {})"/>
+          </div>
+          <q-skeleton v-else width="100%" height="350px" />
+        </div>
+      </div>
+      <products-skeleton v-if="in_request"></products-skeleton>
+      <products v-if="! in_request" :products="lp.products" />
+    </div>
+  </div>
+</template>
+<script>
+import Products from "@/modules/main/pages/products/components/products";
+import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {ref} from "vue";
+import CarouselBanner from "@/modules/main/pages/landing-pages/components/carouselBanner";
+import {useRoute} from "vue-router";
+const { useGetters, useActions } = createNamespacedHelpers('landing_page')
+
+export default {
+  components: {
+    CarouselBanner,
+    ProductsSkeleton,
+    Products,
+  },
+  setup(){
+    let { lp } = useGetters({
+      lp: 'getLpProducts',
+    })
+
+    const { fetchLpProductsPublic } = useActions(['fetchLpProductsPublic']), in_request = ref(true)
+
+    const route = useRoute()
+
+    fetchLpProductsPublic({params: {
+        slug: route.params.slug,
+        user_slug: route.params.user_slug,
+        user_id: route.params.user_id,
+      }}).finally( () => in_request.value = false )
+
+    return {
+      in_request,
+      lp
+    }
+  }
+}
+</script>
+<style lang="scss">
+body{
+  background-color: #f7f7f7;
+}
+.content{
+  height: 100%;
+  .lp-public-content{
+    max-width: 1200px;
+    margin: 50px auto;
+
+    .cursor-pointer.favorite{
+      display: none;
+    }
+  }
+}
+
+.mobile{
+  .content{
+    .lp-public-content{
+      margin: 30px;
+    }
+  }
+}
+</style>

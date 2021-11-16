@@ -1,0 +1,77 @@
+<template>
+  <q-btn round dense flat :ripple="false">
+    <avatar size="24px" />
+    <div class="text-weight-medium text-capitalize q-ml-sm">
+      {{ firstName }}
+      <q-icon name="expand_more"></q-icon>
+    </div>
+    <q-menu class="q-mt-lg full-width default-rounded" max-width="300px" :offset="[5, 10]">
+      <div class="row no-wrap q-pa-md">
+        <div class="column">
+          <q-list>
+            <q-item clickable v-close-popup :to="{ name: 'account.personal-info' }">
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="account_circle" />
+              </q-item-section>
+              <q-item-section><span class="text-weight-light">Minha Conta</span></q-item-section>
+              <q-item-section side>
+                <q-item-label class="bg-grey-2 q-pa-sm" caption>ID: {{ user.parceiro }}</q-item-label>
+              </q-item-section>
+            </q-item>
+<!--            <q-item clickable v-close-popup>
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="settings" />
+              </q-item-section>
+              <q-item-section><span class="text-weight-light">Configurações</span></q-item-section>
+            </q-item>
+            <q-item clickable v-close-popup>
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="headset_mic" />
+              </q-item-section>
+              <q-item-section><span class="text-weight-light">Suporte</span></q-item-section>
+            </q-item>-->
+            <q-item clickable v-close-popup @click="signOut">
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="logout" />
+              </q-item-section>
+              <q-item-section><span class="text-weight-light">Sair</span></q-item-section>
+            </q-item>
+          </q-list>
+        </div>
+      </div>
+    </q-menu>
+  </q-btn>
+</template>
+<script>
+import { createNamespacedHelpers } from 'vuex-composition-helpers';
+import Avatar from "@/modules/main/components/avatar";
+import { computed } from "vue";
+
+const { useState, useActions } = createNamespacedHelpers('auth');
+export default {
+  name:'card-user',
+  components: {Avatar},
+  setup(){
+
+    const {user} = useState(['user']),
+        firstName = computed( () => {
+          if(user.value){
+            return user.value.nome.split(' ')[0]
+          } else return '----'
+        })
+
+    const { signOutAction } = useActions(['signOutAction'])
+
+    function signOut(){
+      signOutAction()
+          .finally( () => location.reload() );
+    }
+
+    return {
+      user,
+      firstName,
+      signOut
+    }
+  }
+}
+</script>

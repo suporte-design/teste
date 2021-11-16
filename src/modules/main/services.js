@@ -1,0 +1,26 @@
+import {default as faq} from "./pages/faq/services";
+import {default as sales} from "./pages/sales/services";
+import {default as commission} from "./pages/commission/services";
+import {default as account} from "./pages/account/services";
+import {default as notifications} from "./pages/notifications/services";
+import {default as home} from "./pages/home/services";
+import {default as me_store} from "./pages/me-store/services";
+import {default as landing_page} from "./pages/landing-pages/services";
+import {default as products} from "./pages/products/services";
+
+/**
+ * By exposing all services used in the module,
+ * they are written by axios, responsible for the http control,
+ * and are exposed to be used as metadata returning a promise
+ */
+export default {
+    faq,
+    landing_page,
+    commission,
+    account,
+    notifications,
+    products,
+    me_store,
+    home,
+    sales
+}

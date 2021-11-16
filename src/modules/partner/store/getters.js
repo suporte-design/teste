@@ -1,0 +1,103 @@
+import {each} from "lodash";
+
+/**
+ * @param token
+ * @returns {boolean}
+ */
+export const hasPartner = ({ partner }) => partner && partner.slug
+
+/**
+ * @param partner
+ * @returns {*}
+ */
+export const getPartner = ({ partner }) => partner
+
+/**
+ * @param partner
+ * @param getters
+ * @param rootState
+ * @param rootGetter
+ * @return {*}
+ */
+export const getPartnerParentLogo = ({ partner }, getters, rootState, rootGetter) => {
+
+    function isValidImageURL(str){
+        if ( typeof str !== 'string' ) return false;
+        return !!str.match(/\w+\.(jpg|jpeg|gif|png|tiff|bmp)$/gi);
+    }
+
+    let url = partner.logo_foto_link || partner.logo || partner.logo_foto
+
+    if(isValidImageURL(url)){
+        return url
+    } else {
+        return rootGetter["assents/logo"]
+    }
+}
+
+/**
+ * @param partner
+ * @returns {*}
+ */
+export const getPartnerSlug = ({ partner }) => partner.slug
+
+/**
+ * @return {string}
+ */
+export const getPartnerSuffixParam = () => {
+    return 'parceiro'
+}
+
+/**
+ * @param state
+ * @param getters
+ * @param rootState
+ * @param rootGetter
+ * @returns {*[]}
+ */
+export const getStoreLinks = (state, getters, rootState, rootGetter) => {
+/*    let url = new URL(state.parameters.link_store.value)
+    url.searchParams.append(getters.getPartnerSuffixParam, getters.getPartnerSlug)
+    url.searchParams.set(getters.getPartnerSuffixParam, getters.getPartnerSlug)
+
+    return url.toString()*/
+
+    if(rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length){
+        let links = typeof state.parameters.link_store.value === 'string'
+            ? [state.parameters.link_store.value]
+            :  state.parameters.link_store.value
+        return links.map( (link) => {
+            return link ? link+rootGetter["auth/userSlug"] : 'no-url-on-parameter/'
+        })
+    } else {
+        return []
+    }
+
+}
+
+/**
+ * @param state
+ * @param getters
+ * @returns {*}
+ */
+export const getStoreLink = (state, getters) => {
+    return getters.getStoreLinks[0]
+}
+
+/**
+ * export getter to skeleton sign up params
+ *
+ * @param parameters
+ * @return {number}
+ */
+export const getSlugIsReadyOnly = ({ parameters }) => {
+    let status = false
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'slug_readonly'){
+                status = p.value.toString() === 'true'
+            }
+        })
+    }
+    return status
+}

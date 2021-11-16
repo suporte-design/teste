@@ -1,0 +1,56 @@
+import checkAuth from './middleware/checkAuth'
+import checkPartnerSlug from './middleware/checkPartnerSlug'
+import { getLocalSlug } from "@/modules/partner/storage";
+import {setLocalToken} from "@/modules/auth/storage";
+
+const LOGIN_ROUTE_NAME = 'login'
+const NOT_FOUND_ROUTE_NAME = '404'
+const DASHBOARD_ROUTE_NAME = 'dashboard'
+const SET_TOKEN_ROUTE_NAME = 'save.token'
+
+/**
+ * @param to
+ * @param from
+ * @param next
+ * @returns {Promise<*>}
+ */
+export default async (to, from, next) => {
+
+  if(to.name === SET_TOKEN_ROUTE_NAME ){
+    setLocalToken(to.params.token)
+    return next({ name: DASHBOARD_ROUTE_NAME })
+  }
+
+  /**
+   * If route slug need persisted, persist and return view 404 if not found
+   */
+  if(to.meta.persistSlug && !await checkPartnerSlug(to.params.slug)){
+    return next({ name: NOT_FOUND_ROUTE_NAME })
+  }
+
+  const userLogged = await checkAuth();
+
+  const route_need_auth = (!!to.meta.noAuth) === false;
+
+  /**
+   * If the route is not free, and the user is not logged in, redirect to login
+   */
+  if(route_need_auth && !userLogged){
+    const slug = getLocalSlug();
+
+    if(slug){
+      return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } })
+    } else {
+      return next({ name: NOT_FOUND_ROUTE_NAME })
+    }
+  }
+
+  /**
+   * If the user is already logged in, redirect to home
+   */
+  if(to.name === LOGIN_ROUTE_NAME && userLogged){
+    return next({ name: DASHBOARD_ROUTE_NAME })
+  }
+
+  return next();
+}

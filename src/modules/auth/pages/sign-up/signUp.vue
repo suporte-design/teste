@@ -1,0 +1,100 @@
+<template>
+  <q-ajax-bar
+      ref="bar"
+      position="top"
+      color="blue-11"
+      size="10px"
+      skip-hijack
+  />
+  <q-intersection transition="slide-up" class="full-width full-height overflow-hidden">
+    <q-card-section v-if="inRequest">
+      <register-skeleton class="full-width" />
+    </q-card-section>
+    <q-card-section v-else>
+      <completed-register v-if="show_completed_register" :layout="sign_up_skeleton.messages.step3" />
+      <unsuccessfully-register v-else-if="unsuccessfully_register" />
+      <register v-else @submitted="createPartner" :layout="sign_up_skeleton.messages.step1" :type-person="sign_up_skeleton.partnerTypes" />
+    </q-card-section>
+  </q-intersection>
+</template>
+<script>
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {ref, onMounted} from "vue";
+import Register from "@/modules/auth/pages/sign-up/components/register";
+import RegisterSkeleton from "@/modules/auth/pages/sign-up/components/registerSkeleton";
+import CompletedRegister from "@/modules/auth/pages/sign-up/components/completedRegister";
+import {notifyError} from "@/shared/helpers/notify";
+import UnsuccessfullyRegister from "@/modules/auth/pages/sign-up/components/unsuccessfullyRegister";
+import {useRouter} from "vue-router";
+const { useActions, useGetters } = createNamespacedHelpers('auth')
+
+export default {
+  components: {UnsuccessfullyRegister, CompletedRegister, RegisterSkeleton, Register},
+  setup(){
+
+    const bar = ref(null)
+    const show_completed_register = ref(false)
+    const unsuccessfully_register = ref(false)
+    const router = useRouter()
+    const inRequest = ref( true )
+    const { fetchSignUpSkeleton, storeSignUp, signInAction } = useActions([
+      'fetchSignUpSkeleton',
+      'signInAction',
+      'storeSignUp'
+    ])
+    const { sign_up_skeleton, approved_status } = useGetters({
+      sign_up_skeleton: 'getSignUpSkeleton',
+      approved_status: 'getSignUpCreateApprovedStatus'
+    })
+
+    bar.value = null;
+
+    onMounted( () => {
+      bar.value.start()
+      fetchSignUpSkeleton().then( () => {
+        inRequest.value = false
+        if (bar.value) {
+          bar.value.stop()
+        }
+      })
+    })
+
+    function createPartner(values){
+      bar.value.start()
+      inRequest.value = true
+      storeSignUp(values).then( () => {
+        if(approved_status.value===0){
+          inRequest.value = false
+          show_completed_register.value = true
+        } else{
+          inRequest.value = true
+          signInAction({
+            email: values.email,
+            senha: values.password,
+            slug: values.slug_parent,
+          }).then(() => {
+            router.push({ name: 'dashboard' })
+          }).catch( () => {
+            router.push({ name: 'login' })
+          })
+        }
+      }).catch( () => {
+        notifyError('notify.unprocessed_error_on_created')
+        inRequest.value = false
+        unsuccessfully_register.value = true
+      }).finally( () => {
+        bar.value.stop()
+      })
+    }
+
+    return {
+      bar,
+      show_completed_register,
+      unsuccessfully_register,
+      inRequest,
+      sign_up_skeleton,
+      createPartner
+    }
+  }
+}
+</script>

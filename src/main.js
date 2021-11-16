@@ -1,0 +1,29 @@
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import store from './store'
+import { Quasar } from 'quasar'
+import quasarUserOptions from './quasar-user-options'
+import i18n from '@/i18n'
+import moment from 'moment'
+
+moment.locale('pt-br');
+
+import Particles from "particles.vue3";
+
+import Jquery from 'jquery'
+/**
+ * set jquery function
+ * @type {(function(*=): *)|*}
+ */
+window.$ =  Jquery
+
+
+createApp(App)
+    .use(store)
+    .use(Particles)
+    .use(Quasar, quasarUserOptions)
+    .use(router)
+    .use(i18n)
+    .mount('#app')

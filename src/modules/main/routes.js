@@ -1,0 +1,201 @@
+export default [
+  {
+    path: '/lp/:slug/:user_slug/:user_id/products',
+    name: 'lp.products',
+    component: () => import('./pages/landing-pages/lpProducts'),
+    meta: {
+      noAuth: true,
+    }
+  },
+  {
+    path: '/',
+    redirect: { name: 'dashboard' },
+    component: () => import('./views/main'),
+    children: [
+      {
+        path: 'dashboard',
+        name: 'dashboard',
+        component: () => import('./pages/home/Home'),
+        meta: {
+          sort: -1,
+          visible: true,
+          label: "menu.home",
+          icon: 'home'
+        }
+      },
+      {
+        path: 'notifications',
+        name: 'notifications',
+        component: () => import('./pages/notifications'),
+        meta: {
+          label: "menu.notifications",
+          icon: 'notifications'
+        }
+      },
+      {
+        path: 'me/store',
+        name: 'me.store',
+        component: () => import('./pages/me-store'),
+        meta: {
+          visible: true,
+          label: "menu.me_store",
+          icon: 'build_circle'
+        }
+      },
+      /*{
+        path: 'account',
+        name: 'account',
+        redirect: {name: 'account.personal-info'},
+        component: () => import('./pages/account'),
+        meta: {
+          sort: 1,
+          label: "menu.account",
+          visible: true,
+          icon: 'person'
+        }
+      },*/
+      {
+        path: 'account/edit',
+        name: 'account.edit',
+        redirect: { name: 'account.personal-info' },
+        component: () => import('./pages/account/edit'),
+        meta: {
+          sort: 1,
+          visible: true,
+          label: "menu.account.index",
+          icon: 'person'
+        },
+        children: [
+          {
+            path: 'change-password',
+            name: 'account.change-password',
+            component: () => import('./pages/account/children/change-password'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.change-password",
+              icon: 'home'
+            }
+          },
+          {
+            path: 'change-email',
+            name: 'account.change-email',
+            component: () => import('./pages/account/children/change-email'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.change-email",
+              icon: 'email'
+            }
+          },
+          {
+            path: 'personal-info',
+            name: 'account.personal-info',
+            component: () => import('./pages/account/children/personal-info'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.personal-info",
+              icon: 'email'
+            }
+          },
+          {
+            path: 'disable-account',
+            name: 'account.disable-account',
+            component: () => import('./pages/account/children/disable-account'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.disable-account",
+              icon: 'email'
+            }
+          },
+          {
+            path: 'address',
+            name: 'account.address',
+            component: () => import('./pages/account/children/address'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.address",
+              icon: 'streetview'
+            }
+          },
+          {
+            path: 'bank-account',
+            name: 'account.bank-account',
+            component: () => import('./pages/account/children/bank-account'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.bank-account",
+              icon: 'account_balance'
+            }
+          },
+          {
+            path: 'social-account',
+            name: 'account.social-account',
+            component: () => import('./pages/account/children/social-account'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.social-account",
+              icon: 'shared'
+            }
+          },
+          {
+            path: 'change-space',
+            name: 'account.change-space',
+            component: () => import('./pages/account/children/change-space'),
+            meta: {
+              visible: false,
+              label: "menu.account.children.change-space",
+              icon: 'store'
+            }
+          },
+        ]
+      },
+      {
+        path: 'commission',
+        name: 'commission',
+        component: () => import('./pages/commission/index'),
+        meta: {
+          visible: true,
+          label: "menu.commission",
+          icon: 'paid'
+        }
+      },
+      {
+        path: 'sales',
+        name: 'sales',
+        component: () => import('./pages/sales/index'),
+        meta: {
+          visible: true,
+          label: "menu.sales",
+          icon: 'inbox'
+        }
+      },
+      {
+        path: 'landing-page',
+        name: 'store',
+        component: () => import('./pages/products/index'),
+        meta: {
+          visible: true,
+          label: "menu.lading_page",
+          icon: 'store'
+        }
+      },
+      {
+        path: 'faq',
+        name: 'faq',
+        component: () => import('./pages/faq/index'),
+        meta: {
+          visible: true,
+          label: "menu.faq",
+          icon: 'help'
+        }
+      }
+    ]
+  },
+  {
+    meta: {
+      noAuth: true,
+    },
+    path: '/404',
+    component: () => import('./views/404'),
+    name: '404',
+  }
+]
