@@ -1,25 +1,49 @@
 <template>
-  <q-carousel
-      animated
-      navigation
-      infinite
-      arrows
-      swipeable
-      height="350px"
-      control-type="flat"
-      transition-prev="slide-right"
-      transition-next="slide-left"
-      :autoplay="autoplay"
-      v-model="slide"
-      @mouseenter="autoplay = false"
-      @mouseleave="autoplay = true"
-  >
-    <q-carousel-slide
-        v-for="(banner, key) in (banners && banners.length ? banners : defaultCarousel)"
-        :key="`carousel-banner-${banner.id}`" :name="key"
-        :img-src="$q.platform.is.mobile ? banner.path_mobile:banner.path_desktop"
-    />
-  </q-carousel>
+  <div v-if="banners.length > 1">
+    <q-carousel
+        animated
+        navigation
+        infinite
+        arrows
+        swipeable
+        height='350px'
+        control-type='flat'
+        transition-prev='slide-right'
+        transition-next='slide-left'
+        :autoplay='autoplay'
+        v-model='slide'
+        @mouseenter='autoplay = false'
+        @mouseleave='autoplay = true'   
+    >
+      <q-carousel-slide
+          v-for="(banner, key) in (banners && banners.length ? banners : defaultCarousel)"
+          :key="`carousel-banner-${banner.id}`" :name="key"
+          :img-src="$q.platform.is.mobile ? banner.path_mobile:banner.path_desktop"
+      />
+    </q-carousel>
+  </div>
+  <div v-else>
+    <q-carousel
+        animated
+        infinite
+        swipeable
+        height='350px'
+        control-type='flat'
+        :autoplay='autoplay'
+        v-model='slide'
+        @mouseenter='autoplay = false'
+        @mouseleave='autoplay = true'   
+    >
+      <q-carousel-slide
+          v-for="(banner, key) in (banners && banners.length ? banners : defaultCarousel)"
+          :key="`carousel-banner-${banner.id}`" :name="key"
+          :img-src="$q.platform.is.mobile ? banner.path_mobile:banner.path_desktop"
+      />
+    </q-carousel>
+  </div>
+
+ 
+    
 </template>
 <script>
 import {ref, reactive} from "vue";
@@ -32,7 +56,8 @@ export default {
     banners: {
       type: Array,
       required: true
-    }
+    },
+    isArrows: false
   },
   setup(){
 
@@ -57,6 +82,6 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped>
+<style lang="scss" scoped>  
 
 </style>
