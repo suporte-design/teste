@@ -41,9 +41,6 @@
       />
     </q-carousel>
   </div>
-
- 
-    
 </template>
 <script>
 import {ref, reactive} from "vue";
@@ -56,8 +53,7 @@ export default {
     banners: {
       type: Array,
       required: true
-    },
-    isArrows: false
+    }
   },
   setup(){
 
