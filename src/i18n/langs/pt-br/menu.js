@@ -5,6 +5,7 @@ export default {
     home: 'Homepage',
     faq: 'FAQ',
     me_store: 'Minha Loja',
+    my_points: 'Meus Pontos',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",
     account: {

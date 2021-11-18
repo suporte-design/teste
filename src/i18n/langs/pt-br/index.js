@@ -16,6 +16,7 @@ import {default as products} from './products'
 import {default as landing_page} from './landing_page'
 import {default as notifications} from './notifications'
 import {default as partner} from './partner'
+import {default as my_points} from './my_points'
 
 export default {
     _404,
@@ -35,5 +36,6 @@ export default {
     notify,
     actions,
     notifications,
-    global
+    global,
+    my_points
 }

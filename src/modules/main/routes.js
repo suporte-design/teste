@@ -33,6 +33,16 @@ export default [
         }
       },
       {
+        path: 'my-points',
+        name: 'my-points',
+        component: () => import('./pages/my-points'),
+        meta: {
+          visible: true,
+          label: "menu.my_points",
+          icon: 'loyalty'
+        }
+      },
+      {
         path: 'me/store',
         name: 'me.store',
         component: () => import('./pages/me-store'),
