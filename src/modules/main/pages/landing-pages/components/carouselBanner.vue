@@ -45,7 +45,7 @@ export default {
       path_mobile: bannerLpDefault
     }])
 
-    const slide = ref(1),
+    const slide = ref(0),
         autoplay = ref(true)
 
     return {
