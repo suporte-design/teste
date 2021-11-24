@@ -1,5 +1,7 @@
 <template>
-  <page-title title="faq.title"/>
+  <page-title title="faq.title"
+  video_url="https://www.youtube.com/embed/olkDqbPpNm8"
+  />
   <pagination :disabled="on_request" :resource="pagination" :repository="fetch"/>
   <spinner :loading="on_request" />
   <div class="q-pl-none q-pt-md">
