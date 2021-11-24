@@ -6,8 +6,8 @@ export default {
     forgetPassword: "Esqueci Minha Senha",
     createAccount: 'Criar uma conta',
     recover: {
-        error:{
-          confirmation: 'Não foi possível confirmar a sua identidade'
+        error: {
+            confirmation: 'Não foi possível confirmar a sua identidade'
         },
         channel_option: {
             header: 'Escolha como quer receber o código de validação.',
@@ -22,6 +22,7 @@ export default {
         submit: 'Enviar',
         title: "Recuperação de senha",
         titleConfirm: "Confirme o codigo",
+        titleRecovery: "Digite sua nova senha",
         orientation: 'Se seu email realmente estiver cadastrado em nosso sistema, você receberá um codigo (caso não apareça na caixa de entrada, verificar caixa de spam) para continuar com a recuperação',
         orientation_wpp: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu Whatsapp para continuar com a recuperação',
         orientation_sms: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu celular para continuar com a recuperação',
