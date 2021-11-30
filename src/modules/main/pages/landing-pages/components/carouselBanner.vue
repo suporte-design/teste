@@ -1,25 +1,23 @@
 <template>
-  <q-carousel
-      animated
-      navigation
-      infinite
-      arrows
-      swipeable
-      height="350px"
-      control-type="flat"
-      transition-prev="slide-right"
-      transition-next="slide-left"
-      :autoplay="autoplay"
-      v-model="slide"
-      @mouseenter="autoplay = false"
-      @mouseleave="autoplay = true"
-  >
-    <q-carousel-slide
-        v-for="(banner, key) in (banners && banners.length ? banners : defaultCarousel)"
-        :key="`carousel-banner-${banner.id}`" :name="key"
-        :img-src="$q.platform.is.mobile ? banner.path_mobile:banner.path_desktop"
-    />
-  </q-carousel>
+    <q-carousel
+        animated
+        :navigation="banners.length > 1 ? true : false"
+        infinite
+        :arrows="banners.length > 1 ? true : false"
+        swipeable
+        height='350px'
+        control-type='flat'
+        :autoplay='autoplay'
+        v-model='slide'
+        @mouseenter='autoplay = false'
+        @mouseleave='autoplay = true'   
+    >
+      <q-carousel-slide
+          v-for="(banner, key) in (banners && banners.length ? banners : defaultCarousel)"
+          :key="`carousel-banner-${banner.id}`" :name="key"
+          :img-src="$q.platform.is.mobile ? banner.path_mobile:banner.path_desktop"
+      />
+    </q-carousel> 
 </template>
 <script>
 import {ref, reactive} from "vue";
@@ -31,9 +29,10 @@ export default {
   props: {
     banners: {
       type: Array,
-      required: true
+      required: true,
     }
   },
+
   setup(){
 
     const { bannerLpDefault } = UseAssents.useGetters([
@@ -52,11 +51,11 @@ export default {
     return {
       slide,
       defaultCarousel,
-      autoplay
+      autoplay,
     }
   }
 }
 </script>
-<style lang="scss" scoped>
+<style lang="scss" scoped>  
 
 </style>

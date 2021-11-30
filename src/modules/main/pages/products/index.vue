@@ -1,6 +1,10 @@
 <template>
   <div class="row q-ma-sm justify-between">
-    <page-title title="landing_page.page_title" class="width-fit-content-flex"/>
+    <page-title 
+    title="landing_page.page_title" 
+    class="width-fit-content-flex"
+    video_url="https://www.youtube.com/embed/UBRottamhfA"
+    />
     <q-item class="self-center" target="_blank" :to="{name: 'lp.products', params: { slug, user_slug, user_id } }">
       <q-item-label class="text-blue-11">
         {{ $t('landing_page.seen_my_landing_page') }}
