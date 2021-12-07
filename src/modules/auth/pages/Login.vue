@@ -44,7 +44,7 @@
       />
     </q-card-section>
   </Form>
-  <social-login />
+  <social-login v-if="false" />
   <q-card-section class="text-center q-pa-lg">
     <q-item :to="{ name: 'recover'}">
       <q-item-label>
