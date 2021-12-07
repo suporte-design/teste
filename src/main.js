@@ -19,7 +19,6 @@ import Jquery from 'jquery'
  */
 window.$ =  Jquery
 
-
 createApp(App)
     .use(store)
     .use(Particles)

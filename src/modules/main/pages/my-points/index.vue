@@ -1,12 +1,16 @@
 <template>
-  <page-title :title="$t('my_points.title')"  />
+  <page-title-secondary :title="$t('my_points.title')"  />
   <period />
+  <card-header />
+  <categories />
 </template>
 <script>
-import PageTitle from "../../components/page-title";
 import Period from "./components/period";
+import CardHeader from "./components/CardHeader";
+import PageTitleSecondary from "../../components/page-title-secundary";
+import Categories from "./components/categories";
 export default {
-  components: {Period, PageTitle},
+  components: {Categories, PageTitleSecondary, CardHeader, Period},
   setup(){
 
     return{
