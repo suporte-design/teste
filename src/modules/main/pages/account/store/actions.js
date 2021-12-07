@@ -1,6 +1,8 @@
 import services from '@/shared/http'
-import {SET_USER} from '@/modules/auth/store/mutation-types.js'
+import * as auth_types from '@/modules/auth/store/mutation-types.js'
 import * as types from './mutation-types'
+
+const SET_USER = 'auth/'+auth_types.SET_USER
 
 /**
  * update user email
@@ -45,7 +47,7 @@ export const updateUserPartnerAction = ({ getters, rootState, commit }, payload 
             let user = Object.assign(rootState.auth.user, {
                 partner: Object.assign( getters.getPartnerAccount, payload )
             })
-            commit(SET_USER, user, { rootState })
+            commit(SET_USER, user, { root: true })
             resolve()
         }).catch( (errors) => reject(errors) )
     })
@@ -84,7 +86,7 @@ export const updatePartnerNetworksAction = ({ getters, rootState, commit }, payl
             let user = Object.assign(rootState.auth.user, {
                 partner: Object.assign( getters.getPartnerAccount, { social_networks: {...networks} })
             })
-            commit(SET_USER, user, { rootState })
+            commit(SET_USER, user, { root: true })
             resolve()
         }).catch( () => reject() )
     })
