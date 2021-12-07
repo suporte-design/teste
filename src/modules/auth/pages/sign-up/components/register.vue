@@ -5,7 +5,7 @@
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
       <q-item-label class="q-mb-md subtitle text-grey-9">{{ layout.subtitle }}</q-item-label>
     </div>
-    <social-sign-up />
+    <social-sign-up v-if="false" />
     <form-step-one v-if="stepper===1"
                    :type-person="person_types"
                    @changedPersonType="changedPersonType"
