@@ -1,6 +1,5 @@
 <template>
   <dash-title class="q-mb-lg" />
-
   <date-range-picker name="range_date"
                    label=""
                    :data_value="initial_date"
@@ -8,7 +7,6 @@
                    @picked="picked"
   />
   <widgets-container class="q-mt-lg default-card-border" />
-
   <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
     <div class="col-8">
       <router-link :to="{name: 'me.store'}">
@@ -19,7 +17,6 @@
       <voucher class="full-height default-card-border"  />
     </div>
   </div>
-
   <div class="row dash-grid q-mt-lg q-col-gutter-sm">
     <div class="col-8">
       <products class="full-height default-card-border"  />
@@ -28,7 +25,6 @@
       <invite class="full-height default-card-border"  />
     </div>
   </div>
-
   <div class="row dash-grid q-mt-lg q-col-gutter-sm">
     <div class="col-8">
       <graph class="full-height default-card-border"  />
@@ -38,6 +34,7 @@
     </div>
   </div>
   <show-up />
+  <checklist-banner />
 </template>
 <script>
   import DashTitle from "@/modules/main/pages/home/components/dashTitle";
@@ -52,10 +49,12 @@
   import moment from 'moment'
   import {createNamespacedHelpers} from "vuex-composition-helpers";
   import DateRangePicker from "@/modules/main/components/dateRangePicker";
+  import ChecklistBanner from "../../components/checklistBanner";
   const { useActions } = createNamespacedHelpers('home')
 
   export default {
     components: {
+      ChecklistBanner,
       DateRangePicker,
       ShowUp, ShareNow, Graph, Invite, Products, Voucher, MyStore, WidgetsContainer, DashTitle
     },
