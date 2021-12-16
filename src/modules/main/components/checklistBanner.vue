@@ -85,7 +85,9 @@ export default {
     }
 
     function bannerClick(){
-      window.open(checklist.value.video_url, '_blank')
+      if(checklist.value.url){
+        window.open(checklist.value.url, checklist.value.url_target)
+      }
     }
 
     function nextBannerClick(){
@@ -97,9 +99,7 @@ export default {
     }
 
     function openVideo(){
-      if(checklist.value.url){
-        window.open(checklist.value.url, checklist.value.url_target)
-      }
+      window.open(checklist.value.video_url, '_blank')
     }
 
     function seenLatterClick(){
