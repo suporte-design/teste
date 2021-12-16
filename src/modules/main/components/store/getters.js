@@ -1,9 +1,10 @@
+import { orderBy } from 'lodash'
 /**
  * @param state
  * @returns {{}}
  */
 export const getChecklists = ( state ) => {
-    return state.checklists
+    return orderBy(state.checklists, 'sequence')
 }
 
 /**

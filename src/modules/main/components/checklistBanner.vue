@@ -16,7 +16,7 @@
               color="white"
               :class="{'q-mt-sm': $q.platform.is.mobile}"
               text-color="dark"
-              label="Ver Mais Tarde"/>
+              :label="$t('global.checklists.seen_latter')"/>
           <q-btn
               @click="setAsDoneClick"
               :class="{'q-mt-sm': $q.platform.is.mobile}"
@@ -24,7 +24,7 @@
               rounded
               color="white"
               text-color="dark"
-              label="Marcar como concluido"
+              :label="$t('global.checklists.check')"
           />
           <q-btn v-if="checklist.video_url"
                  @click="openVideo"
@@ -33,7 +33,7 @@
                  rounded
                  color="red"
                  text-color="white"
-                 label="Ver Video"
+                 :label="$t('global.checklists.seen_video')"
           />
           <q-btn
               @click="nextBannerClick"
@@ -42,7 +42,7 @@
               rounded
               color="dark"
               text-color="white"
-              label="Proxima dica"
+              :label="$t('global.checklists.next')"
           />
         </div>
       </div>
@@ -107,7 +107,7 @@ export default {
     }
 
     function setChecklist(){
-      checklist.value = null;
+      checklist.value = null
       seamless.value = false
       if(checklists.value.length && show_latter.value === false){
         checklists.value.forEach( (ck) => {

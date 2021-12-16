@@ -7,8 +7,8 @@ import * as types from "./mutation-types";
  * @param commit
  * @param payload
  */
-export const setChecklistAction = ({ commit }, payload) => {
-    commit(types.SET_CHECKLISTS, payload)
+export const setChecklistAction = async ({ commit }, payload) => {
+    await commit(types.SET_CHECKLISTS, payload)
 }
 
 /**
@@ -24,8 +24,7 @@ export const setShowLatterChecklistAction = ({ commit }, payload) => {
 export const fetchChecklistsAction = ({ dispatch }) => {
     return  new Promise((resolve, reject) => {
         services.components.list().then( (checklists) => {
-            dispatch('setChecklistAction', checklists)
-            resolve()
+            dispatch('setChecklistAction', checklists).finally( resolve )
         }).catch( (error) => reject(error)  )
     })
 }

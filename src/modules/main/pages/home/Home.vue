@@ -1,5 +1,9 @@
 <template>
   <dash-title class="q-mb-lg" />
+
+  <div v-if="false" class="row wrap-reverse justify-between">
+    <checklists/>
+  </div>
   <date-range-picker name="range_date"
                    label=""
                    :data_value="initial_date"
@@ -50,10 +54,12 @@
   import {createNamespacedHelpers} from "vuex-composition-helpers";
   import DateRangePicker from "@/modules/main/components/dateRangePicker";
   import ChecklistBanner from "../../components/checklistBanner";
+  import Checklists from "../../components/checklists";
   const { useActions } = createNamespacedHelpers('home')
 
   export default {
     components: {
+      Checklists,
       ChecklistBanner,
       DateRangePicker,
       ShowUp, ShareNow, Graph, Invite, Products, Voucher, MyStore, WidgetsContainer, DashTitle
