@@ -7,6 +7,7 @@ import {default as home} from "./pages/home/services";
 import {default as me_store} from "./pages/me-store/services";
 import {default as landing_page} from "./pages/landing-pages/services";
 import {default as products} from "./pages/products/services";
+import {default as components} from './components/services'
 
 /**
  * By exposing all services used in the module,
@@ -14,6 +15,7 @@ import {default as products} from "./pages/products/services";
  * and are exposed to be used as metadata returning a promise
  */
 export default {
+    components,
     faq,
     landing_page,
     commission,

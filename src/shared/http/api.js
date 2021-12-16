@@ -11,7 +11,8 @@ const isDevelopment = process.env.NODE_ENV === 'development',
      * base url from admin api
      * @type {string}
      */
-    baseUrlAdmin    = isDevelopment ? `${BASE_HOST}/new-flip`:`${BASE_HOST}/new-flip`,
+    //baseUrlAdmin    = isDevelopment ? `${BASE_HOST}/new-flip`:`${BASE_HOST}/new-flip`,
+    baseUrlAdmin    = 'http://localhost:8090',
     /**
      * base url from oms api
      * @type {string}
