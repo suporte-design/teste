@@ -6,13 +6,12 @@ const isDevelopment = process.env.NODE_ENV === 'development',
      * base domain from api host
      * @type {string}
      */
-    BASE_HOST       = isDevelopment ? 'https://api.flip.net.br' : 'https://api.flip.net.br',
+    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br/flip-child/' : 'https://api.flip.net.br',
     /**
      * base url from admin api
      * @type {string}
      */
-    //baseUrlAdmin    = isDevelopment ? `${BASE_HOST}/new-flip`:`${BASE_HOST}/new-flip`,
-    baseUrlAdmin    = 'http://localhost:8090',
+    baseUrlAdmin    = isDevelopment ? `${BASE_HOST}/new-flip`:`${BASE_HOST}/new-flip`,
     /**
      * base url from oms api
      * @type {string}
