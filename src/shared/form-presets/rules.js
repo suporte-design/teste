@@ -47,7 +47,7 @@ export default {
     linkedin: yup.string().label( labels.linkedin ).nullable(),
     tiktok: yup.string().label( labels.tiktok ).nullable(),
     twitter: yup.string().label( labels.twitter ).nullable(),
-    site: yup.string().label( labels.site ).nullable(),
+    site: yup.string().url().label( labels.site ).nullable(),
 
     emailLogin: yup.string().required().email().label( labels.email ),
     email: yup.string().required().email().emailExists().label( labels.email ),
