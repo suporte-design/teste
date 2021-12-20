@@ -43,7 +43,7 @@ export default {
       {
           bonusInviteHelp
         } = namespacedPartner.useGetters({
-          bonusInviteHelp: 'getPartnerBonusInviteHelp'
+          bonusInviteHelp: 'getParamsProds'
         })
 
     const in_request = ref(true)

@@ -127,3 +127,18 @@ export const getPartnerVoucherHelp = ({ parameters }) => {
     return desc
 
 }
+
+
+export const getParamsProds = ({ parameters }) => {
+    let desc = ""
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'product_help'){
+                desc = p.value
+            }
+        })
+    }
+    return desc
+
+}
+
