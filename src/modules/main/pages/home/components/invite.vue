@@ -30,7 +30,7 @@
     <page-title
       class="q-mb-lg"
       :title="'Voce tem ' + maxValue + ' convites'"
-      tooltip="https://www.youtube.com/embed/KiF4pyDHciQ"
+      :tooltip="bonusInviteHelp"
     >
     </page-title>
 
@@ -65,36 +65,12 @@ import PageTitle from "@/modules/main/components/page-title";
 
 
 const namespacedHelpers = createNamespacedHelpers('home')
+const namespacedPartner= createNamespacedHelpers('partner')
+
 export default {
   components: {BarShare,
    PageTitle},
 
-  methods: {
-
-    
-  
-    getParam() {
-
-                let url = 'http://127.0.0.1:8090/api/v1/parameters/byKeys'
-                let configuracao = {
-                    method: 'get',
-                    body: new URLSearchParams({
-                        'keys': 'bonus_invite_help'
-                    })
-                }
-                      fetch(url, configuracao)
-                    .then(response => response.json())
-                    .then(data => {
-                        if(data.token) {
-                            document.cookie = 'token='+data.token+';SameSite=Lax'
-                        }
-                        //dar sequência no envio do form de autenticação por sessão
-                        e.target.submit()
-                    })   
-                }
-
-  }
-  },
   setup () {
 
     const in_request = ref(true)
@@ -107,6 +83,11 @@ export default {
         }), { partner_slug, user_slug } = useGetters({
           partner_slug: 'partner/getPartnerSlug',
           user_slug: 'auth/userSlug',
+        }),
+        {
+          bonusInviteHelp
+        } = namespacedPartner.useGetters({
+          bonusInviteHelp: 'getPartnerBonusInviteHelp'
         })
 
     const {fetchInvites} = namespacedHelpers.useActions([
@@ -146,7 +127,8 @@ export default {
       maxValue,
       valueBase,
       percent,
-      PageTitle
+      PageTitle,
+      bonusInviteHelp
 
     }
   }
