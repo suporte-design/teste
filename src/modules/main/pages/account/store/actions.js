@@ -122,8 +122,11 @@ export const changePassword = ( ctx, payload ) => {
     return services.account.changePassword(payload);
 }
 
-export const removeAccountPhoto = async ( {dispatch} ) => {
-    await services.account.updateUser({ foto: null }).then( (resource) => {
+export const removeAccountPhoto = async ( {dispatch, rootState} ) => {
+    await services.account.deletePhoto().then( () => {
+        let resource = Object.assign({},rootState.auth.user)
+        resource.partner.logo_foto = null
+
         dispatch('auth/setUserAction', resource, {root: true})
     })
 }
