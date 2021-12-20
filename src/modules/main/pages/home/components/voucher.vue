@@ -11,6 +11,12 @@
   </div>
   <div v-else-if="voucher" class="card-voucher q-pa-md bg-white text-ds-grey ">
     <div class="title">{{ $t('dashboard.voucher_title') }}</div>
+    <page-title 
+      class="q-mb-lg"
+      :title="'teste'"
+      video_url="https://www.youtube.com/embed/KiF4pyDHciQ">
+  </page-title>
+
     <div class="row text-center justify-center q-ma-lg">
       <p class="full-width q-ma-md">{{ voucher.description }}</p>
       <voucher-icon :value="voucher.discount" />
@@ -23,7 +29,14 @@
         color="#79899d"/>
   </div>
   <div v-else class="card-voucher q-pa-md bg-white text-ds-grey ">
-    <div class="title">{{ $t('dashboard.voucher_title') }}</div>
+     <div class="title">{{ $t('dashboard.voucher_title') }}</div>
+   <page-title
+      class="q-mb-lg"
+      :title="'Voucher'"
+      :tooltip="bonusInviteHelp"
+    >
+    </page-title>
+
     <div class="row text-center justify-center q-ma-lg">
       <p class="full-width q-ma-md">{{ $t('dashboard.no_voucher_for_show') }}</p>
       <voucher-icon :value="0" />
@@ -36,12 +49,15 @@ import VoucherIcon from "@/modules/main/components/voucherIcon";
 import BarShare from "@/modules/main/components/barShare";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {ref} from "vue";
+import PageTitle from "@/modules/main/components/page-title";
+
 const { useGetters, useActions } = createNamespacedHelpers('home')
+const namespacedPartner= createNamespacedHelpers('partner')
 
 const partnerStore = createNamespacedHelpers('partner')
 
 export default {
-  components: {BarShare, VoucherIcon},
+  components: {BarShare, VoucherIcon, PageTitle},
   setup(){
     const in_request = ref(true),
         { voucher } = useGetters({
@@ -50,14 +66,22 @@ export default {
           link_store: 'getStoreLink'
         }), {fetchVoucher} = useActions([
           'fetchVoucher'
-        ])
+        ]),
+          {
+          bonusInviteHelp
+        } = namespacedPartner.useGetters({
+          bonusInviteHelp: 'getPartnerVoucherHelp'
+        })
 
     fetchVoucher().finally( () => in_request.value = false )
 
     return {
       in_request,
       link_store,
-      voucher
+      voucher,
+      PageTitle,
+            bonusInviteHelp
+
     }
   }
 }

@@ -114,3 +114,16 @@ export const getPartnerBonusInviteHelp = ({ parameters }) => {
     return desc
 
 }
+
+export const getPartnerVoucherHelp = ({ parameters }) => {
+    let desc = ""
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'voucher_helper'){
+                desc = p.value
+            }
+        })
+    }
+    return desc
+
+}
