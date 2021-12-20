@@ -3,11 +3,10 @@
     <div class="title">{{ $t('dashboard.products_title') }}</div>
     <page-title
       class="q-mb-lg"
-      title="testando'"
-      tooltip= "kkkkk teste"
+      :title="'Meus produtos'"
+      :tooltip="bonusInviteHelp"
     >
     </page-title>
-
     <div class="column q-pt-lg full-width" v-if="in_request">
       <div class="width-fit-content-flex full-width product-width" v-for="n in 4" :key="`xs-skt-${n}`">
         <product-item-store :skeleton="true" />
@@ -29,6 +28,8 @@ import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {take} from 'lodash'
 import {computed, ref} from 'vue'
 import PageTitle from "@/modules/main/components/page-title";
+const namespacedPartner= createNamespacedHelpers('partner')
+
 
 const { useGetters, useActions } = createNamespacedHelpers('products')
 export default {
@@ -38,7 +39,12 @@ export default {
     let { store_products, favorite_products } = useGetters({
       favorite_products: 'getFavoritesProducts',
       store_products: 'getStoreProducts',
-    })
+    }),
+      {
+          bonusInviteHelp
+        } = namespacedPartner.useGetters({
+          bonusInviteHelp: 'getPartnerBonusInviteHelp'
+        })
 
     const in_request = ref(true)
 
@@ -64,7 +70,9 @@ export default {
     return {
       in_request,
       products,
-      PageTitle
+      PageTitle,      
+      bonusInviteHelp
+
     }
   }
 }
