@@ -41,7 +41,6 @@
     />
   </div>
   <div v-else class="card-voucher q-pa-md bg-white text-ds-grey">
-    <div class="title">{{ $t("dashboard.voucher_title") }}</div>
     <page-title class="q-mb-lg" :title="'Voucher'" :tooltip="bonusInviteHelp">
     </page-title>
 
@@ -59,7 +58,7 @@ import VoucherIcon from "@/modules/main/components/voucherIcon";
 import BarShare from "@/modules/main/components/barShare";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref } from "vue";
-import PageTitle from "@/modules/main/components/page-title";
+import PageTitle from "@/modules/main/components/page-title-helper";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
@@ -77,7 +76,6 @@ export default {
         link_store: "getStoreLink",
       }),
       { fetchVoucher } = useActions(["fetchVoucher"]),
-      
       { bonusInviteHelp } = namespacedPartner.useGetters({
         bonusInviteHelp: "getPartnerVoucherHelp",
       });
