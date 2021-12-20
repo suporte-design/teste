@@ -1,6 +1,6 @@
 <template>
   <h1 class="title text-h5 default-rounded"
-      :class="{ skeleton: skeleton, 'q-pa-sm bg-white default-shadow': floating }">      
+      :class="{ skeleton: skeleton, 'q-pa-sm bg-white default-shadow': floating, ...titleClass }">
     <span class="row justify-between">
       <span class="title-content row items-center">
         <span>
@@ -26,6 +26,10 @@ import ShowUpVideo from "@/modules/main/components/showUpVideo";
 export default {
   components: {ShowUpVideo},
   props: {
+    titleClass: {
+      type: Object,
+      required: true
+    },
     floating: {
       type: Boolean,
       default: true
@@ -64,7 +68,6 @@ export default {
 </script>
 <style lang="scss" scoped>
 
-
 .title{
   color: #3e4956;
   margin-top: 0;
@@ -85,6 +88,16 @@ export default {
 .title.skeleton::after {
   background: rgb(212, 211, 222);
 }
+
+.title-small{
+  color: #79899d;
+  font-size: 15px;
+  text-transform: uppercase;
+  &:after{
+    content: none;
+  }
+}
+
 
 .mobile{
   .title{
