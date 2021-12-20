@@ -56,70 +56,60 @@
 </template>
 <script>
 import BarShare from "@/modules/main/components/barShare";
-import {ref} from "vue";
-import {createNamespacedHelpers, useGetters} from "vuex-composition-helpers";
-import {useRouter} from "vue-router";
-import PageTitle from "@/modules/main/components/page-title";
+import { ref } from "vue";
+import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
+import { useRouter } from "vue-router";
+import PageTitle from "@/modules/main/components/page-title-helper";
 
-
-
-
-const namespacedHelpers = createNamespacedHelpers('home')
-const namespacedPartner= createNamespacedHelpers('partner')
+const namespacedHelpers = createNamespacedHelpers("home");
+const namespacedPartner = createNamespacedHelpers("partner");
 
 export default {
-  components: {BarShare,
-   PageTitle},
+  components: { BarShare, PageTitle },
 
-  setup () {
-
-    const in_request = ref(true)
+  setup() {
+    const in_request = ref(true);
 
     const valueBase = ref(0),
-        maxValue = ref(0),
-        percent = ref(0),
-        {invites} = namespacedHelpers.useGetters({
-          invites: 'getInvites'
-        }), { partner_slug, user_slug } = useGetters({
-          partner_slug: 'partner/getPartnerSlug',
-          user_slug: 'auth/userSlug',
-        }),
-        {
-          bonusInviteHelp
-        } = namespacedPartner.useGetters({
-          bonusInviteHelp: 'getPartnerBonusInviteHelp'
-        })
+      maxValue = ref(0),
+      percent = ref(0),
+      { invites } = namespacedHelpers.useGetters({
+        invites: "getInvites",
+      }),
+      { partner_slug, user_slug } = useGetters({
+        partner_slug: "partner/getPartnerSlug",
+        user_slug: "auth/userSlug",
+      }),
+      { bonusInviteHelp } = namespacedPartner.useGetters({
+        bonusInviteHelp: "getPartnerBonusInviteHelp",
+      });
 
-    const {fetchInvites} = namespacedHelpers.useActions([
-        'fetchInvites'
-    ])
+    const { fetchInvites } = namespacedHelpers.useActions(["fetchInvites"]);
 
-    const router = useRouter()
+    const router = useRouter();
     const signUpRoute = router.resolve({
-      name: 'sign.up',
+      name: "sign.up",
       params: {
         slug: partner_slug.value,
       },
       query: {
-        indicated_by: user_slug.value
-      }
-    })
+        indicated_by: user_slug.value,
+      },
+    });
 
-    signUpRoute.url = window.location.origin + signUpRoute.href
+    signUpRoute.url = window.location.origin + signUpRoute.href;
 
     fetchInvites()
-        .then( () => {
-          if(invites.value){
-
-            valueBase.value = invites.value[0].invitesAccepted
-            maxValue.value = invites.value[1].total
-            percent.value = ((valueBase.value/maxValue.value) * 100).toFixed(2)
-
-          }
-        })
-        .finally( () => {
-          in_request.value = false
-        })
+      .then(() => {
+        if (invites.value) {
+          valueBase.value = invites.value[0].invitesAccepted;
+          maxValue.value = invites.value[1].total;
+          percent.value = ((valueBase.value / maxValue.value) * 100).toFixed(2);
+        }
+      })
+      .finally(() => {
+        in_request.value = false;
+      });
 
     return {
       signUpRoute,
@@ -128,11 +118,10 @@ export default {
       valueBase,
       percent,
       PageTitle,
-      bonusInviteHelp
-
-    }
-  }
-}
+      bonusInviteHelp,
+    };
+  },
+};
 </script>
 <style scoped>
 .card-invite .title {
