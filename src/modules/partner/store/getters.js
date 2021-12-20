@@ -129,7 +129,7 @@ export const getPartnerVoucherHelp = ({ parameters }) => {
 }
 
 
-export const getParamsProds = ({ parameters }) => {
+export const getParamsProductHelp = ({ parameters }) => {
     let desc = ""
     if(parameters){
         each( parameters, (p) =>  {

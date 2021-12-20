@@ -1,14 +1,5 @@
 <template>
-  <div
-    v-if="in_request"
-    class="
-      full-width full-height
-      bg-grey-3
-      relative-position
-      column
-      justify-between
-    "
-  >
+  <div v-if="in_request" class="full-width full-height bg-grey-3 relative-position column justify-between">
     <q-skeleton
       class="absolute-top"
       width="100%"
@@ -25,9 +16,14 @@
   </div>
   <div v-else-if="voucher" class="card-voucher q-pa-md bg-white text-ds-grey">
     <div class="title">{{ $t("dashboard.voucher_title") }}</div>
-    <page-title class="q-mb-lg" :title="'Voucher'" :tooltip="bonusInviteHelp">
+    <page-title
+        :floating="false"
+        :title-class="{'title-small': true}"
+        :tooltip="partnerVoucherHelp"
+        :title='$t("dashboard.voucher_title")'
+        class="q-mb-lg"
+    >
     </page-title>
-
     <div class="row text-center justify-center q-ma-lg">
       <p class="full-width q-ma-md">{{ voucher.description }}</p>
       <voucher-icon :value="voucher.discount" />
@@ -41,9 +37,13 @@
     />
   </div>
   <div v-else class="card-voucher q-pa-md bg-white text-ds-grey">
-    <page-title class="q-mb-lg" :title="'Voucher'" :tooltip="bonusInviteHelp">
+    <page-title
+        :floating="false"
+        :title-class="{'title-small': true}"
+        :title='$t("dashboard.voucher_title")'
+        class="q-mb-lg"
+    >
     </page-title>
-
     <div class="row text-center justify-center q-ma-lg">
       <p class="full-width q-ma-md">
         {{ $t("dashboard.no_voucher_for_show") }}
@@ -58,7 +58,7 @@ import VoucherIcon from "@/modules/main/components/voucherIcon";
 import BarShare from "@/modules/main/components/barShare";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref } from "vue";
-import PageTitle from "@/modules/main/components/page-title-helper";
+import PageTitle from "@/modules/main/components/page-title";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
@@ -76,8 +76,8 @@ export default {
         link_store: "getStoreLink",
       }),
       { fetchVoucher } = useActions(["fetchVoucher"]),
-      { bonusInviteHelp } = namespacedPartner.useGetters({
-        bonusInviteHelp: "getPartnerVoucherHelp",
+      { partnerVoucherHelp } = namespacedPartner.useGetters({
+        partnerVoucherHelp: "getPartnerVoucherHelp",
       });
 
     fetchVoucher().finally(() => (in_request.value = false));
@@ -87,7 +87,7 @@ export default {
       link_store,
       voucher,
       PageTitle,
-      bonusInviteHelp,
+      partnerVoucherHelp,
     };
   },
 };

@@ -29,8 +29,10 @@
   >
     <page-title
       class="q-mb-lg"
-      :title="'Voce tem ' + maxValue + ' convites'"
+      :title="$t('dashboard.invite_title',{ value: maxValue })"
+      :title-class="{'title-small': true}"
       :tooltip="bonusInviteHelp"
+      :floating="false"
     >
     </page-title>
 
@@ -59,7 +61,7 @@ import BarShare from "@/modules/main/components/barShare";
 import { ref } from "vue";
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
 import { useRouter } from "vue-router";
-import PageTitle from "@/modules/main/components/page-title-helper";
+import PageTitle from "@/modules/main/components/page-title";
 
 const namespacedHelpers = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");

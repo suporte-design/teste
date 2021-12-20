@@ -1,29 +1,30 @@
 <template>
   <div
-    class="card-products q-pa-md text-ds-grey"
-    :class="{ 'bg-grey-3': in_request, 'bg-white': !in_request }"
+      class="card-products q-pa-md text-ds-grey"
+      :class="{ 'bg-grey-3': in_request, 'bg-white': !in_request }"
   >
-    <div class="title">{{ $t("dashboard.products_title") }}</div>
     <page-title
-      class="q-mb-lg"
-      :title="'Meus produtos'"
-      :tooltip="bonusInviteHelp"
+        class="q-mb-lg text-ds-grey"
+        :title-class="{'title-small no-margin': true}"
+        :title="$t('dashboard.products_title')"
+        :tooltip="paramsProductHelp"
+        :floating="false"
     >
     </page-title>
     <div class="column q-pt-lg full-width" v-if="in_request">
       <div
-        class="width-fit-content-flex full-width product-width"
-        v-for="n in 4"
-        :key="`xs-skt-${n}`"
+          class="width-fit-content-flex full-width product-width"
+          v-for="n in 4"
+          :key="`xs-skt-${n}`"
       >
         <product-item-store :skeleton="true" />
       </div>
     </div>
-    <div class="column full-height q-pt-lg full-width" v-else>
+    <div class="column q-pt-lg full-width" v-else>
       <div
-        class="width-fit-content-flex full-width product-width"
-        v-for="(product, n) in products"
-        :key="`xs-${n}`"
+          class="width-fit-content-flex full-width product-width"
+          v-for="(product, n) in products"
+          :key="`xs-${n}`"
       >
         <product-item-store :product="product" />
       </div>
@@ -38,7 +39,7 @@ import ProductItemStore from "@/modules/main/components/productItemStore";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { take } from "lodash";
 import { computed, ref } from "vue";
-import PageTitle from "@/modules/main/components/page-title-helper";
+import PageTitle from "@/modules/main/components/page-title";
 const namespacedPartner = createNamespacedHelpers("partner");
 
 const { useGetters, useActions } = createNamespacedHelpers("products");
@@ -46,13 +47,13 @@ export default {
   components: { ProductItemStore, PageTitle },
   setup() {
     let { store_products, favorite_products } = useGetters({
-      favorite_products: 'getFavoritesProducts',
-      store_products: 'getStoreProducts',
-    }),
-      {
-          bonusInviteHelp
+          favorite_products: 'getFavoritesProducts',
+          store_products: 'getStoreProducts',
+        }),
+        {
+          paramsProductHelp
         } = namespacedPartner.useGetters({
-          bonusInviteHelp: 'getParamsProds'
+          paramsProductHelp: 'getParamsProductHelp'
         })
 
     const in_request = ref(true);
@@ -68,11 +69,11 @@ export default {
     });
 
     const { fetchFavoriteProductsAction, fetchStoreProductsAction } =
-      useActions([
-        "fetchFavoriteProductsAction",
-        "fetchStoreProductsAction",
-        "setFilterValue",
-      ]);
+        useActions([
+          "fetchFavoriteProductsAction",
+          "fetchStoreProductsAction",
+          "setFilterValue",
+        ]);
 
     fetchFavoriteProductsAction().finally(() => {
       if (favorite_products.value.length === 0) {
@@ -84,7 +85,7 @@ export default {
       in_request,
       products,
       PageTitle,
-      bonusInviteHelp,
+      paramsProductHelp,
     };
   },
 };
