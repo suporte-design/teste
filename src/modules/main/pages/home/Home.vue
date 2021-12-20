@@ -1,7 +1,6 @@
 <template>
   <dash-title class="q-mb-lg" />
-
-  <div v-if="false" class="row wrap-reverse justify-between">
+  <div class="q-mt-lg q-mb-lg row wrap-reverse justify-between">
     <checklists/>
   </div>
   <date-range-picker name="range_date"
@@ -11,6 +10,7 @@
                    @picked="picked"
   />
   <widgets-container class="q-mt-lg default-card-border" />
+
   <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
     <div class="col-8">
       <router-link :to="{name: 'me.store'}">

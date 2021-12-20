@@ -50,6 +50,7 @@ export default {
         next: 'Proxima dica',
         seen_video: 'Ver Video',
         check: 'Marcar como concluido',
-        seen_latter: 'Ver Mais Tarde'
+        seen_latter: 'Ver Mais Tarde',
+        actions_to_spread: 'Ações para divulgar'
     }
 }

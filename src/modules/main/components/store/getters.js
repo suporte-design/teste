@@ -7,6 +7,11 @@ export const getChecklists = ( state ) => {
     return orderBy(state.checklists, 'sequence')
 }
 
+export const getChecklistsOrdered = ( state, getters ) => {
+    return orderBy( getters.getChecklists, '' )
+}
+
+
 /**
  * @param show_latter
  * @returns {*}

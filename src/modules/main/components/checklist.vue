@@ -1,8 +1,8 @@
 <template>
-  <div class="row checklist justify-between">
-    <div class="q-gutter-sm row items-center no-ripple-checkbox">
-      <q-checkbox color="indigo-2" keep-color size="sm" v-model="value" />
-      <q-item-label class="text-ds-grey text-weight-light">
+  <div class="row no-wrap checklist justify-between">
+    <div class="q-gutter-sm no-wrap row items-center no-ripple-checkbox">
+      <q-checkbox color="indigo-5" keep-color size="sm" v-model="value" />
+      <q-item-label class="text-ds-grey">
         In the second row in the example below, the property
       </q-item-label>
     </div>
