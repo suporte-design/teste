@@ -1,6 +1,13 @@
 <template>
   <div class="card-products q-pa-md text-ds-grey" :class="{ 'bg-grey-3': in_request, 'bg-white': !in_request }">
     <div class="title">{{ $t('dashboard.products_title') }}</div>
+ <page-title
+      class="q-mb-lg"
+      :title="'
+      :tooltip="bonusInviteHelp"
+    >
+    </page-title>
+
     <div class="column q-pt-lg full-width" v-if="in_request">
       <div class="width-fit-content-flex full-width product-width" v-for="n in 4" :key="`xs-skt-${n}`">
         <product-item-store :skeleton="true" />
@@ -21,17 +28,28 @@ import ProductItemStore from "@/modules/main/components/productItemStore";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {take} from 'lodash'
 import {computed, ref} from 'vue'
+import PageTitle from "@/modules/main/components/page-title";
+
 const { useGetters, useActions } = createNamespacedHelpers('products')
+const partnerStore = createNamespacedHelpers("partner");
+
 export default {
-  components: {ProductItemStore},
+  components: {ProductItemStore, PageTitle},
   setup(){
 
     let { store_products, favorite_products } = useGetters({
       favorite_products: 'getFavoritesProducts',
       store_products: 'getStoreProducts',
-    })
+    }),
+   {
+          bonusInviteHelp
+        } = namespacedPartner.useGetters({
+          bonusInviteHelp: 'getPartnerBonusInviteHelp'
+        })
+      
 
     const in_request = ref(true)
+    
 
     const products = computed({
       get: () => {
@@ -55,6 +73,8 @@ export default {
     return {
       in_request,
       products,
+   PageTitle,
+      bonusInviteHelp
     }
   }
 }
