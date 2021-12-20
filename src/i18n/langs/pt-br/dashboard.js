@@ -2,6 +2,7 @@ export default {
     title: 'Dashboard',
     visitors: 'Visitantes',
     voucher_title: 'Voucher',
+    invite_title: 'Voce tem {value} convites',
     order_quantity: 'Pedidos',
     commission_opened: 'Bonificações a receber',
     share_now_title: 'Divulgue agora',

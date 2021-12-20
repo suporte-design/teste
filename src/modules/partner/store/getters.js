@@ -101,3 +101,44 @@ export const getSlugIsReadyOnly = ({ parameters }) => {
     }
     return status
 }
+
+export const getPartnerBonusInviteHelp = ({ parameters }) => {
+    let desc = ""
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'bonus_invite_help'){
+                desc = p.value
+            }
+        })
+    }
+    return desc
+
+}
+
+export const getPartnerVoucherHelp = ({ parameters }) => {
+    let desc = ""
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'voucher_helper'){
+                desc = p.value
+            }
+        })
+    }
+    return desc
+
+}
+
+
+export const getParamsProductHelp = ({ parameters }) => {
+    let desc = ""
+    if(parameters){
+        each( parameters, (p) =>  {
+            if(p.var === 'product_help'){
+                desc = p.value
+            }
+        })
+    }
+    return desc
+
+}
+

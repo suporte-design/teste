@@ -21,6 +21,16 @@ export default {
      */
     updateUser: () => ({ method: "POST", url: 'api/v1/user' }),
 
+
+    /**
+     * update user
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+     deletePhoto: () => ({ method: "POST", url: 'api/v1/partner/delete-photo'}),
+
     /**
      * list banks
      *

@@ -4,7 +4,7 @@
       <div class="column full-width no-wrap no-shadow q-ma-lg">
         <q-btn class="self-end" color="white" icon="close" flat round dense v-close-popup />
         <q-img class="cursor-pointer"
-            @click="openVideo"
+            @click="bannerClick"
             fit="contain"
             :src="$q.platform.is.mobile ? checklist.mobile_banner_url:checklist.desktop_banner_url">
         </q-img>
