@@ -4,11 +4,14 @@ import { orderBy } from 'lodash'
  * @returns {{}}
  */
 export const getChecklists = ( state ) => {
-    return orderBy(state.checklists, 'sequence')
-}
 
-export const getChecklistsOrdered = ( state, getters ) => {
-    return orderBy( getters.getChecklists, '' )
+    //let uncheckChecklist = filter(state.checklists, (c) => c.checked === false )
+
+    //if(uncheckChecklist.length === 0){
+    //
+    //}
+
+    return orderBy(orderBy(state.checklists, 'sequence'), 'checked')
 }
 
 
