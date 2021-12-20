@@ -30,10 +30,10 @@
     </div>
   </div>
   <div class="row dash-grid q-mt-lg q-col-gutter-sm">
-    <div class="col-8">
+    <div :class="{'col-8': hasSpread, 'col-12':!hasSpread}">
       <graph class="full-height default-card-border"  />
     </div>
-    <div class="col-4">
+    <div class="col-4" v-if="hasSpread">
      <share-now class="full-height default-card-border"  />
     </div>
   </div>
@@ -55,7 +55,7 @@
   import DateRangePicker from "@/modules/main/components/dateRangePicker";
   import ChecklistBanner from "../../components/checklistBanner";
   import Checklists from "../../components/checklists";
-  const { useActions } = createNamespacedHelpers('home')
+  const { useActions, useGetters } = createNamespacedHelpers('home')
 
   export default {
     components: {
@@ -68,7 +68,9 @@
       const initial_date = {
         start: moment().subtract(1, 'days'),
         end: moment().endOf('day'),
-      }
+      }, { hasSpread } = useGetters({
+        hasSpread: 'hasSpread'
+      })
 
       const {changeDateRange} = useActions([
           'changeDateRange'
@@ -80,6 +82,7 @@
 
       return{
         initial_date,
+        hasSpread,
         picked
       }
     }
