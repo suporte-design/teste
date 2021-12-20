@@ -3,7 +3,7 @@
     class="card-products q-pa-md text-ds-grey"
     :class="{ 'bg-grey-3': in_request, 'bg-white': !in_request }"
   >
-    <div class="title">{{ $t("dashboard.products_title") }}</div>
+    
     <page-title
       class="q-mb-lg"
       :title="'Meus produtos'"
