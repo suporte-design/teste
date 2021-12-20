@@ -20,7 +20,7 @@ const getMessage = (message, translate) => {
  * @param message
  * @param translate
  */
-export const notifySuccess = (message, translate = true) => {
+export const notifySuccess = (message = 'notify.success', translate = true) => {
     Notify.create({
         message: getMessage(message, translate),
         type: 'positive',
@@ -42,7 +42,7 @@ export const notifyInfo = (message, translate = true) => {
  * @param message
  * @param translate
  */
-export const notifyError = (message, translate = true) => {
+export const notifyError = (message = 'notify.error', translate = true) => {
     Notify.create({
         message: getMessage(message, translate),
         position: 'top-right',

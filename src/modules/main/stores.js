@@ -7,6 +7,7 @@ import home from './pages/home/store'
 import me_store from './pages/me-store/store'
 import products from './pages/products/store'
 import landing_page from './pages/landing-pages/store'
+import components from "./components/store";
 
 /**
  * export all the store modules
@@ -21,4 +22,5 @@ export default {
     products,
     home,
     notifications,
+    components,
 }

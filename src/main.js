@@ -20,7 +20,7 @@ import Jquery from 'jquery'
 window.$ =  Jquery
 
 
-createApp(App)
+window.vueTest = createApp(App)
     .use(store)
     .use(Particles)
     .use(Quasar, quasarUserOptions)
