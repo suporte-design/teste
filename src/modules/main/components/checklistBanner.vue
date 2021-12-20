@@ -1,14 +1,14 @@
 <template>
   <div class="q-pa-md q-gutter-sm">
     <q-dialog v-model="seamless"  :position="$q.platform.is.mobile ? 'bottom': 'standard'">
-      <div class="column full-width no-wrap no-shadow q-ma-lg">
+      <div  :style="$q.platform.is.desktop ? 'max-width: 75vw;':  ''" class="column full-width no-wrap no-shadow q-ma-lg">
         <q-btn class="self-end" color="white" icon="close" flat round dense v-close-popup />
         <q-img class="cursor-pointer"
             @click="bannerClick"
             fit="contain"
             :src="$q.platform.is.mobile ? checklist.mobile_banner_url:checklist.desktop_banner_url">
         </q-img>
-        <div class="q-mt-md controls" :class="{ 'column q-ma-sm': $q.platform.is.mobile, 'row justify-between': $q.platform.is.desktop }">
+        <div class="q-mt-md controls" :class="{ 'column q-ma-sm': $q.platform.is.mobile, 'row justify-around': $q.platform.is.desktop }">
           <q-btn
               @click="seenLatterClick"
               unelevated

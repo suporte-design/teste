@@ -46,8 +46,12 @@
           color="grey-7"
           name="view_carousel" />
     </div>
-    <q-dialog v-if="banner" v-model="seamless"  :position="$q.platform.is.mobile ? 'bottom': 'standard'">
-      <div class="column full-width no-wrap no-shadow q-ma-lg">
+    <q-dialog
+        v-if="banner"
+        v-model="seamless"
+        position="standard"
+    >
+      <div :style="$q.platform.is.desktop ? 'width: 700px; max-width: 80vw;':  ''" class="column full-width no-wrap no-shadow q-ma-lg">
         <q-btn class="self-end" color="white" icon="close" flat round dense v-close-popup />
         <q-img class="cursor-pointer"
                @click="listClick"
@@ -59,7 +63,7 @@
   </div>
 </template>
 <script>
-import {ref} from "vue";
+import {ref, watch} from "vue";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError} from "@/shared/helpers/notify";
 import { Platform } from 'quasar'
@@ -81,6 +85,10 @@ export default {
           'checkUpChecklistAction',
           'undoChecklistAction',
         ])
+
+    watch(() => props.checklist, (newChecklist) => {
+      isDone.value = newChecklist.checked
+    })
 
 
     if(Platform.is.mobile){
