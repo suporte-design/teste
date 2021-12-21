@@ -17,7 +17,7 @@
         {{ checklist.description }}
       </q-item-label>
     </div>
-    <div class="q-pa-sm">
+    <div class="q-pa-sm row no-wrap">
       <q-icon
           v-if="checklist.video_url"
           @click="openVideo"
