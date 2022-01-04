@@ -4,7 +4,7 @@ export default {
     store: 'Meus Produtos',
     home: 'Homepage',
     faq: 'FAQ',
-    mag: 'Mag',
+    mag: 'Minha área de conteúdo',
     me_store: 'Minha Loja',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",

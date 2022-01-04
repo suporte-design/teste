@@ -49,6 +49,7 @@ export default {
     checklists: {
         next: 'Proxima dica',
         seen_video: 'Ver Video',
+        no_show_again: 'Não mostrar novamente',
         check: 'Marcar como concluido',
         seen_latter: 'Ver Mais Tarde',
         actions_to_spread: 'Ações para divulgar'

@@ -18,6 +18,14 @@
               text-color="dark"
               :label="$t('global.checklists.seen_latter')"/>
           <q-btn
+              @click="notShowAgain"
+              unelevated
+              rounded
+              color="white"
+              :class="{'q-mt-sm': $q.platform.is.mobile}"
+              text-color="dark"
+              :label="$t('global.checklists.no_show_again')"/>
+          <q-btn
               @click="setAsDoneClick"
               :class="{'q-mt-sm': $q.platform.is.mobile}"
               unelevated
@@ -91,6 +99,9 @@ export default {
     }
 
     function nextBannerClick(){
+      setChecklist()
+    }
+    function notShowAgain(){
       onRequest.value = true
       seenChecklistAction(checklist.value).finally( () => {
         onRequest.value = false
@@ -107,14 +118,19 @@ export default {
     }
 
     function setChecklist(){
+      let lastViewId = checklist.value ? checklist.value.id:null
       checklist.value = null
       seamless.value = false
       if(checklists.value.length && show_latter.value === false){
         checklists.value.forEach( (ck) => {
-          if(ck.seen === false && ck.checked === false){
+          if(
+              ck.seen === false &&
+              ck.checked === false &&
+              checklist.value === null &&
+              lastViewId !== ck.id )
+          {
             checklist.value = ck;
             seamless.value = true
-            return void(0)
           }
         })
       }
@@ -127,6 +143,7 @@ export default {
       openVideo,
       bannerClick,
       setAsDoneClick,
+      notShowAgain,
       nextBannerClick,
       seamless,
       onRequest,
