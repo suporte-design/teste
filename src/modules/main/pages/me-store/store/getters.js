@@ -39,8 +39,8 @@ export const isInRequest = ({ in_request }) => in_request
  */
 export const isCanAddPhoto = ({ ecomm }) =>{
 
-    if(ecomm && ecomm.can_add_photo){
-        return ecomm.can_add_photo.value === '1'
+    if(ecomm && ecomm.params && ecomm.params.can_add_photo){
+        return ecomm.params.can_add_photo.value.toString() === '1'
     }
 
     return false
