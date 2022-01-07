@@ -1,7 +1,7 @@
 import axios from "axios";
 import store from '@/store'
 
-const isDevelopment = process.env.NODE_ENV === 'development',
+const isDevelopment = false,
     /**
      * base domain from api host
      * @type {string}

@@ -58,7 +58,7 @@
   </div>
 </template>
 <script>
-import {ref} from "vue";
+import {ref, onUnmounted} from "vue";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
 const { useActions, useGetters } = createNamespacedHelpers('components')
@@ -116,6 +116,8 @@ export default {
     function seenLatterClick(){
       setShowLatterChecklistAction(true).finally( setChecklist )
     }
+
+    onUnmounted( seenLatterClick )
 
     function setChecklist(){
       let lastViewId = checklist.value ? checklist.value.id:null

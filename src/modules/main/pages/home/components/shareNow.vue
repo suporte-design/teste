@@ -11,19 +11,19 @@
   <div v-else class="card-share-now q-pa-md bg-white text-ds-grey ">
     <div class="title">{{ $t('dashboard.share_now_title') }}</div>
     <div v-if="spread" class="column text-center justify-center q-ma-lg">
-      <q-btn unelevated
+      <q-btn unelevated v-if="hasLink(1)"
              @click="openLink(1)"
              align="between"
              class="q-mt-lg btn-fixed-width"
              color="pink-3" :label="$t('dashboard.campaigns_wpp')"
              icon-right="ads_click"/>
-      <q-btn unelevated
+      <q-btn unelevated v-if="hasLink(2)"
              @click="openLink(2)"
              align="between"
              class="q-mt-lg btn-fixed-width"
              color="pink-3" :label="$t('dashboard.campaigns_insta')"
              icon-right="ads_click"/>
-      <q-btn unelevated
+      <q-btn unelevated v-if="hasLink(3)"
              @click="openLink(3)"
              align="between"
              class="q-mt-lg btn-fixed-width"
@@ -48,8 +48,8 @@ export default {
     fetchSpread()
         .finally( () => in_request.value = false )
 
-    function openLink( type ){
-      console.log(type)
+
+    function getLink( type ){
       let link = null
       if(type===1 && spread.value.whatsapp_drive_share_link ){
         link = spread.value.whatsapp_drive_share_link.value
@@ -58,12 +58,23 @@ export default {
       } else if(spread.value.drive_share_link) {
         link = spread.value.drive_share_link.value
       }
+
+      return link
+    }
+
+    function hasLink( type ){
+      return getLink(type) !== null
+    }
+
+    function openLink( type ){
+      const link = getLink(type)
       if(link){
         window.open(link, '_blank').focus();
       }
     }
 
     return {
+      hasLink,
       openLink,
       in_request,
       spread

@@ -1,5 +1,5 @@
 export default {
-    lading_page: 'Minha Landing Page',
+    lading_page: 'Meus Favoritos',
     sales: 'Minhas Vendas',
     store: 'Meus Produtos',
     home: 'Homepage',

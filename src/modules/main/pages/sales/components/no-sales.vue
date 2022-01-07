@@ -12,7 +12,7 @@
           }"
         >
           <div class="text-center text-weight-thin" :class="{ 'text-h4': $q.platform.is.desktop, 'text-h5': $q.platform.is.mobile }">
-            Ops, ainda não encotramos nenhuma venda</div>
+            Ops, ainda não encontramos nenhuma venda</div>
           <div class="text-center text-weight-medium">
             Tente talvez um periodo maior
           </div>
