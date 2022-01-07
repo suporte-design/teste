@@ -1,7 +1,9 @@
 <template>
   <div :class="{ 'mini': miniState   }" class="absolute-top user-store-content" >
     <div class="row no-wrap absolute-center q-pa-sm items-center full-width" >
-      <avatar :size="miniState ? '42px': '70px'" />
+      <router-link :to="{ name: 'account.personal-info' }">
+        <avatar :size="miniState ? '42px': '70px'" />
+      </router-link>
       <div class="description q-ml-sm">
         <div  class="column text-center">
           <span class="text-cs-featured text-weight-medium text-uppercase">{{ $t('global.welcome') }}, </span>

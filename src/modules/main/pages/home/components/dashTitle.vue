@@ -1,6 +1,6 @@
 <template>
   <div class="title-content">
-    <h1 class="text-subtitle1 q-mb-none">{{ $t(greeting_time) }}, <span class="text-lowercase">{{first_name}}</span></h1>
+    <h1 class="text-subtitle1 q-mb-none">{{ $t(greeting_time) }}, <span class="text-capitalize">{{first_name}}</span></h1>
     <h2 class="text-subtitle2 q-mt-none">
       {{ nowDate }}
     </h2>

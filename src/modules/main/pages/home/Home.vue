@@ -70,7 +70,11 @@
         end: moment().endOf('day'),
       }, { hasSpread } = useGetters({
         hasSpread: 'hasSpread'
-      })
+      }), {fetchSpread} = useActions([
+        'fetchSpread'
+      ])
+
+        fetchSpread()
 
       const {changeDateRange} = useActions([
           'changeDateRange'

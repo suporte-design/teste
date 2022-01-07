@@ -2,7 +2,7 @@
 <div class="text-grey-7">
   <div class="row q-mt-lg q-mb-lg sale-item-details justify-between q-mt-sm">
     <div class="col-6">
-      {{ $t('commission.value_bonus') }}
+      {{ $t('commission.order_value') }}
     </div>
     <div class="col6 text-weight-bold">
       <div class="row no-wrap justify-end">

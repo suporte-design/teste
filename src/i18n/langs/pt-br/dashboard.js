@@ -8,7 +8,7 @@ export default {
     share_now_title: 'Divulgue agora',
     order_sum: 'Total de vendas',
     products_title: 'Meus Produtos',
-    graph_title: 'Grafico de visitas em sua loja',
+    graph_title: 'Gráfico de visitas na sua loja',
     campaigns_wpp: 'Companhas no whatsapp',
     campaigns_insta: 'Companhas no Instagram',
     how_to_share: 'Como divulgar',

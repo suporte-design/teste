@@ -1,63 +1,64 @@
 <template>
-  <page-title class="q-mb-lg" :title="$t('account.bank_account')"></page-title>
-  <q-intersection class="full-height default-shadow default-rounded bg-white full-height-intersection"
-                  transition="slide-up"
-  >
-    <Form v-if="!form_in_request"
+  <page-title class="q-mb-lg" :title="$t('account.bank_account')" />
+  <q-intersection
+      class="full-height default-shadow default-rounded bg-white full-height-intersection"
+      transition="slide-up">
+    <Form v-if="! form_in_request"
         class="q-gutter-md q-mt-lg"
         :initial-values="initialValues"
         :validation-schema="schema"
         @submit="onSubmit"
     >
       <q-card-section class="row form-inputs-content justify-between">
-        <Field
-            v-for="(structure, key) in structureForm"
-            :key="key"
-            :name="structure.name"
-            v-slot="{ errorMessage, value, field }">
-          <q-select
-              v-if="structure.type === 'select'"
-              style="width: 100%"
-              outlined
-              filled
-              clearable
-              :dense="$q.platform.is.mobile"
-              bottom-slots
-              v-bind="field"
-              use-input
-              @filter="structure.filter"
-              :type="structure.type"
-              :mask="structure.mask"
-              :counter="!!structure.maxlength"
-              :maxlength="structure.maxlength"
-              :model-value="value"
-              :label="structure.label"
-              :error-message="errorMessage"
-              :error="!!errorMessage"
-              :value="null"
-              :options="structure.options">
-            <template v-slot:before><q-icon :name="structure.icon" /></template>
-          </q-select>
-          <q-input v-else style="width: 100%"
-                   class="q-mb-sm"
-                   filled
-                   :dense="$q.platform.is.mobile"
-                   bottom-slots
-                   clearable
-                   :stack-label="structure['stack-label']"
-                   v-bind="field"
-                   :type="structure.type"
-                   :mask="structure.mask"
-                   :counter="!!structure.maxlength"
-                   :maxlength="structure.maxlength"
-                   :model-value="value"
-                   :label="structure.label"
-                   :error-message="errorMessage"
-                   :error="!!errorMessage"
-          >
-            <template v-slot:before><q-icon :name="structure.icon" /></template>
-          </q-input>
-        </Field>
+        <div v-for="(structure, key) in structureForm"
+             :key="key"
+             class="full-width row no-wrap">
+          <Field v-if="onResetCheck(structure)"
+              :name="structure.name"
+              v-slot="{ errorMessage, value, field }">
+            <q-select
+                v-if="structure.type === 'select'"
+                style="width: 100%"
+                outlined
+                filled
+                clearable
+                bottom-slots
+                use-input
+                v-bind="field"
+                :class="{'has-selected': !!value}"
+                :dense="$q.platform.is.mobile"
+                :model-value="value"
+                :label="structure.label"
+                :error-message="errorMessage"
+                :error="!!errorMessage"
+                :options="structure.options"
+                @update:model-value="resetInputBank"
+                @filter="structure.filter">
+              <template v-slot:before>
+                <q-icon :name="structure.icon" />
+              </template>
+            </q-select>
+            <q-input v-else style="width: 100%"
+                     class="q-mb-sm"
+                     filled
+                     :dense="$q.platform.is.mobile"
+                     bottom-slots
+                     clearable
+                     :stack-label="structure['stack-label']"
+                     v-bind="field"
+                     :type="structure.type"
+                     :mask="structure.mask"
+                     :counter="!!structure.maxlength"
+                     :maxlength="structure.maxlength"
+                     :model-value="value"
+                     :label="structure.label"
+                     :error-message="errorMessage"
+                     :error="!!errorMessage"
+            >
+              <template v-slot:before><q-icon :name="structure.icon" /></template>
+            </q-input>
+          </Field>
+        </div>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn color="grey"
@@ -72,7 +73,7 @@
   </q-intersection>
 </template>
 <script>
-import { ref, reactive } from "vue"
+import { ref, reactive, nextTick } from "vue"
 import { Field, Form } from "vee-validate";
 import {
   labels,
@@ -117,13 +118,25 @@ export default {
         useActions(['fetchBanksListAction', 'updateUserPartnerBank', 'setBankFilterKey'])
 
     structureForm.bank.options = banks
+    structureForm.bank.onReset = ref(false)
+    function onResetCheck(structure){
+      if(structure.name === 'bank'){
+        return !structure.onReset
+      }
+      return true
+    }
+    function resetInputBank(value){
+      if(value && value.toString().length > 0){
+        return void 0
+      }
+      structureForm.bank.onReset = true
+      nextTick( () => structureForm.bank.onReset = false )
+    }
     structureForm.bank.filter = (val, update) => {
       update(() => {
         setBankFilterKey(val)
       })
     }
-
-
 
     const schema = build(
         getMappedFields(Object.keys(fieldsDefinitions))
@@ -180,8 +193,25 @@ export default {
       schema,
       initialValues,
       structureForm,
-      onSubmit
+      onSubmit,
+      resetInputBank,
+      onResetCheck,
     };
   }
 }
 </script>
+<style lang="scss">
+/** fix bug when the value from q select is a object */
+[value="[object Object]"] [type=search]{
+  color: transparent;
+  font-size: 0 !important;
+  &::-moz-selection {
+    color: transparent;
+    background: transparent;
+  }
+  &::selection {
+    color: transparent;
+    background: transparent;
+  }
+}
+</style>

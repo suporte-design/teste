@@ -1,4 +1,4 @@
-<template>
+1<template>
   <div class="q-pa-md bg-system-back">
     <q-layout view="lHh Lpr lff">
       <q-header bordered class="bg-white">
@@ -38,7 +38,7 @@
         <menu-list :mini-state="miniState"/>
       </q-drawer>
       <q-page-container>
-        <breadcrumbs />
+        <breadcrumbs v-if="false" />
         <q-icon v-if="false"
             @click="changeTheme"
             style="

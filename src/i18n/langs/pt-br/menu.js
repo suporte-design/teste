@@ -1,10 +1,10 @@
 export default {
-    lading_page: 'Minha Landing Page',
+    lading_page: 'Meus Favoritos',
     sales: 'Minhas Vendas',
     store: 'Meus Produtos',
     home: 'Homepage',
     faq: 'FAQ',
-    mag: 'Minha área de conteúdo',
+    mag: 'Minha Área de Conteúdo',
     me_store: 'Minha Loja',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",
