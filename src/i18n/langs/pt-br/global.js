@@ -13,7 +13,7 @@ export default {
     terms_new_accepted: 'Aceito os novos termos',
     acc_bank_code: 'Banco',
     acc_agency: 'Agência',
-    cpf_cnpj: 'Tipo Pessoa',
+    cpf_cnpj: 'CPF/CNPJ',
     acc_cc: 'Conta',
     acc_dv: 'Digito',
     period: 'Periodo',

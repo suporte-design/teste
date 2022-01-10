@@ -6,7 +6,7 @@ const isDevelopment = process.env.NODE_ENV === 'development',
      * base domain from api host
      * @type {string}
      */
-    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br/' : 'https://api.flip.net.br',
+    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br' : 'https://api.flip.net.br',
     /**
      * base url from admin api
      * @type {string}
