@@ -9,6 +9,9 @@
           <q-skeleton v-else width="100%" height="350px" />
         </div>
       </div>
+      <h4 v-if="lp.params && lp.params.landing_page_prods_title"
+          class="text-h4 text-uppercase text-weight-regular text-grey-7 q-mb-none text-center"
+          v-html="lp.params.landing_page_prods_title.value" />
       <products-skeleton v-if="in_request"></products-skeleton>
       <products v-if="! in_request" :products="lp.products" />
     </div>

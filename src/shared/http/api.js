@@ -6,7 +6,7 @@ const isDevelopment = process.env.NODE_ENV === 'development',
      * base domain from api host
      * @type {string}
      */
-    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br/' : 'https://api.flip.net.br',
+    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br' : 'https://api.flip.net.br',
     /**
      * base url from admin api
      * @type {string}
@@ -16,12 +16,12 @@ const isDevelopment = process.env.NODE_ENV === 'development',
      * base url from oms api
      * @type {string}
      */
-    baseUrlOMS      = isDevelopment ? `${BASE_HOST}/oms`:`${BASE_HOST}/oms`,
+    baseUrlOMS      = isDevelopment ? `${BASE_HOST}/flip-oms`:`${BASE_HOST}/oms`,
     /**
      * base url from cc api
      * @type {string}
      */
-    baseUrlCC       = isDevelopment ? `${BASE_HOST}/cc`:`${BASE_HOST}/cc`,
+    baseUrlCC       = isDevelopment ? `${BASE_HOST}/flip-cc`:`${BASE_HOST}/cc`,
     /**
      * base url from default
      * @type {string}

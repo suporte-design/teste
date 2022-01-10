@@ -53,7 +53,7 @@
         </q-item-label>
       </q-knob>
     </div>
-    <bar-share :link="signUpRoute.url" class="full-width" color="#79899d" />
+    <bar-share :title="message" :link="signUpRoute.url" class="full-width" color="#79899d" />
   </div>
 </template>
 <script>
@@ -74,6 +74,7 @@ export default {
 
     const valueBase = ref(0),
       maxValue = ref(0),
+      message = ref(''),
       percent = ref(0),
       { invites } = namespacedHelpers.useGetters({
         invites: "getInvites",
@@ -106,6 +107,7 @@ export default {
         if (invites.value) {
           valueBase.value = invites.value[0].invitesAccepted;
           maxValue.value = invites.value[1].total;
+          message.value = invites.value[2].message;
           percent.value = ((valueBase.value / maxValue.value) * 100).toFixed(2);
         }
       })
@@ -119,6 +121,7 @@ export default {
       maxValue,
       valueBase,
       percent,
+      message,
       PageTitle,
       bonusInviteHelp,
     };

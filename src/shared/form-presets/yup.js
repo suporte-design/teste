@@ -61,6 +61,15 @@ yup.addMethod(yup.string, "slug", function (errorMessage) {
         if(testStoreSlugInProgress) return testStoreSlugInProgress
         if(!value) return null
         const { path, createError } = this;
+
+        if(
+            value.match(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/) ||
+            /\s/g.test(value) ||
+            !(/^[a-zA-Z-1-9]*$/.test(value))
+        ){
+            return testable[value] = createError({ path, message: messages.onlyLetters })
+        }
+
         testStoreSlugInProgress = services.validations.slug(null,{
             partnerSlug: store.getters['partner/getPartnerSlug'],
             newSlug: value

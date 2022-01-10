@@ -1,5 +1,13 @@
 <template>
-  <q-btn round dense flat icon="shopping_bag">
+  <q-btn dense flat class="no-wrap">
+    <div class="row no-wrap items-center">
+      <q-icon name="shopping_bag" />
+      <span class="text-capitalize text-weight-regular row no-wrap"
+            :style="$q.platform.is.mobile ? 'font-size: 0.9em':''">
+        {{ $t('global.my_store') }}
+      </span>
+      <q-icon name="expand_more" />
+    </div>
     <q-menu class="q-mt-lg" :offset="[10, 10]">
       <card-store v-if="links.length === 1" :link_store="links[0]" />
       <q-tabs v-else-if="links.length > 1"

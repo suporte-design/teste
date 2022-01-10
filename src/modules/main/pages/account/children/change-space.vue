@@ -1,4 +1,4 @@
-<template>
+w<template>
   <page-title class="q-mb-lg" :title="$t('account.change_store_name')"></page-title>
   <q-intersection
       class="full-height default-shadow default-rounded bg-white full-height-intersection"
@@ -34,6 +34,10 @@
               :error-message="errorMessage"
               :error="!!errorMessage">
             <template v-slot:before><q-icon :name="structure.icon" /></template>
+            <template v-if="structure.name === 'store_name'" v-slot:hint>
+              <strong v-html="$t('account.you_store')" />
+              <a class="text-grey-10" style="font-weight: 500" :href="my_url">{{ my_url[0] }}</a>
+            </template>
           </q-input>
         </Field>
       </q-card-section>
@@ -58,6 +62,7 @@ import PageTitle from "@/modules/main/components/page-title";
 import {notifySuccess, notifyError} from '@/shared/helpers/notify'
 
 const { useActions, useGetters } = createNamespacedHelpers('account')
+const partnerNamespaced = createNamespacedHelpers('partner')
 
 export default {
   components: {
@@ -71,6 +76,8 @@ export default {
 
     const { partner } = useGetters({
       partner: 'getPartnerAccount'
+    }), { my_url } = partnerNamespaced.useGetters({
+      my_url: 'getStoreLinks'
     })
 
     const in_request = ref(false)
@@ -109,6 +116,7 @@ export default {
     return {
       in_request,
       schema,
+      my_url,
       initialValues,
       structureForm,
       onSubmit
