@@ -1,4 +1,4 @@
-w<template>
+<template>
   <page-title class="q-mb-lg" :title="$t('account.change_store_name')"></page-title>
   <q-intersection
       class="full-height default-shadow default-rounded bg-white full-height-intersection"
