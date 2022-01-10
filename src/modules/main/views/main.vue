@@ -1,4 +1,4 @@
-1<template>
+<template>
   <div class="q-pa-md bg-system-back">
     <q-layout view="lHh Lpr lff">
       <q-header bordered class="bg-white">
