@@ -9,7 +9,7 @@ export default {
     amount_to_received: 'Total de bônus',
     the_sale: 'A venda',
     released_from: 'Liberado a partir de',
-    released_at: 'Valores até',
+    released_at: 'Data prevista de pagto',
     gross_value: 'Valor Bruto',
     pay_at: 'Pago em',
     value_bonus: 'Valor Bônus',
