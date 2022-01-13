@@ -38,7 +38,7 @@
         <menu-list :mini-state="miniState"/>
       </q-drawer>
       <q-page-container>
-        <breadcrumbs />
+        <breadcrumbs v-if="false" />
         <q-icon v-if="false"
             @click="changeTheme"
             style="

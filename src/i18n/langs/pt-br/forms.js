@@ -9,6 +9,7 @@ export default {
     },
     validation: {
         custom: {
+            onlyLetters: "Desculpe, mas esse campo não pode conter caracteres especiais, nem espaços, pontos ou acentos",
             isCep: "O campo não é um CEP é valido",
             passwordIncorrect: 'A senha não é valida',
             storeSlugInvalid: 'Desculpe, esse nome não pode ser usado',

@@ -120,6 +120,14 @@
   }
 }
 
+.no-ripple-checkbox{
+  .q-checkbox__inner{
+    &:before{
+      content: none !important;
+    }
+  }
+}
+
 /**
 image crop upload
  */

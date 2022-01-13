@@ -13,6 +13,7 @@ export default {
     terms_new_accepted: 'Aceito os novos termos',
     acc_bank_code: 'Banco',
     acc_agency: 'Agência',
+    cpf_cnpj: 'CPF/CNPJ',
     acc_cc: 'Conta',
     acc_dv: 'Digito',
     period: 'Periodo',
@@ -44,6 +45,15 @@ export default {
     whatsapp: "Whatsapp",
     twitter: 'Twitter',
     show_more: 'Ver Mais',
+    my_store: 'Minha Loja',
     save: 'Salvar',
-    confirm: "confirmar"
+    confirm: "confirmar",
+    checklists: {
+        next: 'Proxima dica',
+        seen_video: 'Ver Video',
+        no_show_again: 'Não mostrar novamente',
+        check: 'Marcar como concluido',
+        seen_latter: 'Ver Mais Tarde',
+        actions_to_spread: 'Ações para divulgar'
+    }
 }

@@ -10,10 +10,10 @@
       </q-item-section>
       <q-item-section class="full-width">
         <q-item-label class="text-cs-title">{{ message.notify_title }}</q-item-label>
-        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle" >{{ message.content }}</q-item-label>
-        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle">{{ message.content }}</q-item-label>
+        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle text-justify" v-html="message.content"></q-item-label>
+        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle" v-html="message.content"></q-item-label>
+        <q-item-section class="q-ml-auto text-cs-subtitle" side>{{ dateFormatted }}</q-item-section>
       </q-item-section>
-      <q-item-section class="q-ml-lg text-cs-subtitle" side>{{ dateFormatted }}</q-item-section>
     </q-item>
   </q-slide-item>
 </template>
@@ -62,7 +62,7 @@ export default {
     let startTime = moment(props.message.start_date)
     const dateFormatted = startTime.isSame(new Date(), "day")
         ?  startTime.calendar()
-        : startTime.format('LLL')
+        : startTime.format('LL')
 
     return {
       onLeft ({ reset }) {

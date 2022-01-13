@@ -2,44 +2,57 @@
   <div class="row wrap-reverse">
     <div class="width-fit-content-flex">
       <page-subtitle
-          :skeleton="in_request"
-          :tooltip="$t('commission.helper')"
-          :title="$t('commission.drives')" />
+        :skeleton="in_request"
+        :tooltip="$t('commission.helper')"
+        :title="$t('commission.drives')"
+      />
 
-      <div class="column q-mt-lg" v-if="! in_request">
+      <div class="column q-mt-lg" v-if="!in_request">
         <movement-item-empty v-if="movements.length === 0" />
-        <movement-item v-else
-            v-for="movement in movements"
-            class="q-mb-lg"
-            :order-id="movement['order_id']"
-            :created-at="movement['created_at']"
-            :to-receiver-value="movement['value']"
-            :total-sale-value="movement['order_value']"
-            :key="`movement-id-${movement['id']}`"
+        <movement-item
+          v-else
+          v-for="movement in movements"
+          class="q-mb-lg"
+          :order-id="movement['order_id']"
+          :order-external-id="movement['order_external_id']"
+          :created-at="movement['created_at']"
+          :to-receiver-value="movement['value']"
+          :total-sale-value="movement['order_value']"
+          :key="`movement-id-${movement['id']}`"
         />
       </div>
       <div v-else class="column q-mt-lg">
         <movement-item
-            v-for="movement in 5"
-            :skeleton="true"
-            :key="`movement-skeleton-${movement}`"
+          v-for="movement in 5"
+          :skeleton="true"
+          :key="`movement-skeleton-${movement}`"
         />
       </div>
     </div>
     <div
-        :style="$q.platform.is.desktop ? 'min-width: 300px':''"
-        :class="{'q-ml-lg col-3 ': $q.platform.is.desktop, 'full-width': $q.platform.is.mobile }">
-      <div class="bg-white q-pa-lg default-rounded" :class="{'default-shadow default-rounded': $q.platform.is.desktop}">
+      :style="$q.platform.is.desktop ? 'min-width: 300px' : ''"
+      :class="{
+        'q-ml-lg col-3 ': $q.platform.is.desktop,
+        'full-width': $q.platform.is.mobile,
+      }"
+    >
+      <div
+        class="bg-white q-pa-lg default-rounded"
+        :class="{ 'default-shadow default-rounded': $q.platform.is.desktop }"
+      >
         <paid-total-item
-            class="bg-white q-mb-lg default-rounded"
-            :skeleton="in_request"
-            :label="$t('commission.amount_to_received')"
-            :value="closure['total_liquido']" />
+          class="bg-white q-mb-lg default-rounded"
+          :skeleton="in_request"
+          :label="$t('commission.amount_to_received')"
+          :value="closure['total_liquido']"
+        />
         <q-separator />
         <summary-closed-info
-            v-if="! in_request"
-            :show-link-rpa="params['show_link_rpa']"
-            :summary="summary" :closure="closure" />
+          v-if="!in_request"
+          :show-link-rpa="params['show_link_rpa']"
+          :summary="summary"
+          :closure="closure"
+        />
         <summary-skeleton v-else />
       </div>
     </div>
@@ -47,35 +60,39 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from 'vuex-composition-helpers'
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PaidTotalItem from "./paidTotalItem";
-import {ref} from "vue";
-import PageSubtitle from "@/modules/main/components/page-subtitle"
-import movementItem from './movementItem'
+import { ref } from "vue";
+import PageSubtitle from "@/modules/main/components/page-subtitle";
+import movementItem from "./movementItem";
 import SummaryClosedInfo from "@/modules/main/pages/commission/components/SummaryClosedInfo";
 import SummarySkeleton from "@/modules/main/pages/commission/components/SummarySkeleton";
 import MovementItemEmpty from "@/modules/main/pages/commission/components/movementItemEmpty";
-const { useActions, useGetters } = createNamespacedHelpers('commission')
+const { useActions, useGetters } = createNamespacedHelpers("commission");
 
 export default {
-  components: {MovementItemEmpty, SummarySkeleton, SummaryClosedInfo, PageSubtitle, PaidTotalItem, movementItem },
-  setup () {
-
-    const { fetchClosedAction } = useActions([
-        'fetchClosedAction'
-    ])
+  components: {
+    MovementItemEmpty,
+    SummarySkeleton,
+    SummaryClosedInfo,
+    PageSubtitle,
+    PaidTotalItem,
+    movementItem,
+  },
+  setup() {
+    const { fetchClosedAction } = useActions(["fetchClosedAction"]);
 
     const { in_request, summary, movements, params, closure } = useGetters({
-      in_request: 'getClosedInRequest',
-      summary: 'getClosedSummary',
-      params: 'getClosedParams',
-      closure: 'getClosedClosure',
-      movements: 'getClosedMovements',
-    })
+      in_request: "getClosedInRequest",
+      summary: "getClosedSummary",
+      params: "getClosedParams",
+      closure: "getClosedClosure",
+      movements: "getClosedMovements",
+    });
 
-    fetchClosedAction()
+    fetchClosedAction();
 
-    const showBarInfo = ref(null)
+    const showBarInfo = ref(null);
     return {
       showBarInfo,
       in_request,
@@ -84,12 +101,13 @@ export default {
       fetchClosedAction,
       summary,
       movements,
-      handleSwipe () {
-        showBarInfo.value = true
-      }, handleSwipeDown(){
-        showBarInfo.value = false
-      }
-    }
-  }
-}
+      handleSwipe() {
+        showBarInfo.value = true;
+      },
+      handleSwipeDown() {
+        showBarInfo.value = false;
+      },
+    };
+  },
+};
 </script>

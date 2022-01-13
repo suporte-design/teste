@@ -1,7 +1,7 @@
 <template>
   <q-btn round dense flat :ripple="false">
     <avatar size="24px" />
-    <div class="text-weight-medium text-capitalize q-ml-sm">
+    <div v-if="! $q.platform.is.mobile" class="text-weight-medium text-capitalize q-ml-sm">
       {{ firstName }}
       <q-icon name="expand_more"></q-icon>
     </div>

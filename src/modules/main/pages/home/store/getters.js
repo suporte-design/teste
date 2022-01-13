@@ -224,3 +224,9 @@ export const getEcomm = ({ ecomm }) => ecomm
 
 export const getSpread = ({ spread }) => spread
 
+export const hasSpread = ({ spread }) => {
+
+
+    return (Object.values(spread || {}).filter( (sp) => sp.value && sp.value.length )).length  > 0
+}
+

@@ -111,7 +111,6 @@ export const fetchClosedAction = ({ dispatch, rootGetters }) => {
         }).catch( (error) => reject(error) )
             .finally( () => {
                 dispatch('setClosedInRequestAction', false)
-                dispatch('setClosedAction', {})
             })
     })
 }

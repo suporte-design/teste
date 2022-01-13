@@ -39,12 +39,41 @@ export const isInRequest = ({ in_request }) => in_request
  */
 export const isCanAddPhoto = ({ ecomm }) =>{
 
-    if(ecomm && ecomm.can_add_photo){
-        return ecomm.can_add_photo.value === '1'
+    if(ecomm && ecomm.params && ecomm.params.can_add_photo){
+        return ecomm.params.can_add_photo.value.toString() === '1'
     }
 
     return false
 }
+
+
+/**
+ * @param ecomm
+ * @returns {string|null}
+ */
+    export const getHelpDescription = ({ ecomm }) =>{
+
+    if(ecomm && ecomm.params && ecomm.params.store_description_carousel){
+        return ecomm.params.store_description_carousel.value.toString()
+    }
+
+    return null
+}
+
+/**
+ * @param ecomm
+ * @returns {string|null}
+ */
+    export const getTitle = ({ ecomm }) =>{
+
+    if(ecomm && ecomm.params && ecomm.params.store_carousel_title){
+        return ecomm.params.store_carousel_title.value.toString()
+    }
+
+    return null
+}
+
+
 
 /**
  * @param state

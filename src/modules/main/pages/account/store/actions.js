@@ -1,6 +1,8 @@
 import services from '@/shared/http'
-import {SET_USER} from '@/modules/auth/store/mutation-types.js'
+import * as auth_types from '@/modules/auth/store/mutation-types.js'
 import * as types from './mutation-types'
+
+const SET_USER = 'auth/'+auth_types.SET_USER
 
 /**
  * update user email
@@ -45,7 +47,7 @@ export const updateUserPartnerAction = ({ getters, rootState, commit }, payload 
             let user = Object.assign(rootState.auth.user, {
                 partner: Object.assign( getters.getPartnerAccount, payload )
             })
-            commit(SET_USER, user, { rootState })
+            commit(SET_USER, user, { root: true })
             resolve()
         }).catch( (errors) => reject(errors) )
     })
@@ -84,7 +86,7 @@ export const updatePartnerNetworksAction = ({ getters, rootState, commit }, payl
             let user = Object.assign(rootState.auth.user, {
                 partner: Object.assign( getters.getPartnerAccount, { social_networks: {...networks} })
             })
-            commit(SET_USER, user, { rootState })
+            commit(SET_USER, user, { root: true })
             resolve()
         }).catch( () => reject() )
     })
@@ -122,8 +124,11 @@ export const changePassword = ( ctx, payload ) => {
     return services.account.changePassword(payload);
 }
 
-export const removeAccountPhoto = async ( {dispatch} ) => {
-    await services.account.updateUser({ foto: null }).then( (resource) => {
+export const removeAccountPhoto = async ( {dispatch, rootState} ) => {
+    await services.account.deletePhoto().then( () => {
+        let resource = Object.assign({},rootState.auth.user)
+        resource.partner.logo_foto = null
+
         dispatch('auth/setUserAction', resource, {root: true})
     })
 }

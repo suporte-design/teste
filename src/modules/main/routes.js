@@ -207,6 +207,16 @@ export default [
           label: "menu.faq",
           icon: 'help'
         }
+      },
+      {
+        path: '/mag',
+        name: 'mag',
+        beforeEnter() { window.open('https://mag.flip.net.br/', '_blank') },
+        meta: {
+          visible: true,
+          label: "menu.mag",
+          icon: 'import_contacts'
+        }
       }
     ]
   },
