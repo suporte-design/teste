@@ -1,32 +1,35 @@
 import axios from "axios";
 import store from '@/store'
 
-const isDevelopment = process.env.NODE_ENV === 'development',
-    /**
-     * base domain from api host
-     * @type {string}
-     */
-    BASE_HOST       = isDevelopment ? 'https://homapi.flip.net.br' : 'https://api.flip.net.br',
+import urls from './urls'
+
+
+const
     /**
      * base url from admin api
      * @type {string}
      */
-    baseUrlAdmin    = isDevelopment ? `${BASE_HOST}/flip-child`:`${BASE_HOST}/new-flip`,
+    baseUrlAdmin    = urls.baseUrlAdmin,
     /**
      * base url from oms api
      * @type {string}
      */
-    baseUrlOMS      = isDevelopment ? `${BASE_HOST}/flip-oms`:`${BASE_HOST}/oms`,
+    baseUrlOMS      = urls.baseUrlOMS,
     /**
      * base url from cc api
      * @type {string}
      */
-    baseUrlCC       = isDevelopment ? `${BASE_HOST}/flip-cc`:`${BASE_HOST}/cc`,
+    baseUrlCC       = urls.baseUrlCC,
+    /**
+     * base url from reward api
+     * @type {string}
+     */
+    baseUrlReward         = urls.baseUrlReward,
     /**
      * base url from default
      * @type {string}
      */
-    baseURL         = baseUrlAdmin || BASE_HOST
+    baseURL         = urls.baseURL
 
 /**
  * create api resource
@@ -54,6 +57,6 @@ api.interceptors.response.use(function (response) {
     return Promise.reject(error.response.data);
 });
 
-export { baseURL, baseUrlAdmin, baseUrlOMS, baseUrlCC }
+export { baseURL, baseUrlAdmin, baseUrlOMS, baseUrlCC, baseUrlReward }
 
 export default api

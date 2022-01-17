@@ -1,0 +1,12 @@
+/**
+ * Map name for mutations
+ * @types {string}
+ */
+
+export const SET_CATEGORIES = 'POINTS/SET_CATEGORIES'
+export const SET_POINTS = 'POINTS/SET_POINTS'
+export const SET_TOTAL_POINTS = 'POINTS/SET_TOTAL_POINTS'
+export const SET_CATEGORY_FILTER_ID = 'POINTS/SET_CATEGORY_FILTER_ID'
+export const SET_POINTS_IN_REQUEST = 'POINTS/SET_POINTS_IN_REQUEST'
+
+

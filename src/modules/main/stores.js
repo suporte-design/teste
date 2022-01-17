@@ -7,6 +7,7 @@ import home from './pages/home/store'
 import me_store from './pages/me-store/store'
 import products from './pages/products/store'
 import landing_page from './pages/landing-pages/store'
+import my_points from './pages/my-points/store'
 import components from "./components/store";
 
 /**
@@ -19,6 +20,7 @@ export default {
     commission,
     account,
     me_store,
+    my_points,
     products,
     home,
     notifications,

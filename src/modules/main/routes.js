@@ -33,16 +33,6 @@ export default [
         }
       },
       {
-        path: 'my-points',
-        name: 'my-points',
-        component: () => import('./pages/my-points'),
-        meta: {
-          visible: true,
-          label: "menu.my_points",
-          icon: 'loyalty'
-        }
-      },
-      {
         path: 'my-points/extracts',
         name: 'my-points',
         component: () => import('./pages/my-points'),
@@ -50,7 +40,7 @@ export default [
           visible: true,
           label: "menu.my_points",
           icon: 'loyalty'
-        }
+        },
       },
       {
         path: 'me/store',
@@ -62,18 +52,6 @@ export default [
           icon: 'build_circle'
         }
       },
-      /*{
-        path: 'account',
-        name: 'account',
-        redirect: {name: 'account.personal-info'},
-        component: () => import('./pages/account'),
-        meta: {
-          sort: 1,
-          label: "menu.account",
-          visible: true,
-          icon: 'person'
-        }
-      },*/
       {
         path: 'account/edit',
         name: 'account.edit',
