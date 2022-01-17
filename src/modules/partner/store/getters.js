@@ -62,14 +62,14 @@ export const getStoreLinks = (state, getters, rootState, rootGetter) => {
 
     return url.toString()*/
 
-    if(rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length){
-        let links = typeof state.parameters.link_store.value === 'string'
-            ? [state.parameters.link_store.value]
-            :  state.parameters.link_store.value
+    if(rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length ){
+        let links = typeof state.parameters.link_appsflyer.value === 'string' 
+            ? [state.parameters.link_appsflyer_partner.value]
+            :  [state.parameters.link_store.value]
         return links.map( (link) => {
             return link ? link+rootGetter["auth/userSlug"] : 'no-url-on-parameter/'
         })
-    } else {
+    } else {       
         return []
     }
 
