@@ -28,7 +28,14 @@
         </p>
       </div>
       <p class="p-price q-mt-lg column">
-        <span class="color-purple">{{ toMoneyLabel(product.price) }}</span>
+        <span
+          class="color-purple"
+          v-if="product.price >= product.promotion_price"
+          >{{ toMoneyLabel(product.promotion_price) }}</span
+        >
+        <span class="color-purple" v-else>{{
+          toMoneyLabel(product.price)
+        }}</span>
       </p>
       <q-separator />
       <bar-share
