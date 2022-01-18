@@ -30,7 +30,10 @@
       <p class="p-price q-mt-lg column">
         <span
           class="color-purple"
-          v-if="product.price > product.promotion_price"
+          v-if="
+            product.price > product.promotion_price &&
+            product.promotion_price != null
+          "
           >{{ toMoneyLabel(product.promotion_price) }}</span
         >
         <span class="color-purple" v-else>{{
