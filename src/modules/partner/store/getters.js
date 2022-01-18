@@ -77,9 +77,7 @@ export const getStoreLinks = (state, getters, rootState, rootGetter) => {
             if(typeof link === 'string'){
                 return concat(link)
             } else{
-                link.content = concat(link.content)
-                return link
-            }
+                return {...link, content: concat(link.content) }            }
         })
     } else {
         return []
