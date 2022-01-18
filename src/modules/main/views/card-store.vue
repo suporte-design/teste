@@ -3,10 +3,10 @@
     <span> {{ link_store }}</span>
   </div>
   <q-list style="min-width: 100px">
-    <q-item target="_blank" tag="a"  :href="link_store" clickable v-ripple  active-class="menu-item-active">
+    <q-item target="_blank" tag="a" v-if="link_store"  :href="link_store" clickable v-ripple  active-class="menu-item-active">
       <q-item-section>
         Abrir em nova guia
-      </q-item-section>
+      </q-item-section> 
       <q-item-section avatar>
         <q-icon name="open_in_new" />
       </q-item-section>
