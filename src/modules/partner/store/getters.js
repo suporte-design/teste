@@ -61,15 +61,27 @@ export const getStoreLinks = (state, getters, rootState, rootGetter) => {
     url.searchParams.set(getters.getPartnerSuffixParam, getters.getPartnerSlug)
 
     return url.toString()*/
-
-    if(rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length ){
-        let links = typeof state.parameters.link_appsflyer.value === 'string' 
-            ? [state.parameters.link_appsflyer_partner.value]
-            :  [state.parameters.link_store.value]
+    const __get = (name) => {
+        if(state.parameters[name] && state.parameters[name].value ){
+            return typeof state.parameters[name].value === 'string'
+                ? [state.parameters[name].value]
+                :  state.parameters[name].value
+        }
+        return []
+    }
+    
+    if(rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length){
+        let links = [...__get('link_store'), ...__get('link_appsflyer_partner') ]
         return links.map( (link) => {
-            return link ? link+rootGetter["auth/userSlug"] : 'no-url-on-parameter/'
+            const concat = (s) => s ? s+rootGetter["auth/userSlug"] : 'no-url-on-parameter/'
+            if(typeof link === 'string'){
+                return concat(link)
+            } else{
+                link.content = concat(link.content)
+                return link
+            }
         })
-    } else {       
+    } else {
         return []
     }
 

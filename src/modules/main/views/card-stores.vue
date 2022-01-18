@@ -9,7 +9,7 @@
       <q-icon name="expand_more" />
     </div>
     <q-menu class="q-mt-lg" :offset="[10, 10]">
-      <card-store v-if="links.length === 1" :link_store="links[0]" />
+      <card-store v-if="links.length === 1" :link_store="getLink(links[0])" />
       <q-tabs v-else-if="links.length > 1"
               v-model="tab"
               dense
@@ -36,7 +36,7 @@
       </div>
       <q-tab-panels v-if="links.length > 1" class="bg-transparent" v-model="tab" animated>
         <q-tab-panel v-for="(link, key) in links" :key="key" class="no-scroll" :name="'store_'+key">
-          <card-store :link_store="link" />
+          <card-store :link_store="getLink(link)" />
         </q-tab-panel>
       </q-tab-panels>
     </q-menu>
@@ -57,15 +57,29 @@ export default {
     })
 
     function getName(link){
-      let url = new URL(link),
-          host = url.host.replace('www.', ''),
-          name = host.split('.')[0]
+      if(typeof link === "string"){
+        let url = new URL(link),
+            host = url.host.replace('www.', '')
 
-      return name
+        return host.split('.')[0]
+      } else {
+        return link.name
+      }
     }
+
+    function getLink(link){
+      if(typeof link === "string"){
+        return link
+      }
+      else {
+        return link.content
+      }
+    }
+
     return {
       links,
       getName,
+      getLink,
       tab: ref('store_0')
     }
   }
