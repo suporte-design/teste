@@ -1,12 +1,15 @@
 <template >
   <div class="dash-paymentDay row bg-white text-uppercase text-weight-medium">
-    <span class="text">Data prevista de próximo pagto: {{ date }}</span>
+    <span class="text">
+      {{ `${$t("dashboard.payment_date_label")}: ${date}` }}</span
+    >
   </div>
 </template>
  
 <script>
 import moment from "moment";
 import { ref } from "vue";
+
 export default {
   props: {
     closure: {
@@ -19,7 +22,7 @@ export default {
     const date = ref(
       moment(props.closure.period.due_date).format("DD/MM/YYYY")
     );
-    console.log(date);
+
     return {
       date,
       moment: moment,

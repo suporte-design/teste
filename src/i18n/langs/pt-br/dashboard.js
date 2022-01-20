@@ -13,5 +13,6 @@ export default {
     campaigns_insta: 'Companhas no Instagram',
     how_to_share: 'Como divulgar',
     no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
-    no_voucher_number: 'Sem cupom'
+    no_voucher_number: 'Sem cupom',
+    payment_date_label: 'Data prevista de pagto:'
 }
