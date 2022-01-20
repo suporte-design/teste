@@ -43,6 +43,14 @@ export default [
         },
       },
       {
+        path: 'my-points/how-get',
+        name: 'my-points.how-get',
+        component: () => import('./pages/my-points/faq'),
+        meta: {
+          visible: false,
+        },
+      },
+      {
         path: 'me/store',
         name: 'me.store',
         component: () => import('./pages/me-store'),

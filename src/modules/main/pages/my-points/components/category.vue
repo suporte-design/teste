@@ -1,5 +1,5 @@
 <template>
-  <div class="category q-mt-lg q-mb-lg default-card-border default-rounded"
+  <div class="category cursor-pointer q-mt-lg q-mb-lg default-card-border default-rounded"
        :class="{ 'no-pointer': !category.total_points}"
        @click="openPointsExtract">
     <div class="row q-pa-lg justify-between content-center">
@@ -55,7 +55,7 @@ export default {
     opacity: 0.7;
     cursor: not-allowed;
   }
-  background: gainsboro;
+  background: white;
   color: #222;
   font-size: 1em;
   font-weight: 500;
@@ -76,6 +76,25 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+}
+
+.desktop{
+  .category{
+    .row{
+      flex-wrap: nowrap;
+      .title{
+        width: 100%;
+        margin-left: 20px;
+        font-size: 1.5em;
+        color: #4e4e4e;
+      }
+      .text-counter-size{
+        font-size: 1.5em;
+        color: #4e4e4e;
+      }
+    }
+
   }
 }
 </style>

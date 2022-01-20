@@ -7,4 +7,5 @@ export default {
     total_points: 0,
     category_filter_id: null,
     points_in_request: false,
+    faq_questions: [],
 }

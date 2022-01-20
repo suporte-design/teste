@@ -28,5 +28,11 @@ export default {
      */
     getTotalPoint: () => ({ method: "GET", url: 'api/v1/points/total', baseURL: baseUrlReward }),
 
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getFaqQuestions: () => ({ method: "GET", url: 'api/v1/triggers/get-more-points', baseURL: baseUrlReward }),
 
 }

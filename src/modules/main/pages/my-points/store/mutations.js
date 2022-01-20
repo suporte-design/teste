@@ -39,4 +39,11 @@ export default {
     [types.SET_POINTS_IN_REQUEST] (state, points_in_request) {
         state.points_in_request = points_in_request
     },
+    /**
+     * @param state
+     * @param faq_questions
+     */
+    [types.SET_FAQ_QUESTIONS] (state, faq_questions) {
+        state.faq_questions = faq_questions
+    },
 }

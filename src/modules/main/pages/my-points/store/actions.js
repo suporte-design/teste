@@ -30,6 +30,15 @@ export const setPoints = ({ commit }, payload) => {
     commit(types.SET_POINTS, payload)
 }
 /**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setFaqQuestions = ({ commit }, payload) => {
+    commit(types.SET_FAQ_QUESTIONS, payload)
+}
+/**
  * set total points action
  *
  * @param commit
@@ -77,6 +86,20 @@ export const fetchTotalPoints = ({ dispatch }) => {
 
         services.my_points.getTotalPoint().then( (resources) => {
             dispatch('setTotalPoints', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+/**
+ * action to fetch total points
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchFaqQuestions = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.my_points.getFaqQuestions().then( (resources) => {
+            dispatch('setFaqQuestions', resources)
             resolve()
         }).catch( (error) => reject(error) )
     })

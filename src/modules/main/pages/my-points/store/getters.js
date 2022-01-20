@@ -31,3 +31,12 @@ export const getTotalPoints = ({ total_points }) => {
 export const isPointerInRequest = ({ points_in_request }) => {
     return points_in_request || false
 }
+
+
+/**
+ * @param faq_questions
+ * @returns {*[]|*}
+ */
+export const getFaqQuestions = ({ faq_questions }) => {
+    return faq_questions
+}

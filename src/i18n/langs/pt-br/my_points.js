@@ -1,5 +1,9 @@
 export default {
-    title: "Meus Pontos",
+    title: "Extrato de pontos",
+    title_how_get: "Como ganhar mais pontos",
+    how_get: {
+      header: 'Ações para pontuar'
+    },
     how_to_rescue: 'Como resgatar meus pontos',
     how_to_earn: 'Como ganhar mais pontos',
     points_history: 'Historico de pontos',
