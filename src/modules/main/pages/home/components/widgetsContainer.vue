@@ -1,43 +1,42 @@
 <template>
   <div class="row q-col-gutter-none justify-between bg-white widget-containers">
-    <div class="column wc items-center relative-position"
-         v-for="(v, n) in widgets"
-         :key="`none-${n}`">
+    <div
+      class="column wc items-center relative-position"
+      v-for="(v, n) in widgets"
+      :key="`none-${n}`"
+    >
       <span class="widget-separator"></span>
       <widget
-          :skeleton="v.on_request"
-          :details="v.details"
-          :type="v.type"
-          :value="v.value"
-          :feeling="v.feeling"
-          :series="v.series"
-          :title="$t(v.title)"
+        :skeleton="v.on_request"
+        :details="v.details"
+        :type="v.type"
+        :value="v.value"
+        :feeling="v.feeling"
+        :series="v.series"
+        :title="$t(v.title)"
       />
     </div>
   </div>
 </template>
 <script>
 import Widget from "@/modules/main/pages/home/components/widget";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers('home')
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("home");
 export default {
-  components: {Widget},
-  setup(){
-
+  components: { Widget },
+  setup() {
     const { widgets } = useGetters({
-      widgets: 'getWidgets',
-    })
-
+      widgets: "getWidgets",
+    });
 
     return {
       widgets,
-    }
-  }
-}
+    };
+  },
+};
 </script>
 <style lang="scss" scoped>
-
-.wc:not(:first-child) .widget-separator{
+.wc:not(:first-child) .widget-separator {
   width: 1px;
   background-color: #ecedee;
   height: 80%;
@@ -46,15 +45,15 @@ export default {
   top: 10%;
   left: 0;
 }
-.widget-containers{
-  .wc{
+.widget-containers {
+  .wc {
     max-width: 300px;
     width: 100%;
   }
 }
 
 .mobile {
-  .wc{
+  .wc {
     max-width: 300px;
     width: 50%;
   }
