@@ -11,9 +11,7 @@ if(hasLcmSet){
 }
 
 
-//const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
-
-const mode = 'production'
+const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
 
 const urls = {
     mode,
@@ -29,7 +27,7 @@ const urls = {
         host: 'https://api.flip.net.br',
         baseURL: 'https://api.flip.net.br/new-flip',
         baseUrlAdmin: 'https://api.flip.net.br/new-flip',
-        baseUrlReward: 'https://homapi.flip.net.br/reward',
+        baseUrlReward: 'https://api.flip.net.br/reward',
         baseUrlOMS: 'https://api.flip.net.br/oms',
         baseUrlCC: 'https://api.flip.net.br/cc',
     },
