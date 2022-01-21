@@ -8,6 +8,7 @@ import {default as me_store} from "./pages/me-store/services";
 import {default as landing_page} from "./pages/landing-pages/services";
 import {default as products} from "./pages/products/services";
 import {default as components} from './components/services'
+import {default as my_points} from './pages/my-points/services'
 
 /**
  * By exposing all services used in the module,
@@ -23,6 +24,7 @@ export default {
     notifications,
     products,
     me_store,
+    my_points,
     home,
     sales
 }

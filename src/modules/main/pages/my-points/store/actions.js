@@ -1,0 +1,131 @@
+import services from '@/shared/http'
+import * as types from './mutation-types'
+
+/**
+ * set categories action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCategories = ({ commit }, payload) => {
+    commit(types.SET_CATEGORIES, payload)
+}
+/**
+ * set category filter action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCategoryFilterId = ({ commit }, id) => {
+    commit(types.SET_CATEGORY_FILTER_ID, id)
+}
+
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setPoints = ({ commit }, payload) => {
+    commit(types.SET_POINTS, payload)
+}
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setFaqQuestions = ({ commit }, payload) => {
+    commit(types.SET_FAQ_QUESTIONS, payload)
+}
+/**
+ * set total points action
+ *
+ * @param commit
+ * @param total
+ */
+export const setTotalPoints = ({ commit }, total) => {
+    commit(types.SET_TOTAL_POINTS, total)
+}
+
+/**
+ * set points action on request
+ *
+ * @param commit
+ * @param in_request
+ */
+export const setPointsInRequest = ({ commit }, in_request) => {
+    commit(types.SET_POINTS_IN_REQUEST, in_request)
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchCategory = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getCategories().then( (resources) => {
+            dispatch('setCategories', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+/**
+ * action to fetch total points
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchTotalPoints = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getTotalPoint().then( (resources) => {
+            dispatch('setTotalPoints', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+/**
+ * action to fetch total points
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchFaqQuestions = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.my_points.getFaqQuestions().then( (resources) => {
+            dispatch('setFaqQuestions', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchPoints = ({ dispatch }, payload) => {
+
+    return new Promise( (resolve, reject) => {
+
+        let filterId = payload && payload.filter_id ? payload.filter_id : null,
+            query = {filter_id: filterId}
+
+        dispatch('setCategoryFilterId', filterId)
+        dispatch('setPointsInRequest', true)
+
+        services.my_points.getPoints(query).then( (resources) => {
+            dispatch('setPoints', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setPointsInRequest', false) )
+    })
+}
