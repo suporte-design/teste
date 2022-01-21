@@ -74,6 +74,13 @@ export default {
 <style lang="scss" scoped>
 .alert-label {
   font-size: 0.9em;
+  font-weight: bolder;
+  padding: 0 5em;
   color: rgb(80, 80, 80);
+}
+.mobile {
+  .alert-label {
+    padding: 0;
+  }
 }
 </style>
