@@ -1,11 +1,7 @@
 /**
  * @me_store-services
  */
-import urls from "../../../../shared/http/urls";
-
-
-const baseUrlReward = urls.urls.local.baseUrlReward
-
+import {baseUrlReward} from "@/shared/http/api";
 
 export default {
     /**

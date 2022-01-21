@@ -53,7 +53,7 @@ export default {
 .category{
   &.no-pointer{
     opacity: 0.7;
-    cursor: not-allowed;
+    cursor: not-allowed !important;
   }
   background: white;
   color: #222;
