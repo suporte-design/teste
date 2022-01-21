@@ -8,7 +8,7 @@
     />
   </div>
   <div class="row">
-    <span>{{ $t("products.alert_label") }}</span>
+    <span class="alert-label">{{ $t("products.alert_label") }}</span>
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>
   <products v-if="!in_request" :products="products" />
@@ -78,4 +78,8 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.alert-label {
+  font-size: 0.9em;
+  color: rgb(80, 80, 80);
+}
 </style>

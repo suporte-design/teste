@@ -6,5 +6,5 @@ export default {
     product_removed_from_favorite: 'O produto foi removido dos favoritos',
     my_favorites: 'Meus Favoritos',
     my_products: 'Produtos',
-    alert_label: '* Em caso de divergência de preços, é válido o preço do produto no momento em que o mesmo é adicionado ao carrinho',
+    alert_label: '* Em caso de divergência de preços, é válido o preço do produto no momento em que o mesmo é adicionado ao carrinho.',
 }
