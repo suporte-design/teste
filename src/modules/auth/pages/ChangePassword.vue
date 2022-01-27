@@ -2,8 +2,11 @@
   <h6 class="text-subtitle2 q-ml-lg">
     {{ $t("login.recover.titleRecovery") }}
   </h6>
-  <p class="text-subtitle3 text-left q-ml-lg q-mb-lg">
-    {{ $t("login.recover.orientation") }}
+  <p class="text-subtitle3 q-ml-lg q-mr-lg text-justify">
+    {{ $t("login.recover.change_password.orientation_first") }}
+  </p>
+  <p class="text-subtitle3 q-ml-lg q-mr-lg text-justify q-mb-lg">
+    {{ $t("login.recover.change_password.orientation_second") }}
   </p>
   <Form
     class="q-gutter-md"
