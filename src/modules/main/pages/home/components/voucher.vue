@@ -30,9 +30,10 @@
       <p class="q-ma-lg full-width">{{ voucher.number }}</p>
     </div>
     <bar-share
-      :link="link_store"
+      :link="getLink(link_store)"
       :title="voucher.number"
       :description="voucher.description"
+      :hide-only-link-copy="true"
       color="#79899d"
     />
   </div>
@@ -80,6 +81,16 @@ export default {
         partnerVoucherHelp: "getPartnerVoucherHelp",
       });
 
+    function getLink(link){
+      if(typeof link === "string"){
+        return link
+      }
+      else {
+        return link.content
+      }
+    }
+
+
     fetchVoucher().finally(() => (in_request.value = false));
 
     return {
@@ -88,6 +99,7 @@ export default {
       voucher,
       PageTitle,
       partnerVoucherHelp,
+      getLink,
     };
   },
 };
