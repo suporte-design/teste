@@ -19,13 +19,18 @@ export default {
             email: 'Email',
 
         },
+        change_password: {
+            orientation_first: 'Agora, digite e confirme a sua nova senha, Mas lembre-se de memorizar ou salvá-la em um lugar seguro onde apenas você tenha acesso.',
+            orientation_second: 'Você será direcionado(a) para a tela de login, onde será necessário digitá-la novamente.'
+        },
         submit: 'Enviar',
         title: "Recuperação de senha",
-        titleConfirm: "Confirme o codigo",
+        titleConfirm: "Confirme o código",
         titleRecovery: "Digite sua nova senha",
-        orientation: 'Digite e confirme sua nova senha. Tente memorizar sua nova senha ou salvá-la em lugar seguro. Você será direcionado para a tela de login onde deverá digitá-la novamente.',
-        orientation_wpp: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu Whatsapp para continuar com a recuperação',
-        orientation_sms: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um codigo em seu celular para continuar com a recuperação',
+        orientation: 'O código será usado para recuperar a sua conta, foi enviado por e-mail no endereço informado. Verifique a sua "Caixa de Entrada" ou até mesmo a caixa de "Spam".',
+        orientation_text: 'Por gentileza, digite o código recebido, para que seja possível criar uma nova senha.',
+        orientation_wpp: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um código em seu Whatsapp para continuar com a recuperação',
+        orientation_sms: 'Se contato realmente estiver cadastrado em nosso sistema, você receberá um código em seu celular para continuar com a recuperação',
     },
     signUp: {
         would_like_to_access: 'Gostaria de acessa-lo ?',
