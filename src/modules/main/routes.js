@@ -51,6 +51,14 @@ export default [
         },
       },
       {
+        path: 'my-points/award',
+        name: 'my-points.award',
+        component: () => import('./pages/rescue-award'),
+        meta: {
+          visible: false,
+        },
+      },
+      {
         path: 'me/store',
         name: 'me.store',
         component: () => import('./pages/me-store'),

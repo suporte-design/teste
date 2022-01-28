@@ -1,0 +1,78 @@
+<template>
+  <div class="reward">
+    <div class="title" v-html="title" />
+    <div class="icon-content text-center">
+      <q-img width="5em" :src="getImgByType()" />
+    </div>
+    <div class="receiver" v-html="receiver" />
+    <div class="descriptions">
+      <p v-for="(description, key) in descriptions" :key="key" v-html="description" />
+    </div>
+    <div class="footer text-center">
+      <q-btn class="q-ma-sm default-rounded text-weight-regular"
+             unelevated
+             color="dark"
+             :label="$t('global.select')" />
+    </div>
+  </div>
+</template>
+<script>
+export default {
+  props: {
+    title: {
+      type: String,
+      required: true
+    },
+    type: {
+      type: Number,
+      required: true,
+    },
+    receiver: {
+      type: String,
+      required: true
+    },
+    descriptions: {
+      type: Array,
+      required: true
+    }
+  },
+  setup(props){
+
+    function getImgByType(){
+      return ({
+        1: '/icons-cards/voucher.png',
+        2: '/icons-cards/giftcard.png',
+        3: '/icons-cards/money.png',
+      })[props.type]
+    }
+
+    return {
+      getImgByType
+    }
+  }
+}
+</script>
+<style scoped lang="scss">
+.reward{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+  align-self: center;
+  color: #3b3b3b;
+  font-size: 1.4em;
+  padding: 10px 30px;
+  max-width: 400px;
+  text-align: justify;
+  .title, .receiver{
+    font-weight: 500;
+    margin: 10px;
+    text-align: center;
+  }
+  .descriptions{
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+}
+</style>

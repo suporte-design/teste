@@ -30,7 +30,7 @@
               {{$t('my_points.point_reward')}}
             </span>
             <span v-else class="text-grey-8 text-weight-medium">
-              {{point.event.trigger.description}}
+              {{point.company_trigger.trigger.description}}
             </span>
           <p class="date text-uppercase">
             {{ formatDate(point.created_at) }}

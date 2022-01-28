@@ -21,6 +21,7 @@ export default {
     order: 'Pedido',
     cancel: 'Cancelar',
     continue: 'Continuar',
+    select: 'Selecionar',
     isAgree: 'Estou de acordo',
     enter: 'Entrar',
     register: 'Cadastrar',

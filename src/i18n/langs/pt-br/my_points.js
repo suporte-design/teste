@@ -11,5 +11,8 @@ export default {
     last_days: 'nos ultimos 30 dias',
     point_reward: 'Resgate de pontos',
     points: 'Pontos',
-    you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} pontos do seu saldo acumulado'
+    you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} pontos do seu saldo acumulado',
+    award: {
+        title: 'Resgate de pontos'
+    }
 }

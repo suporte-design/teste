@@ -20,7 +20,8 @@
       <q-btn class="q-mr-sm default-rounded text-weight-regular width-fit-content-flex"
              unelevated
              color="dark"
-             size="0.8em"
+             size="1em"
+             :to="{ name: 'my-points.award' }"
              :label="$t('my_points.how_to_rescue')" />
       <q-btn class="width-fit-content-flex default-rounded text-weight-regular"
              unelevated
