@@ -86,7 +86,7 @@
       </q-list>
     </q-btn-dropdown>
     <button v-else
-        @click="copyOnlyLinkInClipboard"
+        @click="() => hideOnlyLinkCopy ? copyInClipboard():copyOnlyLinkInClipboard()"
         v-ripple.center:purple
         class="width-fit-content-flex"
         :style="{color: color}">
@@ -116,12 +116,16 @@ export default {
     },
     color: {
       default: 'black'
+    },
+    hideOnlyLinkCopy: {
+      default: false,
     }
   },
   setup(props){
 
     function canShowLinkAndDescription(){
-      return filter(([props.title,props.description])).length > 0
+      return props.hideOnlyLinkCopy === false
+          && filter([props.title,props.description]).length > 0
     }
 
     function shareOnWhatsapp(){
