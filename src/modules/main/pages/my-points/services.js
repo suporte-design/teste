@@ -9,13 +9,13 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    getCategories: () => ({ method: "GET", url: 'api/v1/points/category', baseURL: baseUrlReward }),
+    getCategories: () => ({ method: "GET", url: 'api/v1/categories', baseURL: baseUrlReward }),
     /**
      * @api-version 1
      *
      * @returns {{method: string, url: string}}
      */
-    getPoints: () => ({ method: "GET", url: 'api/v1/points/extract', baseURL: baseUrlReward }),
+    getPoints: () => ({ method: "GET", url: 'api/v1/points', baseURL: baseUrlReward }),
 
     /**
      * @api-version 1
@@ -29,6 +29,6 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    getFaqQuestions: () => ({ method: "GET", url: 'api/v1/triggers/get-more-points', baseURL: baseUrlReward }),
+    getFaqQuestions: () => ({ method: "GET", url: 'api/v1/infos/get-more-points', baseURL: baseUrlReward }),
 
 }

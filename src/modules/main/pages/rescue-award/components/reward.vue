@@ -10,17 +10,31 @@
     </div>
     <div class="footer text-center">
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
+             @click="select"
              unelevated
              color="dark"
+             :loading="in_request"
              :label="$t('global.select')" />
     </div>
   </div>
 </template>
 <script>
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {notifyError, notifySuccess} from "@/shared/helpers/notify";
+
+const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
   props: {
     title: {
       type: String,
+      required: true
+    },
+    amount: {
+      type: Number,
+      required: true
+    },
+    point: {
+      type: Number,
       required: true
     },
     type: {
@@ -38,16 +52,31 @@ export default {
   },
   setup(props){
 
+    const {in_request} = useGetters({
+      in_request: 'tradeInRequest'
+    }), { rescueReward } = useActions(['rescueReward'])
+
     function getImgByType(){
       return ({
         1: '/icons-cards/voucher.png',
-        2: '/icons-cards/giftcard.png',
-        3: '/icons-cards/money.png',
+        2: '/icons-cards/money.png',
+        3: '/icons-cards/giftcard.png',
       })[props.type]
     }
 
+    function select(){
+      rescueReward({
+        amount: props.point,
+        id_premio: props.type.toString(),
+        observation: 'sem observação'
+      }).then( () => notifySuccess())
+          .error( () => notifyError() )
+    }
+
     return {
-      getImgByType
+      getImgByType,
+      select,
+      in_request,
     }
   }
 }

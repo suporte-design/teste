@@ -9,6 +9,7 @@ import {default as landing_page} from "./pages/landing-pages/services";
 import {default as products} from "./pages/products/services";
 import {default as components} from './components/services'
 import {default as my_points} from './pages/my-points/services'
+import {default as rescue_award} from './pages/rescue-award/services'
 
 /**
  * By exposing all services used in the module,
@@ -17,6 +18,7 @@ import {default as my_points} from './pages/my-points/services'
  */
 export default {
     components,
+    rescue_award,
     faq,
     landing_page,
     commission,

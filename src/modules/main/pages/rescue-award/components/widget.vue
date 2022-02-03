@@ -7,12 +7,6 @@
       <div class="widget-content q-mt-lg">
         <q-spinner-orbit size="20px" color="grey" />
       </div>
-      <div class="widget-footer items-center row justify-between">
-        <div class="text-small-info text-grey">
-          <q-icon name="expand_less" />
-          {{ type ===  'money' ? toMoneyLabel(0):0 }} ( {{ 0 }}% )
-        </div>
-      </div>
     </div>
     <div class="width-fit-content-flex" v-else>
       <div class="widget-header row">

@@ -12,7 +12,18 @@
 import PageTitle from "../../components/page-title";
 import WidgetsContainer from "./components/widgetsContainer";
 import Rewards from "./components/rewards";
+import { createNamespacedHelpers } from 'vuex-composition-helpers'
+const { useActions } = createNamespacedHelpers('rescue_award')
 export default {
-  components: {Rewards, WidgetsContainer, PageTitle}
+  components: {Rewards, WidgetsContainer, PageTitle},
+  setup(){
+
+    const {fetchReward} = useActions([
+        'fetchReward'
+    ])
+
+    fetchReward()
+
+  }
 }
 </script>

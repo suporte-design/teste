@@ -9,6 +9,13 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    get: () => ({ method: "GET", url: 'api/v1/points/category', baseURL: baseUrlReward }),
+    getRewardInfo: () => ({ method: "GET", url: 'api/v1/rewards/page-layout', baseURL: baseUrlReward }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    rescueReward:  () => ({ method: "POST", url: 'api/v1/rewards/trade-points', baseURL: baseUrlReward }),
 
 }

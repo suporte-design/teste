@@ -3,26 +3,26 @@
     <div class="width-fit-content-flex row no-wrap">
       <widget
           class="q-ma-sm"
-          :skeleton="false"
+          :skeleton="in_request"
           type="number"
-          :value="3250"
-          title="Total de pontos"
+          :value="total"
+          :title="$t('my_points.award.widget_total_title')"
       />
       <widget
           class="q-ma-sm"
-          :skeleton="false"
+          :skeleton="in_request"
           type="money"
-          prefix="10 pontos = R$ "
+          :prefix="$t('my_points.award.conversion_widget',{conversion})"
           :value="1"
-          title="Fator de conversão"
+          :title="$t('my_points.award.widget_conversion_title')"
       />
       <widget
           class="q-ma-sm"
-          :skeleton="false"
+          :skeleton="in_request"
           type="money"
           prefix="R$ "
-          :value="555"
-          title="Bonificação"
+          :value="bonus"
+          :title="$t('my_points.award.widget_bonus_title')"
       />
     </div>
     <div class="column self-center items-stretch">
@@ -40,11 +40,23 @@
 </template>
 <script>
 import Widget from "./widget";
+import { createNamespacedHelpers } from 'vuex-composition-helpers'
+const { useGetters } = createNamespacedHelpers('rescue_award')
 export default {
   components: {Widget},
   setup(){
+    const {in_request, total, conversion, bonus} = useGetters({
+      in_request: 'isInRequest',
+      total: 'getTotalPointWidget',
+      conversion: 'getConversionWidget',
+      bonus: 'getBonusWidget',
+    })
 
     return {
+      in_request,
+      total,
+      conversion,
+      bonus
     }
   }
 }

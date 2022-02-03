@@ -1,37 +1,60 @@
 <template>
-<div class="bg-white default-rounded default-card-border">
-  <div class="row justify-around q-ma-lg q-pt-lg q-pb-lg">
-    <reward
-            title="Voucher"
-            receiver="R$ 3.025,00 + 10% = R$ 3.250,00"
-            type="1"
-            :descriptions="[
-                'O valor financeiro será liberado a partir de ',
-                'No caso de pagamento financeiro são descontados os impostos e taxas',
-                'Garanta que sua conta corrente esta cadastrada corretamente']" />
+  <div class="bg-white default-rounded default-card-border">
+    <h6 class="q-pt-lg q-pl-lg text-grey-10 text-weight-light" v-html="$t('my_points.award.description')" />
+    <div class="row justify-around q-ma-lg q-pt-lg q-pb-lg" v-if="in_request">
+      <reward-skeleton v-for="skeleton in 3 " :key="skeleton" />
+    </div>
+    <div v-else class="row justify-around q-ma-lg q-pt-lg q-pb-lg">
+      <reward v-if="reward.voucher"
+              :amount="reward.voucher.value"
+              :point="reward.voucher.amount"
+              :title="$t('my_points.award.voucher_title')"
+              :receiver="
+              toMoneyLabel(reward.voucher.amount) + ' + ' +
+              reward.voucher.voucher_conversion + '% = ' +
+              toMoneyLabel(reward.voucher.value)"
+              :type="reward.voucher.type"
+              :descriptions="reward.voucher.text_description" />
 
-    <reward
-        title="Giftcard"
-        receiver="R$ 3.250,00"
-        type="2"
-        :descriptions="[
-            'O valor financeiro será liberado a partir de ',
-            'No caso de pagamento financeiro são descontados os impostos e taxas',
-            'Garanta que sua conta corrente esta cadastrada corretamente']" />
-    <reward
-        title="Dinheiro"
-        receiver="R$ 3.250,00"
-        type="3"
-        :descriptions="[
-            'O valor financeiro será liberado a partir de ',
-            'No caso de pagamento financeiro são descontados os impostos e taxas',
-            'Garanta que sua conta corrente esta cadastrada corretamente']" />
+      <reward v-if="reward.gift"
+              :point="reward.voucher.amount"
+              :amount="reward.gift.value"
+              :title="$t('my_points.award.gift_card_title')"
+              :receiver="toMoneyLabel(reward.gift.value)"
+              :type="reward.gift.type"
+              :descriptions="reward.gift.text_description" />
+
+      <reward v-if="reward.money"
+              :point="reward.voucher.amount"
+              :amount="reward.money.value"
+              :title="$t('my_points.award.money_title')"
+              :receiver="toMoneyLabel(reward.money.value)"
+              :type="reward.money.type"
+              :descriptions="reward.money.text_description" />
+    </div>
   </div>
-</div>
 </template>
 <script>
 import Reward from "./reward";
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers('rescue_award')
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import RewardSkeleton from "./rewardSkeleton";
+
 export default {
-  components: {Reward}
+  components: {RewardSkeleton, Reward},
+  setup(){
+
+    const {reward, in_request} = useGetters({
+      in_request: 'isInRequest',
+      reward: 'getRewardInfo',
+    })
+
+    return {
+      reward,
+      in_request,
+      toMoneyLabel
+    }
+  }
 }
 </script>
