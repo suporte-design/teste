@@ -1,0 +1,21 @@
+/**
+ * @me_store-services
+ */
+import {baseUrlReward} from "@/shared/http/api";
+
+export default {
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getRewardInfo: () => ({ method: "GET", url: 'api/v1/rewards/page-layout', baseURL: baseUrlReward }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    rescueReward:  () => ({ method: "POST", url: 'api/v1/rewards/trade-points', baseURL: baseUrlReward }),
+
+}

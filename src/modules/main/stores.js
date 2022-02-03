@@ -9,6 +9,7 @@ import products from './pages/products/store'
 import landing_page from './pages/landing-pages/store'
 import my_points from './pages/my-points/store'
 import components from "./components/store";
+import rescue_award from "./pages/rescue-award/store";
 
 /**
  * export all the store modules
@@ -24,5 +25,6 @@ export default {
     products,
     home,
     notifications,
+    rescue_award,
     components,
 }
