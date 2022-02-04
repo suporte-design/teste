@@ -14,7 +14,5 @@ export default {
     how_to_share: 'Como divulgar',
     no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
     no_voucher_number: 'Sem cupom',
-    moreinfo_label: 'Ver mais detalhes',
-    moreinfo_tooltip_label: 'Você pode ver mais detalhes em "Minhas Bonificações"',
     more_info: '(Ver detalhes)'
 }
