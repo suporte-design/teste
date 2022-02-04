@@ -25,11 +25,12 @@
           :title="$t('my_points.award.widget_bonus_title')"
       />
     </div>
-    <div class="column self-center items-stretch">
+    <div class="column self-center items-stretch" :class="{'no-wrap full-width': $q.platform.is.mobile}">
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated
              color="dark"
-             :label="$t('my_points.how_to_rescue')" />
+             :to="{ name: 'my-points.how-get' }"
+             :label="$t('my_points.how_to_earn')" />
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated
              color="dark"

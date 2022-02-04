@@ -32,7 +32,7 @@ export default {
   setup(){
 
     const {total} = useGetters({
-      total: 'getTotalPoints'
+      total: 'getTotalCounted'
     })
 
     return{

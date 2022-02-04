@@ -21,6 +21,7 @@
 <script>
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
+import {useRouter} from "vue-router";
 
 const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
@@ -56,6 +57,8 @@ export default {
       in_request: 'tradeInRequest'
     }), { rescueReward } = useActions(['rescueReward'])
 
+    const router = useRouter()
+
     function getImgByType(){
       return ({
         1: '/icons-cards/voucher.png',
@@ -69,7 +72,12 @@ export default {
         amount: props.point,
         id_premio: props.type.toString(),
         observation: 'sem observação'
-      }).then( () => notifySuccess())
+      }).then( () => {
+        notifySuccess()
+        router.push({
+          name: "my-points",
+        });
+      })
           .error( () => notifyError() )
     }
 

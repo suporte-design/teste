@@ -9,6 +9,11 @@ export const getTotalPointWidget = ({ reward_info }) => {
     return 0
 }
 
+
+export const hasPointToRescue = (state, {getTotalPointWidget}) => {
+    return getTotalPointWidget > 0
+}
+
 export const getConversionWidget = ({ reward_info }) => {
     if(reward_info && reward_info.money){
         return reward_info.money.money_convertion
