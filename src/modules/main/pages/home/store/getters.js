@@ -67,7 +67,7 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
     return {
         on_request: on_request,
         title: 'dashboard.order_quantity',
-        link: 'sales',
+        link: '/sales',
         value: value,
         series: series,
         details: details,
