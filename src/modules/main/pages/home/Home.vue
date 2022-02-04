@@ -11,7 +11,6 @@
     @picked="picked"
   />
   <widgets-container class="q-mt-lg default-card-border" />
-  <paymentLabel />
   <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
     <div class="col-8">
       <router-link :to="{ name: 'me.store' }">
@@ -51,7 +50,6 @@ import Products from "@/modules/main/pages/home/components/products";
 import Graph from "@/modules/main/pages/home/components/graph";
 import ShareNow from "@/modules/main/pages/home/components/shareNow";
 import ShowUp from "@/modules/main/pages/home/components/showUp";
-import PaymentLabel from "@/modules/main/pages/home/components/paymentLabel";
 import moment from "moment";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import DateRangePicker from "@/modules/main/components/dateRangePicker";
@@ -73,7 +71,6 @@ export default {
     MyStore,
     WidgetsContainer,
     DashTitle,
-    PaymentLabel,
   },
   setup() {
     const initial_date = {
