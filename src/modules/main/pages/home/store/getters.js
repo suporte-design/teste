@@ -4,15 +4,15 @@
 
 const MAP_SERIES = (series) => {
 
-    if(series.length === 0){
+    if (series.length === 0) {
         series.push(0)
     }
 
-    if(series.length === 1){
+    if (series.length === 1) {
         series.push(0)
     }
 
-    return series.map((v, i) => ({x: i, y: parseFloat(v)}))
+    return series.map((v, i) => ({ x: i, y: parseFloat(v) }))
 }
 
 export const getVoucher = ({ voucher }) => {
@@ -51,10 +51,10 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
         series = MAP_SERIES([]),
         feeling = 'Z'
 
-    if(order_totals){
+    if (order_totals) {
         let past = order_totals.range.past.data[0].quantity,
             current = order_totals.range.current.data[0].quantity,
-            percent = ((current - past) / (current||1)) * 100
+            percent = ((current - past) / (current || 1)) * 100
         details.current = current
         details.percent = percent
         details.past = past
@@ -67,6 +67,7 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
     return {
         on_request: on_request,
         title: 'dashboard.order_quantity',
+        link: 'sales',
         value: value,
         series: series,
         details: details,
@@ -88,10 +89,10 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
         series = MAP_SERIES([]),
         feeling = 'Z'
 
-    if(order_totals){
-        let past = parseFloat( order_totals.range.past.data[1].sum_order ),
-            current = parseFloat( order_totals.range.current.data[1].sum_order ),
-            percent = ((current - past) / (current||1)) * 100
+    if (order_totals) {
+        let past = parseFloat(order_totals.range.past.data[1].sum_order),
+            current = parseFloat(order_totals.range.current.data[1].sum_order),
+            percent = ((current - past) / (current || 1)) * 100
         details.current = current
         details.past = past
         details.percent = percent
@@ -104,6 +105,7 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
     return {
         on_request: on_request,
         title: 'dashboard.order_sum',
+        link: '/sales',
         value: value,
         series: series,
         details: details,
@@ -125,20 +127,21 @@ export const getTotalCommissionOpened = ({ commission_opened, on_request }) => {
         series = MAP_SERIES([]),
         feeling = 'Z'
 
-    if(commission_opened){
+    if (commission_opened) {
         let past = parseFloat(commission_opened),
             current = commission_opened,
-            percent = ((current - past) / (current||1)) * 100
+            percent = ((current - past) / (current || 1)) * 100
         details.current = current
         details.past = past
         details.percent = percent
-        feeling = commission_opened > 0 ? 'P':'Z'
+        feeling = commission_opened > 0 ? 'P' : 'Z'
         value = parseFloat(commission_opened)
     }
 
     return {
         on_request: on_request,
         title: 'dashboard.commission_opened',
+        link: '/commission',
         value: value,
         series: series,
         details: details,
@@ -160,10 +163,10 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
         series = MAP_SERIES([]),
         feeling = 'Z'
 
-    if(visitors_totals){
+    if (visitors_totals) {
         let past = visitors_totals.range.past.data[0].quantity,
             current = visitors_totals.range.current.data[0].quantity,
-            percent = ((current - past) / (current||1)) * 100
+            percent = ((current - past) / (current || 1)) * 100
         details.current = current
         details.percent = percent
         details.past = past
@@ -175,6 +178,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
     return {
         on_request: on_request,
         title: 'dashboard.visitors',
+        link: '',
         value: value,
         series: series,
         details: details,
@@ -199,10 +203,10 @@ export const getWidgets = (state, getters) => {
  */
 export const getVisitantsGraphData = ({ visitor_graph }) => {
 
-    if(visitor_graph){
-        let dt = visitor_graph.map( v => parseFloat(v.total) )
-        if((15-dt.length) >= 1){
-            while (15-dt.length >= 1){
+    if (visitor_graph) {
+        let dt = visitor_graph.map(v => parseFloat(v.total))
+        if ((15 - dt.length) >= 1) {
+            while (15 - dt.length >= 1) {
                 dt = [0, ...dt]
             }
         }
@@ -227,6 +231,6 @@ export const getSpread = ({ spread }) => spread
 export const hasSpread = ({ spread }) => {
 
 
-    return (Object.values(spread || {}).filter( (sp) => sp.value && sp.value.length )).length  > 0
+    return (Object.values(spread || {}).filter((sp) => sp.value && sp.value.length)).length > 0
 }
 

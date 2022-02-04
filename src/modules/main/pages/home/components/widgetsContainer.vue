@@ -14,6 +14,7 @@
         :feeling="v.feeling"
         :series="v.series"
         :title="$t(v.title)"
+        :link="v.link"
       />
     </div>
   </div>
