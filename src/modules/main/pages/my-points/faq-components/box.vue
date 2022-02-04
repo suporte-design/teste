@@ -1,7 +1,7 @@
 <template>
   <div class="column no-wrap items-center box">
     <div class="icon-header q-mt-lg default-rounded q-ma-sm">
-      <q-btn dense color="grey-5" round flat icon="score" size="1.7em">
+      <q-btn dense color="grey-5" round flat :icon="question.trigger_select.icon" size="1.7em">
         <q-badge color="blue" class="absolute-bottom-right" transparent>
           +{{ question.amount_points }}
         </q-badge>

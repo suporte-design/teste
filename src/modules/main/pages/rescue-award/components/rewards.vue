@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white default-rounded default-card-border">
+  <div class="bg-white default-rounded default-card-border" v-if="hasPointToRescue || in_request">
     <h6 class="q-pt-lg q-pl-lg text-grey-10 text-weight-light" v-html="$t('my_points.award.description')" />
     <div class="row justify-around q-ma-lg q-pt-lg q-pb-lg" v-if="in_request">
       <reward-skeleton v-for="skeleton in 3 " :key="skeleton" />
@@ -45,13 +45,15 @@ export default {
   components: {RewardSkeleton, Reward},
   setup(){
 
-    const {reward, in_request} = useGetters({
+    const {reward, in_request, hasPointToRescue} = useGetters({
       in_request: 'isInRequest',
       reward: 'getRewardInfo',
+      hasPointToRescue: 'hasPointToRescue',
     })
 
     return {
       reward,
+      hasPointToRescue,
       in_request,
       toMoneyLabel
     }

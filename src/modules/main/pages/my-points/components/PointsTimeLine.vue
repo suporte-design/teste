@@ -20,7 +20,7 @@
       <q-timeline-entry v-for="point in points"
                       :key="point.id"
         class="custom-entry"
-        :icon="point.e_type === 'reward' ? 'fas fa-gift': null"
+        :icon="point.e_type === 'reward' ? 'fas fa-gift': void 1"
         :color=" point.e_type === 'reward' ? 'green-5': 'pink-12' "
     >
       <template v-slot:subtitle >

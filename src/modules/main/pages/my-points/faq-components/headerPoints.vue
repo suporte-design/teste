@@ -9,6 +9,7 @@
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated
              color="dark"
+             :to="{ name: 'my-points.award' }"
              :label="$t('my_points.how_to_rescue')" />
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated

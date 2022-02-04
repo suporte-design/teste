@@ -4,7 +4,7 @@
        @click="openPointsExtract">
     <div class="row q-pa-lg justify-between content-center">
       <div class="c-icon">
-        <q-icon name="local_atm" />
+        <q-icon :name="category.icon" />
       </div>
       <div class="title self-center">
         {{ category.description }}

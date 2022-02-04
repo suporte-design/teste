@@ -1,3 +1,4 @@
+import {sum, filter, map} from 'lodash'
 /**
  Export all getters from state
  */
@@ -24,6 +25,13 @@ export const getPoints = ({ points }) => {
 export const getTotalPoints = ({ total_points }) => {
     return total_points || 0
 }
+
+
+export const getTotalCounted = ({ points }) => {
+    let filtered = filter(points, (point) => point.e_type === "point"  );
+    return sum(map( filtered, (p) => p.amount )) - sum(map( filtered, (p) => p.points_rescue ))
+}
+
 /**
  * @param points_in_request
  * @returns {*[]|*}
@@ -31,7 +39,6 @@ export const getTotalPoints = ({ total_points }) => {
 export const isPointerInRequest = ({ points_in_request }) => {
     return points_in_request || false
 }
-
 
 /**
  * @param faq_questions
