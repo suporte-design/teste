@@ -4,7 +4,7 @@ export default {
     voucher_title: 'Voucher',
     invite_title: 'Voce tem {value} convites',
     order_quantity: 'Pedidos',
-    commission_opened: 'Bonificações a receber',
+    commission_opened: 'Bonificações a receber (Acumulado)',
     share_now_title: 'Divulgue agora',
     order_sum: 'Total de vendas',
     products_title: 'Meus Produtos',
