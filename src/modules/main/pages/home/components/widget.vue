@@ -30,15 +30,21 @@
           class="title-widget text-ds-grey text-uppercase text-weight-medium"
         >
           {{ title }}
+          <q-btn
+            flat
+            round
+            icon="helper"
+            color="dark"
+            v-if="tooltip_message.length"
+          >
+            <q-tooltip class="bg-dark tooltip-dash" :offset="[10, 10]">
+              {{ $t("dashboard.tooltip_message") }}
+            </q-tooltip>
+          </q-btn>
         </div>
-        <div class="title-widget" v-if="link.length">
-          <a :href="link" class="more-info">{{ $t("dashboard.more_info") }}</a>
-        </div>
-        <q-btn flat round v-if="tooltip" icon="helper" color="dark">
-          <q-tooltip class="bg-dark" :offset="[10, 10]">
-            {{ tooltip }}
-          </q-tooltip>
-        </q-btn>
+      </div>
+      <div class="title-more-info" v-if="link.length">
+        <a :href="link" class="more-info">{{ $t("dashboard.more_info") }}</a>
       </div>
       <div class="widget-content q-mt-lg">
         <vue3-autocounter
@@ -113,6 +119,9 @@ export default {
       required: true,
       type: String,
     },
+    tooltip_message: {
+      type: String,
+    },
     tooltip: {
       type: String,
     },
@@ -160,14 +169,18 @@ export default {
   padding: 15px;
   .title-widget {
     font-size: 0.8em;
+    margin-bottom: 10px;
   }
   .text-counter-size {
     font-size: 20px;
     font-weight: 300;
     color: #2b343f;
   }
-  .more-info {
-    color: rgb(68, 68, 68);
+  .title-more-info {
+    .more-info {
+      font-size: 0.8em;
+      color: rgb(68, 68, 68);
+    }
   }
 }
 
@@ -184,12 +197,20 @@ export default {
       font-size: 10px;
       margin: 10px;
     }
-
     .widget-footer {
       display: flex;
       justify-content: center;
     }
-
+    .title-more-info {
+      .more-info {
+        font-size: 0.7em;
+        color: rgb(68, 68, 68);
+      }
+    }
+    .tooltip-dash {
+      margin: none;
+      padding: none;
+    }
     .widget-header {
       justify-content: center;
     }
