@@ -203,12 +203,6 @@ export default {
       display: flex;
       justify-content: center;
     }
-    .title-more-info {
-      .more-info {
-        font-size: 0.7em;
-        color: rgb(68, 68, 68);
-      }
-    }
     .tooltip-dash {
       margin: none;
       padding: none;
