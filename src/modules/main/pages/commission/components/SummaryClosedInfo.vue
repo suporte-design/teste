@@ -39,8 +39,7 @@
       </div>
       <div class="col-6 text-weight-bold">
         <div class="row no-wrap justify-end">
-          <span class="q-mr-xs">{{ $t('global.moneyTypeLabel') }}</span>
-          <span >{{ moment(closure.liquidated_at).format('dd/mm/YYYY') }}</span>
+          <span >{{ moment(closure.liquidated_at).format('DD/MM/YYYY') }}</span>
         </div>
       </div>
     </div>
@@ -50,7 +49,7 @@
       </div>
       <div class="col-6 text-weight-bold">
         <div class="row no-wrap justify-end">
-          <span >{{ moment(summary.end_date).format('DD/MM/YYYY') }}</span>
+          <span >{{ moment(closure.period.due_date).format('DD/MM/YYYY') }}</span>
         </div>
       </div>
     </div>

@@ -14,8 +14,8 @@
       <q-skeleton width="100%" height="40px" />
     </div>
   </div>
-  <div v-else-if="voucher" class="card-voucher q-pa-md bg-white text-ds-grey">
-    <div class="title">{{ $t("dashboard.voucher_title") }}</div>
+  <div v-if="voucher"  class="card-voucher q-pa-md bg-white text-ds-grey" >
+    <div v-if="!voucher" class="title" >{{ $t("dashboard.voucher_title") }}</div>
     <page-title
         :floating="false"
         :title-class="{'title-small': true}"

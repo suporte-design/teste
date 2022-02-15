@@ -1,19 +1,28 @@
 <template>
   <div class="row justify-center q-ma-lg">
     <search-bar
-        @updated="onSearchValueUpdated"
-        :expanded="true"
-        :disabled="in_request"
-        :placeholder="$t('products.search_product')" />
+      @updated="onSearchValueUpdated"
+      :expanded="true"
+      :disabled="in_request"
+      :placeholder="$t('products.search_product')"
+    />
+  </div>
+  <div class="row">
+    <span class="alert-label">{{ $t("products.alert_label") }}</span>
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>
-  <products v-if="! in_request" :products="products"/>
-  <card-info v-if="products.length === 0 && !in_request"
-             :title="$t('products.no_products_title')"
-             :subtitle="$t('products.no_products_subtitle')"
+  <products v-if="!in_request" :products="products" />
+  <card-info
+    v-if="products.length === 0 && !in_request"
+    :title="$t('products.no_products_title')"
+    :subtitle="$t('products.no_products_subtitle')"
   ></card-info>
   <div class="q-pa-lg flex flex-center">
-    <pagination :disabled="in_request" :resource="pagination" :repository="fetch"/>
+    <pagination
+      :disabled="in_request"
+      :resource="pagination"
+      :repository="fetch"
+    />
   </div>
 </template>
 <script>
@@ -21,51 +30,63 @@ import SearchBar from "@/modules/main/components/search-bar";
 import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
 import Products from "@/modules/main/pages/products/components/products";
 import CardInfo from "@/modules/main/pages/me-store/components/card-info";
-import {ref} from "vue";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+import { ref } from "vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Pagination from "@/modules/main/components/pagination";
-const { useGetters, useActions } = createNamespacedHelpers('products')
+const { useGetters, useActions } = createNamespacedHelpers("products");
 export default {
-  emits: ['noFavoriteProducts'],
-  components: {Pagination, CardInfo, Products, ProductsSkeleton, SearchBar},
-  setup(props, root){
-
+  emits: ["noFavoriteProducts"],
+  components: { Pagination, CardInfo, Products, ProductsSkeleton, SearchBar },
+  setup(props, root) {
     const { products, pagination } = useGetters({
-      products: 'getFavoritesProducts',
-      pagination: 'getFavoritesProductsPagination',
-    }), { fetchFavoriteProductsAction, setFavoriteFilterValue } =
-            useActions(['setFavoriteFilterValue', 'fetchFavoriteProductsAction']),
-        in_request = ref(true),
-        noTabChange = ref(false)
+        products: "getFavoritesProducts",
+        pagination: "getFavoritesProductsPagination",
+      }),
+      { fetchFavoriteProductsAction, setFavoriteFilterValue } = useActions([
+        "setFavoriteFilterValue",
+        "fetchFavoriteProductsAction",
+      ]),
+      in_request = ref(true),
+      noTabChange = ref(false);
 
-    function fetch( payload = {} ){
-      in_request.value = true
-      fetchFavoriteProductsAction( payload ).finally( () => {
-        in_request.value = false
-        if(products.value.length === 0 && noTabChange.value === false){
-          root.emit('noFavoriteProducts', null)
+    function fetch(payload = {}) {
+      in_request.value = true;
+      fetchFavoriteProductsAction(payload).finally(() => {
+        in_request.value = false;
+        if (products.value.length === 0 && noTabChange.value === false) {
+          root.emit("noFavoriteProducts", null);
         }
-      })
+      });
     }
 
-    function onSearchValueUpdated( value ){
-      noTabChange.value = true
-      setFavoriteFilterValue({ filter: value })
-      fetch()
+    function onSearchValueUpdated(value) {
+      noTabChange.value = true;
+      setFavoriteFilterValue({ filter: value });
+      fetch();
     }
 
-    fetch()
+    fetch();
 
     return {
       in_request,
       products,
       pagination,
       fetch,
-      onSearchValueUpdated
-    }
-  }
-}
+      onSearchValueUpdated,
+    };
+  },
+};
 </script>
 <style lang="scss" scoped>
-
+.alert-label {
+  font-size: 0.9em;
+  font-weight: bolder;
+  padding: 0 5em;
+  color: rgb(80, 80, 80);
+}
+.mobile {
+  .alert-label {
+    padding: 0;
+  }
+}
 </style>

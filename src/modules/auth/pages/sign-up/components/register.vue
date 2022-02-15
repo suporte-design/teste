@@ -3,15 +3,24 @@
     <confirm-dialog :content="layout.warning_message" />
     <div class="text-center">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
-      <q-item-label class="q-mb-md subtitle text-grey-9">{{ layout.subtitle }}</q-item-label>
+      <q-item-label class="q-mb-md subtitle text-grey-9">{{
+        layout.subtitle
+      }}</q-item-label>
     </div>
     <social-sign-up />
-    <form-step-one v-if="stepper===1"
-                   :type-person="person_types"
-                   @changedPersonType="changedPersonType"
-                   @finished="onStepOneFinished" />
-    <form-step-two v-if="stepper===2" :type-person="typePerson" :slug-ready-only="slug_readonly" @finished="onStepTwoFinished" />
-    <footer-content v-if="docContent" :doc-content="docContent"  />
+    <form-step-one
+      v-if="stepper === 1"
+      :type-person="person_types"
+      @changedPersonType="changedPersonType"
+      @finished="onStepOneFinished"
+    />
+    <form-step-two
+      v-if="stepper === 2"
+      :type-person="typePerson"
+      :slug-ready-only="slug_readonly"
+      @finished="onStepTwoFinished"
+    />
+    <footer-content v-if="docContent" :doc-content="docContent" />
   </q-intersection>
 </template>
 <script>
@@ -19,56 +28,66 @@ import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import ConfirmDialog from "@/modules/auth/pages/sign-up/components/confirmDialog";
 import FooterContent from "@/modules/auth/pages/sign-up/components/footerContent";
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
-import {ref, nextTick} from "vue";
+import { ref, nextTick } from "vue";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {useRoute} from "vue-router";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useRoute } from "vue-router";
 
-const partnerNamespace = createNamespacedHelpers('partner')
-const { useActions, useGetters } = createNamespacedHelpers('auth')
+const partnerNamespace = createNamespacedHelpers("partner");
+const { useActions, useGetters } = createNamespacedHelpers("auth");
 
 export default {
-  components: {FormStepTwo, FormStepOne, FooterContent, ConfirmDialog, SocialSignUp},
-  emits: ['submitted'],
+  components: {
+    FormStepTwo,
+    FormStepOne,
+    FooterContent,
+    ConfirmDialog,
+    SocialSignUp,
+  },
+  emits: ["submitted"],
   props: {
     layout: {
       require: true,
-      type: Object
+      type: Object,
     },
     typePerson: {
       require: true,
-      type: Array
-    }
+      type: Array,
+    },
   },
-  setup(props, root){
-
-    const stepper = ref(1)
-    const docContent = ref(null)
+  setup(props, root) {
+    const stepper = ref(1);
+    const docContent = ref(null);
     const { slugPartner } = partnerNamespace.useGetters({
-      slugPartner:'getPartnerSlug'
-    }), { slug_readonly, person_types } = useGetters({
-      slug_readonly: 'getSlugIsReadyOnly',
-      person_types: 'getRegisterPersonType',
-    })
-    const route = useRoute()
+        slugPartner: "getPartnerSlug",
+      }),
+      { slug_readonly, person_types } = useGetters({
+        slug_readonly: "getSlugIsReadyOnly",
+        person_types: "getRegisterPersonType",
+      });
+    const route = useRoute();
 
-    const { fetchTerms } = useActions(['fetchTerms'])
+    const { fetchTerms } = useActions(["fetchTerms"]);
 
-    let formData = {}
+    let formData = {};
 
-    function submit(){
+    function submit() {
+      let socialNetworks =
+        formData.instagram && formData.instagram.length > 0
+          ? {
+              social_networks: [
+                {
+                  network: "instagram",
+                  content: formData.instagram,
+                },
+              ],
+            }
+          : {};
 
-      let socialNetworks = formData.instagram && formData.instagram.length > 0 ? {
-            social_networks: [{
-              network: 'instagram',
-              content: formData.instagram
-            }]
-          }: {}
-
-      root.emit('submitted', {
+      root.emit("submitted", {
         slug_parent: slugPartner.value,
         slug: formData.store_name,
-        approved : 0,
+        approved: 0,
         email: formData.email,
         fone: formData.phone,
         facebook_id: formData.facebook_id,
@@ -76,45 +95,46 @@ export default {
         password: formData.password,
         pf_pj: formData.type_person,
         nome: formData.complete_name,
-        ...(formData.type_as ? {partner_type: formData.type_as}:{}),
-        ...(formData.type_person === 'pf' ? {
-          pf_cpf: formData.document_cpf
-        }:{
-          pj_fantasia: formData.fantasy_name,
-          pj_cnpj: formData.document_pj
-        }),
+        ...(formData.type_as ? { partner_type: formData.type_as } : {}),
+        ...(formData.type_person === "pf"
+          ? {
+              pf_cpf: formData.document_cpf,
+            }
+          : {
+              pj_fantasia: formData.fantasy_name,
+              pj_cnpj: formData.document_pj,
+            }),
         ...(route.query.indicated_by
-            ?{slug_indicated_by:route.query.indicated_by}
-            :{}
-        )
-      })
+          ? { slug_indicated_by: route.query.indicated_by }
+          : {}),
+      });
     }
 
-    function onStepOneFinished(values){
-      formData = Object.assign(formData, values)
-      stepper.value = 2
+    function onStepOneFinished(values) {
+      formData = Object.assign(formData, values);
+      stepper.value = 2;
     }
 
-    function onStepTwoFinished(values){
-      formData = Object.assign(formData, values)
-      submit()
+    function onStepTwoFinished(values) {
+      formData = Object.assign(formData, values);
+      submit();
     }
 
-    function changedPersonType( type ){
-      docContent.value = null
-      nextTick( () => {
-        fetchTerms({type}).then( ({data}) => {
+    function changedPersonType(type) {
+      docContent.value = null;
+      nextTick(() => {
+        fetchTerms({ type }).then(({ data }) => {
           docContent.value = {
-            content:  data.length ? data[0].doc:[],
-            type: type
-          }
-        })
-      })
+            content: data.length ? data[0].doc : [],
+            type: type,
+          };
+        });
+      });
     }
 
-    changedPersonType('pf')
+    changedPersonType("pf");
 
-    return{
+    return {
       person_types,
       slug_readonly,
       stepper,
@@ -122,27 +142,26 @@ export default {
       changedPersonType,
       onStepOneFinished,
       onStepTwoFinished,
-    }
-  }
-}
+    };
+  },
+};
 </script>
 <style lang="scss">
-.title{
+.title {
   font-size: 25px;
   font-weight: 500;
 }
-.subtitle{
-  font-size: 1.3em;
+.subtitle {
+  font-size: 1em;
   font-weight: 400;
 }
 
-.mobile{
-  .title{
+.mobile {
+  .title {
     font-size: 1.2em;
   }
-  .subtitle{
+  .subtitle {
     font-size: 1em;
   }
 }
-
 </style>

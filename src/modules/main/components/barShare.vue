@@ -90,7 +90,7 @@
         v-ripple.center:purple
         class="width-fit-content-flex"
         :style="{color: color}">
-      <i class="fas fa-link"></i>
+      <i class="fas fa-copy"></i>
     </button>
   </div>
 </template>
