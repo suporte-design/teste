@@ -16,7 +16,7 @@ export const hasPointToRescue = (state, {getTotalPointWidget}) => {
 
 export const getConversionWidget = ({ reward_info }) => {
     if(reward_info && reward_info.money){
-        return reward_info.money.money_convertion
+        return reward_info.money.money_conversion
     }
 
     return 0
@@ -38,4 +38,10 @@ export const tradeInRequest = ({ trade_on_request }) => {
 
 export const getRewardInfo = ({ reward_info }) => {
     return reward_info
+}
+export const getRewardClosed = ({ rewards_closed }) => {
+    return rewards_closed || []
+}
+export const getRewardOpened = ({ rewards_opened }) => {
+    return rewards_opened || []
 }

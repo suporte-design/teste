@@ -18,4 +18,18 @@ export default {
      */
     rescueReward:  () => ({ method: "POST", url: 'api/v1/rewards/trade-points', baseURL: baseUrlReward }),
 
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    rewardsClosed:  () => ({ method: "GET", url: 'api/v1/rewards/closed', baseURL: baseUrlReward }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    rewardsOpened:  () => ({ method: "GET", url: 'api/v1/rewards/opened', baseURL: baseUrlReward }),
+
 }

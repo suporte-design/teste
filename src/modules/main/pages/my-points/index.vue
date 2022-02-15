@@ -5,6 +5,11 @@
   <div v-show="!show_points">
     <page-title-secondary :title="$t('my_points.title')"  />
     <card-header @clicked="pointHistoryAction" />
+    <q-item :to="{name: 'my-points.awards.closed' }">
+      <q-item-label class="text-blue-11">
+        Ver Meus Prêmios
+      </q-item-label>
+    </q-item>
     <categories @clicked="pointHistoryAction" />
   </div>
 </template>

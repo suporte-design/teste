@@ -10,6 +10,25 @@ import * as types from './mutation-types'
 export const setRewardInfo = ({ commit }, payload) => {
     commit(types.SET_REWARD_INFO, payload)
 }
+/**
+ * set reward closed action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setClosedRewards = ({ commit }, payload) => {
+    commit(types.SET_CLOSED_REWARDS, payload)
+}
+
+/**
+ * set reward opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setOpenedRewards = ({ commit }, payload) => {
+    commit(types.SET_OPENED_REWARDS, payload)
+}
 
 /**
  * set reward action on request
@@ -39,11 +58,44 @@ export const setTradeInRequest = ({ commit }, in_request) => {
 export const fetchReward = ({ dispatch }) => {
     return new Promise( (resolve, reject) => {
         dispatch('setInRequest', true)
-        services.rescue_award.getRewardInfo().then( (resources) => {
+        services.rescue_award.getRewardInfo().then( async (resources) => {
             dispatch('setRewardInfo', resources)
+            await dispatch('fetchRewardsOpened')
             resolve()
         }).catch( (error) => reject(error) )
             .finally( () => dispatch('setInRequest', false) )
+    })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchRewardsClosed = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        dispatch('setInRequest', true)
+        services.rescue_award.rewardsClosed().then( (resources) => {
+            dispatch('setClosedRewards', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setInRequest', false) )
+    })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchRewardsOpened = ({ dispatch }) => {
+    return new Promise( (resolve, reject) => {
+        services.rescue_award.rewardsOpened().then( (resources) => {
+            dispatch('setOpenedRewards', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
     })
 }
 

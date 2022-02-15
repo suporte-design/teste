@@ -3,15 +3,15 @@
     <template v-if="message.read_at===null" v-slot:left>
       <q-icon name="done" />
     </template>
-    <q-item :class="itemClass + ` ${!!(message.read_at) ? 'notify-ready':''}`" @click="setItemAsReady" clickable>
+    <q-item :to="routeName() || void 1" :class="itemClass + ` ${!!(message.read_at) ? 'notify-ready':''}`" @click="setItemAsReady" clickable>
       <q-item-section v-if="showIcon" avatar>
         <q-icon v-if="message.read_at" name="checked" class="block"></q-icon>
         <q-icon v-else name="radio_button_unchecked" class="block"></q-icon>
       </q-item-section>
       <q-item-section class="full-width">
         <q-item-label class="text-cs-title">{{ message.notify_title }}</q-item-label>
-        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle text-justify" v-html="message.content"></q-item-label>
-        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle" v-html="message.content"></q-item-label>
+        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle text-justify" v-html="getContentFormatted()"></q-item-label>
+        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle" v-html="getContentFormatted()"></q-item-label>
         <q-item-section class="q-ml-auto text-cs-subtitle" side>{{ dateFormatted }}</q-item-section>
       </q-item-section>
     </q-item>
@@ -57,6 +57,8 @@ export default {
         .finally( () => {
           if(action) action()
         })
+
+
     }
 
     let startTime = moment(props.message.start_date)
@@ -64,11 +66,36 @@ export default {
         ?  startTime.calendar()
         : startTime.format('LL')
 
+    const content = JSON.parse(props.message.content) || props.message.content;
+
+    function getContentFormatted(){
+      if(typeof content === 'object'){
+        if(content &&
+            Object.prototype.hasOwnProperty.call(content, 'body' )){
+          return content.body
+        } else return null
+      } else {
+        return content
+      }
+    }
+
+    function routeName(){
+      if(typeof content === 'object'){
+        if(content &&
+            Object.prototype.hasOwnProperty.call(content, 'route_name' )){
+          return {name: content.route_name}
+        }
+      }
+      return null
+    }
+
     return {
       onLeft ({ reset }) {
         setItemAsReady(reset)
       },
       setItemAsReady,
+      getContentFormatted,
+      routeName,
       dateFormatted
     }
   }

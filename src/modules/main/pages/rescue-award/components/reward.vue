@@ -1,5 +1,5 @@
 <template>
-  <div class="reward">
+  <div class="reward default-card-border default-rounded" :class="{disabled: canRescueValue() === false}">
     <div class="title" v-html="title" />
     <div class="icon-content text-center">
       <q-img width="5em" :src="getImgByType()" />
@@ -8,9 +8,15 @@
     <div class="descriptions">
       <p v-for="(description, key) in descriptions" :key="key" v-html="description" />
     </div>
+    <p
+       class="text-indigo-3 text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small">
+      {{ $t('my_points.award.min_rescue_value') }}
+      <span>{{min_value}}</span>
+    </p>
     <div class="footer text-center">
       <q-btn class="q-ma-sm default-rounded text-weight-regular"
              @click="select"
+             :disable="canRescueValue() === false"
              unelevated
              color="dark"
              :loading="in_request"
@@ -46,6 +52,10 @@ export default {
       type: String,
       required: true
     },
+    min_value: {
+      type: Number,
+      required: true
+    },
     descriptions: {
       type: Array,
       required: true
@@ -67,23 +77,31 @@ export default {
       })[props.type]
     }
 
+    function canRescueValue()
+    {
+      return props.point >= props.min_value
+    }
+
     function select(){
-      rescueReward({
-        amount: props.point,
-        id_premio: props.type.toString(),
-        observation: 'sem observação'
-      }).then( () => {
-        notifySuccess()
-        router.push({
-          name: "my-points",
-        });
-      })
-          .error( () => notifyError() )
+      if(canRescueValue()){
+        rescueReward({
+          amount: props.point,
+          id_premio: props.type.toString(),
+          observation: 'sem observação'
+        }).then( () => {
+          notifySuccess()
+          router.push({
+            name: "my-points",
+          });
+        })
+            .error( () => notifyError() )
+      }
     }
 
     return {
       getImgByType,
       select,
+      canRescueValue,
       in_request,
     }
   }
@@ -91,7 +109,11 @@ export default {
 </script>
 <style scoped lang="scss">
 .reward{
+  &.disabled{
+    opacity: .5;
+  }
   display: flex;
+  background: #f3f3f3;
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
@@ -110,6 +132,10 @@ export default {
   .descriptions{
     margin-top: 40px;
     margin-bottom: 40px;
+    p{
+      font-size: .9em;
+      color: black;
+    }
   }
 }
 </style>
