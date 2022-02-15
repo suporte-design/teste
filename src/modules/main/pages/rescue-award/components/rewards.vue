@@ -9,6 +9,7 @@
               :amount="reward.voucher.value"
               :point="reward.voucher.amount"
               :title="$t('my_points.award.voucher_title')"
+              :min_value="reward.voucher.min_rescue_value"
               :receiver="
               toMoneyLabel(reward.voucher.amount) + ' + ' +
               reward.voucher.voucher_conversion + '% = ' +
@@ -19,6 +20,7 @@
       <reward v-if="reward.gift"
               :point="reward.voucher.amount"
               :amount="reward.gift.value"
+              :min_value="reward.gift.min_rescue_value"
               :title="$t('my_points.award.gift_card_title')"
               :receiver="toMoneyLabel(reward.gift.value)"
               :type="reward.gift.type"
@@ -27,6 +29,7 @@
       <reward v-if="reward.money"
               :point="reward.voucher.amount"
               :amount="reward.money.value"
+              :min_value="reward.money.min_rescue_value"
               :title="$t('my_points.award.money_title')"
               :receiver="toMoneyLabel(reward.money.value)"
               :type="reward.money.type"

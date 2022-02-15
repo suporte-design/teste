@@ -59,6 +59,14 @@ export default [
         },
       },
       {
+        path: 'my-points/awards/closed',
+        name: 'my-points.awards.closed',
+        component: () => import('./pages/rescue-award/closed'),
+        meta: {
+          visible: false,
+        },
+      },
+      {
         path: 'me/store',
         name: 'me.store',
         component: () => import('./pages/me-store'),

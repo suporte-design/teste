@@ -28,8 +28,10 @@ export const getTotalPoints = ({ total_points }) => {
 
 
 export const getTotalCounted = ({ points }) => {
-    let filtered = filter(points, (point) => point.e_type === "point"  );
-    return sum(map( filtered, (p) => p.amount )) - sum(map( filtered, (p) => p.points_rescue ))
+    let filtered = filter(points, (point) => point.e_type === "point"  ),
+        total = sum(map( filtered, (p) => p.amount )) - sum(map( filtered, (p) => p.points_rescue ))
+
+    return total || 0
 }
 
 /**

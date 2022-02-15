@@ -26,6 +26,9 @@ export default {
     enter: 'Entrar',
     register: 'Cadastrar',
     click_here: 'Clique Aqui',
+    code: 'Codigo',
+    points: 'Pontos',
+    description: 'Descrição',
     close: 'Fechar',
     decline: 'Recusar',
     working_late: 'Trabalhando até tarde',
@@ -36,6 +39,7 @@ export default {
     no_show_me_again: 'Não me mostre novamente',
     accept: 'Aceitar',
     copy_link: 'Copiar o link',
+    external_link: 'Link Externo',
     copy_link_description: 'Copiar link & Descrição',
     copied: {
         success: 'Copiado!',

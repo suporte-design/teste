@@ -1,49 +1,49 @@
 <template>
   <div class="card-header-wrapper">
-    <div class="card-header default-rounded q-mt-sm ">
-      <div class="column text-uppercase q-pa-sm justify-center content-center">
-        <p class="text-cs-title title-content desktop-only"><span> Total </span> de pontos</p>
-        <div @click="openPointsExtract" class="q-pa-sm cursor-pointer point-content relative-position">
-          <q-skeleton v-if="in_request"
-                      class="absolute-top"
-                      width="100%"
-                      height="100%"
-                      animation="blink"
-          />
-          <point-icon class="q-ma-sm" />
-          <points-counter  v-if="in_request" class="q-ml-lg" :value="0" />
-          <points-counter v-else class="q-ml-lg" :value="total" />
-        </div>
-      </div>
-    </div>
-    <div class="row  q-mt-lg" >
-      <q-btn class="q-mr-sm default-rounded text-weight-regular width-fit-content-flex"
+    <point-card
+        class="width-fit-content-flex"
+        label-mark="Total"
+        label="de pontos"
+        :value="points.currentPoints || 0"
+        @clicked="openPointsExtract"
+        :in_request="in_request" />
+    <point-card
+        class="width-fit-content-flex"
+        label-mark="Pontos"
+        label="a expirar"
+        :value="points.pointsTobeExpired || 0"
+        :in_request="in_request" />
+    <point-card
+        class="width-fit-content-flex"
+        label-mark="Pontos"
+        label="a serem lançados"
+        :value="points.pointsToBeReleased || 0"
+        :in_request="in_request" />
+    <div class="column self-center items-stretch" :class="{'no-wrap full-width': $q.platform.is.mobile}">
+      <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated
              color="dark"
-             size="1em"
              :to="{ name: 'my-points.award' }"
              :label="$t('my_points.how_to_rescue')" />
-      <q-btn class="width-fit-content-flex default-rounded text-weight-regular"
+      <q-btn class="q-ma-sm default-rounded text-weight-regular"
              unelevated
              color="dark"
-             size="1em"
              :to="{ name: 'my-points.how-get' }"
              :label="$t('my_points.how_to_earn')" />
     </div>
   </div>
 </template>
 <script>
-import PointsCounter from "./pointsCounter";
-import PointIcon from "../../../components/point-icon";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {ref} from "vue";
+import PointCard from "./PointCard";
 const {useGetters, useActions} = createNamespacedHelpers('my_points')
 export default {
-  components: {PointIcon, PointsCounter},
+  components: {PointCard},
   emits: [ 'clicked' ],
   setup(props, root){
-    const in_request = ref(true), {total} = useGetters({
-      total: 'getTotalPoints'
+    const in_request = ref(true), {points} = useGetters({
+      points: 'getTotalPoints'
     }), { fetchTotalPoints, fetchPoints } = useActions([
       'fetchTotalPoints',
       'fetchPoints',
@@ -58,7 +58,7 @@ export default {
 
     return {
       openPointsExtract,
-      total,
+      points,
       in_request
     }
   }
@@ -88,9 +88,8 @@ export default {
     align-items: stretch;
     justify-content: space-between;
     .card-header{
-      margin: 0;
+      margin-right:20px;
       width: 100%;
-      max-width: 300px;
       background: white;
       .text-cs-title{
         span{

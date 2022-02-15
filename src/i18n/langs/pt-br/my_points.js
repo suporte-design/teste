@@ -12,6 +12,9 @@ export default {
     point_reward: 'Resgate de pontos',
     points: 'Pontos',
     you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} pontos do seu saldo acumulado',
+    award_closed: {
+      title: "Meus prêmios resgatados"
+    },
     award: {
         title: 'Resgate de pontos',
         conversion_widget: '{conversion} pontos = R$ ',
@@ -20,6 +23,7 @@ export default {
         widget_bonus_title: 'Bonificação',
         voucher_title: 'Voucher',
         gift_card_title: 'Giftcard',
+        min_rescue_value: 'Valor minimo para retirar:',
         money_title: 'Dinheiro',
         description: 'Escolha uma opção de resgate abaixo'
     }
