@@ -35,14 +35,14 @@
             round
             icon="helper"
             color="dark"
-            v-if="tooltip_message.length"
+            v-if="tooltip_message"
             class="tooltip-dash"
           >
             <q-tooltip class="bg-dark" :offset="[10, 10]">
               {{ $t(tooltip_message) }}
             </q-tooltip>
           </q-btn>
-          <div class="title-more-info" v-if="link.length">
+          <div class="title-more-info" v-if="link">
             <a :href="link" class="text-capitalize text-ds-grey">{{
               $t("dashboard.more_info")
             }}</a>
@@ -181,7 +181,7 @@ export default {
     color: #2b343f;
   }
   .tooltip-dash {
-    margin: -10px 0px;
+    margin: -15px 0px;
     padding: -15px;
   }
 }
