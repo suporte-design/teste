@@ -24,7 +24,7 @@
         <rickshaw-chart color="#9e9e9e" :series="fakeSeries()" />
       </div>
     </div>
-    <div class="width-fit-content-flex" v-else>
+    <div class="width-fit-content-flex dash-widget" v-else>
       <div class="widget-header">
         <div
           class="title-widget text-ds-grey text-uppercase text-weight-medium"
@@ -36,15 +36,18 @@
             icon="helper"
             color="dark"
             v-if="tooltip_message.length"
+            class="tooltip-dash"
           >
-            <q-tooltip class="bg-dark tooltip-dash" :offset="[10, 10]">
-              {{ $t("dashboard.tooltip_message") }}
+            <q-tooltip class="bg-dark" :offset="[10, 10]">
+              {{ $t(tooltip_message) }}
             </q-tooltip>
           </q-btn>
+          <div class="title-more-info" v-if="link.length">
+            <a :href="link" class="text-capitalize text-ds-grey">{{
+              $t("dashboard.more_info")
+            }}</a>
+          </div>
         </div>
-      </div>
-      <div class="title-more-info" v-if="link.length">
-        <a :href="link" class="more-info">{{ $t("dashboard.more_info") }}</a>
       </div>
       <div class="widget-content q-mt-lg">
         <vue3-autocounter
@@ -166,21 +169,20 @@ export default {
 </script>
 <style lang="scss">
 .dash-widget {
-  padding: 15px;
+  padding: 10px;
   .title-widget {
     font-size: 0.8em;
-    margin-bottom: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
   }
   .text-counter-size {
     font-size: 20px;
     font-weight: 300;
     color: #2b343f;
   }
-  .title-more-info {
-    .more-info {
-      font-size: 0.8em;
-      color: rgb(68, 68, 68);
-    }
+  .tooltip-dash {
+    margin: -10px 0px;
+    padding: -15px;
   }
 }
 

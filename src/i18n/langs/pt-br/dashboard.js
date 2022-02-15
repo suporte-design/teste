@@ -15,5 +15,7 @@ export default {
     no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
     no_voucher_number: 'Sem cupom',
     more_info: '(Ver detalhes)',
-    tooltip_message: "Valor total de bonificações a receber (todos os períodos)."
+    tooltip_message: {
+        bonification: "Valor total de bonificações a receber (todos os períodos).",
+    }
 }

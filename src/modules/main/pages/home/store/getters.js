@@ -144,7 +144,7 @@ export const getTotalCommissionOpened = ({ commission_opened, on_request }) => {
         on_request: on_request,
         title: 'dashboard.commission_opened',
         link: '/commission',
-        tooltip_message: 'dashboard.tooltip_message',
+        tooltip_message: 'dashboard.tooltip_message.bonification',
         value: value,
         series: series,
         details: details,
