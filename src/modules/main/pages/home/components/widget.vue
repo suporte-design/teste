@@ -29,19 +29,25 @@
         <div
           class="title-widget text-ds-grey text-uppercase text-weight-medium"
         >
-          {{ title }}
-          <q-btn
-            flat
-            round
-            icon="helper"
-            color="dark"
-            v-if="tooltip_message"
-            class="tooltip-dash"
-          >
-            <q-tooltip class="bg-dark" :offset="[10, 10]">
-              {{ $t(tooltip_message) }}
-            </q-tooltip>
-          </q-btn>
+          <div class="row">
+            <div class="col">
+              {{ title }}
+            </div>
+            <div class="col">
+              <q-btn
+                flat
+                round
+                icon="helper"
+                color="dark"
+                v-if="tooltip_message"
+                class="tooltip-dash q-ml-lg"
+              >
+                <q-tooltip class="bg-dark" :offset="[10, 10]">
+                  {{ $t(tooltip_message) }}
+                </q-tooltip>
+              </q-btn>
+            </div>
+          </div>
           <div class="title-more-info" v-if="link">
             <a :href="link" class="text-capitalize text-ds-grey">{{
               $t("dashboard.more_info")
