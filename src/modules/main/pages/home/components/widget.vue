@@ -190,6 +190,13 @@ export default {
     margin: -15px 0px;
     padding: 5px;
   }
+  .widget-header {
+    .q-btn {
+      .q-icon {
+        justify-content: unset !important;
+      }
+    }
+  }
 }
 
 .mobile {
@@ -217,9 +224,6 @@ export default {
     .tooltip-dash {
       margin: none;
       padding: none;
-    }
-    .widget-header {
-      justify-content: center;
     }
   }
 }
