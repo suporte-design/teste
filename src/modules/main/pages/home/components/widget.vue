@@ -182,7 +182,7 @@ export default {
   }
   .tooltip-dash {
     margin: -15px 0px;
-    padding: -15px;
+    padding: 5px;
   }
 }
 
@@ -191,6 +191,11 @@ export default {
     padding: 10px;
     .widget-content {
       text-align: center;
+    }
+    .title-widget {
+      font-size: 0.6em;
+      margin-top: 5px;
+      margin-bottom: 5px;
     }
     .text-counter-size {
       font-size: 14px;
