@@ -24,21 +24,30 @@
         <rickshaw-chart color="#9e9e9e" :series="fakeSeries()" />
       </div>
     </div>
-    <div class="width-fit-content-flex" v-else>
+    <div class="width-fit-content-flex dash-widget" v-else>
       <div class="widget-header">
         <div
           class="title-widget text-ds-grey text-uppercase text-weight-medium"
         >
           {{ title }}
+          <q-btn
+            flat
+            round
+            icon="helper"
+            color="dark"
+            v-if="tooltip_message"
+            class="tooltip-dash"
+          >
+            <q-tooltip class="bg-dark" :offset="[10, 10]">
+              {{ $t(tooltip_message) }}
+            </q-tooltip>
+          </q-btn>
+          <div class="title-more-info" v-if="link">
+            <a :href="link" class="text-capitalize text-ds-grey">{{
+              $t("dashboard.more_info")
+            }}</a>
+          </div>
         </div>
-        <div class="title-widget" v-if="link.length">
-          <a :href="link" class="more-info">{{ $t("dashboard.more_info") }}</a>
-        </div>
-        <q-btn flat round v-if="tooltip" icon="helper" color="dark">
-          <q-tooltip class="bg-dark" :offset="[10, 10]">
-            {{ tooltip }}
-          </q-tooltip>
-        </q-btn>
       </div>
       <div class="widget-content q-mt-lg">
         <vue3-autocounter
@@ -113,6 +122,9 @@ export default {
       required: true,
       type: String,
     },
+    tooltip_message: {
+      type: String,
+    },
     tooltip: {
       type: String,
     },
@@ -157,17 +169,20 @@ export default {
 </script>
 <style lang="scss">
 .dash-widget {
-  padding: 15px;
+  padding: 10px;
   .title-widget {
     font-size: 0.8em;
+    margin-top: 5px;
+    margin-bottom: 5px;
   }
   .text-counter-size {
     font-size: 20px;
     font-weight: 300;
     color: #2b343f;
   }
-  .more-info {
-    color: rgb(68, 68, 68);
+  .tooltip-dash {
+    margin: -15px 0px;
+    padding: -15px;
   }
 }
 
@@ -184,12 +199,14 @@ export default {
       font-size: 10px;
       margin: 10px;
     }
-
     .widget-footer {
       display: flex;
       justify-content: center;
     }
-
+    .tooltip-dash {
+      margin: none;
+      padding: none;
+    }
     .widget-header {
       justify-content: center;
     }
