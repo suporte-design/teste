@@ -42,7 +42,7 @@
                 v-if="tooltip_message"
                 class="tooltip-dash"
               >
-                <q-tooltip class="bg-dark" :offset="[10, 10]">
+                <q-tooltip class="bg-dark tooltip-p">
                   {{ $t(tooltip_message) }}
                 </q-tooltip>
               </q-btn>
@@ -187,8 +187,14 @@ export default {
     color: #2b343f;
   }
   .tooltip-dash {
-    margin: -15px 0px;
-    padding: 5px;
+    margin: -1em 0.1em;
+  }
+  .widget-header {
+    .q-btn {
+      .q-icon {
+        justify-content: unset !important;
+      }
+    }
   }
 }
 
@@ -217,9 +223,6 @@ export default {
     .tooltip-dash {
       margin: none;
       padding: none;
-    }
-    .widget-header {
-      justify-content: center;
     }
   }
 }
