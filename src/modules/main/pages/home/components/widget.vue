@@ -40,7 +40,7 @@
                 icon="helper"
                 color="dark"
                 v-if="tooltip_message"
-                class="tooltip-dash q-ml-lg"
+                class="tooltip-dash"
               >
                 <q-tooltip class="bg-dark" :offset="[10, 10]">
                   {{ $t(tooltip_message) }}
