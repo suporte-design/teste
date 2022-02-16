@@ -42,7 +42,7 @@
                 v-if="tooltip_message"
                 class="tooltip-dash"
               >
-                <q-tooltip class="bg-dark tooltip-p">
+                <q-tooltip class="bg-dark" :offset="[10, 10]">
                   {{ $t(tooltip_message) }}
                 </q-tooltip>
               </q-btn>
@@ -187,7 +187,8 @@ export default {
     color: #2b343f;
   }
   .tooltip-dash {
-    margin: -1em 0.1em;
+    margin: -15px 0px;
+    padding: 5px;
   }
   .widget-header {
     .q-btn {
