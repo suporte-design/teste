@@ -30,11 +30,7 @@
   import { get } from 'lodash'
   import moment from 'moment'
   import { toMoneyLabel } from '@/shared/helpers/numbersManipulation'
-  import Awards from "./awards";
   export default {
-    components:{
-      Awards
-    },
     props: {
       reward: {
         type: Object,

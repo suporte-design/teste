@@ -21,7 +21,7 @@
     "lodash": "^4.17.21",
     "moment": "^2.29.1",
     "particles.vue3": "^1.13.4",
-    "quasar": "^2.0.0",
+    "quasar": "^2.5.5",
     "rickshaw": "^1.7.1",
     "string-mask": "^0.3.0",
     "tsparticles": "^1.30.4",

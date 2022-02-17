@@ -1,5 +1,4 @@
 import * as types from './mutation-types'
-import {SET_CLOSED_REWARD, SET_CLOSED_REWARDS, SET_OPENED_REWARDS} from "./mutation-types";
 
 /**
  * Export all mutations
