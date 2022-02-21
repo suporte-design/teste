@@ -2,7 +2,11 @@
   <div class="dash-widget full-height full-width">
     <div class="width-fit-content-flex" v-if="skeleton">
       <div class="widget-header row">
-        <div class="title-widget text-ds-grey text-uppercase text-weight-medium">{{ title }}</div>
+        <div
+          class="title-widget text-ds-grey text-uppercase text-weight-medium"
+        >
+          {{ title }}
+        </div>
         <q-btn flat round v-if="tooltip" icon="helper" color="dark">
           <q-tooltip class="bg-dark" :offset="[10, 10]">
             {{ tooltip }}
@@ -15,45 +19,72 @@
       <div class="widget-footer items-center row justify-between">
         <div class="text-small-info text-grey">
           <q-icon name="expand_less" />
-          {{ type ===  'money' ? toMoneyLabel(0):0 }} ( {{ 0 }}% )
+          {{ type === "money" ? toMoneyLabel(0) : 0 }} ( {{ 0 }}% )
         </div>
         <rickshaw-chart color="#9e9e9e" :series="fakeSeries()" />
       </div>
     </div>
-    <div class="width-fit-content-flex" v-else>
-      <div class="widget-header row">
-        <div class="title-widget text-ds-grey text-uppercase text-weight-medium">{{ title }}</div>
-        <q-btn flat round v-if="tooltip" icon="helper" color="dark">
-          <q-tooltip class="bg-dark" :offset="[10, 10]">
-            {{ tooltip }}
-          </q-tooltip>
-        </q-btn>
+    <div class="width-fit-content-flex dash-widget" v-else>
+      <div class="widget-header">
+        <div
+          class="title-widget text-ds-grey text-uppercase text-weight-medium"
+        >
+          <div class="row">
+            <div class="col">
+              {{ title }}
+            </div>
+            <div class="col">
+              <q-btn
+                flat
+                round
+                icon="helper"
+                color="dark"
+                v-if="tooltip_message"
+                class="tooltip-dash"
+              >
+                <q-tooltip class="bg-dark" :offset="[10, 10]">
+                  {{ $t(tooltip_message) }}
+                </q-tooltip>
+              </q-btn>
+            </div>
+          </div>
+          <div class="title-more-info" v-if="link">
+            <a :href="link" class="text-capitalize text-ds-grey">{{
+              $t("dashboard.more_info")
+            }}</a>
+          </div>
+        </div>
       </div>
       <div class="widget-content q-mt-lg">
-        <vue3-autocounter v-if="type==='money'"
-                          class="text-counter-size"
-                          ref='counter'
-                          :startAmount='0'
-                          :endAmount='value'
-                          :duration='1'
-                          :prefix='$t("global.moneyTypeLabel") +" "'
-                          separator='.'
-                          decimalSeparator=','
-                          :decimals='2'
-                          :autoinit='true'/>
-        <vue3-autocounter v-if="type==='number'"
-                          class="text-counter-size"
-                          ref='counter'
-                          :startAmount='0'
-                          :endAmount='value'
-                          :duration='1'
-                          separator='.'
-                          :autoinit='true'/>
+        <vue3-autocounter
+          v-if="type === 'money'"
+          class="text-counter-size"
+          ref="counter"
+          :startAmount="0"
+          :endAmount="value"
+          :duration="1"
+          :prefix="$t('global.moneyTypeLabel') + ' '"
+          separator="."
+          decimalSeparator=","
+          :decimals="2"
+          :autoinit="true"
+        />
+        <vue3-autocounter
+          v-if="type === 'number'"
+          class="text-counter-size"
+          ref="counter"
+          :startAmount="0"
+          :endAmount="value"
+          :duration="1"
+          separator="."
+          :autoinit="true"
+        />
       </div>
       <div class="widget-footer items-center row justify-between">
-        <div class="text-small-info" :style="{color: colorFeeling[feeling]}">
+        <div class="text-small-info" :style="{ color: colorFeeling[feeling] }">
           <q-icon name="expand_less" />
-          {{ type ===  'money' ? toMoneyLabel(details.past):details.past }} ( {{ toPercent(details.percent) }}% )
+          {{ type === "money" ? toMoneyLabel(details.past) : details.past }} (
+          {{ toPercent(details.percent) }}% )
         </div>
         <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
       </div>
@@ -61,113 +92,139 @@
   </div>
 </template>
 <script>
-import Vue3autocounter from 'vue3-autocounter';
+import Vue3autocounter from "vue3-autocounter";
 import RickshawChart from "@/modules/main/pages/home/components/rickshawChart";
-import {toMoneyLabel} from "@/shared/helpers/numbersManipulation";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
 export default {
   components: {
     RickshawChart,
-    'vue3-autocounter': Vue3autocounter
+    "vue3-autocounter": Vue3autocounter,
   },
   props: {
     skeleton: {
       type: Boolean,
-      default: false
+      default: false,
     },
     type: {
       type: String,
-      default: 'number'
+      default: "number",
     },
     feeling: {
       type: String,
-      default: 'Z'
+      default: "Z",
     },
     value: {
-      type: Number
+      type: Number,
     },
     details: {
       type: Object,
     },
     title: {
       required: true,
-      type: String
+      type: String,
     },
-    tooltip:{
-      type: String
+    link: {
+      required: true,
+      type: String,
+    },
+    tooltip_message: {
+      type: String,
+    },
+    tooltip: {
+      type: String,
     },
     series: {
-      type: Array
-    }
+      type: Array,
+    },
   },
 
-  setup(){
-    return{
-      fakeSeries(){
-        let series = []
-        while(series.length < 5){
-          series.push({x: series.length, y: Math.floor(Math.random() * 10) + 1 })
+  setup() {
+    return {
+      fakeSeries() {
+        let series = [];
+        while (series.length < 5) {
+          series.push({
+            x: series.length,
+            y: Math.floor(Math.random() * 10) + 1,
+          });
         }
 
-        return series
+        return series;
       },
       toMoneyLabel,
-      toPercent(v){
-        let value = parseFloat(parseFloat(v).toFixed(2))
+      toPercent(v) {
+        let value = parseFloat(parseFloat(v).toFixed(2));
 
-        if(value > 100){
-          return `+100`
-        } else if(value < -100){
-          return `-100+ `
+        if (value > 100) {
+          return `+100`;
+        } else if (value < -100) {
+          return `-100+ `;
         } else {
-          return value
+          return value;
         }
       },
       colorFeeling: {
-        P: '#06d15c',
-        N: '#C10015',
-        Z: '#8ebce4'
-      }
-    }
-  }
-}
+        P: "#06d15c",
+        N: "#C10015",
+        Z: "#8ebce4",
+      },
+    };
+  },
+};
 </script>
 <style lang="scss">
-.dash-widget{
-  padding: 15px;
-  .title-widget{
-    font-size: .8em;
+.dash-widget {
+  padding: 10px;
+  .title-widget {
+    font-size: 0.8em;
+    margin-top: 5px;
+    margin-bottom: 5px;
   }
-  .text-counter-size{
+  .text-counter-size {
     font-size: 20px;
     font-weight: 300;
     color: #2b343f;
   }
+  .tooltip-dash {
+    margin: -15px 0px;
+    padding: 5px;
+  }
+  .widget-header {
+    .q-btn {
+      .q-icon {
+        justify-content: unset !important;
+      }
+    }
+  }
 }
 
-.mobile{
-  .dash-widget{
+.mobile {
+  .dash-widget {
     padding: 10px;
-    .widget-content{
+    .widget-content {
       text-align: center;
     }
-    .text-counter-size{
+    .title-widget {
+      font-size: 0.6em;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+    .text-counter-size {
       font-size: 14px;
     }
-    .text-small-info{
+    .text-small-info {
       font-size: 10px;
       margin: 10px;
     }
-
-    .widget-footer{
+    .widget-footer {
       display: flex;
       justify-content: center;
     }
-
-    .widget-header{
-      justify-content: center;
+    .tooltip-dash {
+      margin: none;
+      padding: none;
     }
   }
-
 }
 </style>
