@@ -73,7 +73,7 @@ export default {
 
         Refpassword: 'Senha',
         passwordConfirmation: "Confirmação",
-        code: "Codigo",
+        code: "Código",
         password: 'Senha',
         currentPassword: 'Senha atual',
         newPassword: 'Nova Senha',
@@ -83,4 +83,4 @@ export default {
         email: "seuemail{'@'}email.com",
         passwordConfirmation: "Confirme a senha",
     }
-}
+}   
