@@ -18,7 +18,8 @@ export function buildInitialValues( presets, formSchema, data ){
             result[field] = data[ presets[field] ]
             if(formSchema[field].type === 'select'){
                 formSchema[field].options.forEach( (op) => {
-                    if(op.value.toString() === result[field]){
+                    let v = typeof op === 'string' ? op:op.value.toString()
+                    if(v === result[field]){
                         result[field] = op
                     }
                 })
