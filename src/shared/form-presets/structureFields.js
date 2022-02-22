@@ -53,6 +53,7 @@ const data = {
     tiktok: { prefix: 'tiktok.com/@',icon: 'fab fa-tiktok', type: 'text', name: 'tiktok', label: labels.tiktok, maxlength: null},
     twitter: { prefix: 'twitter.com/', icon: 'fab fa-twitter', type: 'text', name: 'twitter', label: labels.twitter, maxlength: null},
     site: { icon: 'fas fa-globe', type: 'text', name: 'site', label: labels.site, maxlength: null},
+    random_key: { icon: 'fas fa-key', type: 'text', name: 'random_key', label: labels.random_key, maxlength: null},
 }
 
 /**

@@ -29,6 +29,17 @@ export const getPartnerBankAccount = ( state, getters, rootState ) => {
     let partner = rootState.auth.user.partner || {}
     return partner.bank_account || {}
 }
+/**
+ *
+ * @param state
+ * @param getters
+ * @param rootState
+ * @return {string|*|{}}
+ */
+export const getPartnerPixAccount = ( state, getters, rootState ) => {
+    let partner = rootState.auth.user.partner || {}
+    return partner.pix_account || {}
+}
 
 export const getPartnerNetworks = ( state, getters ) => {
     let partner = getters.getPartnerAccount,

@@ -52,6 +52,29 @@ export const updateUserPartnerAction = ({ getters, rootState, commit }, payload 
         }).catch( (errors) => reject(errors) )
     })
 }
+/**
+ * @param getters
+ * @param rootState
+ * @param commit
+ * @param payload
+ * @returns {*}
+ */
+export const deleteUserPartnerAction = ({ getters, rootState, commit }, payload ) => {
+    return new Promise( (resolve, reject) => {
+        services.partner.updatePartner( payload ).then( () => {
+            let user = Object.assign(rootState.auth.user, {
+                partner: Object.assign( getters.getPartnerAccount, payload )
+            })
+            payload.each( (model) => {
+                if(user.partner[model]){
+                    delete user.partner[model]
+                }
+            })
+            commit(SET_USER, user, { root: true })
+            resolve()
+        }).catch( (errors) => reject(errors) )
+    })
+}
 
 /**
  * @param dispatch
@@ -59,7 +82,16 @@ export const updateUserPartnerAction = ({ getters, rootState, commit }, payload 
  * @return {*}
  */
 export const updateUserPartnerBank = ({ dispatch }, payload ) => {
-    return dispatch("updateUserPartnerAction", { bank_account: payload })
+    return dispatch("updateUserPartnerAction", { bank_account: payload, pix_account: null })
+}
+
+/**
+ * @param dispatch
+ * @param payload
+ * @return {*}
+ */
+export const updateUserPartnerPix = ({ dispatch }, payload ) => {
+     return dispatch("updateUserPartnerAction", { pix_account: payload, bank_account: null })
 }
 
 /**

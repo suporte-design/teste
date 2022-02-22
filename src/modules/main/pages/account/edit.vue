@@ -56,7 +56,7 @@ export default {
   }
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .mobile {
   .form-inputs-content{
     height: 100%;

@@ -37,6 +37,7 @@ export default {
         document_cpf: "CPF",
         document_pj: "CNPJ",
         phone: "Celular",
+        random_key: "Chave Aleatoria",
         pis_pasep: "PIS/PASEP",
         sex: "Sexo",
         race: "Raça/Cor",
