@@ -116,6 +116,42 @@ yup.addMethod(yup.string, "phone", function (errorMessage) {
     });
 });
 
+yup.addMethod(yup.string, "testPhone", function (errorMessage) {
+    return this.test(`test-phone-format-check`, errorMessage, function (value) {
+        if(!value) return true
+        const { path, createError } = this;
+        let result = useValidationsBR('phone', value)
+        if(result){
+            return true
+        } else{
+            return createError({ path, message: messages.phoneIncorrect })
+        }
+    });
+});
+yup.addMethod(yup.string, "testCPF", function (errorMessage) {
+    return this.test(`test-cpf-format-check`, errorMessage, function (value) {
+        if(!value) return true
+        const { path, createError } = this;
+        let result = useValidationsBR('cpf', value)
+        if(result){
+            return true
+        } else{
+            return createError({ path, message: messages.cpfIncorrect })
+        }
+    });
+});
+yup.addMethod(yup.string, "testCNPJ", function (errorMessage) {
+    return this.test(`test-cnpj-format-check`, errorMessage, function (value) {
+        if(!value) return true
+        const { path, createError } = this;
+        let result = useValidationsBR('cnpj', value)
+        if(result){
+            return true
+        } else{
+            return createError({ path, message: messages.cnpjIncorrect })
+        }
+    });
+});
 
 yup.addMethod(yup.string, "cpf", function (errorMessage) {
 
