@@ -54,6 +54,7 @@ export default {
     password: yup.string().required().label(labels.password),
     passwordValidation: yup.string().required().checkPassword().label(labels.password),
     code: yup.string().required().label(labels.code),
+    random_key: yup.string().required().label(labels.random_key),
     passwordConfirmation: yup.string().required()
         .oneOf([yup.ref('password'), null]).label(labels.passwordConfirmation)
 }
