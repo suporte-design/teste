@@ -81,22 +81,22 @@ export default {
       {
         label: 'Email',
         value: 'email',
-        name: 'email'
+        name: 'email_pix'
       },
       {
         label: 'CPF',
         value: 'cpf',
-        name: 'document_cpf_no_required'
+        name: 'document_cpf_pix'
       },
       {
         label: 'CNPJ',
         value: 'cnpj',
-        name: 'document_pj_no_required',
+        name: 'document_pj_pix',
       },
       {
         label: 'Numero do Celular',
         value: 'phone',
-        name: 'phone',
+        name: 'phone_pix',
       },
       {
         label: 'Chave Aleatoria',
@@ -108,10 +108,10 @@ export default {
 
 
     const fieldsDefinitions = {
-      emailLogin: 'email',
-      document_cpf_no_required: 'cpf',
-      document_pj_no_required: 'cnpj',
-      phone: 'phone',
+      email_pix: 'email',
+      document_cpf_pix: 'cpf',
+      document_pj_pix: 'cnpj',
+      phone_pix: 'phone',
       random_key: 'random',
     }
 
