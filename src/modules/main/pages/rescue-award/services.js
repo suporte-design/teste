@@ -32,4 +32,11 @@ export default {
      */
     rewardsOpened:  () => ({ method: "GET", url: 'api/v1/rewards/opened', baseURL: baseUrlReward }),
 
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    rewardMoreItems:  () => ({ method: "GET", url: '/api/v1/rewards/page-layout-more/{option_id}', baseURL: baseUrlReward }),
+
 }

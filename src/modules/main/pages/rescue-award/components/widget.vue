@@ -33,6 +33,9 @@
                           :duration='1'
                           separator='.'
                           :autoinit='true'/>
+        <div v-if="type==='text'" class="widget-content q-mt-lg">
+          <span class="text-counter-size">{{value}}</span>
+        </div>
       </div>
     </div>
   </div>
