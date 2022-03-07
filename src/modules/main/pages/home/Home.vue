@@ -4,7 +4,7 @@
     <checklists />
   </div>
   <date-range-picker
-      v-if="dashboard_mode === 'commission'"
+      v-show="dashboard_mode === 'commission'"
     name="range_date"
     label=""
     :data_value="initial_date"

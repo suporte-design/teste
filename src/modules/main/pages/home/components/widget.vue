@@ -129,7 +129,7 @@ export default {
       type: String,
     },
     link: {
-      required: true,
+      required: false,
       type: String,
     },
     sub_label: {
