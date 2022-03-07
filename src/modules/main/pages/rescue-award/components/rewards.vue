@@ -6,6 +6,7 @@
     </div>
     <div v-else-if="options.length" class="row wrap justify-around q-ma-lg q-pt-lg q-pb-lg">
       <reward v-for="option in options"
+              :key="'reward-'+option.id"
               :option="option"
               :amount="option.value"
               :point="option.total_points"

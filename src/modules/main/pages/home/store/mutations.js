@@ -95,5 +95,49 @@ export default {
      */
     [types.SET_SPREAD] (state, payload) {
         state.spread = payload
-    }
+    },
+
+    /**
+     * @param state
+     * @param reward_points_received
+     */
+    [types.SET_POINTS_RECEIVED](state, reward_points_received){
+        state.reward_points_received = reward_points_received
+    },
+    /**
+     * @param state
+     * @param reward_points_rescue
+     */
+    [types.SET_POINTS_RESCUE](state, reward_points_rescue){
+        state.reward_points_rescue = reward_points_rescue
+    },
+    /**
+     * @param state
+     * @param reward_points_expired
+     */
+    [types.SET_POINTS_EXPIRED](state, reward_points_expired){
+        state.reward_points_expired = reward_points_expired
+    },
+    /**
+     * @param state
+     * @param reward_points_balance
+     */
+    [types.SET_POINTS_BALANCE](state, reward_points_balance){
+        state.reward_points_balance = reward_points_balance
+    },
+    /**
+     * @param state
+     * @param reward_ranking
+     */
+    [types.SET_POINTS_RANKING](state, reward_ranking){
+        state.reward_ranking = reward_ranking
+    },
+    /**
+     * @param state
+     * @param reward_points_range
+     */
+    [types.SET_POINTS_RANGE](state, reward_points_range){
+        state.reward_points_range = reward_points_range
+    },
+
 }

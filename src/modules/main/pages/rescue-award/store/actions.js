@@ -119,11 +119,11 @@ export const rescueReward = ({dispatch}, payload) => {
 /**
  * action to fetch reward more items
  *
- * @param dispatch
+ * @param context
  * @param payload
  * @returns {*}
  */
-export const fetchRewardOptionItems = ({dispatch}, payload) => {
+export const fetchRewardOptionItems = (context, payload) => {
     return new Promise( (resolve, reject) => {
         let query = payload.search ?{ search: payload.search }: {},
             bindUrl = { option_id: payload.option_id };

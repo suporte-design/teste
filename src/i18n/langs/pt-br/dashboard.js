@@ -3,6 +3,7 @@ export default {
     visitors: 'Visitantes',
     voucher_title: 'Voucher',
     invite_title: 'Voce tem {value} convites',
+    last_points_released: 'Últimos lançamentos',
     order_quantity: 'Pedidos',
     commission_opened: 'Bonificações',
     share_now_title: 'Divulgue agora',
@@ -17,5 +18,10 @@ export default {
     more_info: '(Ver detalhes)',
     tooltip_message: {
         bonification: "Valor total de bonificações a receber (todos os períodos).",
-    }
+    },
+    reward_points_balance: 'Saldo Atual',
+    reward_points_received: 'Pontos Recebidos',
+    reward_points_rescue: 'Pontos Resgatados',
+    reward_points_expired: 'Pontos a expirar',
+    graph_points_title: 'Grafico de pontos diario'
 }

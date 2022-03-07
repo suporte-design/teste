@@ -17,6 +17,17 @@ export const getCategories = ({ categories }) => {
 export const getPoints = ({ points }) => {
     return points
 }
+/**
+ * @param points
+ * @returns {*[]|*}
+ */
+export const getPointsTypePoint = ({ points }) => {
+    return (points || []).filter( p => p.e_type === 'point' ).map( p => ({
+        action: p.category.description,
+        amount: p.amount,
+        created_at: p.created_at
+    }))
+}
 
 /**
  * @param total_points

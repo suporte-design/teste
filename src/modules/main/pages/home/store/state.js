@@ -2,6 +2,7 @@
  * all states from store
  */
 export default {
+    dashboard_mode: 'gamification',
     show_up: null,
     show_up_watched: false,
     order_totals: null,
@@ -15,5 +16,11 @@ export default {
     date_range: null,
     ecomm: null,
     spread: null,
-    on_request: false
+    on_request: false,
+    reward_points_received: null,
+    reward_points_rescue: null,
+    reward_points_expired: null,
+    reward_points_balance: null,
+    reward_ranking: null,
+    reward_points_range: null,
 }

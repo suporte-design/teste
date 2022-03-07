@@ -15,6 +15,7 @@
         :series="v.series"
         :title="$t(v.title)"
         :link="v.link"
+        :sub_label="v.sub_label || null"
         :tooltip_message="v.tooltip_message"
       />
     </div>

@@ -1,7 +1,7 @@
 /**
  * @Home-services
  */
-import {baseUrlCC, baseUrlOMS} from "@/shared/http/api";
+import {baseUrlCC, baseUrlOMS, baseUrlReward} from "@/shared/http/api";
 
 export default {
 
@@ -87,5 +87,35 @@ export default {
      * @return {{method: string, url: string}}
      */
     spread: () => ({ method: "GET", url: 'api/v1/dash/spread', }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardPointsReceived: () => ({ method: "GET", url: '/api/v1/partner-dash/pointsReceived', baseURL: baseUrlReward, }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardPointsRescued: () => ({ method: "GET", url: '/api/v1/partner-dash/pointsRescued', baseURL: baseUrlReward, }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardBalance: () => ({ method: "GET", url: '/api/v1/partner-dash/balance', baseURL: baseUrlReward, }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardPointsExpireSoon: () => ({ method: "GET", url: '/api/v1/partner-dash/pointsExpireSoon/{inNexMonths}', baseURL: baseUrlReward, }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardRanking: () => ({ method: "GET", url: '/api/v1/partner-dash/ranking', baseURL: baseUrlReward, }),
+
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardPointsRange: () => ({ method: "GET", url: '/api/v1/partner-dash/pointsperday', baseURL: baseUrlReward, }),
 
 }

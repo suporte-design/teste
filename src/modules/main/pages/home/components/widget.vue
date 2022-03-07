@@ -53,6 +53,10 @@
               $t("dashboard.more_info")
             }}</a>
           </div>
+          <div class="title-more-info" v-if="sub_label">
+            <span class="text-capitalize text-ds-grey">{{ sub_label }}</span>
+          </div>
+
         </div>
       </div>
       <div class="widget-content q-mt-lg">
@@ -126,6 +130,10 @@ export default {
     },
     link: {
       required: true,
+      type: String,
+    },
+    sub_label: {
+      required: false,
       type: String,
     },
     tooltip_message: {
