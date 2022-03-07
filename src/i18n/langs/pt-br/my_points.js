@@ -25,6 +25,8 @@ export default {
         gift_card_title: 'Giftcard',
         min_rescue_value: 'Valor minimo para retirar:',
         money_title: 'Dinheiro',
-        description: 'Escolha uma opção de resgate abaixo'
+        description: 'Escolha uma opção de resgate abaixo',
+        items_search: 'Pesquise por um produto {type}',
+        select_u_option: 'Selecione sua opção para {type}'
     }
 }

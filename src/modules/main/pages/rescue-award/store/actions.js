@@ -116,3 +116,20 @@ export const rescueReward = ({dispatch}, payload) => {
             .finally( () => dispatch('setTradeInRequest', false) )
     })
 }
+/**
+ * action to fetch reward more items
+ *
+ * @param context
+ * @param payload
+ * @returns {*}
+ */
+export const fetchRewardOptionItems = (context, payload) => {
+    return new Promise( (resolve, reject) => {
+        let query = payload.search ?{ search: payload.search }: {},
+            bindUrl = { option_id: payload.option_id };
+        query.page = payload.page || 1
+        services.rescue_award.rewardMoreItems(query, bindUrl).then( (response) => {
+            resolve(response)
+        }).catch( (error) => reject(error) )
+    })
+}

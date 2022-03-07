@@ -29,6 +29,20 @@ export const getInvites = ({ invites }) => {
 export const getShowUp = ({ show_up }) => {
     return show_up
 }
+/**
+ * @param reward_ranking
+ * @return {{}}
+ */
+export const getRewardRanking= ({ reward_ranking }) => {
+    return (reward_ranking || [])
+}
+/**
+ * @param dashboard_mode
+ * @return {{}}
+ */
+export const getDashboardMode = ({ dashboard_mode }) => {
+    return dashboard_mode
+}
 
 /**
  * @param show_up_watched
@@ -77,6 +91,61 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
 
     }
 }
+
+
+/**
+ * @param state
+ * @return {null|{series, value}}
+ */
+export const rewardWidgets = (state) => {
+
+    let conf = {
+        on_request: state.on_request,
+        tooltip_message: '',
+        series: [{x: 0, y: 0}],
+        details: {
+            current:0,
+            past:0,
+            percent:0,
+        },
+        feeling: 'Z',
+
+    }
+
+    return [
+        {
+            ...conf,
+            title: 'dashboard.reward_points_balance',
+            value: state.reward_points_balance || 0,
+            type: 'number',
+            link: null,
+
+        },
+        {
+            ...conf,
+            title: 'dashboard.reward_points_received',
+            value: state.reward_points_received || 0,
+            type: 'number',
+            link: 'my-points/extracts'
+        },
+        {
+            ...conf,
+            title: 'dashboard.reward_points_rescue',
+            value: state.reward_points_rescue || 0,
+            type: 'number',
+            link: 'my-points/awards/closed'
+        },
+        {
+            ...conf,
+            title: 'dashboard.reward_points_expired',
+            value: state.reward_points_expired || 0,
+            type: 'number',
+            sub_label: '(nos proximos 3 meses)'
+        },
+
+    ]
+}
+
 
 /**
  * @param order_totals
@@ -193,12 +262,19 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 }
 
 export const getWidgets = (state, getters) => {
-    return [
-        getters.getTotalVisitors,
-        getters.getTotalOrderQuantity,
-        getters.getTotalOrderSum,
-        getters.getTotalCommissionOpened,
-    ]
+
+    if(state.dashboard_mode === 'commission')
+    {
+        return [
+            getters.getTotalVisitors,
+            getters.getTotalOrderQuantity,
+            getters.getTotalOrderSum,
+            getters.getTotalCommissionOpened,
+        ]
+    } else {
+        return getters.rewardWidgets
+    }
+
 }
 
 /**
@@ -209,6 +285,25 @@ export const getVisitantsGraphData = ({ visitor_graph }) => {
 
     if (visitor_graph) {
         let dt = visitor_graph.map(v => parseFloat(v.total))
+        if ((15 - dt.length) >= 1) {
+            while (15 - dt.length >= 1) {
+                dt = [0, ...dt]
+            }
+        }
+        return dt
+    }
+
+    return []
+}
+
+/**
+ * @param reward_points_range
+ * @return {*[]|*}
+ */
+export const getRewardPointGraphData = ({ reward_points_range }) => {
+
+    if (reward_points_range) {
+        let dt = reward_points_range.map(v => parseFloat(v.total))
         if ((15 - dt.length) >= 1) {
             while (15 - dt.length >= 1) {
                 dt = [0, ...dt]
@@ -233,8 +328,9 @@ export const getEcomm = ({ ecomm }) => ecomm
 export const getSpread = ({ spread }) => spread
 
 export const hasSpread = ({ spread }) => {
-
-
     return (Object.values(spread || {}).filter((sp) => sp.value && sp.value.length)).length > 0
 }
 
+export const getPartnerId = (state, getters, rootState, rootGetter) => {
+    return rootGetter['auth/userPartnerId']
+}

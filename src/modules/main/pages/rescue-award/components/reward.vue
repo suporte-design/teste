@@ -9,12 +9,18 @@
       <p v-for="(description, key) in descriptions" :key="key" v-html="description" />
     </div>
     <p
-       class="text-indigo-3 text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small">
+        class="text-indigo-3 text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small">
       {{ $t('my_points.award.min_rescue_value') }}
       <span>{{min_value}}</span>
     </p>
     <div class="footer text-center">
-      <q-btn class="q-ma-sm default-rounded text-weight-regular"
+      <reward-items v-if="option.hasChildren"
+                    :option="option"
+                    :recuse_in_request="in_request"
+                    :disabled="canRescueValue() === false"
+                    @selected="select"
+      />
+      <q-btn v-else class="q-ma-sm default-rounded text-weight-regular"
              @click="select"
              :disable="canRescueValue() === false"
              unelevated
@@ -28,9 +34,11 @@
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
 import {useRouter} from "vue-router";
+import RewardItems from "./reward-items";
 
 const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
+  components: {RewardItems},
   props: {
     title: {
       type: String,
@@ -59,6 +67,10 @@ export default {
     descriptions: {
       type: Array,
       required: true
+    },
+    option: {
+      type: Object,
+      required: true
     }
   },
   setup(props){
@@ -82,19 +94,25 @@ export default {
       return props.point >= props.min_value
     }
 
-    function select(){
+    function select(item = null){
       if(canRescueValue()){
-        rescueReward({
+        let data = {
           amount: props.point,
           id_premio: props.type.toString(),
-          observation: 'sem observação'
-        }).then( () => {
+          observation: 'sem observação',
+          reward_option_id: props.option.reward_option_id,
+        }
+
+        if(item){
+          data.reward_option_more_id = item.id
+        }
+
+        rescueReward(data).then( () => {
           notifySuccess()
           router.push({
             name: "my-points",
           });
-        })
-            .error( () => notifyError() )
+        }).catch( () => notifyError() )
       }
     }
 
@@ -117,16 +135,18 @@ export default {
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  height: 100%;
-  align-self: center;
   color: #3b3b3b;
   font-size: 1.4em;
   padding: 10px 30px;
   max-width: 400px;
+  min-width: 350px;
+  margin-top: 1em;
+  flex: 1;
   text-align: justify;
   .title, .receiver{
     font-weight: 500;
     margin: 10px;
+    font-size: .9em;
     text-align: center;
   }
   .descriptions{
@@ -136,6 +156,11 @@ export default {
       font-size: .9em;
       color: black;
     }
+  }
+}
+.mobile{
+  .reward{
+    min-width: 300px;
   }
 }
 </style>

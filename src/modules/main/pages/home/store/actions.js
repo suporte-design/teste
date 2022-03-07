@@ -177,6 +177,10 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
     dispatch('setOnRequest', true)
 
     return Promise.all([
+        dispatch('fetchRewardPointsReceived'),
+        dispatch('fetchRewardPointsExpireSoon'),
+        dispatch('fetchRewardPointsRescued'),
+        dispatch('fetchRewardBalance'),
         dispatch('fetchTotalVisitors'),
         dispatch('fetchCommissionOpened'),
         dispatch('fetchTotalOrders'),
@@ -323,3 +327,59 @@ export const fetchSpread = ({ dispatch }) => {
         }).catch( (err) => reject(err) )
     })
 }
+
+
+export const fetchRewardPointsReceived = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        services.home.rewardPointsReceived().then( async (resource) => {
+            commit(types.SET_POINTS_RECEIVED, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+export const fetchRewardPointsExpireSoon = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        let binds = { inNexMonths: (new Date()).getMonth() }
+        services.home.rewardPointsExpireSoon(null, binds).then( async (resource) => {
+            commit(types.SET_POINTS_EXPIRED, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+export const fetchRewardPointsRescued = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        services.home.rewardPointsRescued().then( async (resource) => {
+            commit(types.SET_POINTS_RESCUE, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+export const fetchRewardBalance = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        services.home.rewardBalance().then( async (resource) => {
+            commit(types.SET_POINTS_BALANCE, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+export const fetchRewardRanking = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        services.home.rewardRanking().then( async (resource) => {
+            commit(types.SET_POINTS_RANKING, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+export const fetchRewardPointsRange = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        let range = {
+            d1:'2022-01-01',
+            d2:'2023-01-31'
+        }
+        services.home.rewardPointsRange(range).then( async (resource) => {
+            commit(types.SET_POINTS_RANGE, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+

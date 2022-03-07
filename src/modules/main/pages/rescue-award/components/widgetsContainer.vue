@@ -11,9 +11,8 @@
       <widget
           class="q-ma-sm"
           :skeleton="in_request"
-          type="money"
-          :prefix="$t('my_points.award.conversion_widget',{conversion})"
-          :value="1"
+          type="text"
+          :value="conversion"
           :title="$t('my_points.award.widget_conversion_title')"
       />
       <widget
