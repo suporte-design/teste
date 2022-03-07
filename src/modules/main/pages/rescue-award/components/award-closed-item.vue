@@ -3,13 +3,13 @@
     <div class="reward-item no-wrap default-rounded default-shadow row justify-between">
       <div class="reward-badge row justify-center flex-center">
         <div class="container">
-          <q-img width="5em" :src="getImgByType()" />
+          <q-img width="5em" :src="reward.option.image_full_path" />
         </div>
       </div>
       <div class="reward-item-info q-ma-lg width-100 row flex-center justify-between">
         <div class="order-details-item">
           <div class="text-weight-medium text-uppercase p-title">
-            {{ reward.type_label }}
+            {{ reward.option.title }}
           </div>
           <div class="p-status">{{ created_date }}</div>
         </div>
@@ -61,17 +61,8 @@
 
       const created_date = moment(get(props.reward,'created_at')).format('LL')
 
-      function getImgByType(){
-        return ({
-          1: '/icons-cards/voucher.png',
-          2: '/icons-cards/money.png',
-          3: '/icons-cards/giftcard.png',
-        })[props.reward.type]
-      }
-
       return {
         show_products,
-        getImgByType,
         created_date,
         toMoneyLabel: toMoneyLabel,
       }

@@ -177,14 +177,10 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
     dispatch('setOnRequest', true)
 
     return Promise.all([
+        dispatch('fetchRewardBalance'),
         dispatch('fetchRewardPointsReceived'),
         dispatch('fetchRewardPointsExpireSoon'),
         dispatch('fetchRewardPointsRescued'),
-        dispatch('fetchRewardBalance'),
-        dispatch('fetchTotalVisitors'),
-        dispatch('fetchCommissionOpened'),
-        dispatch('fetchTotalOrders'),
-        dispatch('setPartnerAccepted'),
     ]).finally( () => dispatch('setOnRequest', false))
 }
 
