@@ -6,12 +6,12 @@
     </div>
     <div class="receiver" v-html="receiver" />
     <div class="descriptions">
-      <p v-for="(description, key) in descriptions" :key="key" v-html="description" />
+      <p v-for="(description, key) in descriptions" :key="key" v-html="'- '+description" />
     </div>
     <p
         class="text-indigo-3 text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small">
       {{ $t('my_points.award.min_rescue_value') }}
-      <span>{{min_value}}</span>
+      <span>{{toMoneyLabel(min_value)}}</span>
     </p>
     <div class="footer text-center">
       <reward-items v-if="option.hasChildren"
@@ -35,6 +35,7 @@ import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
 import {useRouter} from "vue-router";
 import RewardItems from "./reward-items";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
 const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
@@ -91,7 +92,7 @@ export default {
 
     function canRescueValue()
     {
-      return props.point >= props.min_value
+      return props.amount >= props.min_value
     }
 
     function select(item = null){
@@ -117,6 +118,7 @@ export default {
     }
 
     return {
+      toMoneyLabel,
       getImgByType,
       select,
       canRescueValue,
