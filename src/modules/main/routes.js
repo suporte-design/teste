@@ -24,6 +24,14 @@ export default [
         }
       },
       {
+        path: 'hierarchy',
+        name: 'hierarchy',
+        component: () => import('./pages/hierarchy'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
         path: 'notifications',
         name: 'notifications',
         component: () => import('./pages/notifications'),

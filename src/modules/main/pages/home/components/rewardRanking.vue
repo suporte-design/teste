@@ -21,6 +21,7 @@
           <q-tr :props="props" :class="props.row.external_id.toString() === partnerId.toString() ? 'you': ''">
             <q-td key="photo" :props="props">
               <div class="row no-wrap items-center">
+                <q-item-label class="q-mr-lg text-weight-bold">{{props.rowIndex + 1}}º</q-item-label>
                 <q-avatar size="50px" font-size="32px" color="grey-2" text-color="grey-5" icon="person" />
                 <p class="q-ml-lg q-mb-none text-weight-regular text-grey-9">
                   {{props.row.description}} ({{props.row.external_id}})
