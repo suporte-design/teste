@@ -10,6 +10,7 @@ import {default as products} from "./pages/products/services";
 import {default as components} from './components/services'
 import {default as my_points} from './pages/my-points/services'
 import {default as rescue_award} from './pages/rescue-award/services'
+import {default as hierarchy} from './pages/hierarchy/services'
 
 /**
  * By exposing all services used in the module,
@@ -28,5 +29,6 @@ export default {
     me_store,
     my_points,
     home,
+    hierarchy,
     sales
 }

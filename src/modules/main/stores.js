@@ -10,6 +10,7 @@ import landing_page from './pages/landing-pages/store'
 import my_points from './pages/my-points/store'
 import components from "./components/store";
 import rescue_award from "./pages/rescue-award/store";
+import hierarchy from "./pages/hierarchy/store";
 
 /**
  * export all the store modules
@@ -20,6 +21,7 @@ export default {
     landing_page,
     commission,
     account,
+    hierarchy,
     me_store,
     my_points,
     products,
