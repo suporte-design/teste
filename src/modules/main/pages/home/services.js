@@ -118,4 +118,8 @@ export default {
      */
     rewardPointsRange: () => ({ method: "GET", url: '/api/v1/partner-dash/pointsperday', baseURL: baseUrlReward, }),
 
+    /**
+     * @return {{method: string, url: string}}
+     */
+    rewardLayout: () => ({ method: "GET", url: '/api/v1/partner-dash/layout', baseURL: baseUrlReward, }),
 }

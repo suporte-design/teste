@@ -37,11 +37,11 @@ export const getRewardRanking= ({ reward_ranking }) => {
     return (reward_ranking || [])
 }
 /**
- * @param dashboard_mode
+ * @param layout
  * @return {{}}
  */
-export const getDashboardMode = ({ dashboard_mode }) => {
-    return dashboard_mode
+export const getDashboardMode = ({ layout }) => {
+    return layout.mode || 'commission'
 }
 
 /**
@@ -263,7 +263,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 
 export const getWidgets = (state, getters) => {
 
-    if(state.dashboard_mode === 'commission')
+    if(getters.getDashboardMode === 'commission')
     {
         return [
             getters.getTotalVisitors,

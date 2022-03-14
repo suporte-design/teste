@@ -379,3 +379,12 @@ export const fetchRewardPointsRange = ({ commit }) => {
     })
 }
 
+export const fetchRewardLayout = ({ commit }) => {
+    return new Promise((resolve, reject) => {
+        services.home.rewardLayout().then( async (resource) => {
+            commit(types.SET_DASHBOARD_LAYOUT, resource)
+            resolve()
+        }).catch( (error) => reject(error) )
+    })
+}
+
