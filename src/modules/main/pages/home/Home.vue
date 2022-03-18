@@ -1,74 +1,76 @@
 <template>
-  <dash-title class="q-mb-lg" />
-  <div class="q-mt-lg q-mb-lg row wrap-reverse justify-between">
-    <checklists />
-  </div>
-  <date-range-picker
-      v-show="dashboard_mode === 'commission'"
-    name="range_date"
-    label=""
-    :data_value="initial_date"
-    output_format="YYYY-MM-DD"
-    @picked="picked"
-  />
-  <widgets-container class="q-mt-lg default-card-border" />
-  <div v-if="dashboard_mode === 'commission'">
-    <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-      <div class="col-8">
-        <router-link :to="{ name: 'me.store' }">
-          <my-store class="full-height default-card-border" />
-        </router-link>
+  <div v-if="initialized">
+    <dash-title class="q-mb-lg" />
+    <div class="q-mt-lg q-mb-lg row wrap-reverse justify-between">
+      <checklists />
+    </div>
+    <date-range-picker
+        v-show="dashboard_mode === 'commission'"
+        name="range_date"
+        label=""
+        :data_value="initial_date"
+        output_format="YYYY-MM-DD"
+        @picked="picked"
+    />
+    <widgets-container class="q-mt-lg default-card-border" />
+    <div v-if="dashboard_mode === 'commission'">
+      <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+        <div class="col-8">
+          <router-link :to="{ name: 'me.store' }">
+            <my-store class="full-height default-card-border" />
+          </router-link>
+        </div>
+        <div class="col-4">
+          <voucher class="full-height default-card-border" />
+        </div>
       </div>
-      <div class="col-4">
-        <voucher class="full-height default-card-border" />
+      <div class="row dash-grid q-mt-lg q-col-gutter-sm">
+        <div class="col-8">
+          <products class="full-height default-card-border" />
+        </div>
+        <div class="col-4">
+          <invite class="full-height default-card-border" />
+        </div>
+      </div>
+      <div class="row dash-grid q-mt-lg q-col-gutter-sm">
+        <div :class="{ 'col-8': hasSpread, 'col-12': !hasSpread }">
+          <graph class="full-height default-card-border" />
+        </div>
+        <div class="col-4" v-if="hasSpread">
+          <share-now class="full-height default-card-border" />
+        </div>
       </div>
     </div>
-    <div class="row dash-grid q-mt-lg q-col-gutter-sm">
-      <div class="col-8">
-        <products class="full-height default-card-border" />
+    <div v-else>
+      <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+        <div class="col-8">
+          <router-link :to="{ name: 'me.store' }">
+            <my-store class="full-height default-card-border" />
+          </router-link>
+        </div>
+        <div class="col-4">
+          <graph-point class="full-height default-card-border"  />
+        </div>
       </div>
-      <div class="col-4">
-        <invite class="full-height default-card-border" />
+      <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+        <div class="col-8">
+          <last-points-released />
+        </div>
+        <div class="col-4">
+          <voucher class="full-height default-card-border" />
+        </div>
       </div>
-    </div>
-    <div class="row dash-grid q-mt-lg q-col-gutter-sm">
-      <div :class="{ 'col-8': hasSpread, 'col-12': !hasSpread }">
-        <graph class="full-height default-card-border" />
-      </div>
-      <div class="col-4" v-if="hasSpread">
-        <share-now class="full-height default-card-border" />
+      <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+        <div class="col-8">
+          <reward-ranking />
+        </div>
+        <div class="col-4">
+          <invite class="full-height default-card-border" />
+        </div>
       </div>
     </div>
     <show-up />
     <checklist-banner />
-  </div>
-  <div v-else>
-    <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-      <div class="col-8">
-        <router-link :to="{ name: 'me.store' }">
-          <my-store class="full-height default-card-border" />
-        </router-link>
-      </div>
-      <div class="col-4">
-        <graph-point class="full-height default-card-border"  />
-      </div>
-    </div>
-    <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-      <div class="col-8">
-        <last-points-released />
-      </div>
-      <div class="col-4">
-        <voucher class="full-height default-card-border" />
-      </div>
-    </div>
-    <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-      <div class="col-8">
-        <reward-ranking />
-      </div>
-      <div class="col-4">
-        <invite class="full-height default-card-border" />
-      </div>
-    </div>
   </div>
 </template>
 <script>
@@ -89,6 +91,7 @@ import Checklists from "../../components/checklists";
 import LastPointsReleased from "./components/lastPointsReleased";
 import RewardRanking from "./components/rewardRanking";
 import GraphPoint from "./components/graphPoint";
+import {ref} from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
 export default {
@@ -117,10 +120,14 @@ export default {
       { hasSpread, dashboard_mode } = useGetters({
         hasSpread: "hasSpread",
         dashboard_mode: "getDashboardMode",
-      }),
-      { fetchSpread } = useActions(["fetchSpread"]);
+      }), initialized = ref(false),
+      { fetchSpread, fetchRewardLayout } = useActions(["fetchSpread", "fetchRewardLayout"]);
 
-    fetchSpread();
+
+    fetchSpread()
+    fetchRewardLayout().finally( () => {
+      initialized.value = true
+    })
 
     const { changeDateRange } = useActions(["changeDateRange"]);
 
@@ -129,6 +136,7 @@ export default {
     }
 
     return {
+      initialized,
       initial_date,
       dashboard_mode,
       hasSpread,

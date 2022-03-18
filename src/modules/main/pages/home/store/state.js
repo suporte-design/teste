@@ -2,7 +2,7 @@
  * all states from store
  */
 export default {
-    dashboard_mode: 'gamification',
+    layout: {},
     show_up: null,
     show_up_watched: false,
     order_totals: null,

@@ -139,5 +139,12 @@ export default {
     [types.SET_POINTS_RANGE](state, reward_points_range){
         state.reward_points_range = reward_points_range
     },
+    /**
+     * @param state
+     * @param layout
+     */
+    [types.SET_DASHBOARD_LAYOUT](state, layout){
+        state.layout = layout
+    },
 
 }

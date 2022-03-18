@@ -44,6 +44,31 @@ export const userSlug = ({ user }) => user.partner.slug || null
  * @param user
  * @returns {*|null}
  */
+export const userEmail = ({ user }) => user.email || null
+
+/**
+ *
+ * @param user
+ * @returns {*|null}
+ */
+export const userEmailHidden = (state, getters) => {
+    if(getters.userEmail){
+        let replaced = '';
+        for(let i = -1; i < getters.userEmail.length; i++ ){
+            if(getters.userEmail.charAt(i) === '@') i = getters.userEmail.length;
+            else if(i > 2) replaced += getters.userEmail.charAt(i)
+        }
+
+        return getters.userEmail.replace(replaced, '*'.repeat(replaced.length))
+    }
+    return null
+}
+
+/**
+ *
+ * @param user
+ * @returns {*|null}
+ */
 export const userId = ({ user }) => user.id || null
 
 
