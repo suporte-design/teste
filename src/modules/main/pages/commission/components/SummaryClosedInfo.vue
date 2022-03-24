@@ -18,7 +18,20 @@
       <div class="col-6 text-weight-bold">
         <div class="row no-wrap justify-end">
           <span class="q-mr-xs">{{ $t('global.moneyTypeLabel') }}</span>
-          <span >{{ toMoney(taxValue || 0) }}</span>
+          <span >{{ toMoney(taxValue || 0) }}</span>         
+
+        </div>
+      </div>
+    </div>
+       <div class="row q-mb-lg justify-between q-mt-sm">
+      <div class="col-6">
+        {{ $t('global.otherCosts')}}
+      </div>
+      <div class="col-6 text-weight-bold">
+        <div class="row no-wrap justify-end">
+          <span class="q-mr-xs">{{ $t('global.moneyTypeLabel') }}</span>
+          <span >{{ toMoney(otherTax || 0) }}</span>         
+
         </div>
       </div>
     </div>
@@ -70,7 +83,7 @@
 </template>
 <script>
 import { toMoneyLabel, toMoney } from "@/shared/helpers/numbersManipulation";
-import { sum } from 'lodash'
+//import { sum } from 'lodash'
 import moment from "moment";
 import UploadDoc from "@/modules/main/pages/commission/components/uploadDoc";
 
@@ -90,23 +103,31 @@ export default {
       required: true
     },
   },
+
+
+
   setup(props){
 
-    const taxValue = sum([
+   /* const taxValue =  sum([
         props.closure.total_inss || 0,
         props.closure.aliquot_inss || 0,
         props.closure.total_iss || 0,
         props.closure.aliquot_iss || 0,
         props.closure.total_irpf || 0,
         props.closure.aliquot_irpf || 0,
-    ])
+    ])*/
+
+    const taxValue = parseFloat(props.closure.total_inss) + parseFloat(props.closure.total_iss) + parseInt(props.closure.total_irpf)  
+    const otherTax =  parseFloat(props.closure.total_tax) 
 
     return {
       taxValue,
       toMoneyLabel: toMoneyLabel,
       toMoney: toMoney,
-      moment: moment,
+      moment: moment,      
+      otherTax: otherTax,
     }
-  }
+  },
+
 }
 </script>
