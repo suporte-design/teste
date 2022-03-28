@@ -13,7 +13,7 @@ if(hasLcmSet){
 
 //const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
 
-const mode = 'local'
+const mode = 'development'
 const urls = {
     mode,
     development: {
