@@ -17,12 +17,12 @@ const mode = 'development'
 const urls = {
     mode,
     development: {
-        host: 'https://homapi.flip.net.br',
-        baseURL: 'https://homapi.flip.net.br/flip-child',
-        baseUrlAdmin: 'https://homapi.flip.net.br/flip-child',
-        baseUrlReward: 'https://homapi.flip.net.br/flip-reward',
-        baseUrlOMS: 'https://homapi.flip.net.br/flip-oms',
-        baseUrlCC: 'https://homapi.flip.net.br/flip-cc',
+        host: 'http://homapi.flip.net.br',
+        baseURL: 'http://homapi.flip.net.br/flip-child',
+        baseUrlAdmin: 'http://homapi.flip.net.br/flip-child',
+        baseUrlReward: 'http://homapi.flip.net.br/flip-reward',
+        baseUrlOMS: 'http://homapi.flip.net.br/flip-oms',
+        baseUrlCC: 'http://homapi.flip.net.br/flip-cc',
     },
     production: {
         host: 'https://api.flip.net.br',
