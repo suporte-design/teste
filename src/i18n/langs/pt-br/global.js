@@ -7,6 +7,7 @@ export default {
     shipping: 'Frete',
     nome: 'Nome',
     tax: 'Imposto',
+    otherCosts: 'Outras Taxas',
     welcome: 'Bem vinda (o)',
     recuse: 'Recusar',
     terms_to_sign: 'Novo termo de uso para assinar',

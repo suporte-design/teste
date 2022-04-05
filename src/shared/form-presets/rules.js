@@ -10,8 +10,11 @@ export default {
     document_rg: yup.string().label(labels.document_rg),
     document_cpf: yup.string().cpf().label(labels.document_cpf),
     document_cpf_no_required: yup.string().cpf().label(labels.document_cpf),
-    document_pj: yup.string().cnpj().label(labels.document_pj),
+    document_cpf_pix: yup.string().testCPF().label(labels.document_cpf),
+    phone_pix: yup.string().testPhone().label(labels.phone),
+    document_pj: yup.string().testCNPJ().label(labels.document_pj),
     document_pj_no_required: yup.string().cnpj().label(labels.document_pj),
+    document_pj_pix: yup.string().cnpj().label(labels.document_pj),
     document_ie: yup.string().label(labels.document_ie),
     store_name: yup.string().required().slug().label(labels.store_name),
     phone: yup.string().phone().label(labels.phone),
@@ -49,11 +52,13 @@ export default {
     twitter: yup.string().label(labels.twitter).nullable(),
     site: yup.string().url().label(labels.site).nullable(),
 
+    email_pix: yup.string().required().email().label(labels.email),
     emailLogin: yup.string().required().email().label(labels.email),
     email: yup.string().required().email().emailExists().label(labels.email),
     password: yup.string().required().label(labels.password),
     passwordValidation: yup.string().required().checkPassword().label(labels.password),
     code: yup.string().required().label(labels.code),
+    random_key: yup.string().required().label(labels.random_key),
     passwordConfirmation: yup.string().required()
         .oneOf([yup.ref('password'), null]).label(labels.passwordConfirmation)
 }

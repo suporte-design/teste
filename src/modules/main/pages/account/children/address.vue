@@ -16,7 +16,25 @@
           :name="structure.name"
           @change="actions[structure.name]"
           v-slot="{ errorMessage, value, field }">
-          <q-input style="width: 100%"
+          <q-select v-if="structure.type === 'select'" style="width: 100%"
+                    outlined
+                    :dense="$q.platform.is.mobile"
+                    filled
+                    clearable
+                    bottom-slots
+                    v-bind="field"
+                    :type="structure.type"
+                    :mask="structure.mask"
+                    :counter="!!structure.maxlength"
+                    :maxlength="structure.maxlength"
+                    :model-value="value"
+                    :label="structure.label"
+                    :error-message="errorMessage"
+                    :error="!!errorMessage"
+                    :options="structure.options">
+            <template v-slot:before><q-icon :name="structure.icon" /></template>
+          </q-select>
+          <q-input v-else style="width: 100%"
                    class="q-mb-sm form-inputs-content"
                    filled
                    :dense="$q.platform.is.mobile"
