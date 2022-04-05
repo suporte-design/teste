@@ -13,7 +13,7 @@ export default {
     terms_to_sign: 'Novo termo de uso para assinar',
     terms_new_accepted: 'Aceito os novos termos',
     acc_bank_code: 'Banco',
-    acc_agency: 'Agência',
+    acc_agency: 'AgÃªncia',
     cpf_cnpj: 'CPF/CNPJ',
     acc_cc: 'Conta',
     acc_dv: 'Digito',
@@ -37,22 +37,22 @@ export default {
     click_here: 'Clique Aqui',
     code: 'Codigo',
     points: 'Pontos',
-    description: 'Descrição',
+    description: 'DescriÃ§Ã£o',
     close: 'Fechar',
     decline: 'Recusar',
-    working_late: 'Trabalhando até tarde',
+    working_late: 'Trabalhando atÃ© tarde',
     good_evening: 'Boa noite',
     good_afternoon: 'Boa tarde',
     good_morning: 'Bom dia',
     early_bird: 'Ual, de madrugada',
-    no_show_me_again: 'Não me mostre novamente',
+    no_show_me_again: 'NÃ£o me mostre novamente',
     accept: 'Aceitar',
     copy_link: 'Copiar o link',
     external_link: 'Link Externo',
-    copy_link_description: 'Copiar link & Descrição',
+    copy_link_description: 'Copiar link & DescriÃ§Ã£o',
     copied: {
         success: 'Copiado!',
-        error: 'Não foi possivél copiar :(',
+        error: 'NÃ£o foi possivÃ©l copiar :(',
     },
     apply: 'Aplicar',
     facebook: "Facebook",
@@ -65,9 +65,9 @@ export default {
     checklists: {
         next: 'Proxima dica',
         seen_video: 'Ver Video',
-        no_show_again: 'Não mostrar novamente',
+        no_show_again: 'NÃ£o mostrar novamente',
         check: 'Marcar como concluido',
         seen_latter: 'Ver Mais Tarde',
-        actions_to_spread: 'Ações para divulgar'
+        actions_to_spread: 'AÃ§Ãµes para divulgar'
     }
 }
