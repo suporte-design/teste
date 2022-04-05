@@ -20,9 +20,9 @@ const urls = {
         host: 'https://homapi.flip.net.br',
         baseURL: 'https://homapi.flip.net.br/flip-child',
         baseUrlAdmin: 'https://homapi.flip.net.br/flip-child',
-        baseUrlReward: 'http://homapi.flip.net.br/flip-reward',
+        baseUrlReward: 'https://homapi.flip.net.br/flip-reward',
         baseUrlOMS: 'https://homapi.flip.net.br/flip-oms',
-        baseUrlCC: 'http://homapi.flip.net.br/flip-cc',
+        baseUrlCC: 'https://homapi.flip.net.br/flip-cc',
     },
     production: {
         host: 'https://api.flip.net.br',
