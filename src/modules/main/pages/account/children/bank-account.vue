@@ -58,27 +58,24 @@
 <script>
 import PageTitle from "@/modules/main/components/page-title";
 import BankAccountTypeBank from "./bank-account-type-bank";
-import { ref } from 'vue'
+import { ref } from "vue";
 import BankAccountTypePix from "./bank-account-type-pix";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers('account')
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("account");
 export default {
-  components: {BankAccountTypePix, BankAccountTypeBank, PageTitle},
-  setup () {
-    const {partner} = useGetters({partner: 'getPartnerAccount'})
-    const tab = ref('bank')
-    if(partner.value.pix_account){
-      tab.value = 'pix'
+  components: { BankAccountTypePix, BankAccountTypeBank, PageTitle },
+  setup() {
+    const { partner } = useGetters({ partner: "getPartnerAccount" });
+    const tab = ref("bank");
+    if (partner.value.pix_account) {
+      tab.value = "pix";
     }
 
-export default {
-  components: {BankAccountTypePix, BankAccountTypeBank, PageTitle},
-  setup () {
     return {
-      tab
-    }
-  }
-}
+      tab,
+    };
+  },
+};
 </script>
 <style lang="scss">
 /** fix bug when the value from q select is a object */
