@@ -22,6 +22,7 @@ export default {
     end_cidade: 'Cidade',
     end_uf: 'UF',
     pf_pis_pasep: 'PIS/PASEP',
+    pis_pasep: 'PIS/PASEP',
     chave_pix: 'Chave Pix',
     end_numero: 'Numero',
     pf_nascimento: 'Data de Nascimento',
@@ -62,6 +63,8 @@ export default {
     my_store: 'Minha Loja',
     save: 'Salvar',
     confirm: "confirmar",
+    key_pix_type: 'Tipo de chave Pix (preencher chave Pix ou Conta)',
+    key_pix_content: 'Chave Pix (preencher chave Pix ou Conta)',
     checklists: {
         next: 'Proxima dica',
         seen_video: 'Ver Video',
