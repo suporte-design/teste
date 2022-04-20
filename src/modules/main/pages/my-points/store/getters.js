@@ -60,3 +60,35 @@ export const isPointerInRequest = ({ points_in_request }) => {
 export const getFaqQuestions = ({ faq_questions }) => {
     return faq_questions
 }
+
+/**
+ * @param commission
+ * @returns {*[]|*}
+ */
+export const getCommission = ({ commission }) => {
+    return commission
+}
+
+/**
+ * @param split_exceptions
+ * @returns {*[]|*}
+ */
+export const getSplitExceptions = ({ split_exceptions }) => {
+    return split_exceptions
+}
+
+/**
+ * @param partner
+ * @returns {*[]|*}
+ */
+export const getPartner = ({ partner }) => {
+    return partner
+}
+
+/**
+ * @param cluster
+ * @returns {*[]|*}
+ */
+export const getCluster = ({ cluster }) => {
+    return cluster
+}

@@ -1,7 +1,7 @@
 /**
  * @me_store-services
  */
-import {baseUrlReward} from "@/shared/http/api";
+import {baseUrlReward, baseURL} from "@/shared/http/api";
 
 export default {
     /**
@@ -30,5 +30,40 @@ export default {
      * @returns {{method: string, url: string}}
      */
     getFaqQuestions: () => ({ method: "GET", url: 'api/v1/infos/get-more-points', baseURL: baseUrlReward }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getCommission: () => ({ method: "GET", url: 'api/v1/commission/getSplitRulesDetailsPRISEC', baseURL: baseURL }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getSplitExceptions: () => ({ method: "GET", url: 'api/v1/commission/splitExceptions', baseURL: baseURL }),
+    
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getSplitClusters: () => ({ method: "GET", url: 'api/v1/commission/splitClusters', baseURL: baseURL }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getRewardPageLayout: () => ({ method: "GET", url: 'api/v1/rewards/page-layout', baseURL: baseURL }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    getPartner: () => ({ method: "GET", url: 'api/v1/partner/', baseURL: baseURL }),
 
 }
