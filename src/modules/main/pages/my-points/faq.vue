@@ -18,7 +18,7 @@
       </div>
       <div class="points-info-container q-pb-md q-mb-lg" v-if="clusters.length > 0">
         <title-group class="desktop-container container-limited-60" icon="calendar" title="COMO FUNCIONA A TABELA?"></title-group>
-        <span class="sub-title-info desktop-container container-limited-60" style="width: 80%; font-size: 0.95rem; display: block">
+        <span class="sub-title-info desktop-container container-limited-60 span-text">
           Quanto mais você vende, maior seu percentual de ganho! Se você acumular nos últimos 3 meses o valor de vendas abaixo você pode ter um upgrade de faixa.
         </span>
         <div class="row justify-around">
@@ -33,8 +33,7 @@
             :final="item.final_billing_range"
             :clusterId="item.id"
             :clusterPartnerId="partner.cluster_id === null ? clusters[0].id :  partner.cluster_id"
-          >
-          </card-header-points>
+          />
         </div>
         <span class="sub-title-info desktop-container container-limited-60 info-text-card-point q-mt-lg flex justify-center" v-if="splitException.length">
           (*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações
@@ -45,7 +44,13 @@
         <title-group class="desktop-container container-limited-60" icon="grafic" title="COMO GANHAR MAIS CRÉDITOS?"></title-group>
         <span class="sub-title-info desktop-container container-limited-60">Preparamos outras ações para você receber ainda mais créditos</span>
         <div class="desktop-container container-limited-80 row justify-around">
-          <card-reward v-for="faq in faqQuestions" :key="faq.id" :title="faq.trigger_select.description" :subTitle="faq.trigger_select.helper"></card-reward>
+          <card-reward
+            v-for="faq in faqQuestions"
+            :key="faq.id"
+            :title="faq.trigger_select.description"
+            :subTitle="faq.trigger_select.helper"
+            :label="faq.trigger_select.tip === null ? '' : faq.trigger_select.tip"
+          />
         </div>
       </div>
   </q-page>
@@ -182,6 +187,11 @@ body #app {
   }
 }
 
+.span-text {
+  font-size: 0.95rem;
+  display: block;
+}
+
 @media (min-width: 700px) {
   .points-info-field {
     width: 87%;
@@ -195,6 +205,11 @@ body #app {
   .info-text-card-point {
     width: 87%;
     margin: 1.5rem auto;
+  }
+
+  .container-limited-60 {
+    margin: auto 0 auto auto;
+    width: 93%;
   }
 }
 

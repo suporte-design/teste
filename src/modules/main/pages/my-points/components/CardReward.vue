@@ -1,9 +1,15 @@
 <template>
   <div class="card-reward col-12 col-md-6 col-lg-4 column justify-around items-center">
-    <span style="width: 80%; padding: 2rem 0 0; text-align: center; font-size: 1.4rem; font-weight: 600; color: #000000aa">{{ title }}</span>
+    <span class="card-reward-title">{{ title }}</span>
     <img src="../assets/icons/sinalization.svg" alt=""/>
-    <span class="info-text" style="width: 80%; text-align: center; font-size: 1.2rem; font-weight: 400; color: #000">{{ subTitle }}</span>
-    <span class="info-text info-text-bottom" style="font-size: 0.8rem">{{ label }}</span>
+    <span class="info-text card-reward-sub-title">
+      {{ isCompacted === true ? subTitle.substr(0, 99) + '...' : subTitle }}
+    </span>
+    <span v-if="isCompacted" @click="isCompacted = !isCompacted" class="show-more-btn">mostrar mais</span>
+    <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">mostrar menos</span>
+    <span class="info-text info-text-bottom card-reward-label">
+      {{ label.length > 0 ? label.substr(0, 20) : '' }}
+    </span>
   </div>
 </template>
 <script>
@@ -22,7 +28,12 @@ export default {
       type: String,
       default: ''
     },
-  }
+  },
+  data() {
+    return {
+      isCompacted: true
+    }
+  },
 }
 </script>
 <style lang="scss" scoped>
@@ -35,7 +46,7 @@ export default {
 }
 
 .info-text {
-  padding: 1rem 0;
+  padding: 1rem 0 0 0;
   font-size: 0.9rem;
   font-weight: 500;
   color: #000000cc;
@@ -44,6 +55,36 @@ export default {
 
 .info-text-bottom {
   font-size: 0.8rem !important;
+}
+
+.show-more-btn {
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #3483FA;
+  text-decoration: underline;
+}
+
+.card-reward-title {
+  width: 80%;
+  padding: 2rem 0 0;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #000000aa;
+}
+
+.card-reward-sub-title {
+  width: 80%;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #000;
+}
+
+.card-reward-label {
+  padding: 1rem 0 1rem 0;
+  font-size: 0.8rem;
 }
 
 @media (min-width: 720px) {

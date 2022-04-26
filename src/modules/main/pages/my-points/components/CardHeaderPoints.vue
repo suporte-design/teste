@@ -3,7 +3,7 @@
     <q-card-section class="card-points-header card-points-header-compacted" ref="cardPointsHeader" :style="`background-color: ${backgroundColor}`">
       <div class="row">
         <div class="col-2 column justify-center items-center" v-if="clusterPartnerId === clusterId"><img src="../assets/icons/user-icon.svg" alt="" /></div>
-        <div :class="`${clusterPartnerId === clusterId ? 'col-8' : 'col-10'} column justify-around items-start`">
+        <div :class="`${clusterPartnerId === clusterId ? 'col-8' : 'col-10 q-pl-md q-my-sm'} column justify-around items-start`">
           <span :class="`${clusterPartnerId === clusterId ? '' : ''} card-points-header-title`">{{level}}</span>
           <span class="card-points-header-subtitle" v-if="clusterPartnerId === clusterId">(Você está aqui)</span>
         </div>
