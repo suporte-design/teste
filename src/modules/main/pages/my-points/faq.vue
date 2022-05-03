@@ -40,7 +40,7 @@
         </span>
         <span class="card-border-bottom"></span>
       </div>
-      <div class="points-info-container q-pb-md">
+      <div class="points-info-container q-pb-md" v-if="!faqQuestions">
         <title-group class="desktop-container container-limited-60" icon="grafic" title="COMO GANHAR MAIS CRÉDITOS?"></title-group>
         <span class="sub-title-info desktop-container container-limited-60">Preparamos outras ações para você receber ainda mais créditos</span>
         <div class="desktop-container container-limited-80 row justify-around">
@@ -232,7 +232,8 @@ body #app {
   }
 
   .container-limited-60 {
-    width: 60%;
+    width: 100%;
+    margin: 1rem;
   }
 
   .container-limited-80 {

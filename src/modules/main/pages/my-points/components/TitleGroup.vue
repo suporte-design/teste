@@ -53,7 +53,7 @@ export default {
 
 @media (min-width: 1500px) {
   .icon-title-group {
-    width: 2%;
+    width: 3%;
   }
 }
 </style>
