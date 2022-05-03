@@ -119,7 +119,7 @@ export default {
         })
         
     onBeforeMount(async () => {
-      await fetchGiftCards(`?preco_ate=30.00`)
+      await fetchGiftCards()
       giftCards.value = getGiftCards.value
       await fetchGiftCardSuppliers()
       giftCardSuppliers.value = getGiftCardSuppliers.value

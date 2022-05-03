@@ -17,7 +17,7 @@
       <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">VER MENOS</span>
     </q-card-section>
     <q-card-section class="course-card-button flex items-center justify-center q-p-none">
-      <q-btn color="black" :label="`${titleButton}`"/>
+      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal')"/>
     </q-card-section>
   </q-card>
 </template>
@@ -193,22 +193,77 @@ export default {
 
 @media (min-width: 700px) {
   .course-card {
-    width: 30%;
-    height: 200px;
+    width: 40%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .course-card {
+    width: 40%;
+    height: 300px;
     position: relative;
   }
 
   .course-container-card-image {
+    width: 50%;
     position: absolute;
+    top: 0;
     left: 0
+  }
+
+  .course-card-title {
+    font-size: 1rem;
+    display: inline;
+    z-index: 9;
+  }
+
+  .course-card-title:nth-child(1) {
+    position: absolute;
+    top: 10%;
+    left: 44%;
+    span {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+  }
+
+  .course-card-title:nth-child(2) {
+    position: absolute;
+    top: 30%;
+    left: 44%;
+    span {
+      font-size: 1.2rem;
+    }
+  }
+
+  .course-container-card-description {
+    width: 60%;
+    display: inline;
+    position: absolute;
+    left: 40%;
+    top: 40%;
+  }
+
+  .show-more-btn {
+    width: 60%;
+    display: inline;
+    position: absolute;
+    left: 25%;
+    top: 40%;
+  }
+
+  .course-card-button {
+    width: 40%;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 5%;
+
   }
 }
 
-@media (min-width: 1000px) {
-  .course-card {
-    width: 25%;
-  }
-
+/*@media (min-width: 1000px) {
   .course-card-button {
     height: 90px;
     button {
@@ -234,7 +289,7 @@ export default {
       height: 35px;
     }
   }
-}
+}*/
 
 @media (min-width: 1400px) {
   .course-card {

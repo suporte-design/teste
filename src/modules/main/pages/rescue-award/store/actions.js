@@ -183,7 +183,6 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @returns {*}
  */
  export const fetchGiftCards = ({dispatch}, options = '') => {
-   alert(options)
   return new Promise( (resolve, reject) => {
       services.rescue_award.giftCards(options).then( (resources) => {
           dispatch('setGiftCards', resources)

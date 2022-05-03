@@ -44,6 +44,7 @@
       :description="item.descricao"
       titleButton="SELECIONE"
       :value="toMoneyLabel(parseInt(item.preco))"
+      v-on:openModal="openModal"
     >
     </v-card>
     <!--<q-card style="width: 100%; height: 300px;">
