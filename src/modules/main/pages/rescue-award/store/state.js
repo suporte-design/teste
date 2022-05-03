@@ -7,4 +7,8 @@ export default {
     trade_on_request: false,
     rewards_closed: [],
     rewards_opened: [],
+    gift_cards: [],
+    gift_card_suppliers: [],
+    gift_card_categories: [],
+    gift_card_departments: [],
 }

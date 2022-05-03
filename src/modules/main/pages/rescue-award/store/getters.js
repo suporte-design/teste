@@ -45,3 +45,15 @@ export const getRewardClosed = ({ rewards_closed }) => {
 export const getRewardOpened = ({ rewards_opened }) => {
     return rewards_opened || []
 }
+export const getGiftCards = ({ gift_cards }) => {
+    return gift_cards || []
+}
+export const getGiftCardSuppliers = ({ gift_card_suppliers }) => {
+    return gift_card_suppliers || []
+}
+export const getGiftCardCategories = ({ gift_card_categories }) => {
+    return gift_card_categories || []
+}
+export const getGiftCardDepartments = ({ gift_card_departments }) => {
+    return gift_card_departments || []
+}
