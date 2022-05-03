@@ -96,20 +96,13 @@ export default {
     }
 
     function select(item = null){
-      if(canRescueValue()){
-        console.log('---------AAAAA-------')
-        console.log(props.option)
-        console.log('---------AAAAA-------')
-        let data = {
-          /*amount: props.point,
-          id_premio: props.type.toString(),
-          observation: 'sem observação',
-          reward_option_id: props.option.reward_option_id,*/
-      
-          amount: props.point,
+      if(!canRescueValue()){
+        
+        let data = { 
+          amount: parseFloat(item.preco_de),
           observation: "",
           reward_option_id: props.option.reward_option_id,
-          external_id: null,
+          external_id: item.codigo,
           quantity: 1
         }
 
