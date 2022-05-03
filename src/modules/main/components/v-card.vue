@@ -17,7 +17,7 @@
       <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">VER MENOS</span>
     </q-card-section>
     <q-card-section class="course-card-button flex items-center justify-center q-p-none">
-      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal')"/>
+      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal', item)"/>
     </q-card-section>
   </q-card>
 </template>
@@ -46,6 +46,10 @@ export default {
     value: {
       type: String,
       default: ''
+    },
+    item: {
+      type: Object,
+      required: true
     }
   },
   setup() {

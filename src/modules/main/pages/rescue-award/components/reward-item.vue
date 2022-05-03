@@ -44,22 +44,11 @@
       :description="item.descricao"
       titleButton="SELECIONE"
       :value="toMoneyLabel(parseInt(item.preco))"
+      :item="item"
       v-on:openModal="openModal"
     >
     </v-card>
-    <!--<q-card style="width: 100%; height: 300px;">
-      <q-card-section>
-        <span>{{ item.fornecedor_nome }}</span>
-      </q-card-section>
-    </q-card>-->
   </div>
-  <!--<div class="reward-more-item default-rounded" style="overflow-x: scroll">
-    <p class="title">{{ item.fornecedor_nome }}</p>
-    <q-img :src="(JSON.parse(item.imagens)).g" />
-    <p class="price text-subtitle1"><span>Valor:</span><span> {{ toMoneyLabel(parseInt(item.preco)) }}</span></p>
-    <p class="tax text-subtitle1" v-if="false"><span>Taxa:</span> <span>R$ 30,00</span></p>
-    <q-btn @click="openModal" color="white" label="Selecione" flat style="border-radius: 0 0 8px 8px" />
-  </div>-->
 </template>
 <script>
 import VCard from '../../../components/v-card'
@@ -83,6 +72,7 @@ export default {
     VCard
   },
   setup (props, root) {
+    let itemSelected = ref(null)
     const dialog = ref(false),
         email = ref(''),
         emailWrong = ref(false),
@@ -93,7 +83,8 @@ export default {
           userEmail: 'userEmail'
         })
 
-    function openModal() {
+    function openModal(item) {
+      itemSelected.value = item
       dialog.value = true
     }
 
@@ -103,7 +94,7 @@ export default {
       confirmWrong.value = false
 
       if(email.value === userEmail.value && confirm.value.toLowerCase() === 'aceito'){
-        root.emit('selected', {...props.item})
+        root.emit('selected', {...props.item, itemSelected: itemSelected.value})
       } else {
         if(email.value !== userEmail.value){
           emailWrong.value = true
@@ -113,8 +104,6 @@ export default {
         }
       }
     }
-
-
 
     return {
       openModal,
