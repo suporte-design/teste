@@ -14,13 +14,20 @@
       <span>{{toMoneyLabel(min_value)}}</span>
     </p>
     <div class="footer text-center">
-      <reward-items v-if="option.hasChildren"
+      <reward-items v-if="option.hasChildren && title === 'Gift Card'"
                     :option="option"
                     :recuse_in_request="in_request"
                     :disabled="canRescueValue() === false"
                     @selected="select"
       />
-      <q-btn v-else class="q-ma-sm default-rounded text-weight-regular"
+
+      <reward-items2 v-if="option.hasChildren && title !== 'Gift Card'"
+                    :option="option"
+                    :recuse_in_request="in_request"
+                    :disabled="canRescueValue() === false"
+                    @selected="select"
+      />
+      <q-btn v-if="!option.hasChildren" class="q-ma-sm default-rounded text-weight-regular"
              @click="select"
              :disable="canRescueValue() === false"
              unelevated
@@ -35,11 +42,12 @@ import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
 import {useRouter} from "vue-router";
 import RewardItems from "./reward-items";
+import RewardItems2 from "./reward-items2";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
 const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
-  components: {RewardItems},
+  components: {RewardItems, RewardItems2},
   props: {
     title: {
       type: String,
