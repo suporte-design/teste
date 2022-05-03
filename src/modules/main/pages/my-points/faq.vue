@@ -175,7 +175,7 @@ body #app {
   width: 100%;
   height: 4.5rem;
   margin: 0 0 1rem 0;
-  background-color: transparent;
+  background-color: #fff;
   border: 2px solid #00000077;
   border-radius: 15px;
   box-shadow: inset 0 0 3px 3px #00000044;
