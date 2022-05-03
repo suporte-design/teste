@@ -10,6 +10,47 @@ import * as types from './mutation-types'
 export const setRewardInfo = ({ commit }, payload) => {
     commit(types.SET_REWARD_INFO, payload)
 }
+
+/**
+ * set suppliers action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setGiftCards = ({ commit }, payload) => {
+    commit(types.SET_GIFT_CARDS, payload)
+}
+
+/**
+ * set suppliers action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setGiftCardSuppliers = ({ commit }, payload) => {
+    commit(types.SET_GIFT_CARD_SUPPLIERS, payload)
+}
+
+/**
+ * set categories action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setGiftCardCategories = ({ commit }, payload) => {
+    commit(types.SET_GIFT_CARD_CATEGORIES, payload)
+}
+
+/**
+ * set departments action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setGiftCardDepartments = ({ commit }, payload) => {
+    commit(types.SET_GIFT_CARD_DEPARTMENTS, payload)
+}
+
 /**
  * set reward closed action
  *
@@ -132,4 +173,75 @@ export const fetchRewardOptionItems = (context, payload) => {
             resolve(response)
         }).catch( (error) => reject(error) )
     })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param filters
+ * @returns {*}
+ */
+ export const fetchGiftCards = ({dispatch}, options = '') => {
+   alert(options)
+  return new Promise( (resolve, reject) => {
+      services.rescue_award.giftCards(options).then( (resources) => {
+          dispatch('setGiftCards', resources)
+          resolve()
+      }).catch( (error) => reject(error) )
+          .finally( () => dispatch('setGiftCards', false) )
+  })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+ export const fetchGiftCardSuppliers = ({dispatch}) => {
+  return new Promise( (resolve, reject) => {
+      services.rescue_award.giftCardSupplyers().then( (resources) => {
+          dispatch('setGiftCardSuppliers', resources)
+          resolve()
+      }).catch( (error) => {
+        return reject(error) 
+      })
+          .finally( () => dispatch('setGiftCardSuppliers', false) )
+  })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+ export const fetchGiftCardCategories = ({dispatch}) => {
+  return new Promise( (resolve, reject) => {
+      services.rescue_award.giftCardCategories().then((resources) => {
+          dispatch('setGiftCardCategories', resources)
+          resolve()
+      }).catch( (error) => reject(error) )
+          .finally( () => dispatch('setGiftCardCategories', false) )
+  })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+ export const fetchGiftCardDepartments = ({dispatch}) => {
+  return new Promise( (resolve, reject) => {
+      services.rescue_award.giftCardDepartments().then((resources) => {
+          dispatch('setGiftCardDepartments', resources)
+          resolve()
+      }).catch( (error) => reject(error) )
+          .finally( () => dispatch('setGiftCardDepartments', false) )
+  })
 }

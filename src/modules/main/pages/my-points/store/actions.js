@@ -29,6 +29,47 @@ export const setCategoryFilterId = ({ commit }, id) => {
 export const setPoints = ({ commit }, payload) => {
     commit(types.SET_POINTS, payload)
 }
+
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCommission = ({ commit }, payload) => {
+    commit(types.SET_COMMISSION, payload)
+}
+
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setSplitExceptions = ({ commit }, payload) => {
+    commit(types.SET_SPLIT_EXCEPTIONS, payload)
+}
+
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setPartner = ({ commit }, payload) => {
+    commit(types.SET_PARTNER, payload)
+}
+
+/**
+ * set points action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setSplitClusters = ({ commit }, payload) => {
+    commit(types.SET_SPLIT_CLUSTERS, payload)
+}
+
 /**
  * set points action
  *
@@ -127,5 +168,81 @@ export const fetchPoints = ({ dispatch }, payload) => {
             resolve()
         }).catch( (error) => reject(error) )
             .finally( () => dispatch('setPointsInRequest', false) )
+    })
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchCommission = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getCommission().then( (resources) => {
+            dispatch('setCommission', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setCommission', false) )
+    })
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchSplitExceptions = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getSplitExceptions().then( (resources) => {
+            dispatch('setSplitExceptions', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setSplitExceptions', false) )
+    })
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchPartner = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getPartner().then( (resources) => {
+            dispatch('setPartner', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setPartner', false) )
+    })
+}
+
+/**
+ * action to fetch category
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchSplitClusters = ({ dispatch }) => {
+
+    return new Promise( (resolve, reject) => {
+
+        services.my_points.getSplitClusters().then( (resources) => {
+            dispatch('setSplitClusters', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setSplitClusters', false) )
     })
 }

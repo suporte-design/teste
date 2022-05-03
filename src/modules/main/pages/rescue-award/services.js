@@ -1,7 +1,7 @@
 /**
  * @me_store-services
  */
-import {baseUrlReward} from "@/shared/http/api";
+import {baseUrlReward, baseUrlCC} from "@/shared/http/api";
 
 export default {
     /**
@@ -38,5 +38,33 @@ export default {
      * @returns {{method: string, url: string}}
      */
     rewardMoreItems:  () => ({ method: "GET", url: '/api/v1/rewards/page-layout-more/{option_id}', baseURL: baseUrlReward }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    giftCards:  (options = '') => ({ method: "GET", url: `/api/v1/giftty/prods${options}`, baseURL: baseUrlCC }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    giftCardSupplyers:  () => ({ method: "GET", url: '/api/v1/giftty/prods/cad/fornecedores', baseURL: baseUrlCC }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+     giftCardCategories:  () => ({ method: "GET", url: '/api/v1/giftty/prods/cad/categorias', baseURL: baseUrlCC }),
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    giftCardDepartments:  () => ({ method: "GET", url: '/api/v1/giftty/prods/cad/departamentos', baseURL: baseUrlCC }),
 
 }

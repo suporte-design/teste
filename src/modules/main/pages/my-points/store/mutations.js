@@ -20,6 +20,34 @@ export default {
     },
     /**
      * @param state
+     * @param commission
+     */
+    [types.SET_COMMISSION] (state, commission) {
+        state.commission = commission
+    },
+    /**
+     * @param state
+     * @param split_exceptions
+     */
+    [types.SET_SPLIT_EXCEPTIONS] (state, split_exceptions) {
+        state.split_exceptions = split_exceptions
+    },
+    /**
+     * @param state
+     * @param partner
+     */
+    [types.SET_PARTNER] (state, partner) {
+        state.partner = partner
+    },
+    /**
+     * @param state
+     * @param cluster
+     */
+    [types.SET_SPLIT_CLUSTERS] (state, cluster) {
+        state.cluster = cluster
+    },
+    /**
+     * @param state
      * @param total_points
      */
     [types.SET_TOTAL_POINTS] (state, total_points) {

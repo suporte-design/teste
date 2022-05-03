@@ -39,4 +39,32 @@ export default {
     [types.SET_OPENED_REWARDS] (state, rewards_opened) {
         state.rewards_opened = rewards_opened
     },
+    /**
+     * @param state
+     * @param gift_cards
+     */
+    [types.SET_GIFT_CARDS] (state, gift_cards) {
+        state.gift_cards = gift_cards
+    },
+    /**
+     * @param state
+     * @param gift_card_suppliers
+     */
+    [types.SET_GIFT_CARD_SUPPLIERS] (state, gift_card_suppliers) {
+        state.gift_card_suppliers = gift_card_suppliers
+    },
+    /**
+     * @param state
+     * @param gift_card_categories
+     */
+    [types.SET_GIFT_CARD_CATEGORIES] (state, gift_card_categories) {
+        state.gift_card_categories = gift_card_categories
+    },
+    /**
+     * @param state
+     * @param gift_card_departments
+     */
+    [types.SET_GIFT_CARD_DEPARTMENTS] (state, gift_card_departments) {
+        state.gift_card_departments = gift_card_departments
+    },
 }
