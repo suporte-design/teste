@@ -27,8 +27,8 @@
                     :disabled="canRescueValue() === false"
                     @selected="select"
       />
-      <q-btn v-if="!option.hasChildren" class="q-ma-sm default-rounded text-weight-regular"
-             @click="select"
+      <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-sm default-rounded text-weight-regular"
+             @click="select(null)"
              :disable="canRescueValue() === false"
              unelevated
              color="dark"
@@ -83,7 +83,6 @@ export default {
     }
   },
   setup(props){
-
     const {in_request} = useGetters({
       in_request: 'tradeInRequest'
     }), { rescueReward } = useActions(['rescueReward'])
@@ -104,18 +103,12 @@ export default {
     }
 
     function select(item = null){
-      if(!canRescueValue()){
-        
+      if(canRescueValue()){
         let data = { 
-          amount: parseFloat(item.preco_de),
-          observation: "",
+          amount: item !== null ? parseFloat(item.preco_de) : props.point,
           reward_option_id: props.option.reward_option_id,
-          external_id: item.codigo,
+          external_id: item === null ? null : item.codigo,
           quantity: 1
-        }
-
-        if(item){
-          data.reward_option_more_id = item.id
         }
 
         rescueReward(data).then( () => {

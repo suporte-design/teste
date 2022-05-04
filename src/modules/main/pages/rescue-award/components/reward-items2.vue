@@ -58,9 +58,9 @@
 import { ref } from 'vue'
 import SearchBar from "../../../components/search-bar";
 import RewardItem from "./reward-item2";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+// import {createNamespacedHelpers} from "vuex-composition-helpers";
 import Pagination from "../../../components/pagination";
-const { useActions } = createNamespacedHelpers('rescue_award')
+// const { useActions } = createNamespacedHelpers('rescue_award')
 export default {
   components: {Pagination, RewardItem, SearchBar},
   props:{
@@ -82,10 +82,10 @@ export default {
         filter_value = ref(null),
         current_page = ref(1),
         bar = ref(false),
-        in_request = ref('false'),
-        {fetchRewardOptionItems} = useActions(['fetchRewardOptionItems'])
+        in_request = ref('false')
+        // {fetchRewardOptionItems} = useActions(['fetchRewardOptionItems'])
 
-    function fetch(){
+    /* function fetch(){
       in_request.value = true
       let payload = {
         page: current_page.value,
@@ -100,7 +100,7 @@ export default {
       }).finally( () => {
         in_request.value = false
       })
-    }
+    } */
 
     function onSearchValueUpdated(value) {
       filter_value.value = value && value.length ? value:null
@@ -117,7 +117,7 @@ export default {
       root.emit('selected', item)
     }
 
-    fetch()
+    // fetch()
 
     return {
       bar,

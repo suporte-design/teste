@@ -207,7 +207,7 @@ export default {
     height: 300px;
     position: relative;
     display: inline-block;
-    margin: 1rem;
+    margin: 0.5rem;
   }
 
   .course-container-card-image {
@@ -228,7 +228,7 @@ export default {
     top: 8%;
     left: 44%;
     span {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: bold;
     }
   }
@@ -256,7 +256,7 @@ export default {
     display: inline;
     position: absolute;
     left: 25%;
-    top: 50%;
+    bottom: 0;
   }
 
   .course-card-button {
@@ -264,9 +264,9 @@ export default {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    bottom: 5%;
+    bottom: 0;
     button {
-      font-size: 1.1rem;
+      font-size: 0.9rem;
     }
   }
 }

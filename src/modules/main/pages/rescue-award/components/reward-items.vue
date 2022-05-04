@@ -9,7 +9,15 @@
            :label="$t('global.select')" />
     <q-dialog v-model="bar" persistent position="bottom">
      <q-card class="bg-grey-1 overflow-scroll"
-              :style="{width: '100vw', maxWidth: '100vw', minHeight: '100vh', position: 'fixed', top: '0', left: '0'}">
+              :style="{width: '80vw', maxWidth: '80vw', minHeight: '80vh', position: 'fixed', bottom: '0', left: '50%', transform: 'translateX(-50%)'}">
+        <q-bar class="bg-dark text-white">
+          <q-icon name="whatshot" />
+          <div>{{ $t('my_points.award.select_u_option', { type: option.title }) }}</div>
+          <q-space />
+          <q-btn dense flat icon="close" v-close-popup>
+            <q-tooltip>Close</q-tooltip>
+          </q-btn>
+        </q-bar>
         <q-card-section class="q-pt-none">
           <div class="row justify-center q-ma-lg">
             <search-bar
@@ -113,7 +121,6 @@ export default {
         current_page = ref(1),
         bar = ref(false),
         in_request = ref('false'),
-        {fetchRewardOptionItems} = useActions(['fetchRewardOptionItems']),
         {fetchGiftCards, fetchGiftCardSuppliers, fetchGiftCardCategories, fetchGiftCardDepartments} = useActions({
           fetchGiftCards: 'fetchGiftCards',
           fetchGiftCardSuppliers: 'fetchGiftCardSuppliers',
@@ -139,23 +146,6 @@ export default {
       
     })
 
-    function fetch(){
-      in_request.value = true
-      let payload = {
-        page: current_page.value,
-        option_id: props.option.reward_option_id
-      }
-      if(filter_value.value){
-        payload.search = filter_value.value
-      }
-
-      fetchRewardOptionItems(payload).then( (response) => {
-        resource.value = response
-      }).finally( () => {
-        in_request.value = false
-      })
-    }
-
     function onSearchValueUpdated(value) {
       filter_value.value = value && value.length ? value:null
       fetch();
@@ -179,8 +169,6 @@ export default {
         arrowDown.value.classList.remove('arrow-down-icon-opened')
       }
     }
-
-    fetch()
 
     return {
       bar,
@@ -213,8 +201,8 @@ export default {
 }
 
 .background-white-area-container {
-  width: 100vw;
-  min-height: 100vh;
+  width: 80vw;
+  min-height: 80vh;
   background-color: #FFFFFF;
   position: fixed;
   top: 0;
