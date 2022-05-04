@@ -203,9 +203,11 @@ export default {
 
 @media (min-width: 1200px) {
   .course-card {
-    width: 40%;
+    width: 30%;
     height: 300px;
     position: relative;
+    display: inline-block;
+    margin: 1rem;
   }
 
   .course-container-card-image {
@@ -223,20 +225,20 @@ export default {
 
   .course-card-title:nth-child(1) {
     position: absolute;
-    top: 10%;
+    top: 8%;
     left: 44%;
     span {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       font-weight: bold;
     }
   }
 
   .course-card-title:nth-child(2) {
     position: absolute;
-    top: 30%;
+    top: 20%;
     left: 44%;
     span {
-      font-size: 1.2rem;
+      font-size: 1rem;
     }
   }
 
@@ -244,8 +246,9 @@ export default {
     width: 60%;
     display: inline;
     position: absolute;
+    font-size: 1rem;
     left: 40%;
-    top: 40%;
+    top: 25%;
   }
 
   .show-more-btn {
@@ -253,17 +256,18 @@ export default {
     display: inline;
     position: absolute;
     left: 25%;
-    top: 40%;
+    top: 50%;
   }
 
   .course-card-button {
-    width: 40%;
-    font-size: 1.2rem;
+    width: 60%;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     bottom: 5%;
-
+    button {
+      font-size: 1.1rem;
+    }
   }
 }
 

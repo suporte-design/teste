@@ -1,54 +1,52 @@
 <template>
-  <div style="width: 100%">
-    <q-dialog v-model="dialog">
-      <q-card>
-        <q-card-section class="row justify-center">
-          <q-img :src="item.image"></q-img>
-        </q-card-section>
+  <q-dialog v-model="dialog">
+    <q-card>
+      <q-card-section class="row justify-center">
+        <q-img :src="item.image"></q-img>
+      </q-card-section>
 
-        <q-card-section class="q-pt-none q-mb-lg column items-center">
-          <p>Giftcard será enviado para seu e-mail de cadastro</p>
-          <p><strong>{{ emailHidden }}</strong></p>
-          <q-input  filled label="Email" dense v-model="email" lazy-rules :style="{width: '300px'}" />
-          <div v-show="emailWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">Email não confere!</div>
-            </div>
+      <q-card-section class="q-pt-none q-mb-lg column items-center">
+        <p>Giftcard será enviado para seu e-mail de cadastro</p>
+        <p><strong>{{ emailHidden }}</strong></p>
+        <q-input  filled label="Email" dense v-model="email" lazy-rules :style="{width: '300px'}" />
+        <div v-show="emailWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">Email não confere!</div>
           </div>
-        </q-card-section>
-        <ul class="q-mb-lg">
-          <li>Você não conseguirá desfazer essa ação, após clicar no Enviar</li>
-          <li>O vale presente será enviado para o email cadastral.<br>
-            <strong>Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher</strong>.</li>
-          <li>Garanta que o email está correto e somente você tem acesso à sua caixa postal</li>
-          <li>Mantenha o código do seu vale presente privado, não compartilhe com terceiros</li>
-        </ul>
-        <q-card-section class="q-pt-none column items-center q-mb-lg q-mt-lg">
-          <p>Digite " Aceito "</p>
-          <q-input filled label="'Aceito'" dense v-model="confirm" lazy-rules :style="{width: '300px'}" />
-          <div v-show="confirmWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">O termo 'Aceito' não está digitado corretamente!</div>
-            </div>
+        </div>
+      </q-card-section>
+      <ul class="q-mb-lg">
+        <li>Você não conseguirá desfazer essa ação, após clicar no Enviar</li>
+        <li>O vale presente será enviado para o email cadastral.<br>
+          <strong>Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher</strong>.</li>
+        <li>Garanta que o email está correto e somente você tem acesso à sua caixa postal</li>
+        <li>Mantenha o código do seu vale presente privado, não compartilhe com terceiros</li>
+      </ul>
+      <q-card-section class="q-pt-none column items-center q-mb-lg q-mt-lg">
+        <p>Digite " Aceito "</p>
+        <q-input filled label="'Aceito'" dense v-model="confirm" lazy-rules :style="{width: '300px'}" />
+        <div v-show="confirmWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">O termo 'Aceito' não está digitado corretamente!</div>
           </div>
-        </q-card-section>
-        <q-card-actions align="center" class="text-primary">
-          <q-btn color="dark" label="Enviar" @click="onButtonClick" />
-          <q-btn color="dark" label="Cancelar" v-close-popup />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
-    <v-card
-      :title="item.fornecedor_nome"
-      :img="(JSON.parse(item.imagens)).g"
-      :description="item.descricao"
-      titleButton="SELECIONE"
-      :value="toMoneyLabel(parseInt(item.preco))"
-      :item="item"
-      v-on:openModal="openModal"
-    >
-    </v-card>
-  </div>
+        </div>
+      </q-card-section>
+      <q-card-actions align="center" class="text-primary">
+        <q-btn color="dark" label="Enviar" @click="onButtonClick" />
+        <q-btn color="dark" label="Cancelar" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+  <v-card
+    :title="item.fornecedor_nome"
+    :img="(JSON.parse(item.imagens)).g"
+    :description="item.descricao"
+    titleButton="SELECIONE"
+    :value="toMoneyLabel(parseInt(item.preco))"
+    :item="item"
+    v-on:openModal="openModal"
+  >
+  </v-card>
 </template>
 <script>
 import VCard from '../../../components/v-card'

@@ -13,6 +13,7 @@
         <q-card-section class="q-pt-none">
           <div class="row justify-center q-ma-lg">
             <search-bar
+                class="search-mobile"
                 @updated="onSearchValueUpdated"
                 :expanded="true"
                 :disabled="false"
@@ -20,21 +21,29 @@
             />
           </div>
           <reward-card-information :value="option.incentive_string" />
-          <div class="filter-button-container row justify-center items-center">
-            <div class="row justify-center items-center">
-              <button class="reward-filter-button row items-center justify-center" @click="openFilters">
-                FILTROS
-                <img ref="arrowDown" class="arrow-down-icon" src="../assets/icons/arrow-down.svg" />
-                </button>
+          <div class="reward-container-page">
+            <div class="filter-button-container row justify-center items-center">
+              <div class="row justify-center items-center">
+                <button class="reward-filter-button row items-center justify-center" @click="openFilters">
+                  FILTROS
+                  <img ref="arrowDown" class="arrow-down-icon" src="../assets/icons/arrow-down.svg" />
+                  </button>
+              </div>
+            </div>
+            <div class="search-desktop">
+              <img src="../assets/icons/search-icon.svg" alt="">
+              <input type="text" />
             </div>
           </div>
           <reward-filter
             v-if="isOpened"
             :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments]"
           />
-          <div class="row items-center justify-between" style="width: 90%; height: 35px; border-radius: 16px; margin: 2rem auto; background-color: #ccc">
-            <span class="q-ml-lg" style="font-size: 1rem"><strong>#Valor até {{ option.incentive_string }}</strong></span>
-            <span class="q-mr-lg" @click="1+1"><img src="../assets/icons/cancel-icon.svg" /></span>
+          <div class="reward-container-page">
+            <div class="hashtag-container row items-center justify-between">
+              <span class="q-ml-lg" style="font-size: 1rem"><strong>#Valor até {{ option.incentive_string }}</strong></span>
+              <span class="q-mr-lg" @click="1+1"><img src="../assets/icons/cancel-icon.svg" /></span>
+            </div>
           </div>
           <q-scroll-area
             :thumb-style="{ width: '5px' }"
@@ -195,6 +204,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.reward-container-page {
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+}
+
 .background-white-area-container {
   width: 100vw;
   min-height: 100vh;
@@ -257,11 +274,80 @@ export default {
   color: #00000077;
 }
 
+.search-desktop {
+  opacity: 0;
+}
+
+.hashtag-container {
+  width: 90%;
+  height: 35px;
+  border-radius: 16px;
+  margin: 2rem auto;
+  background-color: #ccc;
+}
+
 @media (min-width: 500px) {
   .gift-cards-container {
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
     background-color: transparent;
+    display: inline-block;
+  }
+
+  .hashtag-container {
+    width: 30%;
+    margin: -2rem auto 0 0;
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gift-cards-container {
+    padding: 0 5%;
+  }
+
+  .filter-button-container {
+    width: 46.5%;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    margin: 0 0 0 0;
+    div {
+      background-color: #fff;
+      button {
+        background-color: #fff;
+        display: flex;
+        justify-content: start;
+      }
+    }
+  }
+
+  .search-mobile {
+    display: none;
+  }
+
+  .search-desktop {
+    opacity: 1;
+    width: 46.5%;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 25px;
+    position: relative;
+    img {
+      position: absolute;
+      left: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+    }
+    input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      padding: 0 0 0 5rem;
+      border-radius: 25px;
+    }
   }
 }
 </style>
