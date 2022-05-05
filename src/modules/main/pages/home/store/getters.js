@@ -115,14 +115,6 @@ export const rewardWidgets = (state) => {
     return [
         {
             ...conf,
-            title: 'dashboard.reward_points_balance',
-            value: state.reward_points_balance || 0,
-            type: 'number',
-            link: null,
-
-        },
-        {
-            ...conf,
             title: 'dashboard.reward_points_received',
             value: state.reward_points_received || 0,
             type: 'number',
@@ -142,7 +134,14 @@ export const rewardWidgets = (state) => {
             type: 'number',
             sub_label: '(nos próximos 3 meses)'
         },
+        {
+            ...conf,
+            title: 'dashboard.reward_points_balance',
+            value: state.reward_points_balance || 0,
+            type: 'number',
+            link: null,
 
+        },
     ]
 }
 
