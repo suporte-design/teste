@@ -156,14 +156,7 @@ export default {
   },
 
   setup() {
-    const getImgPath = (icon) => {
-      let ab = icon;
-      console.log(ab);
-      let require = require("/public/1.png");
-      return require;
-    };
     return {
-      getImgPath,
       fakeSeries() {
         let series = [];
         while (series.length < 5) {

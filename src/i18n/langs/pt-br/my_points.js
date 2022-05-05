@@ -14,7 +14,7 @@ export default {
   points: 'Créditos',
   you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} créditos do seu saldo acumulado',
   award_closed: {
-    title: "Meus prêmios resgatados"
+    title: "Meus Prêmios"
   },
   award: {
     title: 'Resgate de créditos',

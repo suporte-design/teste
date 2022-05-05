@@ -118,7 +118,6 @@ export const rewardWidgets = (state) => {
             ...conf,
             title: 'dashboard.reward_points_received',
             icon: 'received.png',
-
             value: state.reward_points_received || 0,
             type: 'number',
             link: 'my-points/extracts'
@@ -145,15 +144,14 @@ export const rewardWidgets = (state) => {
             icon: 'total.png',
             value: state.reward_points_balance || 0,
             type: 'number',
-            link: null,
+            link: '',
 
         },
     ]
 
-    if (state.reward_points_expired == 0) {
+    if (state.reward_points_expired === 0) {
         data.splice(2, 1)
     }
-    console.log(data)
     return data
 }
 

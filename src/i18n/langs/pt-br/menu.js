@@ -4,11 +4,12 @@ export default {
     store: 'Meus Produtos',
     home: 'Homepage',
     faq: 'FAQ',
-    mag: 'Minha Área de Conteúdo',
+    mag: 'Área de Conteúdo',
     me_store: 'Minha Loja',
-    my_points: 'Meus Créditos',
+    my_points: 'Extrato de Créditos',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",
+    my_points_recueds: "Meus Prêmios",
     account: {
         index: 'Conta',
         children: {
