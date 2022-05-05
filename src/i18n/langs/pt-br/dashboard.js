@@ -20,8 +20,8 @@ export default {
         bonification: "Valor total de bonificações a receber (todos os períodos).",
     },
     reward_points_balance: 'Saldo Atual',
-    reward_points_received: 'Pontos Recebidos',
-    reward_points_rescue: 'Pontos Resgatados',
-    reward_points_expired: 'Pontos a expirar',
-    graph_points_title: 'Grafico de pontos diario'
+    reward_points_received: 'Créditos Recebidos',
+    reward_points_rescue: 'Créditos Resgatados',
+    reward_points_expired: 'Créditos a expirar',
+    graph_points_title: 'Grafico de créditos diario'
 }

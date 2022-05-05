@@ -6,7 +6,7 @@ export default {
     faq: 'FAQ',
     mag: 'Minha Área de Conteúdo',
     me_store: 'Minha Loja',
-    my_points: 'Meus Pontos',
+    my_points: 'Meus Créditos',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",
     account: {
