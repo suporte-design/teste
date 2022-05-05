@@ -2,7 +2,7 @@ export default {
     title: 'Dashboard',
     visitors: 'Visitantes',
     voucher_title: 'Voucher',
-    invite_title: 'Voce tem {value} convites',
+    invite_title: 'Você tem {value} convites',
     last_points_released: 'Últimos lançamentos',
     order_quantity: 'Pedidos',
     commission_opened: 'Bonificações',
@@ -19,9 +19,9 @@ export default {
     tooltip_message: {
         bonification: "Valor total de bonificações a receber (todos os períodos).",
     },
-    reward_points_balance: 'Saldo Atual',
+    reward_points_balance: 'Total de créditos',
     reward_points_received: 'Créditos Recebidos',
     reward_points_rescue: 'Créditos Resgatados',
     reward_points_expired: 'Créditos a expirar',
-    graph_points_title: 'Grafico de créditos diario'
+    graph_points_title: 'Gráfico de créditos diario'
 }

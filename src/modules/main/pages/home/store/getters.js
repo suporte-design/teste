@@ -33,7 +33,7 @@ export const getShowUp = ({ show_up }) => {
  * @param reward_ranking
  * @return {{}}
  */
-export const getRewardRanking= ({ reward_ranking }) => {
+export const getRewardRanking = ({ reward_ranking }) => {
     return (reward_ranking || [])
 }
 /**
@@ -102,11 +102,11 @@ export const rewardWidgets = (state) => {
     let conf = {
         on_request: state.on_request,
         tooltip_message: '',
-        series: [{x: 0, y: 0}],
+        series: [{ x: 0, y: 0 }],
         details: {
-            current:0,
-            past:0,
-            percent:0,
+            current: 0,
+            past: 0,
+            percent: 0,
         },
         feeling: 'Z',
 
@@ -140,7 +140,7 @@ export const rewardWidgets = (state) => {
             title: 'dashboard.reward_points_expired',
             value: state.reward_points_expired || 0,
             type: 'number',
-            sub_label: '(nos proximos 3 meses)'
+            sub_label: '(nos próximos 3 meses)'
         },
 
     ]
@@ -263,8 +263,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 
 export const getWidgets = (state, getters) => {
 
-    if(getters.getDashboardMode === 'commission')
-    {
+    if (getters.getDashboardMode === 'commission') {
         return [
             getters.getTotalVisitors,
             getters.getTotalOrderQuantity,

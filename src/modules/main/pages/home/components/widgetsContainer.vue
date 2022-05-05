@@ -1,7 +1,7 @@
 <template>
-  <div class="row q-col-gutter-none justify-between bg-white widget-containers">
+  <div class="row justify-between bg-white widget-containers">
     <div
-      class="column wc items-center relative-position"
+      class="column wc items-left col"
       v-for="(v, n) in widgets"
       :key="`none-${n}`"
     >
@@ -31,6 +31,8 @@ export default {
     const { widgets } = useGetters({
       widgets: "getWidgets",
     });
+
+    console.log(widgets);
 
     return {
       widgets,

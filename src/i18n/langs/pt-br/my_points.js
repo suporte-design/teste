@@ -1,5 +1,6 @@
 export default {
   title: "Extrato de créditos",
+  rescueCredits: "Créditos Resgatados",
   title_how_get: "Como ganhar mais créditos",
   how_get: {
     header: 'Ações para pontuar'
@@ -23,7 +24,7 @@ export default {
     widget_bonus_title: 'Bonificação',
     voucher_title: 'Voucher',
     gift_card_title: 'Giftcard',
-    min_rescue_value: 'Valor minimo para retirar:',
+    min_rescue_value: 'Valor mínimo para retirar:',
     money_title: 'Dinheiro',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
