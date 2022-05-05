@@ -19,6 +19,12 @@ export default {
     tooltip_message: {
         bonification: "Valor total de bonificações a receber (todos os períodos).",
     },
+    icons: {
+        reward_points_balance: '/public/1.png',
+        reward_points_received: '/public/2.png',
+        reward_points_rescue: '/public/3.png',
+        reward_points_expired: '/public/4.png',
+    },
     reward_points_balance: 'Total de créditos',
     reward_points_received: 'Créditos Recebidos',
     reward_points_rescue: 'Créditos Resgatados',

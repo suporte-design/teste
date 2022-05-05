@@ -1,7 +1,7 @@
 <template>
-  <div class="row justify-between bg-white widget-containers">
+  <div class="row q-col-gutter-none justify-between bg-white widget-containers">
     <div
-      class="column wc items-left col"
+      class="column wc items-center relative-position"
       v-for="(v, n) in widgets"
       :key="`none-${n}`"
     >
@@ -15,6 +15,7 @@
         :series="v.series"
         :title="$t(v.title)"
         :link="v.link"
+        :icon="v.icon"
         :sub_label="v.sub_label || null"
         :tooltip_message="v.tooltip_message"
       />
@@ -40,6 +41,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .wc:not(:first-child) .widget-separator {
   width: 1px;

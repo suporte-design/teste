@@ -32,8 +32,6 @@
           <div class="row">
             <div class="col">
               {{ title }}
-            </div>
-            <div class="col">
               <q-btn
                 flat
                 round
@@ -56,41 +54,48 @@
           <div class="title-more-info" v-if="sub_label">
             <span class="text-capitalize text-ds-grey">{{ sub_label }}</span>
           </div>
-
         </div>
       </div>
-      <div class="widget-content q-mt-lg">
-        <vue3-autocounter
-          v-if="type === 'money'"
-          class="text-counter-size"
-          ref="counter"
-          :startAmount="0"
-          :endAmount="value"
-          :duration="1"
-          :prefix="$t('global.moneyTypeLabel') + ' '"
-          separator="."
-          decimalSeparator=","
-          :decimals="2"
-          :autoinit="true"
-        />
-        <vue3-autocounter
-          v-if="type === 'number'"
-          class="text-counter-size"
-          ref="counter"
-          :startAmount="0"
-          :endAmount="value"
-          :duration="1"
-          separator="."
-          :autoinit="true"
-        />
-      </div>
-      <div class="widget-footer items-center row justify-between">
-        <div class="text-small-info" :style="{ color: colorFeeling[feeling] }">
-          <q-icon name="expand_less" />
-          {{ type === "money" ? toMoneyLabel(details.past) : details.past }} (
-          {{ toPercent(details.percent) }}% )
+      <div class="row">
+        <div class="col-4 q-align-center q-mt-sm">
+          <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
-        <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
+        <div class="col-8">
+          <div class="widget-content q-mt-sm">
+            <vue3-autocounter
+              v-if="type === 'money'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              :prefix="$t('global.moneyTypeLabel') + ' '"
+              separator="."
+              decimalSeparator=","
+              :decimals="2"
+              :autoinit="true"
+            />
+            <vue3-autocounter
+              v-if="type === 'number'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              separator="."
+              :autoinit="true"
+            />
+            <div
+              class="text-small-info q-mt-sm"
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <q-icon name="expand_less" />
+              {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
+              ( {{ toPercent(details.percent) }}% )
+            </div>
+            <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -145,10 +150,20 @@ export default {
     series: {
       type: Array,
     },
+    icon: {
+      type: String,
+    },
   },
 
   setup() {
+    const getImgPath = (icon) => {
+      let ab = icon;
+      console.log(ab);
+      let require = require("/public/1.png");
+      return require;
+    };
     return {
+      getImgPath,
       fakeSeries() {
         let series = [];
         while (series.length < 5) {
@@ -207,6 +222,12 @@ export default {
   }
 }
 
+.img {
+  margin-left: 10px;
+  margin-top: 5px;
+  width: 3.5em;
+}
+
 .mobile {
   .dash-widget {
     padding: 10px;
@@ -233,6 +254,11 @@ export default {
       margin: none;
       padding: none;
     }
+  }
+  .img {
+    padding-top: 1px;
+    margin-left: 0px;
+    width: 3em;
   }
 }
 </style>

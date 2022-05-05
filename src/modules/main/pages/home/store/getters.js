@@ -83,6 +83,7 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
         title: 'dashboard.order_quantity',
         link: '/sales',
         tooltip_message: '',
+        icon: 'dashboard.icons.order_quantity',
         value: value,
         series: series,
         details: details,
@@ -112,10 +113,12 @@ export const rewardWidgets = (state) => {
 
     }
 
-    return [
+    let data = [
         {
             ...conf,
             title: 'dashboard.reward_points_received',
+            icon: 'received.png',
+
             value: state.reward_points_received || 0,
             type: 'number',
             link: 'my-points/extracts'
@@ -123,6 +126,7 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_rescue',
+            icon: 'rescue.png',
             value: state.reward_points_rescue || 0,
             type: 'number',
             link: 'my-points/awards/closed'
@@ -130,6 +134,7 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_expired',
+            icon: 'expired.png',
             value: state.reward_points_expired || 0,
             type: 'number',
             sub_label: '(nos próximos 3 meses)'
@@ -137,12 +142,19 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_balance',
+            icon: 'total.png',
             value: state.reward_points_balance || 0,
             type: 'number',
             link: null,
 
         },
     ]
+
+    if (state.reward_points_expired == 0) {
+        data.splice(2, 1)
+    }
+    console.log(data)
+    return data
 }
 
 

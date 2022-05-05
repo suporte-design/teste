@@ -1,16 +1,13 @@
 <template>
   <div v-if="initialized">
     <dash-title class="q-mb-lg" />
-    <div class="q-mt-lg q-mb-lg row wrap-reverse justify-between">
-      <checklists />
-    </div>
     <date-range-picker
-        v-show="dashboard_mode === 'commission'"
-        name="range_date"
-        label=""
-        :data_value="initial_date"
-        output_format="YYYY-MM-DD"
-        @picked="picked"
+      v-show="dashboard_mode === 'commission'"
+      name="range_date"
+      label=""
+      :data_value="initial_date"
+      output_format="YYYY-MM-DD"
+      @picked="picked"
     />
     <widgets-container class="q-mt-lg default-card-border" />
     <div v-if="dashboard_mode === 'commission'">
@@ -49,7 +46,7 @@
           </router-link>
         </div>
         <div class="col-4">
-          <graph-point class="full-height default-card-border"  />
+          <voucher class="full-height default-card-border" />
         </div>
       </div>
       <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
@@ -57,19 +54,14 @@
           <last-points-released />
         </div>
         <div class="col-4">
-          <voucher class="full-height default-card-border" />
-        </div>
-      </div>
-      <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-        <div class="col-8">
-          <reward-ranking />
-        </div>
-        <div class="col-4">
           <invite class="full-height default-card-border" />
         </div>
       </div>
     </div>
     <show-up />
+    <div class="q-mt-lg q-mb-sm row wrap-reverse justify-between">
+      <checklists />
+    </div>
     <checklist-banner />
   </div>
 </template>
@@ -89,15 +81,11 @@ import DateRangePicker from "@/modules/main/components/dateRangePicker";
 import ChecklistBanner from "../../components/checklistBanner";
 import Checklists from "../../components/checklists";
 import LastPointsReleased from "./components/lastPointsReleased";
-import RewardRanking from "./components/rewardRanking";
-import GraphPoint from "./components/graphPoint";
-import {ref} from "vue";
+import { ref } from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
 export default {
   components: {
-    GraphPoint,
-    RewardRanking,
     LastPointsReleased,
     Checklists,
     ChecklistBanner,
@@ -120,14 +108,17 @@ export default {
       { hasSpread, dashboard_mode } = useGetters({
         hasSpread: "hasSpread",
         dashboard_mode: "getDashboardMode",
-      }), initialized = ref(false),
-      { fetchSpread, fetchRewardLayout } = useActions(["fetchSpread", "fetchRewardLayout"]);
+      }),
+      initialized = ref(false),
+      { fetchSpread, fetchRewardLayout } = useActions([
+        "fetchSpread",
+        "fetchRewardLayout",
+      ]);
 
-
-    fetchSpread()
-    fetchRewardLayout().finally( () => {
-      initialized.value = true
-    })
+    fetchSpread();
+    fetchRewardLayout().finally(() => {
+      initialized.value = true;
+    });
 
     const { changeDateRange } = useActions(["changeDateRange"]);
 
