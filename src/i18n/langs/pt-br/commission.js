@@ -15,8 +15,8 @@ export default {
     value_bonus: 'Valor Bônus',
     order_value: 'Valor dos pedidos',
     finance_taxes: 'Taixa Financeira',
-    minimum_value_reached: 'Voce atingiu o valor minimo de {label}, você será contemplado na data prevista para o pagamento',
-    minimum_value_no_reached: 'Seu saldo ainda não atingiu o valor minimo de {label}, mas não se preocupe, o valor é acomulado para o proximo mês',
+    minimum_value_reached: 'Você atingiu o valor mínimo de {label}, você será contemplado na data prevista para o pagamento',
+    minimum_value_no_reached: 'Seu saldo ainda não atingiu o valor mínimo de {label}, mas não se preocupe, o valor é acomulado para o proximo mês',
     to_receiver: 'A receber',
     helper: 'Essa é uma commisão gerada a partir de uma venda feita por você, aqui está o valor da venda, e o saldo a receber dela'
 }

@@ -33,7 +33,7 @@ export const getShowUp = ({ show_up }) => {
  * @param reward_ranking
  * @return {{}}
  */
-export const getRewardRanking= ({ reward_ranking }) => {
+export const getRewardRanking = ({ reward_ranking }) => {
     return (reward_ranking || [])
 }
 /**
@@ -83,6 +83,7 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
         title: 'dashboard.order_quantity',
         link: '/sales',
         tooltip_message: '',
+        icon: 'dashboard.icons.order_quantity',
         value: value,
         series: series,
         details: details,
@@ -102,28 +103,21 @@ export const rewardWidgets = (state) => {
     let conf = {
         on_request: state.on_request,
         tooltip_message: '',
-        series: [{x: 0, y: 0}],
+        series: [{ x: 0, y: 0 }],
         details: {
-            current:0,
-            past:0,
-            percent:0,
+            current: 0,
+            past: 0,
+            percent: 0,
         },
         feeling: 'Z',
 
     }
 
-    return [
-        {
-            ...conf,
-            title: 'dashboard.reward_points_balance',
-            value: state.reward_points_balance || 0,
-            type: 'number',
-            link: null,
-
-        },
+    let data = [
         {
             ...conf,
             title: 'dashboard.reward_points_received',
+            icon: 'received.png',
             value: state.reward_points_received || 0,
             type: 'number',
             link: 'my-points/extracts'
@@ -131,6 +125,7 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_rescue',
+            icon: 'rescue.png',
             value: state.reward_points_rescue || 0,
             type: 'number',
             link: 'my-points/awards/closed'
@@ -138,12 +133,26 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_expired',
+            icon: 'expired.png',
             value: state.reward_points_expired || 0,
             type: 'number',
-            sub_label: '(nos proximos 3 meses)'
+            sub_label: '(nos próximos 3 meses)'
         },
+        {
+            ...conf,
+            title: 'dashboard.reward_points_balance',
+            icon: 'total.png',
+            value: state.reward_points_balance || 0,
+            type: 'number',
+            link: '',
 
+        },
     ]
+
+    if (state.reward_points_expired === 0) {
+        data.splice(2, 1)
+    }
+    return data
 }
 
 
@@ -263,8 +272,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 
 export const getWidgets = (state, getters) => {
 
-    if(getters.getDashboardMode === 'commission')
-    {
+    if (getters.getDashboardMode === 'commission') {
         return [
             getters.getTotalVisitors,
             getters.getTotalOrderQuantity,

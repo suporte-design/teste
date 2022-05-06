@@ -15,6 +15,7 @@
         :series="v.series"
         :title="$t(v.title)"
         :link="v.link"
+        :icon="v.icon"
         :sub_label="v.sub_label || null"
         :tooltip_message="v.tooltip_message"
       />
@@ -32,12 +33,15 @@ export default {
       widgets: "getWidgets",
     });
 
+    console.log(widgets);
+
     return {
       widgets,
     };
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .wc:not(:first-child) .widget-separator {
   width: 1px;
