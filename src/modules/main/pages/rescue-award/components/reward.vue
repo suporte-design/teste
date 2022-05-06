@@ -18,14 +18,13 @@
                     :option="option"
                     :recuse_in_request="in_request"
                     :disabled="canRescueValue() === false"
-                    @selected="select"
+                    :data="{point: point, option: option, amount: amount, min_value: min_value}"
       />
 
       <reward-items2 v-if="option.hasChildren && title !== 'Gift Card'"
                     :option="option"
                     :recuse_in_request="in_request"
                     :disabled="canRescueValue() === false"
-                    @selected="select"
       />
       <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-sm default-rounded text-weight-regular"
              @click="select(null)"
@@ -39,13 +38,11 @@
 </template>
 <script>
 import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {notifyError, notifySuccess} from "@/shared/helpers/notify";
-import {useRouter} from "vue-router";
 import RewardItems from "./reward-items";
 import RewardItems2 from "./reward-items2";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
-const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
+const { useGetters } = createNamespacedHelpers('rescue_award')
 export default {
   components: {RewardItems, RewardItems2},
   props: {
@@ -82,12 +79,11 @@ export default {
       required: true
     }
   },
+  emits: ['selected'], 
   setup(props){
     const {in_request} = useGetters({
       in_request: 'tradeInRequest'
-    }), { rescueReward } = useActions(['rescueReward'])
-
-    const router = useRouter()
+    })
 
     function getImgByType(){
       return ({
@@ -103,7 +99,9 @@ export default {
     }
 
     function select(item = null){
-      if(canRescueValue()){
+      console.log(item)
+      alert('ok')
+      /* if(canRescueValue()){
         let data = { 
           amount: item !== null ? parseFloat(item.preco_de) : props.point,
           reward_option_id: props.option.reward_option_id,
@@ -117,7 +115,7 @@ export default {
             name: "my-points",
           });
         }).catch( () => notifyError() )
-      }
+      } */
     }
 
     return {

@@ -11,13 +11,13 @@
     </q-card-section>
     <q-card-section class="course-container-card-description">
       <div class="course-card-description flex items-start q-m-x-auto">
-        <span>{{ isCompacted === true ? description.substr(0, 99) + '...' : description }}</span>
+        <span>{{ (isCompacted === true) ? description.substr(0, 99) + '...' : description }}</span>
       </div>
-      <span v-if="isCompacted" @click="isCompacted = !isCompacted" class="show-more-btn">VER MAIS</span>
+      <span v-if="isCompacted" @click="windowSize ? isCompacted = !isCompacted : $emit('openDetails', item)" class="show-more-btn">VER MAIS</span>
       <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">VER MENOS</span>
     </q-card-section>
     <q-card-section class="course-card-button flex items-center justify-center q-p-none">
-      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal', item)"/>
+      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal', item)" :style="`background-color: ${data.amount <= data.min_value ? 'red' : 'yellow'}`" :disabled="data.amount <= data.min_value"/>
     </q-card-section>
   </q-card>
 </template>
@@ -50,13 +50,19 @@ export default {
     item: {
       type: Object,
       required: true
+    },
+    data: {
+      type: Object,
+      required: true
     }
   },
   setup() {
-    let isCompacted = ref(true)
+    let isCompacted = ref(true),
+        windowSize = ref(parseInt(Window.innerWidth) < 700)
     
     return {
-      isCompacted
+      isCompacted,
+      windowSize
     }
   }
 }

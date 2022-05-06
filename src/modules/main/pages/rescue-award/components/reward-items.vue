@@ -65,7 +65,7 @@
                 :item="item"
                 :key="`option-${item.id}`"
                 :option="option"
-                @selected="onItemSelected"
+                :data="data"
               />
             </div>
           </q-scroll-area>
@@ -105,6 +105,10 @@ export default {
       type: Boolean
     },
     option: {
+      type: Object,
+      required: true
+    },
+    data: {
       type: Object,
       required: true
     }
