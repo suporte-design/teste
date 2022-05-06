@@ -1,12 +1,29 @@
 <template>
   <div class="reward">
-    <div class="reward-item no-wrap default-rounded default-shadow row justify-between">
+    <div
+      class="
+        reward-item
+        no-wrap
+        default-rounded default-shadow
+        row
+        justify-between
+      "
+    >
       <div class="reward-badge row justify-center flex-center">
         <div class="container">
           <q-img width="5em" :src="getImgByType()" />
         </div>
       </div>
-      <div class="reward-item-info q-ma-lg width-100 row flex-center justify-between">
+      <div
+        class="
+          reward-item-info
+          q-ma-lg
+          width-100
+          row
+          flex-center
+          justify-between
+        "
+      >
         <div class="order-details-item">
           <div class="text-weight-medium text-uppercase p-title">
             {{ reward.type_label }}
@@ -15,8 +32,9 @@
         </div>
         <div class="order-details-item">
           <div class="text-weight-medium text-grey-7">
-            <strong>Pontos Utilizados:</strong>
-            {{ reward.amount}}</div>
+            <strong>Créditos Utilizados:</strong>
+            {{ reward.amount }}
+          </div>
           <div class="text-weight-medium text-grey-7 q-mt-sm">
             <strong>Valor Final:</strong>
             {{ toMoneyLabel(reward.finantial_value) }}
@@ -27,55 +45,55 @@
   </div>
 </template>
 <script>
-  import { get } from 'lodash'
-  import moment from 'moment'
-  import { toMoneyLabel } from '@/shared/helpers/numbersManipulation'
-  export default {
-    props: {
-      reward: {
-        type: Object,
-        required: true
-      }
+import { get } from "lodash";
+import moment from "moment";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+export default {
+  props: {
+    reward: {
+      type: Object,
+      required: true,
     },
-    setup(props){
+  },
+  setup(props) {
+    const created_date = moment(get(props.reward, "created_at")).format("LL");
 
-      const created_date = moment(get(props.reward,'created_at')).format('LL')
-
-      function getImgByType(){
-        return ({
-          1: '/icons-cards/voucher.png',
-          2: '/icons-cards/money.png',
-          3: '/icons-cards/giftcard.png',
-        })[props.reward.type]
-      }
-
+    function getImgByType() {
       return {
-        getImgByType,
-        created_date,
-        toMoneyLabel: toMoneyLabel,
-      }
+        1: "/icons-cards/voucher.png",
+        2: "/icons-cards/money.png",
+        3: "/icons-cards/giftcard.png",
+      }[props.reward.type];
     }
-  }
+
+    return {
+      getImgByType,
+      created_date,
+      toMoneyLabel: toMoneyLabel,
+    };
+  },
+};
 </script>
 <style scoped lang="scss">
-.reward{
-  &.AAP, &.CAN{
-    opacity: .6;
+.reward {
+  &.AAP,
+  &.CAN {
+    opacity: 0.6;
   }
-  &.CAN{
-    .p-title{
+  &.CAN {
+    .p-title {
       text-decoration: line-through;
     }
-    .p-status{
+    .p-status {
       color: var(--q-negative) !important;
     }
   }
-  .reward-item{
+  .reward-item {
     background-color: #eeeeee;
     .reward-badge {
       max-width: 180px;
       width: 100%;
-      background:#d8d8d8;
+      background: #d8d8d8;
       border-radius: 10px;
       font-weight: 400;
       min-width: 134px;
@@ -83,19 +101,19 @@
       color: aliceblue;
     }
   }
-  .reward-item-info{
-    .p-title{
-      color:#2f3235;
+  .reward-item-info {
+    .p-title {
+      color: #2f3235;
     }
-    .p-status{
+    .p-status {
       font-weight: 500;
       font-size: 13px;
       margin-top: 10px;
       color: #666666;
     }
   }
-  .control{
-    .button-chevron{
+  .control {
+    .button-chevron {
       background: transparent;
       border: none;
       cursor: pointer;
@@ -103,15 +121,15 @@
       padding: 0 25px;
     }
   }
-  .details{
+  .details {
     background: #eeeeee;
     padding: 20px;
     margin-top: -20px;
-    .content{
+    .content {
       margin-top: 3px;
       border-top: 1px solid #e4e4e4;
       position: relative;
-      .d-badge{
+      .d-badge {
         position: absolute;
         left: -140px;
         top: 10px;
@@ -121,18 +139,18 @@
   }
 }
 .mobile {
-  .reward{
-    .reward-item{
+  .reward {
+    .reward-item {
       .reward-badge {
         font-size: 10px;
         min-width: 80px;
       }
     }
-    .order-details-item{
+    .order-details-item {
       font-size: 12px;
     }
-    .details{
-      .content{
+    .details {
+      .content {
         margin-left: 0;
       }
     }

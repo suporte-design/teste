@@ -47,7 +47,17 @@ export default [
         meta: {
           visible: true,
           label: "menu.my_points",
-          icon: 'loyalty'
+          icon: 'wysiwyg'
+        },
+      },
+      {
+        path: 'my-points/my-points/awards/closed',
+        name: 'my-recued-points',
+        component: () => import('./pages/rescue-award/closed'),
+        meta: {
+          visible: true,
+          label: "menu.my_points_recueds",
+          icon: 'badges'
         },
       },
       {

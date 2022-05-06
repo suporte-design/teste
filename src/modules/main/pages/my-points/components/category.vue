@@ -1,7 +1,14 @@
 <template>
-  <div class="category cursor-pointer q-mt-lg q-mb-lg default-card-border default-rounded"
-       :class="{ 'no-pointer': !category.total_points}"
-       @click="openPointsExtract">
+  <div
+    class="
+      category
+      cursor-pointer
+      q-mt-lg q-mb-lg
+      default-card-border default-rounded
+    "
+    :class="{ 'no-pointer': !category.total_points }"
+    @click="openPointsExtract"
+  >
     <div class="row q-pa-lg justify-between content-center">
       <div class="c-icon">
         <q-icon :name="category.icon" />
@@ -18,40 +25,37 @@
 </template>
 <script>
 import PointsCounter from "./pointsCounter";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const {useActions} = createNamespacedHelpers('my_points')
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useActions } = createNamespacedHelpers("my_points");
 export default {
-  components: {PointsCounter},
-  emits: ['clicked'],
+  components: { PointsCounter },
+  emits: ["clicked"],
   props: {
     category: {
       require: true,
-      type: Object
-    }
+      type: Object,
+    },
   },
-  setup(props, root){
+  setup(props, root) {
+    const { fetchPoints } = useActions(["fetchPoints"]);
 
-    const { fetchPoints } = useActions([
-      'fetchPoints',
-    ])
-
-    function openPointsExtract(){
-      if(!props.category.total_points){
-        return
+    function openPointsExtract() {
+      if (!props.category.total_points) {
+        return;
       }
 
-      fetchPoints({ filter_id: props.category.id })
-      root.emit('clicked')
+      fetchPoints({ filter_id: props.category.id });
+      root.emit("clicked");
     }
     return {
-      openPointsExtract
-    }
-  }
-}
+      openPointsExtract,
+    };
+  },
+};
 </script>
 <style scoped lang="scss">
-.category{
-  &.no-pointer{
+.category {
+  &.no-pointer {
     opacity: 0.7;
     cursor: not-allowed !important;
   }
@@ -60,17 +64,17 @@ export default {
   font-size: 1em;
   font-weight: 500;
   box-shadow: none;
-  .text-counter-size{
+  .text-counter-size {
     font-size: 1em;
     font-weight: 500;
     color: #222;
   }
 
-  .c-icon{
+  .c-icon {
     background: #222;
     color: white;
     font-size: 2em;
-    border-radius: 50%;
+    border-radius: 50% !important;
     width: 50px;
     height: 50px;
     display: flex;
@@ -79,22 +83,21 @@ export default {
   }
 }
 
-.desktop{
-  .category{
-    .row{
+.desktop {
+  .category {
+    .row {
       flex-wrap: nowrap;
-      .title{
+      .title {
         width: 100%;
         margin-left: 20px;
         font-size: 1.5em;
         color: #4e4e4e;
       }
-      .text-counter-size{
+      .text-counter-size {
         font-size: 1.5em;
         color: #4e4e4e;
       }
     }
-
   }
 }
 </style>
