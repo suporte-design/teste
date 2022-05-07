@@ -41,9 +41,11 @@
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import RewardItems from "./reward-items";
 import RewardItems2 from "./reward-items2";
+import {notifyError, notifySuccess} from "@/shared/helpers/notify";
+import {useRouter} from "vue-router";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
-const { useGetters } = createNamespacedHelpers('rescue_award')
+const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
 export default {
   components: {RewardItems, RewardItems2},
   props: {
@@ -83,7 +85,9 @@ export default {
   setup(props){
     const {in_request} = useGetters({
       in_request: 'tradeInRequest'
-    })
+    }), { rescueReward } = useActions(['rescueReward'])
+
+    const router = useRouter()
 
     function getImgByType(){
       return ({
@@ -99,6 +103,7 @@ export default {
     }
 
     function select(item = null){
+      item
       if(canRescueValue()){
         let data = { 
           amount: props.point,

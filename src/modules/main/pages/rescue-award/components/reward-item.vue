@@ -16,7 +16,7 @@
     </q-card>
   </q-dialog>
   <q-dialog v-model="dialog">
-    <q-card style="width: 80vw; max-width: 80vw; height: 80vh; background-color: #EFEFEF">
+    <q-card style="width: 80vw; max-width: 80vw; padding-bottom: 3rem; height: 80vh; background-color: #EFEFEF">
       <q-card-section class="modal-rescue-award-container">
         <span class="modal-title-rescue-award">
           {{ itemSelected.produto_nome.split(' -')[0] }}
@@ -99,8 +99,8 @@
           </div>
           <label style="padding: 0 0 1rem 1rem; font-size: 1.2rem; display: block"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox1()" v-model="wasRead" /> Eu li e concordo com as regras estipuladas pelo parceiro.</label>
           <label style="padding: 0 0 1rem 1rem; font-size: 1.2rem; display: block"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox2()" v-model="itWasAgreed"/> Eu li e concordo com os termos de uso da plataforma Flip.net</label>
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark" label="Enviar" @click="openConfirmationDialog" />
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" style="margin-left: 2rem" label="Voltar" v-close-popup />
+          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark" label="Enviar" @click="email === userEmail && wasRead === true && itWasAgreed === true ? openConfirmationDialog() : setErrors()" />
+          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" style="margin-left: 2rem" label="Voltar" @click="() => { email = ''; wasRead = false; itWasAgreed = false;}" v-close-popup />
         </div>
       </q-card-section>
     </q-card>
@@ -193,9 +193,9 @@ export default {
       if(email.value === userEmail.value && wasRead.value === true && itWasAgreed.value === true){
         if(canRescueValue()){
           let data = { 
-            amount: parseFloat(itemSelected.value.preco_de),// itemSelected.value !== null ?  : props.data.point,
+            amount: parseFloat(itemSelected.value.preco_de),
             reward_option_id: props.data.option.reward_option_id,
-            external_id: itemSelected.value.codigo,// itemSelected.value === null ? null : 
+            external_id: itemSelected.value.codigo, 
             quantity: 1
           }
 
@@ -216,6 +216,23 @@ export default {
           confirmationDialog.value = false
         }
       }
+    }
+
+    function setErrors() {
+      if(email.value !== userEmail.value){
+        emailWrong.value = true
+        confirmationDialog.value = false
+      }
+      if(wasRead.value === false || itWasAgreed.value === false){
+        confirmationWrong.value = true
+        confirmationDialog.value = false
+      }
+      setTimeout(() => {
+        emailWrong.value = false
+        confirmationDialog.value = false
+        confirmationWrong.value = false
+        confirmationDialog.value = false
+        }, 3000)
     }
 
     function informationAdditional(info) {
@@ -258,7 +275,8 @@ export default {
       wasRead,
       itWasAgreed,
       setCheckbox1,
-      setCheckbox2
+      setCheckbox2,
+      setErrors
     }
   },
 }
