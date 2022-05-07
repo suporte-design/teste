@@ -25,6 +25,7 @@
                     :option="option"
                     :recuse_in_request="in_request"
                     :disabled="canRescueValue() === false"
+                    @selected="select"
       />
       <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-sm default-rounded text-weight-regular"
              @click="select(null)"
@@ -79,7 +80,6 @@ export default {
       required: true
     }
   },
-  emits: ['selected'], 
   setup(props){
     const {in_request} = useGetters({
       in_request: 'tradeInRequest'
@@ -99,13 +99,11 @@ export default {
     }
 
     function select(item = null){
-      console.log(item)
-      alert('ok')
-      /* if(canRescueValue()){
+      if(canRescueValue()){
         let data = { 
-          amount: item !== null ? parseFloat(item.preco_de) : props.point,
+          amount: props.point,
           reward_option_id: props.option.reward_option_id,
-          external_id: item === null ? null : item.codigo,
+          external_id: null,
           quantity: 1
         }
 
@@ -115,7 +113,7 @@ export default {
             name: "my-points",
           });
         }).catch( () => notifyError() )
-      } */
+      }
     }
 
     return {
