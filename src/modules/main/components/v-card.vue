@@ -17,7 +17,7 @@
       <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">VER MENOS</span>
     </q-card-section>
     <q-card-section class="course-card-button flex items-center justify-center q-p-none">
-      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal', item)" :style="`background-color: ${data.amount <= data.min_value ? 'red' : 'yellow'}`" :disabled="data.amount <= data.min_value"/>
+      <q-btn color="black" :label="`${titleButton}`" @click="$emit('openModal', item)" :style="`${data.amount <= data.min_value ? 'background-color: red !important' : 'background-color: yellow'}`" :disabled="data.amount <= data.min_value"/>
     </q-card-section>
   </q-card>
 </template>
@@ -307,7 +307,7 @@ export default {
 
 @media (min-width: 1400px) {
   .course-card {
-    width: 22%;
+    width: 30%;
   }
 
   .course-container-card-image {
@@ -317,7 +317,7 @@ export default {
 
 @media (min-width: 1600px) {
   .course-card {
-    width: 20%;
+    width: 30%;
   }
 
   .course-container-card-image {
