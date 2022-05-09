@@ -17,7 +17,10 @@ export default {
     no_voucher_number: 'Sem cupom',
     more_info: '(Ver detalhes)',
     tooltip_message: {
-        bonification: "Valor total de bonificações a receber (todos os períodos).",
+        reward_points_balance: 'Lorem Ipsum is simply dummy text of the printing and typ',
+        reward_points_received: 'Lorem Ipsum is simply dummy text of the printing and typ',
+        reward_points_rescue: 'Lorem Ipsum is simply dummy text of the printing and typ',
+        reward_points_expired: 'Lorem Ipsum is simply dummy text of the printing and typ',
     },
     reward_points_balance: 'Total de créditos',
     reward_points_received: 'Créditos Recebidos',
