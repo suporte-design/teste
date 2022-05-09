@@ -51,6 +51,6 @@ export default {
 </script>
 <style scoped>
 .label-mark {
-  padding-bottom: 2.5px;
+  padding-bottom: 3px;
 }
 </style>
