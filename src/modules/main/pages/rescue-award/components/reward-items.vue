@@ -18,75 +18,77 @@
             <q-tooltip>Close</q-tooltip>
           </q-btn>
         </q-bar>
-        <q-card-section class="q-pt-none">
-          <div class="row justify-center q-ma-lg">
-            <search-bar
-                class="search-mobile"
-                @updated="onSearchValueUpdated"
-                :expanded="true"
-                :disabled="false"
-                :placeholder="$t('my_points.award.items_search', { type: option.title })"
-            />
-          </div>
-          <reward-card-information :value="option.incentive_string" />
-          <div class="reward-container-page">
-            <div class="filter-button-container row justify-center items-center">
-              <div class="row justify-center items-center">
-                <button class="reward-filter-button row items-center justify-center" @click="openFilters">
-                  FILTROS
-                  <img ref="arrowDown" class="arrow-down-icon" src="../assets/icons/arrow-down.svg" />
-                  </button>
+        <div style="width: 100%; height: 93vh; max-height: 93vh; overflowY: scroll; position: relative">
+          <q-card-section class="q-pt-none">
+            <div class="row justify-center q-ma-lg">
+              <search-bar
+                  class="search-mobile"
+                  @updated="onSearchValueUpdated"
+                  :expanded="true"
+                  :disabled="false"
+                  :placeholder="$t('my_points.award.items_search', { type: option.title })"
+              />
+            </div>
+            <reward-card-information :value="option.incentive_string" />
+            <div class="reward-container-page">
+              <div class="filter-button-container row justify-center items-center">
+                <div class="row justify-center items-center">
+                  <button class="reward-filter-button row items-center justify-center" @click="openFilters">
+                    FILTROS
+                    <img ref="arrowDown" class="arrow-down-icon" src="../assets/icons/arrow-down.svg" />
+                    </button>
+                </div>
+              </div>
+              <div class="search-desktop">
+                <img src="../assets/icons/search-icon.svg" alt="">
+                <input type="text" v-model="search_model" @input="searchGift"/>
               </div>
             </div>
-            <div class="search-desktop">
-              <img src="../assets/icons/search-icon.svg" alt="">
-              <input type="text" v-model="search_model" @input="searchGift"/>
-            </div>
-          </div>
-          <reward-filter
-            v-if="isOpened"
-            :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments, [{id: 1, valor: 0}]]"
-            @filterList="updateList"
-            :tags="[tags, option.incentive_string, data.amount]"
-          />
-          <div class="reward-container-page" style="justify-content: start" v-if="tags.length > 0">
-            <div class="hashtag-container row items-center justify-between" v-for="tag in tags" :key="tag" @click="removeTag(tag)">
-              <span :class="`${tags.length >= 4 ? 'q-ml-xs' :'q-ml-lg'}`" :style="`${tags.length >= 4 ? 'font-size: 0.9rem;' : 'font-size: 1rem;'}`"><strong>{{ tag.name }}</strong></span>
-              <span :class="`${tags.length >= 4 ? 'q-mr-xs' :'q-mr-lg'}`"><img src="../assets/icons/cancel-icon.svg" /></span>
-            </div>
-          </div>
-          <q-scroll-area
-            :thumb-style="{ width: '5px' }"
-            :content-style=" { width: '5px' }"
-            :content-active-style=" { color: 'black' }"
-            style="height: 65vh"
-          >
-            <div class="gift-cards-container row" v-if="giftCards.data">
-              <q-spinner
-                v-if="is_loading"
-                color="primary"
-                size="3em"
-                :thickness="2"
-              />
-              <reward-item
-                v-else
-                v-for="item in giftCards.data"
-                :item="item"
-                :key="`option-${item.id}`"
-                :option="option"
-                :data="data"
-              />
-            </div>
-          </q-scroll-area>
-
-          <div class="q-pa-lg flex flex-center">
-            <pagination
-              :resource="resource"
-              :repository="onPageValueUpdated"
-              :disabled="in_request"
+            <reward-filter
+              v-if="isOpened"
+              :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments, [{id: 1, valor: 0}]]"
+              @filterList="updateList"
+              :tags="[tags, option.incentive_string, data.amount]"
             />
-          </div>
-        </q-card-section>
+            <div class="reward-container-page" style="justify-content: start" v-if="tags.length > 0">
+              <div class="hashtag-container row items-center justify-between" v-for="tag in tags" :key="tag" @click="removeTag(tag)">
+                <span :class="`${tags.length >= 4 ? 'q-ml-xs' :'q-ml-lg'}`" :style="`${tags.length >= 4 ? 'font-size: 0.9rem;' : 'font-size: 1rem;'}`"><strong>{{ tag.name }}</strong></span>
+                <span :class="`${tags.length >= 4 ? 'q-mr-xs' :'q-mr-lg'}`"><img src="../assets/icons/cancel-icon.svg" /></span>
+              </div>
+            </div>
+            <q-scroll-area
+              :thumb-style="{ width: '5px' }"
+              :content-style=" { width: '5px' }"
+              :content-active-style=" { color: 'black' }"
+              style="height: 65vh"
+            >
+              <div class="gift-cards-container row" v-if="giftCards.data">
+                <q-spinner
+                  v-if="is_loading"
+                  color="primary"
+                  size="3em"
+                  :thickness="2"
+                />
+                <reward-item
+                  v-else
+                  v-for="item in giftCards.data"
+                  :item="item"
+                  :key="`option-${item.id}`"
+                  :option="option"
+                  :data="data"
+                />
+              </div>
+            </q-scroll-area>
+
+            <div class="q-pa-lg flex flex-center">
+              <pagination
+                :resource="resource"
+                :repository="onPageValueUpdated"
+                :disabled="in_request"
+              />
+            </div>
+          </q-card-section>
+        </div>
       </q-card>
     </q-dialog>
   </div>
@@ -295,7 +297,7 @@ export default {
 .reward-container-page {
   width: 90%;
   margin: 0 auto;
-  padding: 2rem 0;
+  padding: 1rem 0;
   display: flex;
   justify-content: space-between;
 }
@@ -384,7 +386,7 @@ export default {
 
   .hashtag-container {
     width: 30%;
-    margin: -2rem 1rem 0 0;
+    margin: 0 1rem 0 0;
     border-radius: 8px;
   }
 }
