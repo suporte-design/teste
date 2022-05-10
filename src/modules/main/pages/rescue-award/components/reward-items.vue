@@ -45,7 +45,7 @@
           </div>
           <reward-filter
             v-if="isOpened"
-            :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments]"
+            :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments, [{id: 1, valor: 0}]]"
             @filterList="updateList"
             :tags="[tags, option.incentive_string, data.amount]"
           />
@@ -191,8 +191,11 @@ export default {
       if (isExists.value !== item.name) {
         isExists.value = item.name
         giftCards.value = getGiftCards.value
+        if (item.index === 'value') {
+          tags.value = tags.value.filter((item) => item.index !== item.index)
+        }
         tags.value.push({index: item.index, id: item.id, name: `#${item.name}`})
-        // openFilters()
+        openFilters()
       }
     }
 
