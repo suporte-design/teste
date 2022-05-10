@@ -1,6 +1,6 @@
 <template>
   <div style="width: 90%; margin: 0 auto; padding: 1rem 0; background-color: #fff">
-    <div class="row justify-start items-center" style="width: 95%; height: 50px; margin: 0 auto 2rem;">
+    <div class="row justify-start items-center line-top">
       <div class="row justify-start items-center" style="width: 3.5rem; height: 3rem; border-bottom: 1px solid #81A1E7">
         <img src="../assets/icons/present-icon.svg" alt="" />
       </div>
@@ -29,5 +29,19 @@ export default {
   display: block;
   font-size: 0.9rem;
   margin: 1rem auto;
+}
+
+.line-top {
+  width: 95%;
+  height: 50px;
+  margin: 0 auto 2rem;
+}
+
+@media (min-width: 1200px) {
+  .line-top {
+    width: 95%;
+    height: 50px;
+    margin: 0 auto 2rem;
+  } 
 }
 </style>

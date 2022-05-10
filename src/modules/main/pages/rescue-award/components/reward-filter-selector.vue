@@ -22,7 +22,7 @@
         class="filter-selector-item row"
         v-for="item in items"
         :key="item.id"
-        @click="selectOption(index === 0 ? item.fornecedor_id : index === 1 ? item.categoria_id : item.departamento_id, index)"
+        @click="selectOption(index === 0 ? item.fornecedor_id : index === 1 ? item.categoria_id : item.departamento_id, index, index === 0 ? item.fornecedor_nome : index === 1 ? item.categoria_nome : item.departamento_nome)"
       >
         <div class="col-3 column justify-center items-start border-bottom border-top q-pl-lg"><input type="radio" :name="`${index === 0 ? 'supplier' : index === 1 ? 'category' : 'department'}`" id=""></div>
         <div class="col-7 column justify-center items-start text-filter-item border-bottom border-top">{{ index === 0 ? item.fornecedor_nome : index === 1 ? item.categoria_nome : item.departamento_nome }}</div>
@@ -47,9 +47,13 @@ export default {
     index: {
       type: Number,
       required: true
+    },
+    tags: {
+      required: true
     }
   },
-  setup() {
+  setup(props, root) {
+    let filtersOptions = ref({})
     const supplier = ref(null),
           arrow = ref(null),
           selectorArea = ref(null),
@@ -69,14 +73,41 @@ export default {
       }
     }
 
-    function selectOption(id, index) {
+    async function selectOption(id, index, item) {
+      filtersOptions.value = {}
+      props.tags[0].forEach(item => {
+        if (item.index === 'value') {
+          filtersOptions.value.prece_ate = props.tags[2]
+        }
+
+        if (item.index === 0) {
+          filtersOptions.value.fornecedor_id = item.id
+        }
+
+        if (item.index === 1) {
+          filtersOptions.value.categoria_id = item.id
+        }
+
+        if (item.index === 2) {
+          filtersOptions.value.departamento_id = item.id
+        }
+      })
+
       if (index === 0) {
-        fetchGiftCards({supplier: id, category: '', department: '', value: '', search: ''})
-      } else if (index === 1) {
-        fetchGiftCards({supplier: '', category: id,  department: '', value: '', search: ''})
-      } else {
-        fetchGiftCards({supplier: '', category: '', department: id, value: '', search: ''})
+        filtersOptions.value.fornecedor_id = id
       }
+
+      if (index === 1) {
+        filtersOptions.value.categoria_id = id
+      }
+
+      if (index === 2) {
+        filtersOptions.value.departamento_id = id
+      }
+
+
+      await fetchGiftCards({...filtersOptions.value})
+      root.emit('filtered', {index: index, id: id, name: item})
     }
 
     return {

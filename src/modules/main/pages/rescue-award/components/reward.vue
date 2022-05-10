@@ -14,7 +14,7 @@
       <span>{{toMoneyLabel(min_value)}}</span>
     </p>
     <div class="footer text-center">
-      <reward-items v-if="option.hasChildren && title === 'Gift Card'"
+      <reward-items v-if="option.hasChildren && title === 'Gift Card'" class="q-mt-sm"
                     :option="option"
                     :recuse_in_request="in_request"
                     :disabled="canRescueValue() === false"
@@ -27,7 +27,7 @@
                     :disabled="canRescueValue() === false"
                     @selected="select"
       />
-      <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-sm default-rounded text-weight-regular"
+      <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-lg default-rounded text-weight-regular"
              @click="select(null)"
              :disable="canRescueValue() === false"
              unelevated

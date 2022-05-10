@@ -8,13 +8,13 @@
            :loading="recuse_in_request"
            :label="$t('global.select')" />
     <q-dialog v-model="bar" persistent position="bottom">
-     <q-card class="bg-grey-1 overflow-scroll"
-              :style="{width: '80vw', maxWidth: '80vw', minHeight: '80vh', position: 'fixed', bottom: '0', left: '50%', transform: 'translateX(-50%)'}">
+     <q-card class="bg-grey-1"
+              :style="{width: '80vw', maxWidth: '80vw', minHeight: '93vh', position: 'fixed', bottom: '0', left: '50%', transform: 'translateX(-50%)', overflow: 'hidden'}">
         <q-bar class="bg-dark text-white">
           <q-icon name="whatshot" />
           <div>{{ $t('my_points.award.select_u_option', { type: option.title }) }}</div>
           <q-space />
-          <q-btn dense flat icon="close" v-close-popup>
+          <q-btn dense flat icon="close" @click="tags = [{index: 'value', id: 0, name: `#Valor até ${option.incentive_string}`}]" v-close-popup>
             <q-tooltip>Close</q-tooltip>
           </q-btn>
         </q-bar>
@@ -40,17 +40,19 @@
             </div>
             <div class="search-desktop">
               <img src="../assets/icons/search-icon.svg" alt="">
-              <input type="text" />
+              <input type="text" v-model="search_model" @input="searchGift"/>
             </div>
           </div>
           <reward-filter
             v-if="isOpened"
             :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments]"
+            @filterList="updateList"
+            :tags="[tags, option.incentive_string, data.amount]"
           />
-          <div class="reward-container-page">
-            <div class="hashtag-container row items-center justify-between">
-              <span class="q-ml-lg" style="font-size: 1rem"><strong>#Valor até {{ option.incentive_string }}</strong></span>
-              <span class="q-mr-lg" @click="1+1"><img src="../assets/icons/cancel-icon.svg" /></span>
+          <div class="reward-container-page" style="justify-content: start" v-if="tags.length > 0">
+            <div class="hashtag-container row items-center justify-between" v-for="tag in tags" :key="tag" @click="removeTag(tag)">
+              <span :class="`${tags.length >= 4 ? 'q-ml-xs' :'q-ml-lg'}`" :style="`${tags.length >= 4 ? 'font-size: 0.9rem;' : 'font-size: 1rem;'}`"><strong>{{ tag.name }}</strong></span>
+              <span :class="`${tags.length >= 4 ? 'q-mr-xs' :'q-mr-lg'}`"><img src="../assets/icons/cancel-icon.svg" /></span>
             </div>
           </div>
           <q-scroll-area
@@ -60,7 +62,14 @@
             style="height: 65vh"
           >
             <div class="gift-cards-container row" v-if="giftCards.data">
+              <q-spinner
+                v-if="is_loading"
+                color="primary"
+                size="3em"
+                :thickness="2"
+              />
               <reward-item
+                v-else
                 v-for="item in giftCards.data"
                 :item="item"
                 :key="`option-${item.id}`"
@@ -120,6 +129,11 @@ export default {
     let giftCardDepartments = ref(null)
     let isOpened = ref(false)
     let arrowDown = ref(null)
+    let isExists = ref(null)
+    let filtersOptions = ref({})
+    let is_loading = ref(false)
+    let search_model = ref(null)
+    let tags = ref([{index: 'value', id: 0, name: `#Valor até ${props.option.incentive_string}`}])
     const resource = ref({}),
         filter_value = ref(null),
         current_page = ref(1),
@@ -137,17 +151,16 @@ export default {
           getGiftCardCategories: 'getGiftCardCategories',
           getGiftCardDepartments: 'getGiftCardDepartments'
         })
-        
+
     onBeforeMount(async () => {
-      await fetchGiftCards()
+      await fetchGiftCards({preco_ate: props.data.amount})
       giftCards.value = getGiftCards.value
       await fetchGiftCardSuppliers()
       giftCardSuppliers.value = getGiftCardSuppliers.value
       await fetchGiftCardCategories()
       giftCardCategories.value = getGiftCardCategories.value
       await fetchGiftCardDepartments()
-      giftCardDepartments.value = getGiftCardDepartments.value
-      
+      giftCardDepartments.value = getGiftCardDepartments.value      
     })
 
     function onSearchValueUpdated(value) {
@@ -174,11 +187,91 @@ export default {
       }
     }
 
+    function updateList(item) {
+      if (isExists.value !== item.name) {
+        isExists.value = item.name
+        giftCards.value = getGiftCards.value
+        tags.value.push({index: item.index, id: item.id, name: `#${item.name}`})
+        // openFilters()
+      }
+    }
+
+    async function searchGift() {
+      search_model.value
+      filtersOptions.value = {}
+      tags.value.forEach(item => {
+        if (item.index === 'value') {
+          filtersOptions.value.prece_ate = props.data.amount
+        }
+
+        if (item.index === 0) {
+          filtersOptions.value.fornecedor_id = item.id
+        }
+
+        if (item.index === 1) {
+          filtersOptions.value.categoria_id = item.id
+        }
+
+        if (item.index === 2) {
+          filtersOptions.value.departamento_id = item.id
+        }
+      })
+
+      if (search_model.value !== '') {
+        filtersOptions.value.q = search_model.value
+      }
+
+      await fetchGiftCards({...filtersOptions.value})
+      giftCards.value = getGiftCards.value
+      is_loading.value = !is_loading.value
+    }
+
+    async function removeTag(tag) {
+      if (isExists.value === `${tag.name}`.replace('#', '')) {
+        isExists.value = ''
+      }
+
+      let tagsReturned = tags.value.filter((item) => item.name !== tag.name)
+
+      filtersOptions.value = {}
+      tagsReturned.forEach(item => {
+        if (item.index === 'value') {
+          filtersOptions.value.prece_ate = props.data.amount
+        }
+
+        if (item.index === 0) {
+          filtersOptions.value.fornecedor_id = item.id
+        }
+
+        if (item.index === 1) {
+          filtersOptions.value.categoria_id = item.id
+        }
+
+        if (item.index === 2) {
+          filtersOptions.value.departamento_id = item.id
+        }
+      })
+
+      tags.value = tagsReturned
+
+      await fetchGiftCards({...filtersOptions.value})
+      giftCards.value = getGiftCards.value
+      is_loading.value = !is_loading.value
+      setTimeout(() => {
+        is_loading.value = !is_loading.value
+      }, 2000)
+    }
+
     return {
       bar,
+      updateList,
+      removeTag,
       resource,
       in_request,
+      tags,
       fetch,
+      search_model,
+      searchGift,
       onPageValueUpdated,
       onItemSelected,
       onSearchValueUpdated,
@@ -288,7 +381,7 @@ export default {
 
   .hashtag-container {
     width: 30%;
-    margin: -2rem auto 0 0;
+    margin: -2rem 1rem 0 0;
     border-radius: 8px;
   }
 }
