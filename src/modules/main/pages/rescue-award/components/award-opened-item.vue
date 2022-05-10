@@ -59,17 +59,12 @@ export default {
     const created_date = moment(get(props.reward, "created_at")).format("LL");
 
     function getImgByType() {
-      return "/icons-cards/giftcard.png";
-    }
-    /*
-    function getImgByType() {
       return {
         1: "/icons-cards/voucher.png",
         2: "/icons-cards/money.png",
         3: "/icons-cards/giftcard.png",
       }[props.reward.type];
     }
-    */
 
     return {
       getImgByType,
