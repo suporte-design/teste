@@ -7,11 +7,11 @@
         <div class="row justify-around">
           <div class="column col-12 col-lg-6">
             <span class="sub-title-info desktop-container container-limited-60">A cada venda na plataforma você ganha créditos</span>
-            <input class="points-info-field" type="text" :placeholder="`Seu percentual é de ${pri}%`" disabled />
+            <div class="points-info-field">{{ `Seu percentual é de ${pri}%` }}</div>
           </div>
           <div class="column col-12 col-lg-6">
             <span class="sub-title-info desktop-container container-limited-60" v-if="sec > 0">Você também ganha, se as pessoas que você indicou venderem</span>
-            <input class="points-info-field" type="text" :placeholder="`Seu percentual de indicação é de ${sec}%`" v-if="sec > 0" disabled />
+            <div class="points-info-field" v-if="sec > 0">{{ `Seu percentual de indicação é de ${sec}%` }}</div>
           </div>
         </div>
         <span class="card-border-bottom"></span>
@@ -22,7 +22,7 @@
           Quanto mais você vende, maior seu percentual de ganho! Se você acumular nos últimos 3 meses o valor de vendas abaixo você pode ter um upgrade de faixa.
         </span>
         <div class="row justify-around">
-          <card-header-points
+          <card-points
             v-for="item in clusters"
             :key="item.id"
             :level="item.description"
@@ -40,7 +40,7 @@
         </span>
         <span class="card-border-bottom"></span>
       </div>
-      <div class="points-info-container q-pb-md" v-if="!faqQuestions">
+      <div class="points-info-container q-pb-md" v-if="faqQuestions !== null && faqQuestions.length > 0">
         <title-group class="desktop-container container-limited-60" icon="grafic" title="COMO GANHAR MAIS CRÉDITOS?"></title-group>
         <span class="sub-title-info desktop-container container-limited-60">Preparamos outras ações para você receber ainda mais créditos</span>
         <div class="desktop-container container-limited-80 row justify-around">
@@ -57,7 +57,7 @@
 </template>
 <script>
 
-import CardHeaderPoints from "./components/CardHeaderPoints";
+import CardPoints from "./components/CardPoints";
 import CardReward from "./components/CardReward";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import TitleGroup from './components/TitleGroup.vue';
@@ -65,7 +65,7 @@ import {ref, onMounted} from "vue";
 const {useActions, useGetters} = createNamespacedHelpers('my_points')
 export default {
   components: {
-    CardHeaderPoints,
+    CardPoints,
     TitleGroup,
     CardReward
   },
@@ -79,15 +79,15 @@ export default {
     const { fetchCommission } = useActions(['fetchCommission']),
           { getCommission } = useGetters({
             getCommission: 'getCommission'
-          }), { fetchSplitExceptions } = useActions(['fetchSplitExceptions']),
+          }),
+          { fetchSplitExceptions } = useActions(['fetchSplitExceptions']),
           { getSplitExceptions } = useGetters(['getSplitExceptions']),
           { fetchPartner } = useActions(['fetchPartner']),
           { getPartner } = useGetters(['getPartner']),
           { fetchSplitClusters } = useActions(['fetchSplitClusters']),
           { getCluster } = useGetters(['getCluster']),
-        { fetchFaqQuestions } = useActions(['fetchFaqQuestions']),
-        { getFaqQuestions } = useGetters(['getFaqQuestions'])
-
+          { fetchFaqQuestions } = useActions(['fetchFaqQuestions']),
+          { getFaqQuestions } = useGetters(['getFaqQuestions'])
 
     onMounted(async () => {
       await fetchCommission()
@@ -102,6 +102,7 @@ export default {
       await fetchSplitExceptions()
       splitException.value = getSplitExceptions.value
     })
+
     return {
       getCommission,
       pri,
@@ -175,15 +176,22 @@ body #app {
   width: 100%;
   height: 4.5rem;
   margin: 0 0 1rem 0;
-  background-color: #fff;
-  border: 2px solid #00000077;
+  background-color: #FF770E;
+  border: none;
   border-radius: 15px;
-  box-shadow: inset 0 0 3px 3px #00000044;
+  box-shadow: none;
+  color: white;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 1rem 0 0;
   &::placeholder {
     text-align: center;
     font-size: 1.1rem;
     font-weight: 600;
     color: #00000077;
+  }
+  &:disabled {
+    background-color: #FF770E;
   }
 }
 
