@@ -120,7 +120,8 @@ export const rewardWidgets = (state) => {
             icon: 'received.png',
             value: state.reward_points_received || 0,
             type: 'number',
-            link: 'my-points/extracts'
+            link: 'my-points/extracts',
+            tooltip_message: 'dashboard.tooltip_message.reward_points_received',
         },
         {
             ...conf,
@@ -128,7 +129,8 @@ export const rewardWidgets = (state) => {
             icon: 'rescue.png',
             value: state.reward_points_rescue || 0,
             type: 'number',
-            link: 'my-points/awards/closed'
+            link: 'my-points/awards/closed',
+            tooltip_message: 'dashboard.tooltip_message.reward_points_rescue',
         },
         {
             ...conf,
@@ -136,7 +138,8 @@ export const rewardWidgets = (state) => {
             icon: 'expired.png',
             value: state.reward_points_expired || 0,
             type: 'number',
-            sub_label: '(nos próximos 3 meses)'
+            sub_label: '(nos próximos 3 meses)',
+            tooltip_message: 'dashboard.tooltip_message.reward_points_expired',
         },
         {
             ...conf,
@@ -145,7 +148,7 @@ export const rewardWidgets = (state) => {
             value: state.reward_points_balance || 0,
             type: 'number',
             link: '',
-
+            tooltip_message: 'dashboard.tooltip_message.reward_points_balance',
         },
     ]
 
@@ -178,7 +181,6 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
         feeling = order_totals.feeling
         value = parseFloat(order_totals.value.sum_order)
         series = MAP_SERIES(order_totals.series[0].sum_order)
-
     }
 
     return {
