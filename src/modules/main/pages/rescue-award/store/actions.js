@@ -209,8 +209,7 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @param filters
  * @returns {*}
  */
-<<<<<<< HEAD
-export const fetchGiftCards = ({ dispatch }, options = '') => {
+export const fetchGiftCards = ({ dispatch }, options = { supplier_id: '', category_id: '', department_id: '', price_up_to: '', search: '' }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.giftCards(options).then((resources) => {
             dispatch('setGiftCards', resources)
@@ -218,16 +217,6 @@ export const fetchGiftCards = ({ dispatch }, options = '') => {
         }).catch((error) => reject(error))
             .finally(() => dispatch('setGiftCards', false))
     })
-=======
- export const fetchGiftCards = ({dispatch}, options = {supplier_id: '', category_id: '', department_id: '', price_up_to: '', search: ''}) => {
-  return new Promise( (resolve, reject) => {
-      services.rescue_award.giftCards(options).then( (resources) => {
-          dispatch('setGiftCards', resources)
-          resolve()
-      }).catch( (error) => reject(error) )
-          .finally( () => dispatch('setGiftCards', false) )
-  })
->>>>>>> 8e6804f0d86d5f12a2557f44c3e81b5c5b4802fe
 }
 
 /**
