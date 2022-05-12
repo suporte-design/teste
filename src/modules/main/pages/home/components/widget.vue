@@ -37,6 +37,7 @@
                   $t("dashboard.more_info")
                 }}</a>
               </div>
+              <div v-else><br /></div>
             </div>
             <div class="col">
               <q-btn
