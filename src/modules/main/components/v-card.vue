@@ -85,7 +85,7 @@ export default {
 .course-container-card-image,
 .course-card-user-rate,
 .course-card-button button{
-  width: 80%;
+  width: 70%;
 }
 
 .course-card {
@@ -108,7 +108,7 @@ export default {
     height: 20%;
     text-align: center;
     color: rgba(0,0,0,0.7);
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
 }
 
