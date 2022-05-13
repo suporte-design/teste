@@ -8,32 +8,28 @@
            :loading="recuse_in_request"
            :label="$t('global.select')" />
     <q-dialog v-model="bar" persistent position="bottom">
-     <q-card class="bg-grey-1"
-              :style="{width: '80vw', maxWidth: '80vw', minHeight: '93vh', position: 'fixed', bottom: '0', left: '50%', transform: 'translateX(-50%)', overflow: 'hidden'}">
-        <q-bar class="bg-dark text-white">
+     <q-card class="card-rescue-award bg-grey-1">
+        <q-bar class="card-rescue-award-bar bg-dark text-white">
           <q-icon name="whatshot" />
-          <div>{{ $t('my_points.award.select_u_option', { type: option.title }) }}</div>
+          <div class="text-bar">{{ $t('my_points.award.select_u_option', { type: option.title }) }}</div>
           <q-space />
           <q-btn dense flat icon="close" @click="tags = [{index: 'value', id: 0, name: `#Valor até ${option.incentive_string}`}]" v-close-popup>
             <q-tooltip>Close</q-tooltip>
           </q-btn>
         </q-bar>
-        <div style="width: 100%; height: 93vh; max-height: 93vh; overflowY: scroll; position: relative">
+        <div class="card-rescue-award-container-full">
           <q-card-section class="q-pt-none">
-            <div class="row justify-center q-ma-lg">
-              <search-bar
-                  class="search-mobile"
-                  @updated="onSearchValueUpdated"
-                  :expanded="true"
-                  :disabled="false"
-                  :placeholder="$t('my_points.award.items_search', { type: option.title })"
-              />
+            <div class="row justify-center" style="width: 100%">
+              <div class="search-mobile">
+                <img src="../assets/icons/search-icon.svg" alt="">
+                <input type="text" v-model="search_model" @input="searchGift"/>
+              </div>
             </div>
             <reward-card-information :value="option.incentive_string" />
             <div class="reward-container-page">
-              <div class="filter-button-container row justify-center items-center">
+              <div class="filter-button-container row justify-center items-center" @click="openFilters">
                 <div class="row justify-center items-center">
-                  <button class="reward-filter-button row items-center justify-center" @click="openFilters">
+                  <button class="reward-filter-button row items-center justify-center">
                     FILTROS
                     <img ref="arrowDown" class="arrow-down-icon" src="../assets/icons/arrow-down.svg" />
                     </button>
@@ -50,8 +46,8 @@
               @filterList="updateList"
               :tags="[tags, option.incentive_string, data.amount]"
             />
-            <div class="reward-container-page" style="justify-content: start" v-if="tags.length > 0">
-              <div class="hashtag-container row items-center justify-between" v-for="tag in tags" :key="tag" @click="removeTag(tag)">
+            <div class="reward-container-page hashtag-container-area" style="justify-content: start" v-if="tags.length > 0">
+              <div class="hashtag-container" v-for="tag in tags" :key="tag" @click="removeTag(tag)">
                 <span :class="`${tags.length >= 4 ? 'q-ml-xs' :'q-ml-lg'}`" :style="`${tags.length >= 4 ? 'font-size: 0.9rem;' : 'font-size: 1rem;'}`"><strong>{{ tag.name }}</strong></span>
                 <span :class="`${tags.length >= 4 ? 'q-mr-xs' :'q-mr-lg'}`"><img src="../assets/icons/cancel-icon.svg" /></span>
               </div>
@@ -96,7 +92,6 @@
 
 <script>
 import { ref, onBeforeMount } from 'vue'
-import SearchBar from "../../../components/search-bar";
 import RewardItem from "./reward-item";
 import RewardFilter from "./reward-filter";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
@@ -105,7 +100,7 @@ import RewardCardInformation from './reward-card-information';
 const { useActions, useGetters } = createNamespacedHelpers('rescue_award')
 
 export default {
-  components: {Pagination, RewardItem, RewardFilter, SearchBar, RewardCardInformation},
+  components: {Pagination, RewardItem, RewardFilter, RewardCardInformation},
   props: {
     disabled: {
       required: true,
@@ -294,6 +289,42 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@media (max-width: 500px) {
+  .text-bar {
+    font-size: 0.6rem;
+  }
+
+  .search-mobile {
+    width: 100%;
+    input::placeholder {
+      font-size: 0.6rem;
+    }
+  }
+
+  .card-rescue-award-bar {
+    opacity: 0;
+    position: absolute;
+  }
+}
+
+.card-rescue-award {
+  width: 100vw;
+  max-width: 100vw;
+  min-height: 100vh;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  div.card-rescue-award-container-full {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: scroll;
+    position: relative;
+  }
+}
+
 .reward-container-page {
   width: 90%;
   margin: 0 auto;
@@ -312,7 +343,7 @@ export default {
 }
 
 .gift-cards-container {
-  width: 90%;
+  width: 80%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -366,14 +397,52 @@ export default {
 
 .search-desktop {
   opacity: 0;
+  position: absolute;
+}
+
+.search-mobile {
+  opacity: 1;
+  position: relative;
+  margin: 1.5rem 0;
+  width: 90%;
+  height: 40px;
+  background-color: #fff;
+  border-radius: 25px;
+  position: relative;
+  img {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+  }
+  input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 0 0 5rem;
+    border-radius: 25px;
+  }
+}
+
+.hashtag-container-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 .hashtag-container {
   width: 90%;
   height: 35px;
   border-radius: 16px;
-  margin: 2rem auto;
+  margin: 0.5rem auto;
   background-color: #ccc;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 @media (min-width: 500px) {
@@ -384,6 +453,12 @@ export default {
     display: inline-block;
   }
 
+  .hashtag-container-area {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
   .hashtag-container {
     width: 30%;
     margin: 0 1rem 0 0;
@@ -392,6 +467,28 @@ export default {
 }
 
 @media (min-width: 1200px) {
+  .card-rescue-award-bar {
+    opacity: 1;
+    position: relative;
+  }
+
+  .card-rescue-award {
+    width: 90vw;
+    max-width: 90vw;
+    min-height: 93vh;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+    div.card-rescue-award-container-full {
+      width: 100%;
+      height: 93vh;
+      max-height: 93vh;
+      overflow-y: scroll;
+      position: relative;
+    }
+  }
   .gift-cards-container {
     padding: 0 5%;
   }
@@ -413,11 +510,13 @@ export default {
   }
 
   .search-mobile {
-    display: none;
+    opacity: 0;
+    position: absolute;
   }
 
   .search-desktop {
     opacity: 1;
+    position: relative;
     width: 46.5%;
     height: 40px;
     background-color: #fff;
