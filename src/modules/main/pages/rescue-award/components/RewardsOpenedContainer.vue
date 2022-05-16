@@ -22,8 +22,6 @@ export default {
       reward_opened: "getRewardOpened",
     });
 
-    console.log(reward_opened.value);
-
     return {
       in_request,
       reward_opened,
