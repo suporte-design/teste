@@ -11,7 +11,7 @@
     >
       <div class="reward-badge row justify-center flex-center">
         <div class="container">
-          <q-img width="5em" :src="getImgByType()" />
+          <q-img width="5em" :src="getImgByType(reward.reward_option_id)" />
         </div>
       </div>
       <div
@@ -28,6 +28,7 @@
           <div class="text-weight-medium text-uppercase p-title">
             {{ reward.type_label }}
           </div>
+
           <div class="p-status">{{ created_date }}</div>
         </div>
         <div class="order-details-item">
@@ -54,17 +55,25 @@ export default {
       type: Object,
       required: true,
     },
+    image: {
+      type: String,
+      required: true,
+    },
   },
+
   setup(props) {
     const created_date = moment(get(props.reward, "created_at")).format("LL");
 
-    function getImgByType() {
-      return {
-        1: "/icons-cards/voucher.png",
-        2: "/icons-cards/money.png",
-        3: "/icons-cards/giftcard.png",
-      }[props.reward.type];
-    }
+    const getImgByType = (option_id) => {
+      switch (option_id) {
+        case 9:
+          return "/icons-cards/voucher.png";
+        case 10:
+          return "/icons-cards/money.png";
+        case 11:
+          return "/icons-cards/gift.png";
+      }
+    };
 
     return {
       getImgByType,
