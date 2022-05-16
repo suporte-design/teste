@@ -28,6 +28,8 @@ export default {
     money_title: 'Dinheiro',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
-    select_u_option: 'Selecione sua opção para {type}'
+    select_u_option: 'Selecione sua opção para {type}',
+    reward_option: 'Resgatar {type}',
+    reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em {type}, está certo de que deseja prosseguir com essa ação?'
   }
 }
