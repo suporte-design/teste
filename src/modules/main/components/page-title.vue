@@ -1,13 +1,27 @@
 <template>
-  <h1 class="title text-h5 default-rounded"
-      :class="{ skeleton: skeleton, 'q-pa-sm bg-white default-shadow': floating, ...titleClass }">
+  <h1
+    class="title text-h5 default-rounded"
+    :class="{
+      skeleton: skeleton,
+      'q-pa-sm bg-white default-shadow': floating,
+      ...titleClass,
+    }"
+  >
     <span class="row justify-between">
       <span class="title-content row items-center">
         <span>
           {{ $t(title) }}
         </span>
         <span class="q-ml-lg">
-          <q-btn :ripple="false" flat round v-if="tooltip || video_url" @click="onTooltipClick" icon="helper" color="dark">
+          <q-btn
+            :ripple="false"
+            flat
+            round
+            v-if="tooltip || video_url"
+            @click="onTooltipClick"
+            icon="helper"
+            color="dark"
+          >
             <show-up-video :clicked-count="clicked_count" :url="video_url" />
             <q-tooltip v-if="tooltip" class="bg-dark" :offset="[10, 10]">
               {{ tooltip }}
@@ -20,61 +34,59 @@
   </h1>
 </template>
 <script>
-import {ref} from  'vue'
+import { ref } from "vue";
 import ShowUpVideo from "@/modules/main/components/showUpVideo";
 
 export default {
-  components: {ShowUpVideo},
+  components: { ShowUpVideo },
   props: {
     titleClass: {
       type: Object,
-      required: true
+      required: true,
     },
     floating: {
       type: Boolean,
-      default: true
+      default: true,
     },
     tooltip: {
       type: String,
     },
     skeleton: {
       type: Boolean,
-      default: false
+      default: false,
     },
     video_url: {
       type: String,
-      required: false
+      required: false,
     },
     title: {
       type: String,
-      required: true
-    }
+      required: true,
+    },
   },
-  setup(props){
+  setup(props) {
+    const clicked_count = ref(0);
 
-    const clicked_count = ref(0)
-
-    function onTooltipClick(){
-      if(props.video_url && props.video_url.length){
+    function onTooltipClick() {
+      if (props.video_url && props.video_url.length) {
         clicked_count.value++;
       }
     }
     return {
       clicked_count,
-      onTooltipClick
-    }
-  }
-}
+      onTooltipClick,
+    };
+  },
+};
 </script>
 <style lang="scss" scoped>
-
-.title{
+.title {
   color: #3e4956;
   margin-top: 0;
   font-size: 1.2em;
 }
 .title::after {
-  content: '';
+  content: "";
   display: block;
   max-width: 60px;
   height: 2px;
@@ -89,21 +101,19 @@ export default {
   background: rgb(212, 211, 222);
 }
 
-.title-small{
+.title-small {
   color: #79899d;
   font-size: 15px;
   text-transform: uppercase;
-  &:after{
+  &:after {
     content: none;
   }
 }
 
-
-.mobile{
-  .title{
+.mobile {
+  .title {
     font-size: 15px;
     padding: 2px 10px 8px;
   }
 }
-
 </style>

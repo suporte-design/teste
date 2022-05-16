@@ -129,7 +129,6 @@ export const fetchRewardsClosed = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         dispatch('setInRequest', true)
         services.rescue_award.rewardsClosed().then((resources) => {
-            console.log('Teste')
             dispatch('setClosedRewards', resources)
             resolve()
         }).catch((error) => reject(error))

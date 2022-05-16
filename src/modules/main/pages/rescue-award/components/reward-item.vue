@@ -1,32 +1,53 @@
 <template>
-
-
   <q-dialog v-model="confirmationDialog">
     <q-card style="width: 75%; height: 300px; background-color: #fff">
       <div class="row justify-center" style="width: 100%; padding-top: 2rem">
-        <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%">
+        <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
       </div>
-      <div class="row justify-center" style="width: 100%;">
-        <span class="text-confirmation-rescue-gift-card">Essa ação é irreversível tem certeza</span>
-        <span class="text-confirmation-rescue-gift-card">que deseja continuar com a</span>
+      <div class="row justify-center" style="width: 100%">
+        <span class="text-confirmation-rescue-gift-card"
+          >Essa ação é irreversível tem certeza</span
+        >
+        <span class="text-confirmation-rescue-gift-card"
+          >que deseja continuar com a</span
+        >
         <span class="text-confirmation-rescue-gift-card">solicitação?</span>
       </div>
-      <q-card-actions class="row justify-center" style="width: 100%; padding-top: 1rem">
-        <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark margin-right-1rem" label="Confirmar" @click="onButtonClick" />
-        <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" label="Cancelar" v-close-popup />
+      <q-card-actions
+        class="row justify-center"
+        style="width: 100%; padding-top: 1rem"
+      >
+        <q-btn
+          class="
+            modal-rescue-award-btn modal-rescue-award-btn-dark
+            margin-right-1rem
+          "
+          label="Confirmar"
+          @click="onButtonClick"
+        />
+        <q-btn
+          class="
+            modal-rescue-award-btn modal-rescue-award-btn-light
+            margin-left-1rem
+          "
+          label="Cancelar"
+          v-close-popup
+        />
       </q-card-actions>
     </q-card>
   </q-dialog>
 
-
   <q-dialog v-model="dialog">
     <q-card class="modal-confirmation-rescue-award">
-      <q-card-section class="modal-rescue-award-container hidden-on-desktop" style="padding: 1rem 3rem 0">
+      <q-card-section
+        class="modal-rescue-award-container hidden-on-desktop"
+        style="padding: 1rem 3rem 0"
+      >
         <img src="../assets/icons/go-back-icon.svg" @click="dialog = !dialog" />
       </q-card-section>
       <q-card-section class="modal-rescue-award-container">
         <span class="modal-title-rescue-award">
-          {{ itemSelected.produto_nome.split(' -')[0] }}
+          {{ itemSelected.produto_nome.split(" -")[0] }}
         </span>
       </q-card-section>
       <q-card-section class="modal-rescue-award-container hidden-on-desktop">
@@ -34,18 +55,40 @@
           {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
         </span>
       </q-card-section>
-      <q-card-section class="modal-rescue-award-container modal-rescue-award-container-info">
+      <q-card-section
+        class="modal-rescue-award-container modal-rescue-award-container-info"
+      >
         <div class="modal-img-rescue-award-container">
-          <img :src="(JSON.parse(itemSelected.imagens)).g" alt=""/>
+          <img :src="JSON.parse(itemSelected.imagens).g" alt="" />
         </div>
-        <div class="modal-rescue-award-container-subtitle-group column justify-start items-start">
+        <div
+          class="
+            modal-rescue-award-container-subtitle-group
+            column
+            justify-start
+            items-start
+          "
+        >
           <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">
             Voucher de R$ {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
           </span>
-          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">{{ itemSelected.categoria_nome }}</span>
-          <div class="modal-rescue-award-description-container flex items-start q-m-x-auto">
+          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">{{
+            itemSelected.categoria_nome
+          }}</span>
+          <div
+            class="
+              modal-rescue-award-description-container
+              flex
+              items-start
+              q-m-x-auto
+            "
+          >
             <span>
-              {{ (isCompacted.moreInformation === true) ? itemSelected.descricao.substr(0, 250) + '...' : itemSelected.descricao }}
+              {{
+                isCompacted.moreInformation === true
+                  ? itemSelected.descricao.substr(0, 250) + "..."
+                  : itemSelected.descricao
+              }}
             </span>
           </div>
           <span
@@ -53,66 +96,119 @@
             @click="isCompacted.moreInformation = !isCompacted.moreInformation"
             class="show-more-btn hidden-on-desktop"
           >
-            {{ 'VER MAIS' }}
+            {{ "VER MAIS" }}
           </span>
           <span
             v-else
             @click="isCompacted.moreInformation = !isCompacted.moreInformation"
             class="show-more-btn hidden-on-desktop"
           >
-            {{ 'VER MENOS' }}
+            {{ "VER MENOS" }}
           </span>
           <span
             v-if="isCompacted.moreInformation"
             @click="isCompacted.moreInformation = !isCompacted.moreInformation"
             class="show-more-btn hidden-on-mobile"
           >
-            {{ 'Mais informações' }}
+            {{ "Mais informações" }}
           </span>
           <span
             v-else
             @click="isCompacted.moreInformation = !isCompacted.moreInformation"
             class="show-more-btn hidden-on-mobile"
           >
-            {{ 'Menos informações' }}
+            {{ "Menos informações" }}
           </span>
         </div>
       </q-card-section>
-      <q-card-section class="row items-start justify-start modal-rescue-award-container">
-        <div class="row justify-start items-start width-79" @click="isCompacted.moreInformationAdditional = !isCompacted.moreInformationAdditional">
-          <span class="q-mb-lg subtitle-dropdown-blue">Informações adicionais</span>
-          <img class="q-ml-md" style="margin-top: 0.3rem;" src="../assets/icons/down-arrow-blue-icon.svg" />
-        </div>
-          <div
-            class="modal-information-container-dropdown"
-            v-for="info in informationAdditional(itemSelected)"
-            :key="info.chave" v-show="isCompacted.moreInformationAdditional === false"
+      <q-card-section
+        class="row items-start justify-start modal-rescue-award-container"
+      >
+        <div
+          class="row justify-start items-start width-79"
+          @click="
+            isCompacted.moreInformationAdditional =
+              !isCompacted.moreInformationAdditional
+          "
+        >
+          <span class="q-mb-lg subtitle-dropdown-blue"
+            >Informações adicionais</span
           >
-          <span class="information-added-text information-added-title">{{ info.chave }}</span>
+          <img
+            class="q-ml-md"
+            style="margin-top: 0.3rem"
+            src="../assets/icons/down-arrow-blue-icon.svg"
+          />
+        </div>
+        <div
+          class="modal-information-container-dropdown"
+          v-for="info in informationAdditional(itemSelected)"
+          :key="info.chave"
+          v-show="isCompacted.moreInformationAdditional === false"
+        >
+          <span class="information-added-text information-added-title">{{
+            info.chave
+          }}</span>
           <span class="information-added-text">{{ info.valor }}</span>
         </div>
-        <div class="row items-start width-79" @click="isCompacted.descriptionDetails = !isCompacted.descriptionDetails">
-          <span class="q-mb-lg subtitle-dropdown-blue">Detalhes da descrição</span>
-          <img class="q-ml-md" style="margin-top: 0.3rem;" src="../assets/icons/down-arrow-blue-icon.svg" />
+        <div
+          class="row items-start width-79"
+          @click="
+            isCompacted.descriptionDetails = !isCompacted.descriptionDetails
+          "
+        >
+          <span class="q-mb-lg subtitle-dropdown-blue"
+            >Detalhes da descrição</span
+          >
+          <img
+            class="q-ml-md"
+            style="margin-top: 0.3rem"
+            src="../assets/icons/down-arrow-blue-icon.svg"
+          />
         </div>
         <div
           class="modal-information-container-dropdown"
           v-show="isCompacted.descriptionDetails === false"
         >
-          <span class="information-added-text information-added-title">Prazo: </span><span class="information-added-text">{{ descriptionDetails(itemSelected).prazo }}</span>
-          <span class="information-added-text information-added-title">Validade: </span><span class="information-added-text">{{ descriptionDetails(itemSelected).validade }}</span>
-          <span class="information-added-text information-added-title">Descrição: </span><span class="information-added-text">{{ descriptionDetails(itemSelected).descricao }}</span>
-          <span class="information-added-text information-added-title">Utilização: </span><span class="information-added-text">{{ descriptionDetails(itemSelected).utilizacao }}</span>
+          <span class="information-added-text information-added-title"
+            >Prazo: </span
+          ><span class="information-added-text">{{
+            descriptionDetails(itemSelected).prazo
+          }}</span>
+          <span class="information-added-text information-added-title"
+            >Validade: </span
+          ><span class="information-added-text">{{
+            descriptionDetails(itemSelected).validade
+          }}</span>
+          <span class="information-added-text information-added-title"
+            >Descrição: </span
+          ><span class="information-added-text">{{
+            descriptionDetails(itemSelected).descricao
+          }}</span>
+          <span class="information-added-text information-added-title"
+            >Utilização: </span
+          ><span class="information-added-text">{{
+            descriptionDetails(itemSelected).utilizacao
+          }}</span>
         </div>
       </q-card-section>
-      <q-card-section class="row items-start justify-start modal-rescue-award-container">
+      <q-card-section
+        class="row items-start justify-start modal-rescue-award-container"
+      >
         <div class="card-confirmation-terms-rescue-gift-card">
           <div class="row justify-start items-start">
             <img class="q-mr-sm" src="../assets/icons/mail-icon.svg" />
             <span class="q-mt-sm">Confirme seu e-mail cadastral</span>
           </div>
           <span class="email-hidden">{{ emailHidden }}</span>
-          <q-input class="modal-rescue-award-input-email" filled label="Email" dense v-model="email" lazy-rules />
+          <q-input
+            class="modal-rescue-award-input-email"
+            filled
+            label="Email"
+            dense
+            v-model="email"
+            lazy-rules
+          />
           <div v-show="emailWrong" class="q-mt-sm row justify-center">
             <div class="text-red-7">
               <div role="alert">Email não confere!</div>
@@ -123,19 +219,57 @@
               <div role="alert">Você precisa confirmar os termos</div>
             </div>
           </div>
-          <label class="label-checkbox-confirmation-terms"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox1()" v-model="wasRead" /> Eu li e concordo com as regras estipuladas pelo parceiro.</label>
-          <label class="label-checkbox-confirmation-terms"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox2()" v-model="itWasAgreed"/> Eu li e concordo com os termos de uso da plataforma Flip.net</label>
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark" label="Enviar" @click="email === userEmail && wasRead === true && itWasAgreed === true ? openConfirmationDialog() : setErrors()" />
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" style="margin-left: 2rem" label="Voltar" @click="() => { email = ''; wasRead = false; itWasAgreed = false;}" v-close-popup />
+          <label class="label-checkbox-confirmation-terms"
+            ><input
+              class="confirmation-checkbox"
+              type="checkbox"
+              @click="setCheckbox1()"
+              v-model="wasRead"
+            />
+            Eu li e concordo com as regras estipuladas pelo parceiro.</label
+          >
+          <label class="label-checkbox-confirmation-terms"
+            ><input
+              class="confirmation-checkbox"
+              type="checkbox"
+              @click="setCheckbox2()"
+              v-model="itWasAgreed"
+            />
+            Eu li e concordo com os termos de uso da plataforma Flip.net</label
+          >
+          <q-btn
+            class="modal-rescue-award-btn modal-rescue-award-btn-dark"
+            label="Enviar"
+            @click="
+              email === userEmail && wasRead === true && itWasAgreed === true
+                ? openConfirmationDialog()
+                : setErrors()
+            "
+          />
+          <q-btn
+            class="
+              modal-rescue-award-btn modal-rescue-award-btn-light
+              margin-left-1rem
+            "
+            style="margin-left: 2rem"
+            label="Voltar"
+            @click="
+              () => {
+                email = '';
+                wasRead = false;
+                itWasAgreed = false;
+              }
+            "
+            v-close-popup
+          />
         </div>
       </q-card-section>
     </q-card>
   </q-dialog>
 
-
   <v-card
     :title="item.fornecedor_nome"
-    :img="(JSON.parse(item.imagens)).g"
+    :img="getImages(item.imagens)"
     :description="item.descricao"
     titleButton="SELECIONE"
     :value="toMoneyLabel(parseInt(item.preco))"
@@ -145,63 +279,66 @@
     v-on:openDetails="openDetails"
   >
   </v-card>
-
-
 </template>
 <script>
-import VCard from '../../../components/v-card'
+import VCard from "../../../components/v-card";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import {ref} from "vue";
-import {notifyError, notifySuccess} from "@/shared/helpers/notify";
-import {useRouter} from "vue-router";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers('auth')
-const { useActions } = createNamespacedHelpers('rescue_award')
+import { ref } from "vue";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { useRouter } from "vue-router";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("auth");
+const { useActions } = createNamespacedHelpers("rescue_award");
 
 export default {
   props: {
     item: {
       type: Object,
-      required: true
+      required: true,
     },
     option: {
       type: Object,
-      required: true
+      required: true,
     },
     data: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   components: {
-    VCard
+    VCard,
   },
-  setup (props) {
+  setup(props) {
     let itemSelected = ref(null),
-        isCompacted = ref({moreInformation: true, moreInformationAdditional: true, descriptionDetails: true}),
-        wasRead = ref(false),
-        itWasAgreed = ref(false)
+      isCompacted = ref({
+        moreInformation: true,
+        moreInformationAdditional: true,
+        descriptionDetails: true,
+      }),
+      wasRead = ref(false),
+      itWasAgreed = ref(false);
     const dialog = ref(false),
-          confirmationDialog = ref(false),
-        email = ref(''),
-        emailWrong = ref(false),
-        confirmWrong = ref(false),
-        confirmationWrong = ref(false),
-        confirm = ref(''),
-        {emailHidden, userEmail} = useGetters({
-          emailHidden: 'userEmailHidden',
-          userEmail: 'userEmail'
-        }), { rescueReward } = useActions(['rescueReward'])
+      confirmationDialog = ref(false),
+      email = ref(""),
+      emailWrong = ref(false),
+      confirmWrong = ref(false),
+      confirmationWrong = ref(false),
+      confirm = ref(""),
+      { emailHidden, userEmail } = useGetters({
+        emailHidden: "userEmailHidden",
+        userEmail: "userEmail",
+      }),
+      { rescueReward } = useActions(["rescueReward"]);
 
-    const router = useRouter()
+    const router = useRouter();
 
     function openModal(item) {
-      itemSelected.value = item
-      dialog.value = true
+      itemSelected.value = item;
+      dialog.value = true;
     }
 
     function openDetails(item) {
-      itemSelected.value = item
+      itemSelected.value = item;
       dialog.value = true;
     }
 
@@ -209,79 +346,90 @@ export default {
       confirmationDialog.value = true;
     }
 
-    function canRescueValue()
-    {
-      return props.data.amount >= props.data.min_value
+    function canRescueValue() {
+      return props.data.amount >= props.data.min_value;
     }
 
-    function onButtonClick()
-    {
-      emailWrong.value = false
-      confirmWrong.value = false
-      confirmationWrong.value = false
+    function onButtonClick() {
+      emailWrong.value = false;
+      confirmWrong.value = false;
+      confirmationWrong.value = false;
 
-      if(email.value === userEmail.value && wasRead.value === true && itWasAgreed.value === true){
-        if(canRescueValue()){
-          let data = { 
+      if (
+        email.value === userEmail.value &&
+        wasRead.value === true &&
+        itWasAgreed.value === true
+      ) {
+        if (canRescueValue()) {
+          let data = {
             amount: parseFloat(itemSelected.value.preco_de),
             reward_option_id: props.data.option.reward_option_id,
-            external_id: itemSelected.value.codigo, 
-            quantity: 1
-          }
+            external_id: itemSelected.value.codigo,
+            quantity: 1,
+          };
 
-          rescueReward(data).then( () => {
-            notifySuccess()
-            router.push({
-              name: "my-points",
-            });
-          }).catch( () => notifyError() )
+          rescueReward(data)
+            .then(() => {
+              notifySuccess();
+              router.push({
+                name: "my-points",
+              });
+            })
+            .catch(() => notifyError());
         }
       } else {
-        if(email.value !== userEmail.value){
-          emailWrong.value = true
-          confirmationDialog.value = false
+        if (email.value !== userEmail.value) {
+          emailWrong.value = true;
+          confirmationDialog.value = false;
         }
-        if(wasRead.value === false || itWasAgreed.value === false){
-          confirmationWrong.value = true
-          confirmationDialog.value = false
+        if (wasRead.value === false || itWasAgreed.value === false) {
+          confirmationWrong.value = true;
+          confirmationDialog.value = false;
         }
       }
     }
 
     function setErrors() {
-      if(email.value !== userEmail.value){
-        emailWrong.value = true
-        confirmationDialog.value = false
+      if (email.value !== userEmail.value) {
+        emailWrong.value = true;
+        confirmationDialog.value = false;
       }
-      if(wasRead.value === false || itWasAgreed.value === false){
-        confirmationWrong.value = true
-        confirmationDialog.value = false
+      if (wasRead.value === false || itWasAgreed.value === false) {
+        confirmationWrong.value = true;
+        confirmationDialog.value = false;
       }
       setTimeout(() => {
-        emailWrong.value = false
-        confirmationDialog.value = false
-        confirmationWrong.value = false
-        confirmationDialog.value = false
-        }, 3000)
+        emailWrong.value = false;
+        confirmationDialog.value = false;
+        confirmationWrong.value = false;
+        confirmationDialog.value = false;
+      }, 3000);
     }
 
     function informationAdditional(info) {
-      let processedInfo = (JSON.parse(info.informacoes_adicionais)).Informacao
-      processedInfo = processedInfo.slice(0, (processedInfo.length) / 2)
-      return processedInfo
+      let processedInfo = JSON.parse(info.informacoes_adicionais).Informacao;
+      processedInfo = processedInfo.slice(0, processedInfo.length / 2);
+      return processedInfo;
     }
 
     function descriptionDetails(DescriptionDetails) {
-      return (JSON.parse(DescriptionDetails.detalhes_descricao))
+      return JSON.parse(DescriptionDetails.detalhes_descricao);
     }
 
     function setCheckbox1() {
-      wasRead.value = !wasRead.value
+      wasRead.value = !wasRead.value;
     }
 
     function setCheckbox2() {
-      itWasAgreed.value = !itWasAgreed.value
+      itWasAgreed.value = !itWasAgreed.value;
     }
+
+    const getImages = (images) => {
+      if (images != null) {
+        let image = JSON.parse(images);
+        return image.g;
+      }
+    };
 
     return {
       isCompacted,
@@ -306,10 +454,11 @@ export default {
       itWasAgreed,
       setCheckbox1,
       setCheckbox2,
-      setErrors
-    }
+      setErrors,
+      getImages,
+    };
   },
-}
+};
 </script>
 <style lang="scss" scoped>
 .modal-rescue-award-container-info {
@@ -324,7 +473,7 @@ export default {
   height: 100vh;
   min-height: 100vh;
   padding-bottom: 0.5rem;
-  background-color: #EFEFEF;
+  background-color: #efefef;
   position: absolute;
   top: 0;
   left: 0;
@@ -368,7 +517,6 @@ export default {
   padding: 0 0 0 2rem;
 }
 
-
 .modal-rescue-award-subtitle {
   display: block;
   font-weight: bold;
@@ -380,7 +528,7 @@ export default {
 
 .modal-rescue-award-subtitle:nth-child(2) {
   font-size: 1rem !important;
-  color: #1165D4;
+  color: #1165d4;
 }
 
 .modal-rescue-award-description-container {
@@ -395,7 +543,7 @@ export default {
   font-size: 1rem;
   display: block;
   text-align: center;
-  color: #1165D4;
+  color: #1165d4;
   text-decoration: none;
 }
 
@@ -421,7 +569,7 @@ export default {
   display: block;
   font-size: 1rem;
   font-weight: bold;
-  color: #1165D4;
+  color: #1165d4;
 }
 
 .modal-information-container-dropdown {
@@ -475,7 +623,7 @@ export default {
   width: 4.5vw;
   height: 4.5vw;
   margin-right: 1rem;
-  margin-top: 0.2rem; 
+  margin-top: 0.2rem;
 }
 
 .modal-rescue-award-btn {
@@ -593,7 +741,7 @@ export default {
 
   .modal-rescue-award-subtitle:nth-child(2) {
     font-size: 1.4rem;
-    color: #1165D4;
+    color: #1165d4;
   }
 
   .modal-rescue-award-description-container {
@@ -632,7 +780,7 @@ export default {
     display: block;
     font-size: 1.4rem;
     font-weight: bold;
-    color: #1165D4;
+    color: #1165d4;
   }
 
   .modal-information-container-dropdown {
@@ -683,7 +831,7 @@ export default {
     width: 1.5vw;
     height: 1.5vw;
     margin-right: 1rem;
-    margin-top: 0.2rem; 
+    margin-top: 0.2rem;
   }
 
   .modal-rescue-award-btn {

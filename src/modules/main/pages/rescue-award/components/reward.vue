@@ -1,65 +1,86 @@
 <template>
-  <div class="reward default-card-border default-rounded" :class="{disabled: canRescueValue() === false}">
+  <div
+    class="reward default-card-border default-rounded"
+    :class="{ disabled: canRescueValue() === false }"
+  >
     <div class="title" v-html="title" />
     <div class="icon-content text-center">
-      <q-img width="5em" :src="getImgByType()" />
+      <q-img width="5em" :src="option.image" />
     </div>
     <div class="receiver" v-html="receiver" />
     <div class="descriptions">
-      <p v-for="(description, key) in descriptions" :key="key" v-html="'- '+description" />
+      <p
+        v-for="(description, key) in descriptions"
+        :key="key"
+        v-html="'- ' + description"
+      />
     </div>
     <p
-        class="text-indigo-3 text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small">
-      {{ $t('my_points.award.min_rescue_value') }}
-      <span>{{toMoneyLabel(min_value)}}</span>
+      class="
+        text-negative text-center
+        bg-grey-11
+        default-rounded
+        text-weight-light text-subtitle-small
+      "
+    >
+      {{ $t("my_points.award.min_rescue_value") }}
+      <span>{{ toMoneyLabel(min_value) }}</span>
     </p>
     <div class="footer text-center">
-      <reward-items v-if="option.hasChildren && title === 'Gift Card'" class="q-mt-sm"
-                    :option="option"
-                    :recuse_in_request="in_request"
-                    :disabled="canRescueValue() === false"
-                    :data="{point: point, option: option, amount: amount, min_value: min_value}"
+      <reward-items
+        v-if="option.hasChildren && title === 'Gift Card'"
+        class="q-mt-sm"
+        :option="option"
+        :recuse_in_request="in_request"
+        :disabled="canRescueValue() === false"
+        :data="{
+          point: point,
+          option: option,
+          amount: amount,
+          min_value: min_value,
+        }"
+      />
+      <reward-items2
+        v-if="option.hasChildren && title !== 'Gift Card'"
+        :option="option"
+        :recuse_in_request="in_request"
+        :disabled="canRescueValue() === false"
+        @selected="select"
       />
 
-      <reward-items2 v-if="option.hasChildren && title !== 'Gift Card'"
-                    :option="option"
-                    :recuse_in_request="in_request"
-                    :disabled="canRescueValue() === false"
-                    @selected="select"
+      <reward-confirmation-modal
+        v-if="!option.hasChildren && title !== 'Gift Card'"
+        :option="option"
+        :recuse_in_request="in_request_modal"
+        :disabled="canRescueValue() === false"
+        :data="{ amount: amount, min_value: min_value, point: point }"
       />
-      <q-btn v-if="!option.hasChildren && title !== 'Gift Card'" class="q-ma-lg default-rounded text-weight-regular"
-             @click="select(null)"
-             :disable="canRescueValue() === false"
-             unelevated
-             color="dark"
-             :loading="in_request"
-             :label="$t('global.select')" />
     </div>
   </div>
 </template>
 <script>
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardItems from "./reward-items";
 import RewardItems2 from "./reward-items2";
-import {notifyError, notifySuccess} from "@/shared/helpers/notify";
-import {useRouter} from "vue-router";
+import RewardConfirmationModal from "./reward-confirmation-modal";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
-const { useGetters, useActions } = createNamespacedHelpers('rescue_award')
+const { useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
-  components: {RewardItems, RewardItems2},
+  components: { RewardItems, RewardItems2, RewardConfirmationModal },
   props: {
     title: {
       type: String,
-      required: true
+      required: true,
     },
     amount: {
       type: Number,
-      required: true
+      required: true,
     },
     point: {
       type: Number,
-      required: true
+      required: true,
     },
     type: {
       type: Number,
@@ -67,74 +88,53 @@ export default {
     },
     receiver: {
       type: String,
-      required: true
+      required: true,
     },
     min_value: {
       type: Number,
-      required: true
+      required: true,
     },
     descriptions: {
       type: Array,
-      required: true
+      required: true,
     },
     option: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
-  setup(props){
-    const {in_request} = useGetters({
-      in_request: 'tradeInRequest'
-    }), { rescueReward } = useActions(['rescueReward'])
+  setup(props) {
+    const { in_request, in_request_modal } = useGetters({
+      in_request: "tradeInRequest",
+      in_request_modal: "tradeInRequest",
+    });
 
-    const router = useRouter()
-
-    function getImgByType(){
-      return ({
-        1: '/icons-cards/voucher.png',
-        2: '/icons-cards/money.png',
-        3: '/icons-cards/giftcard.png',
-      })[props.type]
+    function getImgByType() {
+      return {
+        1: "/icons-cards/voucher.png",
+        2: "/icons-cards/money.png",
+        3: "/icons-cards/giftcard.png",
+      }[props.type];
     }
 
-    function canRescueValue()
-    {
-      return props.amount >= props.min_value
-    }
-
-    function select(item = null){
-      item
-      if(canRescueValue()){
-        let data = { 
-          amount: props.point,
-          reward_option_id: props.option.reward_option_id,
-          external_id: null,
-          quantity: 1
-        }
-
-        rescueReward(data).then( () => {
-          notifySuccess()
-          router.push({
-            name: "my-points",
-          });
-        }).catch( () => notifyError() )
-      }
+    function canRescueValue() {
+      return props.amount >= props.min_value;
     }
 
     return {
       toMoneyLabel,
       getImgByType,
-      select,
       canRescueValue,
       in_request,
-    }
-  }
-}
+      in_request_modal,
+    };
+  },
+};
 </script>
 <style scoped lang="scss">
-.reward{
-  &.disabled{
-    opacity: .5;
+.reward {
+  &.disabled {
+    opacity: 0.5;
   }
   display: flex;
   background: #f3f3f3;
@@ -149,23 +149,24 @@ export default {
   margin-top: 1em;
   flex: 1;
   text-align: justify;
-  .title, .receiver{
+  .title,
+  .receiver {
     font-weight: 500;
     margin: 10px;
-    font-size: .9em;
+    font-size: 0.9em;
     text-align: center;
   }
-  .descriptions{
+  .descriptions {
     margin-top: 40px;
     margin-bottom: 40px;
-    p{
-      font-size: .9em;
+    p {
+      font-size: 0.9em;
       color: black;
     }
   }
 }
-.mobile{
-  .reward{
+.mobile {
+  .reward {
     min-width: 300px;
   }
 }
