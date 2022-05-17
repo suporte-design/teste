@@ -1,6 +1,6 @@
 <template>
   <q-dialog v-model="confirmationDialog">
-    <q-card style="width: 75%; height: 300px; background-color: #fff">
+    <q-card style="width: 75%; padding-bottom: 2rem; background-color: #fff">
       <div class="row justify-center" style="width: 100%; padding-top: 2rem">
         <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
       </div>
@@ -228,20 +228,11 @@
             />
             Eu li e concordo com as regras estipuladas pelo parceiro.</label
           >
-          <label class="label-checkbox-confirmation-terms"
-            ><input
-              class="confirmation-checkbox"
-              type="checkbox"
-              @click="setCheckbox2()"
-              v-model="itWasAgreed"
-            />
-            Eu li e concordo com os termos de uso da plataforma Flip.net</label
-          >
           <q-btn
             class="modal-rescue-award-btn modal-rescue-award-btn-dark"
             label="Enviar"
             @click="
-              email === userEmail && wasRead === true && itWasAgreed === true
+              email === userEmail && wasRead === true
                 ? openConfirmationDialog()
                 : setErrors()
             "
@@ -257,7 +248,6 @@
               () => {
                 email = '';
                 wasRead = false;
-                itWasAgreed = false;
               }
             "
             v-close-popup
@@ -315,8 +305,7 @@ export default {
         moreInformationAdditional: true,
         descriptionDetails: true,
       }),
-      wasRead = ref(false),
-      itWasAgreed = ref(false);
+      wasRead = ref(false)
     const dialog = ref(false),
       confirmationDialog = ref(false),
       email = ref(""),
@@ -357,11 +346,11 @@ export default {
 
       if (
         email.value === userEmail.value &&
-        wasRead.value === true &&
-        itWasAgreed.value === true
+        wasRead.value === true
       ) {
         if (canRescueValue()) {
           let data = {
+            partner_email: email.value,
             amount: parseFloat(itemSelected.value.preco_de),
             reward_option_id: props.data.option.reward_option_id,
             external_id: itemSelected.value.codigo,
@@ -382,9 +371,10 @@ export default {
           emailWrong.value = true;
           confirmationDialog.value = false;
         }
-        if (wasRead.value === false || itWasAgreed.value === false) {
-          confirmationWrong.value = true;
-          confirmationDialog.value = false;
+
+        if(wasRead.value === false){
+          confirmationWrong.value = true
+          confirmationDialog.value = false
         }
       }
     }
@@ -394,10 +384,12 @@ export default {
         emailWrong.value = true;
         confirmationDialog.value = false;
       }
-      if (wasRead.value === false || itWasAgreed.value === false) {
-        confirmationWrong.value = true;
-        confirmationDialog.value = false;
+
+      if(wasRead.value === false){
+        confirmationWrong.value = true
+        confirmationDialog.value = false
       }
+
       setTimeout(() => {
         emailWrong.value = false;
         confirmationDialog.value = false;
@@ -418,10 +410,6 @@ export default {
 
     function setCheckbox1() {
       wasRead.value = !wasRead.value;
-    }
-
-    function setCheckbox2() {
-      itWasAgreed.value = !itWasAgreed.value;
     }
 
     const getImages = (images) => {
@@ -451,9 +439,7 @@ export default {
       informationAdditional,
       descriptionDetails,
       wasRead,
-      itWasAgreed,
       setCheckbox1,
-      setCheckbox2,
       setErrors,
       getImages,
     };

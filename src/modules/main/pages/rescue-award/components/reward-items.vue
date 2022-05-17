@@ -72,7 +72,6 @@
               :filters="[
                 giftCardSuppliers,
                 giftCardCategories,
-                giftCardDepartments,
                 [{ id: 1, valor: 0 }],
               ]"
               @filterList="updateList"
@@ -256,21 +255,22 @@ export default {
         if (item.index === "value") {
           tags.value = tags.value.filter((item) => item.index !== item.index);
         }
+
         tags.value.push({
           index: item.index,
           id: item.id,
-          name: `#${item.name}`,
-        });
-        openFilters();
+          name: `#${item.index !== 'value' ? item.name : 'Valor até '+item.name}`
+        })
+        openFilters()
       }
     }
 
     async function searchGift() {
-      search_model.value;
-      filtersOptions.value = {};
-      tags.value.forEach((item) => {
-        if (item.index === "value") {
-          filtersOptions.value.prece_ate = props.data.amount;
+      search_model.value
+      filtersOptions.value = {}
+      tags.value.forEach(item => {
+        if (item.index === 'value') {
+          filtersOptions.value.preco_ate = parseFloat(item.name.replace('#Valor até R$ ', '').replace(',', '.'))
         }
 
         if (item.index === 0) {
