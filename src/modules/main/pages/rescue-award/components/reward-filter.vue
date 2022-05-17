@@ -8,7 +8,7 @@
       :tags="tags"
       @filtered="updateParent"
     >
-      {{ index === 0 ? 'Fornecedor' : index === 1 ? 'Categoria' : index === 2 ? 'Departamento' : 'Vale com taxa'}}
+      {{ index === 0 ? 'Fornecedor' : index === 1 ? 'Categoria' : 'Vale com taxa'}}
     </RewardFilterSelector>
   </div>
 </template>

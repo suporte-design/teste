@@ -8,8 +8,7 @@
         <div class="row items-center justify-center" style="width: 3rem; height: 3rem;">
           <img v-if="index === 0" src="../assets/icons/supplier-icon.svg" alt=""/>
           <img v-if="index === 1" src="../assets/icons/category-icon.svg" alt=""/>
-          <img v-if="index === 2" src="../assets/icons/department-icon.svg" alt=""/>
-          <img v-if="index === 3" src="../assets/icons/value-monetary-icon.svg" alt=""/>
+          <img v-if="index === 2" src="../assets/icons/value-monetary-icon.svg" alt=""/>
         </div>
       </div>
       <div class="col-7 column justify-center items-start text-filter-item border-bottom"><slot></slot></div>
@@ -23,11 +22,11 @@
         class="filter-selector-item row"
         v-for="item in items"
         :key="item.id"
-        @click="selectOption(index === 0 ? item.fornecedor_id : index === 1 ? item.categoria_id : item.departamento_id, index, index === 0 ? item.fornecedor_nome : index === 1 ? item.categoria_nome : item.departamento_nome)"
+        @click="selectOption(index === 0 ? item.fornecedor_id : item.categoria_id, index, index === 0 ? item.fornecedor_nome : item.categoria_nome)"
       >
-        <div class="col-3 column justify-center items-start border-bottom border-top q-pl-lg"><input v-if="index !== 3" type="radio" :name="`${index === 0 ? 'supplier' : index === 1 ? 'category' : 'department'}`" id=""></div>
-        <div v-if="index !== 3" class="col-7 column justify-center items-start text-filter-item border-bottom border-top">{{ index === 0 ? item.fornecedor_nome : index === 1 ? item.categoria_nome : item.departamento_nome }}</div>
-        <div v-if="index === 3" class="col-7 column justify-center items-start text-filter-item border-bottom border-top">
+        <div class="col-3 column justify-center items-start border-bottom border-top q-pl-lg"><input v-if="index !== 2" type="radio" :name="`${index === 0 ? 'supplier' : 'category' }`"></div>
+        <div v-if="index !== 2" class="col-7 column justify-center items-start text-filter-item border-bottom border-top">{{ index === 0 ? item.fornecedor_nome : item.categoria_nome }}</div>
+        <div v-if="index === 2" class="col-7 column justify-center items-start text-filter-item border-bottom border-top">
           <input class="input-value" type="text" placeholder="Digite um valor máximo em R$" v-model="value_up_to">
           <button style="width: 40px; height: 30px; background-color: #000; border: none; border-radius: 5px" @click="selectOption(null, index, item.value)">
             <img src="../assets/icons/search-icon.svg" style="height: 100%:"/>
@@ -96,10 +95,6 @@ export default {
         if (item.index === 1) {
           filtersOptions.value.categoria_id = item.id
         }
-
-        if (item.index === 2) {
-          filtersOptions.value.departamento_id = item.id
-        }
       })
 
       if (index === 0) {
@@ -111,10 +106,6 @@ export default {
       }
 
       if (index === 2) {
-        filtersOptions.value.departamento_id = id
-      }
-
-      if (index === 3) {
         const NUMERIC_REGEXP = /[-]{0,1}[\d]*[.]{0,1}[\d]+/g;
         if (value_up_to.value.match(NUMERIC_REGEXP) !== null && value_up_to.value.match(NUMERIC_REGEXP).length > 1) {
           filtersOptions.value.preco_ate = parseFloat(`${value_up_to.value.match(NUMERIC_REGEXP)[0]}.${value_up_to.value.match(NUMERIC_REGEXP)[1]}`)
@@ -126,7 +117,7 @@ export default {
 
 
       await fetchGiftCards({...filtersOptions.value})
-      root.emit('filtered', {index: index === 3 ? 'value' : index, id: id, name: typeof item === 'string' ? item : toMoneyLabel(filtersOptions.value.preco_ate)})
+      root.emit('filtered', {index: index === 2 ? 'value' : index, id: id, name: typeof item === 'string' ? item : toMoneyLabel(filtersOptions.value.preco_ate)})
     }
 
     return {

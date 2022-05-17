@@ -124,9 +124,8 @@
             </div>
           </div>
           <label class="label-checkbox-confirmation-terms"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox1()" v-model="wasRead" /> Eu li e concordo com as regras estipuladas pelo parceiro.</label>
-          <label class="label-checkbox-confirmation-terms"><input class="confirmation-checkbox" type="checkbox" @click="setCheckbox2()" v-model="itWasAgreed"/> Eu li e concordo com os termos de uso da plataforma Flip.net</label>
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark" label="Enviar" @click="email === userEmail && wasRead === true && itWasAgreed === true ? openConfirmationDialog() : setErrors()" />
-          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" style="margin-left: 2rem" label="Voltar" @click="() => { email = ''; wasRead = false; itWasAgreed = false;}" v-close-popup />
+          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-dark" label="Enviar" @click="email === userEmail && wasRead === true ? openConfirmationDialog() : setErrors()" />
+          <q-btn class="modal-rescue-award-btn modal-rescue-award-btn-light margin-left-1rem" style="margin-left: 2rem" label="Voltar" @click="() => { email = ''; wasRead = false;}" v-close-popup />
         </div>
       </q-card-section>
     </q-card>
@@ -135,7 +134,7 @@
 
   <v-card
     :title="item.fornecedor_nome"
-    :img="(JSON.parse(item.imagens)).g"
+    :img="`https://pixabay.com/illustrations/building-urban-architecture-tower-7187496/`"
     :description="item.descricao"
     titleButton="SELECIONE"
     :value="toMoneyLabel(parseInt(item.preco))"
@@ -179,8 +178,7 @@ export default {
   setup (props) {
     let itemSelected = ref(null),
         isCompacted = ref({moreInformation: true, moreInformationAdditional: true, descriptionDetails: true}),
-        wasRead = ref(false),
-        itWasAgreed = ref(false)
+        wasRead = ref(false)
     const dialog = ref(false),
           confirmationDialog = ref(false),
         email = ref(''),
@@ -220,7 +218,7 @@ export default {
       confirmWrong.value = false
       confirmationWrong.value = false
 
-      if(email.value === userEmail.value && wasRead.value === true && itWasAgreed.value === true){
+      if(email.value === userEmail.value && wasRead.value === true){
         if(canRescueValue()){
           let data = { 
             amount: parseFloat(itemSelected.value.preco_de),
@@ -241,7 +239,7 @@ export default {
           emailWrong.value = true
           confirmationDialog.value = false
         }
-        if(wasRead.value === false || itWasAgreed.value === false){
+        if(wasRead.value === false){
           confirmationWrong.value = true
           confirmationDialog.value = false
         }
@@ -253,7 +251,7 @@ export default {
         emailWrong.value = true
         confirmationDialog.value = false
       }
-      if(wasRead.value === false || itWasAgreed.value === false){
+      if(wasRead.value === false){
         confirmationWrong.value = true
         confirmationDialog.value = false
       }
@@ -279,10 +277,6 @@ export default {
       wasRead.value = !wasRead.value
     }
 
-    function setCheckbox2() {
-      itWasAgreed.value = !itWasAgreed.value
-    }
-
     return {
       isCompacted,
       openModal,
@@ -303,9 +297,7 @@ export default {
       informationAdditional,
       descriptionDetails,
       wasRead,
-      itWasAgreed,
       setCheckbox1,
-      setCheckbox2,
       setErrors
     }
   },

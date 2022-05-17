@@ -42,7 +42,7 @@
             </div>
             <reward-filter
               v-if="isOpened"
-              :filters="[giftCardSuppliers, giftCardCategories, giftCardDepartments, [{id: 1, valor: 0}]]"
+              :filters="[giftCardSuppliers, giftCardCategories, [{id: 1, valor: 0}]]"
               @filterList="updateList"
               :tags="[tags, option.incentive_string, data.amount]"
             />
@@ -191,7 +191,7 @@ export default {
         if (item.index === 'value') {
           tags.value = tags.value.filter((item) => item.index !== item.index)
         }
-        tags.value.push({index: item.index, id: item.id, name: `#${item.name}`})
+        tags.value.push({index: item.index, id: item.id, name: `#${item.index !== 'value' ? item.name : 'Valor até '+item.name}`})
         openFilters()
       }
     }
@@ -201,7 +201,7 @@ export default {
       filtersOptions.value = {}
       tags.value.forEach(item => {
         if (item.index === 'value') {
-          filtersOptions.value.prece_ate = props.data.amount
+          filtersOptions.value.preco_ate = parseFloat(item.name.replace('#Valor até R$ ', '').replace(',', '.'))
         }
 
         if (item.index === 0) {
