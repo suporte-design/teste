@@ -25,7 +25,7 @@
         "
       >
         <div class="order-details-item">
-          <div class="text-weight-medium text-uppercase p-title">
+          <div class="text-weight-large text-uppercase p-title">
             {{ reward.option.title }}
           </div>
           <div class="p-status">{{ created_date }}</div>
@@ -79,7 +79,6 @@ export default {
   },
   setup(props) {
     const show_products = ref(false);
-
     const created_date = moment(get(props.reward, "created_at")).format("LL");
 
     return {

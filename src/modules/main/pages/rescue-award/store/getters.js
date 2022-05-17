@@ -3,19 +3,19 @@
  */
 
 export const getTotalPointWidget = ({ reward_info }) => {
-    if(reward_info && reward_info.total_points){
+    if (reward_info && reward_info.total_points) {
         return reward_info.total_points
     }
     return 0
 }
 
 
-export const hasPointToRescue = (state, {getTotalPointWidget}) => {
+export const hasPointToRescue = (state, { getTotalPointWidget }) => {
     return getTotalPointWidget > 0
 }
 
 export const getConversionWidget = ({ reward_info }) => {
-    if(reward_info && reward_info.default_conversion_string){
+    if (reward_info && reward_info.default_conversion_string) {
         return reward_info.default_conversion_string
     }
 
@@ -23,7 +23,7 @@ export const getConversionWidget = ({ reward_info }) => {
 }
 
 export const getBonusWidget = ({ reward_info }) => {
-    if(reward_info && reward_info.bonificacao){
+    if (reward_info && reward_info.bonificacao) {
         return reward_info.bonificacao
     }
     return 0
@@ -41,6 +41,9 @@ export const getRewardOptions = ({ reward_info }) => {
 }
 export const getRewardClosed = ({ rewards_closed }) => {
     return rewards_closed || []
+}
+export const getRewardsStatuses = ({ rewards_statuses }) => {
+    return rewards_statuses || []
 }
 export const getRewardOpened = ({ rewards_opened }) => {
     return rewards_opened || []

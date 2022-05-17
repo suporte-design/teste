@@ -51,7 +51,7 @@ export default [
         },
       },
       {
-        path: 'my-points/my-points/awards/closed',
+        path: 'my-points/awards/closed',
         name: 'my-recued-points',
         component: () => import('./pages/rescue-award/closed'),
         meta: {

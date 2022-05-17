@@ -62,6 +62,16 @@ export const setClosedRewards = ({ commit }, payload) => {
 }
 
 /**
+ * set rewards statuses
+ *
+ * @param commit
+ * @param payload
+ */
+export const setRewardsStatuses = ({ commit }, payload) => {
+    commit(types.SET_REWARDS_STATUSES, payload)
+}
+
+/**
  * set reward opened action
  *
  * @param commit
@@ -80,6 +90,7 @@ export const setOpenedRewards = ({ commit }, payload) => {
 export const setInRequest = ({ commit }, in_request) => {
     commit(types.SET_IN_REQUEST, in_request)
 }
+
 /**
  * set reward action on request
  *
@@ -97,14 +108,14 @@ export const setTradeInRequest = ({ commit }, in_request) => {
  * @returns {*}
  */
 export const fetchReward = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
+    return new Promise((resolve, reject) => {
         dispatch('setInRequest', true)
-        services.rescue_award.getRewardInfo().then( async (resources) => {
+        services.rescue_award.getRewardInfo().then(async (resources) => {
             dispatch('setRewardInfo', resources)
             await dispatch('fetchRewardsOpened')
             resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setInRequest', false))
     })
 }
 
@@ -115,13 +126,27 @@ export const fetchReward = ({ dispatch }) => {
  * @returns {*}
  */
 export const fetchRewardsClosed = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
+    return new Promise((resolve, reject) => {
         dispatch('setInRequest', true)
-        services.rescue_award.rewardsClosed().then( (resources) => {
+        services.rescue_award.rewardsClosed().then((resources) => {
             dispatch('setClosedRewards', resources)
             resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setInRequest', false))
+    })
+}
+
+/**
+ * action to fetch rewards statuses
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchRewardsStatuses = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.rewardsStatuses().then((resources) => {
+            dispatch('setRewardsStatuses', resources)
+        }).catch((error) => reject(error))
     })
 }
 
@@ -132,11 +157,11 @@ export const fetchRewardsClosed = ({ dispatch }) => {
  * @returns {*}
  */
 export const fetchRewardsOpened = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.rescue_award.rewardsOpened().then( (resources) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.rewardsOpened().then((resources) => {
             dispatch('setOpenedRewards', resources)
             resolve()
-        }).catch( (error) => reject(error) )
+        }).catch((error) => reject(error))
     })
 }
 
@@ -147,16 +172,17 @@ export const fetchRewardsOpened = ({ dispatch }) => {
  * @param payload
  * @returns {*}
  */
-export const rescueReward = ({dispatch}, payload) => {
-    return new Promise( (resolve, reject) => {
+export const rescueReward = ({ dispatch }, payload) => {
+    return new Promise((resolve, reject) => {
         dispatch('setTradeInRequest', true)
-        services.rescue_award.rescueReward(payload).then( () => {
+        services.rescue_award.rescueReward(payload).then(() => {
             dispatch('fetchReward')
             resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setTradeInRequest', false) )
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setTradeInRequest', false))
     })
 }
+
 /**
  * action to fetch reward more items
  *
@@ -165,13 +191,13 @@ export const rescueReward = ({dispatch}, payload) => {
  * @returns {*}
  */
 export const fetchRewardOptionItems = (context, payload) => {
-    return new Promise( (resolve, reject) => {
-        let query = payload.search ?{ search: payload.search }: {},
+    return new Promise((resolve, reject) => {
+        let query = payload.search ? { search: payload.search } : {},
             bindUrl = { option_id: payload.option_id };
         query.page = payload.page || 1
-        services.rescue_award.rewardMoreItems(query, bindUrl).then( (response) => {
+        services.rescue_award.rewardMoreItems(query, bindUrl).then((response) => {
             resolve(response)
-        }).catch( (error) => reject(error) )
+        }).catch((error) => reject(error))
     })
 }
 
@@ -182,14 +208,14 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @param filters
  * @returns {*}
  */
- export const fetchGiftCards = ({dispatch}, options = {supplier_id: '', category_id: '', department_id: '', price_up_to: '', search: ''}) => {
-  return new Promise( (resolve, reject) => {
-      services.rescue_award.giftCards(options).then( (resources) => {
-          dispatch('setGiftCards', resources)
-          resolve()
-      }).catch( (error) => reject(error) )
-          .finally( () => dispatch('setGiftCards', false) )
-  })
+export const fetchGiftCards = ({ dispatch }, options = { supplier_id: '', category_id: '', department_id: '', price_up_to: '', search: '' }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.giftCards(options).then((resources) => {
+            dispatch('setGiftCards', resources)
+            resolve()
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setGiftCards', false))
+    })
 }
 
 /**
@@ -199,16 +225,16 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @param payload
  * @returns {*}
  */
- export const fetchGiftCardSuppliers = ({dispatch}) => {
-  return new Promise( (resolve, reject) => {
-      services.rescue_award.giftCardSupplyers().then( (resources) => {
-          dispatch('setGiftCardSuppliers', resources)
-          resolve()
-      }).catch( (error) => {
-        return reject(error) 
-      })
-          .finally( () => dispatch('setGiftCardSuppliers', false) )
-  })
+export const fetchGiftCardSuppliers = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.giftCardSupplyers().then((resources) => {
+            dispatch('setGiftCardSuppliers', resources)
+            resolve()
+        }).catch((error) => {
+            return reject(error)
+        })
+            .finally(() => dispatch('setGiftCardSuppliers', false))
+    })
 }
 
 /**
@@ -218,14 +244,14 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @param payload
  * @returns {*}
  */
- export const fetchGiftCardCategories = ({dispatch}) => {
-  return new Promise( (resolve, reject) => {
-      services.rescue_award.giftCardCategories().then((resources) => {
-          dispatch('setGiftCardCategories', resources)
-          resolve()
-      }).catch( (error) => reject(error) )
-          .finally( () => dispatch('setGiftCardCategories', false) )
-  })
+export const fetchGiftCardCategories = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.giftCardCategories().then((resources) => {
+            dispatch('setGiftCardCategories', resources)
+            resolve()
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setGiftCardCategories', false))
+    })
 }
 
 /**
@@ -235,12 +261,12 @@ export const fetchRewardOptionItems = (context, payload) => {
  * @param payload
  * @returns {*}
  */
- export const fetchGiftCardDepartments = ({dispatch}) => {
-  return new Promise( (resolve, reject) => {
-      services.rescue_award.giftCardDepartments().then((resources) => {
-          dispatch('setGiftCardDepartments', resources)
-          resolve()
-      }).catch( (error) => reject(error) )
-          .finally( () => dispatch('setGiftCardDepartments', false) )
-  })
+export const fetchGiftCardDepartments = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.giftCardDepartments().then((resources) => {
+            dispatch('setGiftCardDepartments', resources)
+            resolve()
+        }).catch((error) => reject(error))
+            .finally(() => dispatch('setGiftCardDepartments', false))
+    })
 }

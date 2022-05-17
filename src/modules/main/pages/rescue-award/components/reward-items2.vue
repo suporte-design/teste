@@ -1,52 +1,65 @@
 <template>
   <div class="q-pa-md q-gutter-sm">
-    <q-btn class="q-ma-sm default-rounded text-weight-regular"
-           @click="bar=true"
-           :disable="disabled"
-           unelevated
-           color="dark"
-           :loading="recuse_in_request"
-           :label="$t('global.select')" />
+    <q-btn
+      class="q-ma-sm default-rounded text-weight-regular"
+      @click="bar = true"
+      :disable="disabled"
+      unelevated
+      color="dark"
+      :loading="recuse_in_request"
+      :label="$t('global.select')"
+    />
     <q-dialog v-model="bar" persistent position="bottom">
-      <q-card class="bg-grey-1 overflow-hidden"
-              :style="{width: '900px', maxWidth: $q.platform.is.mobile ? '97%':'80vw'}">
+      <q-card
+        class="bg-grey-1 overflow-hidden"
+        :style="{
+          width: '900px',
+          maxWidth: $q.platform.is.mobile ? '97%' : '80vw',
+        }"
+      >
         <q-bar class="bg-dark text-white">
           <q-icon name="whatshot" />
-          <div>{{ $t('my_points.award.select_u_option', { type: option.title }) }}</div>
+          <div>
+            {{ $t("my_points.award.select_u_option", { type: option.title }) }}
+          </div>
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip>Close</q-tooltip>
+            <q-tooltip>Fechar</q-tooltip>
           </q-btn>
         </q-bar>
         <q-card-section class="q-pt-none">
           <div class="row justify-center q-ma-lg">
             <search-bar
-                @updated="onSearchValueUpdated"
-                :expanded="true"
-                :disabled="false"
-                :placeholder="$t('my_points.award.items_search', { type: option.title })"
+              @updated="onSearchValueUpdated"
+              :expanded="true"
+              :disabled="false"
+              :placeholder="
+                $t('my_points.award.items_search', { type: option.title })
+              "
             />
           </div>
           <q-scroll-area
-              :thumb-style="{ width: '5px' }"
-              :content-style=" { width: '5px' }"
-              :content-active-style=" { color: 'black' }"
-              style="height: 65vh">
+            :thumb-style="{ width: '5px' }"
+            :content-style="{ width: '5px' }"
+            :content-active-style="{ color: 'black' }"
+            style="height: 65vh"
+          >
             <div class="row q-col-gutter-xs" v-if="resource.data">
-              <reward-item v-for="item in resource.data"
-                           :item="item"
-                           :key="`option-${item.id}`"
-                           :option="option"
-                           @selected="onItemSelected"
+              <reward-item
+                v-for="item in resource.data"
+                :item="item"
+                :key="`option-${item.id}`"
+                :option="option"
+                @selected="onItemSelected"
               />
             </div>
           </q-scroll-area>
 
           <div class="q-pa-lg flex flex-center">
             <pagination
-                :resource="resource"
-                :repository="onPageValueUpdated"
-                :disabled="in_request"
+              :resource="resource"
+              :repository="onPageValueUpdated"
+              :disabled="in_request"
             />
           </div>
         </q-card-section>
@@ -55,46 +68,46 @@
   </div>
 </template>
 <script>
-import { ref } from 'vue'
+import { ref } from "vue";
 import SearchBar from "../../../components/search-bar";
 import RewardItem from "./reward-item2";
 import Pagination from "../../../components/pagination";
 export default {
-  components: {Pagination, RewardItem, SearchBar},
-  props:{
+  components: { Pagination, RewardItem, SearchBar },
+  props: {
     disabled: {
       required: true,
-      type: Boolean
+      type: Boolean,
     },
     recuse_in_request: {
       required: true,
-      type: Boolean
+      type: Boolean,
     },
     option: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
-  setup (props, root) {
+  setup(props, root) {
     const resource = ref({}),
-        filter_value = ref(null),
-        current_page = ref(1),
-        bar = ref(false),
-        in_request = ref('false')
+      filter_value = ref(null),
+      current_page = ref(1),
+      bar = ref(false),
+      in_request = ref("false");
 
     function onSearchValueUpdated(value) {
-      filter_value.value = value && value.length ? value:null
+      filter_value.value = value && value.length ? value : null;
       fetch();
     }
 
-    function onPageValueUpdated({page}) {
-      current_page.value = page
+    function onPageValueUpdated({ page }) {
+      current_page.value = page;
       fetch();
     }
 
-    function onItemSelected(item){
-      bar.value = false
-      root.emit('selected', item)
+    function onItemSelected(item) {
+      bar.value = false;
+      root.emit("selected", item);
     }
 
     return {
@@ -105,7 +118,7 @@ export default {
       onPageValueUpdated,
       onItemSelected,
       onSearchValueUpdated,
-    }
-  }
-}
+    };
+  },
+};
 </script>
