@@ -61,6 +61,17 @@ export const setClosedRewards = ({ commit }, payload) => {
     commit(types.SET_CLOSED_REWARDS, payload)
 }
 
+
+/**
+ * set rewards statuses
+ *
+ * @param commit
+ * @param payload
+ */
+export const setAllRewards = ({ commit }, payload) => {
+    commit(types.SET_ALL_REWARDS, payload)
+}
+
 /**
  * set rewards statuses
  *
@@ -146,6 +157,20 @@ export const fetchRewardsStatuses = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.rewardsStatuses().then((resources) => {
             dispatch('setRewardsStatuses', resources)
+        }).catch((error) => reject(error))
+    })
+}
+
+/**
+ * action to fetch all rewards 
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchAllRewards = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.allRewards().then((resources) => {
+            dispatch('setAllRewards', resources.data)
         }).catch((error) => reject(error))
     })
 }
