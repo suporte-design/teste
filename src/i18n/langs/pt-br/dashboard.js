@@ -17,14 +17,14 @@ export default {
     no_voucher_number: 'Sem cupom',
     more_info: '(Ver detalhes)',
     tooltip_message: {
-        reward_points_balance: 'Lorem Ipsum is simply dummy text of the printing and typ',
-        reward_points_received: 'Lorem Ipsum is simply dummy text of the printing and typ',
-        reward_points_rescue: 'Lorem Ipsum is simply dummy text of the printing and typ',
-        reward_points_expired: 'Lorem Ipsum is simply dummy text of the printing and typ',
+        reward_points_received: 'Total de créditos recebidos na plataforma',
+        reward_points_rescue: 'Total de créditos já resgatados na plataforma',
+        reward_points_balance: 'Total de créditos ainda disponíveis para saque',
+        reward_points_expired: 'Créditos que vão expirar nos próximos meses.',
     },
-    reward_points_balance: 'Total de créditos',
     reward_points_received: 'Créditos Recebidos',
     reward_points_rescue: 'Créditos Resgatados',
     reward_points_expired: 'Créditos a expirar',
-    graph_points_title: 'Gráfico de créditos diario'
+    reward_points_balance: 'Créditos disponíveis',
+    graph_points_title: 'Gráfico de créditos diário'
 }
