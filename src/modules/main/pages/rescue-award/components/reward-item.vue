@@ -305,7 +305,7 @@ export default {
         moreInformationAdditional: true,
         descriptionDetails: true,
       }),
-      wasRead = ref(false)
+      wasRead = ref(false);
     const dialog = ref(false),
       confirmationDialog = ref(false),
       email = ref(""),
@@ -344,10 +344,7 @@ export default {
       confirmWrong.value = false;
       confirmationWrong.value = false;
 
-      if (
-        email.value === userEmail.value &&
-        wasRead.value === true
-      ) {
+      if (email.value === userEmail.value && wasRead.value === true) {
         if (canRescueValue()) {
           let data = {
             partner_email: email.value,
@@ -372,9 +369,9 @@ export default {
           confirmationDialog.value = false;
         }
 
-        if(wasRead.value === false){
-          confirmationWrong.value = true
-          confirmationDialog.value = false
+        if (wasRead.value === false) {
+          confirmationWrong.value = true;
+          confirmationDialog.value = false;
         }
       }
     }
@@ -385,9 +382,9 @@ export default {
         confirmationDialog.value = false;
       }
 
-      if(wasRead.value === false){
-        confirmationWrong.value = true
-        confirmationDialog.value = false
+      if (wasRead.value === false) {
+        confirmationWrong.value = true;
+        confirmationDialog.value = false;
       }
 
       setTimeout(() => {

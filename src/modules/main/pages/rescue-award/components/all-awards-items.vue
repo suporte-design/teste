@@ -1,5 +1,5 @@
 <template>
-  <div class="reward q-mt-sm">
+  <div class="reward q-mt-md" @click="show_products = !show_products">
     <div
       class="
         reward-item
@@ -31,7 +31,7 @@
           </div>
 
           <div class="p-status" style="font-size: 12pt; font-weight: bolder">
-            {{ reward.status_label }}
+            Status: {{ reward.status_label }}
           </div>
         </div>
         <div class="order-details-item q-mt-sm">
@@ -50,7 +50,7 @@
         </div>
       </div>
       <div class="control row">
-        <button @click="show_products = !show_products" class="button-chevron">
+        <button class="button-chevron">
           <i
             class="fa"
             :class="{
@@ -63,10 +63,8 @@
       </div>
     </div>
   </div>
-  <div v-if="show_products" class="details default-rounded">
-    <div class="content">
-      <all-awards :reward="reward" />
-    </div>
+  <div v-if="show_products">
+    <all-awards :reward="reward" />
   </div>
 </template>
 <script>
@@ -98,6 +96,9 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+.reward {
+  cursor: pointer;
+}
 .reward {
   &.AAP,
   &.CAN {

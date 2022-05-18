@@ -13,9 +13,7 @@ export default {
   point_reward: 'Resgate de créditos',
   points: 'Créditos',
   you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} créditos do seu saldo acumulado',
-  awards: {
-    title: "Meus Prêmios Resgatados"
-  },
+
   award: {
     title: 'Resgate de créditos',
     conversion_widget: '{conversion} créditos = R$ ',
@@ -32,5 +30,20 @@ export default {
     select_u_option: 'Selecione sua opção para {type}',
     reward_option: 'Resgatar {type}',
     reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em {type}, está certo de que deseja prosseguir com essa ação?'
-  }
+  },
+
+  awards: {
+    title: "Meus Prêmios Resgatados",
+
+    bonification_award: "Fique atento á data prevista de pagamento.",
+    voucher_award: "Voucher { parent }",
+    credit_used: "Créditos utilizados: { value }",
+    infos: {
+      get_date: "Solicitado em: { date }",
+      prev_payment_date: "Data prevista de pagamento: { date }",
+      payment_date: "Data de pagamento: { date }",
+      free_date: "Liberado em: { date }",
+      send_email: "Email de envio: { email }"
+    }
+  },
 }

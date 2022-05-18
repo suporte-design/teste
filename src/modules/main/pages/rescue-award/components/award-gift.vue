@@ -1,6 +1,6 @@
 <template>
-  <div class="q-mb-smbody-content">
-    <div class="row" v-if="reward.type == 3">
+  <div class="body-content">
+    <div class="row">
       <div class="col-12 col-md-2 image-align q-mb-md">
         <q-img width="13em" :src="getGiftImage(reward.imagens)" />
       </div>
@@ -25,7 +25,11 @@
           >
         </p>
       </div>
-      <div class="col-12 col-md-3">
+      <div class="col-12 col-md-3 text-data">
+        <p v-if="reward.partner_email != null">
+          <span class="text-weight-bold">Email de envio: </span
+          >{{ reward.partner_email }}
+        </p>
         <p>
           <span class="text-weight-bold">Solicitado em: </span
           >{{ formatDate(reward.created_at) }}
@@ -33,10 +37,6 @@
         <p v-if="reward.date_giftty_liquidated_at != null">
           <span class="text-weight-bold">Liberado em: </span
           >{{ formatDate(reward.date_giftty_liquidated_at) }}
-        </p>
-        <p v-if="reward.partner_email != null">
-          <span class="text-weight-bold">Email de envio: </span
-          >{{ reward.partner_email }}
         </p>
       </div>
     </div>
@@ -83,7 +83,7 @@ export default {
 <style scoped>
 .body-content {
   background-color: white;
-  padding: 15px;
+  padding: 20px;
 }
 p {
   font-size: 12pt;
@@ -95,10 +95,15 @@ p {
   color: blue;
   font-weight: bolder;
 }
-
+.text-data {
+  text-align: right;
+}
 @media only screen and (max-width: 1090px) {
   .image-align {
     text-align: center;
+  }
+  .text-data {
+    text-align: left;
   }
 }
 </style>

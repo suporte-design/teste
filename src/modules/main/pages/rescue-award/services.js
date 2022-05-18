@@ -47,6 +47,14 @@ export default {
    */
     allRewards: () => ({ method: "GET", url: 'api/v1/rewards', baseURL: baseUrlReward }),
 
+
+    /**
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    filterRewards: () => ({ method: "GET", url: `api/v1/rewards`, baseURL: baseUrlReward }),
+
     /**
      * @api-version 1
      *
@@ -59,7 +67,7 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    giftCards: (options = {}) => ({ method: "GET", url: `/api/v1/giftty/prods`, params: { ...options }, baseURL: baseUrlCC }),
+    giftCards: (options = {}) => ({ method: "GET", url: `/ api / v1 / giftty / prods`, params: { ...options }, baseURL: baseUrlCC }),
 
 
     /**
