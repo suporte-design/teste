@@ -170,22 +170,41 @@ export const fetchRewardsStatuses = ({ dispatch }) => {
 export const fetchAllRewards = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.allRewards().then(async (resources) => {
-            await dispatch('setAllRewards', resources.data)
+            await dispatch('setAllRewards', resources)
         }).catch((error) => reject(error))
     })
 }
 
 
 /**
- * action to fetch all rewards 
+ * action to fetch filter rewards 
  *
  * @param dispatch
  * @returns {*}
  */
-export const fetchFilterRewards = ({ dispatch }, status) => {
+export const fetchFilterRewards = ({ dispatch }, payload) => {
     return new Promise((resolve, reject) => {
-        services.rescue_award.filterRewards({ status: status }).then((resources) => {
-            dispatch('setAllRewards', resources.data)
+        services.rescue_award.filterRewards({ status: payload }).then((resources) => {
+            dispatch('setAllRewards', resources)
+        }).catch((error) => reject(error))
+    })
+}
+
+
+/**
+ * action to fetch paginate rewards 
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchFilterRewardsPaginate = ({ dispatch }, payload) => {
+    let data = { status: payload[0], page: payload[1] }
+    if (payload[0] == '') {
+        delete data.status
+    }
+    return new Promise((resolve, reject) => {
+        services.rescue_award.filterRewardsPaginate(data).then((resources) => {
+            dispatch('setAllRewards', resources)
         }).catch((error) => reject(error))
     })
 }

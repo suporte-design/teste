@@ -36,7 +36,10 @@ export const tradeInRequest = ({ trade_on_request }) => {
     return trade_on_request
 }
 export const getAllRewards = ({ all_rewards }) => {
-    return all_rewards || []
+    return all_rewards.data || []
+}
+export const getRewardsTotalPages = ({ all_rewards }) => {
+    return all_rewards.meta
 }
 export const getRewardOptions = ({ reward_info }) => {
     return reward_info.options || []

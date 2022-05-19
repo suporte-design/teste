@@ -60,9 +60,6 @@ export default {
 
   setup() {
     const showMore = ref(false);
-    const getGiftImage = (json) => {
-      return JSON.parse(json).g;
-    };
 
     const formatDescription = (txt) => {
       return txt.substring(0, 200);
@@ -74,11 +71,10 @@ export default {
 
     const changeCodeValue = (txt) => {
       const code = txt.substring(0, 2);
-      return `${code}*****`;
+      return `${code}*********`;
     };
 
     return {
-      getGiftImage,
       formatDescription,
       formatDate,
       changeCodeValue,

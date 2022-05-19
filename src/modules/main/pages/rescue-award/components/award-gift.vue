@@ -58,7 +58,10 @@ export default {
   setup() {
     const showMore = ref(false);
     const getGiftImage = (json) => {
-      return JSON.parse(json).g;
+      if (json != null) {
+        return JSON.parse(json).g;
+      }
+      return "/awards-icons/img_not_found.png";
     };
 
     const formatDescription = (txt) => {

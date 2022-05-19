@@ -5,6 +5,7 @@
     :skeleton="false"
     :title="$t('my_points.awards.title')"
   />
+
   <q-select
     filled
     class="select-page"
@@ -16,9 +17,15 @@
   <div class="column q-mt-lg" v-if="!in_request">
     <no-award-closed v-if="all_rewards.length === 0" />
     <all-awards-items
+      v-else
       v-for="reward in all_rewards"
       :key="reward.id"
       :reward="reward"
+    />
+    <award-pagination
+      v-if="all_rewards.length != 0"
+      :total_page="total_page"
+      :selected="selected"
     />
   </div>
 </template>
@@ -27,48 +34,51 @@ import PageTitle from "../../components/page-title";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import NoAwardClosed from "./components/no-award-closed";
 import allAwardsItems from "./components/all-awards-items";
-import { ref, watch, onMounted } from "vue";
+import { ref, reactive, watch } from "vue";
+import i18n from "@/i18n/wrappers/i18n";
+import AwardPagination from "./components/award-pagination.vue";
+const t = i18n.global.t;
 const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
-  components: { allAwardsItems, NoAwardClosed, PageTitle },
+  components: {
+    allAwardsItems,
+    NoAwardClosed,
+    PageTitle,
+    AwardPagination,
+  },
 
   setup() {
-    const options = ref([
+    const selected = ref("");
+
+    const options = reactive([
       {
-        label: "Sem Filtro",
+        label: t("my_points.awards.select_options.label_no_filter"),
         value: "",
       },
       {
-        label: "Em aberto",
-        value: "opened",
+        label: t("my_points.awards.select_options.label_opened"),
+        value: t("my_points.awards.select_options.value_opened"),
       },
       {
-        label: "Fechado",
-        value: "closed",
+        label: t("my_points.awards.select_options.label_closed"),
+        value: t("my_points.awards.select_options.value_closed"),
       },
       {
-        label: "Em processamento",
-        value: "processing",
+        label: t("my_points.awards.select_options.label_processing"),
+        value: t("my_points.awards.select_options.value_processing"),
       },
     ]);
 
-    const selected = ref("");
-
-    const { all_rewards, reward_closed, rewards_statuses } = useGetters({
-        reward_closed: "getRewardClosed",
-        rewards_statuses: "getRewardsStatuses",
+    const { all_rewards, total_page } = useGetters({
         all_rewards: "getAllRewards",
+        total_page: "getRewardsTotalPages",
       }),
-      { fetchRewardsStatuses } = useActions(["fetchRewardsStatuses"]),
       { fetchAllRewards } = useActions(["fetchAllRewards"]),
       { fetchFilterRewards } = useActions(["fetchFilterRewards"]),
       in_request = ref(true);
 
-    onMounted(() => {
-      fetchAllRewards().finally((in_request.value = false));
-      fetchRewardsStatuses().finally();
-    });
+    fetchAllRewards().finally((in_request.value = false));
 
     watch(selected, (currentValue) => {
       if (currentValue.value != "") {
@@ -81,9 +91,8 @@ export default {
     });
 
     return {
-      reward_closed,
-      rewards_statuses,
       in_request,
+      total_page,
       all_rewards,
       selected,
       options,

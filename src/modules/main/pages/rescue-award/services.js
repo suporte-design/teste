@@ -56,6 +56,13 @@ export default {
     filterRewards: () => ({ method: "GET", url: `api/v1/rewards`, baseURL: baseUrlReward }),
 
     /**
+    * @api-version 1
+    *
+    * @returns {{method: string, url: string}}
+    */
+    filterRewardsPaginate: () => ({ method: "GET", url: `api/v1/rewards`, baseURL: baseUrlReward }),
+
+    /**
      * @api-version 1
      *
      * @returns {{method: string, url: string}}

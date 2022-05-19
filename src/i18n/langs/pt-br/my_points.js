@@ -44,6 +44,15 @@ export default {
       payment_date: "Data de pagamento: { date }",
       free_date: "Liberado em: { date }",
       send_email: "Email de envio: { email }"
+    },
+    select_options: {
+      label_no_filter: "Sem filtro",
+      label_opened: "Em aberto",
+      label_closed: "Fechado",
+      label_processing: "Em processamento",
+      value_opened: "opened",
+      value_closed: "closed",
+      value_processing: "processing",
     }
   },
 }
