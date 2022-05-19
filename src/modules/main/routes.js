@@ -43,10 +43,15 @@ export default [
       {
         path: 'my-points/extracts',
         name: 'my-points',
-        component: () => import('./pages/my-points'),
+        component: () => import('./pages/my-points')
+      },
+      {
+        path: 'my-points/award',
+        name: 'my-points.award',
+        component: () => import('./pages/rescue-award'),
         meta: {
           visible: true,
-          label: "menu.my_points",
+          label: "menu.my_points_recueds",
           icon: 'wysiwyg'
         },
       },
@@ -68,14 +73,7 @@ export default [
           visible: false,
         },
       },
-      {
-        path: 'my-points/award',
-        name: 'my-points.award',
-        component: () => import('./pages/rescue-award'),
-        meta: {
-          visible: false,
-        },
-      },
+
       {
         path: 'my-points/awards/all',
         name: 'my-points.awards.closed',

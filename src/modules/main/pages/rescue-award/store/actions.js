@@ -93,6 +93,17 @@ export const setOpenedRewards = ({ commit }, payload) => {
 }
 
 /**
+ * set reward opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setLastOpenedRewards = ({ commit }, payload) => {
+    commit(types.SET_LAST_OPENED_REWARDS, payload)
+}
+
+
+/**
  * set reward action on request
  *
  * @param commit
@@ -124,6 +135,7 @@ export const fetchReward = ({ dispatch }) => {
         services.rescue_award.getRewardInfo().then(async (resources) => {
             dispatch('setRewardInfo', resources)
             await dispatch('fetchRewardsOpened')
+            await dispatch('fetchLastRewardsOpened')
             resolve()
         }).catch((error) => reject(error))
             .finally(() => dispatch('setInRequest', false))
@@ -220,6 +232,24 @@ export const fetchRewardsOpened = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.rewardsOpened().then((resources) => {
             dispatch('setOpenedRewards', resources)
+            resolve()
+        }).catch((error) => reject(error))
+    })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchLastRewardsOpened = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.rewardsOpened().then((resources) => {
+            let data = (resources.length >= 1) ? [resources[resources.length - 1]] : []
+            console.log('Douglas')
+            console.log(data)
+            dispatch('setLastOpenedRewards', data)
             resolve()
         }).catch((error) => reject(error))
     })

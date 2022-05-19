@@ -14,7 +14,13 @@ export default {
   points: 'Créditos',
   you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} créditos do seu saldo acumulado',
 
+  my_points: {
+    title: "Resgatar meus Créditos"
+  },
+
   award: {
+    cannotRescue: "Você não possui créditos o suficiente",
+    cannotRescueLabel: "Continue tentando",
     title: 'Resgate de créditos',
     conversion_widget: '{conversion} créditos = R$ ',
     widget_total_title: 'Total de créditos',
@@ -24,7 +30,7 @@ export default {
     gift_card_title: 'Giftcard',
     min_rescue_value: 'Valor mínimo para retirar:',
     money_title: 'Dinheiro',
-    reward_opened_title: 'Suas solicitações de resgates ainda estão sendo processadas',
+    reward_opened_title: 'Última solicitação realizada',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
     select_u_option: 'Selecione sua opção para {type}',

@@ -1,27 +1,45 @@
 <template>
   <q-slide-item left-color="blue" @left="onLeft">
-    <template v-if="message.read_at===null" v-slot:left>
+    <template v-if="message.read_at === null" v-slot:left>
       <q-icon name="done" />
     </template>
-    <q-item :to="routeName() || void 1" :class="itemClass + ` ${!!(message.read_at) ? 'notify-ready':''}`" @click="setItemAsReady" clickable>
+    <q-item
+      :to="routeName() || void 1"
+      :class="itemClass + ` ${!!message.read_at ? 'notify-ready' : ''}`"
+      @click="setItemAsReady"
+      clickable
+    >
       <q-item-section v-if="showIcon" avatar>
         <q-icon v-if="message.read_at" name="checked" class="block"></q-icon>
         <q-icon v-else name="radio_button_unchecked" class="block"></q-icon>
       </q-item-section>
       <q-item-section class="full-width">
-        <q-item-label class="text-cs-title">{{ message.notify_title }}</q-item-label>
-        <q-item-label v-if="expandMessage" class="full-width text-cs-subtitle text-justify" v-html="getContentFormatted()"></q-item-label>
-        <q-item-label v-else  lines="1" class="full-width  text-cs-subtitle" v-html="getContentFormatted()"></q-item-label>
-        <q-item-section class="q-ml-auto text-cs-subtitle" side>{{ dateFormatted }}</q-item-section>
+        <q-item-label class="text-cs-title">{{
+          message.notify_title
+        }}</q-item-label>
+        <q-item-label
+          v-if="expandMessage"
+          class="full-width text-cs-subtitle text-justify"
+          v-html="getContentFormatted()"
+        ></q-item-label>
+        <q-item-label
+          v-else
+          lines="1"
+          class="full-width text-cs-subtitle"
+          v-html="getContentFormatted()"
+        ></q-item-label>
+        <q-item-section class="q-ml-auto text-cs-subtitle" side>{{
+          dateFormatted
+        }}</q-item-section>
       </q-item-section>
     </q-item>
   </q-slide-item>
 </template>
 <script>
-import moment from 'moment'
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {notifyError, notifyInfo} from "@/shared/helpers/notify";
-const { useActions } = createNamespacedHelpers('notifications')
+import moment from "moment";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { notifyError, notifyInfo } from "@/shared/helpers/notify";
+const { useActions } = createNamespacedHelpers("notifications");
 export default {
   props: {
     itemClass: {
@@ -29,7 +47,7 @@ export default {
     },
     message: {
       type: Object,
-      required: true
+      required: true,
     },
     showIcon: {
       type: Boolean,
@@ -37,76 +55,81 @@ export default {
     },
     expandMessage: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
-  setup(props){
+  setup(props) {
+    const { putNotificationAsReadAction } = useActions([
+      "putNotificationAsReadAction",
+    ]);
 
-    const { putNotificationAsReadAction } = useActions(['putNotificationAsReadAction'])
-
-    function setItemAsReady( action = null ){
-      if(props.message.read_at){
-        return action ? action() : null
+    function setItemAsReady(action = null) {
+      if (props.message.read_at) {
+        return action ? action() : null;
       }
-      putNotificationAsReadAction( props.message )
-          .then( () => {
-            notifyInfo( 'notifications.readySuccess')
-          }).catch( () => {
-            notifyError('notifications.readyError')
-          })
-        .finally( () => {
-          if(action) action()
+      putNotificationAsReadAction(props.message)
+        .then(() => {
+          notifyInfo("notifications.readySuccess");
         })
-
-
+        .catch(() => {
+          notifyError("notifications.readyError");
+        })
+        .finally(() => {
+          if (action) action();
+        });
     }
 
-    let startTime = moment(props.message.start_date)
+    let startTime = moment(props.message.start_date);
     const dateFormatted = startTime.isSame(new Date(), "day")
-        ?  startTime.calendar()
-        : startTime.format('LL')
+      ? startTime.calendar()
+      : startTime.format("LL");
 
-    const content = JSON.parse(props.message.content) || props.message.content;
-
-    function getContentFormatted(){
-      if(typeof content === 'object'){
-        if(content &&
-            Object.prototype.hasOwnProperty.call(content, 'body' )){
-          return content.body
-        } else return null
+    function getContentFormatted() {
+      if (typeof props.message.content === "object") {
+        if (
+          props.message.content &&
+          Object.prototype.hasOwnProperty.call(props.message.content, "body")
+        ) {
+          return props.message.content.body;
+        } else return null;
       } else {
-        return content
+        return props.message.content;
       }
     }
 
-    function routeName(){
-      if(typeof content === 'object'){
-        if(content &&
-            Object.prototype.hasOwnProperty.call(content, 'route_name' )){
-          return {name: content.route_name}
+    function routeName() {
+      if (typeof props.message.content === "object") {
+        if (
+          props.message.content &&
+          Object.prototype.hasOwnProperty.call(
+            props.message.content,
+            "route_name"
+          )
+        ) {
+          return { name: props.message.content.route_name };
         }
       }
-      return null
+      return null;
     }
 
     return {
-      onLeft ({ reset }) {
-        setItemAsReady(reset)
+      onLeft({ reset }) {
+        setItemAsReady(reset);
       },
       setItemAsReady,
       getContentFormatted,
       routeName,
-      dateFormatted
-    }
-  }
-}
+      dateFormatted,
+    };
+  },
+};
 </script>
 <style lang="scss" scoped>
-.text-cs-subtitle{
+.text-cs-subtitle {
   font-weight: 300 !important;
   max-width: 900px;
 }
-.notify-ready{
-  opacity: .5;
+.notify-ready {
+  opacity: 0.5;
 }
 </style>

@@ -53,6 +53,9 @@ export const getRewardsStatuses = ({ rewards_statuses }) => {
 export const getRewardOpened = ({ rewards_opened }) => {
     return rewards_opened || []
 }
+export const getLastRewardOpened = ({ last_rewards_opened }) => {
+    return last_rewards_opened || []
+}
 export const getGiftCards = ({ gift_cards }) => {
     return gift_cards || []
 }
