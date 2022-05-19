@@ -36,10 +36,10 @@ export default {
 <style lang="scss" scoped>
 .awards_contents {
   .bonification-ajust {
-    margin-bottom: -5px;
+    margin-bottom: -10px;
   }
   .voucher-ajust {
-    margin-bottom: -35px;
+    margin-bottom: -5px;
   }
 }
 
