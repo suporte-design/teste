@@ -247,8 +247,6 @@ export const fetchLastRewardsOpened = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.rewardsOpened().then((resources) => {
             let data = (resources.length >= 1) ? [resources[resources.length - 1]] : []
-            console.log('Douglas')
-            console.log(data)
             dispatch('setLastOpenedRewards', data)
             resolve()
         }).catch((error) => reject(error))
