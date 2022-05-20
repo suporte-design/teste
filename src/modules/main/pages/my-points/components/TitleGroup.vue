@@ -1,59 +1,67 @@
 <template>
   <div class="row justify-start items-center">
-    <img class="icon-title-group" v-if="icon === 'money'" src="../assets/icons/money-icon.svg" alt=""/>
-    <img class="icon-title-group" v-if="icon === 'percent'" src="../assets/icons/percent-icon.svg" alt=""/>
-    <img class="icon-title-group" v-if="icon === 'calendar'" src="../assets/icons/calendar-icon.svg" alt=""/>
-    <img class="icon-title-group" v-if="icon === 'grafic'" src="../assets/icons/grafic-icon.svg" alt=""/>
+    <img
+      class="icon-title-group"
+      v-if="icon === 'money'"
+      src="../assets/icons/money-icon.svg"
+      alt=""
+    />
+    <img
+      class="icon-title-group"
+      v-if="icon === 'percent'"
+      src="../assets/icons/percent-icon.svg"
+      alt=""
+    />
+    <img
+      class="icon-title-group"
+      v-if="icon === 'calendar'"
+      src="../assets/icons/calendar-icon.svg"
+      alt=""
+    />
+    <img
+      class="icon-title-group"
+      v-if="icon === 'grafic'"
+      src="../assets/icons/grafic-icon.svg"
+      alt=""
+    />
     <h3 class="title-info">{{ title }}</h3>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'title-group',
+  name: "title-group",
   props: {
     icon: {
       type: String,
-      default: ''
+      default: "",
     },
     title: {
       type: String,
-      default: ''
-    }
-  }
-}
+      default: "",
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
 .title-info {
-  margin-left: 1rem;
-  font-size: 1rem;
+  margin-left: 0.5rem;
+  font-size: 12pt;
   font-weight: 600;
 }
 
 .icon-title-group {
-  width: 7%;
+  width: 2%;
 }
 
-@media (min-width: 700px) {
+@media (max-width: 1200px) {
   .title-info {
-    font-size: 1.8rem !important;
+    font-size: 10pt;
   }
-}
 
-@media (min-width: 1200px) {
   .icon-title-group {
-    width: 4%;
-  }
-
-  .title-info {
-    font-size: 1.4rem !important;
-  }
-}
-
-@media (min-width: 1500px) {
-  .icon-title-group {
-    width: 3%;
+    width: 7%;
   }
 }
 </style>

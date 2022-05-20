@@ -35,7 +35,12 @@ export const isInRequest = ({ in_request }) => {
 export const tradeInRequest = ({ trade_on_request }) => {
     return trade_on_request
 }
-
+export const getAllRewards = ({ all_rewards }) => {
+    return all_rewards.data || []
+}
+export const getRewardsTotalPages = ({ all_rewards }) => {
+    return all_rewards.meta
+}
 export const getRewardOptions = ({ reward_info }) => {
     return reward_info.options || []
 }
@@ -47,6 +52,9 @@ export const getRewardsStatuses = ({ rewards_statuses }) => {
 }
 export const getRewardOpened = ({ rewards_opened }) => {
     return rewards_opened || []
+}
+export const getLastRewardOpened = ({ last_rewards_opened }) => {
+    return last_rewards_opened || []
 }
 export const getGiftCards = ({ gift_cards }) => {
     return gift_cards || []

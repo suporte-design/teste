@@ -129,7 +129,7 @@ export const rewardWidgets = (state) => {
             icon: 'rescue.png',
             value: state.reward_points_rescue || 0,
             type: 'number',
-            link: 'my-points/awards/closed',
+            link: 'my-points/awards/all',
             tooltip_message: 'dashboard.tooltip_message.reward_points_rescue',
         },
         {

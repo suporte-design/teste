@@ -1,10 +1,11 @@
 <template>
-  <div v-if="!in_request && reward_opened.length">
+  <div v-if="!in_request && last_reward_opened.length">
     <p class="q-mt-lg text-blue-grey-7 text-weight-medium text-subtitle1">
       {{ $t("my_points.award.reward_opened_title") }}
     </p>
+
     <award-opened-item
-      v-for="(reward, key) in reward_opened"
+      v-for="(reward, key) in last_reward_opened"
       :reward="reward"
       :key="key"
     />
@@ -17,17 +18,15 @@ const { useGetters } = createNamespacedHelpers("rescue_award");
 export default {
   components: { AwardOpenedItem },
   setup() {
-    const { in_request, reward_opened } = useGetters({
+    const { in_request, last_reward_opened } = useGetters({
       in_request: "isInRequest",
-      reward_opened: "getRewardOpened",
+      last_reward_opened: "getLastRewardOpened",
     });
 
     return {
       in_request,
-      reward_opened,
+      last_reward_opened,
     };
   },
 };
 </script>
-<style lang="scss" scoped>
-</style>

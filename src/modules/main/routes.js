@@ -43,7 +43,12 @@ export default [
       {
         path: 'my-points/extracts',
         name: 'my-points',
-        component: () => import('./pages/my-points'),
+        component: () => import('./pages/my-points')
+      },
+      {
+        path: 'my-points/award',
+        name: 'my-points.award',
+        component: () => import('./pages/rescue-award'),
         meta: {
           visible: true,
           label: "menu.my_points",
@@ -51,7 +56,7 @@ export default [
         },
       },
       {
-        path: 'my-points/awards/closed',
+        path: 'my-points/awards/all',
         name: 'my-recued-points',
         component: () => import('./pages/rescue-award/closed'),
         meta: {
@@ -68,16 +73,9 @@ export default [
           visible: false,
         },
       },
+
       {
-        path: 'my-points/award',
-        name: 'my-points.award',
-        component: () => import('./pages/rescue-award'),
-        meta: {
-          visible: false,
-        },
-      },
-      {
-        path: 'my-points/awards/closed',
+        path: 'my-points/awards/all',
         name: 'my-points.awards.closed',
         component: () => import('./pages/rescue-award/closed'),
         meta: {

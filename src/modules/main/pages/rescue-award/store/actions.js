@@ -61,6 +61,17 @@ export const setClosedRewards = ({ commit }, payload) => {
     commit(types.SET_CLOSED_REWARDS, payload)
 }
 
+
+/**
+ * set rewards statuses
+ *
+ * @param commit
+ * @param payload
+ */
+export const setAllRewards = ({ commit }, payload) => {
+    commit(types.SET_ALL_REWARDS, payload)
+}
+
 /**
  * set rewards statuses
  *
@@ -80,6 +91,17 @@ export const setRewardsStatuses = ({ commit }, payload) => {
 export const setOpenedRewards = ({ commit }, payload) => {
     commit(types.SET_OPENED_REWARDS, payload)
 }
+
+/**
+ * set reward opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setLastOpenedRewards = ({ commit }, payload) => {
+    commit(types.SET_LAST_OPENED_REWARDS, payload)
+}
+
 
 /**
  * set reward action on request
@@ -113,6 +135,7 @@ export const fetchReward = ({ dispatch }) => {
         services.rescue_award.getRewardInfo().then(async (resources) => {
             dispatch('setRewardInfo', resources)
             await dispatch('fetchRewardsOpened')
+            await dispatch('fetchLastRewardsOpened')
             resolve()
         }).catch((error) => reject(error))
             .finally(() => dispatch('setInRequest', false))
@@ -144,11 +167,60 @@ export const fetchRewardsClosed = ({ dispatch }) => {
  */
 export const fetchRewardsStatuses = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
-        services.rescue_award.rewardsStatuses().then((resources) => {
-            dispatch('setRewardsStatuses', resources)
+        services.rescue_award.rewardsStatuses().then(async (resources) => {
+            await dispatch('setRewardsStatuses', resources)
         }).catch((error) => reject(error))
     })
 }
+
+/**
+ * action to fetch all rewards 
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchAllRewards = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.allRewards().then(async (resources) => {
+            await dispatch('setAllRewards', resources)
+        }).catch((error) => reject(error))
+    })
+}
+
+
+/**
+ * action to fetch filter rewards 
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchFilterRewards = ({ dispatch }, payload) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.filterRewards({ status: payload }).then((resources) => {
+            dispatch('setAllRewards', resources)
+        }).catch((error) => reject(error))
+    })
+}
+
+
+/**
+ * action to fetch paginate rewards 
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchFilterRewardsPaginate = ({ dispatch }, payload) => {
+    let data = { status: payload[0], page: payload[1] }
+    if (payload[0] == '') {
+        delete data.status
+    }
+    return new Promise((resolve, reject) => {
+        services.rescue_award.filterRewardsPaginate(data).then((resources) => {
+            dispatch('setAllRewards', resources)
+        }).catch((error) => reject(error))
+    })
+}
+
 
 /**
  * action to fetch reward
@@ -160,6 +232,22 @@ export const fetchRewardsOpened = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         services.rescue_award.rewardsOpened().then((resources) => {
             dispatch('setOpenedRewards', resources)
+            resolve()
+        }).catch((error) => reject(error))
+    })
+}
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @returns {*}
+ */
+export const fetchLastRewardsOpened = ({ dispatch }) => {
+    return new Promise((resolve, reject) => {
+        services.rescue_award.rewardsOpened().then((resources) => {
+            let data = (resources.length >= 1) ? [resources[resources.length - 1]] : []
+            dispatch('setLastOpenedRewards', data)
             resolve()
         }).catch((error) => reject(error))
     })

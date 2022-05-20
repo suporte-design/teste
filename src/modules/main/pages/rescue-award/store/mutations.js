@@ -19,6 +19,20 @@ export default {
         state.in_request = in_request
     },
     /**
+   * @param state
+   * @param all_rewards
+   */
+    [types.SET_ALL_REWARDS](state, all_rewards) {
+        state.all_rewards = all_rewards
+    },
+    /**
+    * @param state
+    * @param all_rewards
+    */
+    [types.SET_LAST_OPENED_REWARDS](state, last_rewards_opened) {
+        state.last_rewards_opened = last_rewards_opened
+    },
+    /**
      * @param state
      * @param in_request
      */
@@ -34,7 +48,7 @@ export default {
     },
     /**
      * @param state
-     * @param rewards_closed
+     * @param rewards_statuses
      */
     [types.SET_REWARDS_STATUSES](state, rewards_statuses) {
         state.rewards_statuses = rewards_statuses

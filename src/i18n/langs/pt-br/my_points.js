@@ -2,9 +2,11 @@ export default {
   title: "Extrato de créditos",
   rescueCredits: "Créditos Resgatados",
   title_how_get: "Como ganhar mais créditos",
+
   how_get: {
     header: 'Ações para pontuar'
   },
+
   how_to_rescue: 'Resgatar meus créditos',
   how_to_earn: 'Como ganhar mais créditos',
   points_history: 'Historico de créditos',
@@ -13,10 +15,26 @@ export default {
   point_reward: 'Resgate de créditos',
   points: 'Créditos',
   you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} créditos do seu saldo acumulado',
-  award_closed: {
-    title: "Meus Prêmios"
+
+  my_points: {
+    title: "Resgatar meus Créditos"
   },
+
+
+  faq: {
+    title_1: "Ganhe vendendo nossos produtos!",
+    text_1: "É só vender através dos seus links para juntar créditos e usar como quiser!",
+    title_2: "Percentual na venda",
+    text_2: "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher",
+    text_3: "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado",
+    title_3: "Confira os benefícios de cada nível",
+    text_4: "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível."
+
+  },
+
   award: {
+    cannotRescue: "Você não possui créditos o suficiente",
+    cannotRescueLabel: "Continue tentando",
     title: 'Resgate de créditos',
     conversion_widget: '{conversion} créditos = R$ ',
     widget_total_title: 'Total de créditos',
@@ -26,11 +44,38 @@ export default {
     gift_card_title: 'Giftcard',
     min_rescue_value: 'Valor mínimo para retirar:',
     money_title: 'Dinheiro',
-    reward_opened_title: 'Suas solicitações de resgates ainda estão sendo processadas',
+    reward_opened_title: 'Última solicitação realizada',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
     select_u_option: 'Selecione sua opção para {type}',
     reward_option: 'Resgatar {type}',
     reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em {type}, está certo de que deseja prosseguir com essa ação?'
-  }
+  },
+
+  awards: {
+    title: "Meus Prêmios Resgatados",
+    show_voucher_code: "Visualizar código: ",
+    bonification_award: "Fique atento á data prevista de pagamento.",
+    voucher_award: "Voucher { parent }",
+    credit_used: "Créditos utilizados: { value }",
+    finantial_value: "Valor de: { value }",
+
+    infos: {
+      get_date: "Solicitado em: { date }",
+      prev_payment_date: "Data prevista de pagamento: { date }",
+      payment_date: "Data de pagamento: { date }",
+      free_date: "Liberado em: { date }",
+      send_email: "Email de envio: { email }"
+    },
+
+    select_options: {
+      label_no_filter: "Sem filtro",
+      label_opened: "Em aberto",
+      label_closed: "Fechado",
+      label_processing: "Em processamento",
+      value_opened: "opened",
+      value_closed: "closed",
+      value_processing: "processing",
+    }
+  },
 }

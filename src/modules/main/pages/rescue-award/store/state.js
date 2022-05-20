@@ -5,6 +5,8 @@ export default {
     reward_info: [],
     in_request: false,
     trade_on_request: false,
+    all_rewards: [],
+    last_rewards_opened: [],
     rewards_closed: [],
     rewards_opened: [],
     rewards_statuses: [],
