@@ -13,30 +13,49 @@
           {{ reward.produto_nome }}
         </div>
         <p class="q-pr-sm text-justify" v-if="!showMore">
-          {{ formatDescription(reward.descricao) }}..<br />
+          {{ formatDescription(reward.descricao) }}..
           <a href="#" class="show-more" @click.prevent="showMore = !showMore"
             >Ver Mais</a
           >
         </p>
         <p class="q-pr-sm text-justify" v-else>
-          {{ reward.descricao }}..<br />
+          {{ reward.descricao }}..
           <a href="#" class="show-more" @click.prevent="showMore = !showMore"
             >Ver Menos</a
           >
         </p>
+        <award-more-info
+          :moreinfo="JSON.parse(reward.informacoes_adicionais).Informacao"
+        />
       </div>
+
       <div class="col-12 col-md-3 text-data">
         <p v-if="reward.partner_email != null">
-          <span class="text-weight-bold">Email de envio: </span
-          >{{ reward.partner_email }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.send_email", {
+                email: reward.partner_email,
+              })
+            }}
+          </span>
         </p>
         <p>
-          <span class="text-weight-bold">Solicitado em: </span
-          >{{ formatDate(reward.created_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.get_date", {
+                date: formatDate(reward.reward_created_at),
+              })
+            }}
+          </span>
         </p>
         <p v-if="reward.date_giftty_liquidated_at != null">
-          <span class="text-weight-bold">Liberado em: </span
-          >{{ formatDate(reward.date_giftty_liquidated_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.free_date", {
+                date: formatDate(reward.date_giftty_liquidated_at),
+              })
+            }}
+          </span>
         </p>
       </div>
     </div>
@@ -44,6 +63,7 @@
 </template>
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import AwardMoreInfo from "./award-more-info.vue";
 import moment from "moment";
 import { ref } from "vue";
 
@@ -54,6 +74,8 @@ export default {
       required: true,
     },
   },
+
+  components: { AwardMoreInfo },
 
   setup() {
     const showMore = ref(false);
@@ -107,6 +129,7 @@ p {
   }
   .text-data {
     text-align: left;
+    padding-top: 20px;
   }
 }
 </style>

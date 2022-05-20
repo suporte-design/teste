@@ -9,13 +9,29 @@
           <span class="text-weight-bolder">Valor de: </span
           >{{ toMoneyLabel(reward.finantial_value) }}
         </p>
-        <div class="text-h6">
-          {{ $t("my_points.awards.voucher_award", { parent: "Marisa" }) }}
+        <div class="text-h6 q-mb-sm">
+          {{
+            $t("my_points.awards.voucher_award", {
+              parent: reward.company_description,
+            })
+          }}
         </div>
+
+        <ul>
+          <li
+            class="text-left"
+            style="margin-left: -20px"
+            v-for="(detail, i) in JSON.parse(reward.details)"
+            :key="i"
+          >
+            <p>{{ detail }}</p>
+          </li>
+        </ul>
       </div>
       <div class="col-12 col-md-4 text-data">
         <p v-if="reward.voucher_code != null">
-          <span class="text-weight-bold">Código do Voucher: </span
+          <span class="text-weight-bold">
+            {{ $t("my_points.awards.show_voucher_code") }} </span
           >{{ changeCodeValue(reward.voucher_code) }}
           <a href="#" target="_blank" rel="noopener noreferrer">
             <q-icon name="open_in_new">
@@ -24,22 +40,37 @@
                 anchor="center left"
                 :offset="[10, 10]"
               >
-                Visualizar código do voucher
+                Você será redirecionado
               </q-tooltip></q-icon
             >
           </a>
         </p>
         <p>
-          <span class="text-weight-bold">Solicitado em: </span
-          >{{ formatDate(reward.reward_created_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.get_date", {
+                date: formatDate(reward.reward_created_at),
+              })
+            }}
+          </span>
         </p>
         <p v-if="reward.date_voucher_liquidated_at != null">
-          <span class="text-weight-bold">Liberado em: </span
-          >{{ formatDate(reward.date_voucher_liquidated_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.free_date", {
+                date: formatDate(reward.date_voucher_liquidated_at),
+              })
+            }}
+          </span>
         </p>
         <p v-if="reward.partner_email != null">
-          <span class="text-weight-bold">Email de envio: </span
-          >{{ reward.partner_email }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.send_email", {
+                email: reward.partner_email,
+              })
+            }}
+          </span>
         </p>
       </div>
     </div>
@@ -57,7 +88,6 @@ export default {
       required: true,
     },
   },
-
   setup() {
     const showMore = ref(false);
 

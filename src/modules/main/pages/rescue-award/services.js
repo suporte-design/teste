@@ -45,7 +45,7 @@ export default {
    *
    * @returns {{method: string, url: string}}
    */
-    allRewards: () => ({ method: "GET", url: 'api/v1/rewards', baseURL: baseUrlReward }),
+    allRewards: () => ({ method: "GET", url: 'api/v1/rewards/list', baseURL: baseUrlReward }),
 
 
     /**
@@ -53,14 +53,14 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    filterRewards: () => ({ method: "GET", url: `api/v1/rewards`, baseURL: baseUrlReward }),
+    filterRewards: () => ({ method: "GET", url: `api/v1/rewards/list`, baseURL: baseUrlReward }),
 
     /**
     * @api-version 1
     *
     * @returns {{method: string, url: string}}
     */
-    filterRewardsPaginate: () => ({ method: "GET", url: `api/v1/rewards`, baseURL: baseUrlReward }),
+    filterRewardsPaginate: () => ({ method: "GET", url: `api/v1/rewards/list`, baseURL: baseUrlReward }),
 
     /**
      * @api-version 1

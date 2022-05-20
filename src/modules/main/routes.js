@@ -51,7 +51,7 @@ export default [
         component: () => import('./pages/rescue-award'),
         meta: {
           visible: true,
-          label: "menu.my_points_recueds",
+          label: "menu.my_points",
           icon: 'wysiwyg'
         },
       },

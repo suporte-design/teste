@@ -1,40 +1,57 @@
 <template>
-  <div class="card-reward col-12 col-md-6 col-lg-4 column justify-around items-center">
+  <div
+    class="
+      card-reward
+      col-12 col-md-6 col-lg-4
+      column
+      justify-around
+      items-center
+    "
+  >
     <span class="card-reward-title">{{ title }}</span>
-    <img src="../assets/icons/sinalization.svg" alt=""/>
+    <img src="../assets/icons/sinalization.svg" alt="" />
     <span class="info-text card-reward-sub-title">
-      {{ isCompacted === true ? subTitle.substr(0, 99) + '...' : subTitle }}
+      {{ isCompacted === true ? subTitle.substr(0, 99) + "..." : subTitle }}
     </span>
-    <span v-if="isCompacted" @click="isCompacted = !isCompacted" class="show-more-btn">mostrar mais</span>
-    <span v-else @click="isCompacted = !isCompacted" class="show-more-btn">mostrar menos</span>
+    <span
+      v-if="isCompacted"
+      @click="isCompacted = !isCompacted"
+      class="show-more-btn"
+      >mostrar mais</span
+    >
+    <span v-else @click="isCompacted = !isCompacted" class="show-more-btn"
+      >mostrar menos</span
+    >
     <span class="info-text info-text-bottom card-reward-label">
-      {{ label.length > 0 ? label.substr(0, 20) : '' }}
+      {{ label.length > 0 ? label.substr(0, 20) : "" }}
     </span>
   </div>
 </template>
 <script>
+import { ref } from "vue";
 export default {
-  name: 'card-reward',
+  name: "card-reward",
   props: {
     title: {
       type: String,
-      default: ''
+      default: "",
     },
     subTitle: {
       type: String,
-      default: ''
+      default: "",
     },
     label: {
       type: String,
-      default: ''
+      default: "",
     },
   },
-  data() {
+  setup() {
+    const isCompacted = ref(true);
     return {
-      isCompacted: true
-    }
+      isCompacted,
+    };
   },
-}
+};
 </script>
 <style lang="scss" scoped>
 .card-reward {
@@ -61,7 +78,7 @@ export default {
   font-size: 1.2rem;
   font-weight: bold;
   cursor: pointer;
-  color: #3483FA;
+  color: #3483fa;
   text-decoration: underline;
 }
 

@@ -19,20 +19,40 @@
       </div>
       <div class="col-12 col-md-3 text-data">
         <p>
-          <span class="text-weight-bold">Solicitado em: </span
-          >{{ formatDate(reward.reward_created_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.get_date", {
+                date: formatDate(reward.reward_created_at),
+              })
+            }}
+          </span>
         </p>
-        <p>
-          <span class="text-weight-bold">Data prevista de pagamento: </span
-          >{{ formatPrevDate(reward.reward_created_at) }}
+        <p v-if="reward.money_due_date != null">
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.prev_payment_date", {
+                date: formatDate(reward.money_due_date),
+              })
+            }}
+          </span>
         </p>
         <p v-if="reward.date_money_liquidated_at != null">
-          <span class="text-weight-bold">Pagamento realizado em: </span
-          >{{ formatDate(reward.date_money_liquidated_at) }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.free_date", {
+                date: formatDate(reward.date_money_liquidated_at),
+              })
+            }}
+          </span>
         </p>
         <p v-if="reward.partner_email != null">
-          <span class="text-weight-bold">Email de envio: </span
-          >{{ reward.partner_email }}
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.infos.send_email", {
+                email: reward.partner_email,
+              })
+            }}
+          </span>
         </p>
       </div>
     </div>
