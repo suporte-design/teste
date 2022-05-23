@@ -50,7 +50,6 @@
               v-html="
                 $t('my_points.you_reward', {
                   value: point.amount,
-                  type_label: point.type_label,
                 })
               "
             />
