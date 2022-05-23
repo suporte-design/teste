@@ -5,11 +5,7 @@
         <q-img width="13em" src="/awards-icons/award_bonification.png" />
       </div>
       <div class="col-12 col-md-7">
-        <p>
-          <span class="text-weight-bolder">Valor bruto: </span
-          >{{ toMoneyLabel(reward.finantial_value) }}
-        </p>
-        <div class="text-h6 q-mb-sm">
+        <div class="text-h6 q-mb-sm text-uppercase text-grey-8">
           {{ reward.title }}
         </div>
 
@@ -20,39 +16,24 @@
       <div class="col-12 col-md-3 text-data">
         <p>
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.get_date", {
-                date: formatDate(reward.reward_created_at),
-              })
-            }}
+            {{ $t("my_points.awards.infos.get_date") }}
           </span>
+          {{ formatDate(reward.reward_created_at) }}
         </p>
         <p v-if="reward.money_due_date != null">
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.prev_payment_date", {
-                date: formatDate(reward.money_due_date),
-              })
-            }}
-          </span>
+            {{ $t("my_points.awards.infos.prev_payment_date") }} </span
+          >{{ formatPrevDate(reward.money_due_date) }}
         </p>
         <p v-if="reward.date_money_liquidated_at != null">
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.free_date", {
-                date: formatDate(reward.date_money_liquidated_at),
-              })
-            }}
-          </span>
+            {{ $t("my_points.awards.infos.free_date") }} </span
+          >{{ formatDate(reward.date_money_liquidated_at) }}
         </p>
         <p v-if="reward.partner_email != null">
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.send_email", {
-                email: reward.partner_email,
-              })
-            }}
-          </span>
+            {{ $t("my_points.awards.infos.send_email") }} </span
+          >{{ reward.partner_email }}
         </p>
       </div>
     </div>

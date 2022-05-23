@@ -2,8 +2,8 @@
   <div class="card-header-wrapper">
     <point-card
       class="width-fit-content-flex"
-      label-mark="Total"
-      label="de créditos"
+      label-mark="Créditos"
+      label="disponíveis"
       :value="points.currentPoints || 0"
       @clicked="openPointsExtract"
       :in_request="in_request"
@@ -22,25 +22,13 @@
       :value="points.pointsToBeReleased || 0"
       :in_request="in_request"
     />
-    <div
-      class="column self-center items-stretch"
-      :class="{ 'no-wrap full-width': $q.platform.is.mobile }"
-    >
-      <q-btn
-        class="q-ma-sm default-rounded text-weight-regular"
-        unelevated
-        color="dark"
-        :to="{ name: 'my-points.award' }"
-        :label="$t('my_points.how_to_rescue')"
-      />
-      <q-btn
-        class="q-ma-sm default-rounded text-weight-regular"
-        unelevated
-        color="dark"
-        :to="{ name: 'my-points.how-get' }"
-        :label="$t('my_points.how_to_earn')"
-      />
-    </div>
+    <point-card
+      class="width-fit-content-flex"
+      label-mark="Total"
+      label="de créditos"
+      :value="points.pointsToBeReleased + points.currentPoints || 0"
+      :in_request="in_request"
+    />
   </div>
 </template>
 <script>

@@ -5,11 +5,7 @@
         <q-img width="13em" src="/awards-icons/award_voucher.png" />
       </div>
       <div class="col-12 col-md-6">
-        <p>
-          <span class="text-weight-bolder">Valor de: </span
-          >{{ toMoneyLabel(reward.finantial_value) }}
-        </p>
-        <div class="text-h6 q-mb-sm">
+        <div class="text-h6 q-mb-sm text-uppercase text-grey-8">
           {{
             $t("my_points.awards.voucher_award", {
               parent: reward.company_description,

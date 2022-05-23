@@ -52,7 +52,7 @@ export default [
         meta: {
           visible: true,
           label: "menu.my_points",
-          icon: 'wysiwyg'
+          icon: 'payments'
         },
       },
       {
@@ -62,7 +62,7 @@ export default [
         meta: {
           visible: true,
           label: "menu.my_points_recueds",
-          icon: 'badges'
+          icon: 'military_tech'
         },
       },
       {
@@ -70,7 +70,9 @@ export default [
         name: 'my-points.how-get',
         component: () => import('./pages/my-points/faq'),
         meta: {
-          visible: false,
+          label: "Como ganhar meus créditos",
+          icon: 'timeline',
+          visible: true,
         },
       },
 
@@ -203,7 +205,7 @@ export default [
         meta: {
           visible: true,
           label: "menu.sales",
-          icon: 'inbox'
+          icon: 'shopping_cart'
         }
       },
       {
