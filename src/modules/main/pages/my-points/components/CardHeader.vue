@@ -18,7 +18,7 @@
     <point-card
       class="width-fit-content-flex"
       label-mark="Créditos"
-      label="a serem lançados"
+      label="em análise"
       :value="points.pointsToBeReleased || 0"
       :in_request="in_request"
     />

@@ -76,26 +76,24 @@
           "
         />
       </div>
-      <!--
-      <p
-        class="container-limited-60 text-justify q-mt-lg text-align-left"
-        v-if="splitException.length > 0"
-      >
-        {{ $t("my_points.faq.text_5") }}
-      </p>-->
     </div>
+
     <div
-      class="points-info-container q-pb-md"
-      v-if="faqQuestions !== null && faqQuestions.length > 0"
+      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
+      v-if="clusters.length > 0"
     >
       <title-group
-        class="desktop-container container-limited-60"
-        icon="grafic"
+        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
+        icon="calendar"
         title="COMO GANHAR MAIS CRÉDITOS?"
       ></title-group>
-      <span class="sub-title-info desktop-container container-limited-60"
-        >Preparamos outras ações para você receber ainda mais créditos</span
-      >
+      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+        {{ $t("my_points.faq.text_5") }}
+      </p>
+      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+        Preparamos outras ações para você receber ainda mais créditos
+      </p>
+
       <div class="desktop-container container-limited-80 row justify-around">
         <card-reward
           v-for="faq in faqQuestions"
@@ -127,12 +125,12 @@ export default {
     let pri = ref("");
     let sec = ref("");
     let clusters = ref("");
-    //let splitException = ref("");
+    let splitException = ref("");
     let faqQuestions = ref(null);
     let partner = ref(null);
     const {
         fetchCommission,
-        // fetchSplitExceptions,
+        fetchSplitExceptions,
         fetchPartner,
         fetchSplitClusters,
         fetchFaqQuestions,
@@ -145,13 +143,13 @@ export default {
       ]),
       {
         getCommission,
-        // getSplitExceptions,
+        getSplitExceptions,
         getPartner,
         getCluster,
         getFaqQuestions,
       } = useGetters([
         "getCommission",
-        //  "getSplitExceptions",
+        "getSplitExceptions",
         "getPartner",
         "getCluster",
         "getFaqQuestions",
@@ -167,9 +165,9 @@ export default {
       faqQuestions.value = getFaqQuestions.value;
       await fetchPartner();
       partner.value = getPartner.value;
-      /*
+
       await fetchSplitExceptions();
-      splitException.value = getSplitExceptions.value; */
+      splitException.value = getSplitExceptions.value;
     });
 
     return {
@@ -177,7 +175,7 @@ export default {
       pri,
       sec,
       clusters,
-      //splitException,
+      splitException,
       faqQuestions,
       partner,
     };

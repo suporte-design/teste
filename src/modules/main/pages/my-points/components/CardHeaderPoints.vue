@@ -4,56 +4,60 @@
       <q-icon name="fas fa-arrow-left" />
     </button>
     <div class="header-summary width-fit-content-flex">
-     <div class="text-center">
-       <h6 class="text-h6 title text-uppercase text-weight-medium">
-         {{ $t('my_points.points_history') }}
-       </h6>
-       <points-counter
-           :value="total"
-           class="text-weight-bold"
-           color-class="colorClassWhite"
-           style="font-size: 2em;font-weight: 600;"/>
-       <p class="q-mt-lg">
-         {{ $t('my_points.you_accumulated') }}
-         <points-counter :value="total" style="font-size: 12px" color-class="colorClassWhite" />
-         {{ $t('my_points.last_days') }}
-       </p>
-     </div>
+      <div class="text-center">
+        <h6 class="text-h6 title text-uppercase text-weight-medium">
+          {{ $t("my_points.points_history") }}
+        </h6>
+        <points-counter
+          :value="total"
+          class="text-weight-bold"
+          color-class="colorClassWhite"
+          style="font-size: 2em; font-weight: 600"
+        />
+        <p class="q-mt-lg">
+          {{ $t("my_points.you_accumulated") }}
+          <points-counter
+            :value="total"
+            style="font-size: 12px"
+            color-class="colorClassWhite"
+          />
+          {{ $t("my_points.last_days") }}
+        </p>
+      </div>
     </div>
   </div>
 </template>
 <script>
 import PointsCounter from "./pointsCounter";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const {useGetters} = createNamespacedHelpers('my_points')
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("my_points");
 export default {
-  components: {PointsCounter},
-  emits: ['goBack'],
-  setup(){
+  components: { PointsCounter },
+  emits: ["goBack"],
+  setup() {
+    const { total } = useGetters({
+      total: "getTotalCounted",
+    });
 
-    const {total} = useGetters({
-      total: 'getTotalCounted'
-    })
-
-    return{
-      total
-    }
-  }
-}
+    return {
+      total,
+    };
+  },
+};
 </script>
 <style lang="scss" scoped>
-.card-header-points{
+.card-header-points {
   background-color: #1a1a1a;
   margin: -25px;
   margin-bottom: 3em;
   color: #c6c6c6;
-  .header-summary{
+  .header-summary {
     padding: 0 55px;
-    .title{
+    .title {
       font-size: 1em;
     }
   }
-  .button-back-forward{
+  .button-back-forward {
     color: #c6c6c6;
     font-size: 1.4em;
     background-color: transparent;

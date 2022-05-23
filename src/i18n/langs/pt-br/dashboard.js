@@ -27,4 +27,4 @@ export default {
     reward_points_expired: 'Créditos a expirar',
     reward_points_balance: 'Créditos disponíveis',
     graph_points_title: 'Gráfico de créditos diário'
-}
+}   
