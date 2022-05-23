@@ -74,7 +74,7 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    giftCards: (options = {}) => ({ method: "GET", url: `/ api / v1 / giftty / prods`, params: { ...options }, baseURL: baseUrlCC }),
+    giftCards: (options = {}) => ({ method: "GET", url: `/api/v1/giftty/prods`, params: { ...options }, baseURL: baseUrlCC }),
 
 
     /**
