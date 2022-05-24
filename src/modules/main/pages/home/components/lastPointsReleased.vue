@@ -6,6 +6,7 @@
         :title="$t('dashboard.last_points_released')"
         :title-class="{ 'title-small': true }"
         :floating="false"
+        :tooltip="$t('dashboard.invite_help')"
       >
       </page-title>
       <q-table

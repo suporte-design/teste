@@ -43,30 +43,20 @@
         </p>
         <p>
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.get_date", {
-                date: formatDate(reward.reward_created_at),
-              })
-            }}
+            {{ $t("my_points.awards.infos.get_date") }}
           </span>
+          {{ formatDate(reward.reward_created_at) }}
         </p>
         <p v-if="reward.date_voucher_liquidated_at != null">
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.free_date", {
-                date: formatDate(reward.date_voucher_liquidated_at),
-              })
-            }}
+            {{ $t("my_points.awards.infos.free_date") }}
           </span>
+          {{ formatDate(reward.date_voucher_liquidated_at) }}
         </p>
         <p v-if="reward.partner_email != null">
           <span class="text-weight-bold">
-            {{
-              $t("my_points.awards.infos.send_email", {
-                email: reward.partner_email,
-              })
-            }}
-          </span>
+            {{ $t("my_points.awards.infos.send_email") }} </span
+          >{{ reward.partner_email }}
         </p>
       </div>
     </div>

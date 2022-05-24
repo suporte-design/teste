@@ -4,6 +4,7 @@
       class="width-fit-content-flex"
       label-mark="Créditos"
       label="disponíveis"
+      img="total.png"
       :value="points.currentPoints || 0"
       @clicked="openPointsExtract"
       :in_request="in_request"
@@ -12,6 +13,7 @@
       class="width-fit-content-flex"
       label-mark="Créditos"
       label="a expirar"
+      img="expired.png"
       :value="points.pointsTobeExpired || 0"
       :in_request="in_request"
     />
@@ -19,6 +21,7 @@
       class="width-fit-content-flex"
       label-mark="Créditos"
       label="em análise"
+      img="analyze.png"
       :value="points.pointsToBeReleased || 0"
       :in_request="in_request"
     />
@@ -26,6 +29,7 @@
       class="width-fit-content-flex"
       label-mark="Total"
       label="de créditos"
+      img="total.png"
       :value="points.pointsToBeReleased + points.currentPoints || 0"
       :in_request="in_request"
     />
@@ -73,11 +77,6 @@ export default {
   .text-counter-size {
     color: white;
   }
-  .point {
-    background: transparent;
-    color: white;
-    box-shadow: 2px 0px 0px 3px white;
-  }
 }
 
 .desktop {
@@ -102,12 +101,6 @@ export default {
       .point-content {
         background: transparent;
         padding: 5px;
-        .point {
-          background: black !important;
-          color: whitesmoke !important;
-          font-size: 2em;
-          padding: 5px 14px;
-        }
         .text-counter-size {
           color: black !important;
           font-size: 2em;

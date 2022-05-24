@@ -60,7 +60,7 @@
         {{ $t("my_points.faq.text_4") }}
       </p>
 
-      <div class="row justify-around">
+      <div class="row justify-around q-mb-lg">
         <card-points
           v-for="item in clusters"
           :key="item.id"
@@ -85,16 +85,24 @@
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
         icon="calendar"
-        title="COMO GANHAR MAIS CRÉDITOS?"
+        :title="$t('my_points.faq.title_4')"
       ></title-group>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
         {{ $t("my_points.faq.text_5") }}
       </p>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
-        Preparamos outras ações para você receber ainda mais créditos
+        {{ $t("my_points.faq.text_6") }}
       </p>
 
-      <div class="desktop-container container-limited-80 row justify-around">
+      <div
+        class="
+          desktop-container
+          container-limited-80
+          row
+          justify-around
+          q-mb-lg
+        "
+      >
         <card-reward
           v-for="faq in faqQuestions"
           :key="faq.id"
