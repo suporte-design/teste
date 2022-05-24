@@ -40,7 +40,6 @@ export default {
         random_key: "Chave Aleatoria",
         pis_pasep: "PIS/PASEP",
         sex: "Sexo",
-        race: "Raça/Cor",
         birthdate: "Data de Nascimento",
         office: "Cargo",
         parent_name: "Nome do Pai",
