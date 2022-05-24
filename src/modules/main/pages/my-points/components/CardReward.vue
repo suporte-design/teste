@@ -8,7 +8,7 @@
       items-center
     "
   >
-    <span class="card-reward-title">{{ title }}</span>
+    <span class="card-reward-title text-justify">{{ title }}</span>
     <img src="../assets/icons/sinalization.svg" alt="" />
     <span class="info-text card-reward-sub-title">
       {{ isCompacted === true ? subTitle.substr(0, 99) + "..." : subTitle }}
@@ -55,19 +55,20 @@ export default {
 </script>
 <style lang="scss" scoped>
 .card-reward {
-  width: 90%;
+  width: 100%;
   background-color: white;
   margin: 2rem auto 0;
-  box-shadow: 0 2px 2px 2px #00000033;
+  box-shadow: 1px 3px 3px 5px #00000033;
   border-radius: 15px;
 }
 
 .info-text {
   padding: 1rem 0 0 0;
-  font-size: 0.9rem;
+  font-size: 1em !important;
   font-weight: 500;
   color: #000000cc;
   display: flex;
+  text-align: justify !important;
 }
 
 .info-text-bottom {
@@ -75,18 +76,19 @@ export default {
 }
 
 .show-more-btn {
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   font-weight: bold;
   cursor: pointer;
   color: #3483fa;
   text-decoration: underline;
+  margin-top: 20px;
 }
 
 .card-reward-title {
-  width: 80%;
+  width: 90%;
   padding: 2rem 0 0;
   text-align: center;
-  font-size: 1.4rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #000000aa;
 }
@@ -94,7 +96,7 @@ export default {
 .card-reward-sub-title {
   width: 80%;
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   font-weight: 400;
   color: #000;
 }
