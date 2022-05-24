@@ -129,16 +129,16 @@ export default {
     }
 
     function shareOnWhatsapp(){
-      let text = filter(([ props.title ? `*${props.title}*`: null,props.description, props.link])).join("\n")
+      let text = filter(([ props.title ? `${props.title}`: null, props.link])).join("\n")
       callToWhatsApp( text )
     }
 
     function shareOnFacebook(){
-      let text = filter(([props.title,props.description])).join("\n")
+      let text = filter(([props.title])).join("\n")
       callToFacebook(text, props.link)
     }
     function shareOnTwitter(){
-      let text = filter(([props.title,props.description])).join("\n")
+      let text = filter(([props.title])).join("\n")
       callToTwitter(text, props.link)
     }
 
@@ -153,7 +153,7 @@ export default {
     }
 
     function copyInClipboard(){
-      let text = filter(([props.title,props.description, props.link])).join("\n")
+      let text = filter(([props.title, props.link])).join("\n")
       copyAction(text)
     }
 
@@ -167,7 +167,7 @@ export default {
       shareOnWhatsapp,
       shareOnFacebook,
       shareOnTwitter,
-      copyInClipboard
+      copyInClipboard,
     }
   }
 }
