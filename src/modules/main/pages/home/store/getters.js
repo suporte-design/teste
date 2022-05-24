@@ -152,7 +152,7 @@ export const rewardWidgets = (state) => {
         },
     ]
 
-    if (state.reward_points_expired !== 0) {
+    if (state.reward_points_expired === 0) {
         data.splice(2, 1)
     }
     return data
