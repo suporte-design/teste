@@ -117,7 +117,7 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_received',
-            icon: 'received.png',
+            icon: 'available.png',
             value: state.reward_points_received || 0,
             type: 'number',
             link: 'my-points/extracts',
@@ -126,7 +126,7 @@ export const rewardWidgets = (state) => {
         {
             ...conf,
             title: 'dashboard.reward_points_rescue',
-            icon: 'rescue.png',
+            icon: 'rescued.png',
             value: state.reward_points_rescue || 0,
             type: 'number',
             link: 'my-points/awards/all',
