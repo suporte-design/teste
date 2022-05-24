@@ -106,7 +106,7 @@
               :content-active-style="{ color: 'black' }"
               style="height: 65vh"
             >
-              <div class="gift-cards-container row" v-if="giftCards.data">
+              <div class="gift-cards-container row" v-if="giftCards !== null">
                 <q-spinner
                   v-if="is_loading"
                   color="primary"
@@ -259,18 +259,22 @@ export default {
         tags.value.push({
           index: item.index,
           id: item.id,
-          name: `#${item.index !== 'value' ? item.name : 'Valor até '+item.name}`
-        })
-        openFilters()
+          name: `#${
+            item.index !== "value" ? item.name : "Valor até " + item.name
+          }`,
+        });
+        openFilters();
       }
     }
 
     async function searchGift() {
-      search_model.value
-      filtersOptions.value = {}
-      tags.value.forEach(item => {
-        if (item.index === 'value') {
-          filtersOptions.value.preco_ate = parseFloat(item.name.replace('#Valor até R$ ', '').replace(',', '.'))
+      search_model.value;
+      filtersOptions.value = {};
+      tags.value.forEach((item) => {
+        if (item.index === "value") {
+          filtersOptions.value.preco_ate = parseFloat(
+            item.name.replace("#Valor até R$ ", "").replace(",", ".")
+          );
         }
 
         if (item.index === 0) {

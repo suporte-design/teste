@@ -4,7 +4,7 @@
       class="q-mb-lg"
       title-class
       :skeleton="false"
-      :title="'Como eu ganho meus créditos?'"
+      :title="$t('my_points.faq.page_title')"
     />
     <div
       class="
@@ -21,19 +21,19 @@
         :title="$t('my_points.faq.title_1')"
       ></title-group>
       <p class="container-limited-60 text-justify text-align-left">
-        {{ $t("my_points.faq.text_1") }}<br />
+        {{ $t("my_points.faq.text_1") }}
         <strong>( 1 crédito = R$ 1,00)</strong>
       </p>
       <title-group
-        class="desktop-container q-ml-sm"
+        class="desktop-container q-ml-sm text-uppercase"
         icon="percent"
-        title="PERCENTUAL NA VENDA"
+        :title="$t('my_points.faq.title_2')"
       ></title-group>
       <div class="row q-mb-md">
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual">
           <p>{{ $t("my_points.faq.text_2") }}</p>
           <div class="points-info-field" style="margin: auto">
-            {{ `Seu percentual é de ${pri}%` }}
+            {{ $t("my_points.faq.text_label_1", { value: pri }) }}
           </div>
         </div>
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual padding-content">
@@ -41,7 +41,7 @@
             {{ $t("my_points.faq.text_3") }}
           </p>
           <div class="points-info-field" style="margin: auto" v-if="sec > 0">
-            {{ `Seu percentual de indicação é de ${sec}%` }}
+            {{ $t("my_points.faq.text_label_2", { value: sec }) }}
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
         icon="calendar"
-        title="Confira os benefícios de cada nível"
+        :title="$t('my_points.faq.title_3')"
       ></title-group>
 
       <p class="container-limited-60 text-justify text-align-left">
@@ -76,27 +76,24 @@
           "
         />
       </div>
-      <p
-        class="container-limited-60 text-justify q-mt-lg text-align-left"
-        v-if="splitException.length"
-      >
-        (*) Alguns produtos podem ter percentual comissão menores ou zerados
-        devido a condições comerciais dos fabricantes, consulte o FAQ para
-        maiores informações
-      </p>
     </div>
+
     <div
-      class="points-info-container q-pb-md"
-      v-if="faqQuestions !== null && faqQuestions.length > 0"
+      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
+      v-if="clusters.length > 0"
     >
       <title-group
-        class="desktop-container container-limited-60"
-        icon="grafic"
+        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
+        icon="calendar"
         title="COMO GANHAR MAIS CRÉDITOS?"
       ></title-group>
-      <span class="sub-title-info desktop-container container-limited-60"
-        >Preparamos outras ações para você receber ainda mais créditos</span
-      >
+      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+        {{ $t("my_points.faq.text_5") }}
+      </p>
+      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+        Preparamos outras ações para você receber ainda mais créditos
+      </p>
+
       <div class="desktop-container container-limited-80 row justify-around">
         <card-reward
           v-for="faq in faqQuestions"
@@ -168,6 +165,7 @@ export default {
       faqQuestions.value = getFaqQuestions.value;
       await fetchPartner();
       partner.value = getPartner.value;
+
       await fetchSplitExceptions();
       splitException.value = getSplitExceptions.value;
     });
@@ -276,7 +274,7 @@ body #app {
   display: block;
 }
 
-@media (max-width: 1340px) {
+@media (max-width: 1440px) {
   .padding-content {
     padding-top: 1em;
   }

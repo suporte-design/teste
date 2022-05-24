@@ -6,11 +6,6 @@
 import CardHeaderPoints from "./CardHeaderPoints";
 import PointsTimeLine from "./PointsTimeLine";
 export default {
-  components: {PointsTimeLine, CardHeaderPoints},
-  setup(){
-
-    return{
-    }
-  }
-}
+  components: { PointsTimeLine, CardHeaderPoints },
+};
 </script>

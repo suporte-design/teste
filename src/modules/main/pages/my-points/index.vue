@@ -10,7 +10,6 @@
 </template>
 <script>
 import PageTitle from "../../components/page-title";
-
 import CardHeader from "./components/CardHeader";
 import Categories from "./components/categories";
 import { ref } from "vue";

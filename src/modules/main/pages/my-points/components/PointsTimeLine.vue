@@ -15,54 +15,57 @@
     </q-timeline-entry>
   </q-timeline>
   <q-timeline v-else color="secondary">
-    <q-timeline-entry
-      v-for="point in points"
-      :key="point.id"
-      class="custom-entry"
-      :icon="point.e_type === 'reward' ? 'fas fa-gift' : void 1"
-      :color="point.e_type === 'reward' ? 'green-5' : 'pink-12'"
-    >
-      <template v-slot:subtitle>
-        <div class="row no-wrap justify-between">
-          <span v-if="point.e_type === 'reward'" class="text-green-5">
-            {{ $t("my_points.point_reward") }}
-          </span>
-          <span v-else class="text-grey-8 text-weight-medium">
-            {{ point.company_trigger.trigger.description }}
-          </span>
-          <p class="date text-uppercase">
-            {{ formatDate(point.created_at) }}
-          </p>
-        </div>
-      </template>
-      <div
-        v-if="point.e_type === 'reward'"
-        class="row timeline-entry-content no-wrap justify-between"
+    <template v-if="points.length > 0">
+      <q-timeline-entry
+        v-for="point in points"
+        :key="point.id"
+        class="custom-entry"
+        :icon="point.e_type === 'reward' ? 'fas fa-gift' : void 1"
+        :color="point.e_type === 'reward' ? 'pink-12' : 'green-5'"
       >
-        <div>
-          <p class="text-weight-bold q-mb-sm text-green-5">
-            -{{ point.amount }} {{ $t("my_points.points") }}
-          </p>
-          <p
-            class="text-caption q-ma-none text-green-5"
-            v-html="
-              $t('my_points.you_reward', {
-                value: point.amount,
-                type_label: point.type_label,
-              })
-            "
-          />
+        <template v-slot:subtitle>
+          <div class="row no-wrap justify-between">
+            <p v-if="point.e_type === 'reward'" class="text-pink-12">
+              {{ $t("my_points.point_reward") }}
+            </p>
+            <p v-if="point.e_type == 'point'" class="text-green-5">
+              {{ getDescription(point.company_trigger) }}
+            </p>
+
+            <p class="date text-uppercase">
+              {{ formatDate(point.category) }}
+            </p>
+          </div>
+        </template>
+        <div
+          v-if="point.e_type === 'reward'"
+          class="row timeline-entry-content no-wrap justify-between"
+        >
+          <div>
+            <p class="text-weight-bold q-mb-sm text-pink-12">
+              -{{ point.amount }} {{ $t("my_points.points") }}
+            </p>
+            <p
+              class="text-caption q-ma-none text-pink-12"
+              v-html="
+                $t('my_points.you_reward', {
+                  value: point.amount,
+                })
+              "
+            />
+          </div>
         </div>
-      </div>
-      <p v-else class="text-weight-bold q-mt-lg text-pink-3">
-        +{{ point.amount }} {{ $t("my_points.points") }}
-      </p>
-    </q-timeline-entry>
+        <p v-else class="text-weight-bold q-mt-lg text-green-5">
+          +{{ point.amount }} {{ $t("my_points.points") }}
+        </p>
+      </q-timeline-entry>
+    </template>
   </q-timeline>
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import moment from "moment";
+import { onMounted } from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
 export default {
   setup() {
@@ -72,16 +75,19 @@ export default {
       }),
       { fetchPoints } = useActions(["fetchPoints"]);
 
-    fetchPoints();
+    onMounted(() => {
+      fetchPoints();
+    });
 
-    function formatDate(date) {
-      return moment(date).format("DD MMM");
-    }
+    const formatDate = (date) => moment(date).format("DD MMM");
+    const getDescription = (obj) =>
+      obj !== null ? obj.trigger.description : "--";
 
     return {
       in_request,
       points,
       formatDate,
+      getDescription,
     };
   },
 };

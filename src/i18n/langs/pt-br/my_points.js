@@ -14,7 +14,7 @@ export default {
   last_days: 'nos ultimos 30 dias',
   point_reward: 'Resgate de créditos',
   points: 'Créditos',
-  you_reward: 'Você resgatou um <strong>{type_label}</strong>, e utilizou {value} créditos do seu saldo acumulado',
+  you_reward: 'Você resgatou um total de {value} dos seus créditos acumulados',
 
   my_points: {
     title: "Resgatar meus Créditos"
@@ -22,14 +22,17 @@ export default {
 
 
   faq: {
+    page_title: "Como eu ganho meus créditos?",
     title_1: "Ganhe vendendo nossos produtos!",
     text_1: "É só vender através dos seus links para juntar créditos e usar como quiser!",
-    title_2: "Percentual na venda",
-    text_2: "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher",
-    text_3: "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado",
-    title_3: "Confira os benefícios de cada nível",
-    text_4: "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível."
-
+    title_2: "Percentual na venda.",
+    text_label_1: "Seu percentual é de { value }%",
+    text_label_2: "Seu percentual de indicação é de { value }%",
+    text_2: "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher.",
+    text_3: "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
+    title_3: "Confira os benefícios de cada nível.",
+    text_4: "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível.",
+    text_5: " (*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações."
   },
 
   award: {
