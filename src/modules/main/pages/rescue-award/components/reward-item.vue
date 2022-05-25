@@ -38,201 +38,201 @@
   </q-dialog>
 
   <q-dialog v-model="dialog">
-    <q-card class="modal-confirmation-rescue-award">
-      <q-card-section
-        class="modal-rescue-award-container hidden-on-desktop"
-        style="padding: 1rem 3rem 0"
-      >
-        <img src="../assets/icons/go-back-icon.svg" @click="dialog = !dialog" />
-      </q-card-section>
-      <q-card-section class="modal-rescue-award-container">
-        <span class="modal-title-rescue-award text-uppercase text-grey-8">
-          {{ itemSelected.produto_nome.split(" -")[0] }}
-        </span>
-      </q-card-section>
-      <q-card-section class="modal-rescue-award-container hidden-on-desktop">
-        <span class="modal-title-rescue-award">
-          {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
-        </span>
-      </q-card-section>
-      <q-card-section
-        class="modal-rescue-award-container modal-rescue-award-container-info"
-      >
-        <div class="modal-img-rescue-award-container">
-          <img :src="JSON.parse(itemSelected.imagens).g" alt="" />
-        </div>
-
-        <div
-          class="
-            modal-rescue-award-container-subtitle-group
-            column
-            justify-start
-            items-start
-          "
-        >
-          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">
-            Voucher de R$ {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
-          </span>
-          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">{{
-            itemSelected.categoria_nome
-          }}</span>
-          <div
-            class="
-              modal-rescue-award-description-container
-              flex
-              items-start
-              q-m-x-auto
-            "
-          >
-            <span>
-              {{
-                isCompacted.moreInformation === true
-                  ? itemSelected.descricao.substr(0, 250) + "..."
-                  : itemSelected.descricao
-              }}
-            </span>
+    <q-card class="width-container">
+      <q-card-section class="">
+        <div class="row">
+          <div class="col-md-4 image-align">
+            <img
+              :src="JSON.parse(itemSelected.imagens).g"
+              class="image-width"
+            />
           </div>
-          <span
-            v-if="isCompacted.moreInformation"
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-desktop"
-          >
-            {{ "VER MAIS" }}
-          </span>
-          <span
-            v-else
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-desktop"
-          >
-            {{ "VER MENOS" }}
-          </span>
-          <span
-            v-if="isCompacted.moreInformation"
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-mobile"
-          >
-            {{ "Mais informações" }}
-          </span>
-          <span
-            v-else
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-mobile"
-          >
-            {{ "Menos informações" }}
-          </span>
-        </div>
-      </q-card-section>
+          <div class="col-md-8">
+            <div class="column justify-start items-start">
+              <span
+                class="
+                  q-mb-lg
+                  hidden-on-mobile
+                  text-uppercase text-weight-bolder text-grey-8
+                "
+              >
+                Voucher de R$ {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
+              </span>
+              <span class="text-weight-bolder text-uppercase text-grey-8">
+                {{ itemSelected.produto_nome.split(" -")[0] }}
+              </span>
+              <span class="q-mb-lg text-weight-bolder">{{
+                itemSelected.categoria_nome
+              }}</span>
 
-      <q-card-section
-        class="row items-start justify-start modal-rescue-award-container"
-      >
-        <div
-          class="row justify-start items-start width-79"
+              <div class="text-justify">
+                {{
+                  isCompacted.moreInformation === true
+                    ? itemSelected.descricao.substr(0, 150) + "..."
+                    : itemSelected.descricao
+                }}
+              </div>
+
+              <span
+                v-if="isCompacted.moreInformation"
+                @click="
+                  isCompacted.moreInformation = !isCompacted.moreInformation
+                "
+                class="text-blue-8 text-uppercase text-weight-bolder"
+              >
+                {{ "Ver mais" }}
+              </span>
+              <span
+                v-else
+                @click="
+                  isCompacted.moreInformation = !isCompacted.moreInformation
+                "
+                class="text-blue-8 text-uppercase text-weight-bolder"
+              >
+                {{ "Ver menos" }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <q-expansion-item
+          class="q-mt-sm"
+          expand-separator
+          icon="add"
+          label="INFORMAÇÕES ADICIONAIS"
+          style="margin-top: -1em"
           @click="
             isCompacted.moreInformationAdditional =
               !isCompacted.moreInformationAdditional
           "
         >
-          <span class="q-mb-lg subtitle-dropdown-blue"
-            >Informações adicionais</span
-          >
-          <img
-            class="q-ml-md"
-            style="margin-top: 0.3rem"
-            src="../assets/icons/down-arrow-blue-icon.svg"
-          />
-        </div>
-        <div
-          class="modal-information-container-dropdown"
-          v-for="info in informationAdditional(itemSelected)"
-          :key="info.chave"
-          v-show="isCompacted.moreInformationAdditional === false"
-        >
-          <span class="information-added-text information-added-title">{{
-            info.chave
-          }}</span>
-          <span class="information-added-text">{{ info.valor }}</span>
-        </div>
-        <div
-          class="row items-start width-79"
+          <q-card>
+            <q-card-section>
+              <div
+                class="modal-information-container-dropdown"
+                v-for="info in informationAdditional(itemSelected)"
+                :key="info.chave"
+                v-show="isCompacted.moreInformationAdditional === false"
+              >
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  {{ info.chave }}
+                </div>
+                <p class="text-justify">{{ info.valor }}</p>
+              </div>
+            </q-card-section>
+          </q-card>
+        </q-expansion-item>
+
+        <q-expansion-item
+          expand-separator
+          icon="info"
+          label="DETALHES DA DESCRIÇÃO"
           @click="
             isCompacted.descriptionDetails = !isCompacted.descriptionDetails
           "
         >
-          <span class="q-mb-lg subtitle-dropdown-blue"
-            >Detalhes da descrição</span
-          >
-          <img
-            class="q-ml-md"
-            style="margin-top: 0.3rem"
-            src="../assets/icons/down-arrow-blue-icon.svg"
-          />
-        </div>
-        <div
-          class="modal-information-container-dropdown"
-          v-show="isCompacted.descriptionDetails === false"
-        >
-          <span class="information-added-text information-added-title"
-            >Prazo: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).prazo
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Validade: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).validade
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Descrição: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).descricao
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Utilização: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).utilizacao
-          }}</span>
-        </div>
+          <q-card>
+            <q-card-section>
+              <div
+                class="modal-information-container-dropdown"
+                v-show="isCompacted.descriptionDetails === false"
+              >
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Prazo:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).prazo }}
+                </p>
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Validade:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).validade }}
+                </p>
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Descrição:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).descricao }}
+                </p>
+
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Utilização:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).utilizacao }}
+                </p>
+              </div>
+            </q-card-section>
+          </q-card>
+        </q-expansion-item>
       </q-card-section>
+
       <q-card-section
-        class="row items-start justify-start modal-rescue-award-container"
+        class="justify-center q-ml-sm q-mr-sm q-mb-sm"
+        style="border: 1px solid black; margin-top: -0.5em"
       >
-        <div class="card-confirmation-terms-rescue-gift-card">
-          <div class="row justify-start items-start">
-            <img class="q-mr-sm" src="../assets/icons/mail-icon.svg" />
-            <span class="q-mt-sm">Confirme seu e-mail cadastral</span>
+        <p class="q-mt-sm">
+          <q-icon name="mail" style="font-size: 16pt" /> Confirme seu e-mail
+          cadastral
+        </p>
+
+        <p class="text-center text-weight-bolder">{{ emailHidden }}</p>
+        <q-input
+          outlined
+          label="Email"
+          align-center
+          dense
+          v-model="email"
+          lazy-rules
+        />
+        <div v-show="emailWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">Email não confere!</div>
           </div>
-          <span class="email-hidden">{{ emailHidden }}</span>
-          <q-input
-            class="modal-rescue-award-input-email"
-            filled
-            label="Email"
-            dense
-            v-model="email"
-            lazy-rules
+        </div>
+        <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">Você precisa confirmar os termos</div>
+          </div>
+        </div>
+
+        <div>
+          <q-checkbox
+            v-model="wasRead"
+            label="Eu li e concordo com as regras estipuladas pelo parceiro."
           />
-          <div v-show="emailWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">Email não confere!</div>
-            </div>
-          </div>
-          <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">Você precisa confirmar os termos</div>
-            </div>
-          </div>
-          <label class="label-checkbox-confirmation-terms"
-            ><input
-              class="confirmation-checkbox"
-              type="checkbox"
-              @click="setCheckbox1()"
-              v-model="wasRead"
-            />
-            Eu li e concordo com as regras estipuladas pelo parceiro.</label
-          >
+        </div>
+
+        <q-card-actions align="right">
           <q-btn
-            class="modal-rescue-award-btn modal-rescue-award-btn-dark"
             label="Enviar"
+            color="dark"
             @click="
               email === userEmail && wasRead === true
                 ? openConfirmationDialog()
@@ -240,11 +240,6 @@
             "
           />
           <q-btn
-            class="
-              modal-rescue-award-btn modal-rescue-award-btn-light
-              margin-left-1rem
-            "
-            style="margin-left: 2rem"
             label="Voltar"
             @click="
               () => {
@@ -254,7 +249,7 @@
             "
             v-close-popup
           />
-        </div>
+        </q-card-actions>
       </q-card-section>
     </q-card>
   </q-dialog>
@@ -447,409 +442,27 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.modal-rescue-award-container-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+.width-container {
+  max-width: 60vw;
 }
-
-.modal-confirmation-rescue-award {
-  width: 100vw;
-  height: 100vh;
-  min-height: 100vh;
-  padding-bottom: 0.5rem;
-  background-color: #efefef;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.modal-rescue-award-container {
-  width: 100%;
-  padding: 1rem 0 0 0;
-}
-
-.hidden-on-desktop {
-  opacity: 1;
-  position: relative;
-}
-
-.hidden-on-mobile {
-  opacity: 0;
-  position: absolute;
-}
-
-.modal-title-rescue-award {
-  font-size: 1rem;
-  font-weight: bold;
+.image-align {
   text-align: center;
-  display: block;
-  margin: 0;
 }
-
-.modal-img-rescue-award-container {
-  width: 70%;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  img {
-    width: 100%;
-  }
-}
-
-.modal-rescue-award-container-subtitle-group {
+.image-width {
   width: 80%;
-  display: block;
-  padding: 0 0 0 2rem;
+}
+.confirm-area {
+  border: 1px solid black;
+
+  padding: 2em;
 }
 
-.modal-rescue-award-subtitle {
-  display: block;
-  font-weight: bold;
-}
-
-.modal-rescue-award-subtitle:nth-child(1) {
-  font-size: 1rem !important;
-}
-
-.modal-rescue-award-subtitle:nth-child(2) {
-  font-size: 1rem !important;
-  color: #1165d4;
-}
-
-.modal-rescue-award-description-container {
-  width: 90%;
-  padding: 0 0 0 0;
-  font-size: 1rem;
-  text-align: justify;
-}
-
-.show-more-btn {
-  padding: 0.2rem 0;
-  font-size: 1rem;
-  display: block;
-  text-align: center;
-  color: #1165d4;
-  text-decoration: none;
-}
-
-.width-79 {
-  width: 79%;
-  margin: 0 auto;
-  justify-content: space-between;
-}
-
-.information-added-text {
-  display: block;
-  width: 80%;
-  margin: 1rem 0;
-  font-size: 1rem;
-}
-
-.information-added-title {
-  font-size: 1.2rem;
-  font-weight: bold;
-}
-
-.subtitle-dropdown-blue {
-  display: block;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #1165d4;
-}
-
-.modal-information-container-dropdown {
-  width: 100%;
-  padding: 0.2rem 0 0 3rem;
-  display: block;
-}
-
-.card-confirmation-terms-rescue-gift-card {
-  width: 80%;
-  background-color: #fff;
-  padding: 1rem 0.5rem;
-  margin: 0 auto;
-  .email-hidden {
-    padding: 0;
-    font-size: 1rem;
-    font-weight: bold;
-    display: block;
+@media (max-width: 1284px) {
+  .width-container {
+    max-width: 100vw;
+  }
+  .image-align {
     text-align: center;
-    margin: 1rem 0;
-  }
-  div span {
-    padding: 0 0 1rem 0;
-    text-align: left;
-    margin: 0;
-  }
-}
-
-.modal-rescue-award-input-email {
-  width: 95%;
-  margin: 0 auto 1rem;
-  background-color: #fff;
-  border: 1px solid #00000077;
-  box-shadow: inset 0 0 1px 1px #00000044;
-  border-radius: 8px;
-  &::placeholder {
-    text-align: center;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #00000077;
-  }
-}
-
-.label-checkbox-confirmation-terms {
-  padding: 0 0 1rem 1rem;
-  font-size: 0.9rem;
-  display: block;
-}
-
-.confirmation-checkbox {
-  width: 4.5vw;
-  height: 4.5vw;
-  margin-right: 1rem;
-  margin-top: 0.2rem;
-}
-
-.modal-rescue-award-btn {
-  width: 40%;
-  height: 25px;
-  border-radius: 5px;
-  font-size: 0.8rem;
-}
-
-.modal-rescue-award-btn-dark {
-  margin-left: 1rem;
-  border: none;
-  background-color: #000;
-  color: #fff;
-}
-
-.modal-rescue-award-btn-light {
-  border: 1px solid grey;
-  background-color: #fff;
-  color: #000;
-}
-
-.margin-right-1rem {
-  margin-right: 1rem;
-}
-
-.margin-left-1rem {
-  margin-left: 1rem;
-}
-
-.text-confirmation-rescue-gift-card {
-  width: 100%;
-  display: block;
-  text-align: center;
-  font-weight: 400;
-  font-size: 1rem;
-}
-
-.text-confirmation-rescue-gift-card:nth-child(3) {
-  margin-bottom: 2rem;
-}
-
-@media (min-width: 500px) {
-  .modal-confirmation-rescue-award {
-    width: 80vw;
-    height: 80vh;
-    min-height: 80vh;
-    padding-bottom: 3rem;
-    position: relative;
-  }
-
-  .hidden-on-desktop {
-    opacity: 0;
-    position: absolute;
-  }
-
-  .hidden-on-mobile {
-    opacity: 1;
-    position: relative;
-  }
-
-  .modal-rescue-award-container-info {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-}
-
-@media (min-width: 1200px) {
-  .modal-confirmation-rescue-award {
-    width: 90vw;
-    min-width: 90vw;
-    height: 93vh;
-    min-height: 93vh;
-    padding-bottom: 3rem;
-    position: relative;
-  }
-
-  .modal-rescue-award-container {
-    width: 100%;
-    padding: 2rem 0 0 18%;
-  }
-
-  .modal-title-rescue-award {
-    font-size: 1.8rem;
-    text-align: left;
-    display: inline;
-    margin: 0;
-  }
-
-  .modal-img-rescue-award-container {
-    width: 20%;
-    border-radius: 12px;
-  }
-
-  .modal-rescue-award-container-subtitle-group {
-    width: 80%;
-    display: block;
-    padding: 0 0 0 2rem;
-  }
-
-  .modal-rescue-award-subtitle {
-    display: block;
-    font-weight: bold;
-  }
-
-  .modal-rescue-award-subtitle:nth-child(1) {
-    font-size: 1.6rem;
-  }
-
-  .modal-rescue-award-subtitle:nth-child(2) {
-    font-size: 1.4rem;
-    color: #1165d4;
-  }
-
-  .modal-rescue-award-description-container {
-    width: 78%;
-    padding: 0 1rem 0 0;
-    font-size: 1.2rem;
-    text-align: justify;
-  }
-
-  .show-more-btn {
-    padding: 0.2rem 0;
-    font-size: 1.2rem;
-    text-align: left;
-    text-decoration: underline;
-  }
-
-  .width-79 {
-    width: 79%;
-    margin: 0;
-    justify-content: flex-start;
-  }
-
-  .information-added-text {
-    display: block;
-    width: 80%;
-    margin: 1rem 0;
-    font-size: 1.2rem;
-  }
-
-  .information-added-title {
-    font-size: 1.4rem;
-    font-weight: bold;
-  }
-
-  .subtitle-dropdown-blue {
-    display: block;
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #1165d4;
-  }
-
-  .modal-information-container-dropdown {
-    width: 100%;
-    padding: 0.2rem 0;
-    display: block;
-  }
-
-  .card-confirmation-terms-rescue-gift-card {
-    width: 80%;
-    padding: 1.5rem 3rem;
-    margin: 0;
-    .email-hidden {
-      padding: 0 0 1rem 1rem;
-      font-size: 1.2rem;
-      font-weight: bold;
-      display: block;
-    }
-    div span {
-      display: inline;
-      padding: 0 0 1rem 0;
-      font-size: 1.4rem;
-      text-align: left;
-      margin: 0;
-    }
-  }
-
-  .modal-rescue-award-input-email {
-    margin: 0 0 1rem 0;
-    background-color: #fff !important;
-    border: 2px solid #00000077;
-    box-shadow: inset 0 0 3px 3px #00000044;
-    &::placeholder {
-      text-align: center;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #00000077;
-    }
-  }
-
-  .label-checkbox-confirmation-terms {
-    padding: 0 0 1rem 1rem;
-    font-size: 1.2rem;
-    display: block;
-  }
-
-  .confirmation-checkbox {
-    width: 1.5vw;
-    height: 1.5vw;
-    margin-right: 1rem;
-    margin-top: 0.2rem;
-  }
-
-  .modal-rescue-award-btn {
-    width: 25%;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 1.2rem;
-  }
-
-  .modal-rescue-award-btn-dark {
-    margin-left: 0;
-    border: none;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .modal-rescue-award-btn-light {
-    border: 1px solid grey;
-    background-color: #fff;
-    color: #000;
-  }
-
-  .margin-right-1rem {
-    margin-right: 1rem;
-  }
-
-  .margin-left-1rem {
-    margin-left: 1rem;
-  }
-
-  .text-confirmation-rescue-gift-card {
-    width: 100%;
-    display: block;
-    text-align: center;
-    font-weight: 400;
-    font-size: 1.4rem;
   }
 }
 </style>

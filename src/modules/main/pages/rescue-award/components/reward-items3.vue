@@ -104,7 +104,7 @@
               :content-active-style="{ color: 'black' }"
               style="height: 72vh"
             >
-              <div class="row" v-if="giftCards.data != null">
+              <div class="row" v-if="giftCards != null">
                 <reward-item
                   v-for="item in giftCards.data"
                   :item="item"
@@ -113,7 +113,6 @@
                   :data="data"
                 />
               </div>
-              <div v-else>TEste</div>
             </q-scroll-area>
           </div>
         </q-card-section>
