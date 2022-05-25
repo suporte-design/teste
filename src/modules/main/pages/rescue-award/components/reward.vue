@@ -41,20 +41,6 @@
         }"
       />
 
-      <reward-items3
-        v-if="option.hasChildren && title === 'Gift Card'"
-        class="q-mt-sm"
-        :option="option"
-        :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false"
-        :data="{
-          point: point,
-          option: option,
-          amount: amount,
-          min_value: min_value,
-        }"
-      />
-
       <reward-items2
         v-if="option.hasChildren && title !== 'Gift Card'"
         :option="option"
@@ -75,9 +61,9 @@
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import RewardItems from "./reward-items";
+//import RewardItems from "./reward-items";
 import RewardItems2 from "./reward-items2";
-import RewardItems3 from "./reward-items3";
+import RewardItems from "./reward-items3";
 import RewardConfirmationModal from "./reward-confirmation-modal";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
@@ -87,7 +73,6 @@ export default {
   components: {
     RewardItems,
     RewardItems2,
-    RewardItems3,
     RewardConfirmationModal,
   },
   props: {

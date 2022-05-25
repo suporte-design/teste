@@ -106,7 +106,7 @@
               :content-active-style="{ color: 'black' }"
               style="height: 65vh"
             >
-              <div class="gift-cards-container row" v-if="giftCards !== null">
+              <div class="row" v-if="giftCards !== null">
                 <q-spinner
                   v-if="is_loading"
                   color="primary"

@@ -1,6 +1,7 @@
 import services from '@/shared/http'
 import * as types from './mutation-types'
 
+
 /**
  * set reward info action
  *
@@ -301,8 +302,9 @@ export const fetchGiftCards = ({ dispatch }, options = { supplier_id: '', catego
         services.rescue_award.giftCards(options).then((resources) => {
             dispatch('setGiftCards', resources)
             resolve()
-        }).catch((error) => reject(error))
-            .finally(() => dispatch('setGiftCards', false))
+        }).catch((error) => {
+            reject(error)
+        }).finally(() => dispatch('setGiftCards', false))
     })
 }
 

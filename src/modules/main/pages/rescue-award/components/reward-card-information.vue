@@ -1,15 +1,17 @@
 <template>
-  <div class="q-pa-sm">
+  <div class="q-ma-sm">
+    {{ $t("my_points.reward_gift.information.amount", { value: data }) }}
     <span class="text-information"
-      >- Já filtramos os vouchers até o limite do valor disponível;</span
+      ><q-icon name="done" />
+      {{ $t("my_points.reward_gift.information.text_1") }}</span
     >
     <span class="text-information"
-      >- Leia atentamente as regras de cada parceiro antes de confirmar a
-      solicitação do voucher;</span
+      ><q-icon name="done" />
+      {{ $t("my_points.reward_gift.information.text_2") }}</span
     >
     <span class="text-information"
-      >- Reinicie a operação para solicitar um novo voucher caso o seu limite
-      não seja totalmente usado;</span
+      ><q-icon name="done" />
+      {{ $t("my_points.reward_gift.information.text_3") }}</span
     >
   </div>
 </template>
@@ -17,13 +19,25 @@
 <script>
 export default {
   name: "reward-card-information",
+  props: {
+    data: {
+      type: String,
+      required: true,
+    },
+  },
 };
 </script>
 
 <style lang="scss" scoped>
 .text-information {
   display: block;
-  font-size: 0.9rem;
-  margin: 0.5rem auto;
+  font-size: 11pt;
+}
+
+@media (max-width: 1280px) {
+  .text-information {
+    display: block;
+    font-size: 10pt;
+  }
 }
 </style>

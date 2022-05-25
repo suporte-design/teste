@@ -20,6 +20,14 @@ export default {
     title: "Resgatar meus Créditos"
   },
 
+  reward_gift: {
+    information: {
+      amount: "Total de créditos: { value }",
+      text_1: "Já filtramos os vouchers até o limite do valor disponível;",
+      text_2: "Leia atentamente as regras de cada parceiro antes de confirmar a solicitação do voucher;",
+      text_3: "Reinicie a operação para solicitar um novo voucher caso o seu limite não seja totalmente usado;"
+    }
+  },
 
   faq: {
     page_title: "Como eu ganho meus créditos?",

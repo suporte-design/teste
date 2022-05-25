@@ -3,7 +3,6 @@
     <p class="q-mt-lg text-blue-grey-7 text-weight-medium text-subtitle1">
       {{ $t("my_points.award.reward_opened_title") }}
     </p>
-
     <award-opened-item
       v-for="(reward, key) in last_reward_opened"
       :reward="reward"

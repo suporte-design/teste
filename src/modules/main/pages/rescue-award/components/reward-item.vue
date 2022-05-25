@@ -46,7 +46,7 @@
         <img src="../assets/icons/go-back-icon.svg" @click="dialog = !dialog" />
       </q-card-section>
       <q-card-section class="modal-rescue-award-container">
-        <span class="modal-title-rescue-award">
+        <span class="modal-title-rescue-award text-uppercase text-grey-8">
           {{ itemSelected.produto_nome.split(" -")[0] }}
         </span>
       </q-card-section>
@@ -61,6 +61,7 @@
         <div class="modal-img-rescue-award-container">
           <img :src="JSON.parse(itemSelected.imagens).g" alt="" />
         </div>
+
         <div
           class="
             modal-rescue-award-container-subtitle-group
@@ -121,6 +122,7 @@
           </span>
         </div>
       </q-card-section>
+
       <q-card-section
         class="row items-start justify-start modal-rescue-award-container"
       >
@@ -257,18 +259,19 @@
     </q-card>
   </q-dialog>
 
-  <v-card
-    :title="item.fornecedor_nome"
-    :img="getImages(item.imagens)"
-    :description="item.descricao"
-    titleButton="SELECIONE"
-    :value="toMoneyLabel(parseInt(item.preco))"
-    :item="item"
-    :data="data"
-    v-on:openModal="openModal"
-    v-on:openDetails="openDetails"
-  >
-  </v-card>
+  <div class="col-md-3">
+    <v-card
+      :title="item.fornecedor_nome"
+      :img="getImages(item.imagens)"
+      :description="item.descricao"
+      titleButton="SELECIONAR"
+      :value="toMoneyLabel(parseInt(item.preco))"
+      :item="item"
+      :data="data"
+      v-on:openModal="openModal"
+      v-on:openDetails="openDetails"
+    />
+  </div>
 </template>
 <script>
 import VCard from "../../../components/v-card";
@@ -700,11 +703,7 @@ export default {
 
   .modal-img-rescue-award-container {
     width: 20%;
-    height: 180px;
     border-radius: 12px;
-    img {
-      width: 100%;
-    }
   }
 
   .modal-rescue-award-container-subtitle-group {
