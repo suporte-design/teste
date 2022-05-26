@@ -120,7 +120,6 @@ export const rewardWidgets = (state) => {
             icon: 'available.png',
             value: state.reward_points_received || 0,
             type: 'number',
-            link: 'my-points/extracts',
             tooltip_message: 'dashboard.tooltip_message.reward_points_received',
         },
         {
@@ -147,7 +146,7 @@ export const rewardWidgets = (state) => {
             icon: 'total.png',
             value: state.reward_points_balance || 0,
             type: 'number',
-            link: '',
+            link: 'my-points/extracts',
             tooltip_message: 'dashboard.tooltip_message.reward_points_balance',
         },
     ]

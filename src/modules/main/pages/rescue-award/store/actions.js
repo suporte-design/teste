@@ -265,10 +265,9 @@ export const rescueReward = ({ dispatch }, payload) => {
     return new Promise((resolve, reject) => {
         dispatch('setTradeInRequest', true)
         services.rescue_award.rescueReward(payload).then(() => {
-            dispatch('fetchReward')
             resolve()
+            dispatch('setTradeInRequest', false)
         }).catch((error) => reject(error))
-            .finally(() => dispatch('setTradeInRequest', false))
     })
 }
 

@@ -40,7 +40,6 @@
           min_value: min_value,
         }"
       />
-
       <reward-items2
         v-if="option.hasChildren && title !== 'Gift Card'"
         :option="option"
@@ -48,7 +47,6 @@
         :disabled="canRescueValue() === false"
         @selected="select"
       />
-
       <reward-confirmation-modal
         v-if="!option.hasChildren && title !== 'Gift Card'"
         :option="option"
@@ -61,12 +59,10 @@
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-//import RewardItems from "./reward-items";
+import RewardItems from "./reward-items";
 import RewardItems2 from "./reward-items2";
-import RewardItems from "./reward-items3";
 import RewardConfirmationModal from "./reward-confirmation-modal";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-
 const { useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
@@ -123,16 +119,14 @@ export default {
       }[props.type];
     }
 
-    function canRescueValue() {
-      return props.amount >= props.min_value;
-    }
+    const canRescueValue = () => props.amount >= props.min_value;
 
     return {
       toMoneyLabel,
-      getImgByType,
-      canRescueValue,
       in_request,
       in_request_modal,
+      getImgByType,
+      canRescueValue,
     };
   },
 };

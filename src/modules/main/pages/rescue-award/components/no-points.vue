@@ -17,10 +17,10 @@
           'text-h5': $q.platform.is.mobile,
         }"
       >
-        Você ainda não atingiu uma quantidade de créditos que te permite sacar
+        {{ $t("my_points.no_points") }}
       </div>
       <div class="text-center text-indigo-11 text-h5 q-pb-lg q-pt-lg">
-        Mas não desanime, continue tentando!!
+        {{ $t("my_points.no_stop") }}
       </div>
     </div>
   </div>

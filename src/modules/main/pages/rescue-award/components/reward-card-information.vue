@@ -37,7 +37,7 @@ export default {
 @media (max-width: 1280px) {
   .text-information {
     display: block;
-    font-size: 10pt;
+    font-size: 9.5pt;
   }
 }
 </style>

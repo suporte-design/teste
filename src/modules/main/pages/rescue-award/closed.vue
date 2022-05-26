@@ -4,13 +4,17 @@
     title-class
     :skeleton="false"
     :title="$t('my_points.awards.title')"
+    :tooltip="$t('my_points.awards.help')"
   />
 
   <q-select
-    filled
+    outlined
+    dense
     class="select-page"
     v-model="selected"
-    :options="options"
+    :options="reward_statuses"
+    option-label="label"
+    option-value="value"
     label="Filtro"
   />
 
@@ -34,10 +38,8 @@ import PageTitle from "../../components/page-title";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import NoAwardClosed from "./components/no-award-closed";
 import allAwardsItems from "./components/all-awards-items";
-import { ref, reactive, watch } from "vue";
-import i18n from "@/i18n/wrappers/i18n";
+import { ref, watch, onMounted } from "vue";
 import AwardPagination from "./components/award-pagination.vue";
-const t = i18n.global.t;
 const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
@@ -51,34 +53,23 @@ export default {
   setup() {
     const selected = ref("");
 
-    const options = reactive([
-      {
-        label: t("my_points.awards.select_options.label_no_filter"),
-        value: "",
-      },
-      {
-        label: t("my_points.awards.select_options.label_opened"),
-        value: t("my_points.awards.select_options.value_opened"),
-      },
-      {
-        label: t("my_points.awards.select_options.label_closed"),
-        value: t("my_points.awards.select_options.value_closed"),
-      },
-      {
-        label: t("my_points.awards.select_options.label_processing"),
-        value: t("my_points.awards.select_options.value_processing"),
-      },
-    ]);
-
-    const { all_rewards, total_page } = useGetters({
+    const { all_rewards, total_page, reward_statuses } = useGetters({
         all_rewards: "getAllRewards",
         total_page: "getRewardsTotalPages",
+        reward_statuses: "getRewardsStatuses",
       }),
-      { fetchAllRewards } = useActions(["fetchAllRewards"]),
-      { fetchFilterRewards } = useActions(["fetchFilterRewards"]),
+      { fetchAllRewards, fetchRewardsStatuses, fetchFilterRewards } =
+        useActions([
+          "fetchAllRewards",
+          "fetchRewardsStatuses",
+          "fetchFilterRewards",
+        ]),
       in_request = ref(true);
 
-    fetchAllRewards().finally((in_request.value = false));
+    onMounted(() => {
+      fetchAllRewards().finally((in_request.value = false));
+      fetchRewardsStatuses();
+    });
 
     watch(selected, (currentValue) => {
       if (currentValue.value != "") {
@@ -95,7 +86,7 @@ export default {
       total_page,
       all_rewards,
       selected,
-      options,
+      reward_statuses,
     };
   },
 };

@@ -94,7 +94,6 @@ export default {
       toMoneyLabel,
       toPercent(v) {
         let value = parseFloat(parseFloat(v).toFixed(2));
-
         if (value > 100) {
           return `+100`;
         } else if (value < -100) {

@@ -1,96 +1,92 @@
 <template>
   <q-dialog v-model="confirmationDialog">
-    <q-card style="width: 75%; padding-bottom: 2rem; background-color: #fff">
-      <div class="row justify-center" style="width: 100%; padding-top: 2rem">
+    <q-card width-container class="q-pa-lg">
+      <div class="row justify-center">
         <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
       </div>
-      <div class="row justify-center" style="width: 100%">
-        <span class="text-confirmation-rescue-gift-card"
-          >Essa ação é irreversível tem certeza</span
-        >
-        <span class="text-confirmation-rescue-gift-card"
-          >que deseja continuar com a</span
-        >
-        <span class="text-confirmation-rescue-gift-card">solicitação?</span>
+      <div class="row justify-center q-mt-sm">
+        <p>{{ $t("my_points.reward_gift.final_confirmation") }}</p>
       </div>
       <q-card-actions
         class="row justify-center"
         style="width: 100%; padding-top: 1rem"
       >
-        <q-btn
-          class="
-            modal-rescue-award-btn modal-rescue-award-btn-dark
-            margin-right-1rem
-          "
-          label="Confirmar"
-          @click="onButtonClick"
-        />
-        <q-btn
-          class="
-            modal-rescue-award-btn modal-rescue-award-btn-light
-            margin-left-1rem
-          "
-          label="Cancelar"
-          v-close-popup
-        />
+        <q-btn color="black" label="Confirmar" @click="onButtonClick()" />
+        <q-btn label="Cancelar" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>
 
   <q-dialog v-model="dialog">
     <q-card class="width-container">
-      <q-card-section class="">
+      <q-card-section class="row items-center q-pb-none">
+        <q-space />
+        <q-btn
+          icon="close"
+          class="text-red text-weight-bolder"
+          flat
+          round
+          dense
+          v-close-popup
+        />
+      </q-card-section>
+      <q-card-section class="margin">
         <div class="row">
-          <div class="col-md-4 image-align">
+          <div class="col-12 col-md-4 image-align">
             <img
               :src="JSON.parse(itemSelected.imagens).g"
               class="image-width"
             />
           </div>
-          <div class="col-md-8">
+          <div class="col-12 col-md-8">
             <div class="column justify-start items-start">
               <span
-                class="
-                  q-mb-lg
-                  hidden-on-mobile
-                  text-uppercase text-weight-bolder text-grey-8
-                "
+                class="q-mb-lg text-uppercase text-weight-bolder text-grey-8"
               >
-                Voucher de R$ {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
+                {{
+                  $t("my_points.reward_gift.gift_value", {
+                    value: toMoneyLabel(parseInt(itemSelected.preco)),
+                  })
+                }}
               </span>
-              <span class="text-weight-bolder text-uppercase text-grey-8">
+              <span
+                class="text-weight-bolder text-uppercase text-grey-8 prod-title"
+              >
                 {{ itemSelected.produto_nome.split(" -")[0] }}
               </span>
               <span class="q-mb-lg text-weight-bolder">{{
                 itemSelected.categoria_nome
               }}</span>
 
-              <div class="text-justify">
+              <div class="text-justify prod-description">
                 {{
                   isCompacted.moreInformation === true
                     ? itemSelected.descricao.substr(0, 150) + "..."
                     : itemSelected.descricao
                 }}
               </div>
-
-              <span
-                v-if="isCompacted.moreInformation"
-                @click="
-                  isCompacted.moreInformation = !isCompacted.moreInformation
-                "
-                class="text-blue-8 text-uppercase text-weight-bolder"
-              >
-                {{ "Ver mais" }}
-              </span>
-              <span
-                v-else
-                @click="
-                  isCompacted.moreInformation = !isCompacted.moreInformation
-                "
-                class="text-blue-8 text-uppercase text-weight-bolder"
-              >
-                {{ "Ver menos" }}
-              </span>
+              <div class="q-mb-sm">
+                <span
+                  v-if="isCompacted.moreInformation"
+                  @click="
+                    isCompacted.moreInformation = !isCompacted.moreInformation
+                  "
+                  class="text-blue-8 text-uppercase text-weight-bolder"
+                  style="cursor: pointer"
+                >
+                  Ver mais
+                </span>
+                <span
+                  v-else
+                  @click="
+                    isCompacted.moreInformation = !isCompacted.moreInformation
+                  "
+                  class="text-blue-8 text-uppercase text-weight-bolder"
+                  style="cursor: pointer"
+                >
+                  Ver menos
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -99,11 +95,11 @@
           class="q-mt-sm"
           expand-separator
           icon="add"
-          label="INFORMAÇÕES ADICIONAIS"
-          style="margin-top: -1em"
+          :label="$t('my_points.reward_gift.expansion_item_title')"
           @click="
-            isCompacted.moreInformationAdditional =
-              !isCompacted.moreInformationAdditional
+            (isCompacted.moreInformationAdditional =
+              !isCompacted.moreInformationAdditional),
+              ableButtom1()
           "
         >
           <q-card>
@@ -130,10 +126,11 @@
 
         <q-expansion-item
           expand-separator
-          icon="info"
-          label="DETALHES DA DESCRIÇÃO"
+          icon="add"
+          :label="$t('my_points.reward_gift.expansion_item_title2')"
           @click="
-            isCompacted.descriptionDetails = !isCompacted.descriptionDetails
+            (isCompacted.descriptionDetails = !isCompacted.descriptionDetails),
+              ableButtom2()
           "
         >
           <q-card>
@@ -194,72 +191,93 @@
       </q-card-section>
 
       <q-card-section
-        class="justify-center q-ml-sm q-mr-sm q-mb-sm"
-        style="border: 1px solid black; margin-top: -0.5em"
+        v-if="ableSendButtomVerify()"
+        class="
+          justify-center
+          q-ml-md q-mr-md q-mb-sm
+          bg-red-2
+          text-red-10 text-center
+        "
+      >
+        <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
+        <span
+          v-html="
+            $t('my_points.reward_gift.alert_to_show', {
+              name: itemSelected.produto_nome.split(' -')[0],
+            })
+          "
+        />
+      </q-card-section>
+
+      <q-card-section
+        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-2"
+        style="border-radius: 10px"
       >
         <p class="q-mt-sm">
-          <q-icon name="mail" style="font-size: 16pt" /> Confirme seu e-mail
-          cadastral
+          <q-icon name="mail" style="font-size: 16pt" />
+          {{ $t("my_points.reward_gift.confirm_email") }}
         </p>
 
         <p class="text-center text-weight-bolder">{{ emailHidden }}</p>
-        <q-input
-          outlined
-          label="Email"
-          align-center
-          dense
-          v-model="email"
-          lazy-rules
-        />
+        <q-input outlined label="Email" dense v-model="email" lazy-rules />
         <div v-show="emailWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
-            <div role="alert">Email não confere!</div>
+            <div role="alert">
+              {{ $t("my_points.reward_gift.alerts.alert_email") }}
+            </div>
           </div>
         </div>
         <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
-            <div role="alert">Você precisa confirmar os termos</div>
+            <div role="alert">
+              {{ $t("my_points.reward_gift.alerts.alert_check") }}
+            </div>
           </div>
         </div>
 
         <div>
           <q-checkbox
+            class="q-mt-sm"
             v-model="wasRead"
-            label="Eu li e concordo com as regras estipuladas pelo parceiro."
+            :label="$t('my_points.reward_gift.confirm_check')"
           />
         </div>
-
-        <q-card-actions align="right">
-          <q-btn
-            label="Enviar"
-            color="dark"
-            @click="
-              email === userEmail && wasRead === true
-                ? openConfirmationDialog()
-                : setErrors()
-            "
-          />
-          <q-btn
-            label="Voltar"
-            @click="
-              () => {
-                email = '';
-                wasRead = false;
-              }
-            "
-            v-close-popup
-          />
-        </q-card-actions>
       </q-card-section>
+      <q-card-actions align="right" class="q-mb-md q-ml-md q-mr-md">
+        <q-btn
+          label="Enviar"
+          color="dark"
+          class="button-style"
+          :disabled="ableSendButtomVerify()"
+          @click="
+            email === userEmail && wasRead === true
+              ? (confirmationDialog = true)
+              : setErrors()
+          "
+        />
+        <q-btn
+          label="Voltar"
+          class="button-style"
+          @click="
+            () => {
+              email = '';
+              wasRead = false;
+            }
+          "
+          v-close-popup
+        />
+      </q-card-actions>
     </q-card>
   </q-dialog>
 
-  <div class="col-md-3">
+  <div class="col-12 col-md-3">
     <v-card
       :title="item.fornecedor_nome"
       :img="getImages(item.imagens)"
-      :description="item.descricao"
+      :description="item.fornecedor_nome"
+      :category="item.categoria_nome"
       titleButton="SELECIONAR"
+      @click="returnButtonEnable()"
       :value="toMoneyLabel(parseInt(item.preco))"
       :item="item"
       :data="data"
@@ -297,6 +315,8 @@ export default {
     VCard,
   },
   setup(props) {
+    const router = useRouter();
+
     let itemSelected = ref(null),
       isCompacted = ref({
         moreInformation: true,
@@ -315,29 +335,24 @@ export default {
         emailHidden: "userEmailHidden",
         userEmail: "userEmail",
       }),
-      { rescueReward } = useActions(["rescueReward"]);
+      { rescueReward, fetchReward } = useActions([
+        "rescueReward",
+        "fetchReward",
+      ]);
 
-    const router = useRouter();
-
-    function openModal(item) {
+    const openModal = (item) => {
       itemSelected.value = item;
       dialog.value = true;
-    }
+    };
 
-    function openDetails(item) {
+    const openDetails = (item) => {
       itemSelected.value = item;
       dialog.value = true;
-    }
+    };
 
-    function openConfirmationDialog() {
-      confirmationDialog.value = true;
-    }
+    const canRescueValue = () => props.data.amount >= props.data.min_value;
 
-    function canRescueValue() {
-      return props.data.amount >= props.data.min_value;
-    }
-
-    function onButtonClick() {
+    const onButtonClick = () => {
       emailWrong.value = false;
       confirmWrong.value = false;
       confirmationWrong.value = false;
@@ -354,70 +369,74 @@ export default {
 
           rescueReward(data)
             .then(() => {
+              fetchReward();
+            })
+            .catch(() => notifyError())
+            .finally(() => {
               notifySuccess();
               router.push({
                 name: "my-points",
               });
-            })
-            .catch(() => notifyError());
+            });
         }
       } else {
         if (email.value !== userEmail.value) {
           emailWrong.value = true;
           confirmationDialog.value = false;
         }
-
         if (wasRead.value === false) {
           confirmationWrong.value = true;
           confirmationDialog.value = false;
         }
       }
-    }
+    };
 
-    function setErrors() {
-      if (email.value !== userEmail.value) {
-        emailWrong.value = true;
-        confirmationDialog.value = false;
-      }
-
-      if (wasRead.value === false) {
-        confirmationWrong.value = true;
-        confirmationDialog.value = false;
-      }
-
+    const setErrors = () => {
+      if (email.value !== userEmail.value) emailWrong.value = true;
+      if (wasRead.value === false) confirmationWrong.value = true;
       setTimeout(() => {
         emailWrong.value = false;
         confirmationDialog.value = false;
         confirmationWrong.value = false;
-        confirmationDialog.value = false;
-      }, 3000);
-    }
+      }, 5000);
+    };
 
-    function informationAdditional(info) {
+    const informationAdditional = (info) => {
       let processedInfo = JSON.parse(info.informacoes_adicionais).Informacao;
-      processedInfo = processedInfo.slice(0, processedInfo.length / 2);
-      return processedInfo;
-    }
+      return processedInfo.slice(0, processedInfo.length / 2);
+    };
 
-    function descriptionDetails(DescriptionDetails) {
-      return JSON.parse(DescriptionDetails.detalhes_descricao);
-    }
+    const descriptionDetails = (DescriptionDetails) =>
+      JSON.parse(DescriptionDetails.detalhes_descricao);
 
-    function setCheckbox1() {
+    const setCheckbox1 = () => {
       wasRead.value = !wasRead.value;
-    }
+    };
 
     const getImages = (images) => {
-      if (images != null) {
-        let image = JSON.parse(images);
-        return image.g;
-      }
+      if (images != null) return JSON.parse(images).g;
+    };
+
+    const ableSendButtom = ref([true, true]);
+    const ableButtom1 = () => {
+      if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
+    };
+    const ableButtom2 = () => {
+      if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
+    };
+
+    const ableSendButtomVerify = () =>
+      ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
+        ? false
+        : true;
+
+    const returnButtonEnable = () => {
+      ableSendButtom.value = [true, true];
     };
 
     return {
       isCompacted,
       openModal,
-      openConfirmationDialog,
       onButtonClick,
       emailWrong,
       confirmationWrong,
@@ -437,6 +456,11 @@ export default {
       setCheckbox1,
       setErrors,
       getImages,
+      ableButtom1,
+      ableButtom2,
+      ableSendButtom,
+      returnButtonEnable,
+      ableSendButtomVerify,
     };
   },
 };
@@ -449,12 +473,23 @@ export default {
   text-align: center;
 }
 .image-width {
-  width: 80%;
+  width: 70%;
 }
 .confirm-area {
   border: 1px solid black;
-
   padding: 2em;
+}
+.button-style {
+  padding: 4px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 10px;
+}
+.prod-title {
+  font-size: 14pt;
+}
+.prod-description {
+  width: 95%;
 }
 
 @media (max-width: 1284px) {
@@ -463,6 +498,18 @@ export default {
   }
   .image-align {
     text-align: center;
+  }
+  .image-width {
+    width: 60%;
+  }
+  .prod-title {
+    font-size: 12pt;
+  }
+}
+
+@media (max-width: 600px) {
+  .prod-description {
+    width: 100%;
   }
 }
 </style>

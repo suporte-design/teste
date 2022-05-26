@@ -1,54 +1,39 @@
 <template>
   <q-card class="course-card justify-between">
     <div class="row">
-      <div class="col-lg-5 image-content">
+      <div class="col-12 col-lg-5 image-content">
         <img :src="img" class="course-card-image" alt="" />
       </div>
-      <div class="col-lg-7">
+      <div class="col-12 col-lg-7">
         <q-card-section class="course-container-card-description">
           <div class="course-card-title2 text-uppercase text-grey-8">
             <span>{{ title }}</span>
           </div>
-          <div class="course-card-title q-mb-sm">
-            <span>{{ value }}</span>
-          </div>
 
-          <div
-            class="
-              course-card-description
-              flex
-              text-justify
-              items-start
-              q-m-x-auto
-            "
+          <span style="font-size: 14pt" class="text-weight-bolder text-grey-8"
+            >Valor: {{ value }}</span
           >
-            <span>{{
-              isCompacted === true
-                ? description.substr(0, 60) + "..."
-                : description
-            }}</span>
-          </div>
         </q-card-section>
-      </div>
-      <div
-        v-if="parseFloat(data.amount) < parseFloat(item.preco)"
-        class="row justify-center"
-        style="width: 100%"
-      >
-        <q-btn
-          color="black"
-          class="button-select"
-          :label="`${titleButton}`"
-          disabled="true"
-        />
-      </div>
-      <div v-else class="row justify-center" style="width: 100%">
-        <q-btn
-          color="black"
-          class="button-select"
-          :label="`${titleButton}`"
-          @click="$emit('openModal', item)"
-        />
+        <div
+          v-if="parseFloat(data.amount) < parseFloat(item.preco)"
+          class="row justify-center"
+          style="width: 100%"
+        >
+          <q-btn
+            color="black"
+            class="button-select"
+            :label="`${titleButton}`"
+            disabled="true"
+          />
+        </div>
+        <div v-else class="row justify-center" style="width: 100%">
+          <q-btn
+            color="black"
+            class="button-select"
+            :label="`${titleButton}`"
+            @click="$emit('openModal', item)"
+          />
+        </div>
       </div>
     </div>
   </q-card>
@@ -87,6 +72,10 @@ export default {
       type: Object,
       required: true,
     },
+    category: {
+      type: String,
+      required: true,
+    },
   },
   setup() {
     let isCompacted = ref(true),
@@ -115,7 +104,7 @@ export default {
 .course-card-description,
 .course-card-title {
   font-weight: bold;
-  font-size: 11pt;
+  font-size: 12pt;
 }
 
 .show-more-btn {
@@ -150,7 +139,7 @@ export default {
   .course-card-description,
   .course-card-title {
     font-weight: bold;
-    font-size: 10pt;
+    font-size: 12pt;
   }
   .image-content {
     width: 100%;
