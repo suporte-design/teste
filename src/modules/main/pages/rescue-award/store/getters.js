@@ -48,7 +48,18 @@ export const getRewardClosed = ({ rewards_closed }) => {
     return rewards_closed || []
 }
 export const getRewardsStatuses = ({ rewards_statuses }) => {
-    return rewards_statuses || []
+    let status = [{
+        label: "Sem filtro",
+        value: '',
+    }]
+    rewards_statuses.forEach(element => {
+        status.push({
+            label: element.description,
+            value: element.type,
+        })
+    });
+
+    return status || []
 }
 export const getRewardOpened = ({ rewards_opened }) => {
     return rewards_opened || []

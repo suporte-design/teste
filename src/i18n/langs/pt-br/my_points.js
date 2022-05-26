@@ -16,10 +16,34 @@ export default {
   points: 'Créditos',
   you_reward: 'Você resgatou um total de {value} dos seus créditos acumulados',
 
+  no_points: "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
+  no_stop: "Mas não desanime, continue tentando!!",
+
   my_points: {
     title: "Resgatar meus Créditos"
   },
 
+  reward_gift: {
+    information: {
+      amount: "Total de créditos: { value }",
+      text_1: "Já filtramos os vouchers até o limite do valor disponível;",
+      text_2: "Leia atentamente as regras de cada parceiro antes de confirmar a solicitação do voucher;",
+      text_3: "Reinicie a operação para solicitar um novo voucher caso o seu limite não seja totalmente usado;"
+    },
+    alert_to_show: "Para realizar a solicação do Gift Card, leia antes as seções <strong>'INFORMAÇÕES ADICIONAIS'</strong> e <strong>'DETALHES DA DESCRIÇÃO'</strong>.",
+    final_confirmation: "Essa ação é irreversível tem certeza que deseja continuar com a solicitação?",
+    confirm_email: "Confirme seu e-mail cadastral.",
+    confirm_check: "Eu li e concordo com as regras estipuladas pelo parceiro.",
+    alerts: {
+      alert_email: "Email não confere!",
+      alert_check: "Você precisa confirmar os termos."
+    },
+
+    expansion_item_title: "INFORMAÇÕES ADICIONAIS",
+    expansion_item_title2: "DETALHES DA DESCRIÇÃO",
+    gift_value: "Gift Card de { value }"
+
+  },
 
   faq: {
     page_title: "Como eu ganho meus créditos?",
@@ -60,6 +84,7 @@ export default {
 
   awards: {
     title: "Meus Prêmios Resgatados",
+    help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
     show_voucher_code: "Visualizar código: ",
     bonification_award: "Fique atento á data prevista de pagamento.",
     voucher_award: "Voucher { parent }",
@@ -73,15 +98,5 @@ export default {
       free_date: "Liberado em: { date }",
       send_email: "Email de envio: { email }"
     },
-
-    select_options: {
-      label_no_filter: "Sem filtro",
-      label_opened: "Em aberto",
-      label_closed: "Fechado",
-      label_processing: "Em processamento",
-      value_opened: "opened",
-      value_closed: "closed",
-      value_processing: "processing",
-    }
   },
 }
