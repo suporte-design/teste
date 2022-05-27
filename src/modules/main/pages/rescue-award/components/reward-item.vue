@@ -224,7 +224,7 @@
             v-model="email"
             label="Email"
             lazy-rules
-            :rules="[(value) => emailValidation(value, 'email')]"
+            :rules="[(value) => emailValidation(value, userEmail, 'email')]"
           />
           <q-toggle
             v-model="wasRead"
@@ -284,6 +284,7 @@ import { useRouter } from "vue-router";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 const { useGetters } = createNamespacedHelpers("auth");
 const { useActions } = createNamespacedHelpers("rescue_award");
+import helpers from "@/shared/helpers";
 
 export default {
   props: {
@@ -305,6 +306,7 @@ export default {
   },
   setup(props) {
     const router = useRouter();
+    const { emailValidation } = helpers.stringManipulations;
 
     let itemSelected = ref(null),
       isCompacted = ref({
@@ -385,6 +387,7 @@ export default {
     const ableButtom1 = () => {
       if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
     };
+
     const ableButtom2 = () => {
       if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
     };
@@ -398,17 +401,6 @@ export default {
       ableSendButtom.value = [true, true];
     };
 
-    const emailValidation = (value, field) => {
-      if (value == "")
-        return (value && value.length > 0) || `O campo ${field} é obrigatório`;
-      else {
-        let validateEmail = /\S+@\S+\.\S+/;
-        return (
-          (validateEmail.test(value) && value == userEmail.value) ||
-          `O campo ${field} não corresponde`
-        );
-      }
-    };
     return {
       isCompacted,
       openModal,

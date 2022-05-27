@@ -1,4 +1,5 @@
 import services from '@/shared/http'
+import { notifyError } from '../../../../../shared/helpers/notify'
 import * as types from './mutation-types'
 
 
@@ -302,6 +303,7 @@ export const fetchGiftCards = ({ dispatch }, options = { supplier_id: '', catego
             dispatch('setGiftCards', resources)
             resolve()
         }).catch((error) => {
+            notifyError()
             reject(error)
         }).finally(() => dispatch('setGiftCards', false))
     })
