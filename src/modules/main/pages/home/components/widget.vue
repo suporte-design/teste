@@ -72,7 +72,7 @@
               class="text-counter-size"
               ref="counter"
               :startAmount="0"
-              :endAmount="value.toFixed(2)"
+              :endAmount="value"
               :duration="1"
               :prefix="$t('global.moneyTypeLabel') + ' '"
               separator="."
