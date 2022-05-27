@@ -24,7 +24,6 @@ export default {
     end_cidade: 'Cidade',
     end_uf: 'UF',
     pf_pis_pasep: 'PIS/PASEP',
-    pis_pasep: 'PIS/PASEP',
     chave_pix: 'Chave Pix',
     end_numero: 'Numero',
     pf_nascimento: 'Data de Nascimento',
