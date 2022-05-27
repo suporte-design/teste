@@ -40,7 +40,7 @@ export const emailValidation = (value, currentValue, field) => {
     else {
         let validateEmail = /\S+@\S+\.\S+/;
         return (
-            (validateEmail.test(value) && value == currentValue.value) ||
+            (validateEmail.test(value) && value === currentValue) ||
             `O campo ${field} não corresponde`
         );
     }
