@@ -34,6 +34,13 @@ export function hashFnv32a(str, asString, seed) {
     return h_val >>> 0;
 }
 
+/**
+ * 
+ * @param {*} value 
+ * @param {*} currentValue 
+ * @param {*} field 
+ * @returns 
+ */
 export const emailValidation = (value, currentValue, field) => {
     if (value == "")
         return (value && value.length > 0) || `O campo ${field} é obrigatório`;
