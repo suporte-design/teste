@@ -1,7 +1,7 @@
 /**
  * @me_store-services
  */
-import {baseUrlReward, baseURL} from "@/shared/http/api";
+import { baseUrlReward, baseURL } from "@/shared/http/api";
 
 export default {
     /**
@@ -44,7 +44,7 @@ export default {
      * @returns {{method: string, url: string}}
      */
     getSplitExceptions: () => ({ method: "GET", url: 'api/v1/splits/exceptions', baseURL: baseURL }),
-    
+
     /**
      * @api-version 1
      *

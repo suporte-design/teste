@@ -25,7 +25,7 @@ export default {
 
   reward_gift: {
     information: {
-      amount: "Total de créditos: { value }",
+      amount: "Total de créditos: <strong>{ value }</strong>",
       text_1: "Já filtramos os vouchers até o limite do valor disponível;",
       text_2: "Leia atentamente as regras de cada parceiro antes de confirmar a solicitação do voucher;",
       text_3: "Reinicie a operação para solicitar um novo voucher caso o seu limite não seja totalmente usado;"
@@ -38,7 +38,6 @@ export default {
       alert_email: "Email não confere!",
       alert_check: "Você precisa confirmar os termos."
     },
-
     expansion_item_title: "INFORMAÇÕES ADICIONAIS",
     expansion_item_title2: "DETALHES DA DESCRIÇÃO",
     gift_value: "Gift Card de { value }"

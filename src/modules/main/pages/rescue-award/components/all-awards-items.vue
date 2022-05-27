@@ -31,19 +31,19 @@
           </div>
 
           <div class="p-status" style="font-size: 12pt; font-weight: bolder">
-            Status: {{ reward.status_label }}
+            {{ "Status:" }} {{ reward.status_label }}
           </div>
         </div>
         <div class="order-details-item q-mt-sm">
           <div class="text-weight-medium text-grey-7">
             <span style="font-size: 12pt; font-weight: bolder">
-              <strong>Créditos Utilizados:</strong>
+              <strong>{{ "Créditos Utilizados:" }}</strong>
               {{ reward.amount }}</span
             >
           </div>
           <div class="text-weight-medium text-grey-7 q-mt-sm">
             <span style="font-size: 12pt; font-weight: bolder">
-              <strong>Valor Final:</strong>
+              <strong>{{ "Valor Final:" }}</strong>
               {{ toMoneyLabel(reward.finantial_value) }}</span
             >
           </div>

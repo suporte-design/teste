@@ -33,10 +33,7 @@
       <q-card-section class="margin">
         <div class="row">
           <div class="col-12 col-md-4 image-align">
-            <img
-              :src="JSON.parse(itemSelected.imagens).g"
-              class="image-width"
-            />
+            <img :src="getImages(itemSelected.imagens)" class="image-width" />
           </div>
           <div class="col-12 col-md-8">
             <div class="column justify-start items-start">
@@ -415,6 +412,7 @@ export default {
 
     const getImages = (images) => {
       if (images != null) return JSON.parse(images).g;
+      return "/awards-icons/img_not_found.png";
     };
 
     const ableSendButtom = ref([true, true]);
