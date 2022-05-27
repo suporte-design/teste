@@ -50,6 +50,7 @@
           :endAmount="value"
           :duration="1"
           separator="."
+          :decimals="2"
           :autoinit="true"
         />
         <div v-if="type === 'text'" class="widget-content q-mt-lg">
@@ -61,7 +62,6 @@
 </template>
 <script>
 import Vue3autocounter from "vue3-autocounter";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
 export default {
   components: {
@@ -87,22 +87,6 @@ export default {
       required: true,
       type: String,
     },
-  },
-
-  setup() {
-    return {
-      toMoneyLabel,
-      toPercent(v) {
-        let value = parseFloat(parseFloat(v).toFixed(2));
-        if (value > 100) {
-          return `+100`;
-        } else if (value < -100) {
-          return `-100+ `;
-        } else {
-          return value;
-        }
-      },
-    };
   },
 };
 </script>

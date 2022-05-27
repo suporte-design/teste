@@ -22,7 +22,7 @@
       ></title-group>
       <p class="container-limited-60 text-justify text-align-left">
         {{ $t("my_points.faq.text_1") }}
-        <strong>( 1 crédito = R$ 1,00)</strong>
+        <strong>(1 crédito = R$ 1,00)</strong>
       </p>
       <title-group
         class="desktop-container q-ml-sm text-uppercase"
@@ -33,7 +33,11 @@
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual">
           <p>{{ $t("my_points.faq.text_2") }}</p>
           <div class="points-info-field" style="margin: auto">
-            {{ $t("my_points.faq.text_label_1", { value: pri }) }}
+            {{
+              $t("my_points.faq.text_label_1", {
+                value: pri,
+              })
+            }}
           </div>
         </div>
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual padding-content">
@@ -122,6 +126,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import TitleGroup from "./components/TitleGroup.vue";
 import { ref, onMounted } from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
+
 export default {
   components: {
     CardPoints,
@@ -163,6 +168,14 @@ export default {
         "getFaqQuestions",
       ]);
 
+    const getCurrentCluster = (cluster_id) => {
+      if (clusters.value.length > 0 && cluster_id != null)
+        clusters.value.forEach((element) => {
+          if (element.id == cluster_id)
+            pri.value = parseInt(element.percent_default);
+        });
+    };
+
     onMounted(async () => {
       await fetchCommission();
       pri.value = parseInt(getCommission.value[0].fixed_percent);
@@ -173,11 +186,10 @@ export default {
       faqQuestions.value = getFaqQuestions.value;
       await fetchPartner();
       partner.value = getPartner.value;
-
       await fetchSplitExceptions();
       splitException.value = getSplitExceptions.value;
+      await getCurrentCluster(partner.value.cluster_id);
     });
-
     return {
       getCommission,
       pri,
@@ -186,6 +198,7 @@ export default {
       splitException,
       faqQuestions,
       partner,
+      getCurrentCluster,
     };
   },
 };

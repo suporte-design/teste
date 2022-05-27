@@ -12,10 +12,15 @@
 
     <q-dialog v-model="bar" full-width :maximized="true">
       <q-card>
-        <q-bar class="card-rescue-award-bar bg-dark text-white">
+        <q-bar class="card-rescue-award-bar bg-dark text-white padding-title">
           <q-icon name="redeem" />
           <div class="text-bar">
-            {{ $t("my_points.award.select_u_option", { type: option.title }) }}
+            {{
+              $t("my_points.award.select_u_option", {
+                type: option.title,
+                value: toMoneyLabel(data.point.toFixed(2)),
+              })
+            }}
           </div>
           <q-space />
           <q-btn flat icon="close" v-close-popup>
@@ -23,7 +28,7 @@
           </q-btn>
         </q-bar>
         <q-card-section>
-          <reward-card-information :data="data.point" />
+          <reward-card-information :data="data.point.toFixed(2)" />
 
           <div class="row q-mt-md">
             <div class="col-12 col-md-8">
@@ -124,6 +129,7 @@ import { ref, onBeforeMount, watch } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardCardInformation from "./reward-card-information.vue";
 const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 
 export default {
   components: { RewardCardInformation, RewardItem },
@@ -155,8 +161,8 @@ export default {
     let giftCardSuppliers = ref([]);
     let giftCardCategories = ref([]);
     let giftCardDepartments = ref([]);
-    const valueWithTax = ref(parseInt(props.data.amount));
-    let searchParams = ref({ preco_ate: props.data.amount });
+    const valueWithTax = ref(props.data.point.toFixed(2));
+    let searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
 
     const changeIcon = () =>
       !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up";
@@ -236,6 +242,7 @@ export default {
       getGiftCardSuppliers,
       giftCards,
       valueWithTax,
+      toMoneyLabel,
     };
   },
 };
@@ -244,6 +251,9 @@ export default {
 <style lang="scss" scoped>
 .container-width {
   width: 80% !important;
+}
+.padding-title {
+  padding: 1.5em;
 }
 .rouded-border {
   border-radius: 10px;
