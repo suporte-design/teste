@@ -18,7 +18,7 @@ export default {
     document_ie: yup.string().label(labels.document_ie),
     store_name: yup.string().required().slug().label(labels.store_name),
     phone: yup.string().phone().label(labels.phone),
-    pis_pasep: yup.string().label(labels.pis_pasep),
+    pf_pis_pasep: yup.string().label(labels.pf_pis_pasep),
     sex: yup.string().label(labels.sex),
     race: yup.string().label(labels.race),
     birthdate: yup.string().maxAge().minAge().label(labels.birthdate),

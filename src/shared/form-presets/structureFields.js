@@ -26,7 +26,7 @@ const data = {
     email_pix: { type: 'email',  name: 'email_pix',  label: labels.email,  icon: 'email',  maxlength: '50'},
     phone: { mask:'(##) #####-####',type: 'text',  name: 'phone',  label: labels.phone,  icon: 'phone',  maxlength: '15'},
     phone_pix: { mask:'(##) #####-####',type: 'text',  name: 'phone_pix',  label: labels.phone,  icon: 'phone',  maxlength: '15'},
-    pis_pasep: {type: 'text', name: 'pis_pasep', label: labels.pis_pasep, icon: 'radio_button_checked', maxlength: '15'},
+    pf_pis_pasep: {type: 'text', name: 'pf_pis_pasep', label: labels.pf_pis_pasep, icon: 'radio_button_checked', maxlength: '15'},
     sex: { icon: 'fas fa-venus-mars',  type: 'text',  name: 'sex',  label: labels.sex,  maxlength: null},
     race: { icon: 'invert_colors',  type: 'text',  name: 'color',  label: labels.race,  maxlength: null},
     birthdate:  { icon: 'event', 'stack-label': true, type: 'date', name: 'birthdate', label: labels.birthdate, maxlength: '10'},
