@@ -1,25 +1,23 @@
 <template>
   <div class="q-ma-sm bg-grey-4 q-pa-md border-radius" v-show="show_infos">
     <q-bar class="text-black bg-grey-4 q-mb-md">
-      <div
-        class="text-bar"
-        v-html="$t('my_points.reward_gift.information.amount', { value: data })"
-      ></div>
       <q-space />
-      <q-btn flat icon="close" @click="show_infos = false" />
+      <q-btn flat icon="close" class="text-red" @click="show_infos = false" />
     </q-bar>
-    <span class="text-information"
-      ><q-icon name="done" />
-      {{ $t("my_points.reward_gift.information.text_1") }}</span
-    >
-    <span class="text-information"
-      ><q-icon name="done" />
-      {{ $t("my_points.reward_gift.information.text_2") }}</span
-    >
-    <span class="text-information"
-      ><q-icon name="done" />
-      {{ $t("my_points.reward_gift.information.text_3") }}</span
-    >
+    <div class="margin-infos">
+      <span class="text-information"
+        ><q-icon name="done" />
+        {{ $t("my_points.reward_gift.information.text_1") }}</span
+      >
+      <span class="text-information"
+        ><q-icon name="done" />
+        {{ $t("my_points.reward_gift.information.text_2") }}</span
+      >
+      <span class="text-information"
+        ><q-icon name="done" />
+        {{ $t("my_points.reward_gift.information.text_3") }}</span
+      >
+    </div>
   </div>
 </template>
 
@@ -47,6 +45,9 @@ export default {
   display: block;
   font-size: 11pt;
 }
+.margin-infos {
+  margin-top: -3em;
+}
 .border-radius {
   border-radius: 10px;
 }
@@ -55,6 +56,11 @@ export default {
   .text-information {
     display: block;
     font-size: 9.5pt;
+  }
+}
+@media (max-width: 700px) {
+  .margin-infos {
+    margin-top: -2em;
   }
 }
 </style>

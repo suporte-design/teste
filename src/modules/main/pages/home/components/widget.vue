@@ -64,6 +64,7 @@
         <div class="col-4 q-align-center q-mt-sm">
           <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
+
         <div class="col-8">
           <div class="widget-content q-mt-sm">
             <vue3-autocounter
@@ -71,7 +72,7 @@
               class="text-counter-size"
               ref="counter"
               :startAmount="0"
-              :endAmount="value"
+              :endAmount="value.toFixed(2)"
               :duration="1"
               :prefix="$t('global.moneyTypeLabel') + ' '"
               separator="."
@@ -86,7 +87,8 @@
               :startAmount="0"
               :endAmount="value"
               :duration="1"
-              separator="."
+              separator=","
+              :decimals="2"
               :autoinit="true"
             />
             <div

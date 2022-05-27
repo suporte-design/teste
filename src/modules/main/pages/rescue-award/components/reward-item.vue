@@ -11,7 +11,7 @@
         class="row justify-center"
         style="width: 100%; padding-top: 1rem"
       >
-        <q-btn color="black" label="Confirmar" @click="onButtonClick()" />
+        <q-btn color="black" label="Confirmar" @click="onSubmit()" />
         <q-btn label="Cancelar" v-close-popup />
       </q-card-actions>
     </q-card>
@@ -42,7 +42,7 @@
               >
                 {{
                   $t("my_points.reward_gift.gift_value", {
-                    value: toMoneyLabel(parseInt(itemSelected.preco)),
+                    value: toMoneyLabel(itemSelected.preco),
                   })
                 }}
               </span>
@@ -216,54 +216,46 @@
         </p>
 
         <p class="text-center text-weight-bolder">{{ emailHidden }}</p>
-        <q-input outlined label="Email" dense v-model="email" lazy-rules />
-        <div v-show="emailWrong" class="q-mt-sm row justify-center">
-          <div class="text-red-7">
-            <div role="alert">
-              {{ $t("my_points.reward_gift.alerts.alert_email") }}
-            </div>
-          </div>
-        </div>
-        <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
-          <div class="text-red-7">
-            <div role="alert">
-              {{ $t("my_points.reward_gift.alerts.alert_check") }}
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <q-checkbox
-            class="q-mt-sm"
+        <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
+          <q-input
+            ref="ageRef"
+            filled
+            type="email"
+            v-model="email"
+            label="Email"
+            lazy-rules
+            :rules="[(value) => emailValidation(value, 'email')]"
+          />
+          <q-toggle
             v-model="wasRead"
             :label="$t('my_points.reward_gift.confirm_check')"
-          />
-        </div>
+          /><br />
+          <p
+            v-if="wasRead == false"
+            style="font-size: 9pt"
+            class="text-red-8 q-mt-sm q-ml-lg"
+          >
+            {{ $t("my_points.reward_gift.alerts.alert_check") }}
+          </p>
+          <div align="right">
+            <q-btn
+              class="button-style"
+              label="Enviar"
+              :disabled="ableSendButtomVerify()"
+              color="black"
+              type="submit"
+            />
+            <q-btn
+              label="Cancelar"
+              color="primary"
+              flat
+              class="q-ml-sm button-style"
+              @click="email = ''"
+              v-close-popup
+            />
+          </div>
+        </q-form>
       </q-card-section>
-      <q-card-actions align="right" class="q-mb-md q-ml-md q-mr-md">
-        <q-btn
-          label="Enviar"
-          color="dark"
-          class="button-style"
-          :disabled="ableSendButtomVerify()"
-          @click="
-            email === userEmail && wasRead === true
-              ? (confirmationDialog = true)
-              : setErrors()
-          "
-        />
-        <q-btn
-          label="Voltar"
-          class="button-style"
-          @click="
-            () => {
-              email = '';
-              wasRead = false;
-            }
-          "
-          v-close-popup
-        />
-      </q-card-actions>
     </q-card>
   </q-dialog>
 
@@ -320,11 +312,10 @@ export default {
         moreInformationAdditional: true,
         descriptionDetails: true,
       }),
-      wasRead = ref(false);
+      wasRead = ref(true);
     const dialog = ref(false),
       confirmationDialog = ref(false),
       email = ref(""),
-      emailWrong = ref(false),
       confirmWrong = ref(false),
       confirmationWrong = ref(false),
       confirm = ref(""),
@@ -349,53 +340,32 @@ export default {
 
     const canRescueValue = () => props.data.amount >= props.data.min_value;
 
-    const onButtonClick = () => {
-      emailWrong.value = false;
-      confirmWrong.value = false;
-      confirmationWrong.value = false;
+    const onSubmit = () => {
+      if (canRescueValue()) {
+        let data = {
+          partner_email: email.value,
+          amount: parseFloat(itemSelected.value.preco_de),
+          reward_option_id: props.data.option.reward_option_id,
+          external_id: itemSelected.value.codigo,
+          quantity: 1,
+        };
 
-      if (email.value === userEmail.value && wasRead.value === true) {
-        if (canRescueValue()) {
-          let data = {
-            partner_email: email.value,
-            amount: parseFloat(itemSelected.value.preco_de),
-            reward_option_id: props.data.option.reward_option_id,
-            external_id: itemSelected.value.codigo,
-            quantity: 1,
-          };
-
-          rescueReward(data)
-            .then(() => {
-              fetchReward();
-            })
-            .catch(() => notifyError())
-            .finally(() => {
-              notifySuccess();
-              router.push({
-                name: "my-points",
-              });
+        rescueReward(data)
+          .then(() => {
+            fetchReward();
+          })
+          .catch(() => notifyError())
+          .finally(() => {
+            notifySuccess();
+            router.push({
+              name: "my-points",
             });
-        }
-      } else {
-        if (email.value !== userEmail.value) {
-          emailWrong.value = true;
-          confirmationDialog.value = false;
-        }
-        if (wasRead.value === false) {
-          confirmationWrong.value = true;
-          confirmationDialog.value = false;
-        }
+          });
       }
     };
 
-    const setErrors = () => {
-      if (email.value !== userEmail.value) emailWrong.value = true;
-      if (wasRead.value === false) confirmationWrong.value = true;
-      setTimeout(() => {
-        emailWrong.value = false;
-        confirmationDialog.value = false;
-        confirmationWrong.value = false;
-      }, 5000);
+    const confirmModal = () => {
+      if (wasRead.value == true) confirmationDialog.value = true;
     };
 
     const informationAdditional = (info) => {
@@ -405,10 +375,6 @@ export default {
 
     const descriptionDetails = (DescriptionDetails) =>
       JSON.parse(DescriptionDetails.detalhes_descricao);
-
-    const setCheckbox1 = () => {
-      wasRead.value = !wasRead.value;
-    };
 
     const getImages = (images) => {
       if (images != null) return JSON.parse(images).g;
@@ -432,11 +398,20 @@ export default {
       ableSendButtom.value = [true, true];
     };
 
+    const emailValidation = (value, field) => {
+      if (value == "")
+        return (value && value.length > 0) || `O campo ${field} é obrigatório`;
+      else {
+        let validateEmail = /\S+@\S+\.\S+/;
+        return (
+          (validateEmail.test(value) && value == userEmail.value) ||
+          `O campo ${field} não corresponde`
+        );
+      }
+    };
     return {
       isCompacted,
       openModal,
-      onButtonClick,
-      emailWrong,
       confirmationWrong,
       confirmWrong,
       dialog,
@@ -451,14 +426,15 @@ export default {
       informationAdditional,
       descriptionDetails,
       wasRead,
-      setCheckbox1,
-      setErrors,
       getImages,
       ableButtom1,
       ableButtom2,
       ableSendButtom,
       returnButtonEnable,
       ableSendButtomVerify,
+      onSubmit,
+      confirmModal,
+      emailValidation,
     };
   },
 };

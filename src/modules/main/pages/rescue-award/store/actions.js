@@ -134,6 +134,7 @@ export const fetchReward = ({ dispatch }) => {
     return new Promise((resolve, reject) => {
         dispatch('setInRequest', true)
         services.rescue_award.getRewardInfo().then(async (resources) => {
+            console.log(resources)
             dispatch('setRewardInfo', resources)
             await dispatch('fetchRewardsOpened')
             await dispatch('fetchLastRewardsOpened')

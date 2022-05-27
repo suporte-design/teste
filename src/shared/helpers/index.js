@@ -9,5 +9,5 @@ export default {
     networks: networks,
     numbersManipulation: numbersManipulation,
     stringManipulations: stringManipulations,
-    notify: notify
+    notify: notify,
 }

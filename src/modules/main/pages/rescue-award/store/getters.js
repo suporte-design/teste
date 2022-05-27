@@ -4,6 +4,8 @@
 
 export const getTotalPointWidget = ({ reward_info }) => {
     if (reward_info && reward_info.total_points) {
+        console.log(reward_info.total_points)
+
         return reward_info.total_points
     }
     return 0
