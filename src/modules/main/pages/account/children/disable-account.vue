@@ -21,7 +21,7 @@
           <p class="text-weight-medium text-h5"> Algumas considerações</p>
           <p class="text-weight-medium">* Bonificações de novas vendas não serão mais geradas</p>
           <p class="text-weight-medium">* Você não receberá mais bonificações</p>
-          <p class="text-weight-medium">* Sua loja no e-commerce não ficará mais acessivél</p>
+          <p class="text-weight-medium">* Sua loja no e-commerce não ficará mais acessível</p>
         </div>
       </q-card-section>
       <q-card-section class="q-pa-none">

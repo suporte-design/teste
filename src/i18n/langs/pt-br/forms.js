@@ -25,7 +25,7 @@ export default {
         oneOf: "O campo {path} precisa ser igual a {ref}",
     },
     labels: {
-        email: "Email",
+        email: "Email(Login na plataforma)",
         store_name: "Nome da loja",
         complete_name: "Nome Completo",
         fantasy_name: "Nome Fantasia",

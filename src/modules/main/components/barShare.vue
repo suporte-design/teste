@@ -153,7 +153,7 @@ export default {
     }
 
     function copyInClipboard(){
-      let text = filter(([props.title, props.link])).join("\n")
+      let text = filter(([props.title])).join("\n")
       copyAction(text)
     }
 
