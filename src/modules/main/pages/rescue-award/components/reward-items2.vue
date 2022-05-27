@@ -69,11 +69,10 @@
 </template>
 <script>
 import { ref } from "vue";
-import SearchBar from "../../../components/search-bar";
 import RewardItem from "./reward-item2";
 import Pagination from "../../../components/pagination";
 export default {
-  components: { Pagination, RewardItem, SearchBar },
+  components: { Pagination, RewardItem },
   props: {
     disabled: {
       required: true,
@@ -90,25 +89,25 @@ export default {
   },
   setup(props, root) {
     const resource = ref({}),
+      bar = ref(false),
       filter_value = ref(null),
       current_page = ref(1),
-      bar = ref(false),
       in_request = ref("false");
 
-    function onSearchValueUpdated(value) {
+    const onSearchValueUpdated = (value) => {
       filter_value.value = value && value.length ? value : null;
       fetch();
-    }
+    };
 
-    function onPageValueUpdated({ page }) {
+    const onPageValueUpdated = ({ page }) => {
       current_page.value = page;
       fetch();
-    }
+    };
 
-    function onItemSelected(item) {
+    const onItemSelected = (item) => {
       bar.value = false;
       root.emit("selected", item);
-    }
+    };
 
     return {
       bar,

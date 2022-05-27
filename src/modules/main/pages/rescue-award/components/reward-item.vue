@@ -1,274 +1,287 @@
 <template>
   <q-dialog v-model="confirmationDialog">
-    <q-card style="width: 75%; padding-bottom: 2rem; background-color: #fff">
-      <div class="row justify-center" style="width: 100%; padding-top: 2rem">
+    <q-card width-container class="q-pa-lg">
+      <div class="row justify-center">
         <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
       </div>
-      <div class="row justify-center" style="width: 100%">
-        <span class="text-confirmation-rescue-gift-card"
-          >Essa ação é irreversível tem certeza</span
-        >
-        <span class="text-confirmation-rescue-gift-card"
-          >que deseja continuar com a</span
-        >
-        <span class="text-confirmation-rescue-gift-card">solicitação?</span>
+      <div class="row justify-center q-mt-sm">
+        <p>{{ $t("my_points.reward_gift.final_confirmation") }}</p>
       </div>
       <q-card-actions
         class="row justify-center"
         style="width: 100%; padding-top: 1rem"
       >
+        <q-btn color="black" label="Confirmar" @click="onButtonClick()" />
+        <q-btn label="Cancelar" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+
+  <q-dialog v-model="dialog">
+    <q-card class="width-container">
+      <q-card-section class="row items-center q-pb-none">
+        <q-space />
         <q-btn
-          class="
-            modal-rescue-award-btn modal-rescue-award-btn-dark
-            margin-right-1rem
+          icon="close"
+          class="text-red text-weight-bolder"
+          flat
+          round
+          dense
+          v-close-popup
+        />
+      </q-card-section>
+      <q-card-section class="margin">
+        <div class="row">
+          <div class="col-12 col-md-4 image-align">
+            <img :src="getImages(itemSelected.imagens)" class="image-width" />
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="column justify-start items-start">
+              <span
+                class="q-mb-lg text-uppercase text-weight-bolder text-grey-8"
+              >
+                {{
+                  $t("my_points.reward_gift.gift_value", {
+                    value: toMoneyLabel(parseInt(itemSelected.preco)),
+                  })
+                }}
+              </span>
+              <span
+                class="text-weight-bolder text-uppercase text-grey-8 prod-title"
+              >
+                {{ itemSelected.produto_nome.split(" -")[0] }}
+              </span>
+              <span class="q-mb-lg text-weight-bolder">{{
+                itemSelected.categoria_nome
+              }}</span>
+
+              <div class="text-justify prod-description">
+                {{
+                  isCompacted.moreInformation === true
+                    ? itemSelected.descricao.substr(0, 150) + "..."
+                    : itemSelected.descricao
+                }}
+              </div>
+              <div class="q-mb-sm">
+                <span
+                  v-if="isCompacted.moreInformation"
+                  @click="
+                    isCompacted.moreInformation = !isCompacted.moreInformation
+                  "
+                  class="text-blue-8 text-uppercase text-weight-bolder"
+                  style="cursor: pointer"
+                >
+                  Ver mais
+                </span>
+                <span
+                  v-else
+                  @click="
+                    isCompacted.moreInformation = !isCompacted.moreInformation
+                  "
+                  class="text-blue-8 text-uppercase text-weight-bolder"
+                  style="cursor: pointer"
+                >
+                  Ver menos
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <q-expansion-item
+          class="q-mt-sm"
+          expand-separator
+          icon="add"
+          :label="$t('my_points.reward_gift.expansion_item_title')"
+          @click="
+            (isCompacted.moreInformationAdditional =
+              !isCompacted.moreInformationAdditional),
+              ableButtom1()
           "
-          label="Confirmar"
-          @click="onButtonClick"
+        >
+          <q-card>
+            <q-card-section>
+              <div
+                class="modal-information-container-dropdown"
+                v-for="info in informationAdditional(itemSelected)"
+                :key="info.chave"
+                v-show="isCompacted.moreInformationAdditional === false"
+              >
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  {{ info.chave }}
+                </div>
+                <p class="text-justify">{{ info.valor }}</p>
+              </div>
+            </q-card-section>
+          </q-card>
+        </q-expansion-item>
+
+        <q-expansion-item
+          expand-separator
+          icon="add"
+          :label="$t('my_points.reward_gift.expansion_item_title2')"
+          @click="
+            (isCompacted.descriptionDetails = !isCompacted.descriptionDetails),
+              ableButtom2()
+          "
+        >
+          <q-card>
+            <q-card-section>
+              <div
+                class="modal-information-container-dropdown"
+                v-show="isCompacted.descriptionDetails === false"
+              >
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Prazo:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).prazo }}
+                </p>
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Validade:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).validade }}
+                </p>
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Descrição:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).descricao }}
+                </p>
+
+                <div
+                  class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                >
+                  Utilização:
+                </div>
+                <p class="q-mt-sm text-justify">
+                  {{ descriptionDetails(itemSelected).utilizacao }}
+                </p>
+              </div>
+            </q-card-section>
+          </q-card>
+        </q-expansion-item>
+      </q-card-section>
+
+      <q-card-section
+        v-if="ableSendButtomVerify()"
+        class="
+          justify-center
+          q-ml-md q-mr-md q-mb-sm
+          bg-red-2
+          text-red-10 text-center
+        "
+      >
+        <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
+        <span
+          v-html="
+            $t('my_points.reward_gift.alert_to_show', {
+              name: itemSelected.produto_nome.split(' -')[0],
+            })
+          "
+        />
+      </q-card-section>
+
+      <q-card-section
+        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-2"
+        style="border-radius: 10px"
+      >
+        <p class="q-mt-sm">
+          <q-icon name="mail" style="font-size: 16pt" />
+          {{ $t("my_points.reward_gift.confirm_email") }}
+        </p>
+
+        <p class="text-center text-weight-bolder">{{ emailHidden }}</p>
+        <q-input outlined label="Email" dense v-model="email" lazy-rules />
+        <div v-show="emailWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">
+              {{ $t("my_points.reward_gift.alerts.alert_email") }}
+            </div>
+          </div>
+        </div>
+        <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
+          <div class="text-red-7">
+            <div role="alert">
+              {{ $t("my_points.reward_gift.alerts.alert_check") }}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <q-checkbox
+            class="q-mt-sm"
+            v-model="wasRead"
+            :label="$t('my_points.reward_gift.confirm_check')"
+          />
+        </div>
+      </q-card-section>
+      <q-card-actions align="right" class="q-mb-md q-ml-md q-mr-md">
+        <q-btn
+          label="Enviar"
+          color="dark"
+          class="button-style"
+          :disabled="ableSendButtomVerify()"
+          @click="
+            email === userEmail && wasRead === true
+              ? (confirmationDialog = true)
+              : setErrors()
+          "
         />
         <q-btn
-          class="
-            modal-rescue-award-btn modal-rescue-award-btn-light
-            margin-left-1rem
+          label="Voltar"
+          class="button-style"
+          @click="
+            () => {
+              email = '';
+              wasRead = false;
+            }
           "
-          label="Cancelar"
           v-close-popup
         />
       </q-card-actions>
     </q-card>
   </q-dialog>
 
-  <q-dialog v-model="dialog">
-    <q-card class="modal-confirmation-rescue-award">
-      <q-card-section
-        class="modal-rescue-award-container hidden-on-desktop"
-        style="padding: 1rem 3rem 0"
-      >
-        <img src="../assets/icons/go-back-icon.svg" @click="dialog = !dialog" />
-      </q-card-section>
-      <q-card-section class="modal-rescue-award-container">
-        <span class="modal-title-rescue-award">
-          {{ itemSelected.produto_nome.split(" -")[0] }}
-        </span>
-      </q-card-section>
-      <q-card-section class="modal-rescue-award-container hidden-on-desktop">
-        <span class="modal-title-rescue-award">
-          {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
-        </span>
-      </q-card-section>
-      <q-card-section
-        class="modal-rescue-award-container modal-rescue-award-container-info"
-      >
-        <div class="modal-img-rescue-award-container">
-          <img :src="JSON.parse(itemSelected.imagens).g" alt="" />
-        </div>
-        <div
-          class="
-            modal-rescue-award-container-subtitle-group
-            column
-            justify-start
-            items-start
-          "
-        >
-          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">
-            Voucher de R$ {{ toMoneyLabel(parseInt(itemSelected.preco)) }}
-          </span>
-          <span class="q-mb-lg modal-rescue-award-subtitle hidden-on-mobile">{{
-            itemSelected.categoria_nome
-          }}</span>
-          <div
-            class="
-              modal-rescue-award-description-container
-              flex
-              items-start
-              q-m-x-auto
-            "
-          >
-            <span>
-              {{
-                isCompacted.moreInformation === true
-                  ? itemSelected.descricao.substr(0, 250) + "..."
-                  : itemSelected.descricao
-              }}
-            </span>
-          </div>
-          <span
-            v-if="isCompacted.moreInformation"
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-desktop"
-          >
-            {{ "VER MAIS" }}
-          </span>
-          <span
-            v-else
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-desktop"
-          >
-            {{ "VER MENOS" }}
-          </span>
-          <span
-            v-if="isCompacted.moreInformation"
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-mobile"
-          >
-            {{ "Mais informações" }}
-          </span>
-          <span
-            v-else
-            @click="isCompacted.moreInformation = !isCompacted.moreInformation"
-            class="show-more-btn hidden-on-mobile"
-          >
-            {{ "Menos informações" }}
-          </span>
-        </div>
-      </q-card-section>
-      <q-card-section
-        class="row items-start justify-start modal-rescue-award-container"
-      >
-        <div
-          class="row justify-start items-start width-79"
-          @click="
-            isCompacted.moreInformationAdditional =
-              !isCompacted.moreInformationAdditional
-          "
-        >
-          <span class="q-mb-lg subtitle-dropdown-blue"
-            >Informações adicionais</span
-          >
-          <img
-            class="q-ml-md"
-            style="margin-top: 0.3rem"
-            src="../assets/icons/down-arrow-blue-icon.svg"
-          />
-        </div>
-        <div
-          class="modal-information-container-dropdown"
-          v-for="info in informationAdditional(itemSelected)"
-          :key="info.chave"
-          v-show="isCompacted.moreInformationAdditional === false"
-        >
-          <span class="information-added-text information-added-title">{{
-            info.chave
-          }}</span>
-          <span class="information-added-text">{{ info.valor }}</span>
-        </div>
-        <div
-          class="row items-start width-79"
-          @click="
-            isCompacted.descriptionDetails = !isCompacted.descriptionDetails
-          "
-        >
-          <span class="q-mb-lg subtitle-dropdown-blue"
-            >Detalhes da descrição</span
-          >
-          <img
-            class="q-ml-md"
-            style="margin-top: 0.3rem"
-            src="../assets/icons/down-arrow-blue-icon.svg"
-          />
-        </div>
-        <div
-          class="modal-information-container-dropdown"
-          v-show="isCompacted.descriptionDetails === false"
-        >
-          <span class="information-added-text information-added-title"
-            >Prazo: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).prazo
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Validade: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).validade
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Descrição: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).descricao
-          }}</span>
-          <span class="information-added-text information-added-title"
-            >Utilização: </span
-          ><span class="information-added-text">{{
-            descriptionDetails(itemSelected).utilizacao
-          }}</span>
-        </div>
-      </q-card-section>
-      <q-card-section
-        class="row items-start justify-start modal-rescue-award-container"
-      >
-        <div class="card-confirmation-terms-rescue-gift-card">
-          <div class="row justify-start items-start">
-            <img class="q-mr-sm" src="../assets/icons/mail-icon.svg" />
-            <span class="q-mt-sm">Confirme seu e-mail cadastral</span>
-          </div>
-          <span class="email-hidden">{{ emailHidden }}</span>
-          <q-input
-            class="modal-rescue-award-input-email"
-            filled
-            label="Email"
-            dense
-            v-model="email"
-            lazy-rules
-          />
-          <div v-show="emailWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">Email não confere!</div>
-            </div>
-          </div>
-          <div v-show="confirmationWrong" class="q-mt-sm row justify-center">
-            <div class="text-red-7">
-              <div role="alert">Você precisa confirmar os termos</div>
-            </div>
-          </div>
-          <label class="label-checkbox-confirmation-terms"
-            ><input
-              class="confirmation-checkbox"
-              type="checkbox"
-              @click="setCheckbox1()"
-              v-model="wasRead"
-            />
-            Eu li e concordo com as regras estipuladas pelo parceiro.</label
-          >
-          <q-btn
-            class="modal-rescue-award-btn modal-rescue-award-btn-dark"
-            label="Enviar"
-            @click="
-              email === userEmail && wasRead === true
-                ? openConfirmationDialog()
-                : setErrors()
-            "
-          />
-          <q-btn
-            class="
-              modal-rescue-award-btn modal-rescue-award-btn-light
-              margin-left-1rem
-            "
-            style="margin-left: 2rem"
-            label="Voltar"
-            @click="
-              () => {
-                email = '';
-                wasRead = false;
-              }
-            "
-            v-close-popup
-          />
-        </div>
-      </q-card-section>
-    </q-card>
-  </q-dialog>
-
-  <v-card
-    :title="item.fornecedor_nome"
-    :img="getImages(item.imagens)"
-    :description="item.descricao"
-    titleButton="SELECIONE"
-    :value="toMoneyLabel(parseInt(item.preco))"
-    :item="item"
-    :data="data"
-    v-on:openModal="openModal"
-    v-on:openDetails="openDetails"
-  >
-  </v-card>
+  <div class="col-12 col-md-3">
+    <v-card
+      :title="item.fornecedor_nome"
+      :img="getImages(item.imagens)"
+      :description="item.fornecedor_nome"
+      :category="item.categoria_nome"
+      titleButton="SELECIONAR"
+      @click="returnButtonEnable()"
+      :value="toMoneyLabel(parseInt(item.preco))"
+      :item="item"
+      :data="data"
+      v-on:openModal="openModal"
+      v-on:openDetails="openDetails"
+    />
+  </div>
 </template>
 <script>
 import VCard from "../../../components/v-card";
@@ -299,6 +312,8 @@ export default {
     VCard,
   },
   setup(props) {
+    const router = useRouter();
+
     let itemSelected = ref(null),
       isCompacted = ref({
         moreInformation: true,
@@ -317,29 +332,24 @@ export default {
         emailHidden: "userEmailHidden",
         userEmail: "userEmail",
       }),
-      { rescueReward } = useActions(["rescueReward"]);
+      { rescueReward, fetchReward } = useActions([
+        "rescueReward",
+        "fetchReward",
+      ]);
 
-    const router = useRouter();
-
-    function openModal(item) {
+    const openModal = (item) => {
       itemSelected.value = item;
       dialog.value = true;
-    }
+    };
 
-    function openDetails(item) {
+    const openDetails = (item) => {
       itemSelected.value = item;
       dialog.value = true;
-    }
+    };
 
-    function openConfirmationDialog() {
-      confirmationDialog.value = true;
-    }
+    const canRescueValue = () => props.data.amount >= props.data.min_value;
 
-    function canRescueValue() {
-      return props.data.amount >= props.data.min_value;
-    }
-
-    function onButtonClick() {
+    const onButtonClick = () => {
       emailWrong.value = false;
       confirmWrong.value = false;
       confirmationWrong.value = false;
@@ -356,70 +366,75 @@ export default {
 
           rescueReward(data)
             .then(() => {
+              fetchReward();
+            })
+            .catch(() => notifyError())
+            .finally(() => {
               notifySuccess();
               router.push({
                 name: "my-points",
               });
-            })
-            .catch(() => notifyError());
+            });
         }
       } else {
         if (email.value !== userEmail.value) {
           emailWrong.value = true;
           confirmationDialog.value = false;
         }
-
         if (wasRead.value === false) {
           confirmationWrong.value = true;
           confirmationDialog.value = false;
         }
       }
-    }
+    };
 
-    function setErrors() {
-      if (email.value !== userEmail.value) {
-        emailWrong.value = true;
-        confirmationDialog.value = false;
-      }
-
-      if (wasRead.value === false) {
-        confirmationWrong.value = true;
-        confirmationDialog.value = false;
-      }
-
+    const setErrors = () => {
+      if (email.value !== userEmail.value) emailWrong.value = true;
+      if (wasRead.value === false) confirmationWrong.value = true;
       setTimeout(() => {
         emailWrong.value = false;
         confirmationDialog.value = false;
         confirmationWrong.value = false;
-        confirmationDialog.value = false;
-      }, 3000);
-    }
+      }, 5000);
+    };
 
-    function informationAdditional(info) {
+    const informationAdditional = (info) => {
       let processedInfo = JSON.parse(info.informacoes_adicionais).Informacao;
-      processedInfo = processedInfo.slice(0, processedInfo.length / 2);
-      return processedInfo;
-    }
+      return processedInfo.slice(0, processedInfo.length / 2);
+    };
 
-    function descriptionDetails(DescriptionDetails) {
-      return JSON.parse(DescriptionDetails.detalhes_descricao);
-    }
+    const descriptionDetails = (DescriptionDetails) =>
+      JSON.parse(DescriptionDetails.detalhes_descricao);
 
-    function setCheckbox1() {
+    const setCheckbox1 = () => {
       wasRead.value = !wasRead.value;
-    }
+    };
 
     const getImages = (images) => {
-      if (images != null) {
-        let image = JSON.parse(images);
-        return image.g;
-      }
+      if (images != null) return JSON.parse(images).g;
+      return "/awards-icons/img_not_found.png";
+    };
+
+    const ableSendButtom = ref([true, true]);
+    const ableButtom1 = () => {
+      if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
+    };
+    const ableButtom2 = () => {
+      if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
+    };
+
+    const ableSendButtomVerify = () =>
+      ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
+        ? false
+        : true;
+
+    const returnButtonEnable = () => {
+      ableSendButtom.value = [true, true];
     };
 
     return {
       isCompacted,
       openModal,
-      openConfirmationDialog,
       onButtonClick,
       emailWrong,
       confirmationWrong,
@@ -439,418 +454,60 @@ export default {
       setCheckbox1,
       setErrors,
       getImages,
+      ableButtom1,
+      ableButtom2,
+      ableSendButtom,
+      returnButtonEnable,
+      ableSendButtomVerify,
     };
   },
 };
 </script>
 <style lang="scss" scoped>
-.modal-rescue-award-container-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+.width-container {
+  max-width: 60vw;
 }
-
-.modal-confirmation-rescue-award {
-  width: 100vw;
-  height: 100vh;
-  min-height: 100vh;
-  padding-bottom: 0.5rem;
-  background-color: #efefef;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.modal-rescue-award-container {
-  width: 100%;
-  padding: 1rem 0 0 0;
-}
-
-.hidden-on-desktop {
-  opacity: 1;
-  position: relative;
-}
-
-.hidden-on-mobile {
-  opacity: 0;
-  position: absolute;
-}
-
-.modal-title-rescue-award {
-  font-size: 1rem;
-  font-weight: bold;
+.image-align {
   text-align: center;
-  display: block;
-  margin: 0;
 }
-
-.modal-img-rescue-award-container {
+.image-width {
   width: 70%;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  img {
-    width: 100%;
-  }
 }
-
-.modal-rescue-award-container-subtitle-group {
-  width: 80%;
-  display: block;
-  padding: 0 0 0 2rem;
+.confirm-area {
+  border: 1px solid black;
+  padding: 2em;
 }
-
-.modal-rescue-award-subtitle {
-  display: block;
-  font-weight: bold;
+.button-style {
+  padding: 4px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 10px;
 }
-
-.modal-rescue-award-subtitle:nth-child(1) {
-  font-size: 1rem !important;
+.prod-title {
+  font-size: 14pt;
 }
-
-.modal-rescue-award-subtitle:nth-child(2) {
-  font-size: 1rem !important;
-  color: #1165d4;
-}
-
-.modal-rescue-award-description-container {
-  width: 90%;
-  padding: 0 0 0 0;
-  font-size: 1rem;
-  text-align: justify;
-}
-
-.show-more-btn {
-  padding: 0.2rem 0;
-  font-size: 1rem;
-  display: block;
-  text-align: center;
-  color: #1165d4;
-  text-decoration: none;
-}
-
-.width-79 {
-  width: 79%;
-  margin: 0 auto;
-  justify-content: space-between;
-}
-
-.information-added-text {
-  display: block;
-  width: 80%;
-  margin: 1rem 0;
-  font-size: 1rem;
-}
-
-.information-added-title {
-  font-size: 1.2rem;
-  font-weight: bold;
-}
-
-.subtitle-dropdown-blue {
-  display: block;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #1165d4;
-}
-
-.modal-information-container-dropdown {
-  width: 100%;
-  padding: 0.2rem 0 0 3rem;
-  display: block;
-}
-
-.card-confirmation-terms-rescue-gift-card {
-  width: 80%;
-  background-color: #fff;
-  padding: 1rem 0.5rem;
-  margin: 0 auto;
-  .email-hidden {
-    padding: 0;
-    font-size: 1rem;
-    font-weight: bold;
-    display: block;
-    text-align: center;
-    margin: 1rem 0;
-  }
-  div span {
-    padding: 0 0 1rem 0;
-    text-align: left;
-    margin: 0;
-  }
-}
-
-.modal-rescue-award-input-email {
+.prod-description {
   width: 95%;
-  margin: 0 auto 1rem;
-  background-color: #fff;
-  border: 1px solid #00000077;
-  box-shadow: inset 0 0 1px 1px #00000044;
-  border-radius: 8px;
-  &::placeholder {
+}
+
+@media (max-width: 1284px) {
+  .width-container {
+    max-width: 100vw;
+  }
+  .image-align {
     text-align: center;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #00000077;
+  }
+  .image-width {
+    width: 60%;
+  }
+  .prod-title {
+    font-size: 12pt;
   }
 }
 
-.label-checkbox-confirmation-terms {
-  padding: 0 0 1rem 1rem;
-  font-size: 0.9rem;
-  display: block;
-}
-
-.confirmation-checkbox {
-  width: 4.5vw;
-  height: 4.5vw;
-  margin-right: 1rem;
-  margin-top: 0.2rem;
-}
-
-.modal-rescue-award-btn {
-  width: 40%;
-  height: 25px;
-  border-radius: 5px;
-  font-size: 0.8rem;
-}
-
-.modal-rescue-award-btn-dark {
-  margin-left: 1rem;
-  border: none;
-  background-color: #000;
-  color: #fff;
-}
-
-.modal-rescue-award-btn-light {
-  border: 1px solid grey;
-  background-color: #fff;
-  color: #000;
-}
-
-.margin-right-1rem {
-  margin-right: 1rem;
-}
-
-.margin-left-1rem {
-  margin-left: 1rem;
-}
-
-.text-confirmation-rescue-gift-card {
-  width: 100%;
-  display: block;
-  text-align: center;
-  font-weight: 400;
-  font-size: 1rem;
-}
-
-.text-confirmation-rescue-gift-card:nth-child(3) {
-  margin-bottom: 2rem;
-}
-
-@media (min-width: 500px) {
-  .modal-confirmation-rescue-award {
-    width: 80vw;
-    height: 80vh;
-    min-height: 80vh;
-    padding-bottom: 3rem;
-    position: relative;
-  }
-
-  .hidden-on-desktop {
-    opacity: 0;
-    position: absolute;
-  }
-
-  .hidden-on-mobile {
-    opacity: 1;
-    position: relative;
-  }
-
-  .modal-rescue-award-container-info {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-}
-
-@media (min-width: 1200px) {
-  .modal-confirmation-rescue-award {
-    width: 90vw;
-    min-width: 90vw;
-    height: 93vh;
-    min-height: 93vh;
-    padding-bottom: 3rem;
-    position: relative;
-  }
-
-  .modal-rescue-award-container {
+@media (max-width: 600px) {
+  .prod-description {
     width: 100%;
-    padding: 2rem 0 0 18%;
-  }
-
-  .modal-title-rescue-award {
-    font-size: 1.8rem;
-    text-align: left;
-    display: inline;
-    margin: 0;
-  }
-
-  .modal-img-rescue-award-container {
-    width: 20%;
-    height: 180px;
-    border-radius: 12px;
-    img {
-      width: 100%;
-    }
-  }
-
-  .modal-rescue-award-container-subtitle-group {
-    width: 80%;
-    display: block;
-    padding: 0 0 0 2rem;
-  }
-
-  .modal-rescue-award-subtitle {
-    display: block;
-    font-weight: bold;
-  }
-
-  .modal-rescue-award-subtitle:nth-child(1) {
-    font-size: 1.6rem;
-  }
-
-  .modal-rescue-award-subtitle:nth-child(2) {
-    font-size: 1.4rem;
-    color: #1165d4;
-  }
-
-  .modal-rescue-award-description-container {
-    width: 78%;
-    padding: 0 1rem 0 0;
-    font-size: 1.2rem;
-    text-align: justify;
-  }
-
-  .show-more-btn {
-    padding: 0.2rem 0;
-    font-size: 1.2rem;
-    text-align: left;
-    text-decoration: underline;
-  }
-
-  .width-79 {
-    width: 79%;
-    margin: 0;
-    justify-content: flex-start;
-  }
-
-  .information-added-text {
-    display: block;
-    width: 80%;
-    margin: 1rem 0;
-    font-size: 1.2rem;
-  }
-
-  .information-added-title {
-    font-size: 1.4rem;
-    font-weight: bold;
-  }
-
-  .subtitle-dropdown-blue {
-    display: block;
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #1165d4;
-  }
-
-  .modal-information-container-dropdown {
-    width: 100%;
-    padding: 0.2rem 0;
-    display: block;
-  }
-
-  .card-confirmation-terms-rescue-gift-card {
-    width: 80%;
-    padding: 1.5rem 3rem;
-    margin: 0;
-    .email-hidden {
-      padding: 0 0 1rem 1rem;
-      font-size: 1.2rem;
-      font-weight: bold;
-      display: block;
-    }
-    div span {
-      display: inline;
-      padding: 0 0 1rem 0;
-      font-size: 1.4rem;
-      text-align: left;
-      margin: 0;
-    }
-  }
-
-  .modal-rescue-award-input-email {
-    margin: 0 0 1rem 0;
-    background-color: #fff !important;
-    border: 2px solid #00000077;
-    box-shadow: inset 0 0 3px 3px #00000044;
-    &::placeholder {
-      text-align: center;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #00000077;
-    }
-  }
-
-  .label-checkbox-confirmation-terms {
-    padding: 0 0 1rem 1rem;
-    font-size: 1.2rem;
-    display: block;
-  }
-
-  .confirmation-checkbox {
-    width: 1.5vw;
-    height: 1.5vw;
-    margin-right: 1rem;
-    margin-top: 0.2rem;
-  }
-
-  .modal-rescue-award-btn {
-    width: 25%;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 1.2rem;
-  }
-
-  .modal-rescue-award-btn-dark {
-    margin-left: 0;
-    border: none;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .modal-rescue-award-btn-light {
-    border: 1px solid grey;
-    background-color: #fff;
-    color: #000;
-  }
-
-  .margin-right-1rem {
-    margin-right: 1rem;
-  }
-
-  .margin-left-1rem {
-    margin-left: 1rem;
-  }
-
-  .text-confirmation-rescue-gift-card {
-    width: 100%;
-    display: block;
-    text-align: center;
-    font-weight: 400;
-    font-size: 1.4rem;
   }
 }
 </style>
