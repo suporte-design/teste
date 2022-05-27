@@ -23,13 +23,7 @@
           </q-btn>
         </q-bar>
         <q-card-section>
-          <div class="bg-grey-4 rouded-border">
-            <div class="q-pa-sm">
-              <div class="text-h6 itens-center">
-                <reward-card-information :data="data.point" />
-              </div>
-            </div>
-          </div>
+          <reward-card-information :data="data.point" />
 
           <div class="row q-mt-md">
             <div class="col-12 col-md-8">
