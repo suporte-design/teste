@@ -44,7 +44,11 @@ export default {
      * @returns {{method: string, url: string}}
      */
     getSplitExceptions: () => ({ method: "GET", url: 'api/v1/splits/exceptions', baseURL: baseURL }),
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> 8a3cecdd32da68faf98bb057312d81cac22bfcb7
     /**
      * @api-version 1
      *
