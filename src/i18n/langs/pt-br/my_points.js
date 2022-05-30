@@ -76,7 +76,7 @@ export default {
     reward_opened_title: 'Última solicitação realizada',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
-    select_u_option: 'Selecione sua opção para { type } no valor máximo de { value }',
+    select_u_option: 'Valor máximo para resgate: <strong>{ value }</strong>',
     reward_option: 'Resgatar { type }',
     reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em { type }, está certo de que deseja prosseguir com essa ação?'
   },
