@@ -1,4 +1,4 @@
-import {sum, filter, map} from 'lodash'
+import { sum, filter, map } from 'lodash'
 /**
  Export all getters from state
  */
@@ -22,7 +22,7 @@ export const getPoints = ({ points }) => {
  * @returns {*[]|*}
  */
 export const getPointsTypePoint = ({ points }) => {
-    return (points || []).filter( p => p.e_type === 'point' ).map( p => ({
+    return (points || []).filter(p => p.e_type === 'point').map(p => ({
         action: p.category.description,
         amount: p.amount,
         created_at: p.created_at
@@ -39,9 +39,8 @@ export const getTotalPoints = ({ total_points }) => {
 
 
 export const getTotalCounted = ({ points }) => {
-    let filtered = filter(points, (point) => point.e_type === "point"  ),
-        total = sum(map( filtered, (p) => p.amount )) - sum(map( filtered, (p) => p.points_rescue ))
-
+    let filtered = filter(points, (point) => point.e_type === "point"),
+        total = sum(map(filtered, (p) => p.amount)) - sum(map(filtered, (p) => p.points_rescue))
     return total || 0
 }
 
