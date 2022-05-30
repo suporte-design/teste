@@ -15,20 +15,29 @@ const MAP_SERIES = (series) => {
     return series.map((v, i) => ({ x: i, y: parseFloat(v) }))
 }
 
-export const getVoucher = ({ voucher }) => {
-    return voucher
-}
-export const getInvites = ({ invites }) => {
-    return invites
-}
+/**
+ * 
+ * @param {*} param0 
+ * @returns 
+ */
+export const getVoucher = ({ voucher }) => voucher
+
+
+/**
+ * 
+ * @param {*} param0 
+ * @returns 
+ */
+export const getInvites = ({ invites }) => invites
+
 
 /**
  * @param show_up
  * @return {{}}
  */
-export const getShowUp = ({ show_up }) => {
-    return show_up
-}
+export const getShowUp = ({ show_up }) => show_up
+
+
 /**
  * @param reward_ranking
  * @return {{}}
@@ -36,6 +45,7 @@ export const getShowUp = ({ show_up }) => {
 export const getRewardRanking = ({ reward_ranking }) => {
     return (reward_ranking || [])
 }
+
 /**
  * @param layout
  * @return {{}}
