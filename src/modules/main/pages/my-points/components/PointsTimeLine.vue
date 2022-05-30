@@ -49,6 +49,7 @@
               class="text-caption q-ma-none text-pink-12"
               v-html="
                 $t('my_points.you_reward', {
+                  type: point.option.title,
                   value: point.amount,
                 })
               "
@@ -64,9 +65,10 @@
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import moment from "moment";
-import { onMounted } from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
+import { onMounted } from "vue";
+import moment from "moment";
+
 export default {
   setup() {
     const { points, in_request } = useGetters({
@@ -79,7 +81,7 @@ export default {
       fetchPoints();
     });
 
-    const formatDate = (date) => moment(date).format("DD MMM");
+    const formatDate = (date) => moment(date).format("LLLL");
     const getDescription = (obj) =>
       obj !== null ? obj.trigger.description : "--";
 

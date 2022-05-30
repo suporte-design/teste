@@ -14,7 +14,7 @@ export default {
   last_days: 'nos ultimos 30 dias',
   point_reward: 'Resgate de créditos',
   points: 'Créditos',
-  you_reward: 'Você resgatou um total de {value} dos seus créditos acumulados',
+  you_reward: 'Você resgatou um <strong>{ type }</strong> com {value} dos seus créditos acumulados.',
 
   no_points: "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
