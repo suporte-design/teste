@@ -6,6 +6,7 @@
     :startAmount="0"
     :endAmount="value"
     :duration="1"
+    :decimals="2"
     separator="."
     :autoinit="true"
   />

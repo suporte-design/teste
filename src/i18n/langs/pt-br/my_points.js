@@ -14,7 +14,7 @@ export default {
   last_days: 'nos ultimos 30 dias',
   point_reward: 'Resgate de créditos',
   points: 'Créditos',
-  you_reward: 'Você resgatou um total de {value} dos seus créditos acumulados',
+  you_reward: 'Você resgatou um <strong>{ type }</strong> com {value} dos seus créditos acumulados.',
 
   no_points: "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
@@ -76,7 +76,7 @@ export default {
     reward_opened_title: 'Última solicitação realizada',
     description: 'Escolha uma opção de resgate abaixo',
     items_search: 'Pesquise por um produto {type}',
-    select_u_option: 'Selecione sua opção para { type } no valor máximo de { value }',
+    select_u_option: 'Valor máximo para resgate: <strong>{ value }</strong>',
     reward_option: 'Resgatar { type }',
     reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em { type }, está certo de que deseja prosseguir com essa ação?'
   },

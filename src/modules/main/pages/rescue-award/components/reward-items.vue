@@ -12,16 +12,17 @@
 
     <q-dialog v-model="bar" full-width :maximized="true">
       <q-card>
-        <q-bar class="card-rescue-award-bar bg-dark text-white padding-title">
+        <q-bar class="bg-dark text-white padding-title">
           <q-icon name="redeem" />
-          <div class="text-bar">
-            {{
-              $t("my_points.award.select_u_option", {
+          <div
+            class="text-bar"
+            v-html="
+              $t('my_points.award.select_u_option', {
                 type: option.title,
                 value: toMoneyLabel(data.point.toFixed(2)),
               })
-            }}
-          </div>
+            "
+          ></div>
           <q-space />
           <q-btn flat icon="close" v-close-popup>
             <q-tooltip>Fechar</q-tooltip>
@@ -264,9 +265,19 @@ export default {
 .selectFilter {
   width: 98%;
 }
+.text-bar {
+  font-size: 13pt;
+}
+
 @media (max-width: 1024px) {
   .selectFilter {
     width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-bar {
+    font-size: 9pt;
   }
 }
 </style>
