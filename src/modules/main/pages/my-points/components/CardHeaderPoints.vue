@@ -9,7 +9,7 @@
           {{ $t("my_points.points_history") }}
         </h6>
         <points-counter
-          :value="total"
+          :value="total.currentPoints"
           class="text-weight-bold"
           color-class="colorClassWhite"
           style="font-size: 2em; font-weight: 600"
@@ -17,7 +17,7 @@
         <p class="q-mt-lg">
           {{ $t("my_points.you_accumulated") }}
           <points-counter
-            :value="total"
+            :value="total.currentPoints"
             style="font-size: 12px"
             color-class="colorClassWhite"
           />
@@ -36,7 +36,7 @@ export default {
   emits: ["goBack"],
   setup() {
     const { total } = useGetters({
-      total: "getTotalCounted",
+      total: "getTotalPoints",
     });
 
     return {

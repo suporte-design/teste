@@ -9,27 +9,27 @@ const
      * base url from admin api
      * @type {string}
      */
-    baseUrlAdmin    = urls.baseUrlAdmin,
+    baseUrlAdmin = urls.baseUrlAdmin,
     /**
      * base url from oms api
      * @type {string}
      */
-    baseUrlOMS      = urls.baseUrlOMS,
+    baseUrlOMS = urls.baseUrlOMS,
     /**
      * base url from cc api
      * @type {string}
      */
-    baseUrlCC       = urls.baseUrlCC,
+    baseUrlCC = urls.baseUrlCC,
     /**
      * base url from reward api
      * @type {string}
      */
-    baseUrlReward         = urls.baseUrlReward,
+    baseUrlReward = urls.baseUrlReward,
     /**
      * base url from default
      * @type {string}
      */
-    baseURL         = urls.baseURL
+    baseURL = urls.baseURL
 
 /**
  * create api resource
@@ -47,9 +47,9 @@ api.interceptors.response.use(function (response) {
     return response.data;
 }, function (error) {
 
-    if(error.response.status === 401){
+    if (error.response.status === 401) {
         store.dispatch('auth/signOutAction')
-            .then( () => window.location.reload() )
+            .then(() => window.location.reload())
     }
 
     // Any status codes that falls outside the range of 2xx cause this function to trigger
