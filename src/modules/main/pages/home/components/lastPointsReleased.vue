@@ -12,9 +12,9 @@
       <q-table
         id="table_last_points"
         :loading="in_request"
-        :rows="rows"
         :columns="columns"
         :bordered="false"
+        :rows="rows"
         flat
         row-key="name"
       >
@@ -38,28 +38,27 @@ const columns = [
   {
     name: "action",
     align: "center",
-    label: "Ação",
+    label: "AÇÃO",
     field: "action",
     sortable: true,
   },
   {
     name: "amount",
     required: true,
-    label: "Créditos",
+    label: "CRÉDITOS",
     field: (row) => row.amount,
     format: (val) => `${val}`,
     sortable: true,
   },
   {
     name: "created_at",
-    label: "Data do lançamento",
+    label: "DATA DO LANÇAMENTO",
     format: (val) => moment(val).format("DD/MM/YYYY"),
     field: (row) => row.created_at,
     sortable: true,
   },
 ];
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
-
 export default {
   components: { PageTitle },
   setup() {
