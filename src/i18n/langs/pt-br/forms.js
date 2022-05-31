@@ -43,7 +43,7 @@ export default {
         birthdate: "Data de Nascimento",
         office: "Cargo",
         parent_name: "Nome do Pai",
-        mother_name: "Nome da mÃ£e",
+        mother_name: "Nome da Mãe",
         uf_birth: "UF Nascimento",
         city_birth: "Cidade Nascimento",
         education: "Escolaridade",

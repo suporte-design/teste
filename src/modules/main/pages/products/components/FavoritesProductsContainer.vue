@@ -49,7 +49,7 @@ export default {
       in_request = ref(true),
       noTabChange = ref(false);
 
-    function fetch(payload = {}) {
+    const fetch = (payload = {}) => {
       in_request.value = true;
       fetchFavoriteProductsAction(payload).finally(() => {
         in_request.value = false;
@@ -57,7 +57,7 @@ export default {
           root.emit("noFavoriteProducts", null);
         }
       });
-    }
+    };
 
     function onSearchValueUpdated(value) {
       noTabChange.value = true;

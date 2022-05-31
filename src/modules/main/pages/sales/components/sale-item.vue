@@ -1,122 +1,144 @@
 <template>
   <div class="sale" :class="status_class">
-    <div class="sale-item no-wrap default-rounded default-shadow row justify-between">
+    <div
+      class="
+        sale-item
+        no-wrap
+        default-rounded default-shadow
+        row
+        justify-between
+      "
+    >
       <div class="sale-badge row justify-center flex-center">
         <div class="container">
-          <div class="q-mb-sm">{{ sale['external_order_id'] }}</div>
+          <div class="q-mb-sm">{{ sale["external_order_id"] }}</div>
           <q-separator color="white" :inset="true" />
-          <div class="q-mt-sm">
-            <small >{{ created_date }}</small>
-          </div>
+          <div class="q-mt-sm"></div>
         </div>
       </div>
-      <div class="sale-item-info q-ma-lg width-100 row flex-center justify-between">
+      <div
+        class="sale-item-info q-ma-lg width-100 row flex-center justify-between"
+      >
         <div class="order-details-item">
           <div class="text-weight-medium text-uppercase p-title">
-            <q-icon :name="icon" size="1.8em"/>
+            <q-icon :name="icon" size="1.8em" />
             {{ customer_name }}
           </div>
           <div class="p-status">{{ status }}</div>
         </div>
         <div class="order-details-item">
-          <div class="text-weight-medium text-grey-7">{{ toMoneyLabel(total) }}</div>
+          <div class="text-weight-medium text-grey-7">
+            {{ toMoneyLabel(total) }}
+          </div>
         </div>
       </div>
       <div class="control row">
         <button @click="show_products = !show_products" class="button-chevron">
           <i
-              class="fa"
-             :class="{'fa-chevron-down': !show_products, 'fa-chevron-up': show_products}">
+            class="fa"
+            :class="{
+              'fa-chevron-down': !show_products,
+              'fa-chevron-up': show_products,
+            }"
+          >
           </i>
         </button>
       </div>
     </div>
     <div v-if="show_products" class="details default-rounded">
       <div class="content">
-        <div class="d-badge text-grey-9 desktop-only">{{ products.length }} {{ $t('global.products') }}</div>
+        <div class="d-badge text-grey-9 desktop-only">
+          {{ products.length }} {{ $t("global.products") }}
+        </div>
         <products :products="products" />
-        <sale-item-details :shipping="shipping_value" :subtotal="subtotal" :total="total" />
+        <sale-item-details
+          :shipping="shipping_value"
+          :subtotal="subtotal"
+          :total="total"
+        />
       </div>
     </div>
   </div>
 </template>
 <script>
-  import {ref} from 'vue'
-  import products from "./products";
-  import saleItemDetails from "./sale-item-details";
-  import { get } from 'lodash'
-  import moment from 'moment'
-  import { toMoneyLabel } from '@/shared/helpers/numbersManipulation'
-  export default {
-    components:{
-      products,
-      saleItemDetails
+import { ref } from "vue";
+import products from "./products";
+import saleItemDetails from "./sale-item-details";
+import { get } from "lodash";
+import moment from "moment";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+export default {
+  components: {
+    products,
+    saleItemDetails,
+  },
+  props: {
+    sale: {
+      type: Object,
+      required: true,
     },
-    props: {
-      sale: {
-        type: Object,
-        required: true
-      }
-    },
-    setup(props){
+  },
+  setup(props) {
+    const customer_name =
+      get(props.sale, "customers.customer_p_f.name") ||
+      get(props.sale, "customers.customer_p_j.customer_p_j");
 
-      const customer_name = get(props.sale, 'customers.customer_p_f.name')
-          || get(props.sale, 'customers.customer_p_j.customer_p_j')
+    const show_products = ref(false);
 
-      const show_products = ref(false)
+    const created_date = moment(get(props.sale, "created_at")).format("LL");
 
-      const created_date = moment(get(props.sale,'created_at')).format('LL')
+    const total = parseFloat(get(props.sale, "due_value") || 0);
 
-      const total = parseFloat(get(props.sale, 'due_value') || 0)
+    const shipping_value = parseFloat(get(props.sale, "freight_value") || 0);
 
-      const shipping_value = parseFloat(get(props.sale, 'freight_value') || 0)
+    const status = get(props.sale, "order_status.description") || "unprocessed";
 
-      const status = get(props.sale, 'order_status.description') || 'unprocessed'
+    const status_class = get(props.sale, "order_status.mnemonico") || "unp";
 
-      const status_class = get(props.sale, 'order_status.mnemonico') || 'unp'
+    const subtotal = total - shipping_value;
 
-      const subtotal = total - shipping_value
+    const icon =
+      {
+        FAT: "paid",
+        CAN: "not_interested",
+      }[status_class] || "shopping_bag";
 
-      const icon = ({
-        FAT: 'paid', CAN: 'not_interested',
-      })[status_class] || 'whatshot'
-
-
-      return {
-        customer_name,
-        show_products,
-        status,
-        icon,
-        status_class,
-        created_date,
-        total,
-        shipping_value,
-        subtotal,
-        toMoneyLabel: toMoneyLabel,
-        products: get(props.sale,'order_delivery.itens') || []
-      }
-    }
-  }
+    return {
+      customer_name,
+      show_products,
+      status,
+      icon,
+      status_class,
+      created_date,
+      total,
+      shipping_value,
+      subtotal,
+      toMoneyLabel: toMoneyLabel,
+      products: get(props.sale, "order_delivery.itens") || [],
+    };
+  },
+};
 </script>
 <style scoped lang="scss">
-.sale{
-  &.AAP, &.CAN{
-    opacity: .6;
+.sale {
+  &.AAP,
+  &.CAN {
+    opacity: 0.6;
   }
-  &.CAN{
-    .p-title{
+  &.CAN {
+    .p-title {
       text-decoration: line-through;
     }
-    .p-status{
+    .p-status {
       color: var(--q-negative) !important;
     }
   }
-  .sale-item{
+  .sale-item {
     background-color: #eeeeee;
     .sale-badge {
       max-width: 180px;
       width: 100%;
-      background:#2f3235;
+      background: #2f3235;
       border-radius: 10px;
       font-weight: 400;
       min-width: 134px;
@@ -124,19 +146,19 @@
       color: aliceblue;
     }
   }
-  .sale-item-info{
-    .p-title{
-      color:#2f3235;
+  .sale-item-info {
+    .p-title {
+      color: #2f3235;
     }
-    .p-status{
+    .p-status {
       font-weight: 500;
       font-size: 13px;
       margin-top: 10px;
       color: #666666;
     }
   }
-  .control{
-    .button-chevron{
+  .control {
+    .button-chevron {
       background: transparent;
       border: none;
       cursor: pointer;
@@ -144,16 +166,16 @@
       padding: 0 25px;
     }
   }
-  .details{
+  .details {
     background: #eeeeee;
     padding: 20px;
     margin-top: -20px;
-    .content{
+    .content {
       margin-top: 3px;
       border-top: 1px solid #e4e4e4;
       margin-left: 140px;
       position: relative;
-      .d-badge{
+      .d-badge {
         position: absolute;
         left: -140px;
         top: 10px;
@@ -163,18 +185,18 @@
   }
 }
 .mobile {
-  .sale{
-    .sale-item{
+  .sale {
+    .sale-item {
       .sale-badge {
         font-size: 10px;
         min-width: 80px;
       }
     }
-    .order-details-item{
+    .order-details-item {
       font-size: 12px;
     }
-    .details{
-      .content{
+    .details {
+      .content {
         margin-left: 0;
       }
     }
