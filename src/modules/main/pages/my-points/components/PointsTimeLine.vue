@@ -33,7 +33,7 @@
             </p>
 
             <p class="date text-uppercase">
-              {{ formatDate(point.category) }}
+              {{ formatDate(point.created_at) }}
             </p>
           </div>
         </template>
@@ -56,9 +56,24 @@
             />
           </div>
         </div>
-        <p v-else class="text-weight-bold q-mt-lg text-green-5">
-          +{{ point.amount }} {{ $t("my_points.points") }}
-        </p>
+        <div v-else>
+          <p class="text-weight-bold q-mt-lg text-green-5">
+            +{{ point.amount }} {{ $t("my_points.points") }}
+          </p>
+          <p
+            class="text-weight-bold q-mt-lg text-green-5"
+            v-if="
+              point.company_trigger.trigger.show_external_key == 1 &&
+              point.event != null
+            "
+          >
+            {{
+              $t("my_points.points_message", {
+                external_key: point.event.external_key,
+              })
+            }}
+          </p>
+        </div>
       </q-timeline-entry>
     </template>
   </q-timeline>
