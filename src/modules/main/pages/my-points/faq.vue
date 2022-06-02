@@ -32,7 +32,7 @@
       <div class="row q-mb-md">
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual">
           <p>{{ $t("my_points.faq.text_2") }}</p>
-          <div class="points-info-field" style="margin: auto">
+          <div class="points-info-field"  :style="`margin: auto; background-color:${background}`">
             {{
               $t("my_points.faq.text_label_1", {
                 value: pri,
@@ -135,12 +135,14 @@ export default {
     PageTitle,
   },
   setup() {
-    let pri = ref("");
-    let sec = ref("");
-    let clusters = ref("");
-    let splitException = ref("");
-    let faqQuestions = ref(null);
-    let partner = ref(null);
+    const pri = ref(""),
+     sec = ref(""),
+     clusters = ref(""),
+     splitException = ref(""),
+     faqQuestions = ref(null),
+     partner = ref(null),
+     background = ref('#ff770e')
+
     const {
         fetchCommission,
         fetchSplitExceptions,
@@ -173,6 +175,7 @@ export default {
         clusters.value.forEach((element) => {
           if (element.id == cluster_id)
             pri.value = parseInt(element.percent_default);
+            background.value = element.color // define current cluster bg-color
         });
     };
 
@@ -198,6 +201,7 @@ export default {
       splitException,
       faqQuestions,
       partner,
+      background,
       getCurrentCluster,
     };
   },
