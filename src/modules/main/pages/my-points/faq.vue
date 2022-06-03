@@ -32,7 +32,10 @@
       <div class="row q-mb-md">
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual">
           <p>{{ $t("my_points.faq.text_2") }}</p>
-          <div class="points-info-field"  :style="`margin: auto; background-color:${background}`">
+          <div
+            class="points-info-field"
+            :style="`margin: auto; background-color:${background}`"
+          >
             {{
               $t("my_points.faq.text_label_1", {
                 value: pri,
@@ -44,7 +47,11 @@
           <p v-if="sec > 0">
             {{ $t("my_points.faq.text_3") }}
           </p>
-          <div class="points-info-field" style="margin: auto" v-if="sec > 0">
+          <div
+            class="points-info-field"
+            :style="`margin: auto; background-color:${background}`"
+            v-if="sec > 0"
+          >
             {{ $t("my_points.faq.text_label_2", { value: sec }) }}
           </div>
         </div>
@@ -80,6 +87,9 @@
           "
         />
       </div>
+      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+        {{ $t("my_points.faq.text_5") }}
+      </p>
     </div>
 
     <div
@@ -91,9 +101,6 @@
         icon="calendar"
         :title="$t('my_points.faq.title_4')"
       ></title-group>
-      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
-        {{ $t("my_points.faq.text_5") }}
-      </p>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
         {{ $t("my_points.faq.text_6") }}
       </p>
@@ -136,12 +143,12 @@ export default {
   },
   setup() {
     const pri = ref(""),
-     sec = ref(""),
-     clusters = ref(""),
-     splitException = ref(""),
-     faqQuestions = ref(null),
-     partner = ref(null),
-     background = ref('#ff770e')
+      sec = ref(""),
+      clusters = ref(""),
+      splitException = ref(""),
+      faqQuestions = ref(null),
+      partner = ref(null),
+      background = ref("#ff770e");
 
     const {
         fetchCommission,
@@ -168,16 +175,17 @@ export default {
         "getPartner",
         "getCluster",
         "getFaqQuestions",
-      ]);
-
-    const getCurrentCluster = (cluster_id) => {
-      if (clusters.value.length > 0 && cluster_id != null)
-        clusters.value.forEach((element) => {
-          if (element.id == cluster_id)
-            pri.value = parseInt(element.percent_default);
-            background.value = element.color // define current cluster bg-color
-        });
-    };
+      ]),
+      getCurrentCluster = async (cluster_id) => {
+        if (clusters.value.length > 0 && cluster_id != null) {
+          await clusters.value.forEach((el) => {
+            if (el.id == cluster_id) {
+              pri.value = parseInt(el.percent_default);
+              background.value = el.color;
+            }
+          });
+        }
+      };
 
     onMounted(async () => {
       await fetchCommission();
@@ -193,6 +201,7 @@ export default {
       splitException.value = getSplitExceptions.value;
       await getCurrentCluster(partner.value.cluster_id);
     });
+
     return {
       getCommission,
       pri,

@@ -107,11 +107,12 @@ export default {
     },
   },
   setup() {
-    let isExpanded = ref(false);
-    let cardPoints = ref(null);
-    let cardPointsBody = ref(null);
-    let cardPointsHeader = ref(null);
-    function expandsCard() {
+    let isExpanded = ref(false),
+      cardPoints = ref(null),
+      cardPointsBody = ref(null),
+      cardPointsHeader = ref(null);
+
+    const expandsCard = () => {
       isExpanded.value = !isExpanded.value;
       if (isExpanded.value === true) {
         cardPoints.value.$el.classList.remove("card-points-compacted");
@@ -132,7 +133,7 @@ export default {
         );
         cardPointsBody.value.$el.style.display = "none";
       }
-    }
+    };
 
     return {
       isExpanded,
