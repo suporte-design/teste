@@ -14,7 +14,7 @@ export default {
             passwordIncorrect: 'A senha não é valida',
             storeSlugInvalid: 'Desculpe, esse nome não pode ser usado',
             phoneIncorrect: 'Desculpe, esse numero não pode ser usado',
-            emailAlreadyExists: 'Desculpe, esse email jÃ¡ se encontra em nossa base',
+            emailAlreadyExists: 'Desculpe, esse email já se encontra em nossa base',
             cpfIncorrect: 'O CPF não é valido',
             cnpjIncorrect: 'O CNPJ não é valido',
             minAge: 'Desculpe mas a idade minima é de 18 anos',
