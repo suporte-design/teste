@@ -1,85 +1,96 @@
 export default {
   title: "Extrato de créditos",
   rescueCredits: "Créditos Resgatados",
-  title_how_get: "Como ganhar mais créditos",
+  title_how_get: "Como ganhar créditos",
 
   how_get: {
-    header: 'Ações para pontuar'
+    header: "Ações para pontuar",
   },
 
-  how_to_rescue: 'Resgatar meus créditos',
-  how_to_earn: 'Como ganhar mais créditos',
-  points_history: 'Historico de créditos',
-  you_accumulated: 'Você acumulou',
-  last_days: 'nos ultimos 30 dias',
-  point_reward: 'Resgate de créditos',
-  points: 'Créditos',
-  points_message: 'Ocorreu uma venda na plataforma. Nº do pedido: { external_key }',
-  you_reward: 'Você resgatou um <strong>{ type }</strong> com {value} dos seus créditos acumulados.',
+  how_to_rescue: "Resgatar meus créditos",
+  how_to_earn: "Como ganhar créditos",
+  points_history: "Historico de créditos",
+  you_accumulated: "Você acumulou",
+  last_days: "nos ultimos 30 dias",
+  point_reward: "Resgate de créditos",
+  points: "Créditos",
+  points_message:
+    "Ocorreu uma venda na plataforma. Nº do pedido: { external_key }",
+  you_reward:
+    "Você resgatou um <strong>{ type }</strong> com {value} dos seus créditos acumulados.",
 
-  no_points: "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
+  no_points:
+    "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
 
   my_points: {
-    title: "Resgatar meus Créditos"
+    title: "Resgatar meus Créditos",
   },
 
   reward_gift: {
     information: {
       amount: "Total de créditos: <strong>{ value }</strong>",
       text_1: "Já filtramos os vouchers até o limite do valor disponível;",
-      text_2: "Leia atentamente as regras de cada parceiro antes de confirmar a solicitação do voucher;",
-      text_3: "Reinicie a operação para solicitar um novo voucher caso o seu limite não seja totalmente usado;"
+      text_2:
+        "Leia atentamente as regras de cada parceiro antes de confirmar a solicitação do voucher;",
+      text_3:
+        "Reinicie a operação para solicitar um novo voucher caso o seu limite não seja totalmente usado;",
     },
-    alert_to_show: "Para realizar a solicação do Gift Card, leia antes as seções <strong>'INFORMAÇÕES ADICIONAIS'</strong> e <strong>'DETALHES DA DESCRIÇÃO'</strong>.",
-    final_confirmation: "Essa ação é irreversível tem certeza que deseja continuar com a solicitação?",
+    alert_to_show:
+      "Para realizar a solicação do Gift Card, leia antes as seções <strong>'INFORMAÇÕES ADICIONAIS'</strong> e <strong>'DETALHES DA DESCRIÇÃO'</strong>.",
+    final_confirmation:
+      "Essa ação é irreversível tem certeza que deseja continuar com a solicitação?",
     confirm_email: "Confirme seu e-mail cadastral.",
     confirm_check: "Eu li e concordo com as regras estipuladas pelo parceiro.",
     alerts: {
       alert_email: "Email não confere!",
-      alert_check: "Você precisa confirmar os termos."
+      alert_check: "Você precisa confirmar os termos.",
     },
     expansion_item_title: "INFORMAÇÕES ADICIONAIS",
     expansion_item_title2: "DETALHES DA DESCRIÇÃO",
-    gift_value: "Gift Card de { value }"
-
+    gift_value: "Gift Card de { value }",
   },
 
   faq: {
     page_title: "Como eu ganho meus créditos?",
     title_1: "Ganhe vendendo nossos produtos!",
-    text_1: "É só vender através dos seus links para juntar créditos e usar como quiser!",
+    text_1:
+      "É só vender através dos seus links para juntar créditos e usar como quiser!",
     title_2: "Percentual na venda.",
     text_label_1: "Seu percentual é de { value }%",
     text_label_2: "Seu percentual de indicação é de { value }%",
-    text_2: "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher.",
-    text_3: "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
+    text_2:
+      "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher.",
+    text_3:
+      "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
     title_3: "Confira os benefícios de cada nível.",
-    text_4: "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível.",
-    text_5: "(*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações.",
+    text_4:
+      "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível.",
+    text_5:
+      "(*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações.",
     title_4: "Ganhe mais créditos com ações exclusivas da plataforma",
     text_6: "Preparamos outras ações para você receber ainda mais créditos.",
-
   },
 
   award: {
     cannotRescue: "Você não possui créditos o suficiente",
     cannotRescueLabel: "Continue tentando",
-    title: 'Resgate de créditos',
-    conversion_widget: '{conversion} créditos = R$ ',
-    widget_total_title: 'Total de créditos',
-    widget_conversion_title: 'Fator de conversão',
-    widget_bonus_title: 'Bonificação',
-    voucher_title: 'Voucher',
-    gift_card_title: 'Giftcard',
-    min_rescue_value: 'Valor mínimo para retirar:',
-    money_title: 'Dinheiro',
-    reward_opened_title: 'Última solicitação realizada',
-    description: 'Escolha uma opção de resgate abaixo',
-    items_search: 'Pesquise por um produto {type}',
-    select_u_option: 'Valor máximo para resgate: <strong>{ value }</strong>',
-    reward_option: 'Resgatar { type }',
-    reward_alert_modal_text: 'Vocẽ está prestes a realizar um resgate em { type }, está certo de que deseja prosseguir com essa ação?'
+    title: "Resgate de créditos",
+    conversion_widget: "{conversion} créditos = R$ ",
+    widget_total_title: "Total de créditos",
+    widget_conversion_title: "Fator de conversão",
+    widget_bonus_title: "Bonificação",
+    voucher_title: "Voucher",
+    gift_card_title: "Giftcard",
+    min_rescue_value: "Valor mínimo para retirar:",
+    money_title: "Dinheiro",
+    reward_opened_title: "Última solicitação realizada",
+    description: "Escolha uma opção de resgate abaixo",
+    items_search: "Pesquise por um produto {type}",
+    select_u_option: "Valor máximo para resgate: <strong>{ value }</strong>",
+    reward_option: "Resgatar { type }",
+    reward_alert_modal_text:
+      "Vocẽ está prestes a realizar um resgate em { type }, está certo de que deseja prosseguir com essa ação?",
   },
 
   awards: {
@@ -96,7 +107,7 @@ export default {
       prev_payment_date: "Data prevista de pagamento: { date }",
       payment_date: "Data de pagamento: { date }",
       free_date: "Liberado em: { date }",
-      send_email: "Email de envio: { email }"
+      send_email: "Email de envio: { email }",
     },
   },
-}
+};
