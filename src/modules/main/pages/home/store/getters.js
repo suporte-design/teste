@@ -156,7 +156,7 @@ export const rewardWidgets = (state) => {
             icon: 'total.png',
             value: state.reward_points_balance || 0,
             type: 'number',
-            link: 'my-points/extracts',
+            link: 'my-points/award',
             tooltip_message: 'dashboard.tooltip_message.reward_points_balance',
         },
     ]

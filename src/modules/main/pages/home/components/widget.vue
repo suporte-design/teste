@@ -1,4 +1,4 @@
-<template >
+<template>
   <div class="dash-widget full-height full-width">
     <div class="width-fit-content-flex" v-if="skeleton">
       <div class="widget-header row">
@@ -87,7 +87,8 @@
               :startAmount="0"
               :endAmount="value"
               :duration="1"
-              separator=","
+              separator="."
+              decimalSeparator=","
               :decimals="2"
               :autoinit="true"
             />

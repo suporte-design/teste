@@ -46,9 +46,10 @@ export default [
         component: () => import("./pages/my-points/faq"),
         meta: {
           sort: 0,
-          label: "Como ganhar meus créditos",
+          label: "Como ganhar créditos",
           icon: "timeline",
           visible: true,
+          isNew: true
         },
       },
       {
@@ -65,6 +66,8 @@ export default [
           visible: true,
           label: "menu.my_points",
           icon: "payments",
+          isNew: true
+
         },
       },
       {
@@ -76,6 +79,8 @@ export default [
           visible: true,
           label: "menu.my_points_recueds",
           icon: "military_tech",
+          isNew: true
+
         },
       },
       {
@@ -98,6 +103,7 @@ export default [
           visible: true,
           label: "menu.commission",
           icon: "paid",
+          isNew:true
         },
       },
       {

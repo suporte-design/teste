@@ -18,9 +18,9 @@ export default {
     no_voucher_number: 'Sem cupom',
     more_info: '(Ver detalhes)',
     tooltip_message: {
-        reward_points_received: 'Total de créditos recebidos na plataforma',
-        reward_points_rescue: 'Total de créditos já resgatados na plataforma',
-        reward_points_balance: 'Total de créditos ainda disponíveis para saque',
+        reward_points_received: 'Histórico de créditos recebidos',
+        reward_points_rescue: 'Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)',
+        reward_points_balance: 'Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma',
         reward_points_expired: 'Créditos que vão expirar nos próximos meses.',
     },
     reward_points_received: 'Créditos Recebidos',
