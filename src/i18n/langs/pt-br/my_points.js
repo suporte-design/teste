@@ -94,7 +94,7 @@ export default {
   },
 
   awards: {
-    title: "Meus Prêmios Resgatados",
+    title: "Meus Resgates",
     help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
     show_voucher_code: "Visualizar código: ",
     bonification_award: "Fique atento á data prevista de pagamento.",
