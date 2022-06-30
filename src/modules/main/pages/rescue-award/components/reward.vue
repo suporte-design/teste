@@ -16,12 +16,8 @@
       />
     </div>
     <p
-      class="
-        text-negative text-center
-        bg-grey-11
-        default-rounded
-        text-weight-light text-subtitle-small
-      "
+      v-if="canRescueValue() === false"
+      class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
     >
       {{ $t("my_points.award.min_rescue_value") }}
       <span>{{ toMoneyLabel(min_value) }}</span>
