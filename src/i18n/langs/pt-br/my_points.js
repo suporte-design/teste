@@ -85,7 +85,7 @@ export default {
     min_rescue_value: "Valor mínimo para retirar:",
     doc_pend_rescue_value: "Há documentos pendentes!",
     doc_pend_rescue_btn: "Visualizar",
-    doc_pend_rescue_access: "Ir para informações pessoais",
+    doc_pend_rescue_access: "Ir para Meus Dados",
     doc_pend_rescue_alert: "Clique para visualizar",
     doc_pend_rescue_title: "Documentos pendentes",
     doc_pend_rescue_message:

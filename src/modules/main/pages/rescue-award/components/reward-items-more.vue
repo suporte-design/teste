@@ -24,7 +24,7 @@
           </div>
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip>Fechar</q-tooltip>
+            <q-tooltip> {{ $t("global.close") }}</q-tooltip>
           </q-btn>
         </q-bar>
         <q-card-section class="q-pt-none">
@@ -104,14 +104,13 @@ export default {
     };
 
     const onPageValueUpdated = ({ page }) => {
-      current_page.value = page;
-      fetch();
-    };
-
-    const onItemSelected = (item) => {
-      bar.value = false;
-      root.emit("selected", item);
-    };
+        current_page.value = page;
+        fetch();
+      },
+      onItemSelected = (item) => {
+        bar.value = false;
+        root.emit("selected", item);
+      };
 
     return {
       bar,

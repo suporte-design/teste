@@ -198,7 +198,16 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
  * @returns
  */
 export const getVisitorsData = ({ visitors_data }) => {
-  const getPercent = (v1, v2) => 100 - (v2 * v1) / 100;
+  const getPercent = (v1, v2) => {
+    if (v1 < v2 && v1 != 0) {
+      return 100 - (v1 * 100) / v2;
+    } else if (v1 > v2 && v2 != 0) {
+      return (v1 * 100) / v2;
+    } else {
+      return 0;
+    }
+  };
+
   if (visitors_data) {
     let newValue = visitors_data.value;
     let OldValue = visitors_data.range.past.data[0].quantity;
