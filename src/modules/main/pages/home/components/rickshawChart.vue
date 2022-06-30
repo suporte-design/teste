@@ -3,70 +3,74 @@
   <div class="rickshaw-chart" ref="rickshawRef"></div>
 </template>
 <script>
-import {onMounted, ref} from "vue";
-import {Graph} from "rickshaw";
-import { uniqueId } from 'lodash'
+import { onMounted, ref } from "vue";
+import { Graph } from "rickshaw";
+import { uniqueId } from "lodash";
 export default {
-  props:{
+  props: {
     color: {
       type: String,
-      default: '#1dcbff'
+      default: "#1dcbff",
     },
     series: {
       type: Array,
-      required: true
-    }
+      required: true,
+    },
   },
-  setup(props){
-    const rickshawRef = ref(null)
-    const graph = ref(null)
-    const name_gradient = uniqueId('areaGradient')
+  setup(props) {
+    const rickshawRef = ref(null);
+    const graph = ref(null);
+    const name_gradient = uniqueId("areaGradient");
 
-    onMounted( async () => {
+    onMounted(async () => {
       graph.value = new Graph({
         element: rickshawRef.value,
         stack: true,
-        width: 80,
+        width: 100,
         height: 20,
-        renderer: 'multi',
+        renderer: "multi",
         interpolation: "linear",
         series: [
           {
-            renderer: 'line',
+            renderer: "line",
             interpolation: "basis",
-            strokeWidth: '2',
+            strokeWidth: "2",
             data: props.series,
-            color: props.color
+            color: props.color,
           },
           {
             width: 40,
             height: 20,
-            renderer: 'area',
+            renderer: "area",
             stroke: !0,
             data: props.series,
-            color: 'url(#'+name_gradient+')',
-          }
-        ]
-      })
+            color: "url(#" + name_gradient + ")",
+          },
+        ],
+      });
 
-      await graph.value.render()
+      await graph.value.render();
 
-      let s = rickshawRef.value.querySelector('svg g:last-child')
+      let s = rickshawRef.value.querySelector("svg g:last-child");
 
-      s.insertAdjacentHTML('beforeend',
-          '<defs>\n' +
-          '   <linearGradient id="'+name_gradient+'" x1="0%" y1="0%" x2="0%" y2="100%">\n' +
+      s.insertAdjacentHTML(
+        "beforeend",
+        "<defs>\n" +
+          '   <linearGradient id="' +
+          name_gradient +
+          '" x1="0%" y1="0%" x2="0%" y2="100%">\n' +
           `      <stop offset="0%" stop-color="${props.color}" stop-opacity="1"></stop>\n` +
           '      <stop offset="100%" stop-color="white" stop-opacity="1"></stop>\n' +
-          '   </linearGradient>\n' +
-          '</defs>\n')
-    })
+          "   </linearGradient>\n" +
+          "</defs>\n"
+      );
+    });
 
     return {
-      rickshawRef
-    }
-  }
-}
+      rickshawRef,
+    };
+  },
+};
 </script>
 <style lang="scss">
 .widget-footer {

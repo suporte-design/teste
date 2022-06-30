@@ -1,45 +1,52 @@
 <template>
-  <div v-if="checklists.length" class="width-fit-content-flex default-rounded bg-white">
-    <div class="title text-ds-grey q-pa-sm">{{ $t('global.checklists.actions_to_spread') }}</div>
+  <div
+    v-if="checklists.length"
+    class="width-fit-content-flex full-height bg-white"
+  >
+    <div class="title text-ds-grey q-pa-lg">
+      {{ $t("global.checklists.actions_to_spread") }}
+    </div>
     <div class="q-ma-md lists">
-      <checklist v-for="checklist in checklists"  :checklist="checklist" :key="checklist.id" />
+      <checklist
+        v-for="checklist in checklists"
+        :checklist="checklist"
+        :key="checklist.id"
+      />
     </div>
   </div>
 </template>
 <script>
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Checklist from "./checklist";
-const { useGetters } = createNamespacedHelpers('components')
+const { useGetters } = createNamespacedHelpers("components");
 
 export default {
-  components: {Checklist},
-  setup(){
-
+  components: { Checklist },
+  setup() {
     const { checklists } = useGetters({
-      checklists: 'getChecklists'
-    })
+      checklists: "getChecklists",
+    });
 
     return {
-      checklists
-    }
-  }
-}
+      checklists,
+    };
+  },
+};
 </script>
 
 <style scoped lang="scss">
-.desktop{
-  .lists{
+.desktop {
+  .lists {
     padding: 10px;
     margin: 20px;
-    border-radius: 4px;
   }
 }
-.title{
+.title {
   text-transform: uppercase;
   font-size: 15px;
 }
-.lists{
-  >div{
+.lists {
+  > div {
     margin: 0 auto;
   }
   max-height: 200px;

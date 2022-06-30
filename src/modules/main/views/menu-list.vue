@@ -23,7 +23,7 @@
         </div>
         <div v-if="route.meta.isNew">
           <q-btn dense round flat :icon="route.meta.icon">
-            <q-badge floating color="red" rounded />
+            <q-badge floating color="blue" rounded />
           </q-btn>
         </div>
       </q-item-section>

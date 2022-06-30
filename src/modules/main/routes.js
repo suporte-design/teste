@@ -49,7 +49,7 @@ export default [
           label: "Como ganhar créditos",
           icon: "timeline",
           visible: true,
-          isNew: true
+          isNew: true,
         },
       },
       {
@@ -66,8 +66,7 @@ export default [
           visible: true,
           label: "menu.my_points",
           icon: "payments",
-          isNew: true
-
+          isNew: true,
         },
       },
       {
@@ -79,8 +78,7 @@ export default [
           visible: true,
           label: "menu.my_points_recueds",
           icon: "military_tech",
-          isNew: true
-
+          isNew: true,
         },
       },
       {
@@ -103,7 +101,6 @@ export default [
           visible: true,
           label: "menu.commission",
           icon: "paid",
-          isNew:true
         },
       },
       {

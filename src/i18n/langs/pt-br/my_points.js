@@ -83,6 +83,14 @@ export default {
     voucher_title: "Voucher",
     gift_card_title: "Giftcard",
     min_rescue_value: "Valor mínimo para retirar:",
+    doc_pend_rescue_value: "Há documentos pendentes!",
+    doc_pend_rescue_btn: "Visualizar",
+    doc_pend_rescue_access: "Ir para Meus Dados",
+    doc_pend_rescue_alert: "Clique para visualizar",
+    doc_pend_rescue_title: "Documentos pendentes",
+    doc_pend_rescue_message:
+      "Não é possível prosseguir com o resgate, pois há pendências de documentos. Corrija os itens a seguir e tente outra vez.",
+
     money_title: "Dinheiro",
     reward_opened_title: "Última solicitação realizada",
     description: "Escolha uma opção de resgate abaixo",
