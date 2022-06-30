@@ -6,7 +6,7 @@
       </q-card-section>
 
       <q-card-section class="q-pt-none q-mb-lg column items-center">
-        <p>Giftcard será enviado para seu e-mail de cadastro</p>
+        <p>{{$t('my_points.reward_item_more.warning_invited_gift')}}</p>
         <p>
           <strong>{{ emailHidden }}</strong>
         </p>
@@ -20,30 +20,27 @@
         />
         <div v-show="emailWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
-            <div role="alert">Email não confere!</div>
+            <div role="alert">{{$t('my_points.reward_item_more.warning_invalid_email')}}</div>
           </div>
         </div>
       </q-card-section>
       <ul class="q-mb-lg">
-        <li>Você não conseguirá desfazer essa ação, após clicar no Enviar</li>
+        <li>{{$t('my_points.reward_item_more.warning_action')}}</li>
         <li>
-          O vale presente será enviado para o email cadastral.<br />
+          {{$t('my_points.reward_item_more.warning_gift_send')}}<br />
           <strong
-            >Qualquer um com acesso ao seu e-mail, poderá usar o seu
-            voucher</strong
-          >.
+            > {{$t('my_points.reward_item_more.warning_voucher_acess')}}</strong
+          >
         </li>
         <li>
-          Garanta que o email está correto e somente você tem acesso à sua caixa
-          postal
+          {{$t('my_points.reward_item_more.warning_security_email_postal')}}
         </li>
         <li>
-          Mantenha o código do seu vale presente privado, não compartilhe com
-          terceiros
+          {{$t('my_points.reward_item_more.warning_security_gift')}}
         </li>
       </ul>
       <q-card-section class="q-pt-none column items-center q-mb-lg q-mt-lg">
-        <p>Digite " Aceito "</p>
+        <p>{{$t('my_points.reward_item_more.type_agree')}}</p>
         <q-input
           filled
           label="'Aceito'"
@@ -55,7 +52,7 @@
         <div v-show="confirmWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
             <div role="alert">
-              O termo 'Aceito' não está digitado corretamente!
+              {{$t('my_points.reward_item_more.warning_agree_incorrect')}}
             </div>
           </div>
         </div>
@@ -70,10 +67,10 @@
     <p class="title">{{ item.title }}</p>
     <q-img :src="item.image" />
     <p class="price text-subtitle1">
-      <span>Valor:</span><span> {{ toMoneyLabel(option.value) }}</span>
+      <span>{{$t('my_points.reward_item_more.value_name')}}</span><span> {{ toMoneyLabel(option.value) }}</span>
     </p>
     <p class="tax text-subtitle1" v-if="false">
-      <span>Taxa:</span> <span>R$ 30,00</span>
+      <span>{{$t('my_points.reward_item_more.fee')}}</span> <span>{{$t('my_points.reward_item_more.value')}}</span>
     </p>
     <q-btn @click="openModal" color="white" label="Selecione" flat />
   </div>
