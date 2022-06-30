@@ -198,24 +198,24 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
  * @returns
  */
 export const getVisitorsData = ({ visitors_data }) => {
-  const getPercent = (v1, v2) => {
-    return (v2 * 100) / v1;
-  };
-
+  const getPercent = (v1, v2) => 100 - (v2 * v1) / 100;
   if (visitors_data) {
+    let newValue = visitors_data.value;
+    let OldValue = visitors_data.range.past.data[0].quantity;
     return {
-      value: visitors_data.value,
-      percent: getPercent(
-        visitors_data.range.past.data[0].quantity,
-        visitors_data.value
-      ),
+      value: newValue,
+      percent: getPercent(newValue, OldValue),
       series: visitors_data.series[0].quantity,
+      up_down_value: newValue >= OldValue ? true : false,
+      up_down_color: newValue >= OldValue ? "#008000" : "#ff0000",
     };
   }
   return {
     value: 0,
     percent: 0,
     series: [],
+    up_down_value: true,
+    up_down_color: "#8ebce4",
   };
 };
 

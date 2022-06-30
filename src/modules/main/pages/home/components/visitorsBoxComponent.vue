@@ -35,7 +35,23 @@
             separator="."
             :autoinit="true"
           />
-          <div><q-icon name="expand_less" /> ( {{ visitors.percent }}% )</div>
+          <div>
+            <q-icon
+              :name="
+                visitors.up_down_value == true ? 'expand_less' : 'expand_more'
+              "
+              :color="visitors.up_down_value == true ? 'green' : 'red'"
+            />
+
+            <span
+              style="color: green;"
+              :class="
+                visitors.up_down_value == true ? 'text-green' : 'text-red'
+              "
+            >
+              ({{ parseFloat(visitors.percent).toFixed(2) }}% )</span
+            >
+          </div>
         </q-card-section>
       </q-card-section>
 
@@ -139,11 +155,10 @@ export default {
             },
           },
           spline: {
-            color: "#8ebce4",
+            color: visitors.value.up_down_color,
             dataLabels: {
               enabled: true,
               formatter: function() {
-                /*return `R$ ${this.y.toFixed(2)}`*/
                 return this.y > 0 ? parseInt(this.y) : "";
               },
             },
