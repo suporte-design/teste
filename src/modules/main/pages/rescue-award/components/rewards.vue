@@ -34,6 +34,7 @@
         :receiver="option.incentive_string"
         :type="option.type"
         :descriptions="option.details"
+        :doc_pend="option.doc_pend"
       />
     </div>
   </div>

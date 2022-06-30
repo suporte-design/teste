@@ -45,7 +45,7 @@
             style="height: 65vh"
           >
             <div class="row q-col-gutter-xs" v-if="resource.data">
-              <reward-item
+              <reward-item-more
                 v-for="item in resource.data"
                 :item="item"
                 :key="`option-${item.id}`"
@@ -69,10 +69,10 @@
 </template>
 <script>
 import { ref } from "vue";
-import RewardItem from "./reward-item2";
+import RewardItemMore from "./reward-item-more";
 import Pagination from "../../../components/pagination";
 export default {
-  components: { Pagination, RewardItem },
+  components: { Pagination, RewardItemMore },
   props: {
     disabled: {
       required: true,
@@ -83,6 +83,10 @@ export default {
       type: Boolean,
     },
     option: {
+      type: Object,
+      required: true,
+    },
+    doc_pend: {
       type: Object,
       required: true,
     },
