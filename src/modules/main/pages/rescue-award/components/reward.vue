@@ -19,7 +19,7 @@
       {{ $t("my_points.award.doc_pend_rescue_value") }}
       <q-icon
         name="warning"
-        style="font-size: 20pt; cursor: pointer;"
+        style="font-size: 20pt; cursor: pointer"
         tooltip="Clique"
         @click="showDocPendModal()"
       >
@@ -41,7 +41,7 @@
         class="q-mt-sm"
         :option="option"
         :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :data="{
           point: point,
           option: option,
@@ -53,14 +53,14 @@
         v-if="option.hasChildren && title !== 'Gift Card'"
         :option="option"
         :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         @selected="select"
       />
       <reward-confirmation-modal
         v-if="!option.hasChildren && title !== 'Gift Card'"
         :option="option"
         :recuse_in_request="in_request_modal"
-        :disabled="canRescueValue() === false || doc_pend.unfilled"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
         :data="{ amount: amount, min_value: min_value, point: point }"
       />
