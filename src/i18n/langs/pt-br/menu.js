@@ -11,7 +11,7 @@ export default {
     notifications: "Minhas notificações",
     my_points_recueds: "Meus Resgates",
     account: {
-        index: 'Conta',
+        index: 'Meus Dados',
         children: {
             address: "Endereço",
             'bank-account': "Conta Bancaria",

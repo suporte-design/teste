@@ -3,7 +3,7 @@
     <q-card style="width: 450px">
       <div class="q-pa-md">
         <q-card-section class="row items-center q-pb-lg">
-          <div class="text-uppercase text-grey-8">
+          <div class="text-uppercase text-grey-8 q-mt-sm" style="font-size:15pt" >
             {{ $t("my_points.award.doc_pend_rescue_title") }}
           </div>
           <q-space />

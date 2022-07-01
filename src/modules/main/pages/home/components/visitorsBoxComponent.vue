@@ -1,16 +1,16 @@
 <template>
   <div class="card-voucher full-height q-pa-md bg-white text-ds-grey">
     <div class="row">
-      <div class="col-12 col-md-5">
+      <div class="col-12 col-md-7">
         <page-title
           :floating="false"
           :title-class="{ 'title-small': true }"
-          :tooltip="'Teste'"
+          :tooltip="'Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.'"
           :title="$t('dashboard.visitors')"
           class="q-mb-md"
         />
       </div>
-      <div class="col-12 col-md-7">
+      <div class="col-12 col-md-5">
         <q-select
           :options="options"
           dense
@@ -25,7 +25,7 @@
     <q-card class="q-mt-md" flat>
       <q-card-section horizontal>
         <img src="/dash-icons/visitors-icon.png" class="image q-ml-md" />
-        <q-card-section class=" counter">
+        <q-card-section class="counter">
           <vue3-autocounter
             class="text-counter-size text-grey-8"
             ref="counter"
@@ -44,7 +44,7 @@
             />
 
             <span
-              style="color: green;"
+              style="color: green"
               :class="
                 visitors.up_down_value == true ? 'text-green' : 'text-red'
               "
@@ -66,6 +66,12 @@
         @destroy="onDestroy"
       />
     </q-card>
+    <div class="text-grey-7" style="font-size: 8pt">
+      <p>
+        Visitantes recebidos na sua área de loja. Gráfico compara com o período
+        anterior das visitas na sua loja.
+      </p>
+    </div>
   </div>
 </template>
 
@@ -103,7 +109,11 @@ export default {
           label: t("sales.today"),
           value: 0,
         },
-        ...[7, 15, 30, 60].map((n) => ({
+        {
+          label:t("sales.yesterday"),
+          value:1
+        },
+        ...[7, 30, 90, 180].map((n) => ({
           label: t("sales.lasted_n_days", { n }),
           value: n,
         })),
@@ -158,7 +168,7 @@ export default {
             color: visitors.value.up_down_color,
             dataLabels: {
               enabled: true,
-              formatter: function() {
+              formatter: function () {
                 return this.y > 0 ? parseInt(this.y) : "";
               },
             },
