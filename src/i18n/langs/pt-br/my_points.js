@@ -83,11 +83,11 @@ export default {
     voucher_title: "Voucher",
     gift_card_title: "Giftcard",
     min_rescue_value: "Valor mínimo para retirar:",
-    doc_pend_rescue_value: "Há documentos pendentes!",
+    doc_pend_rescue_value: "Seu cadastro está incompleto!",
     doc_pend_rescue_btn: "Visualizar",
     doc_pend_rescue_access: "Ir para Meus Dados",
     doc_pend_rescue_alert: "Clique para visualizar",
-    doc_pend_rescue_title: "Documentos pendentes",
+    doc_pend_rescue_title: "Cadastro incompleto",
     doc_pend_rescue_message:
       "Não é possível prosseguir com o resgate, pois há pendências de documentos. Corrija os itens a seguir e tente outra vez.",
 
@@ -118,4 +118,23 @@ export default {
       send_email: "Email de envio: { email }",
     },
   },
+
+  reward_item_more:{
+    warning_invited_gift:"Giftcard será enviado para seu e-mail de cadastro",
+    warning_invalid_email:"Email não confere!",
+    warning_action:"Você não conseguirá desfazer essa ação, após clicar no Enviar",
+    warning_gift_send:"O vale presente será enviado para o email cadastral.",
+    warning_voucher_acess:"Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher.",
+    warning_security_email_postal:"Garanta que o email está correto e somente você tem acesso à sua caixa postal",
+    warning_security_gift:"Mantenha o código do seu vale presente privado, não compartilhe com terceiros",
+    type_agree:"Digite 'Aceito'",
+    warning_agree_incorrect:"O termo 'Aceito' não está digitado corretamente!",
+    value_name:"valor:",
+    value:"R$ 30,00", 
+    fee:"Taxa:",
+
+
+    
+
+  }
 };

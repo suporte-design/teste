@@ -25,14 +25,14 @@
                 <q-icon size="1.5em" name="account_circle" />
               </q-item-section>
               <q-item-section>
-                <span class="text-weight-light relative-position"
-                  >Minha Conta</span
-                >
+                <span class="text-weight-light relative-position">{{
+                  $t("dashboard.card_user.my_account")
+                }}</span>
               </q-item-section>
               <q-item-section side>
-                <q-item-label class="bg-grey-2 q-pa-sm" caption
-                  >ID: {{ user.parceiro }}</q-item-label
-                >
+                <q-item-label class="bg-grey-2 q-pa-sm" caption>{{
+                  $t("dashboard.card_user.id", { id: user.parceiro })
+                }}</q-item-label>
               </q-item-section>
             </q-item>
             <q-item clickable v-close-popup :to="{ name: 'my-points.how-get' }">
@@ -40,9 +40,9 @@
                 <q-icon size="1.5em" name="monetization_on" />
               </q-item-section>
               <q-item-section>
-                <span class="text-weight-light relative-position"
-                  >Como ganhar mais créditos</span
-                >
+                <span class="text-weight-light relative-position">{{
+                  $t("dashboard.card_user.how_to_earn")
+                }}</span>
               </q-item-section>
             </q-item>
             <!--<q-item clickable v-close-popup>
@@ -72,7 +72,9 @@
                 <q-icon size="1.5em" name="logout" />
               </q-item-section>
               <q-item-section
-                ><span class="text-weight-light">Sair</span></q-item-section
+                ><span class="text-weight-light">{{
+                  $t("dashboard.card_user.exit")
+                }}</span></q-item-section
               >
             </q-item>
           </q-list>
