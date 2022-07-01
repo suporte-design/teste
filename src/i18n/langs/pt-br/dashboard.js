@@ -1,4 +1,11 @@
 export default {
+  card_user: {
+    my_account: "Meus dados",
+    id: "ID: {id}",
+    how_to_earn: "Como ganhar mais créditos",
+    exit: "sair",
+  },
+
   title: "Dashboard",
   visitors: "Visitantes",
   voucher_title: "Voucher",
@@ -15,6 +22,10 @@ export default {
   campaigns_wpp: "Companhas no whatsapp",
   campaigns_insta: "Companhas no Instagram",
   how_to_share: "Como divulgar",
+  tooltip_text:
+    "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
+  explaining_text:
+    "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
 
   no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
   no_voucher_number: "Sem cupom",

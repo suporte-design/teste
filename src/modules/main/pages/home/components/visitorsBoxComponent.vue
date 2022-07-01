@@ -5,7 +5,7 @@
         <page-title
           :floating="false"
           :title-class="{ 'title-small': true }"
-          :tooltip="'Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.'"
+          :tooltip="$t('dashboard.tooltip_text')"
           :title="$t('dashboard.visitors')"
           class="q-mb-md"
         />
@@ -67,10 +67,7 @@
       />
     </q-card>
     <div class="text-grey-7" style="font-size: 8pt">
-      <p>
-        Visitantes recebidos na sua área de loja. Gráfico compara com o período
-        anterior das visitas na sua loja.
-      </p>
+      {{ $t("dashboard.explaining_text") }}
     </div>
   </div>
 </template>
@@ -110,8 +107,8 @@ export default {
           value: 0,
         },
         {
-          label:t("sales.yesterday"),
-          value:1
+          label: t("sales.yesterday"),
+          value: 1,
         },
         ...[7, 30, 90, 180].map((n) => ({
           label: t("sales.lasted_n_days", { n }),
