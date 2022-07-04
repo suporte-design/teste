@@ -1,5 +1,5 @@
 <template>
-  <q-card class="course-card justify-between">
+  <q-card class="course-card justify-between full-height">
     <div class="row">
       <div class="col-12 col-lg-5 image-content">
         <img :src="img" class="course-card-image" alt="" />
@@ -10,12 +10,12 @@
             <span>{{ title }}</span>
           </div>
 
-          <span style="font-size: 14pt" class="text-weight-bolder text-grey-8"
-            >Valor: {{ value }}</span
+          <span style="font-size: 14pt" class="text-weight-bolder text-grey-8">
+            {{ $t("my_points.awards.card_value", { value: value }) }}</span
           >
         </q-card-section>
         <div
-          v-if="parseFloat(data.amount) < parseFloat(item.preco)"
+          v-if="parseFloat(data.amount) < parseFloat(item.preco_de)"
           class="row justify-center"
           style="width: 100%"
         >
