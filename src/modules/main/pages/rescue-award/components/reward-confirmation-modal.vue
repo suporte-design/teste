@@ -18,7 +18,7 @@
           </div>
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip>Fechar</q-tooltip>
+            <q-tooltip>{{ $t("global.close") }}</q-tooltip>
           </q-btn>
         </q-bar>
 
@@ -54,22 +54,22 @@
               </p>
             </div>
           </div>
-          <div align="center">
+          <div align="right">
             <q-btn
-              unelevated
-              color="dark"
-              label="Cancelar"
-              class="q-ma-sm default-rounded text-weight-regular"
-              v-close-popup
-            />
-
-            <q-btn
-              class="q-ma-lg default-rounded text-weight-regular"
+              class="default-rounded text-weight-regular"
               @click="select(null)"
               unelevated
               color="dark"
               :loading="in_request"
-              label="Resgatar"
+              :label="$t('my_points.award_rescue')"
+            />
+            <q-btn
+              unelevated
+              flat
+              color="blue"
+              :label="$t('global.cancel')"
+              class="default-rounded text-weight-regular"
+              v-close-popup
             />
           </div>
         </q-card-section>
@@ -104,41 +104,37 @@ export default {
   },
 
   setup(props) {
-    const router = useRouter();
-    const { rescueReward } = useActions(["rescueReward"]);
-
-    const canRescueValue = () => {
-      return props.data.amount >= props.data.min_value;
-    };
-
-    const select = (item = null) => {
-      item;
-      if (canRescueValue()) {
-        let data = {
-          amount: props.data.point,
-          reward_option_id: props.option.reward_option_id,
-          external_id: null,
-          quantity: 1,
-        };
-
-        rescueReward(data)
-          .then(() => {
-            notifySuccess();
-            router.push({
-              name: "my-points",
-            });
-          })
-          .catch(() => notifyError());
-      }
-    };
-
-    let modalView = ref(false);
+    const router = useRouter(),
+      { rescueReward } = useActions(["rescueReward"]),
+      canRescueValue = () => {
+        return props.data.amount >= props.data.min_value;
+      },
+      select = (item = null) => {
+        item;
+        if (canRescueValue()) {
+          let data = {
+            amount: props.data.point,
+            reward_option_id: props.option.reward_option_id,
+            external_id: null,
+            quantity: 1,
+          };
+          rescueReward(data)
+            .then(() => {
+              notifySuccess();
+              router.push({
+                name: "my-points",
+              });
+            })
+            .catch(() => notifyError());
+        }
+      },
+      modalView = ref(false);
 
     return {
       modalView,
       toMoneyLabel,
-      canRescueValue,
       select,
+      canRescueValue,
     };
   },
 };

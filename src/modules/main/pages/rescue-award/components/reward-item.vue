@@ -42,7 +42,7 @@
               >
                 {{
                   $t("my_points.reward_gift.gift_value", {
-                    value: toMoneyLabel(itemSelected.preco),
+                    value: toMoneyLabel(itemSelected.preco_de),
                   })
                 }}
               </span>
@@ -71,7 +71,7 @@
                   class="text-blue-8 text-uppercase text-weight-bolder"
                   style="cursor: pointer"
                 >
-                  Ver mais
+                  {{ $t("global.show_more") }}
                 </span>
                 <span
                   v-else
@@ -81,7 +81,7 @@
                   class="text-blue-8 text-uppercase text-weight-bolder"
                   style="cursor: pointer"
                 >
-                  Ver menos
+                  {{ $t("global.show_less") }}
                 </span>
               </div>
             </div>
@@ -92,10 +92,10 @@
           class="q-mt-sm"
           expand-separator
           icon="add"
+          v-if="verifyIfExistsInfos(itemSelected)"
           :label="$t('my_points.reward_gift.expansion_item_title')"
           @click="
-            (isCompacted.moreInformationAdditional =
-              !isCompacted.moreInformationAdditional),
+            (isCompacted.moreInformationAdditional = !isCompacted.moreInformationAdditional),
               ableButtom1()
           "
         >
@@ -103,19 +103,40 @@
             <q-card-section>
               <div
                 class="modal-information-container-dropdown"
-                v-for="info in informationAdditional(itemSelected)"
-                :key="info.chave"
-                v-show="isCompacted.moreInformationAdditional === false"
+                v-for="(info, i) in informationAdditional(itemSelected)"
+                :key="i"
               >
-                <div
-                  class="
+                <div v-if="info.length > 0">
+                  <div
+                    v-for="(dataInfo, i) in info"
+                    :key="i"
+                    class="
                     text-weight-bolder text-grey-8 text-uppercase text-justify
                     q-mb-sm
                   "
-                >
-                  {{ info.chave }}
+                  >
+                    <div class="" v-html="dataInfo.chave" />
+                    <p
+                      class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                      style="font-size: 9pt;"
+                      v-html="dataInfo.valor"
+                    />
+                  </div>
                 </div>
-                <p class="text-justify">{{ info.valor }}</p>
+                <div>
+                  <div
+                    class="
+                    text-weight-bolder text-grey-8 text-uppercase text-justify
+                    q-mb-sm
+                  "
+                    v-html="info.chave"
+                  ></div>
+                  <p
+                    class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                    style="font-size: 9pt;"
+                    v-html="info.valor"
+                  />
+                </div>
               </div>
             </q-card-section>
           </q-card>
@@ -132,19 +153,19 @@
         >
           <q-card>
             <q-card-section>
-              <div
-                class="modal-information-container-dropdown"
-                v-show="isCompacted.descriptionDetails === false"
-              >
+              <div class="modal-information-container-dropdown">
                 <div
                   class="
                     text-weight-bolder text-grey-8 text-uppercase text-justify
                     q-mb-sm
                   "
                 >
-                  Prazo:
+                  {{ $t("my_points.award_info.deadline") }}
                 </div>
-                <p class="q-mt-sm text-justify">
+                <p
+                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt;"
+                >
                   {{ descriptionDetails(itemSelected).prazo }}
                 </p>
                 <div
@@ -153,9 +174,12 @@
                     q-mb-sm
                   "
                 >
-                  Validade:
+                  {{ $t("my_points.award_info.validate") }}
                 </div>
-                <p class="q-mt-sm text-justify">
+                <p
+                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt;"
+                >
                   {{ descriptionDetails(itemSelected).validade }}
                 </p>
                 <div
@@ -164,9 +188,12 @@
                     q-mb-sm
                   "
                 >
-                  Descrição:
+                  {{ $t("my_points.award_info.description") }}
                 </div>
-                <p class="q-mt-sm text-justify">
+                <p
+                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt;"
+                >
                   {{ descriptionDetails(itemSelected).descricao }}
                 </p>
 
@@ -176,9 +203,12 @@
                     q-mb-sm
                   "
                 >
-                  Utilização:
+                  {{ $t("my_points.award_info.use") }}
                 </div>
-                <p class="q-mt-sm text-justify">
+                <p
+                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt;"
+                >
                   {{ descriptionDetails(itemSelected).utilizacao }}
                 </p>
               </div>
@@ -186,7 +216,6 @@
           </q-card>
         </q-expansion-item>
       </q-card-section>
-
       <q-card-section
         v-if="ableSendButtomVerify()"
         class="
@@ -198,11 +227,19 @@
       >
         <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
         <span
+          v-if="
+            JSON.parse(itemSelected.informacoes_adicionais).Informacao !=
+              undefined
+          "
           v-html="
             $t('my_points.reward_gift.alert_to_show', {
               name: itemSelected.produto_nome.split(' -')[0],
             })
           "
+        />
+        <span
+          v-else
+          v-html="$t('my_points.reward_gift.alert_to_show_secound')"
         />
       </q-card-section>
 
@@ -223,8 +260,8 @@
             type="email"
             v-model="email"
             label="Email"
-            lazy-rules
             :rules="[(value) => emailValidation(value, userEmail, 'email')]"
+            lazy-rules="ondemand"
           />
           <q-toggle
             v-model="wasRead"
@@ -241,7 +278,6 @@
             <q-btn
               class="button-style"
               label="Enviar"
-              :disabled="ableSendButtomVerify()"
               color="black"
               type="submit"
             />
@@ -259,15 +295,15 @@
     </q-card>
   </q-dialog>
 
-  <div class="col-12 col-md-3">
+  <div class="col-12 col-md-3 q-mt-sm" v-if="item.preco_de != 0">
     <v-card
       :title="item.fornecedor_nome"
       :img="getImages(item.imagens)"
       :description="item.fornecedor_nome"
       :category="item.categoria_nome"
-      titleButton="SELECIONAR"
+      :titleButton="$t('global.select')"
       @click="returnButtonEnable()"
-      :value="toMoneyLabel(parseInt(item.preco))"
+      :value="toMoneyLabel(parseInt(item.preco_de))"
       :item="item"
       :data="data"
       v-on:openModal="openModal"
@@ -275,16 +311,16 @@
     />
   </div>
 </template>
+
 <script>
 import VCard from "../../../components/v-card";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { ref } from "vue";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { useRouter } from "vue-router";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers("auth");
 const { useActions } = createNamespacedHelpers("rescue_award");
+const { useGetters } = createNamespacedHelpers("auth");
 import helpers from "@/shared/helpers";
+import { ref } from "vue";
 
 export default {
   props: {
@@ -301,21 +337,21 @@ export default {
       required: true,
     },
   },
+
   components: {
     VCard,
   },
-  setup(props) {
-    const router = useRouter();
-    const { emailValidation } = helpers.stringManipulations;
 
-    let itemSelected = ref(null),
+  setup(props) {
+    const { emailValidation } = helpers.stringManipulations,
+      itemSelected = ref(null),
       isCompacted = ref({
         moreInformation: true,
         moreInformationAdditional: true,
         descriptionDetails: true,
       }),
-      wasRead = ref(true);
-    const dialog = ref(false),
+      wasRead = ref(true),
+      dialog = ref(false),
       confirmationDialog = ref(false),
       email = ref(""),
       confirmWrong = ref(false),
@@ -328,19 +364,16 @@ export default {
       { rescueReward, fetchReward } = useActions([
         "rescueReward",
         "fetchReward",
-      ]);
-
-    const openModal = (item) => {
-      itemSelected.value = item;
-      dialog.value = true;
-    };
-
-    const openDetails = (item) => {
-      itemSelected.value = item;
-      dialog.value = true;
-    };
-
-    const canRescueValue = () => props.data.amount >= props.data.min_value;
+      ]),
+      openModal = (item) => {
+        itemSelected.value = item;
+        dialog.value = true;
+      },
+      openDetails = (item) => {
+        itemSelected.value = item;
+        dialog.value = true;
+      },
+      canRescueValue = () => props.data.amount >= props.data.min_value;
 
     const onSubmit = () => {
       if (canRescueValue()) {
@@ -351,7 +384,6 @@ export default {
           external_id: itemSelected.value.codigo,
           quantity: 1,
         };
-
         rescueReward(data)
           .then(() => {
             fetchReward();
@@ -359,47 +391,46 @@ export default {
           .catch(() => notifyError())
           .finally(() => {
             notifySuccess();
-            router.push({
-              name: "my-points",
-            });
+            window.location.reload();
           });
       }
     };
 
     const confirmModal = () => {
-      if (wasRead.value == true) confirmationDialog.value = true;
-    };
-
-    const informationAdditional = (info) => {
-      let processedInfo = JSON.parse(info.informacoes_adicionais).Informacao;
-      return processedInfo.slice(0, processedInfo.length / 2);
-    };
-
-    const descriptionDetails = (DescriptionDetails) =>
-      JSON.parse(DescriptionDetails.detalhes_descricao);
-
-    const getImages = (images) => {
-      if (images != null) return JSON.parse(images).g;
-      return "/awards-icons/img_not_found.png";
-    };
-
-    const ableSendButtom = ref([true, true]);
-    const ableButtom1 = () => {
-      if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
-    };
-
-    const ableButtom2 = () => {
-      if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
-    };
-
-    const ableSendButtomVerify = () =>
-      ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
-        ? false
-        : true;
-
-    const returnButtonEnable = () => {
-      ableSendButtom.value = [true, true];
-    };
+        if (wasRead.value == true) confirmationDialog.value = true;
+      },
+      informationAdditional = (info) => {
+        let content = JSON.parse(info.informacoes_adicionais).Informacao;
+        return typeof content == "object" ? [content] : content;
+      },
+      descriptionDetails = (DescriptionDetails) =>
+        JSON.parse(DescriptionDetails.detalhes_descricao),
+      getImages = (images) =>
+        images != null
+          ? JSON.parse(images).g
+          : "/awards-icons/img_not_found.png",
+      ableSendButtom = ref([true, true]),
+      ableButtom1 = () => {
+        if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
+      },
+      ableButtom2 = () => {
+        if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
+      },
+      ableSendButtomVerify = () =>
+        ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
+          ? false
+          : true,
+      returnButtonEnable = () => {
+        ableSendButtom.value = [true, true];
+      },
+      verifyIfExistsInfos = (data) => {
+        if (JSON.parse(data.informacoes_adicionais).Informacao == undefined) {
+          ableButtom1();
+          return false;
+        } else {
+          return true;
+        }
+      };
 
     return {
       isCompacted,
@@ -427,10 +458,12 @@ export default {
       onSubmit,
       confirmModal,
       emailValidation,
+      verifyIfExistsInfos,
     };
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .width-container {
   max-width: 60vw;

@@ -7,13 +7,17 @@ export default {
     header: "Ações para pontuar",
   },
 
+  award_rescue: "Resgatar",
+
   how_to_rescue: "Resgatar meus créditos",
   how_to_earn: "Como ganhar créditos",
   points_history: "Historico de créditos",
   you_accumulated: "Você acumulou",
   last_days: "nos ultimos 30 dias",
   point_reward: "Resgate de créditos",
-  points: "Créditos",
+  points:
+    "Créditos (Esse valor estará disponível a partir do dia { valid_from })",
+  points_rescue: "Créditos",
   points_message:
     "Ocorreu uma venda na plataforma. Nº do pedido: { external_key }",
   you_reward:
@@ -38,6 +42,8 @@ export default {
     },
     alert_to_show:
       "Para realizar a solicação do Gift Card, leia antes as seções <strong>'INFORMAÇÕES ADICIONAIS'</strong> e <strong>'DETALHES DA DESCRIÇÃO'</strong>.",
+    alert_to_show_secound:
+      "Para realizar a solicação do Gift Card, leia antes a seção <strong>'DETALHES DA DESCRIÇÃO'</strong>.",
     final_confirmation:
       "Essa ação é irreversível tem certeza que deseja continuar com a solicitação?",
     confirm_email: "Confirme seu e-mail cadastral.",
@@ -117,24 +123,33 @@ export default {
       free_date: "Liberado em: { date }",
       send_email: "Email de envio: { email }",
     },
+
+    card_value: "Valor: { value }",
   },
 
-  reward_item_more:{
-    warning_invited_gift:"Giftcard será enviado para seu e-mail de cadastro",
-    warning_invalid_email:"Email não confere!",
-    warning_action:"Você não conseguirá desfazer essa ação, após clicar no Enviar",
-    warning_gift_send:"O vale presente será enviado para o email cadastral.",
-    warning_voucher_acess:"Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher.",
-    warning_security_email_postal:"Garanta que o email está correto e somente você tem acesso à sua caixa postal",
-    warning_security_gift:"Mantenha o código do seu vale presente privado, não compartilhe com terceiros",
-    type_agree:"Digite 'Aceito'",
-    warning_agree_incorrect:"O termo 'Aceito' não está digitado corretamente!",
-    value_name:"valor:",
-    value:"R$ 30,00", 
-    fee:"Taxa:",
+  award_info: {
+    deadline: "Prazo",
+    validate: "Validade",
+    description: "Descrição",
+    use: "Utilização",
+  },
 
-
-    
-
-  }
+  reward_item_more: {
+    warning_invited_gift: "Giftcard será enviado para seu e-mail de cadastro",
+    warning_invalid_email: "Email não confere!",
+    warning_action:
+      "Você não conseguirá desfazer essa ação, após clicar no Enviar",
+    warning_gift_send: "O vale presente será enviado para o email cadastral.",
+    warning_voucher_acess:
+      "Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher.",
+    warning_security_email_postal:
+      "Garanta que o email está correto e somente você tem acesso à sua caixa postal",
+    warning_security_gift:
+      "Mantenha o código do seu vale presente privado, não compartilhe com terceiros",
+    type_agree: "Digite 'Aceito'",
+    warning_agree_incorrect: "O termo 'Aceito' não está digitado corretamente!",
+    value_name: "valor:",
+    value: "R$ 30,00",
+    fee: "Taxa:",
+  },
 };

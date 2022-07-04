@@ -16,14 +16,20 @@
           <img src="../assets/icons/user-icon.svg" alt="" />
         </div>
         <div
-          :class="`${
-            clusterPartnerId === clusterId ? 'col-8' : 'col-10 q-pl-md q-my-sm'
-          } column justify-around items-start`"
+          :class="
+            `${
+              clusterPartnerId === clusterId
+                ? 'col-8'
+                : 'col-10 q-pl-md q-my-sm'
+            } column justify-around items-start`
+          "
         >
           <span
-            :class="`${
-              clusterPartnerId === clusterId ? '' : ''
-            } card-points-header-title`"
+            :class="
+              `${
+                clusterPartnerId === clusterId ? '' : ''
+              } card-points-header-title`
+            "
             >{{ level }}</span
           >
           <span
@@ -36,9 +42,11 @@
           <img
             src="../assets/icons/down-arrow-icon.svg"
             alt=""
-            :style="`transform: ${
-              isExpanded === true ? 'rotate(180deg)' : 'rotate(0)'
-            }`"
+            :style="
+              `transform: ${
+                isExpanded === true ? 'rotate(180deg)' : 'rotate(0)'
+              }`
+            "
           />
         </div>
       </div>

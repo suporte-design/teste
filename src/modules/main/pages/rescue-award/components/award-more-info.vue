@@ -2,28 +2,34 @@
   <q-expansion-item expand-separator label="MAIS INFORMAÇÕES" class="label">
     <q-card>
       <q-card-section style="padding: -20px">
-        <template v-for="(item, i) in moreinfo" :key="i">
-          <p v-if="item.chave.length > 0" class="text-justify text-dark">
-            {{ item.chave }}
-          </p>
-          <p v-if="item.valor.length > 0" class="text-justify text-dark">
-            {{ item.valor }}
-          </p>
-        </template>
+        <div v-if="verifyMoreInfo()">
+          <template v-for="(item, i) in moreinfo" :key="i">
+            <p class="text-justify text-dark" v-html="item.chave" />
+            <p class="text-justify text-dark" v-html="item.valor" />
+          </template>
+        </div>
+        <div v-else>
+          <p class="text-justify text-dark" v-html="moreinfo.chave" />
+          <p class="text-justify text-dark" v-html="moreinfo.valor" />
+        </div>
       </q-card-section>
     </q-card>
   </q-expansion-item>
 </template>
 <script>
 export default {
+  name: "award-more-info",
   props: {
     moreinfo: {
       type: Array,
       required: true,
     },
   },
-  setup() {
-    return {};
+  setup(props) {
+    const verifyMoreInfo = () => {
+      return props.moreinfo.length;
+    };
+    return { verifyMoreInfo };
   },
 };
 </script>
