@@ -10,15 +10,15 @@
         </div>
         <p class="q-pr-sm text-justify" v-if="!showMore">
           {{ formatDescription(reward.descricao) }}..
-          <a href="#" class="show-more" @click.prevent="showMore = !showMore"
-            >Ver Mais</a
-          >
+          <a href="#" class="show-more" @click.prevent="showMore = !showMore">{{
+            $t("global.show_more")
+          }}</a>
         </p>
         <p class="q-pr-sm text-justify" v-else>
           {{ reward.descricao }}..
-          <a href="#" class="show-more" @click.prevent="showMore = !showMore"
-            >Ver Menos</a
-          >
+          <a href="#" class="show-more" @click.prevent="showMore = !showMore">{{
+            $t("global.show_less")
+          }}</a>
         </p>
         <award-more-info
           :moreinfo="JSON.parse(reward.informacoes_adicionais).Informacao"
@@ -59,25 +59,17 @@ export default {
       required: true,
     },
   },
-
   components: { AwardMoreInfo },
-
   setup() {
-    const showMore = ref(false);
-    const getGiftImage = (json) => {
-      if (json != null) {
-        return JSON.parse(json).g;
-      }
-      return "/awards-icons/img_not_found.png";
-    };
-
-    const formatDescription = (txt) => {
-      return txt.substring(0, 200);
-    };
-
-    const formatDate = (date) => {
-      return moment(date).format("DD/MM/YYYY  HH:mm:ss");
-    };
+    const showMore = ref(false),
+      getGiftImage = (json) => {
+        if (json != null) {
+          return JSON.parse(json).g;
+        }
+        return "/awards-icons/img_not_found.png";
+      },
+      formatDescription = (txt) => txt.substring(0, 200),
+      formatDate = (date) => moment(date).format("DD/MM/YYYY  HH:mm:ss");
 
     return {
       getGiftImage,

@@ -15,7 +15,9 @@ export default {
   you_accumulated: "Você acumulou",
   last_days: "nos ultimos 30 dias",
   point_reward: "Resgate de créditos",
-  points: "Créditos",
+  points:
+    "Créditos (Esse valor estará disponível a partir do dia { valid_from })",
+  points_rescue: "Créditos",
   points_message:
     "Ocorreu uma venda na plataforma. Nº do pedido: { external_key }",
   you_reward:
