@@ -4,6 +4,6 @@
 
 <script>
 export default {
-  name: 'AppVue',
-}
+  name: "AppVue",
+};
 </script>
