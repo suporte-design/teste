@@ -73,4 +73,8 @@ export default {
     seen_latter: "Ver Mais Tarde",
     actions_to_spread: "Ações para divulgar",
   },
+  footer: {
+    version: "<strong>Versão:</strong> { value }",
+    powered_by: "Powered by:",
+  },
 };
