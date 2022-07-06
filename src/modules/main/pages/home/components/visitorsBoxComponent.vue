@@ -110,9 +110,9 @@ export default {
           label: t("sales.yesterday"),
           value: 1,
         },
-        ...[7, 30, 90, 180].map((n) => ({
+        ...[7, 30, 90].map((n) => ({
           label: t("sales.lasted_n_days", { n }),
-          value: n,
+          value: n == 90 ? 89 : n,
         })),
       ]),
       { fetchVisitors } = useActions(["fetchVisitors"]),
@@ -165,7 +165,7 @@ export default {
             color: visitors.value.up_down_color,
             dataLabels: {
               enabled: true,
-              formatter: function () {
+              formatter: function() {
                 return this.y > 0 ? parseInt(this.y) : "";
               },
             },
@@ -198,9 +198,14 @@ export default {
     });
 
     watch(model, async (currentValue) => {
+      const todayOrYesterday =
+        currentValue.value == 1
+          ? getPeriodDate(currentValue.value)
+          : getToday();
+
       await fetchVisitors({
         range: {
-          end: getToday(),
+          end: todayOrYesterday,
           begin: getPeriodDate(currentValue.value),
         },
       });
