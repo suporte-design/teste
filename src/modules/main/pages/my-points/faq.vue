@@ -94,7 +94,7 @@
 
     <div
       class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
-      v-if="faqQuestions.length > 0"
+      v-if="getFaqQuestions.length"
     >
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
@@ -114,7 +114,7 @@
         "
       >
         <card-reward
-          v-for="faq in faqQuestions"
+          v-for="faq in getFaqQuestions"
           :key="faq.id"
           :title="faq.trigger_select.description"
           :subTitle="faq.trigger_select.helper"
@@ -145,7 +145,7 @@ export default {
       sec = ref(""),
       clusters = ref(""),
       splitException = ref(""),
-      faqQuestions = ref(null),
+      // faqQuestions = ref(null),
       partner = ref(null),
       background = ref("#ff770e");
 
@@ -176,8 +176,8 @@ export default {
         "getFaqQuestions",
       ]),
       getCurrentCluster = async (cluster_id) => {
-        if (clusters.value.length > 0 && cluster_id != null) {
-          await clusters.value.forEach((el) => {
+        if (getCluster.value.length > 0 && cluster_id != null) {
+          await getCluster.value.forEach((el) => {
             if (el.id == cluster_id) {
               pri.value = parseInt(el.percent_default);
               background.value = el.color;
@@ -193,7 +193,6 @@ export default {
       await fetchSplitClusters();
       clusters.value = getCluster.value;
       await fetchFaqQuestions();
-      faqQuestions.value = getFaqQuestions.value;
       await fetchPartner();
       partner.value = getPartner.value;
       await fetchSplitExceptions();
@@ -207,7 +206,7 @@ export default {
       sec,
       clusters,
       splitException,
-      faqQuestions,
+      getFaqQuestions,
       partner,
       background,
       getCurrentCluster,
