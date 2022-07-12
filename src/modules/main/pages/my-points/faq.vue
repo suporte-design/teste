@@ -94,7 +94,7 @@
 
     <div
       class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
-      v-if="clusters.length > 0"
+      v-if="faqQuestions.length > 0"
     >
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
@@ -104,7 +104,6 @@
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
         {{ $t("my_points.faq.text_6") }}
       </p>
-
       <div
         class="
           desktop-container

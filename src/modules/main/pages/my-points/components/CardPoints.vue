@@ -2,6 +2,7 @@
   <q-card
     class="card-points card-points-compacted col-12 col-lg-3"
     ref="cardPoints"
+    v-if="initial != null && final != null"
   >
     <q-card-section
       class="card-points-header card-points-header-compacted"
