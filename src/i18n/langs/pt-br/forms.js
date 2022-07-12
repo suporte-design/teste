@@ -10,7 +10,7 @@ export default {
     validation: {
         custom: {
             onlyLetters: "Desculpe, mas esse campo não pode conter caracteres especiais, nem espaços, pontos ou acentos",
-            isCep: "O campo não é um CEP é valido",
+            isCep: "CEP inválido",
             passwordIncorrect: 'A senha não é valida',
             storeSlugInvalid: 'Desculpe, esse nome não pode ser usado',
             phoneIncorrect: 'Desculpe, esse numero não pode ser usado',
@@ -25,7 +25,7 @@ export default {
         oneOf: "O campo {path} precisa ser igual a {ref}",
     },
     labels: {
-        email: "Email",
+        email: "Email(Login na plataforma)",
         store_name: "Nome da loja",
         complete_name: "Nome Completo",
         fantasy_name: "Nome Fantasia",
@@ -38,13 +38,12 @@ export default {
         document_pj: "CNPJ",
         phone: "Celular",
         random_key: "Chave Aleatoria",
-        pis_pasep: "PIS/PASEP",
+        pf_pis_pasep: "PIS/PASEP",
         sex: "Sexo",
-        race: "Raça/Cor",
         birthdate: "Data de Nascimento",
         office: "Cargo",
         parent_name: "Nome do Pai",
-        mother_name: "Nome da mãe",
+        mother_name: "Nome da Mãe",
         uf_birth: "UF Nascimento",
         city_birth: "Cidade Nascimento",
         education: "Escolaridade",

@@ -1,29 +1,29 @@
-import services from '@/shared/http'
-import * as types from './mutation-types'
-import moment from 'moment'
+import services from "@/shared/http";
+import * as types from "./mutation-types";
+import moment from "moment";
 
 /**
  * @param commit
  * @param dt
  */
 export const setDateRange = ({ commit }, dt) => {
-    commit(types.SET_DATE_RANGE, dt)
-}
+  commit(types.SET_DATE_RANGE, dt);
+};
 
 /**
  * @param commit
  * @param on
  */
 export const setOnRequest = ({ commit }, on) => {
-    commit(types.SET_ON_REQUEST, on)
-}
+  commit(types.SET_ON_REQUEST, on);
+};
 /**
  * @param commit
  * @param ecomm
  */
 export const setEcomm = ({ commit }, ecomm) => {
-    commit(types.SET_ECOMM, ecomm)
-}
+  commit(types.SET_ECOMM, ecomm);
+};
 
 /**
  * set show up action
@@ -32,8 +32,8 @@ export const setEcomm = ({ commit }, ecomm) => {
  * @param payload
  */
 export const setShowUp = ({ commit }, payload) => {
-    commit(types.SET_SHOW_UP, payload)
-}
+  commit(types.SET_SHOW_UP, payload);
+};
 
 /**
  * set show up action
@@ -42,8 +42,8 @@ export const setShowUp = ({ commit }, payload) => {
  * @param payload
  */
 export const setSpread = ({ commit }, payload) => {
-    commit(types.SET_SPREAD, payload)
-}
+  commit(types.SET_SPREAD, payload);
+};
 
 /**
  * set order totals
@@ -52,8 +52,8 @@ export const setSpread = ({ commit }, payload) => {
  * @param payload
  */
 export const setOrderTotals = ({ commit }, payload) => {
-    commit(types.SET_ORDER_TOTALS, payload)
-}
+  commit(types.SET_ORDER_TOTALS, payload);
+};
 
 /**
 /**
@@ -63,8 +63,8 @@ export const setOrderTotals = ({ commit }, payload) => {
  * @param payload
  */
 export const setVoucher = ({ commit }, payload) => {
-    commit(types.SET_VOUCHER, payload)
-}
+  commit(types.SET_VOUCHER, payload);
+};
 
 /**
  * set commission opened
@@ -73,8 +73,8 @@ export const setVoucher = ({ commit }, payload) => {
  * @param payload
  */
 export const setCommissionOpened = ({ commit }, payload) => {
-    commit(types.SET_COMMISSION_OPENED, payload)
-}
+  commit(types.SET_COMMISSION_OPENED, payload);
+};
 
 /**
 /**
@@ -84,8 +84,8 @@ export const setCommissionOpened = ({ commit }, payload) => {
  * @param payload
  */
 export const setInvites = ({ commit }, payload) => {
-    commit(types.SET_INVITES, payload)
-}
+  commit(types.SET_INVITES, payload);
+};
 /**
  * set partner accepted totals
  *
@@ -93,8 +93,8 @@ export const setInvites = ({ commit }, payload) => {
  * @param payload
  */
 export const setPartnerAccepted = ({ commit }, payload) => {
-    commit(types.SET_PARTNER_ACCEPTED, payload)
-}
+  commit(types.SET_PARTNER_ACCEPTED, payload);
+};
 /**
  * set visitor graph
  *
@@ -102,8 +102,8 @@ export const setPartnerAccepted = ({ commit }, payload) => {
  * @param payload
  */
 export const setVisitorGraph = ({ commit }, payload) => {
-    commit(types.SET_VISITOR_GRAPH, payload)
-}
+  commit(types.SET_VISITOR_GRAPH, payload);
+};
 
 /**
  * set visitors totals
@@ -112,8 +112,8 @@ export const setVisitorGraph = ({ commit }, payload) => {
  * @param payload
  */
 export const setVisitorTotals = ({ commit }, payload) => {
-    commit(types.SET_VISITOR_TOTALS, payload)
-}
+  commit(types.SET_VISITOR_TOTALS, payload);
+};
 /**
  * set show up watched action
  *
@@ -121,8 +121,16 @@ export const setVisitorTotals = ({ commit }, payload) => {
  * @param payload
  */
 export const setShowUpWatched = ({ commit }, payload) => {
-    commit(types.SET_SHOW_UP_WATCHED, payload)
-}
+  commit(types.SET_SHOW_UP_WATCHED, payload);
+};
+
+/**
+ * @param commit
+ * @param payload
+ */
+export const setVisitorsData = ({ commit }, payload) => {
+  commit(types.SET_VISITORS_DATA, payload);
+};
 
 /**
  * fetch show up
@@ -131,16 +139,19 @@ export const setShowUpWatched = ({ commit }, payload) => {
  * @returns {*}
  */
 export const fetchShowUp = ({ dispatch }) => {
-    return new Promise((resolve, reject) => {
-        services.home.showUp().then( async (resource) => {
-            await dispatch('setShowUp', resource)
-            if(! resource.content){
-                await dispatch('setShowUpWatched', true)
-            }
-            resolve()
-        }).catch( (error) => reject(error) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .showUp()
+      .then(async (resource) => {
+        await dispatch("setShowUp", resource);
+        if (!resource.content) {
+          await dispatch("setShowUpWatched", true);
+        }
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
 
 /**
  * mark show up as watched
@@ -149,11 +160,11 @@ export const fetchShowUp = ({ dispatch }) => {
  * @returns {*}
  */
 export const showUpWatched = async ({ dispatch }) => {
-    return await services.home.showUpWatched().then( async () => {
-        await dispatch('setShowUp', null)
-        await dispatch('setShowUpWatched', true)
-    })
-}
+  return await services.home.showUpWatched().then(async () => {
+    await dispatch("setShowUp", null);
+    await dispatch("setShowUpWatched", true);
+  });
+};
 
 /**
  * @param dispatch
@@ -161,28 +172,26 @@ export const showUpWatched = async ({ dispatch }) => {
  * @return {Promise<*>}
  */
 export const changeDateRange = async ({ dispatch }, date_range) => {
-    await dispatch('setDateRange', date_range)
-    return dispatch('fetchAllWidgets')
-}
+  await dispatch("setDateRange", date_range);
+  return dispatch("fetchAllWidgets");
+};
 
 /**
  * @param dispatch
  * @return {Promise<[]>}
  */
 export const fetchAllWidgets = ({ dispatch, state }) => {
+  if (state.date_range === null) return Promise.resolve();
 
-    if(state.date_range === null)
-        return Promise.resolve();
+  dispatch("setOnRequest", true);
 
-    dispatch('setOnRequest', true)
-
-    return Promise.all([
-        dispatch('fetchTotalVisitors'),
-        dispatch('fetchCommissionOpened'),
-        dispatch('fetchTotalOrders'),
-        dispatch('setPartnerAccepted'),
-    ]).finally( () => dispatch('setOnRequest', false))
-}
+  return Promise.all([
+    dispatch("fetchRewardBalance"),
+    dispatch("fetchRewardPointsReceived"),
+    dispatch("fetchRewardPointsExpireSoon"),
+    dispatch("fetchRewardPointsRescued"),
+  ]).finally(() => dispatch("setOnRequest", false));
+};
 
 /**
  * @param dispatch
@@ -190,18 +199,21 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
  * @return {*}
  */
 export const fetchTotalOrders = ({ dispatch, state }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.orderTotals({
-            range: {
-                begin: state.date_range.start,
-                end: state.date_range.end,
-            }
-        }).then( async (resource) => {
-            await dispatch('setOrderTotals', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .orderTotals({
+        range: {
+          begin: state.date_range.start,
+          end: state.date_range.end,
+        },
+      })
+      .then(async (resource) => {
+        await dispatch("setOrderTotals", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
@@ -209,36 +221,42 @@ export const fetchTotalOrders = ({ dispatch, state }) => {
  * @return {*}
  */
 export const fetchTotalVisitors = ({ dispatch, state }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.visitorsTotal({
-            range: {
-                begin: state.date_range.start,
-                end: state.date_range.end,
-            }
-        }).then( async (resource) => {
-            await dispatch('setVisitorTotals', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .visitorsTotal({
+        range: {
+          begin: state.date_range.start,
+          end: state.date_range.end,
+        },
+      })
+      .then(async (resource) => {
+        await dispatch("setVisitorTotals", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
-export const fetchGraphVisitor = ({ dispatch}) => {
-    return new Promise( (resolve, reject) => {
-        services.home.visitorsGraph({
-            range: {
-                begin: moment().subtract(14, 'days').format('YYYY-MM-DD'),
-                end: moment().format('YYYY-MM-DD'),
-            }
-        }).then( async (resource) => {
-            await dispatch('setVisitorGraph', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+export const fetchGraphVisitor = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .visitorsGraph({
+        range: {
+          begin: moment().subtract(14, "days").format("YYYY-MM-DD"),
+          end: moment().format("YYYY-MM-DD"),
+        },
+      })
+      .then(async (resource) => {
+        await dispatch("setVisitorGraph", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
@@ -246,80 +264,200 @@ export const fetchGraphVisitor = ({ dispatch}) => {
  * @return {*}
  */
 export const fetchTotalPartnerAccepted = ({ dispatch, state }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.visitorsGraph({
-            range: {
-                begin: state.date_range.start,
-                end: state.date_range.end,
-            }
-        }).then( async (resource) => {
-            await dispatch('setPartnerAccepted', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .visitorsGraph({
+        range: {
+          begin: state.date_range.start,
+          end: state.date_range.end,
+        },
+      })
+      .then(async (resource) => {
+        await dispatch("setPartnerAccepted", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
 export const fetchCommissionOpened = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.commissionOpened().then( async (resource) => {
-            await dispatch('setCommissionOpened', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .commissionOpened()
+      .then(async (resource) => {
+        await dispatch("setCommissionOpened", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
 export const fetchVoucher = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.voucher().then( async (resource) => {
-            await dispatch('setVoucher', resource)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .voucher()
+      .then(async (resource) => {
+        await dispatch("setVoucher", resource);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
 export const fetchInvites = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.invites().then( async (resource) => {
-            await dispatch('setInvites', resource.data)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .invites()
+      .then(async (resource) => {
+        await dispatch("setInvites", resource.data);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
 export const fetchEcomm = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.ecomm().then( async (resource) => {
-            await dispatch('setEcomm', resource)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .ecomm()
+      .then(async (resource) => {
+        await dispatch("setEcomm", resource);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /**
  * @param dispatch
  * @return {*}
  */
 export const fetchSpread = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.home.spread().then( async (resource) => {
-            await dispatch('setSpread', resource)
-            return resolve()
-        }).catch( (err) => reject(err) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.home
+      .spread()
+      .then(async (resource) => {
+        await dispatch("setSpread", resource);
+        return resolve();
+      })
+      .catch((err) => reject(err));
+  });
+};
+
+export const fetchRewardPointsReceived = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardPointsReceived()
+      .then(async (resource) => {
+        commit(types.SET_POINTS_RECEIVED, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+export const fetchRewardPointsExpireSoon = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    let binds = { inNexMonths: new Date().getMonth() };
+    services.home
+      .rewardPointsExpireSoon(null, binds)
+      .then(async (resource) => {
+        commit(types.SET_POINTS_EXPIRED, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+export const fetchRewardPointsRescued = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardPointsRescued()
+      .then(async (resource) => {
+        commit(types.SET_POINTS_RESCUE, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+export const fetchRewardBalance = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardBalance()
+      .then(async (resource) => {
+        commit(types.SET_POINTS_BALANCE, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+export const fetchRewardRanking = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardRanking()
+      .then(async (resource) => {
+        commit(types.SET_POINTS_RANKING, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+export const fetchRewardPointsRange = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    let range = {
+      d1: "2022-01-01",
+      d2: "2023-01-31",
+    };
+    services.home
+      .rewardPointsRange(range)
+      .then(async (resource) => {
+        commit(types.SET_POINTS_RANGE, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchRewardLayout = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardLayout()
+      .then(async (resource) => {
+        commit(types.SET_DASHBOARD_LAYOUT, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+/**
+ *
+ * @param {*} param0
+ * @param {*} payload
+ * @returns
+ */
+export const fetchVisitors = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getVisitors(payload)
+      .then(async (resource) => {
+        dispatch("setVisitorsData", resource.data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};

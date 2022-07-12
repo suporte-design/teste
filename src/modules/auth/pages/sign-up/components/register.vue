@@ -105,9 +105,9 @@ export default {
               pj_cnpj: formData.document_pj,
             }),
         ...(route.query.indicated_by
-            ? { slug_indicated_by: route.query.indicated_by }
-            : {}),
-      }
+          ? { slug_indicated_by: route.query.indicated_by }
+          : {}),
+      };
       root.emit("submitted", Object.assign(route.query, data));
     }
 

@@ -29,7 +29,7 @@ cc<template>
           <q-item-section avatar>
             <q-icon color="indigo-9" name="face" />
           </q-item-section>
-          <q-item-section>Conta</q-item-section>
+          <q-item-section>Meus Dados</q-item-section>
           <q-item-section side>
             <q-item-label caption>Informações pessoais</q-item-label>
           </q-item-section>

@@ -41,3 +41,12 @@ export default {
   }
 }
 </script>
+
+<style lang="scss">
+@media (max-width: 760px) {
+  .vicp-wrap {
+    width: 80% !important;
+    display: flex !important;
+  }
+}
+</style>

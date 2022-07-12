@@ -4,7 +4,7 @@ import StringMask from 'string-mask/src/string-mask'
  * @param value
  * @returns {*}
  */
-export function toPhone( value ){
+export function toPhone(value) {
     return (new StringMask('+00 (00) 0000-0000')).apply(value);
 }
 
@@ -27,9 +27,28 @@ export function hashFnv32a(str, asString, seed) {
         h_val ^= str.charCodeAt(i);
         h_val += (h_val << 1) + (h_val << 4) + (h_val << 7) + (h_val << 8) + (h_val << 24);
     }
-    if( asString ){
+    if (asString) {
         // Convert to 8 digit hex string
         return ("0000000" + (h_val >>> 0).toString(16)).substr(-8);
     }
     return h_val >>> 0;
 }
+
+/**
+ * 
+ * @param {*} value 
+ * @param {*} currentValue 
+ * @param {*} field 
+ * @returns 
+ */
+export const emailValidation = (value, currentValue, field) => {
+    if (value == "")
+        return (value && value.length > 0) || `O campo ${field} é obrigatório`;
+    else {
+        let validateEmail = /\S+@\S+\.\S+/;
+        return (
+            (validateEmail.test(value) && value === currentValue) ||
+            `O campo ${field} não corresponde`
+        );
+    }
+};

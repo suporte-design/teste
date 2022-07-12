@@ -4,12 +4,14 @@ export default {
     store: 'Meus Produtos',
     home: 'Homepage',
     faq: 'FAQ',
-    mag: 'Minha Área de Conteúdo',
+    mag: 'Área de Conteúdo',
     me_store: 'Minha Loja',
+    my_points: 'Resgatar meus créditos',
     commission: 'Minhas Bonificações ',
     notifications: "Minhas notificações",
+    my_points_recueds: "Meus Resgates",
     account: {
-        index: 'Conta',
+        index: 'Meus Dados',
         children: {
             address: "Endereço",
             'bank-account': "Conta Bancaria",

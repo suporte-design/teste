@@ -1,4 +1,4 @@
-<template >
+<template>
   <div class="dash-widget full-height full-width">
     <div class="width-fit-content-flex" v-if="skeleton">
       <div class="widget-header row">
@@ -30,8 +30,14 @@
           class="title-widget text-ds-grey text-uppercase text-weight-medium"
         >
           <div class="row">
-            <div class="col">
+            <div class="col-md-6">
               {{ title }}
+              <div class="title-more-info" v-if="link">
+                <a :href="link" class="text-capitalize text-ds-grey">{{
+                  $t("dashboard.more_info")
+                }}</a>
+              </div>
+              <div v-else><br /></div>
             </div>
             <div class="col">
               <q-btn
@@ -48,45 +54,55 @@
               </q-btn>
             </div>
           </div>
-          <div class="title-more-info" v-if="link">
-            <a :href="link" class="text-capitalize text-ds-grey">{{
-              $t("dashboard.more_info")
-            }}</a>
+
+          <div class="title-more-info" v-if="sub_label">
+            <span class="text-capitalize text-ds-grey">{{ sub_label }}</span>
           </div>
         </div>
       </div>
-      <div class="widget-content q-mt-lg">
-        <vue3-autocounter
-          v-if="type === 'money'"
-          class="text-counter-size"
-          ref="counter"
-          :startAmount="0"
-          :endAmount="value"
-          :duration="1"
-          :prefix="$t('global.moneyTypeLabel') + ' '"
-          separator="."
-          decimalSeparator=","
-          :decimals="2"
-          :autoinit="true"
-        />
-        <vue3-autocounter
-          v-if="type === 'number'"
-          class="text-counter-size"
-          ref="counter"
-          :startAmount="0"
-          :endAmount="value"
-          :duration="1"
-          separator="."
-          :autoinit="true"
-        />
-      </div>
-      <div class="widget-footer items-center row justify-between">
-        <div class="text-small-info" :style="{ color: colorFeeling[feeling] }">
-          <q-icon name="expand_less" />
-          {{ type === "money" ? toMoneyLabel(details.past) : details.past }} (
-          {{ toPercent(details.percent) }}% )
+      <div class="row">
+        <div class="col-4 q-align-center q-mt-sm">
+          <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
-        <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
+
+        <div class="col-8">
+          <div class="widget-content q-mt-sm">
+            <vue3-autocounter
+              v-if="type === 'money'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              :prefix="$t('global.moneyTypeLabel') + ' '"
+              separator="."
+              decimalSeparator=","
+              :decimals="2"
+              :autoinit="true"
+            />
+            <vue3-autocounter
+              v-if="type === 'number'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              separator="."
+              decimalSeparator=","
+              :decimals="2"
+              :autoinit="true"
+            />
+            <div
+              class="text-small-info q-mt-sm"
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <q-icon name="expand_less" />
+              {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
+              ( {{ toPercent(details.percent) }}% )
+            </div>
+            <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -125,7 +141,11 @@ export default {
       type: String,
     },
     link: {
-      required: true,
+      required: false,
+      type: String,
+    },
+    sub_label: {
+      required: false,
       type: String,
     },
     tooltip_message: {
@@ -136,6 +156,9 @@ export default {
     },
     series: {
       type: Array,
+    },
+    icon: {
+      type: String,
     },
   },
 
@@ -199,6 +222,12 @@ export default {
   }
 }
 
+.img {
+  margin-left: 10px;
+  margin-top: 5px;
+  width: 3.5em;
+}
+
 .mobile {
   .dash-widget {
     padding: 10px;
@@ -225,6 +254,11 @@ export default {
       margin: none;
       padding: none;
     }
+  }
+  .img {
+    padding-top: 1px;
+    margin-left: 0px;
+    width: 3em;
   }
 }
 </style>

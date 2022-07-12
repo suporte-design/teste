@@ -103,7 +103,7 @@ export default {
 
     let physic_type = {
       complete_name: 'nome', document_rg: 'pf_rg', document_cpf_no_required: 'pf_cpf',
-      pis_pasep: 'pf_pis_pasep', birthdate: 'pf_nascimento',
+      pf_pis_pasep: 'pf_pis_pasep', birthdate: 'pf_nascimento',
       parent_name: 'pf_nome_pai', mother_name: 'pf_nome_mae', uf_birth: 'pf_nasc_uf',
       city_birth: 'pf_cidade_nascimento', education: 'pf_nasc_escolaridade'
     }, juridic_type = {
