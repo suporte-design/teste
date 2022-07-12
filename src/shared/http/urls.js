@@ -27,7 +27,7 @@ const urls = {
     host: "https://api.flip.net.br",
     baseURL: "https://api.flip.net.br/new-flip",
     baseUrlAdmin: "https://api.flip.net.br/new-flip",
-    baseUrlReward: "https://api.flip.net.br/reward",
+    baseUrlReward: "http://api.flip.net.br/flip-rewards",
     baseUrlOMS: "https://api.flip.net.br/oms",
     baseUrlCC: "https://api.flip.net.br/cc",
   },
