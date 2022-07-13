@@ -4,7 +4,7 @@
       <q-item-section>
         <q-item-label
           class="text-grey-8"
-          v-html="$t('global.footer.version', { value: '2.0.0' })"
+          v-html="$t('global.footer.version', { value: '2.0.1' })"
         >
         </q-item-label>
       </q-item-section>

@@ -10,45 +10,41 @@
     </h2>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-
 const { useGetters } = createNamespacedHelpers("auth");
 import moment from "moment";
 import { ref } from "vue";
+
 export default {
   setup() {
-    const nowDate = ref(null);
-    const greeting_time = ref(null);
-
-    const setValue = () => {
-      greeting_time.value = getGreetingTime();
-      nowDate.value = moment().format("LLL");
-      setTimeout(setValue, 60 * 1000);
-    };
-
-    setValue();
-
-    const { first_name } = useGetters({
-      first_name: "getFirstname",
-    });
-
-    function getGreetingTime() {
-      let data = [
-          [22, "global.working_late"],
-          [18, "global.good_evening"],
-          [12, "global.good_afternoon"],
-          [5, "global.good_morning"],
-          [0, "global.early_bird"],
-        ],
-        hr = new Date().getHours();
-      for (let i = 0; i < data.length; i++) {
-        if (hr >= data[i][0]) {
-          return data[i][1];
+    const nowDate = ref(null),
+      greeting_time = ref(null),
+      setValue = () => {
+        greeting_time.value = getGreetingTime();
+        nowDate.value = moment().format("LLL");
+        setTimeout(setValue, 60 * 1000);
+      },
+      { first_name } = useGetters({
+        first_name: "getFirstname",
+      }),
+      getGreetingTime = () => {
+        let data = [
+            [22, "global.working_late"],
+            [18, "global.good_evening"],
+            [12, "global.good_afternoon"],
+            [5, "global.good_morning"],
+            [0, "global.early_bird"],
+          ],
+          hr = new Date().getHours();
+        for (let i = 0; i < data.length; i++) {
+          if (hr >= data[i][0]) {
+            return data[i][1];
+          }
         }
-      }
-    }
-
+      };
+    setValue();
     return {
       nowDate,
       first_name,
@@ -57,6 +53,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .text-subtitle1 {
   font-size: 22px;
@@ -69,7 +66,6 @@ export default {
   font-weight: 300;
   margin-top: 5px;
 }
-
 .mobile {
   .title-content {
     display: flex;

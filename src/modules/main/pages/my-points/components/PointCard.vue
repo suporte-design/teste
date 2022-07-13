@@ -1,5 +1,5 @@
 <template>
-  <div class="card-header bg-white default-rounded q-mb-md q-ma-sm">
+  <div class="card-header bg-white default-rounded q-ma-sm">
     <div class="column text-uppercase q-pa-md">
       <p class="text-cs-title">
         <span>{{ labelMark }}</span>

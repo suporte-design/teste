@@ -12,8 +12,8 @@
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import AwardOpenedItem from "./award-opened-item";
 const { useGetters } = createNamespacedHelpers("rescue_award");
+import AwardOpenedItem from "./award-opened-item";
 export default {
   components: { AwardOpenedItem },
   setup() {

@@ -142,6 +142,7 @@ export default {
     value: "R$ 30,00",
     fee: "Taxa:",
   },
+  filter: "Filtro",
   card_extract: {
     creadit: "Créditos",
     available: "disponíveis",

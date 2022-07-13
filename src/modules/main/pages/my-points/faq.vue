@@ -95,7 +95,7 @@
         icon="calendar"
         :title="$t('my_points.faq.title_4')"
       ></title-group>
-      <p class="container-limited-60 text-justify q-mt-lg text-align-left">
+      <p class="container-limited-60 text-justify text-align-left">
         {{ $t("my_points.faq.text_6") }}
       </p>
       <div

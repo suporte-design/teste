@@ -25,7 +25,7 @@
           ></div>
           <q-space />
           <q-btn flat icon="close" v-close-popup>
-            <q-tooltip>Fechar</q-tooltip>
+            <q-tooltip>{{ $t("global.close") }}</q-tooltip>
           </q-btn>
         </q-bar>
         <q-card-section>
@@ -125,12 +125,12 @@
 </template>
 
 <script>
-import RewardItem from "./reward-item";
-import { ref, onBeforeMount, watch } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardCardInformation from "./reward-card-information.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import RewardItem from "./reward-item";
+import { ref, onBeforeMount, watch } from "vue";
 
 export default {
   components: { RewardCardInformation, RewardItem },
@@ -153,27 +153,26 @@ export default {
     },
   },
   setup(props) {
-    const bar = ref(false);
-    const showFilters = ref(false);
-    const text_search = ref("");
-    const suplierFilter = ref("");
-    const categoryFilter = ref("");
-    let giftCards = ref(null);
-    let giftCardSuppliers = ref([]);
-    let giftCardCategories = ref([]);
-    let giftCardDepartments = ref([]);
-    const valueWithTax = ref(props.data.point.toFixed(2));
-    let searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
+    const bar = ref(false),
+      showFilters = ref(false),
+      text_search = ref(""),
+      suplierFilter = ref(""),
+      categoryFilter = ref(""),
+      valueWithTax = ref(props.data.point.toFixed(2));
+
+    let giftCards = ref(null),
+      giftCardSuppliers = ref([]),
+      giftCardCategories = ref([]),
+      giftCardDepartments = ref([]),
+      searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
 
     const changeIcon = () =>
-      !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up";
-
-    const filterGifts = async () => {
-      await fetchGiftCards(searchParams.value);
-      giftCards.value = getGiftCards.value;
-    };
-
-    const {
+        !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up",
+      filterGifts = async () => {
+        await fetchGiftCards(searchParams.value);
+        giftCards.value = getGiftCards.value;
+      },
+      {
         fetchGiftCards,
         fetchGiftCardSuppliers,
         fetchGiftCardCategories,
@@ -232,18 +231,18 @@ export default {
 
     return {
       bar,
+      giftCards,
+      changeIcon,
       showFilters,
       text_search,
-      changeIcon,
+      valueWithTax,
+      toMoneyLabel,
       suplierFilter,
       categoryFilter,
       giftCardSuppliers,
       giftCardCategories,
       giftCardDepartments,
       getGiftCardSuppliers,
-      giftCards,
-      valueWithTax,
-      toMoneyLabel,
     };
   },
 };
@@ -274,7 +273,6 @@ export default {
     width: 100%;
   }
 }
-
 @media (max-width: 600px) {
   .text-bar {
     font-size: 9pt;

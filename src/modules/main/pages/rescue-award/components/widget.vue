@@ -57,9 +57,9 @@
     </div>
   </div>
 </template>
+
 <script>
 import Vue3autocounter from "vue3-autocounter";
-
 export default {
   components: {
     "vue3-autocounter": Vue3autocounter,
@@ -87,23 +87,18 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .dash-widget {
   padding: 18px;
-  .title-widget {
-    font-size: 0.8em;
+  .widget-header {
+    font-size: 11pt;
   }
-  .text-counter-size {
-    font-size: 20px;
-    font-weight: 300;
-    color: #2b343f;
-  }
-}
-.widget-header {
-  font-size: 11pt;
 }
 .text-counter-size {
-  font-size: 14px;
+  font-size: 15pt !important;
+  font-weight: lighter;
+  color: rgb(34, 34, 34);
 }
 .mobile {
   .dash-widget {
