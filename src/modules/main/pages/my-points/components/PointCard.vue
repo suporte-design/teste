@@ -1,8 +1,8 @@
 <template>
-  <div class="card-header bg-white default-rounded q-mb-md">
+  <div class="card-header bg-white default-rounded q-mb-md q-ma-sm">
     <div class="column text-uppercase q-pa-md">
-      <p class="text-cs-title title-content">
-        <span class="label-mark">{{ labelMark }}</span>
+      <p class="text-cs-title">
+        <span>{{ labelMark }}</span>
         {{ label }}
       </p>
       <div>
@@ -13,15 +13,13 @@
           height="100%"
           animation="blink"
         />
-
         <div class="row">
-          <div class="col-sm-4">
+          <div class="col-2">
             <q-img :src="getImg(img)" class="img" />
           </div>
-          <div class="col-sm-8 q-pt-sm">
-            <!-- <point-icon /> -->
+          <div class="col-10 q-pt-sm">
             <points-counter v-if="in_request" class="q-ml-lg" :value="0" />
-            <points-counter v-else class="q-ml-lg" :value="value" />
+            <points-counter v-else class="q-ml-lg text" :value="value" />
           </div>
         </div>
       </div>
@@ -30,9 +28,8 @@
 </template>
 <script>
 import PointsCounter from "./pointsCounter";
-//import PointIcon from "../../../components/point-icon";
 export default {
-  components: { PointsCounter /*, PointIcon*/ },
+  components: { PointsCounter },
   emits: ["clicked"],
   props: {
     value: {
@@ -56,20 +53,20 @@ export default {
     },
   },
   setup() {
-    const getImg = (img) => `/dash-icons/${img}`;
     return {
-      getImg,
+      getImg: (img) => `/dash-icons/${img}`,
     };
   },
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
 .label-mark {
-  padding-bottom: 3px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #4b91c0;
 }
 .img {
   margin-left: 10px;
   margin-top: 5px;
-  width: 2.5em;
+  width: 3.2em;
 }
 </style>

@@ -56,6 +56,13 @@ export default [
         path: "my-points/extracts",
         name: "my-points",
         component: () => import("./pages/my-points"),
+        meta: {
+          sort: 0,
+          visible: true,
+          label: "menu.extracts",
+          icon: "receipt_long",
+          isNew: true,
+        },
       },
       {
         path: "my-points/award",
@@ -74,7 +81,7 @@ export default [
         name: "my-recued-points",
         component: () => import("./pages/rescue-award/closed"),
         meta: {
-          sort: 2,
+          sort: 1,
           visible: true,
           label: "menu.my_points_recueds",
           icon: "military_tech",

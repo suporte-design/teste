@@ -2,13 +2,10 @@ export default {
   title: "Extrato de créditos",
   rescueCredits: "Créditos Resgatados",
   title_how_get: "Como ganhar créditos",
-
   how_get: {
     header: "Ações para pontuar",
   },
-
   award_rescue: "Resgatar",
-
   how_to_rescue: "Resgatar meus créditos",
   how_to_earn: "Como ganhar créditos",
   points_history: "Historico de créditos",
@@ -22,15 +19,12 @@ export default {
     "Ocorreu uma venda na plataforma. Nº do pedido: { external_key }",
   you_reward:
     "Você resgatou um <strong>{ type }</strong> com {value} dos seus créditos acumulados.",
-
   no_points:
     "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
-
   my_points: {
     title: "Resgatar meus Créditos",
   },
-
   reward_gift: {
     information: {
       amount: "Total de créditos: <strong>{ value }</strong>",
@@ -56,7 +50,6 @@ export default {
     expansion_item_title2: "DETALHES DA DESCRIÇÃO",
     gift_value: "Gift Card de { value }",
   },
-
   faq: {
     page_title: "Como eu ganho meus créditos?",
     title_1: "Ganhe vendendo nossos produtos!",
@@ -76,13 +69,11 @@ export default {
       "(*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações.",
     title_4: "Ganhe mais créditos com ações exclusivas da plataforma",
     text_6: "Preparamos outras ações para você receber ainda mais créditos.",
-
     percent: "Percentual:",
     initial_value: "Valor inicial:",
     final_value: "Valor final:",
     value_converted: "(1 crédito = R$ 1,00)",
   },
-
   award: {
     cannotRescue: "Você não possui créditos o suficiente",
     cannotRescueLabel: "Continue tentando",
@@ -101,7 +92,6 @@ export default {
     doc_pend_rescue_title: "Cadastro incompleto",
     doc_pend_rescue_message:
       "Não é possível prosseguir com o resgate, pois há pendências de documentos. Corrija os itens a seguir e tente outra vez.",
-
     money_title: "Dinheiro",
     reward_opened_title: "Última solicitação realizada",
     description: "Escolha uma opção de resgate abaixo",
@@ -111,7 +101,6 @@ export default {
     reward_alert_modal_text:
       "Vocẽ está prestes a realizar um resgate em { type }, está certo de que deseja prosseguir com essa ação?",
   },
-
   awards: {
     title: "Meus Resgates",
     help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
@@ -120,7 +109,6 @@ export default {
     voucher_award: "Voucher { parent }",
     credit_used: "Créditos utilizados: { value }",
     finantial_value: "Valor de: { value }",
-
     infos: {
       get_date: "Solicitado em: { date }",
       prev_payment_date: "Data prevista de pagamento: { date }",
@@ -128,17 +116,14 @@ export default {
       free_date: "Liberado em: { date }",
       send_email: "Email de envio: { email }",
     },
-
     card_value: "Valor: { value }",
   },
-
   award_info: {
     deadline: "Prazo",
     validate: "Validade",
     description: "Descrição",
     use: "Utilização",
   },
-
   reward_item_more: {
     warning_invited_gift: "Giftcard será enviado para seu e-mail de cadastro",
     warning_invalid_email: "Email não confere!",
@@ -156,5 +141,12 @@ export default {
     value_name: "valor:",
     value: "R$ 30,00",
     fee: "Taxa:",
+  },
+  card_extract: {
+    creadit: "Créditos",
+    available: "disponíveis",
+    to_expire: "a expirar",
+    in_analysis: "em análise",
+    total: "Total de",
   },
 };

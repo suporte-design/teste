@@ -1,18 +1,17 @@
-<template >
+<template>
   <div
     class="
       dash-widget
       default-shadow default-rounded
       width-fit-content-flex
       bg-white
+      q-pa-md
     "
   >
     <div class="width-fit-content-flex" v-if="skeleton">
       <div class="widget-header row">
-        <div
-          class="title-widget text-ds-grey text-uppercase text-weight-medium"
-        >
-          {{ title }}
+        <div class=" text-ds-grey text-uppercase text-weight-medium">
+          <p>{{ title }}</p>
         </div>
       </div>
       <div class="widget-content q-mt-lg">
@@ -21,9 +20,7 @@
     </div>
     <div class="width-fit-content-flex" v-else>
       <div class="widget-header row">
-        <div
-          class="title-widget text-ds-grey text-uppercase text-weight-medium"
-        >
+        <div class=" text-ds-grey text-uppercase text-weight-medium">
           {{ title }}
         </div>
       </div>
@@ -92,7 +89,7 @@ export default {
 </script>
 <style lang="scss">
 .dash-widget {
-  padding: 15px;
+  padding: 18px;
   .title-widget {
     font-size: 0.8em;
   }
@@ -102,27 +99,20 @@ export default {
     color: #2b343f;
   }
 }
-
+.widget-header {
+  font-size: 11pt;
+}
+.text-counter-size {
+  font-size: 14px;
+}
 .mobile {
   .dash-widget {
-    padding: 10px;
-    .widget-content {
-      text-align: center;
-    }
-    .text-counter-size {
-      font-size: 14px;
-    }
     .text-small-info {
       font-size: 10px;
       margin: 10px;
     }
-
     .widget-footer {
       display: flex;
-      justify-content: center;
-    }
-
-    .widget-header {
       justify-content: center;
     }
   }

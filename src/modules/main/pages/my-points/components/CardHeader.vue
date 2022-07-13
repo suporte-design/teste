@@ -1,47 +1,54 @@
 <template>
-  <div class="card-header-wrapper">
-    <point-card
-      class="width-fit-content-flex"
-      label-mark="Créditos"
-      label="disponíveis"
-      img="total.png"
-      :value="points.currentPoints || 0"
-      @clicked="openPointsExtract"
-      :in_request="in_request"
-    />
-    <point-card
-      class="width-fit-content-flex"
-      label-mark="Créditos"
-      label="a expirar"
-      img="expired.png"
-      :value="points.pointsTobeExpired || 0"
-      :in_request="in_request"
-    />
-    <point-card
-      class="width-fit-content-flex"
-      label-mark="Créditos"
-      label="em análise"
-      img="analyze.png"
-      :value="points.pointsToBeReleased || 0"
-      :in_request="in_request"
-    />
-    <point-card
-      class="width-fit-content-flex"
-      label-mark="Total"
-      label="de créditos"
-      img="total.png"
-      :value="points.pointsToBeReleased + points.currentPoints || 0"
-      :in_request="in_request"
-    />
+  <div class="row">
+    <div class="col-12 col-md-3">
+      <point-card
+        :labelMark="$t('my_points.card_extract.creadit')"
+        :label="$t('my_points.card_extract.available')"
+        img="total.png"
+        :value="points.currentPoints || 0"
+        :in_request="in_request"
+      />
+    </div>
+    <div class="col-12 col-md-3">
+      <point-card
+        :label-mark="$t('my_points.card_extract.creadit')"
+        :label="$t('my_points.card_extract.to_expire')"
+        img="expired.png"
+        :value="points.pointsTobeExpired || 0"
+        :in_request="in_request"
+      />
+    </div>
+    <div class="col-12 col-md-3">
+      <point-card
+        :label-mark="$t('my_points.card_extract.creadit')"
+        :label="$t('my_points.card_extract.in_analysis')"
+        img="analyze.png"
+        :value="points.pointsToBeReleased || 0"
+        :in_request="in_request"
+      />
+    </div>
+    <div class="col-12 col-md-3">
+      <point-card
+        :label-mark="$t('my_points.card_extract.total')"
+        :label="$t('my_points.card_extract.creadit')"
+        img="total.png"
+        :value="points.pointsToBeReleased + points.currentPoints || 0"
+        :in_request="in_request"
+      />
+    </div>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
-import PointCard from "./PointCard";
 const { useGetters, useActions } = createNamespacedHelpers("my_points");
+import PointCard from "./PointCard";
+import { ref } from "vue";
+
 export default {
-  components: { PointCard },
+  components: {
+    PointCard,
+  },
   emits: ["clicked"],
   setup(props, root) {
     const in_request = ref(true),
@@ -51,19 +58,18 @@ export default {
       { fetchTotalPoints, fetchPoints } = useActions([
         "fetchTotalPoints",
         "fetchPoints",
-      ]);
+      ]),
+      openPointsExtract = () => {
+        fetchPoints();
+        root.emit("clicked");
+      };
 
     fetchTotalPoints().finally(() => (in_request.value = false));
 
-    function openPointsExtract() {
-      fetchPoints();
-      root.emit("clicked");
-    }
-
     return {
-      openPointsExtract,
       points,
       in_request,
+      openPointsExtract,
     };
   },
 };
@@ -78,7 +84,6 @@ export default {
     color: white;
   }
 }
-
 .desktop {
   .card-header-wrapper {
     margin-bottom: 50px;
