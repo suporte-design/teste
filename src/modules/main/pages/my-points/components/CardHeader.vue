@@ -1,5 +1,5 @@
 <template>
-  <div class="row">
+  <div class="row q-mt-lg">
     <div class="col-12 col-md-3">
       <point-card
         :labelMark="$t('my_points.card_extract.creadit')"
