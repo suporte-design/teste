@@ -76,6 +76,11 @@ export default {
       "(*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações.",
     title_4: "Ganhe mais créditos com ações exclusivas da plataforma",
     text_6: "Preparamos outras ações para você receber ainda mais créditos.",
+
+    percent: "Percentual:",
+    initial_value: "Valor inicial:",
+    final_value: "Valor final:",
+    value_converted: "(1 crédito = R$ 1,00)",
   },
 
   award: {

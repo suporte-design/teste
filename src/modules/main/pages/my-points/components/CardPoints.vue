@@ -2,7 +2,7 @@
   <q-card
     class="card-points card-points-compacted col-12 col-lg-3"
     ref="cardPoints"
-    v-if="initial != null && final != null"
+    v-if="showCard()"
   >
     <q-card-section
       class="card-points-header card-points-header-compacted"
@@ -58,19 +58,25 @@
       style="display: none"
     >
       <div class="row q-py-sm">
-        <div class="col-6 text-weight-bolder"><p>Percentual:</p></div>
+        <div class="col-6 text-weight-bolder">
+          <p>{{ $t("my_points.faq.percent") }}</p>
+        </div>
         <div class="col-6 text-right">
           <p>{{ percent }}</p>
         </div>
       </div>
       <div class="row q-py-sm">
-        <div class="col-6 text-weight-bolder"><p>Faixa inicial:</p></div>
+        <div class="col-6 text-weight-bolder">
+          <p>{{ $t("my_points.faq.initial_value") }}</p>
+        </div>
         <div class="col-6 text-right">
           <p>{{ toMoneyLabel(initial) }}</p>
         </div>
       </div>
       <div class="row q-py-sm">
-        <div class="col-6 text-weight-bolder"><p>Faixa final:</p></div>
+        <div class="col-6 text-weight-bolder">
+          <p>{{ $t("my_points.faq.final_value") }}</p>
+        </div>
         <div class="col-6 text-right">
           <p>{{ toMoneyLabel(final) }}</p>
         </div>
@@ -86,11 +92,11 @@ export default {
   props: {
     backgroundColor: {
       type: String,
-      default: "#fff",
+      default: "#000",
     },
     color: {
       type: String,
-      default: "#ccc",
+      default: "#fff",
     },
     level: {
       type: String,
@@ -115,34 +121,38 @@ export default {
       default: null,
     },
   },
-  setup() {
+  setup(props) {
     let isExpanded = ref(false),
       cardPoints = ref(null),
       cardPointsBody = ref(null),
       cardPointsHeader = ref(null);
 
     const expandsCard = () => {
-      isExpanded.value = !isExpanded.value;
-      if (isExpanded.value === true) {
-        cardPoints.value.$el.classList.remove("card-points-compacted");
-        cardPoints.value.$el.classList.add("card-points-expanded");
-        cardPointsHeader.value.$el.classList.remove(
-          "card-points-header-compacted"
-        );
-        cardPointsHeader.value.$el.classList.add("card-points-header-expanded");
-        cardPointsBody.value.$el.style.display = "block";
-      } else {
-        cardPoints.value.$el.classList.remove("card-points-expanded");
-        cardPoints.value.$el.classList.add("card-points-compacted");
-        cardPointsHeader.value.$el.classList.remove(
-          "card-points-header-expanded"
-        );
-        cardPointsHeader.value.$el.classList.add(
-          "card-points-header-compacted"
-        );
-        cardPointsBody.value.$el.style.display = "none";
-      }
-    };
+        isExpanded.value = !isExpanded.value;
+        if (isExpanded.value === true) {
+          cardPoints.value.$el.classList.remove("card-points-compacted");
+          cardPoints.value.$el.classList.add("card-points-expanded");
+          cardPointsHeader.value.$el.classList.remove(
+            "card-points-header-compacted"
+          );
+          cardPointsHeader.value.$el.classList.add(
+            "card-points-header-expanded"
+          );
+          cardPointsBody.value.$el.style.display = "block";
+        } else {
+          cardPoints.value.$el.classList.remove("card-points-expanded");
+          cardPoints.value.$el.classList.add("card-points-compacted");
+          cardPointsHeader.value.$el.classList.remove(
+            "card-points-header-expanded"
+          );
+          cardPointsHeader.value.$el.classList.add(
+            "card-points-header-compacted"
+          );
+          cardPointsBody.value.$el.style.display = "none";
+        }
+      },
+      showCard = () =>
+        props.initial != null && props.final != null ? true : false;
 
     return {
       isExpanded,
@@ -151,6 +161,7 @@ export default {
       cardPointsBody,
       cardPointsHeader,
       toMoneyLabel,
+      showCard,
     };
   },
 };

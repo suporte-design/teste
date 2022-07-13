@@ -22,7 +22,7 @@
       ></title-group>
       <p class="container-limited-60 text-justify text-align-left">
         {{ $t("my_points.faq.text_1") }}
-        <strong>(1 crédito = R$ 1,00)</strong>
+        <strong>{{ $t("my_points.faq.value_converted") }}</strong>
       </p>
       <title-group
         class="desktop-container q-ml-sm text-uppercase"
@@ -32,10 +32,7 @@
       <div class="row q-mb-md">
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual">
           <p>{{ $t("my_points.faq.text_2") }}</p>
-          <div
-            class="points-info-field"
-            :style="`margin: auto; background-color:${background}`"
-          >
+          <div class="points-info-field ">
             {{
               $t("my_points.faq.text_label_1", {
                 value: pri,
@@ -43,15 +40,12 @@
             }}
           </div>
         </div>
+
         <div class="col-12 col-lg-6 q-mx-auto text-align-dual padding-content">
           <p v-if="sec > 0">
             {{ $t("my_points.faq.text_3") }}
           </p>
-          <div
-            class="points-info-field"
-            :style="`margin: auto; background-color:${background}`"
-            v-if="sec > 0"
-          >
+          <div class="points-info-field" v-if="sec > 0">
             {{ $t("my_points.faq.text_label_2", { value: sec }) }}
           </div>
         </div>
@@ -71,7 +65,7 @@
         {{ $t("my_points.faq.text_4") }}
       </p>
 
-      <div class="row justify-around q-mb-lg">
+      <div class="row justify-around q-mb-lg" v-if="partner">
         <card-points
           v-for="item in clusters"
           :key="item.id"
@@ -83,7 +77,7 @@
           :final="item.end_billing_range"
           :clusterId="item.id"
           :clusterPartnerId="
-            partner.cluster_id === null ? clusters[0].id : partner.cluster_id
+            partner.cluster_id == null ? clusters[0].id : partner.cluster_id
           "
         />
       </div>
@@ -94,7 +88,7 @@
 
     <div
       class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
-      v-if="getFaqQuestions.length"
+      v-if="getFaqQuestions.length > 0"
     >
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
@@ -143,25 +137,9 @@ export default {
   setup() {
     const pri = ref(""),
       sec = ref(""),
-      clusters = ref(""),
+      clusters = ref([]),
       splitException = ref(""),
-      // faqQuestions = ref(null),
-      partner = ref(null),
-      background = ref("#ff770e");
-
-    const {
-        fetchCommission,
-        fetchSplitExceptions,
-        fetchPartner,
-        fetchSplitClusters,
-        fetchFaqQuestions,
-      } = useActions([
-        "fetchCommission",
-        "fetchSplitExceptions",
-        "fetchPartner",
-        "fetchSplitClusters",
-        "fetchFaqQuestions",
-      ]),
+      partner = ref([]),
       {
         getCommission,
         getSplitExceptions,
@@ -175,17 +153,30 @@ export default {
         "getCluster",
         "getFaqQuestions",
       ]),
-      getCurrentCluster = async (cluster_id) => {
-        if (getCluster.value.length > 0 && cluster_id != null) {
-          await getCluster.value.forEach((el) => {
+      {
+        fetchCommission,
+        fetchSplitExceptions,
+        fetchPartner,
+        fetchSplitClusters,
+        fetchFaqQuestions,
+      } = useActions([
+        "fetchCommission",
+        "fetchSplitExceptions",
+        "fetchPartner",
+        "fetchSplitClusters",
+        "fetchFaqQuestions",
+      ]),
+      getCurrentCluster = (cluster_id) => {
+        if (clusters.value.length > 0 && cluster_id != null) {
+          clusters.value.forEach((el) => {
             if (el.id == cluster_id) {
               pri.value = parseInt(el.percent_default);
-              background.value = el.color;
             }
           });
         }
       };
 
+    // TODO: Essa forma de trabalhar com onMounted não é recomendável
     onMounted(async () => {
       await fetchCommission();
       pri.value = parseInt(getCommission.value[0].fixed_percent);
@@ -201,14 +192,13 @@ export default {
     });
 
     return {
-      getCommission,
       pri,
       sec,
+      partner,
       clusters,
+      getCommission,
       splitException,
       getFaqQuestions,
-      partner,
-      background,
       getCurrentCluster,
     };
   },
@@ -234,23 +224,19 @@ p {
   transform: translateX(-50%);
   background-color: #00000033;
 }
-
 .text-align-dual {
   text-align: center;
 }
-
 .page-title {
   font-size: 1.8rem;
   color: #5c5c5c;
 }
-
 .title-container {
   width: 70%;
   font-size: 1.6rem;
   margin: 0 auto;
   display: block;
 }
-
 .text-grey-info-card {
   color: #707070;
   font-size: 1.4rem;
@@ -282,9 +268,10 @@ body #app {
 }
 
 .points-info-field {
+  margin: auto;
   width: 65%;
   text-align: center;
-  background-color: #ff770e;
+  background-color: #666564;
   border-radius: 15px;
   box-shadow: none;
   color: white;
@@ -310,7 +297,6 @@ body #app {
   .padding-content {
     padding-top: 1em;
   }
-
   .container-limited-60 {
     width: 100%;
   }
@@ -326,7 +312,6 @@ body #app {
   .sub-title-info {
     font-size: 1.5rem !important;
   }
-
   .info-text-card-point {
     width: 87%;
     margin: 1.5rem auto;
@@ -340,15 +325,12 @@ body #app {
   .points-info-container {
     padding-bottom: 2rem;
   }
-
   .break-line {
     display: none;
   }
-
   .sub-title-info {
     font-size: 1.4rem !important;
   }
-
   .container-limited-80 {
     width: 90%;
   }
