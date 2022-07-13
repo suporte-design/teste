@@ -77,4 +77,5 @@ export default {
     powered_by: "Powered by",
     version: "Versão: { value }",
   },
+  show_extract: "Ver Meu Extrato Completo",
 };
