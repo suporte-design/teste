@@ -63,7 +63,7 @@ export default {
 
 <style scoped lang="scss">
 .control-period {
-  max-width: 300px;
+  width: 300px;
 }
 .mobile {
   .control-period {
