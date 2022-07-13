@@ -18,15 +18,13 @@
         flat
         row-key="name"
       >
-        <template v-slot:bottom>
-          <div class="row justify-center full-width">
-            <router-link :to="{ name: 'my-points' }" class="link"
-              >Ver Meu Extrato Completo</router-link
-            >
-          </div>
-        </template>
       </q-table>
     </q-scroll-area>
+    <div class="row justify-center full-width">
+      <router-link :to="{ name: 'my-points' }" class="link"
+        >{{$t('global.show_extract')}}</router-link
+      >
+    </div>
   </div>
 </template>
 
