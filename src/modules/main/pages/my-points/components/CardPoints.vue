@@ -11,14 +11,18 @@
             class="col-2 column justify-center items-center"
             v-if="clusterPartnerId === clusterId"
           >
-            <img src="../assets/icons/user-icon.svg" alt="" />
+            <img
+              src="/awards-icons/person.png"
+              style="width: 3em;"
+              alt="USER"
+            />
           </div>
           <div
             :class="
               `${
                 clusterPartnerId === clusterId
-                  ? 'col-8'
-                  : 'col-10 q-pl-md q-my-sm'
+                  ? 'col-9'
+                  : 'col-11 q-pl-md q-my-sm'
               } column justify-around items-start`
             "
           >
@@ -36,10 +40,9 @@
               >{{ $t("global.u_are_here") }}</span
             >
           </div>
-          <div class="col-2 column justify-center items-center">
+          <div class="col-1 column justify-center items-center">
             <img
-              src="../assets/icons/down-arrow-icon.svg"
-              alt=""
+              :src="`${getArrowIcon()}`"
               :style="
                 `transform: ${
                   isExpanded === true ? 'rotate(180deg)' : 'rotate(0)'
@@ -78,10 +81,11 @@
     </q-card>
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-
 import { ref } from "vue";
+
 export default {
   props: {
     backgroundColor: {
@@ -151,17 +155,24 @@ export default {
       };
 
     return {
+      showCard,
       isExpanded,
-      expandsCard,
       cardPoints,
+      expandsCard,
+      toMoneyLabel,
       cardPointsBody,
       cardPointsHeader,
-      toMoneyLabel,
-      showCard,
+      getArrowIcon: () => {
+        return props.backgroundColor == "#000000" ||
+          props.backgroundColor == "#000000"
+          ? "/awards-icons/down-arrow-icon.svg"
+          : "/awards-icons/down-arrow-icon-black.svg";
+      },
     };
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .card-points {
   border-radius: 15px;
