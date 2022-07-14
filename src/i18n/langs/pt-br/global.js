@@ -78,4 +78,5 @@ export default {
     version: "Versão: { value }",
   },
   show_extract: "Ver Meu Extrato Completo",
+  u_are_here: "Você está aqui",
 };
