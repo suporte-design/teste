@@ -190,6 +190,5 @@ export default {
   padding-bottom: 10px;
   margin-bottom: 10px;
   margin: auto;
-  border: 1px solid black;
 }
 </style>
