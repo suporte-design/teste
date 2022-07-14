@@ -76,9 +76,7 @@
           :initial="item.init_billing_range"
           :final="item.end_billing_range"
           :clusterId="item.id"
-          :clusterPartnerId="
-            partner.cluster_id == null ? clusters[0].id : partner.cluster_id
-          "
+          :clusterPartnerId="partner.cluster_id"
         />
       </div>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
