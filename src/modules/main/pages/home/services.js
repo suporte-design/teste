@@ -115,7 +115,7 @@ export default {
    */
   rewardPointsReceived: () => ({
     method: "GET",
-    url: "/api/v1/partner-dash/pointsReceived",
+    url: "/api/v1/partner-dash/points-received",
     baseURL: baseUrlReward,
   }),
 
@@ -124,7 +124,7 @@ export default {
    */
   rewardPointsRescued: () => ({
     method: "GET",
-    url: "/api/v1/partner-dash/pointsRescued",
+    url: "/api/v1/partner-dash/points-rescued",
     baseURL: baseUrlReward,
   }),
 
@@ -142,7 +142,7 @@ export default {
    */
   rewardPointsExpireSoon: () => ({
     method: "GET",
-    url: "/api/v1/partner-dash/pointsExpireSoon/{inNexMonths}",
+    url: "/api/v1/partner-dash/points-expire-soon/{inNexMonths}",
     baseURL: baseUrlReward,
   }),
 
@@ -160,7 +160,7 @@ export default {
    */
   rewardPointsRange: () => ({
     method: "GET",
-    url: "/api/v1/partner-dash/pointsperday",
+    url: "/api/v1/partner-dash/points-per-day",
     baseURL: baseUrlReward,
   }),
 
