@@ -199,13 +199,12 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
  */
 export const getVisitorsData = ({ visitors_data }) => {
   const getPercent = (v1, v2) => {
-    if (v1 < v2 && v1 != 0) {
-      return 100 - (v1 * 100) / v2;
-    } else if (v1 > v2 && v2 != 0) {
-      return (v1 * 100) / v2;
-    } else {
-      return 0;
-    }
+    let percentValue = (v1 * 100) / v2;
+    return v1 < v2 && v1 != 0
+      ? 100 - percentValue
+      : v1 > v2 && v2 != 0
+      ? percentValue - 100
+      : 0;
   };
 
   if (visitors_data) {
@@ -219,6 +218,7 @@ export const getVisitorsData = ({ visitors_data }) => {
       up_down_color: newValue >= OldValue ? "#008000" : "#ff0000",
     };
   }
+
   return {
     value: 0,
     percent: 0,

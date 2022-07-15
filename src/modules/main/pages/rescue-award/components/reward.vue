@@ -1,5 +1,5 @@
 <template>
-  <div class="reward default-card-border default-rounded">
+  <div class="reward default-card-border default-rounded q-ma-sm">
     <div class="title" v-html="title" />
     <div class="icon-content text-center">
       <q-img width="5em" :src="option.image" />

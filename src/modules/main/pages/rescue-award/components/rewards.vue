@@ -1,21 +1,21 @@
 <template>
-  <div class="bg-white default-rounded default-card-border">
+  <div class="bg-white default-rounded q-ma-sm q-pb-sm">
     <h6
-      class="q-pt-lg q-pl-lg text-grey-10 text-weight-light"
+      class="q-pt-lg  q-pl-lg q-mt-md text-grey-10 text-weight-light"
       v-html="$t('my_points.award.description')"
-    />
-    <p
-      v-if="!hasPointToRescue"
-      style="font-size: 14pt"
-      class="text-center text-red text-weight-light"
-      v-html="$t('my_points.award.cannotRescue')"
-    />
-    <p
-      v-if="!hasPointToRescue"
-      style="font-size: 11pt; margin-top: -1em"
-      class="text-center text-dark text-weight-light"
-      v-html="$t('my_points.award.cannotRescueLabel')"
-    />
+    ></h6>
+    <div :class="!hasPointToRescue ? 'q-pb-sm' : ''" v-if="!hasPointToRescue">
+      <p
+        style="font-size: 13pt"
+        class="text-center text-red text-weight-light"
+        v-html="$t('my_points.award.cannotRescue')"
+      ></p>
+      <p
+        style="font-size: 11pt; margin-top: -1em"
+        class="text-center text-dark text-weight-light"
+        v-html="$t('my_points.award.cannotRescueLabel')"
+      ></p>
+    </div>
     <div class="row justify-around q-ma-lg q-pt-sm q-pb-lg" v-if="in_request">
       <reward-skeleton v-for="skeleton in 3" :key="skeleton" />
     </div>

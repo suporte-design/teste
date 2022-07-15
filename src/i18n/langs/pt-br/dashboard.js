@@ -10,8 +10,7 @@ export default {
   visitors: "Visitantes",
   voucher_title: "Voucher",
   invite_title: "Você tem {value} convites",
-  invite_help:
-    "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard ",
+  invite_help: "Últimos 5 lançamentos realizados",
   last_points_released: "Últimos lançamentos",
   order_quantity: "Pedidos",
   commission_opened: "Bonificações",

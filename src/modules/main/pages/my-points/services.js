@@ -26,7 +26,7 @@ export default {
 
     /**
      * @api-version 1
-     *
+     * 
      * @returns {{method: string, url: string}}
      */
     getFaqQuestions: () => ({ method: "GET", url: 'api/v1/infos/get-more-points', baseURL: baseUrlReward }),

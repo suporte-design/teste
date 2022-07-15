@@ -111,14 +111,14 @@
                     v-for="(dataInfo, i) in info"
                     :key="i"
                     class="
-                    text-weight-bolder text-grey-8 text-uppercase text-justify
-                    q-mb-sm
-                  "
+                      text-weight-bolder text-grey-8 text-uppercase text-justify
+                      q-mb-sm
+                    "
                   >
                     <div class="" v-html="dataInfo.chave" />
                     <p
-                      class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                      style="font-size: 9pt;"
+                      class="text-justify q-mt-sm text-uppercase text-grey-8"
+                      style="font-size: 9pt"
                       v-html="dataInfo.valor"
                     />
                   </div>
@@ -126,14 +126,14 @@
                 <div>
                   <div
                     class="
-                    text-weight-bolder text-grey-8 text-uppercase text-justify
-                    q-mb-sm
-                  "
+                      text-weight-bolder text-grey-8 text-uppercase text-justify
+                      q-mb-sm
+                    "
                     v-html="info.chave"
                   ></div>
                   <p
-                    class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                    style="font-size: 9pt;"
+                    class="text-justify q-mt-sm text-uppercase text-grey-8"
+                    style="font-size: 9pt"
                     v-html="info.valor"
                   />
                 </div>
@@ -141,7 +141,6 @@
             </q-card-section>
           </q-card>
         </q-expansion-item>
-
         <q-expansion-item
           expand-separator
           icon="add"
@@ -163,8 +162,8 @@
                   {{ $t("my_points.award_info.deadline") }}
                 </div>
                 <p
-                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                  style="font-size: 9pt;"
+                  class="text-justify q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt"
                 >
                   {{ descriptionDetails(itemSelected).prazo }}
                 </p>
@@ -177,8 +176,8 @@
                   {{ $t("my_points.award_info.validate") }}
                 </div>
                 <p
-                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                  style="font-size: 9pt;"
+                  class="text-justify q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt"
                 >
                   {{ descriptionDetails(itemSelected).validade }}
                 </p>
@@ -191,8 +190,8 @@
                   {{ $t("my_points.award_info.description") }}
                 </div>
                 <p
-                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                  style="font-size: 9pt;"
+                  class="text-justify q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt"
                 >
                   {{ descriptionDetails(itemSelected).descricao }}
                 </p>
@@ -206,8 +205,8 @@
                   {{ $t("my_points.award_info.use") }}
                 </div>
                 <p
-                  class="text-justify  q-mt-sm text-uppercase text-grey-8"
-                  style="font-size: 9pt;"
+                  class="text-justify q-mt-sm text-uppercase text-grey-8"
+                  style="font-size: 9pt"
                 >
                   {{ descriptionDetails(itemSelected).utilizacao }}
                 </p>
@@ -236,11 +235,11 @@
               name: itemSelected.produto_nome.split(' -')[0],
             })
           "
-        />
+        ></span>
         <span
           v-else
           v-html="$t('my_points.reward_gift.alert_to_show_secound')"
-        />
+        ></span>
       </q-card-section>
 
       <q-card-section

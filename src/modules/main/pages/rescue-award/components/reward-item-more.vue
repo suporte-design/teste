@@ -6,7 +6,7 @@
       </q-card-section>
 
       <q-card-section class="q-pt-none q-mb-lg column items-center">
-        <p>{{$t('my_points.reward_item_more.warning_invited_gift')}}</p>
+        <p>{{ $t("my_points.reward_item_more.warning_invited_gift") }}</p>
         <p>
           <strong>{{ emailHidden }}</strong>
         </p>
@@ -20,27 +20,29 @@
         />
         <div v-show="emailWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
-            <div role="alert">{{$t('my_points.reward_item_more.warning_invalid_email')}}</div>
+            <div role="alert">
+              {{ $t("my_points.reward_item_more.warning_invalid_email") }}
+            </div>
           </div>
         </div>
       </q-card-section>
       <ul class="q-mb-lg">
-        <li>{{$t('my_points.reward_item_more.warning_action')}}</li>
+        <li>{{ $t("my_points.reward_item_more.warning_action") }}</li>
         <li>
-          {{$t('my_points.reward_item_more.warning_gift_send')}}<br />
-          <strong
-            > {{$t('my_points.reward_item_more.warning_voucher_acess')}}</strong
+          {{ $t("my_points.reward_item_more.warning_gift_send") }}<br />
+          <strong>
+            {{ $t("my_points.reward_item_more.warning_voucher_acess") }}</strong
           >
         </li>
         <li>
-          {{$t('my_points.reward_item_more.warning_security_email_postal')}}
+          {{ $t("my_points.reward_item_more.warning_security_email_postal") }}
         </li>
         <li>
-          {{$t('my_points.reward_item_more.warning_security_gift')}}
+          {{ $t("my_points.reward_item_more.warning_security_gift") }}
         </li>
       </ul>
       <q-card-section class="q-pt-none column items-center q-mb-lg q-mt-lg">
-        <p>{{$t('my_points.reward_item_more.type_agree')}}</p>
+        <p>{{ $t("my_points.reward_item_more.type_agree") }}</p>
         <q-input
           filled
           label="'Aceito'"
@@ -52,7 +54,7 @@
         <div v-show="confirmWrong" class="q-mt-sm row justify-center">
           <div class="text-red-7">
             <div role="alert">
-              {{$t('my_points.reward_item_more.warning_agree_incorrect')}}
+              {{ $t("my_points.reward_item_more.warning_agree_incorrect") }}
             </div>
           </div>
         </div>
@@ -67,10 +69,12 @@
     <p class="title">{{ item.title }}</p>
     <q-img :src="item.image" />
     <p class="price text-subtitle1">
-      <span>{{$t('my_points.reward_item_more.value_name')}}</span><span> {{ toMoneyLabel(option.value) }}</span>
+      <span>{{ $t("my_points.reward_item_more.value_name") }}</span
+      ><span> {{ toMoneyLabel(option.value) }}</span>
     </p>
     <p class="tax text-subtitle1" v-if="false">
-      <span>{{$t('my_points.reward_item_more.fee')}}</span> <span>{{$t('my_points.reward_item_more.value')}}</span>
+      <span>{{ $t("my_points.reward_item_more.fee") }}</span>
+      <span>{{ $t("my_points.reward_item_more.value") }}</span>
     </p>
     <q-btn @click="openModal" color="white" label="Selecione" flat />
   </div>
@@ -100,42 +104,39 @@ export default {
       { emailHidden, userEmail } = useGetters({
         emailHidden: "userEmailHidden",
         userEmail: "userEmail",
-      });
-
-    function openModal() {
-      dialog.value = true;
-    }
-
-    function onButtonClick() {
-      emailWrong.value = false;
-      confirmWrong.value = false;
-
-      if (
-        email.value === userEmail.value &&
-        confirm.value.toLowerCase() === "aceito"
-      ) {
-        root.emit("selected", { ...props.item });
-      } else {
-        if (email.value !== userEmail.value) {
-          emailWrong.value = true;
+      }),
+      openModal = () => {
+        dialog.value = true;
+      },
+      onButtonClick = () => {
+        emailWrong.value = false;
+        confirmWrong.value = false;
+        if (
+          email.value === userEmail.value &&
+          confirm.value.toLowerCase() === "aceito"
+        ) {
+          root.emit("selected", { ...props.item });
+        } else {
+          if (email.value !== userEmail.value) {
+            emailWrong.value = true;
+          }
+          if (confirm.value.toLowerCase() !== "aceito") {
+            confirmWrong.value = true;
+          }
         }
-        if (confirm.value.toLowerCase() !== "aceito") {
-          confirmWrong.value = true;
-        }
-      }
-    }
+      };
 
     return {
-      openModal,
-      onButtonClick,
-      emailWrong,
-      confirmWrong,
-      dialog,
-      userEmail,
-      confirm,
       email,
+      dialog,
+      confirm,
+      userEmail,
+      emailWrong,
       emailHidden,
       toMoneyLabel,
+      confirmWrong,
+      openModal,
+      onButtonClick,
     };
   },
 };
