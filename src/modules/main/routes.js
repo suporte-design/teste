@@ -199,6 +199,32 @@ export default [
         }
       },
       {
+        path: 'courses',
+        name: 'courses',
+        component: () => import('./pages/courses/index'),
+        meta: {
+          visible: true,
+          label: "menu.courses",
+          icon: 'collections_bookmark'
+        }
+      },
+      {
+        path: 'course/:id',
+        name: 'course',
+        component: () => import('./pages/course/index'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
+        path: 'courses/desc/:slug',
+        name: 'courses.desc',
+        component: () => import('./pages/courses/show'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
         path: 'sales',
         name: 'sales',
         component: () => import('./pages/sales/index'),

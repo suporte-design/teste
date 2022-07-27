@@ -1,43 +1,48 @@
 <template>
-  <div class="row q-mt-lg" v-if="badges.length">
-    <q-badge v-for="(badge, key) in badges" class="bg-white q-mr-sm default-card-border" rounded :key="key">
-     <div class="row q-pr-sm q-pl-sm items-center justify-between">
-       <span class="text-black">{{ badge.label }}</span>
-       <q-btn
-           @click="remove(badge)"
-           flat
-           color="red"
-           icon="close"
-           unelevated
-           outline
-           dense
-           size="1em"
-           :ripple="false"
-       />
-     </div>
-    </q-badge>
-  </div>
+  <search-bar
+      class="full-width default-card-border"
+      style="max-width: 300px"
+      :expanded="true"
+      :clear-watch="clearWatch"
+      @updated="onUpdatedSearchValue"
+  />
 </template>
 <script>
-import {ref} from "vue";
+import SearchBar from "@/modules/main/components/search-bar";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {nextTick, ref, watch,} from "vue";
 const {useGetters, useActions} = createNamespacedHelpers('courses')
 
 export default {
+  components: {SearchBar},
   setup () {
-    const {badges} = useGetters({
-          badges: 'inFilterBadges',
-        }), {clearBadgeAction} = useActions(['clearBadgeAction']),
-        model = ref(null);
 
-    function remove(badge) {
-      clearBadgeAction(badge)
+    const clearWatch = ref(0),
+        {badges_cleaned, filter} = useGetters({
+          badges_cleaned: 'getBadgeChanges',
+          filter: 'getFilter',
+        }),
+        {setSearchFilerAction} = useActions(['setSearchFilerAction'])
+
+    watch(badges_cleaned,  () => {
+      nextTick( () => {
+        if(!filter.value.q){
+          clearWatch.value++
+        }
+      })
+    })
+
+    function onUpdatedSearchValue(value)
+    {
+      if(value && value.length){
+        setSearchFilerAction(value)
+      } else {
+        setSearchFilerAction(null)
+      }
     }
-
     return {
-      model,
-      badges,
-      remove,
+      clearWatch,
+      onUpdatedSearchValue,
     }
   }
 }

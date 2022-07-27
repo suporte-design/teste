@@ -23,6 +23,7 @@ const urls = {
         baseUrlReward: 'https://homapi.flip.net.br/flip-reward',
         baseUrlOMS: 'https://homapi.flip.net.br/flip-oms',
         baseUrlCC: 'https://homapi.flip.net.br/flip-cc',
+        baseUrlLearning: 'https://homapi.flip.net.br/flip-learning',
     },
     production: {
         host: 'https://api.flip.net.br',
@@ -31,6 +32,7 @@ const urls = {
         baseUrlReward: 'https://api.flip.net.br/reward',
         baseUrlOMS: 'https://api.flip.net.br/oms',
         baseUrlCC: 'https://api.flip.net.br/cc',
+        baseUrlLearning: 'https://api.flip.net.br/learning',
     },
     local: {
         host: 'http://localhost:8090/',
@@ -39,6 +41,7 @@ const urls = {
         baseUrlOMS: 'http://localhost:8091',
         baseUrlReward: 'http://localhost:8068',
         baseUrlCC: 'http://localhost:8110',
+        baseUrlLearning: 'http://localhost:8111',
     }
 }
 

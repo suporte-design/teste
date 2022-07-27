@@ -1,0 +1,82 @@
+<template>
+  <div class=" q-pa-sm bg-white default-card-border default-rounded">
+    <div class="row" :class="{
+      'no-wrap justify-between': $q.platform.is.desktop,
+      'justify-center': $q.platform.is.mobile,
+    }">
+      <q-tabs
+          no-caps
+          narrow-indicator
+          v-model="tab"
+          align="left"
+          dense
+          @update:model-value="onTabChange"
+      >
+        <q-tab :ripple="false" name="notEnrolled" label="Inicio" />
+        <q-tab :ripple="false" name="inProgress" label="Em Processo" />
+        <q-tab :ripple="false" name="finished" label="Finalizado" />
+      </q-tabs>
+      <search-filter :class="{'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile}"/>
+    </div>
+    <q-expansion-item v-if="tab === 'notEnrolled'"
+                      v-model="expandFilters"
+                      class="q-mt-sm"
+                      dense
+                      icon="filter_alt"
+                      label="Mais filtros">
+      <div class="row q-pa-sm">
+        <filter-category class="q-mr-sm" />
+        <price-filter class="q-mr-sm" />
+      </div>
+    </q-expansion-item>
+  </div>
+  <badges />
+  <q-tab-panels class="bg-transparent" v-model="tab" animated>
+    <q-tab-panel class="no-scroll no-padding" name="notEnrolled">
+      <courses-not-enrolled />
+    </q-tab-panel>
+  </q-tab-panels>
+</template>
+<script>
+import {ref} from "vue";
+import FilterCategory from "@/modules/main/pages/courses/components/FilterCategory";
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import Badges from "@/modules/main/pages/courses/components/badges";
+import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
+import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
+import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
+const { useActions } = createNamespacedHelpers("courses");
+
+export default {
+  components: {
+    CoursesNotEnrolled,
+    SearchFilter,
+    PriceFilter,
+    Badges,
+    FilterCategory,
+  },
+  setup() {
+
+    const {fetchCategoriesAction, resetAllFilterAction} =
+        useActions(['fetchCategoriesAction', 'resetAllFilterAction'])
+
+    fetchCategoriesAction()
+
+    const tab = ref('notEnrolled'),
+        expandFilters = ref(false)
+
+    function onTabChange(tab){
+      expandFilters.value = false
+      resetAllFilterAction(tab)
+    }
+
+    return {
+      tab,
+      expandFilters,
+      onTabChange
+    }
+  },
+};
+</script>
+<style scoped lang="scss">
+</style>

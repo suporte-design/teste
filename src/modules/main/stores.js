@@ -11,6 +11,8 @@ import my_points from './pages/my-points/store'
 import components from "./components/store";
 import rescue_award from "./pages/rescue-award/store";
 import hierarchy from "./pages/hierarchy/store";
+import courses from "./pages/courses/store";
+import course from "./pages/course/store";
 
 /**
  * export all the store modules
@@ -29,4 +31,6 @@ export default {
     notifications,
     rescue_award,
     components,
+    courses,
+    course,
 }

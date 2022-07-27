@@ -8,6 +8,7 @@ export default {
     me_store: 'Minha Loja',
     my_points: 'Resgatar meus créditos',
     commission: 'Minhas Bonificações ',
+    courses: 'Cursos ',
     notifications: "Minhas notificações",
     my_points_recueds: "Meus Prêmios",
     account: {

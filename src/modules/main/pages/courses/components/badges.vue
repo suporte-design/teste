@@ -3,7 +3,17 @@
     <q-badge v-for="(badge, key) in badges" class="bg-white q-mr-sm default-card-border" rounded :key="key">
      <div class="row q-pr-sm q-pl-sm items-center justify-between">
        <span class="text-black">{{ badge.label }}</span>
-       <q-btn flat color="red" icon="close" unelevated outline dense size="1em" :ripple="false" />
+       <q-btn
+           @click="remove(badge)"
+           flat
+           color="red"
+           icon="close"
+           unelevated
+           outline
+           dense
+           size="1em"
+           :ripple="false"
+       />
      </div>
     </q-badge>
   </div>
@@ -17,21 +27,17 @@ export default {
   setup () {
     const {badges} = useGetters({
           badges: 'inFilterBadges',
-        }), {setFilterCategoriesAction} = useActions(['setFilterCategoriesAction']),
+        }), {clearBadgeAction} = useActions(['clearBadgeAction']),
         model = ref(null);
 
-    function setFilterValue(categories) {
-      setFilterCategoriesAction(
-          categories.length
-              ? categories.map( category => category.id )
-              : null
-      )
+    function remove(badge) {
+      clearBadgeAction(badge)
     }
 
     return {
       model,
       badges,
-      setFilterValue,
+      remove,
     }
   }
 }

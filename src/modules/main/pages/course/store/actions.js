@@ -37,7 +37,6 @@ export const setCourse = ({ commit}, payload) => {
  * @param payload
  */
 export const nextCourseAction = ({ commit, state, dispatch}) => {
-    console.log(1)
     let content = findNextContentAvailable(
         filterSection(state.course.sections)
     )
@@ -59,8 +58,10 @@ export const nextCourseAction = ({ commit, state, dispatch}) => {
 export const fetchCourseItems = ({dispatch}, payload) => {
     return new Promise((resolve, reject) => {
         services.course.course({}, payload).then((response) => {
-            dispatch('setCourse', response)
-            resolve(response)
+            let dt = {...response.course, ...response}
+            delete dt.course
+            dispatch('setCourse', dt)
+            resolve(dt)
         }).catch((error) => reject(error))
     })
 }
