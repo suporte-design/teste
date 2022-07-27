@@ -1,0 +1,8 @@
+/**
+ Export all getters from state
+*/
+/**
+ * @param course_opened
+ */
+export const getCourseOpened = ({ course_opened }) => course_opened
+export const getNextCourseCount = ({ count_course_next }) => count_course_next
