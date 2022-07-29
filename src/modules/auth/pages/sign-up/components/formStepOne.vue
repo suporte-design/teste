@@ -85,7 +85,6 @@ import {
 } from "@/shared/form-presets";
 import { ref, nextTick } from "vue";
 import { Field, Form } from "vee-validate";
-import { VueRecaptcha } from "vue-recaptcha";
 import { useRoute } from "vue-router";
 
 export default {
@@ -93,7 +92,6 @@ export default {
   components: {
     Form,
     Field,
-    VueRecaptcha,
   },
   props: {
     typePerson: {
@@ -154,16 +152,25 @@ export default {
         initialValues.value = newInitialValues;
       },
       onSubmit = (values) => {
-        in_request.value = true;
-        let data = {
-          ...values,
-          type_person: personType.value,
-          facebook_id: route.query.id || null,
-        };
-        root.emit("finished", data);
-      };
+        // reCAPTCHA
+        this.$recaptcha("login")
+          .then((token) => {
+            console.log(token);
+          })
+          .catch((error) => {
+            console.log(error);
+          });
 
-    alert("Teste development");
+        setTimeout(() => {
+          in_request.value = true;
+          let data = {
+            ...values,
+            type_person: personType.value,
+            facebook_id: route.query.id || null,
+          };
+          root.emit("finished", data);
+        }, 1000000);
+      };
 
     return {
       personType,
