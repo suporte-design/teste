@@ -15,7 +15,7 @@ export const getCourses = ({ courses }) => {
 }
 
 /**
- * @param categories
+ * @param courses
  * @returns {*}
  */
 export const getPaginationResource = ( { courses } ) => {
@@ -23,6 +23,42 @@ export const getPaginationResource = ( { courses } ) => {
     delete pagination.data
     return pagination;
 }
+
+/**
+ * @param courses_finished
+ * @returns {*}
+ */
+export const getFinishedPaginationResource = ( { courses_finished } ) => {
+    let pagination = Object.assign({ current_page: 1 }, courses_finished)
+    delete pagination.data
+    return pagination;
+}
+
+/**
+ * @param courses_finished
+ * @returns {*[]|*}
+ */
+export const getCoursesFinished = ({ courses_finished }) => {
+    if(courses_finished.data){
+        return courses_finished.data
+    }
+
+    return []
+}
+
+/**
+ * @param courses_in_process
+ * @returns {*[]|*}
+ */
+export const getCoursesInProgress = ({ courses_in_process }) => {
+    if(courses_in_process){
+        return courses_in_process
+    }
+
+    return []
+}
+
+
 
 /**
  * @param in_request

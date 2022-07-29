@@ -9,15 +9,15 @@
   <div class="row wrap-reverse default-card-border default-rounded bg-white q-pa-lg">
     <div class="col-lg-8 col-md-8 col-xs-12">
       <h5 class="text-weight-bold text-blue-grey-9 q-mb-md">{{ course.name }}</h5>
+      <q-rating
+          size="sm"
+          color="orange-11"
+          readonly
+          model-value="5"
+      />
+      <p class="text-blue-grey-9 q-mb-md q-mt-lg" v-html="course.subtitle"></p>
       <div class="row q-mb-md">
-        <q-btn outline rounded class="q-mr-sm" color="dark" size=".8em" :label="course.category.category" />
-      </div>
-      <p class="text-blue-grey-9 q-mb-md" v-html="course.subtitle"></p>
-      <div class="row q-mb-md">
-        <q-btn round flat color="blue-grey-9" icon="fab fa-youtube" size="md" />
-        <q-btn round flat color="blue-grey-9" icon="fab fa-tiktok" size="md" />
-        <q-btn round flat color="blue-grey-9" icon="fab fa-vimeo" size="md" />
-        <q-btn round flat color="blue-grey-9" icon="fab fa-instagram" size="md" />
+        <q-btn unelevated rounded class="q-mr-sm" color="orange-3" size=".8em" :label="course.category.category" />
       </div>
     </div>
     <div class="col-lg-4 col-md-4 col-xs-12 self-center">
@@ -29,20 +29,92 @@
       />
     </div>
   </div>
-  <div class="row q-mt-lg">
-    <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 default-card-border default-rounded bg-white q-pa-lg">
-      <p class="text-weight-bold text-uppercase text-blue-grey-9 q-mb-md">Descritivo da misssão</p>
-      <div class="content-description overflow-hidden" :style="{height: expand_description ? 'auto': '300px'}"
-           v-html="course.summary"></div>
-      <div class="full-width text-center" v-if="!expand_description">
-        <q-btn flat :ripple="false" @click="expand_description = true" color="primary" :label="$t('global.show_more')" />
+  <div class="row q-mt-lg wrap-reverse">
+    <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12" :class="{
+      'q-mt-lg': $q.platform.is.mobile,
+    }">
+      <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="what_will_learn.length">
+        <p class="text-weight-bold text-uppercase text-blue-grey-9">O que você vai aprender</p>
+        <content-control>
+          <div class="row">
+            <div class="row no-wrap text-grey-7 q-mt-md col-sm-6 col-xs-12" v-for="(r, key) in what_will_learn"
+                 :key="`what_will_learn-${key}`">
+              <q-icon class="col-1 self-center" name="check" size="1.5em" />
+              <div class="col-11">{{r}}</div>
+            </div>
+          </div>
+        </content-control>
+      </div>
+      <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-lg" v-if="course.summary">
+        <p class="text-weight-bold text-uppercase text-blue-grey-9 q-mb-md">Descritivo do curso</p>
+        <content-control>
+          <div v-html="course.summary"></div>
+        </content-control>
+      </div>
+      <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="requisites.length">
+        <p class="text-weight-bold text-uppercase text-blue-grey-9">Pré-requisitos</p>
+        <content-control>
+          <div class="row">
+            <div class="row no-wrap text-grey-7 q-mt-md col-sm-6 col-xs-12"
+                 v-for="(r, key) in requisites" :key="`requisites-${key}`">
+              <q-icon class="col-1 self-center" name="check" size="1.5em" />
+              <div class="col-11">{{r}}</div>
+            </div>
+          </div>
+        </content-control>
+      </div>
+      <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="course.related_courses.length">
+        <p class="text-weight-bold text-uppercase text-blue-grey-9">Cursos Relacionados</p>
+        <div class="row q-pt-lg q-col-gutter-xs full-width justify-start">
+          <div class="course-display"
+               v-for="related in course.related_courses" :key="`related-${related.id}`">
+            <course-item class="no-shadow"
+                         :course="related"
+                         :key="`course-related-item-${related.id}`"
+                         :style="{maxWidth: '200px'}"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="course.creators.length">
+        <p class="text-weight-bold text-uppercase text-blue-grey-9">CREATOR</p>
+        <div class="row" v-for="creator in course.creators" :key="`creator-${creator.id}`">
+          <div class="row col-12">
+            <div class="col-md-2 col-xs-12">
+              <q-img
+                  :src="creator.image"
+                  style="height: 140px; max-width: 150px"
+              >
+                <template v-slot:error>
+                  <q-img
+                      :src="ImgNotFound"
+                      style="height: 140px; max-width: 150px"
+                  />
+                </template>
+              </q-img>
+            </div>
+            <q-separator color="blue-grey-4" inset vertical class="q-ml-lg q-mr-lg"  />
+            <div class="col-md-8 col-xs-12">
+              <p class="text-weight-bold text-blue-grey-8">{{creator.presentation_name}}</p>
+              <p class="q-mt-lg text-blue-grey-8" v-html="creator.bio" />
+            </div>
+          </div>
+          <q-separator color="blue-grey-1" inset class="q-mt-lg q-mb-lg full-width"  />
+        </div>
+        <div class="column text-left">
+          <p class="text-weight-bold text-blue-grey-8">Conquiste seus sonhos aqui</p>
+          <p class="text-blue-grey-8">
+            Aprender mantém você na liderança<br>
+            Obtenha habilidades sob demanda para impressionar qualquer pessoa
+          </p>
+        </div>
       </div>
     </div>
-    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 self-stretch">
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 self-end">
       <div class="default-card-border full-height default-rounded bg-white q-pa-lg"
            :class="{
             'q-ml-lg': !$q.platform.is.mobile,
-            'q-mt-lg column reverse': $q.platform.is.mobile,
+            'column reverse': $q.platform.is.mobile,
          }"
       >
         <q-btn
@@ -62,22 +134,23 @@
             <span class="text-weight-light">Ganhe até <b>{{ parseInt(course.points_if_complete) }} pontos + variavél</b> ao completar o curso</span>
           </div>
           <p class="text-weight-bold q-mt-lg">
-            Esta missão inclui:
+            Este treinamento inclui:
           </p>
-          <div class="row no-wrap text-grey-7 q-mt-md">
-            <q-icon class="col-1 self-center" name="videocam" size="1.5em" />
-            <div class="col-11">{{ contentCourse.video }} Video(s) / {{ contentCourse.post }} Post(s)</div>
+          <div class="row no-wrap text-grey-7 q-mt-md" v-show="contentCourse.video">
+            <q-icon class="col-1 self-center q-mr-lg" name="videocam" size="1.5em" />
+            <div class="col-11">Arquivos de video</div>
+          </div>
+          <div class="row no-wrap text-grey-7 q-mt-md" v-show="contentCourse.post">
+            <q-icon class="col-1 self-center q-mr-lg" name="sms" size="1.5em" />
+            <div class="col-11">Arquivos para estudos</div>
+          </div>
+          <div class="row no-wrap text-grey-7 q-mt-md" v-show="contentCourse.questionnaire">
+            <q-icon class="col-1 self-center q-mr-lg" name="playlist_add" size="1.5em" />
+            <div class="col-11">Questionario de conteudo</div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
-            <q-icon class="col-1 self-center" name="calendar_today" size="1.5em" />
-            <div class="col-11">1 Video(s) / 4 Post(s)</div>
-          </div>
-          <p class="text-weight-bold q-mt-lg">
-            Pré-requisitos
-          </p>
-          <div class="row no-wrap text-grey-7 q-mt-md" v-for="(r, key) in requisites" :key="key">
-            <q-icon class="col-1 self-center" name="check" size="1.5em" />
-            <div class="col-11">{{r}}</div>
+            <q-icon class="col-1 self-center q-mr-lg" name="school" size="1.5em" />
+            <div class="col-11">Possui certificado</div>
           </div>
         </div>
       </div>
@@ -113,9 +186,12 @@ import {useRoute, useRouter} from "vue-router";
 import {isJson} from "@/shared/helpers/stringManipulations";
 import {filter, isArray} from "lodash";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
+import ContentControl from "@/modules/main/components/contentControl";
+import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers('assents')
 export default {
+  components: {CourseItem, ContentControl},
   setup(){
 
     const route = useRoute()
@@ -142,6 +218,19 @@ export default {
     })
 
 
+    const what_will_learn = computed( () => {
+      if( course.value === null) {
+        return []
+      } else if(isJson(course.value.what_will_learn)){
+        return JSON.parse(course.value.what_will_learn)
+      } else if(isArray(course.value.what_will_learn)) {
+        return course.value.what_will_learn
+      } else {
+        return course.value.what_will_learn
+      }
+    })
+
+
     const requisites = computed( () => {
       if( course.value === null) {
         return []
@@ -157,17 +246,21 @@ export default {
     const contentCourse = computed( () => {
       if( course.value === null) {
         return {
-          video: 0,
-          post: 0
+          video: false,
+          post: false,
+          questionnaire: false,
         }
       } else {
         return {
           video: filter(course.value.contents, (c) => {
             return c.contentable_type.toLowerCase().match('video') !== null
-          }).length,
+          }).length > 0,
           post: filter(course.value.contents, (c) => {
             return c.contentable_type.toLowerCase().match('text') !== null
-          }).length
+          }).length > 0,
+          questionnaire: filter(course.value.contents, (c) => {
+            return c.contentable_type.toLowerCase().match('questionary') !== null
+          }).length > 0
         }
       }
     })
@@ -201,26 +294,14 @@ export default {
       expand_description: ref(false),
       course,
       confirm,
+      what_will_learn,
       requisites,
       contentCourse,
       enrollCourse,
+      ImgNotFound,
       imageThumb
     }
   }
 
 };
 </script>
-<style scoped lang="scss">
-.content-description{
-  position: relative;
-  &:before{
-    content: "";
-    display: block;
-    width: 100%;
-    height: 25px;
-    background: #ffffffe3;
-    position: absolute;
-    bottom: 0;
-  }
-}
-</style>

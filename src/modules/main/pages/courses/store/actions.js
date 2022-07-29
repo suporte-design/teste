@@ -23,6 +23,26 @@ export const setCoursesData = ({ commit }, payload) => {
 }
 
 /**
+ * set courses action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCoursesFinishedData = ({ commit }, payload) => {
+    commit(types.SET_COURSES_FINISHED, payload)
+}
+
+/**
+ * set courses action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCoursesInProcessData = ({ commit }, payload) => {
+    commit(types.SET_COURSES_IN_PROCESS, payload)
+}
+
+/**
  * set filter action
  *
  * @param commit
@@ -91,14 +111,13 @@ export const fetchCoursesAction = ({ dispatch, getters }, payload) => {
             params.categories = params.categories.join(',')
         }
 
-        services.courses.enrolled(params).then( (resources) => {
+        services.courses.notEnrolled(params).then( (resources) => {
             dispatch('setCoursesData', resources)
             resolve()
         }).catch( (error) => reject(error) )
             .finally( () => dispatch('setInRequest', false) )
     })
 }
-
 /**
  * action to fetch question
  *
@@ -106,9 +125,49 @@ export const fetchCoursesAction = ({ dispatch, getters }, payload) => {
  * @param payload
  * @returns {Promise<unknown>}
  */
-// export const fetchCoursesInProgressAction = ({ dispatch, getters }, payload) => {
-//
-// }
+export const fetchCoursesInProgressAction = ({ dispatch, getters }, payload) => {
+
+    return new Promise( (resolve, reject) => {
+
+        dispatch('setInRequest', true)
+
+        let params = Object.assign(pickBy(getters.getFilter, (f) => f!== null) || {}, payload)
+        if(params.categories) {
+            params.categories = params.categories.join(',')
+        }
+
+        services.courses.inProgress(params).then( (resources) => {
+            dispatch('setCoursesInProcessData', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setInRequest', false) )
+    })
+}
+/**
+ * action to fetch question
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {Promise<unknown>}
+ */
+export const fetchCoursesFinishedAction = ({ dispatch, getters }, payload) => {
+
+    return new Promise( (resolve, reject) => {
+
+        dispatch('setInRequest', true)
+
+        let params = Object.assign(pickBy(getters.getFilter, (f) => f!== null) || {}, payload)
+        if(params.categories) {
+            params.categories = params.categories.join(',')
+        }
+
+        services.courses.finished(params).then( (resources) => {
+            dispatch('setCoursesFinishedData', resources)
+            resolve()
+        }).catch( (error) => reject(error) )
+            .finally( () => dispatch('setInRequest', false) )
+    })
+}
 
 /**
  * action to fetch categories

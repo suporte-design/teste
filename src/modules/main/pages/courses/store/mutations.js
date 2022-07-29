@@ -11,7 +11,20 @@ export default {
     [types.SET_COURSES] (state, payload) {
         state.courses = payload
     },
-
+    /**
+     * @param state
+     * @param payload
+     */
+    [types.SET_COURSES_IN_PROCESS] (state, payload) {
+        state.courses_in_process = payload
+    },
+    /**
+     * @param state
+     * @param payload
+     */
+    [types.SET_COURSES_FINISHED] (state, payload) {
+        state.courses_finished = payload
+    },
     /**
      * @param state
      * @param in_request

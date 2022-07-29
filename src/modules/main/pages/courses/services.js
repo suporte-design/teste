@@ -12,7 +12,25 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    enrolled: () => ({ method: "GET", url: 'api/v1/enroll/courses/notEnrolled', baseURL: baseUrlLearning }),
+    notEnrolled: () => ({ method: "GET", url: 'api/v1/enroll/courses/notEnrolled', baseURL: baseUrlLearning }),
+
+    /**
+     * enrolled index
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    inProgress: () => ({ method: "GET", url: 'api/v1/enroll/courses/inProgress', baseURL: baseUrlLearning }),
+
+    /**
+     * enrolled index
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    finished: () => ({ method: "GET", url: 'api/v1/enroll/courses/finished', baseURL: baseUrlLearning }),
 
     /**
      * categories

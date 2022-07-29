@@ -16,7 +16,7 @@
         <q-tab :ripple="false" name="inProgress" label="Em Processo" />
         <q-tab :ripple="false" name="finished" label="Finalizado" />
       </q-tabs>
-      <search-filter :class="{'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile}"/>
+      <search-filter v-if="tab === 'notEnrolled'" :class="{'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile}"/>
     </div>
     <q-expansion-item v-if="tab === 'notEnrolled'"
                       v-model="expandFilters"
@@ -35,6 +35,12 @@
     <q-tab-panel class="no-scroll no-padding" name="notEnrolled">
       <courses-not-enrolled />
     </q-tab-panel>
+    <q-tab-panel class="no-scroll no-padding" name="inProgress">
+      <courses-in-progress />
+    </q-tab-panel>
+    <q-tab-panel class="no-scroll no-padding" name="finished">
+      <courses-finished />
+    </q-tab-panel>
   </q-tab-panels>
 </template>
 <script>
@@ -45,10 +51,14 @@ import Badges from "@/modules/main/pages/courses/components/badges";
 import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
 import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
 import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
+import CoursesInProgress from "@/modules/main/pages/courses/components/CoursesInProgress";
+import CoursesFinished from "@/modules/main/pages/courses/components/CoursesFinished";
 const { useActions } = createNamespacedHelpers("courses");
 
 export default {
   components: {
+    CoursesFinished,
+    CoursesInProgress,
     CoursesNotEnrolled,
     SearchFilter,
     PriceFilter,

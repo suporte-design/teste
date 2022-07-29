@@ -3,6 +3,8 @@
  */
 export default {
     courses: {},
+    courses_in_process: {},
+    courses_finished: {},
     categories: [],
     in_request: false,
     badges_changed: 1,
