@@ -4,7 +4,7 @@
     class="column justify-between full-height"
     :initial-values="Object.assign({}, initialValues)"
     :validation-schema="schema"
-    @submit="onSubmit()"
+    @submit="onSubmit"
   >
     <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
       <div class="row justify-around" v-show="typePerson.length === 2">
@@ -61,9 +61,6 @@
         </q-item>
       </Field>
     </q-card-section>
-    <vue-recaptcha
-      sitekey="6LfW_y4hAAAAAKprSj-mKrPAenIXvfqPPdfkTjpT"
-    ></vue-recaptcha>
     <q-btn
       color="grey"
       outline
@@ -75,23 +72,22 @@
     />
   </Form>
 </template>
-
 <script>
+import { ref, nextTick } from "vue";
+import { Field, Form } from "vee-validate";
 import {
   labels,
   getStructure,
   build,
   getMappedFields,
 } from "@/shared/form-presets";
-import { ref, nextTick } from "vue";
-import { Field, Form } from "vee-validate";
 import { useRoute } from "vue-router";
 
 export default {
   emits: ["finished", "changedPersonType"],
   components: {
-    Form,
     Field,
+    Form,
   },
   props: {
     typePerson: {
@@ -99,68 +95,64 @@ export default {
       required: true,
     },
   },
-
   setup(props, root) {
-    const formInReset = ref(false),
-      in_request = ref(false),
-      personType = ref(props.typePerson[0].toLowerCase()),
-      structureForm = ref(null),
-      schema = ref(null),
-      route = useRoute(),
-      buildFormSetup = (type) => {
-        const fieldsDefinitions =
-          type === "pf"
-            ? ["complete_name", "document_cpf", "email", "phone"]
-            : [
-                "fantasy_name",
-                "complete_name",
-                "document_pj",
-                "email",
-                "phone",
-              ];
-        structureForm.value = getStructure(fieldsDefinitions);
-        if (type === "pj") {
-          structureForm.value.complete_name.label = labels.name_default_contact;
-        } else {
-          structureForm.value.complete_name.label = labels.complete_name;
-        }
-        schema.value = build(getMappedFields(fieldsDefinitions));
-        nextTick(() => {
-          formInReset.value = false;
-        });
-      };
+    const formInReset = ref(false);
+    const in_request = ref(false);
+    const personType = ref(props.typePerson[0].toLowerCase());
+    const structureForm = ref(null);
+    const schema = ref(null);
+    const route = useRoute();
+
+    function buildFormSetup(type) {
+      const fieldsDefinitions =
+        type === "pf"
+          ? ["complete_name", "document_cpf", "email", "phone"]
+          : ["fantasy_name", "complete_name", "document_pj", "email", "phone"];
+
+      structureForm.value = getStructure(fieldsDefinitions);
+      if (type === "pj") {
+        structureForm.value.complete_name.label = labels.name_default_contact;
+      } else {
+        structureForm.value.complete_name.label = labels.complete_name;
+      }
+      schema.value = build(getMappedFields(fieldsDefinitions));
+      nextTick(() => {
+        formInReset.value = false;
+      });
+    }
 
     buildFormSetup(personType.value);
 
-    const onChangedTypePerson = (newValue) => {
+    function onChangedTypePerson(newValue) {
       formInReset.value = true;
       root.emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
-    };
+    }
 
     let initialValues = ref({
-      phone: "",
-      document_pj: "",
+      email: route.query.email || "",
       fantasy_name: "",
       document_cpf: "",
-      email: route.query.email || "",
+      document_pj: "",
       complete_name: route.query.name || "",
+      phone: "",
     });
 
-    const keepValue = (name, event) => {
-        const newInitialValues = Object.assign({}, initialValues.value);
-        newInitialValues[name] = event.target.value;
-        initialValues.value = newInitialValues;
-      },
-      onSubmit = async (values) => {
-        in_request.value = true;
-        let data = {
-          ...values,
-          type_person: personType.value,
-          facebook_id: route.query.id || null,
-        };
-        root.emit("finished", data);
+    function keepValue(name, event) {
+      const newInitialValues = Object.assign({}, initialValues.value);
+      newInitialValues[name] = event.target.value;
+      initialValues.value = newInitialValues;
+    }
+
+    function onSubmit(values) {
+      in_request.value = true;
+      let data = {
+        ...values,
+        type_person: personType.value,
+        facebook_id: route.query.id || null,
       };
+      root.emit("finished", data);
+    }
 
     return {
       personType,
