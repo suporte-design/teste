@@ -77,23 +77,22 @@
 </template>
 
 <script>
-import { ref, nextTick } from "vue";
-import { Field, Form } from "vee-validate";
-import { VueRecaptcha } from "vue-recaptcha";
-
 import {
   labels,
   getStructure,
   build,
   getMappedFields,
 } from "@/shared/form-presets";
+import { ref, nextTick } from "vue";
+import { Field, Form } from "vee-validate";
+import { VueRecaptcha } from "vue-recaptcha";
 import { useRoute } from "vue-router";
 
 export default {
   emits: ["finished", "changedPersonType"],
   components: {
-    Field,
     Form,
+    Field,
     VueRecaptcha,
   },
   props: {
@@ -163,6 +162,8 @@ export default {
         };
         root.emit("finished", data);
       };
+
+    alert("Teste development");
 
     return {
       personType,
