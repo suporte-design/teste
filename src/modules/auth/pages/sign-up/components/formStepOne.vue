@@ -86,7 +86,6 @@ import {
 import { ref, nextTick } from "vue";
 import { Field, Form } from "vee-validate";
 import { useRoute } from "vue-router";
-import { useReCaptcha } from "vue-recaptcha-v3";
 
 export default {
   emits: ["finished", "changedPersonType"],
@@ -148,20 +147,14 @@ export default {
       complete_name: route.query.name || "",
     });
 
-    // reCAPTCHA
-    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha(),
-      keepValue = (name, event) => {
+    const keepValue = (name, event) => {
         const newInitialValues = Object.assign({}, initialValues.value);
         newInitialValues[name] = event.target.value;
         initialValues.value = newInitialValues;
       },
       onSubmit = async (values) => {
-        // reCAPTCHA
-        await recaptchaLoaded();
-        let token = await executeRecaptcha("login");
         in_request.value = true;
         let data = {
-          recaptcha_response: { token }.token,
           ...values,
           type_person: personType.value,
           facebook_id: route.query.id || null,
