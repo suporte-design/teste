@@ -4,7 +4,7 @@
     class="column justify-between full-height"
     :initial-values="Object.assign({}, initialValues)"
     :validation-schema="schema"
-    @submit="onSubmit"
+    @submit="onSubmit()"
   >
     <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
       <div class="row justify-around" v-show="typePerson.length === 2">
@@ -86,6 +86,7 @@ import {
 import { ref, nextTick } from "vue";
 import { Field, Form } from "vee-validate";
 import { useRoute } from "vue-router";
+import { useReCaptcha } from "vue-recaptcha-v3";
 
 export default {
   emits: ["finished", "changedPersonType"],
@@ -99,6 +100,7 @@ export default {
       required: true,
     },
   },
+
   setup(props, root) {
     const formInReset = ref(false),
       in_request = ref(false),
@@ -146,30 +148,25 @@ export default {
       complete_name: route.query.name || "",
     });
 
-    const keepValue = (name, event) => {
+    // reCAPTCHA
+    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha(),
+      keepValue = (name, event) => {
         const newInitialValues = Object.assign({}, initialValues.value);
         newInitialValues[name] = event.target.value;
         initialValues.value = newInitialValues;
       },
-      onSubmit = (values) => {
+      onSubmit = async (values) => {
         // reCAPTCHA
-        this.$recaptcha("login")
-          .then((token) => {
-            console.log(token);
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-
-        setTimeout(() => {
-          in_request.value = true;
-          let data = {
-            ...values,
-            type_person: personType.value,
-            facebook_id: route.query.id || null,
-          };
-          root.emit("finished", data);
-        }, 1000000);
+        await recaptchaLoaded();
+        let token = await executeRecaptcha("login");
+        in_request.value = true;
+        let data = {
+          recaptcha_response: { token }.token,
+          ...values,
+          type_person: personType.value,
+          facebook_id: route.query.id || null,
+        };
+        root.emit("finished", data);
       };
 
     return {
