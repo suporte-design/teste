@@ -10,9 +10,16 @@ import { VueReCaptcha } from "vue-recaptcha-v3";
 
 moment.locale("pt-br");
 
-import Particles from "particles.vue3";
+const reCaptchaConfigs = {
+  siteKey: process.env.VUE_APP_RECAPTCHA,
+  loaderOptions: {
+    autoHideBadge: true,
+  },
+};
 
+import Particles from "particles.vue3";
 import Jquery from "jquery";
+
 /**
  * set jquery function
  * @type {(function(*=): *)|*}
@@ -25,5 +32,5 @@ createApp(App)
   .use(Quasar, quasarUserOptions)
   .use(router)
   .use(i18n)
-  .use(VueReCaptcha, { siteKey: process.env.VUE_APP_RECAPTCHA })
+  .use(VueReCaptcha, reCaptchaConfigs)
   .mount("#app");
