@@ -64,6 +64,10 @@
             <q-icon class="col-1 self-center q-mr-sm" name="dangerous" size="1.5em" />
             <div class="col-11">Respostas incorretas: <b>{{summary('wrong')}}</b></div>
           </div>
+          <div class="row no-wrap text-grey-7 q-mt-md">
+            <q-icon class="col-1 self-center q-mr-sm" name="dangerous" size="1.5em" />
+            <div class="col-11">Pontuação: <b>{{summary('score')}}</b></div>
+          </div>
         </q-card-section>
         <q-card-actions align="right" v-if="summary('status', 'failed')">
           <q-btn flat label="Entendi" color="dark" v-close-popup />

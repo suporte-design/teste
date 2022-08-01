@@ -60,4 +60,13 @@ export default {
      * @returns {{method: string, url: string}}
      */
     classScoreSave: () => ({ method: "POST", url: 'api/v1/class/{class_id}/score/save', baseURL: baseUrlLearning }),
+
+    /**
+     * certificate
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    certificate: () => ({ method: "GET", url: 'api/v1/certificate/{enroll_id}', baseURL: baseUrlLearning }),
 }

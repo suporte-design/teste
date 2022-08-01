@@ -4,6 +4,7 @@
     <div class="course-display"
          v-for="course in courses" :key="`xs-${course.id}`">
       <course-item :course="course" :key="`courses-item-${course.id}`" />
+      <no-content v-if="courses.length === 0  && !in_request" />
     </div>
   </div>
   <div class="q-pa-lg flex flex-center">
@@ -18,9 +19,10 @@
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
 import Pagination from "@/modules/main/components/pagination";
+import NoContent from "@/modules/main/pages/courses/components/no-content";
 const {useGetters, useActions} = createNamespacedHelpers('courses')
 export default {
-  components: {Pagination, CourseItem},
+  components: {NoContent, Pagination, CourseItem},
   setup(){
       const { fetchCoursesAction } = useActions(['fetchCoursesAction']),
           {courses, in_request, pagination} = useGetters({

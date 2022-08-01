@@ -188,3 +188,18 @@ export const classScoreSaveAction = ({state}, payload) => {
     })
 }
 
+/**
+ * action to fetch course description
+ *
+ * @param context
+ * @param id
+ * @returns {Promise<unknown>}
+ */
+export const fetchCertificate = (context, {enroll_id}) => {
+    return new Promise( (resolve, reject) => {
+        services.course.certificate(null,{enroll_id}).then( (resources) => {
+            resolve(resources)
+        }).catch( (error) => reject(error) )
+    })
+}
+

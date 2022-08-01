@@ -217,6 +217,14 @@ export default [
         }
       },
       {
+        path: 'course/:id/certificate',
+        name: 'course.certificate',
+        component: () => import('./pages/course/certificate'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
         path: 'courses/desc/:slug',
         name: 'courses.desc',
         component: () => import('./pages/courses/show'),
