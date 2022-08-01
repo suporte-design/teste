@@ -25,5 +25,5 @@ createApp(App)
   .use(Quasar, quasarUserOptions)
   .use(router)
   .use(i18n)
-  .use(VueReCaptcha, { siteKey: "6LdgZjAhAAAAADdLxPERh3uuUDj-uq7qbBJPKmpd" })
+  .use(VueReCaptcha, { siteKey: process.env.VUE_APP_RECAPTCHA })
   .mount("#app");
