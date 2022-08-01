@@ -18,6 +18,21 @@ export const setOpenedCourse = ({ commit, dispatch, state }, payload) => {
     })
     commit(types.SET_COURSE_OPENED, payload)
 }
+/**
+ * set course opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setOpenedCourseSchoolClass = ({ commit, state }, payload) => {
+    if(state.course_opened.schoolclass === null){
+        commit(types.SET_COURSE_OPENED, Object.assign(
+                state.course_opened,
+                {schoolclass: payload}
+            )
+        )
+    }
+}
 
 /**
  * set course opened action
@@ -27,6 +42,16 @@ export const setOpenedCourse = ({ commit, dispatch, state }, payload) => {
  */
 export const setCourse = ({ commit}, payload) => {
     commit(types.SET_COURSE, payload)
+}
+
+/**
+ * set course opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setCourseFinished = ({ commit}, payload) => {
+    commit(types.SET_FINISH_COURSE, payload)
 }
 
 
@@ -43,6 +68,8 @@ export const nextCourseAction = ({ commit, state, dispatch}) => {
     if(content){
         dispatch('setOpenedCourse', content)
         commit(types.SET_NEXT_COURSE_COUNT, state.count_course_next+1)
+    } else {
+        dispatch('setCourseFinished', true)
     }
 }
 
@@ -68,13 +95,14 @@ export const fetchCourseItems = ({dispatch}, payload) => {
 /**
  * action to fetch course resource
  *
- * @param context
+ * @param dispatch
  * @param payload
  * @returns {*}
  */
-export const startClassAction = (context, payload) => {
+export const startClassAction = ({dispatch}, payload) => {
     return new Promise((resolve, reject) => {
         services.course.startClass(payload).then((response) => {
+            dispatch('setOpenedCourseSchoolClass', response)
             resolve(response)
         }).catch((error) => reject(error))
     })
@@ -125,6 +153,38 @@ export const fetchQuestionnaireItems = (context, payload) => {
         services.course.questions({}, payload).then( async (response) => {
             resolve(response)
         }).catch((error) => reject(error))
+    })
+}
+
+
+/**
+ * @param state
+ * @param payload
+ * @returns {*}
+ */
+export const classScoreTestAction = ({state}, payload) => {
+    return new Promise((resolve, reject) => {
+        let schoolclass = state.course_opened.schoolclass
+        services.course.classScoreTest({question_answers: payload}, { class_id: schoolclass.id, })
+            .then( async (response) => {
+                resolve(response)
+            }).catch((error) => reject(error))
+    })
+}
+
+
+/**
+ * @param state
+ * @param payload
+ * @returns {*}
+ */
+export const classScoreSaveAction = ({state}, payload) => {
+    return new Promise((resolve, reject) => {
+        let schoolclass = state.course_opened.schoolclass
+        services.course.classScoreSave({question_answers: payload}, { class_id: schoolclass.id, })
+            .then( async (response) => {
+                resolve(response)
+            }).catch((error) => reject(error))
     })
 }
 

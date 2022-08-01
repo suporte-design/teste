@@ -21,10 +21,9 @@ export default {
         mutableContent = ref(null)
 
     function setDynamicComponent(){
-      mutableContent.value = content.value.contentable
       if(content.value){
+        mutableContent.value = content.value.contentable
         let type = content.value.contentable_type.toLowerCase()
-
         if(type.match('questionary')){
           dynamicComponentName.value = 'quiz-play'
           mutableContent.value = {
@@ -35,6 +34,8 @@ export default {
         }  else if(type.match('video')){
           dynamicComponentName.value = 'video-play'
         }
+      } else {
+        mutableContent.value = null
       }
     }
 

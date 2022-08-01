@@ -19,3 +19,19 @@ export const findNextContentAvailable = ( sections ) => {
     return find(flattenSectionToContent(sections),
         (content) => !contentHasFinished(content))
 }
+
+export const summaryScore = (summary, py, compare = null) => {
+    if(summary && summary.score_summary){
+        let s = summary.score_summary
+        if( Object.prototype.hasOwnProperty.call(s, py ) ){
+            if(py === 'status' && compare){
+                return s[py].toLowerCase() === compare.toLowerCase()
+            } else if(compare){
+                return s[py] === compare
+            } else {
+                return s[py]
+            }
+        }
+    }
+    return false
+}

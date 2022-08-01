@@ -3,6 +3,7 @@
     <div class="row no-wrap">
       <course-control class="full-width" :sections="course.sections" />
       <course-content class="full-width" />
+      <finish-message />
     </div>
   </div>
 </template>
@@ -12,9 +13,10 @@ import CourseContent from "@/modules/main/pages/course/components/courseContent"
 import {useRoute} from "vue-router";
 import {ref} from "vue";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
+import FinishMessage from "@/modules/main/pages/course/components/finishMessage";
 const {useActions} = createNamespacedHelpers('course')
 export default {
-  components: {CourseContent, CourseControl},
+  components: {FinishMessage, CourseContent, CourseControl},
   setup(){
     const route = useRoute(),
           course = ref(null),

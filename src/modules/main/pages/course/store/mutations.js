@@ -16,6 +16,13 @@ export default {
      * @param state
      * @param course
      */
+    [types.SET_FINISH_COURSE] (state, isFinished) {
+        state.finished = isFinished
+    },
+    /**
+     * @param state
+     * @param course
+     */
     [types.SET_COURSE] (state, course) {
         state.course = course
     },

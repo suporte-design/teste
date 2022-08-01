@@ -40,7 +40,7 @@ export default {
         finished = ref(isFinished )
 
     if(props.content.contentable_type.toLowerCase().match('questionary')){
-      iconName.value = 'play_arrow'
+      iconName.value = 'playlist_add'
     } else if(props.content.contentable_type.toLowerCase().match('text')){
       iconName.value = 'local_library'
     } else {

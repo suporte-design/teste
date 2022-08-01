@@ -41,4 +41,23 @@ export default {
      * @returns {{method: string, url: string}}
      */
     finishClass: () => ({ method: "POST", url: '/api/v1/class/{class_id}/finish', baseURL: baseUrlLearning }),
+
+
+    /**
+     * set as finished
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    classScoreTest: () => ({ method: "POST", url: 'api/v1/class/{class_id}/score', baseURL: baseUrlLearning }),
+
+    /**
+     * set as finished
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    classScoreSave: () => ({ method: "POST", url: 'api/v1/class/{class_id}/score/save', baseURL: baseUrlLearning }),
 }
