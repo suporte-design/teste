@@ -19,11 +19,13 @@ import Jquery from "jquery";
  */
 window.$ = Jquery;
 
+console.log(process.env.VUE_APP_RECAPTCHA);
+
 createApp(App)
   .use(store)
   .use(Particles)
   .use(Quasar, quasarUserOptions)
   .use(router)
   .use(i18n)
-  .use(VueReCaptcha, { siteKey: "6LdgZjAhAAAAADdLxPERh3uuUDj-uq7qbBJPKmpd" })
+  .use(VueReCaptcha, { siteKey: process.env.VUE_APP_RECAPTCHA })
   .mount("#app");
