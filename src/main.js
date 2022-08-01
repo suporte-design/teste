@@ -19,8 +19,6 @@ import Jquery from "jquery";
  */
 window.$ = Jquery;
 
-console.log(process.env.VUE_APP_RECAPTCHA);
-
 createApp(App)
   .use(store)
   .use(Particles)
