@@ -2,6 +2,7 @@
   <div class="row q-mt-lg">
     <div class="col-12 col-md-3">
       <point-card
+        class="text-weight-medium"
         :labelMark="$t('my_points.card_extract.creadit')"
         :label="$t('my_points.card_extract.available')"
         img="total.png"
@@ -11,6 +12,7 @@
     </div>
     <div class="col-12 col-md-3">
       <point-card
+        class="text-weight-medium"
         :label-mark="$t('my_points.card_extract.creadit')"
         :label="$t('my_points.card_extract.to_expire')"
         img="expired.png"
@@ -20,6 +22,7 @@
     </div>
     <div class="col-12 col-md-3">
       <point-card
+        class="text-weight-medium"
         :label-mark="$t('my_points.card_extract.creadit')"
         :label="$t('my_points.card_extract.in_analysis')"
         img="analyze.png"
@@ -29,6 +32,7 @@
     </div>
     <div class="col-12 col-md-3">
       <point-card
+        class="text-weight-medium"
         :label-mark="$t('my_points.card_extract.total')"
         :label="$t('my_points.card_extract.creadit')"
         img="total.png"
