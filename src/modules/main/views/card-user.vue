@@ -45,6 +45,27 @@
                 }}</span>
               </q-item-section>
             </q-item>
+
+            <q-separator />
+
+            <q-item>
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="receipt_long" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label class="text-no-wrap q-pr-md"
+                  ><span
+                    class="text-weight-light relative-position"
+                    v-html="
+                      $t('dashboard.card_user.my_points', { value: allCred })
+                    "
+                  >
+                  </span
+                ></q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-separator />
+
             <!--<q-item clickable v-close-popup>
               <q-item-section avatar>
                 <q-icon size="1.5em" name="emoji_events" />
@@ -89,10 +110,17 @@ import Avatar from "@/modules/main/components/avatar";
 import { computed } from "vue";
 
 const { useState, useActions } = createNamespacedHelpers("auth");
+const { useGetters } = createNamespacedHelpers("home");
 export default {
   name: "card-user",
   components: { Avatar },
   setup() {
+    const { points } = useGetters({
+      points: "getRewardPoints",
+    });
+
+    const allCred = points;
+
     const { user } = useState(["user"]),
       firstName = computed(() => {
         if (user.value) {
@@ -110,7 +138,13 @@ export default {
       user,
       firstName,
       signOut,
+      allCred,
     };
   },
 };
 </script>
+<style scoped>
+.item-align {
+  padding-right: 40px;
+}
+</style>
