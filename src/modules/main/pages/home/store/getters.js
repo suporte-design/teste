@@ -343,3 +343,6 @@ export const hasSpread = ({ spread }) => {
 export const getPartnerId = (state, getters, rootState, rootGetter) => {
   return rootGetter["auth/userPartnerId"];
 };
+
+export const getRewardPoints = ({ reward_points_balance }) =>
+  reward_points_balance || 0;
