@@ -37,7 +37,7 @@
             </q-item>
             <q-item clickable v-close-popup :to="{ name: 'my-points.how-get' }">
               <q-item-section avatar>
-                <q-icon size="1.5em" name="monetization_on" />
+                <q-icon size="1.5em" name="timeline" />
               </q-item-section>
               <q-item-section>
                 <span class="text-weight-light relative-position">{{
@@ -48,16 +48,18 @@
 
             <q-separator />
 
-            <q-item>
+            <q-item class="text-weight-bolder">
               <q-item-section avatar>
-                <q-icon size="1.5em" name="receipt_long" />
+                <q-icon size="1.5em" name="monetization_on" />
               </q-item-section>
               <q-item-section>
                 <q-item-label class="text-no-wrap q-pr-md"
                   ><span
-                    class="text-weight-light relative-position"
+                    class="relative-position"
                     v-html="
-                      $t('dashboard.card_user.my_points', { value: allCred })
+                      $t('dashboard.card_user.my_points', {
+                        value: totalPoints,
+                      })
                     "
                   >
                   </span
@@ -107,44 +109,42 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 
-const { useState, useActions } = createNamespacedHelpers("auth");
-const { useGetters } = createNamespacedHelpers("home");
+const { useState } = createNamespacedHelpers("auth");
+import { useActions, useGetters } from "vuex-composition-helpers";
+
 export default {
   name: "card-user",
   components: { Avatar },
   setup() {
-    const { points } = useGetters({
-      points: "getRewardPoints",
+    const { totalPoints } = useGetters({
+        totalPoints: "home/getRewardPoints",
+      }),
+      { user } = useState(["user"]),
+      firstName = computed(() =>
+        user.value ? user.value.nome.split(" ")[0] : "----"
+      ),
+      { signOutAction, totalPointsAction } = useActions({
+        signOutAction: "auth/signOutAction",
+        totalPointsAction: "home/fetchRewardBalance",
+      }),
+      signOut = () => {
+        signOutAction().finally(() => location.reload());
+      };
+
+    onMounted(() => {
+      totalPointsAction();
     });
-
-    const allCred = points;
-
-    const { user } = useState(["user"]),
-      firstName = computed(() => {
-        if (user.value) {
-          return user.value.nome.split(" ")[0];
-        } else return "----";
-      });
-
-    const { signOutAction } = useActions(["signOutAction"]);
-
-    function signOut() {
-      signOutAction().finally(() => location.reload());
-    }
 
     return {
       user,
       firstName,
       signOut,
-      allCred,
+      totalPoints,
+      totalPointsAction,
     };
   },
 };
 </script>
-<style scoped>
-.item-align {
-  padding-right: 40px;
-}
-</style>
+<style scoped></style>
