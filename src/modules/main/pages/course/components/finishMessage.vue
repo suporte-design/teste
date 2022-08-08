@@ -14,6 +14,9 @@
       </q-card-section>
       <q-card-actions align="right">
         <q-btn flat label="Entendi" color="dark" v-close-popup />
+        <q-btn label="Ver Certificado" color="dark"
+               :to="{ name: 'course.certificate', params: {slug: course.slug} }"
+               v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -23,6 +26,12 @@ import {nextTick, ref, watch} from 'vue'
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 const {useGetters} = createNamespacedHelpers('course')
 export default {
+  props:{
+    course: {
+      type: Object,
+      require: true
+    }
+  },
   setup(){
     const showMessage = ref(false),
         {finished} = useGetters({

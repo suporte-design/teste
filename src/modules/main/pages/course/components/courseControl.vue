@@ -107,4 +107,5 @@ export default {
     border-bottom: 1px solid #bcbcbc;
   }
 }
+
 </style>

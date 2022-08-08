@@ -2,7 +2,7 @@
   <div class="course-certificate">
     <q-img class="default-card-border default-shadow" :src="imageThumb" position="cover" :style="{maxHeight: '200px', height: '100%'}" @error="imageFetchFailed = true" />
     <p class="text-weight-medium text-left full-width self-center q-mt-none q-mb-none q-ml-sm"
-       :style="{fontSize: '1.2em'}">{{course.name}}</p>
+       :style="{fontSize: '1.2em'}">{{course.courseName}}</p>
     <div class="q-gutter-y-md q-mt-sm column">
       <q-rating
           model-value="5"
@@ -14,10 +14,10 @@
       />
     </div>
     <div class="code text-weight-bold text-grey-8">
-      COD: {{ course.slug }}
+      Finalizado em: {{ course.finished_at }}
     </div>
     <div>
-      <q-btn class="q-mt-lg" icon="download" outline color="dark" label="Baixar" />
+      <q-btn class="q-mt-lg" icon="download" outline color="dark" label="Baixar" @click="download" />
     </div>
   </div>
 </template>
@@ -33,28 +33,55 @@ export default {
     course: {
       type: Object,
       required: true
+    },
+    pdf: {
+      type: String,
+      required: true
     }
   },
   setup (props) {
     const pointToEnroll = ref(parseInt(props.course.points_to_enroll)),
         imageFetchFailed = ref(false)
 
+
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const imageThumb = computed( () => {
       if(imageFetchFailed.value) {
         return ImgNotFound
-      } else if(isJson(props.course.images_videos)){
-        return JSON.parse(props.course.images_videos).capa_medium
+      } else if(isJson(props.course.logo_foto_link)){
+        return JSON.parse(props.course.logo_foto_link).capa_medium
       } else {
-        return props.course.images_videos
+        return props.course.logo_foto_link
       }
     })
+
+    function downloadURI(dataUrl, filename) {
+      // Construct the 'a' element
+      var link = document.createElement("a");
+      link.download = filename;
+      link.target = "_blank";
+
+      // Construct the URI
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+
+      // Cleanup the DOM
+      document.body.removeChild(link);
+    }
+
+    function download() {
+      downloadURI(props.pdf,'certificado_'
+          + props.course.nome.toLowerCase().replaceAll(' ', '_')
+          +'.pdf')
+    }
 
     return {
       pointToEnroll,
       imageThumb,
-      imageFetchFailed
+      imageFetchFailed,
+      download
     }
   }
 }

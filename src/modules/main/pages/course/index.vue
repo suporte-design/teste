@@ -1,10 +1,10 @@
 <template>
   <div class="content-custom-course" v-if="course">
-    <div class="row no-wrap">
-      <course-control class="full-width" :sections="course.sections" />
-      <course-content class="full-width" />
-      <finish-message />
+    <div class="row course-row">
+      <course-control class="full-width course-control" :sections="course.sections" />
+      <course-content class="full-width course-content"/>
     </div>
+    <finish-message :course="course" />
   </div>
 </template>
 <script>
@@ -41,5 +41,31 @@ export default {
 <style lang="scss">
 .content-custom-course{
   margin: -25px -20px;
+  .course-row{
+    flex-wrap: nowrap;
+    justify-content: center;
+
+  }
+}
+@media only screen and (max-width: 800px) {
+  .content-custom-course{
+    .course-row{
+      flex-wrap: wrap-reverse;
+    }
+    .course-content{
+      margin-top: 10px;
+      &.video-type{
+        margin-bottom: 5em;
+      }
+    }
+    .course-control{
+      margin-right: 10px !important;
+      width: 100% !important;
+      max-width: unset!important;
+      .c-sections{
+        max-width: unset!important;
+      }
+    }
+  }
 }
 </style>

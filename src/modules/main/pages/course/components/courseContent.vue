@@ -11,6 +11,7 @@ import QuizPlay from "@/modules/main/pages/course/components/quizPlay";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {ref, watch, nextTick} from 'vue'
 import NoContent from "@/modules/main/pages/course/components/no-content";
+import {contentHasFinished} from "@/modules/main/pages/course/store/helpers";
 const {useGetters} = createNamespacedHelpers('course')
 export default {
   components: {NoContent, QuizPlay, ReadingPlay, VideoPlay},
@@ -23,6 +24,8 @@ export default {
     function setDynamicComponent(){
       if(content.value){
         mutableContent.value = content.value.contentable
+        mutableContent.value.isFinished = contentHasFinished(content.value)
+
         let type = content.value.contentable_type.toLowerCase()
         if(type.match('questionary')){
           dynamicComponentName.value = 'quiz-play'

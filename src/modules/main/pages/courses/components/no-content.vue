@@ -1,6 +1,6 @@
 <template>
   <div class="full-width">
-    <div class="bg-white default-rounded full-width">
+    <div class="bg-white q-pa-lg default-rounded full-width">
       <q-parallax>
         <template v-slot:content="scope">
           <div
@@ -12,7 +12,8 @@
             right: 0
           }"
           >
-            <div class="text-center text-weight-thin" :class="{ 'text-h4': $q.platform.is.desktop, 'text-h5': $q.platform.is.mobile }">
+            <div class="text-center text-weight-thin"
+                 :class="{ 'text-h4': $q.platform.is.desktop, 'text-h5': $q.platform.is.mobile }">
               Nenhum curso aqui, por enquanto...
             </div>
           </div>

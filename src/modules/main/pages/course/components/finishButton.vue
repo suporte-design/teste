@@ -1,5 +1,5 @@
 <template>
-  <div class="row justify-center full-width">
+  <div class="row justify-center">
     <q-btn
         class="q-ma-sm default-rounded text-weight-regular"
         unelevated

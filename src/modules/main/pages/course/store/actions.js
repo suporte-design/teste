@@ -122,6 +122,7 @@ export const finishClassAction = ({state, dispatch}, payload) => {
                 let data = { state: { status: payload ? (payload.status || 100):100 } },
                     bindUrl = { class_id: schoolclass.id, }
                 services.course.finishClass(data,bindUrl).then((response) => {
+
                     dispatch('nextCourseAction')
                     resolve(response)
                 }).catch((error) => reject(error))
@@ -195,9 +196,9 @@ export const classScoreSaveAction = ({state}, payload) => {
  * @param id
  * @returns {Promise<unknown>}
  */
-export const fetchCertificate = (context, {enroll_id}) => {
+export const fetchCertificate = (context, {slug}) => {
     return new Promise( (resolve, reject) => {
-        services.course.certificate(null,{enroll_id}).then( (resources) => {
+        services.course.certificate(null,{slug}).then( (resources) => {
             resolve(resources)
         }).catch( (error) => reject(error) )
     })

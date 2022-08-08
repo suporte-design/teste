@@ -68,5 +68,5 @@ export default {
      *
      * @returns {{method: string, url: string}}
      */
-    certificate: () => ({ method: "GET", url: 'api/v1/certificate/{enroll_id}', baseURL: baseUrlLearning }),
+    certificate: () => ({ method: "GET", url: 'api/v1/certificate/{slug}', baseURL: baseUrlLearning }),
 }

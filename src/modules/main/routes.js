@@ -8,6 +8,14 @@ export default [
     }
   },
   {
+    path: '/certificate/course/:slug',
+    name: 'public.course.certificate',
+    component: () => import('./pages/course/public.certificate'),
+    meta: {
+      noAuth: true,
+    }
+  },
+  {
     path: '/',
     redirect: { name: 'dashboard' },
     component: () => import('./views/main'),
@@ -217,7 +225,7 @@ export default [
         }
       },
       {
-        path: 'course/:id/certificate',
+        path: 'course/:slug/certificate',
         name: 'course.certificate',
         component: () => import('./pages/course/certificate'),
         meta: {

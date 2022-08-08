@@ -1,11 +1,11 @@
 <template>
   <div class="row q-pt-lg q-col-gutter-xs courses-wrapper"
-       :class="{ 'justify-center': $q.platform.is.mobile, 'justify-start': !$q.platform.is.mobile }">
+       :class="{ 'justify-start': $q.platform.is.mobile, 'justify-start': !$q.platform.is.mobile }">
     <div class="course-display"
          v-for="course in courses" :key="`xs-${course.id}`">
       <course-item :course="course" :key="`courses-item-${course.id}`" />
-      <no-content v-if="courses.length === 0  && !in_request" />
     </div>
+    <no-content v-if="courses.length === 0  && !in_request" />
   </div>
   <div class="q-pa-lg flex flex-center">
     <pagination
@@ -56,9 +56,13 @@ export default {
 }
 .mobile{
   .course-display{
-    width: 49%;
-    height: 400px;
-    margin: 5px 0;
+    max-width: fit-content;
+    margin: 0;
+    .course-display{
+      width: 100%;
+      height: 400px;
+      margin: 5px 0;
+    }
   }
 }
 </style>

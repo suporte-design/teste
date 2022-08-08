@@ -42,23 +42,3 @@ export default {
   }
 }
 </script>
-<style lang="scss">
-.courses-wrapper{
-  max-width: 1320px;
-  margin: 0 auto;
-}
-
-.course-display{
-  width: 100%;
-  max-width: 300px;
-  height: 400px;
-  margin: 10px 15px;
-}
-.mobile{
-  .course-display{
-    width: 49%;
-    height: 400px;
-    margin: 5px 0;
-  }
-}
-</style>
