@@ -1,7 +1,7 @@
 <template>
   <div class="card-header bg-white default-rounded q-ma-sm">
     <div class="column text-uppercase q-pa-md">
-      <p class="text-cs-title">
+      <p class="text-cs-title label-color">
         <span>{{ labelMark }}</span>
         {{ label }}
       </p>
@@ -60,6 +60,10 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+.label-color {
+  color: #79899d;
+}
+
 .label-mark {
   padding-bottom: 6px;
   border-bottom: 2px solid #4b91c0;
