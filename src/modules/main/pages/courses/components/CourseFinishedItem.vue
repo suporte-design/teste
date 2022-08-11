@@ -35,7 +35,7 @@ export default {
     }
   },
   setup (props) {
-    const pointToEnroll = ref(parseInt(props.course.points_to_enroll)),
+    const pointToEnroll = ref(parseFloat(props.course.points_to_enroll)),
         imageFetchFailed = ref(false)
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);

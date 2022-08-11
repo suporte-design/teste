@@ -59,7 +59,7 @@
         <div class="column">
           <div class="points-to-win full-width row no-wrap text-red" v-if="course.points_if_complete">
             <q-icon name="monetization_on" size="1.5em" class="q-pr-lg self-center" />
-            <span class="text-weight-light">Ganhe até <b>{{ parseInt(course.points_if_complete) }} pontos + variavél</b> ao completar o curso</span>
+            <span class="text-weight-light">Ganhe até <b>{{ parseInt(course.points_if_complete) }} créditos + variavél</b> ao completar o curso</span>
           </div>
           <p class="text-weight-bold q-mt-lg">
             Esta missão inclui:
@@ -93,7 +93,7 @@
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">{{ course.name }}</p>
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md"
              v-if="course.points_to_enroll"
-          >Vão ser consumidos {{ course.points_to_enroll }} pontos da sua conta,</p>
+          >Vão ser consumidos {{ course.points_to_enroll }} créditos da sua conta,</p>
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">Confirme para continuar</p>
         </div>
       </q-card-section>

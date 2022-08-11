@@ -6,17 +6,27 @@
     <div class="column full-width">
       <p>{{content.title}}</p>
       <div class="row justify-between">
-        <span>
+        <span class="self-center">
           <q-icon :name="iconName" size="1.5em" />
           <strong>{{ content.duration }} min</strong>
         </span>
-        <q-icon name="download" size="1.5em" />
+        <q-btn-dropdown v-if="content.attachments" icon="download" outline unelevated class="no-padding no-margin" flat>
+          <q-list>
+
+            <q-item clickable v-close-popup v-for="(att, attIndex) in content.attachments"
+                    :key="`attachments-key${attIndex}`" :href="att.url" target="_blank" download>
+              <q-item-section>
+                <q-item-label >{{ att.name }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-btn-dropdown>
       </div>
     </div>
   </div>
 </template>
 <script>
-import {ref} from "vue";
+import {ref, watch, nextTick} from "vue";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {contentHasFinished} from "@/modules/main/pages/course/store/helpers";
 const {useActions} = createNamespacedHelpers('course')
@@ -28,6 +38,12 @@ export default {
     }
   },
   setup (props) {
+
+    watch(props.content, () => {
+      nextTick( () => {
+        finished.value = contentHasFinished(props.content)
+      })
+    })
 
     let isFinished = contentHasFinished(props.content)
     const {setOpenedCourse} = useActions(['setOpenedCourse'])

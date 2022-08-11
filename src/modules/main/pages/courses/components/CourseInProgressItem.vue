@@ -5,7 +5,7 @@
       <q-icon size="1.5em" name="monetization_on" />
       <span>
         Ganhe
-        <strong>{{parseInt(course.points_if_complete)}} de pontos</strong>
+        <strong>{{parseFloat(course.points_if_complete)}} créditos</strong>
       </span>
     </div>
     <q-img :src="imageThumb" position="cover" :style="{maxHeight: '120px', height: '100%'}" @error="imageFetchFailed = true" />
@@ -42,7 +42,7 @@ export default {
     }
   },
   setup (props) {
-    const pointToEnroll = ref(parseInt(props.course.points_to_enroll)),
+    const pointToEnroll = ref(parseFloat(props.course.points_to_enroll)),
         imageFetchFailed = ref(false)
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);

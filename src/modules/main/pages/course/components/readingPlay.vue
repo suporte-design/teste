@@ -6,13 +6,15 @@
       <div v-html="contentable.text" />
     </div>
   </div>
-  <finish-button />
+  <next-course-button v-if="contentable.isFinished" class="finish-button" />
+  <finish-button v-else class="finish-button" />
 </div>
 </template>
 <script>
 import FinishButton from "@/modules/main/pages/course/components/finishButton";
+import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
 export default {
-  components: {FinishButton},
+  components: {NextCourseButton, FinishButton},
   props: {
     contentable: {
       type: Object,

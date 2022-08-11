@@ -14,8 +14,8 @@
             @update:model-value="onTabChange"
         >
           <q-tab :ripple="false" name="notEnrolled" label="Inicio" />
-          <q-tab :ripple="false" name="inProgress" label="Em Processo" />
-          <q-tab :ripple="false" name="finished" label="Finalizado" />
+          <q-tab :ripple="false" name="inProgress" label="Meus Cursos" />
+          <q-tab :ripple="false" name="finished" label="Cursos Finalizados" />
         </q-tabs>
         <search-filter v-if="tab === 'notEnrolled'" :class="{'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile}"/>
       </div>
@@ -55,6 +55,7 @@ import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
 import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
 import CoursesInProgress from "@/modules/main/pages/courses/components/CoursesInProgress";
 import CoursesFinished from "@/modules/main/pages/courses/components/CoursesFinished";
+import {useRoute} from "vue-router";
 const { useActions } = createNamespacedHelpers("courses");
 
 export default {
@@ -74,7 +75,9 @@ export default {
 
     fetchCategoriesAction()
 
-    const tab = ref('notEnrolled'),
+    const route = useRoute()
+
+    const tab = ref(route.query.tab || 'notEnrolled'),
         expandFilters = ref(false)
 
     function onTabChange(tab){

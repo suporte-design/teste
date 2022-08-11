@@ -18,6 +18,32 @@ export const setOpenedCourse = ({ commit, dispatch, state }, payload) => {
     })
     commit(types.SET_COURSE_OPENED, payload)
 }
+
+/**
+ * set course opened action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setSchoolClassToCourseContent = ({ commit, state }, payload) => {
+
+    console.log('aquiioioi')
+    console.log(payload)
+
+    let newCourse = state.course;
+
+    newCourse.sections.forEach( (section, sectionKey) => {
+        section.contents.forEach( (content, keyContent) => {
+            if(content.id === payload.content_id){
+                newCourse.sections[sectionKey].contents[keyContent].schoolclass = payload
+            }
+        })
+    })
+
+    commit(types.SET_COURSE, newCourse)
+}
+
+
 /**
  * set course opened action
  *
@@ -121,9 +147,10 @@ export const finishClassAction = ({state, dispatch}, payload) => {
             action = () => {
                 let data = { state: { status: payload ? (payload.status || 100):100 } },
                     bindUrl = { class_id: schoolclass.id, }
-                services.course.finishClass(data,bindUrl).then((response) => {
-
-                    dispatch('nextCourseAction')
+                services.course.finishClass(data,bindUrl).then( async (response) => {
+                    await dispatch('setSchoolClassToCourseContent',
+                        {...schoolclass, finished_at: true})
+                    await dispatch('nextCourseAction')
                     resolve(response)
                 }).catch((error) => reject(error))
             }
@@ -134,6 +161,7 @@ export const finishClassAction = ({state, dispatch}, payload) => {
                 content_id: state.course_opened.id
             }).then( (resource) => {
                 schoolclass = resource
+                dispatch('setSchoolClassToCourseContent', schoolclass)
                 return action()
             }).catch( (error) => reject(error) )
         } else {

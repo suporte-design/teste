@@ -7,7 +7,7 @@
 </div>
 <div class="course-desc-content" v-if="course">
   <div class="row wrap-reverse default-card-border default-rounded bg-white q-pa-lg">
-    <div class="col-lg-8 col-md-8 col-xs-12">
+    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
       <h5 class="text-weight-bold text-blue-grey-9 q-mb-md">{{ course.name }}</h5>
       <q-rating
           size="sm"
@@ -20,7 +20,7 @@
         <q-btn unelevated rounded class="q-mr-sm" color="orange-3" size=".8em" :label="course.category.category" />
       </div>
     </div>
-    <div class="col-lg-4 col-md-4 col-xs-12 self-center">
+    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 self-center">
       <q-img
           class="default-rounded"
           :src="imageThumb"
@@ -30,8 +30,10 @@
     </div>
   </div>
   <div class="row q-mt-lg wrap-reverse">
-    <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12" :class="{
-      'q-mt-lg': $q.platform.is.mobile,
+    <div :class="{
+      'q-mt-lg': wrappedLayout,
+      'col-12': wrappedLayout,
+      'col-8': !wrappedLayout
     }">
       <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="what_will_learn.length">
         <p class="text-weight-bold text-uppercase text-blue-grey-9">O que você vai aprender</p>
@@ -77,7 +79,7 @@
         </div>
       </div>
       <div class="default-card-border default-rounded bg-white q-pa-lg q-mb-md" v-if="course.creators.length">
-        <p class="text-weight-bold text-uppercase text-blue-grey-9">CREATOR</p>
+        <p class="text-weight-bold text-uppercase text-blue-grey-9">Autores deste curso</p>
         <div class="row" v-for="creator in course.creators" :key="`creator-${creator.id}`">
           <div class="row col-12">
             <div class="col-md-2 col-xs-12">
@@ -110,11 +112,11 @@
         </div>
       </div>
     </div>
-    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 self-end">
+    <div :class="{ 'col-12': wrappedLayout, 'col-4': !wrappedLayout }">
       <div class="default-card-border full-height default-rounded bg-white q-pa-lg"
            :class="{
-            'q-ml-lg': !$q.platform.is.mobile,
-            'column reverse': $q.platform.is.mobile,
+            'q-ml-lg': !wrappedLayout,
+            'column reverse': wrappedLayout,
          }"
       >
         <q-btn
@@ -122,16 +124,16 @@
             unelevated
             color="dark"
             @click="confirm = true"
-            label="Liberar curso"
+            label="Quero me inscrever"
             :class="{
-              'q-mb-lg': !$q.platform.is.mobile,
-              'q-mt-lg column reverse': $q.platform.is.mobile,
+              'q-mb-lg': !wrappedLayout,
+              'q-mt-lg column reverse': wrappedLayout,
             }"
         />
         <div class="column">
           <div class="points-to-win full-width row no-wrap text-red" v-if="course.points_if_complete">
             <q-icon name="monetization_on" size="1.5em" class="q-pr-lg self-center" />
-            <span class="text-weight-light">Ganhe até <b>{{ parseInt(course.points_if_complete) }} pontos + variavél</b> ao completar o curso</span>
+            <span class="text-weight-light">Ganhe até <b>{{ parseFloat(course.points_if_complete) }} créditos + variavél</b> ao completar o curso</span>
           </div>
           <p class="text-weight-bold q-mt-lg">
             Este treinamento inclui:
@@ -166,7 +168,8 @@
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">{{ course.name }}</p>
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md"
              v-if="course.points_to_enroll"
-          >Vão ser consumidos {{ course.points_to_enroll }} pontos da sua conta,</p>
+          >Serão cobrados da sua conta o valor de {{ course.points_to_enroll }} créditos da sua conta,</p>
+          <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md" v-else>Nenhum crédito será cobrado da sua conta</p>
           <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">Confirme para continuar</p>
         </div>
       </q-card-section>
@@ -188,12 +191,14 @@ import {filter, isArray} from "lodash";
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
 import ContentControl from "@/modules/main/components/contentControl";
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
+import {Platform} from "quasar";
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers('assents')
+
 export default {
   components: {CourseItem, ContentControl},
   setup(){
-
+    const wrappedLayout = ref(Platform.is.mobile || document.body.getBoundingClientRect().width < 800)
     const route = useRoute()
     const router = useRouter();
 
@@ -293,6 +298,7 @@ export default {
     return {
       expand_description: ref(false),
       course,
+      wrappedLayout,
       confirm,
       what_will_learn,
       requisites,
@@ -305,3 +311,10 @@ export default {
 
 };
 </script>
+<style lang="scss">
+.course-desc-content{
+  .win-points{
+    font-size: .9em;
+  }
+}
+</style>

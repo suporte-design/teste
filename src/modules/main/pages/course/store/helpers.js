@@ -9,10 +9,13 @@ export const flattenSectionToContent = ( sections ) =>
     flatten(map(sections, ({contents}) => contents))
 
 export const contentHasFinished = (content) => {
-    return !!(content.schoolclass
+    if(content.schoolclass
         && content.schoolclass
-        && content.schoolclass.finished_at !== null
-    )
+        && content.schoolclass.finished_at !== undefined){
+        return !!content.schoolclass.finished_at
+    } else {
+        return false;
+    }
 }
 
 export const findNextContentAvailable = ( sections ) => {
