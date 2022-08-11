@@ -4,7 +4,7 @@ export default {
     id: "ID: {id}",
     how_to_earn: "Como ganhar mais créditos",
     my_points: "Meus Créditos: <strong>{value}</strong>",
-    exit: "sair",
+    exit: "Sair",
   },
 
   title: "Dashboard",

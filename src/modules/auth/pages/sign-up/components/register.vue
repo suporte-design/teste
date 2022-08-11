@@ -66,9 +66,8 @@ export default {
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
       });
-    const route = useRoute();
-
-    const { fetchTerms } = useActions(["fetchTerms"]);
+    const route = useRoute(),
+      { fetchTerms } = useActions(["fetchTerms"]);
 
     let formData = {};
 
@@ -101,6 +100,7 @@ export default {
           password: formData.password,
           pf_pj: formData.type_person,
           nome: formData.complete_name,
+          opt_in: formData.opt_in,
           ...(formData.type_as ? { partner_type: formData.type_as } : {}),
           ...(formData.type_person === "pf"
             ? {
