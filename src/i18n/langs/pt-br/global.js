@@ -79,4 +79,6 @@ export default {
   },
   show_extract: "Ver Meu Extrato Completo",
   u_are_here: "(Você está aqui)",
+  opt_in_terms:
+    "Autorizo o envio de mensagens transacionais e novidades para o meu e-mail.",
 };
