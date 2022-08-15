@@ -187,10 +187,7 @@ export default {
     };
 
     const verifyPix = (type) =>
-      type.includes("cpf") ||
-      (type.includes("pj") && partner.value.pix_account.content.length >= 11)
-        ? true
-        : false;
+      type.includes("cpf") || type.includes("pj") ? true : false;
 
     onMounted(() => {
       fetchUserAction();
