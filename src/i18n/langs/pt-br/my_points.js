@@ -73,6 +73,7 @@ export default {
     initial_value: "Valor inicial:",
     final_value: "Valor final:",
     value_converted: "(1 crédito = R$ 1,00)",
+    title_5: "Regras do programa.",
   },
   award: {
     cannotRescue: "Você não possui créditos o suficiente",
