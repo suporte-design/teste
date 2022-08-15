@@ -1,6 +1,6 @@
-import services from '@/shared/http'
-import * as storage from '../storage'
-import * as types from './mutation-types'
+import services from "@/shared/http";
+import * as storage from "../storage";
+import * as types from "./mutation-types";
 
 /**
  * set user action
@@ -9,14 +9,14 @@ import * as types from './mutation-types'
  * @param payload
  */
 export const setUserAction = ({ commit }, payload) => {
-    commit(types.SET_USER, payload)
-}
+  commit(types.SET_USER, payload);
+};
 
 export const setUserPartnerAction = ({ commit, state }, payload) => {
-    let newUser = state.user
-    newUser.partner = payload
-    commit(types.SET_USER, newUser)
-}
+  let newUser = state.user;
+  newUser.partner = payload;
+  commit(types.SET_USER, newUser);
+};
 
 /**
  * set sign up skeleton
@@ -25,8 +25,8 @@ export const setUserPartnerAction = ({ commit, state }, payload) => {
  * @param payload
  */
 export const setSignUpSkeleton = ({ commit }, payload) => {
-    commit(types.SET_SIGN_UP_SKELETON, payload)
-}
+  commit(types.SET_SIGN_UP_SKELETON, payload);
+};
 
 /**
  * action to set token
@@ -38,10 +38,10 @@ export const setSignUpSkeleton = ({ commit }, payload) => {
  * @constructor
  */
 export const setTokenAction = ({ commit }, payload) => {
-    storage.setLocalToken(payload)
-    storage.setHeaderToken(payload)
-    commit(types.SET_TOKEN, payload)
-}
+  storage.setLocalToken(payload);
+  storage.setHeaderToken(payload);
+  commit(types.SET_TOKEN, payload);
+};
 
 /**
  * Make login action, persist user data and make push to store
@@ -51,11 +51,11 @@ export const setTokenAction = ({ commit }, payload) => {
  * @constructor
  */
 export const signInAction = ({ dispatch }, payload) => {
-    return services.auth.login(payload).then( async res => {
-        await dispatch('setTokenAction', res.token);
-        await dispatch('fetchUserAction');
-    })
-}
+  return services.auth.login(payload).then(async (res) => {
+    await dispatch("setTokenAction", res.token);
+    await dispatch("fetchUserAction");
+  });
+};
 
 /**
 /**
@@ -66,8 +66,8 @@ export const signInAction = ({ dispatch }, payload) => {
  * @constructor
  */
 export const sendRecoveryCode = (context, payload) => {
-    return services.auth.sendRecoverCode(payload)
-}
+  return services.auth.sendRecoverCode(payload);
+};
 
 /**
 /**
@@ -78,8 +78,8 @@ export const sendRecoveryCode = (context, payload) => {
  * @constructor
  */
 export const sendCodeAction = (context, payload) => {
-    return services.auth.validateCode(payload)
-}
+  return services.auth.validateCode(payload);
+};
 
 /**
 /**
@@ -90,8 +90,8 @@ export const sendCodeAction = (context, payload) => {
  * @constructor
  */
 export const changePassword = (context, payload) => {
-    return services.auth.changePassword(payload)
-}
+  return services.auth.changePassword(payload);
+};
 
 /**
  * Logout user from store
@@ -99,11 +99,11 @@ export const changePassword = (context, payload) => {
  * @param dispatch
  */
 export const signOutAction = ({ dispatch }) => {
-    storage.setHeaderToken('')
-    storage.deleteLocalToken()
-    dispatch('setUserAction', {})
-    dispatch('setTokenAction', '')
-}
+  storage.setHeaderToken("");
+  storage.deleteLocalToken();
+  dispatch("setUserAction", {});
+  dispatch("setTokenAction", "");
+};
 
 /**
  * Try retrieve token from store or local data
@@ -113,19 +113,19 @@ export const signOutAction = ({ dispatch }) => {
  * @returns {Promise<never>|Promise<string|CancelToken>|*}
  */
 export const persistTokenAction = ({ dispatch, state }) => {
-    if (state.token) {
-        return Promise.resolve(state.token)
-    }
+  if (state.token) {
+    return Promise.resolve(state.token);
+  }
 
-    const token = storage.getLocalToken()
+  const token = storage.getLocalToken();
 
-    if (!token) {
-        return Promise.reject(new Error('Invalid Token'))
-    }
+  if (!token) {
+    return Promise.reject(new Error("Invalid Token"));
+  }
 
-    dispatch('setTokenAction', token)
-    return dispatch('fetchUserAction')
-}
+  dispatch("setTokenAction", token);
+  return dispatch("fetchUserAction");
+};
 
 /**
  * action to fetch user data from session
@@ -134,18 +134,23 @@ export const persistTokenAction = ({ dispatch, state }) => {
  * @returns {Promise<unknown>}
  */
 export const fetchUserAction = ({ dispatch }) => {
-    return new Promise((resolve, reject) => {
-        services.auth.me().then( async response => {
-            await dispatch('setUserAction', response);
-            await dispatch('partner/fetchPartnerAction', null, { root: true })
-            dispatch('notifications/fetchNotificationsAction', null, { root: true })
-            resolve()
-        }).catch( (error) => {
-            dispatch('signOutAction')
-            reject(error)
-        })
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.auth
+      .me()
+      .then(async (response) => {
+        await dispatch("setUserAction", response);
+        await dispatch("partner/fetchPartnerAction", null, { root: true });
+        dispatch("notifications/fetchNotificationsAction", null, {
+          root: true,
+        });
+        resolve();
+      })
+      .catch((error) => {
+        dispatch("signOutAction");
+        reject(error);
+      });
+  });
+};
 
 /**
  * action to fetch sign up skeleton description
@@ -155,12 +160,11 @@ export const fetchUserAction = ({ dispatch }) => {
  * @returns {Promise<unknown>}
  */
 export const fetchSignUpSkeleton = async ({ dispatch, rootGetters }) => {
-    const binds = { slug: rootGetters['partner/getPartnerSlug']  }
-    await services.auth.signUpSkeleton(null, binds)
-        .then( async response => {
-        await dispatch('setSignUpSkeleton', response.data || {})
-    })
-}
+  const binds = { slug: rootGetters["partner/getPartnerSlug"] };
+  await services.auth.signUpSkeleton(null, binds).then(async (response) => {
+    await dispatch("setSignUpSkeleton", response.data || {});
+  });
+};
 
 /**
  * store a new partner action
@@ -170,54 +174,57 @@ export const fetchSignUpSkeleton = async ({ dispatch, rootGetters }) => {
  * @return {*}
  */
 export const storeSignUp = (context, payload) => {
-    return new Promise((resolve, reject) => {
-        services.auth.signUpStore(payload).then( response => {
-            resolve(response)
-        }).catch( error => {
-            reject(error)
-        })
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.auth
+      .signUpStore(payload)
+      .then((response) => {
+        resolve(response);
+      })
+      .catch((error) => {
+        reject(error);
+      });
+  });
+};
 
 /**
  * @param rootGetters
  * @param type
  * @return {{method: string, url: string}}
  */
-export const fetchTerms = ({rootGetters}, { type })  => {
-    return services.auth.terms(null, {
-        partnerSlug: rootGetters['partner/getPartnerSlug'],
-        type
-    })
-}
+export const fetchTerms = ({ rootGetters }, { type }) => {
+  return services.auth.terms(null, {
+    partnerSlug: rootGetters["partner/getPartnerSlug"],
+    type,
+  });
+};
 
-export const fetchUserTerms = ()  => {
-    return services.auth.userTerms()
-}
+export const fetchUserTerms = () => {
+  return services.auth.userTerms();
+};
 
 export const acceptUserTerms = () => {
-    return services.auth.acceptUserTerms()
-}
+  return services.auth.acceptUserTerms();
+};
 
 /**
  * @param rootGetters
  * @param payload
  * @returns {{method: string, url: string}}
  */
-export const fetchSocialLogins = ({rootGetters}, payload )  => {
-    return services.auth.loginSocial(payload, {
-        slug_parent: rootGetters['partner/getPartnerSlug'],
-    })
-}
+export const fetchSocialLogins = ({ rootGetters }, payload) => {
+  return services.auth.loginSocial(payload, {
+    slug_parent: rootGetters["partner/getPartnerSlug"],
+  });
+};
 
 /**
  * @param rootGetters
  * @param payload
  * @returns {*}
  */
-export const confirmYou = ({rootGetters}, payload) => {
-    return services.auth.confirmYou(null, {
-        slug_parent: rootGetters['partner/getPartnerSlug'],
-        confirmation: payload.confirmation
-    });
-}
+export const confirmYou = ({ rootGetters }, payload) => {
+  return services.auth.confirmYou(null, {
+    slug_parent: rootGetters["partner/getPartnerSlug"],
+    confirmation: payload.confirmation,
+  });
+};
