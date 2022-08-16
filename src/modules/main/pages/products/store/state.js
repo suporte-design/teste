@@ -2,8 +2,9 @@
  * all states from store
  */
 export default {
-    store_products: {},
-    favorites_products: {},
-    store_search_filter: '',
-    favorite_search_filter: '',
-}
+  store_products: {},
+  favorites_products: {},
+  store_search_filter: "",
+  favorite_search_filter: "",
+  landing_page_link: "",
+};

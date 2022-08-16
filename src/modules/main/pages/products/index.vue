@@ -5,15 +5,33 @@
       class="width-fit-content-flex"
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
-    <q-item
-      class="self-center"
-      target="_blank"
-      :to="{ name: 'lp.products', params: { slug, user_slug, user_id } }"
-    >
-      <q-item-label class="text-blue-11" v-if="products.length > 0">
-        {{ $t("landing_page.seen_my_landing_page") }}
-      </q-item-label>
-    </q-item>
+
+    <div v-if="!getLandingPageLink.length > 0">
+      <q-item
+        class="self-center q-mt-md"
+        target="_blank"
+        :to="{ name: 'lp.products', params: { slug, user_slug, user_id } }"
+        v-if="products.length > 0"
+      >
+        <q-item-label class="text-blue-11">
+          {{ $t("landing_page.seen_my_landing_page") }}
+        </q-item-label>
+      </q-item>
+    </div>
+    <div v-else>
+      <a
+        :href="getLandingPageLink + user_slug"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="text-decoration: none"
+      >
+        <q-item class="self-center q-mt-md" target="_blank">
+          <q-item-label class="text-blue-11">
+            {{ $t("landing_page.seen_my_landing_page") }}
+          </q-item-label>
+        </q-item></a
+      >
+    </div>
   </div>
   <landing-page-editor />
   <q-tabs
@@ -53,10 +71,10 @@
 <script>
 import pageTitle from "@/modules/main/components/page-title";
 import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
 import FavoritesProductsContainer from "@/modules/main/pages/products/components/FavoritesProductsContainer";
-import { useGetters } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
 export default {
   components: {
     FavoritesProductsContainer,
@@ -66,17 +84,26 @@ export default {
   },
   setup() {
     const tab = ref("favorites"),
-      { user_id, user_slug, slug, products } = useGetters({
+      { user_id, user_slug, slug, products, getLandingPageLink } = useGetters({
         user_id: "auth/userId",
         user_slug: "auth/userSlug",
         slug: "partner/getPartnerSlug",
         products: "products/getFavoritesProducts",
+        getLandingPageLink: "products/getLandingPageLink",
       }),
       changeTabToProducts = () => {
         tab.value = "products";
-      };
+      },
+      { fetchVerifyLandingPageLink } = useActions({
+        fetchVerifyLandingPageLink: "products/fetchVerifyLandingPageLink",
+      });
+
+    onMounted(() => {
+      fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] });
+    });
 
     return {
+      getLandingPageLink,
       slug,
       user_slug,
       user_id,
