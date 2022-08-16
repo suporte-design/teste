@@ -87,8 +87,7 @@ export default {
   },
 };
 </script>
-<style scoped>
-</style>
+<style scoped></style>
 <style lang="scss">
 /**
   no scoped style
