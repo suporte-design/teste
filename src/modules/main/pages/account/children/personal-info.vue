@@ -127,7 +127,7 @@ export default {
         social_name: "pj_razaosocial",
         document_pj_no_required: "pj_cnpj",
         document_ie: "pj_ie",
-        nome: "nome",
+        nome: "pj_nome_contato",
         email_contact: "pj_email_contato",
         document_cpf_contact: "pj_cpf_contato",
       };
