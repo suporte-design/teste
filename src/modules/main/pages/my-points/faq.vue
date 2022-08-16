@@ -51,47 +51,6 @@
         </div>
       </div>
     </div>
-    <div
-      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
-      v-if="clusters.length > 0"
-    >
-      <title-group
-        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
-        icon="gavel"
-        :title="$t('my_points.faq.title_5')"
-      ></title-group>
-
-      <div class="q-mr-md q-ml-md">
-        <p>
-          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
-          simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industry's standard dummy text ever since the
-          1500s, when an unknown printer took a galley of type and scrambled it
-          to make a type specimen book.
-        </p>
-        <p>
-          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
-          simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industry's standard dummy text ever since the
-          1500s, when an unknown printer took a galley of type and scrambled it
-          to make a type specimen book.
-        </p>
-        <p>
-          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
-          simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industry's standard dummy text ever since the
-          1500s, when an unknown printer took a galley of type and scrambled it
-          to make a type specimen book.
-        </p>
-        <p>
-          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
-          simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industry's standard dummy text ever since the
-          1500s, when an unknown printer took a galley of type and scrambled it
-          to make a type specimen book.
-        </p>
-      </div>
-    </div>
 
     <div
       class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
@@ -124,6 +83,27 @@
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
         {{ $t("my_points.faq.text_5") }}
       </p>
+    </div>
+    <div
+      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
+      v-if="Object.keys(getSplitClustersRules).length"
+    >
+      <title-group
+        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
+        icon="gavel"
+        :title="$t('my_points.faq.title_5')"
+      ></title-group>
+
+      <div class="q-mr-md q-ml-md">
+        <div v-for="(rule, i) in getSplitClustersRules" :key="i">
+          <div class="text-h6 text-uppercase text-grey-10 text-weight-bolder">
+            {{ rule.cluster }}
+          </div>
+          <p class="text-justify" style="font-size: 11pt;">
+            {{ rule.infos }}
+          </p>
+        </div>
+      </div>
     </div>
 
     <div
@@ -186,12 +166,14 @@ export default {
         getPartner,
         getCluster,
         getFaqQuestions,
+        getSplitClustersRules,
       } = useGetters([
         "getCommission",
         "getSplitExceptions",
         "getPartner",
         "getCluster",
         "getFaqQuestions",
+        "getSplitClustersRules",
       ]),
       {
         fetchCommission,
@@ -199,12 +181,14 @@ export default {
         fetchPartner,
         fetchSplitClusters,
         fetchFaqQuestions,
+        fetchSplitClustersRules,
       } = useActions([
         "fetchCommission",
         "fetchSplitExceptions",
         "fetchPartner",
         "fetchSplitClusters",
         "fetchFaqQuestions",
+        "fetchSplitClustersRules",
       ]),
       getCurrentCluster = (cluster_id) => {
         if (clusters.value.length > 0 && cluster_id != null) {
@@ -218,6 +202,7 @@ export default {
 
     // TODO: Essa forma de trabalhar com onMounted não é recomendável
     onMounted(async () => {
+      fetchSplitClustersRules({ keys: ["partner_cluster_rules"] });
       await fetchCommission().then(() => {
         pri.value = parseInt(getCommission.value[0].fixed_percent);
         sec.value = parseInt(getCommission.value[1].fixed_percent);
@@ -244,6 +229,7 @@ export default {
       getCommission,
       splitException,
       getFaqQuestions,
+      getSplitClustersRules,
       getCurrentCluster,
     };
   },

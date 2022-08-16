@@ -94,3 +94,11 @@ export const getPartner = ({ partner }) => {
 export const getCluster = ({ cluster }) => {
   return cluster || [];
 };
+
+/**
+ * @param split_clusters_rules
+ * @returns {*[]|*}
+ */
+export const getSplitClustersRules = ({ split_clusters_rules }) => {
+  return split_clusters_rules || [];
+};
