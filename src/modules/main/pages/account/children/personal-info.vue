@@ -128,8 +128,8 @@ export default {
         document_pj_no_required: "pj_cnpj",
         document_ie: "pj_ie",
         nome: "nome",
-        email_contact: "email_principal",
-        document_cpf_contact: "pf_cpf",
+        email_contact: "pj_email_contato",
+        document_cpf_contact: "pj_cpf_contato",
       };
 
     let isJuridic =

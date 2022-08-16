@@ -17,7 +17,7 @@
     >
       <title-group
         class="q-ml-sm text-uppercase"
-        icon="money"
+        icon="new_releases"
         :title="$t('my_points.faq.title_1')"
       ></title-group>
       <p class="container-limited-60 text-justify text-align-left">
@@ -26,7 +26,7 @@
       </p>
       <title-group
         class="desktop-container q-ml-sm text-uppercase"
-        icon="percent"
+        icon="trending_up"
         :title="$t('my_points.faq.title_2')"
       ></title-group>
       <div class="row q-mb-md">
@@ -57,7 +57,49 @@
     >
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
-        icon="calendar"
+        icon="gavel"
+        :title="$t('my_points.faq.title_5')"
+      ></title-group>
+
+      <div class="q-mr-md q-ml-md">
+        <p>
+          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
+          simply dummy text of the printing and typesetting industry. Lorem
+          Ipsum has been the industry's standard dummy text ever since the
+          1500s, when an unknown printer took a galley of type and scrambled it
+          to make a type specimen book.
+        </p>
+        <p>
+          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
+          simply dummy text of the printing and typesetting industry. Lorem
+          Ipsum has been the industry's standard dummy text ever since the
+          1500s, when an unknown printer took a galley of type and scrambled it
+          to make a type specimen book.
+        </p>
+        <p>
+          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
+          simply dummy text of the printing and typesetting industry. Lorem
+          Ipsum has been the industry's standard dummy text ever since the
+          1500s, when an unknown printer took a galley of type and scrambled it
+          to make a type specimen book.
+        </p>
+        <p>
+          <q-icon name="arrow_right" style="font-size:20pt;" /> Lorem Ipsum is
+          simply dummy text of the printing and typesetting industry. Lorem
+          Ipsum has been the industry's standard dummy text ever since the
+          1500s, when an unknown printer took a galley of type and scrambled it
+          to make a type specimen book.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
+      v-if="clusters.length > 0"
+    >
+      <title-group
+        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
+        icon="beenhere"
         :title="$t('my_points.faq.title_3')"
       ></title-group>
 
@@ -176,17 +218,22 @@ export default {
 
     // TODO: Essa forma de trabalhar com onMounted não é recomendável
     onMounted(async () => {
-      await fetchCommission();
-      pri.value = parseInt(getCommission.value[0].fixed_percent);
-      sec.value = parseInt(getCommission.value[1].fixed_percent);
-      await fetchSplitClusters();
-      clusters.value = getCluster.value;
+      await fetchCommission().then(() => {
+        pri.value = parseInt(getCommission.value[0].fixed_percent);
+        sec.value = parseInt(getCommission.value[1].fixed_percent);
+      });
+
+      await fetchSplitClusters().then(() => {
+        clusters.value = getCluster.value;
+      });
       await fetchFaqQuestions();
-      await fetchPartner();
-      partner.value = getPartner.value;
-      await fetchSplitExceptions();
-      splitException.value = getSplitExceptions.value;
-      await getCurrentCluster(partner.value.cluster_id);
+      await fetchPartner().then(() => {
+        partner.value = getPartner.value;
+      });
+      await fetchSplitExceptions().then(() => {
+        splitException.value = getSplitExceptions.value;
+      });
+      getCurrentCluster(partner.value.cluster_id);
     });
 
     return {

@@ -118,7 +118,7 @@ export default {
     clusterPartnerId: { required: true },
   },
   setup(props) {
-    let isExpanded = ref(false),
+    let isExpanded = ref(true),
       cardPoints = ref(null),
       cardPointsBody = ref(null),
       cardPointsHeader = ref(null);
