@@ -46,7 +46,7 @@ export default {
   good_afternoon: "Boa tarde",
   good_morning: "Bom dia",
   early_bird: "Ual, de madrugada",
-  no_show_me_again: "Não me mostre novamente",
+  no_show_me_again: "Não exibir novamente",
   accept: "Aceitar",
   copy_link: "Copiar o link",
   external_link: "Link Externo",
