@@ -24,7 +24,7 @@ export default {
   pf_pis_pasep: "PIS/PASEP",
   pis_pasep: "PIS/PASEP",
   chave_pix: "Chave Pix",
-  end_numero: "Numero",
+  end_numero: "Número",
   pf_nascimento: "Data de Nascimento",
   period: "Periodo",
   moneyIcon: "R$",

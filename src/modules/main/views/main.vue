@@ -51,7 +51,7 @@
         :breakpoint="400"
       >
         <user-info :mini-state="miniState" />
-        <menu-list :mini-state="miniState" />
+        <menu-list :mini-state="miniState" class="overflow-auto" />
       </q-drawer>
       <q-page-container>
         <breadcrumbs v-if="false" />
@@ -73,7 +73,7 @@
         />
         <q-page padding :style-fn="myTweak">
           <router-view></router-view>
-        </q-page> 
+        </q-page>
         <footer-component />
       </q-page-container>
     </q-layout>

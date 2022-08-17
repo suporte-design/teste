@@ -1,7 +1,7 @@
 <!--suppress CssUnusedSymbol -->
 <template>
   <div
-      class="q-mt-lg relative-position overflow-hidden wrap bg-white default-rounded default-shadow row"
+    class="q-mt-lg relative-position overflow-hidden wrap bg-white default-rounded default-shadow row"
   >
     <div class="safe-skeleton" v-if="in_request">
       <q-skeleton width="100%" height="100%" />
@@ -11,9 +11,14 @@
       <upload-photo />
     </div>
     <div
-        class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
+      class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
     >
-      <q-toggle class="q-mb-lg" :model-value="toggle" v-model="toggle" @update:model-value="save">
+      <q-toggle
+        class="q-mb-lg"
+        :model-value="toggle"
+        v-model="toggle"
+        @update:model-value="save"
+      >
         <template v-slot:default>
           <q-item-label header class="text-weight-medium">
             {{ $t("me_store.authorize_social_networks") }}
@@ -29,8 +34,8 @@
             <q-icon color="indigo-9" name="share" />
           </q-item-section>
           <q-item-section>{{
-              $t("me_store.change_social_networks")
-            }}</q-item-section>
+            $t("me_store.change_social_networks")
+          }}</q-item-section>
           <q-item-section side>
             <q-item-label caption>{{ $t("me_store.shared") }}</q-item-label>
           </q-item-section>
@@ -38,30 +43,30 @@
         <q-separator :spaced="true" />
       </q-list>
       <q-input
-          debounce="1000"
-          maxlength="30"
-          counter
-          @clear="save"
-          @change="save"
-          v-model="title"
-          :model-value="title"
-          :label="$t('me_store.highlight_text')"
+        debounce="1000"
+        maxlength="30"
+        counter
+        @clear="save"
+        @change="save"
+        v-model="title"
+        :model-value="title"
+        :label="$t('me_store.highlight_text')"
       >
         <template v-slot:prepend>
           <q-icon name="drive_file_rename_outline" />
         </template>
       </q-input>
       <q-input
-          debounce="1000"
-          maxlength="60"
-          counter
-          type="textarea"
-          input-class="line-height"
-          @clear="save"
-          @change="save"
-          v-model="description"
-          :model-value="description"
-          :label="$t('me_store.highlight_description')"
+        debounce="1000"
+        maxlength="255"
+        counter
+        type="textarea"
+        input-class="line-height"
+        @clear="save"
+        @change="save"
+        v-model="description"
+        :model-value="description"
+        :label="$t('me_store.highlight_description')"
       >
         <template v-slot:prepend>
           <q-icon name="description" />
@@ -75,25 +80,29 @@ import { ref, watch } from "vue";
 import Avatar from "@/modules/main/components/avatar";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import {notifyInfo} from "@/shared/helpers/notify";
+import { notifyInfo } from "@/shared/helpers/notify";
 const { useGetters, useActions } = createNamespacedHelpers("me_store");
 
 export default {
   components: { UploadPhoto, Avatar },
   setup() {
     const toggle = ref(false),
-        title = ref(null),
-        description = ref(null),
-        { in_request, ecomm } = useGetters({
-          ecomm: "getEcomm",
-          in_request: "isInRequest"
-        }),
-        { storeEcomm } = useActions(["storeEcomm"]);
+      title = ref(null),
+      description = ref(null),
+      { in_request, ecomm } = useGetters({
+        ecomm: "getEcomm",
+        in_request: "isInRequest",
+      }),
+      { storeEcomm } = useActions(["storeEcomm"]);
 
     function setValues() {
       if (Object.entries(ecomm.value).length === 0) return;
 
-      const { highlight_text, highlight_description, show_networks } = ecomm.value;
+      const {
+        highlight_text,
+        highlight_description,
+        show_networks,
+      } = ecomm.value;
 
       title.value = highlight_text;
       description.value = highlight_description;
@@ -106,15 +115,14 @@ export default {
       }
     });
 
-
     function save() {
       storeEcomm({
         highlight_text: title.value,
         highlight_description: description.value,
-        show_networks: toggle.value
-      }).catch( () => {
-        notifyInfo('notify.unprocessed_error_on_save')
-      })
+        show_networks: toggle.value,
+      }).catch(() => {
+        notifyInfo("notify.unprocessed_error_on_save");
+      });
     }
 
     setValues();
@@ -125,9 +133,9 @@ export default {
       in_request,
       ecomm,
       toggle,
-      save
+      save,
     };
-  }
+  },
 };
 </script>
 <style scoped>
