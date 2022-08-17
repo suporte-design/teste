@@ -203,19 +203,17 @@ export default {
     // TODO: Essa forma de trabalhar com onMounted não é recomendável
     onMounted(async () => {
       fetchSplitClustersRules({ keys: ["partner_cluster_rules"] });
-      await fetchCommission().then(() => {
+      fetchCommission().then(() => {
         pri.value = parseInt(getCommission.value[0].fixed_percent);
         sec.value = parseInt(getCommission.value[1].fixed_percent);
       });
-
-      await fetchSplitClusters().then(() => {
+      fetchSplitClusters().then(() => {
         clusters.value = getCluster.value;
       });
-      await fetchFaqQuestions();
-      await fetchPartner().then(() => {
-        partner.value = getPartner.value;
-      });
-      await fetchSplitExceptions().then(() => {
+      fetchFaqQuestions();
+      await fetchPartner();
+      partner.value = getPartner.value;
+      fetchSplitExceptions().then(() => {
         splitException.value = getSplitExceptions.value;
       });
       getCurrentCluster(partner.value.cluster_id);
