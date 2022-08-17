@@ -63,8 +63,7 @@ export default {
     text_3:
       "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
     title_3: "Confira os benefícios de cada nível.",
-    text_4:
-      "Quanto mais você vende, maior é o seu percentual de ganho! Acumule em 3 meses os valores abaixo para fazer upgrade de nível.",
+    text_4: "Quanto mais você vende, maior é o seu percentual de ganho!",
     text_5:
       "(*) Alguns produtos podem ter percentual comissão menores ou zerados devido a condições comerciais dos fabricantes, consulte o FAQ para maiores informações.",
     title_4: "Ganhe mais créditos com ações exclusivas da plataforma",
