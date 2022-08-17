@@ -123,7 +123,7 @@ export default {
         name: "document_pj_pix",
       },
       {
-        label: "Numero do Celular",
+        label: "Número do Celular",
         value: "phone",
         name: "phone_pix",
       },

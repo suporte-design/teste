@@ -14,7 +14,7 @@ export default {
       isCep: "CEP inválido",
       passwordIncorrect: "A senha não é valida",
       storeSlugInvalid: "Desculpe, esse nome não pode ser usado",
-      phoneIncorrect: "Desculpe, esse numero não pode ser usado",
+      phoneIncorrect: "Desculpe, esse número não pode ser usado",
       emailAlreadyExists: "Desculpe, esse email já se encontra em nossa base",
       cpfIncorrect: "O CPF não é valido",
       cnpjIncorrect: "O CNPJ não é valido",
@@ -53,7 +53,7 @@ export default {
     education: "Escolaridade",
 
     zip_code: "Cep",
-    number: "Numero",
+    number: "Número",
     address: "Endereço",
     district: "Bairro",
     city: "Cidade",
@@ -63,7 +63,7 @@ export default {
     bank: "Banco",
     agency: "Agencia",
     bank_type: "Conta",
-    bank_number: "Numero",
+    bank_number: "Número",
     bank_number_dv: "Digito",
 
     facebook: "Facebook",
