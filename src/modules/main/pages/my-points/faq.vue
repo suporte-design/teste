@@ -213,10 +213,10 @@ export default {
       fetchFaqQuestions();
       await fetchPartner();
       partner.value = getPartner.value;
+      getCurrentCluster(partner.value.cluster_id);
       fetchSplitExceptions().then(() => {
         splitException.value = getSplitExceptions.value;
       });
-      getCurrentCluster(partner.value.cluster_id);
     });
 
     return {
