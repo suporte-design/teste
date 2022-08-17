@@ -41,6 +41,7 @@
           v-bind="field"
           :type="structure.type"
           :mask="structure.mask"
+          :reverse-fill-mask="false"
           :debounce="structure.debounce || null"
           v-show="structure.name === pix_selected.name"
           :counter="!!structure.maxlength"
@@ -159,15 +160,15 @@ export default {
         }
       });
     }
-
     buildSchema(pix_selected.value);
-
     const onSubmit = (values) => {
       let resource = {
         type: pix_selected.value.value,
         content:
-          pix_selected.value.value == "cpf" ||
-          pix_selected.value.value == "cnpj"
+          pix_selected.value.value == "phone"
+            ? values[pix_selected.value.name].replace(/[^0-9]/g, "")
+            : pix_selected.value.value == "cpf" ||
+              pix_selected.value.value == "cnpj"
             ? pix_cpf_cnpj.value
             : values[pix_selected.value.name],
       };
