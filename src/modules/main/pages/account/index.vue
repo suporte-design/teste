@@ -36,7 +36,7 @@
           <q-item-label class="text-h6 text-item">Editar conta</q-item-label>
         </q-item>
         <q-item style="max-width: 420px" clickable v-ripple>
-          <q-item-label class="text-h6 text-item">Editar dados bancarios</q-item-label>
+          <q-item-label class="text-h6 text-item">Editar dados bancários</q-item-label>
         </q-item>
       </q-list>
     </div>

@@ -68,28 +68,6 @@
             </q-item>
             <q-separator />
 
-            <!--<q-item clickable v-close-popup>
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="emoji_events" />
-              </q-item-section>
-              <q-item-section><span class="text-weight-light">Ver Progresso</span></q-item-section>
-              <q-item-section side>
-                <q-item-label class="bg-grey-2 q-pa-sm text-subtitle-small" caption :style="{width: '60px'}">Nivel 5</q-item-label>
-              </q-item-section>
-            </q-item>-->
-
-            <!--            <q-item clickable v-close-popup>
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="settings" />
-              </q-item-section>
-              <q-item-section><span class="text-weight-light">Configurações</span></q-item-section>
-            </q-item>
-            <q-item clickable v-close-popup>
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="headset_mic" />
-              </q-item-section>
-              <q-item-section><span class="text-weight-light">Suporte</span></q-item-section>
-            </q-item>-->
             <q-item clickable v-close-popup @click="signOut">
               <q-item-section avatar>
                 <q-icon size="1.5em" name="logout" />
