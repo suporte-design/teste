@@ -10,7 +10,7 @@
           <q-icon :name="iconName" size="1.5em" />
           <strong>{{ content.duration }} min</strong>
         </span>
-        <q-btn-dropdown v-if="content.attachments" icon="download" outline unelevated class="no-padding no-margin" flat>
+        <q-btn-dropdown v-if="content.attachments && content.attachments.length > 0" icon="download" outline unelevated class="no-padding no-margin" flat>
           <q-list>
 
             <q-item clickable v-close-popup v-for="(att, attIndex) in content.attachments"
