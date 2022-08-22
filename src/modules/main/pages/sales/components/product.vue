@@ -36,22 +36,17 @@
       </div>
     </div>
   </div>
-  <pre>
-    {{ product["sku"] }}
-</pre
-  >
-
-  {{ getImage() }}
 </template>
+
 <script>
-import { ref } from "vue";
-import { get } from "lodash";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-
 const UseAssents = createNamespacedHelpers("assents");
+import { get } from "lodash";
 
 export default {
+  name: "product",
+
   props: {
     product: {
       type: Object,
@@ -60,10 +55,6 @@ export default {
   },
   setup(props) {
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
-
-    const imgSource = ref(
-      get(props.product, "link_img_produto") || ImgNotFound.value
-    );
 
     const getImage = () => {
       if (get(props.product, "link_img_produto")) {
@@ -81,7 +72,7 @@ export default {
       }
     };
 
-    return { getImage, imgSource, toMoneyLabel: toMoneyLabel };
+    return { getImage, toMoneyLabel: toMoneyLabel };
   },
 };
 </script>
