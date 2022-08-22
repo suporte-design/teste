@@ -232,3 +232,19 @@ export const fetchCertificate = (context, {slug}) => {
     })
 }
 
+
+/**
+ * action to fetch course description
+ *
+ * @param context
+ * @param id
+ * @returns {Promise<unknown>}
+ */
+export const fetchAttachment = (context, {id}) => {
+    return new Promise( (resolve, reject) => {
+        services.course.attachment(null,{id}).then( (resources) => {
+            resolve(resources)
+        }).catch( (error) => reject(error) )
+    })
+}
+

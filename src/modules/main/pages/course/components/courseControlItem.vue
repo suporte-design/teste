@@ -14,7 +14,8 @@
           <q-list>
 
             <q-item clickable v-close-popup v-for="(att, attIndex) in content.attachments"
-                    :key="`attachments-key${attIndex}`" :href="att.url" target="_blank" download>
+                    @click.prevent="onAttClick(att)"
+                    :key="`attachments-key${attIndex}`" :href="att.url">
               <q-item-section>
                 <q-item-label >{{ att.name }}</q-item-label>
               </q-item-section>
@@ -29,6 +30,7 @@
 import {ref, watch, nextTick} from "vue";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {contentHasFinished} from "@/modules/main/pages/course/store/helpers";
+import {notifyError} from "@/shared/helpers/notify";
 const {useActions} = createNamespacedHelpers('course')
 export default {
   props: {
@@ -46,10 +48,37 @@ export default {
     })
 
     let isFinished = contentHasFinished(props.content)
-    const {setOpenedCourse} = useActions(['setOpenedCourse'])
+    const {setOpenedCourse, fetchAttachment} = useActions(['setOpenedCourse', 'fetchAttachment'])
 
     function onCourseClick() {
       setOpenedCourse(props.content)
+    }
+
+    function downloadURI(dataUrl, filename) {
+      // Construct the 'a' element
+      var link = document.createElement("a");
+      link.download = filename;
+      link.target = "_blank";
+
+      // Construct the URI
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+
+      // Cleanup the DOM
+      document.body.removeChild(link);
+    }
+
+    function onAttClick(att){
+      fetchAttachment({id: att.id}).then( (att) => {
+        downloadURI(att, true)
+      }).catch( (reason) =>{
+        if (reason && reason.errors) {
+          Object.values(reason.errors).forEach(notifyError);
+        } else {
+          notifyError();
+        }
+      })
     }
 
     const iconName = ref(null),
@@ -67,6 +96,7 @@ export default {
     return {
       iconName,
       finished,
+      onAttClick,
       onCourseClick
 
     }

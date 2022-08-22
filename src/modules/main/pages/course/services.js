@@ -69,4 +69,12 @@ export default {
      * @returns {{method: string, url: string}}
      */
     certificate: () => ({ method: "GET", url: 'api/v1/certificate/{slug}', baseURL: baseUrlLearning }),
+    /**
+     * certificate
+     *
+     * @api-version 1
+     *
+     * @returns {{method: string, url: string}}
+     */
+    attachment: () => ({ method: "GET", url: 'api/v1/attachments/{id}/download', baseURL: baseUrlLearning }),
 }
