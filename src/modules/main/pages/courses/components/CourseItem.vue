@@ -28,7 +28,7 @@
         unelevated
         color="dark"
         :to="{ name: 'courses.desc', params: {slug: course.slug} }"
-        :label="pointToEnroll > 0 ? pointToEnroll + 'Créditos':'Gratuito'"
+        :label="pointToEnroll > 0 ? pointToEnroll + ' Créditos':'Gratuito'"
     />
   </div>
 </template>

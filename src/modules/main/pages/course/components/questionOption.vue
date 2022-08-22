@@ -96,14 +96,14 @@ export default {
 
     function unificationOptionSelected(){
       nextTick(() => {
-        if(group.value.length > 1){
-          group.value = [
-            group.value[group.value.length-1]
-          ]
-        }
+        // if(group.value.length > 1){
+        //   group.value = [
+        //     group.value[group.value.length-1]
+        //   ]
+        // }
         root.emit('updatedQuestion', {
           question_id: props.question.id,
-          answer_id: group.value[0] || null
+          answer_id: group.value || null
         })
       })
     }
