@@ -2,78 +2,71 @@
  Export all getters from state
 */
 
-import {baseURL} from "@/shared/http/api";
+import { baseURL } from "@/shared/http/api";
 
 /**
  * @param products
  * @returns {*[]|*}
  */
 export const getEcomm = ({ ecomm }) => {
+  let data = Object.assign({}, ecomm);
 
-    let data = Object.assign({}, ecomm)
+  delete data.photos;
+  delete data.params;
 
-    delete data.photos
-    delete data.params
-
-    return data
-}
+  return data;
+};
 
 /**
  * @param ecomm
  * @return {*}
  */
 export const getPhotos = ({ ecomm }) => {
-    return ecomm.photos || []
-}
+  return ecomm.photos || [];
+};
 
-export const getPhotoMaxUpload = () => 9
+export const getPhotoMaxUpload = () => 5;
 
 /**
  * @param in_request
  */
-export const isInRequest = ({ in_request }) => in_request
+export const isInRequest = ({ in_request }) => in_request;
 
 /**
  * @param search_filter
  * @returns {boolean}
  */
-export const isCanAddPhoto = ({ ecomm }) =>{
+export const isCanAddPhoto = ({ ecomm }) => {
+  if (ecomm && ecomm.params && ecomm.params.can_add_photo) {
+    return ecomm.params.can_add_photo.value.toString() === "1";
+  }
 
-    if(ecomm && ecomm.params && ecomm.params.can_add_photo){
-        return ecomm.params.can_add_photo.value.toString() === '1'
-    }
-
-    return false
-}
-
+  return false;
+};
 
 /**
  * @param ecomm
  * @returns {string|null}
  */
-    export const getHelpDescription = ({ ecomm }) =>{
+export const getHelpDescription = ({ ecomm }) => {
+  if (ecomm && ecomm.params && ecomm.params.store_description_carousel) {
+    return ecomm.params.store_description_carousel.value.toString();
+  }
 
-    if(ecomm && ecomm.params && ecomm.params.store_description_carousel){
-        return ecomm.params.store_description_carousel.value.toString()
-    }
-
-    return null
-}
+  return null;
+};
 
 /**
  * @param ecomm
  * @returns {string|null}
  */
-    export const getTitle = ({ ecomm }) =>{
+export const getTitle = ({ ecomm }) => {
+  if (ecomm && ecomm.params && ecomm.params.store_carousel_title) {
+    return ecomm.params.store_carousel_title.value.toString();
+  }
 
-    if(ecomm && ecomm.params && ecomm.params.store_carousel_title){
-        return ecomm.params.store_carousel_title.value.toString()
-    }
-
-    return null
-}
-
-
+  return null;
+};
 
 /**
  * @param state
@@ -82,11 +75,11 @@ export const isCanAddPhoto = ({ ecomm }) =>{
  * @return {{headers: {Authorization: string}, method: string, url: string}}
  */
 export const getImageUploadConf = (state, getters, rootState) => {
-    return {
-        headers: {
-            Authorization: `Bearer ${rootState.auth.token}`,
-        },
-        url: `${baseURL}/api/v1/ecomm-store/photo`,
-        method: 'POST'
-    }
-}
+  return {
+    headers: {
+      Authorization: `Bearer ${rootState.auth.token}`,
+    },
+    url: `${baseURL}/api/v1/ecomm-store/photo`,
+    method: "POST",
+  };
+};
