@@ -93,9 +93,8 @@ import {
   getFormValuesChanged,
 } from "@/shared/form-presets";
 import PageTitle from "@/modules/main/components/page-title";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-const { useGetters, useActions } = createNamespacedHelpers("account");
 
 export default {
   components: {
@@ -107,7 +106,7 @@ export default {
     const in_request = ref(false);
 
     const { partner } = useGetters({
-      partner: "getPartnerAccount",
+      partner: "account/getPartnerAccount",
     });
 
     let physic_type = {
@@ -151,7 +150,13 @@ export default {
       partner.value
     );
 
-    const { updateUserPartnerAction } = useActions(["updateUserPartnerAction"]);
+    const { updateUserPartnerAction } = useActions({
+      updateUserPartnerAction: "account/updateUserPartnerAction",
+    });
+
+    const { fetchUserAction } = useActions({
+      fetchUserAction: "auth/fetchUserAction",
+    });
 
     function onSubmit(values) {
       let payload = getFormValuesChanged(
@@ -179,7 +184,10 @@ export default {
               notify(message);
             }
           })
-          .finally(() => (in_request.value = false));
+          .finally(() => {
+            in_request.value = false;
+            fetchUserAction();
+          });
       } else {
         notifySuccess("actions.data_changed_success");
       }
