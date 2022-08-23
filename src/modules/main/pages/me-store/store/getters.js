@@ -83,3 +83,11 @@ export const getImageUploadConf = (state, getters, rootState) => {
     method: "POST",
   };
 };
+
+/**
+ * @param state
+
+ */
+export const getMeStoreParams = (state) => {
+  return state.me_store_params || {};
+};

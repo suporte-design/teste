@@ -5,32 +5,33 @@
       class="width-fit-content-flex"
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
-
-    <div v-if="!getLandingPageLink.length > 0">
-      <q-item
-        class="self-center q-mt-md"
-        target="_blank"
-        :to="{ name: 'lp.products', params: { slug, user_slug, user_id } }"
-        v-if="products.length > 0"
-      >
-        <q-item-label class="text-blue-11">
-          {{ $t("landing_page.seen_my_landing_page") }}
-        </q-item-label>
-      </q-item>
-    </div>
-    <div v-else>
-      <a
-        :href="getLandingPageLink + user_slug"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="text-decoration: none"
-      >
-        <q-item class="self-center q-mt-md" target="_blank">
+    <div class="col-12 col-md-2">
+      <div v-if="!getLandingPageLink.length > 0">
+        <q-item
+          class="self-center q-mt-lg"
+          target="_blank"
+          :to="{ name: 'lp.products', params: { slug, user_slug, user_id } }"
+          v-if="products.length > 0"
+        >
           <q-item-label class="text-blue-11">
             {{ $t("landing_page.seen_my_landing_page") }}
           </q-item-label>
-        </q-item></a
-      >
+        </q-item>
+      </div>
+      <div v-else>
+        <a
+          :href="getLandingPageLink + user_slug"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none"
+        >
+          <q-item class="self-center q-mt-lg" target="_blank">
+            <q-item-label class="text-blue-11">
+              {{ $t("landing_page.seen_my_landing_page") }}
+            </q-item-label>
+          </q-item></a
+        >
+      </div>
     </div>
   </div>
   <landing-page-editor />

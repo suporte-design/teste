@@ -8,4 +8,5 @@ export default {
     "Autorizo compartilhar minhas redes sociais cadastradas",
   maybe_u_want_to_change_your_networks:
     "Talvez você queira alterar suas redes sociais",
+  add_favorites: "Adicionar favoritos",
 };
