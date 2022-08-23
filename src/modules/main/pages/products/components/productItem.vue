@@ -27,19 +27,26 @@
           {{ product.name }}
         </p>
       </div>
-      <p class="p-price q-mt-lg column">
+      <div class="p-price q-mt-lg column">
         <span
-          class="color-purple"
-          v-if="
-            product.price != product.promotion_price &&
-            product.promotion_price != null
-          "
-          >{{ toMoneyLabel(product.promotion_price) }}</span
-        >
+            class="color-purple"
+            v-if="
+            product.price > product.promotion_price
+          ">
+           <span class="prod-line">
+             {{ toMoneyLabel(product.price) }}
+           </span>
+           <br>
+           <span class="prod-promotional">
+             {{ toMoneyLabel(product.promotion_price) }}
+           </span>
+        </span>
+
         <span class="color-purple" v-else>{{
-          toMoneyLabel(product.price)
-        }}</span>
-      </p>
+            toMoneyLabel(product.price)
+          }}</span>
+      </div>
+    </div>
       <q-separator />
       <bar-share
         :title="product.name"
@@ -47,19 +54,19 @@
         class="q-ma-sm full-height"
       />
     </div>
-  </div>
 </template>
 <script>
-import { ref } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { notifyInfo } from "@/shared/helpers/notify";
+import {ref} from "vue";
+import {createNamespacedHelpers} from "vuex-composition-helpers";
+import {toMoneyLabel} from "@/shared/helpers/numbersManipulation";
+import {notifyInfo} from "@/shared/helpers/notify";
 import BarShare from "@/modules/main/components/barShare";
+
 const UseAssents = createNamespacedHelpers("assents");
-const { useActions } = createNamespacedHelpers("products");
+const {useActions} = createNamespacedHelpers("products");
 
 export default {
-  components: { BarShare },
+  components: {BarShare},
   props: {
     product: {
       type: Object,
@@ -69,7 +76,7 @@ export default {
   setup(props) {
     const prodImage = ref(props.product.path);
     const favoriteInProcess = ref(false);
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+    const {ImgNotFound} = UseAssents.useGetters(["ImgNotFound"]);
     let imageSt = 1;
 
     const { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
@@ -182,11 +189,22 @@ export default {
 
     .p-price {
       font-size: 20px;
+
       span {
         text-align: center;
         font-weight: 500;
       }
     }
+
+    .prod-promotional {
+      color: red;
+    }
+    .prod-line{
+      text-decoration: line-through;
+
+    }
+
+
   }
 }
 .mobile {
