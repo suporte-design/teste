@@ -27,26 +27,23 @@
           {{ product.name }}
         </p>
       </div>
-      <div class="p-price q-mt-lg column">
+      <div class="text-center p-price q-mb-md q-mt-lg column">
         <span
-            class="color-purple"
-            v-if="
-            product.price > product.promotion_price
-          ">
-           <span class="prod-line">
-             {{ toMoneyLabel(product.price) }}
-           </span>
-           <br>
-           <span class="prod-promotional">
-             {{ toMoneyLabel(product.promotion_price) }}
-           </span>
+          class="color-purple"
+          v-if="product.price > product.promotion_price"
+        >
+          <span class="prod-line">
+            {{ toMoneyLabel(product.price) }}
+          </span>
+          <br />
+          <span class="prod-promotional">
+            {{ toMoneyLabel(product.promotion_price) }}
+          </span>
         </span>
-
         <span class="color-purple" v-else>{{
-            toMoneyLabel(product.price)
-          }}</span>
+          toMoneyLabel(product.price)
+        }}</span>
       </div>
-    </div>
       <q-separator />
       <bar-share
         :title="product.name"
@@ -54,19 +51,20 @@
         class="q-ma-sm full-height"
       />
     </div>
+  </div>
 </template>
 <script>
-import {ref} from "vue";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {toMoneyLabel} from "@/shared/helpers/numbersManipulation";
-import {notifyInfo} from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { notifyInfo } from "@/shared/helpers/notify";
 import BarShare from "@/modules/main/components/barShare";
+import { ref } from "vue";
 
 const UseAssents = createNamespacedHelpers("assents");
-const {useActions} = createNamespacedHelpers("products");
+const { useActions } = createNamespacedHelpers("products");
 
 export default {
-  components: {BarShare},
+  components: { BarShare },
   props: {
     product: {
       type: Object,
@@ -76,7 +74,7 @@ export default {
   setup(props) {
     const prodImage = ref(props.product.path);
     const favoriteInProcess = ref(false);
-    const {ImgNotFound} = UseAssents.useGetters(["ImgNotFound"]);
+    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
     let imageSt = 1;
 
     const { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
@@ -186,50 +184,26 @@ export default {
       flex: 1;
       padding: 5px;
     }
-
     .p-price {
-      font-size: 20px;
-
-      span {
-        text-align: center;
-        font-weight: 500;
-      }
+      font-size: 13pt;
     }
-
     .prod-promotional {
       color: red;
     }
-    .prod-line{
+    .prod-line {
       text-decoration: line-through;
-
     }
-
-
   }
 }
 .mobile {
   .store-p-ct {
     .card-product {
       box-shadow: 0px 0px 6px -4px;
-      &:hover {
-        .p-description {
-        }
-      }
-      .favorite {
-      }
-      .card-picture {
-        img {
-        }
-        span {
-        }
-      }
       .p-description {
         font-size: 12px;
       }
       .p-price {
-        font-size: 14px;
-        span {
-        }
+        font-size: 14pt;
       }
     }
   }
