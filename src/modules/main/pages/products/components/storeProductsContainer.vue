@@ -4,7 +4,7 @@
       @updated="onSearchValueUpdated"
       :expanded="true"
       :disabled="in_request"
-      :placeholder="$t('products.search_product')"
+      :placeholder="$t('products.search_custom')"
     />
   </div>
   <div class="row">

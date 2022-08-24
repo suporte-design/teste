@@ -1,7 +1,7 @@
 <template>
   <div class="product-item q-mb-lg row no-wrap qs-animation-scale-up">
     <div class="self-baseline">
-      <q-img width="50px" :src="imgSource" @error="onError" />
+      <q-img width="50px" :src="getImage()" />
     </div>
     <div class="row justify-center flex-center">
       <div class="p-container q-ml-lg">
@@ -37,15 +37,16 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
-import { get } from "lodash";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-
 const UseAssents = createNamespacedHelpers("assents");
+import { get } from "lodash";
 
 export default {
+  name: "product",
+
   props: {
     product: {
       type: Object,
@@ -55,17 +56,23 @@ export default {
   setup(props) {
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
-    const imgSource = ref(
-      get(props.product, "link_img_produto") || ImgNotFound.value
-    );
-
-    const onError = () => (imgSource.value = ImgNotFound.value);
-
-    return {
-      imgSource,
-      onError,
-      toMoneyLabel: toMoneyLabel,
+    const getImage = () => {
+      if (get(props.product, "link_img_produto")) {
+        return get(props.product, "link_img_produto") || ImgNotFound.value;
+      } else if (props.product.sku) {
+        const skuAssets = get(props.product.sku.prod, "assets");
+        return skuAssets
+          ? skuAssets[0].s3_url + "/" + skuAssets[0].path
+          : ImgNotFound.value;
+      } else {
+        const prodAssets = get(props.product.prod, "assets");
+        return prodAssets
+          ? prodAssets[0].s3_url + "/" + prodAssets[0].path
+          : ImgNotFound.value;
+      }
     };
+
+    return { getImage, toMoneyLabel: toMoneyLabel };
   },
 };
 </script>

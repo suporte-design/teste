@@ -24,12 +24,34 @@ export default [
         },
       },
       {
+        path: "me/store",
+        name: "me.store",
+        component: () => import("./pages/me-store"),
+        meta: {
+          sort: -1,
+          visible: true,
+          label: "menu.me_store",
+          icon: "store",
+        },
+      },
+      {
+        path: "landing-page",
+        name: "store",
+        component: () => import("./pages/products/index"),
+        meta: {
+          sort: -1,
+          visible: true,
+          label: "menu.lading_page",
+          icon: "thumb_up",
+        },
+      },
+      {
         path: "account/edit",
         name: "account.edit",
         redirect: { name: "account.personal-info" },
         component: () => import("./pages/account/edit"),
         meta: {
-          sort: -1,
+          sort: 0,
           visible: true,
           label: "menu.account.index",
           icon: "person",
@@ -139,7 +161,7 @@ export default [
         name: "my-points.how-get",
         component: () => import("./pages/my-points/faq"),
         meta: {
-          sort: 0,
+          sort: 1,
           label: "Como ganhar créditos",
           icon: "timeline",
           visible: true,
@@ -151,7 +173,7 @@ export default [
         name: "my-points",
         component: () => import("./pages/my-points"),
         meta: {
-          sort: 0,
+          sort: 2,
           visible: true,
           label: "menu.extracts",
           icon: "receipt_long",
@@ -159,23 +181,11 @@ export default [
         },
       },
       {
-        path: "my-points/award",
-        name: "my-points.award",
-        component: () => import("./pages/rescue-award"),
-        meta: {
-          sort: 1,
-          visible: true,
-          label: "menu.my_points",
-          icon: "payments",
-          // isNew: true,
-        },
-      },
-      {
         path: "my-points/awards/all",
         name: "my-recued-points",
         component: () => import("./pages/rescue-award/closed"),
         meta: {
-          sort: 1,
+          sort: 3,
           visible: true,
           label: "menu.my_points_recueds",
           icon: "military_tech",
@@ -183,11 +193,24 @@ export default [
         },
       },
       {
+        path: "my-points/award",
+        name: "my-points.award",
+        component: () => import("./pages/rescue-award"),
+        meta: {
+          sort: 4,
+          visible: true,
+          label: "menu.my_points",
+          icon: "payments",
+          // isNew: true,
+        },
+      },
+
+      {
         path: "sales",
         name: "sales",
         component: () => import("./pages/sales/index"),
         meta: {
-          sort: 3,
+          sort: 5,
           visible: true,
           label: "menu.sales",
           icon: "shopping_cart",
@@ -198,7 +221,7 @@ export default [
         name: "commission",
         component: () => import("./pages/commission/index"),
         meta: {
-          sort: 4,
+          sort: 6,
           visible: true,
           label: "menu.commission",
           icon: "paid",
@@ -212,28 +235,7 @@ export default [
           visible: false,
         },
       },
-      {
-        path: "me/store",
-        name: "me.store",
-        component: () => import("./pages/me-store"),
-        meta: {
-          sort: 6,
-          visible: true,
-          label: "menu.me_store",
-          icon: "build_circle",
-        },
-      },
-      {
-        path: "landing-page",
-        name: "store",
-        component: () => import("./pages/products/index"),
-        meta: {
-          sort: 7,
-          visible: true,
-          label: "menu.lading_page",
-          icon: "store",
-        },
-      },
+
       {
         path: "/mag",
         name: "mag",
@@ -241,7 +243,7 @@ export default [
           window.open("https://mag.flip.net.br/", "_blank");
         },
         meta: {
-          sort: 8,
+          sort: 7,
           visible: true,
           label: "menu.mag",
           icon: "import_contacts",
@@ -252,7 +254,7 @@ export default [
         name: "faq",
         component: () => import("./pages/faq/index"),
         meta: {
-          sort: 9,
+          sort: 8,
           visible: true,
           label: "menu.faq",
           icon: "help",

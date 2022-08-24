@@ -2,6 +2,7 @@
  * all states from store
  */
 export default {
-    ecomm: {},
-    in_request: false,
-}
+  ecomm: {},
+  in_request: false,
+  me_store_params: {},
+};

@@ -77,6 +77,7 @@
           :initial="item.init_billing_range"
           :final="item.end_billing_range"
           :clusterId="item.id"
+          :partner="partner"
           :clusterPartnerId="partner.cluster_id"
         />
       </div>

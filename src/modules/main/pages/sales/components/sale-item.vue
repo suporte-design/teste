@@ -13,9 +13,10 @@
         <div class="container">
           <div class="q-mb-sm">{{ sale["external_order_id"] }}</div>
           <q-separator color="white" :inset="true" />
-          <div class="q-mt-sm"></div>
+          <div class="q-mt-sm">{{ getDate(sale["created_at"]) }}</div>
         </div>
       </div>
+
       <div
         class="sale-item-info q-ma-lg width-100 row flex-center justify-between"
       >
@@ -60,24 +61,30 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
-import products from "./products";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import saleItemDetails from "./sale-item-details";
+import products from "./products";
 import { get } from "lodash";
 import moment from "moment";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { ref } from "vue";
+
 export default {
+  name: "sale-item",
+
   components: {
     products,
     saleItemDetails,
   },
+
   props: {
     sale: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
     const customer_name =
       get(props.sale, "customers.customer_p_f.name") ||
@@ -103,17 +110,22 @@ export default {
         CAN: "not_interested",
       }[status_class] || "shopping_bag";
 
+    const getDate = (date) => {
+      return moment(date).format("LL");
+    };
+
     return {
-      customer_name,
-      show_products,
-      status,
       icon,
+      total,
+      status,
+      subtotal,
       status_class,
       created_date,
-      total,
+      customer_name,
+      show_products,
       shipping_value,
-      subtotal,
       toMoneyLabel: toMoneyLabel,
+      getDate,
       products: get(props.sale, "order_delivery.itens") || [],
     };
   },
