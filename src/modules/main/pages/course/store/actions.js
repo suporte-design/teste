@@ -27,9 +27,6 @@ export const setOpenedCourse = ({ commit, dispatch, state }, payload) => {
  */
 export const setSchoolClassToCourseContent = ({ commit, state }, payload) => {
 
-    console.log('aquiioioi')
-    console.log(payload)
-
     let newCourse = state.course;
 
     newCourse.sections.forEach( (section, sectionKey) => {
@@ -91,6 +88,7 @@ export const nextCourseAction = ({ commit, state, dispatch}) => {
     let content = findNextContentAvailable(
         filterSection(state.course.sections)
     )
+    console.log(content)
     if(content){
         dispatch('setOpenedCourse', content)
         commit(types.SET_NEXT_COURSE_COUNT, state.count_course_next+1)

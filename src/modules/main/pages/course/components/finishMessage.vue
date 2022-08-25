@@ -13,7 +13,8 @@
         </span>
       </q-card-section>
       <q-card-actions align="right">
-        <q-btn flat label="Entendi" color="dark" v-close-popup />
+        <q-btn flat label="Meu Cursos" color="dark"
+               :to="{ name: 'courses', query: { tab: 'finished' } }" v-close-popup />
         <q-btn label="Ver Certificado" color="dark"
                :to="{ name: 'course.certificate', params: {slug: course.slug} }"
                v-close-popup />

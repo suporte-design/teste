@@ -12,9 +12,14 @@
       </span>
       <div v-html="question.question" />
     </div>
+    <div class="row q-mt-sm q-mb-sm q-pa-sm q-pl-lg explanation bg-amber-1">
+      <dip v-html="question.explanation"></dip>
+    </div>
+
     <q-option-group v-if="options.length"
                     :options="options"
                     :type="question_type"
+                    :disable="disable"
                     v-model="group"
                     @update:model-value="unificationOptionSelected"
     >
@@ -44,6 +49,9 @@ export default {
       type: Object,
       required: true
     },
+    st_answer:{
+      type: Object,
+    },
     answer:{
       type: Object,
     }
@@ -52,10 +60,31 @@ export default {
 
     const question_type = 'checkbox',
         group = ref([]),
+        disable = ref(false),
         options = builtOptions(),
-        isCorrect = ref(null)
+        isCorrect = ref(null),
+        contentAnswer = ref(null)
 
     watch(() => props.answer, () => nextTick(() => checkAnswer()))
+
+    function builtGroup(){
+      if(props.st_answer){
+
+        disable.value = true
+
+        if(parseFloat(props.st_answer.score) > 0){
+          isCorrect.value = true
+        } else {
+          isCorrect.value = false
+        }
+        group.value = props.st_answer.answer.split(',')
+            .map( (id) => parseInt(id) )
+        contentAnswer.value = props.st_answer.correct_answer.split(',')
+            .map( (id) => parseInt(id) )
+      }
+    }
+
+    builtGroup()
 
     function builtOptions() {
       let items = orderBy(pickBy(
@@ -78,8 +107,9 @@ export default {
     }
 
     function getAnswerIcon({value}){
-      if(props.answer){
-        if(find(props.answer.correct_answer_id, (v) => v==value)){
+      let answers = (props.answer ? props.answer.correct_answer_id: null) || contentAnswer.value
+      if(answers){
+        if(find(answers, (v) => v==value)){
           return {
             name: 'done',
             color: 'positive'
@@ -116,6 +146,7 @@ export default {
       options,
       group,
       isCorrect,
+      disable,
       question_type
     }
   }
@@ -123,6 +154,12 @@ export default {
 </script>
 <style lang="scss">
 .c-question{
+  .explanation{
+    *{
+      background: transparent !important;
+      font-size: 0.99em !important;
+    }
+  }
   &.positive{
     .c-question-t{
       color: var(--q-positive);

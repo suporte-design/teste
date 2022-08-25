@@ -7,11 +7,12 @@
                          :key="question.id" class="q-mb-lg"
                          :question="question"
                          :answer="answer(question.id)"
+                         :st_answer="st_answer(question.id)"
                          @updated-question="pushQuestionToForm"
         />
       </div>
     </div>
-    <div class="row justify-center full-width">
+    <div class="row justify-center full-width" v-if="! hasFinished">
       <q-btn v-if="summary('status', 'success')"
              class="q-ma-sm default-rounded text-weight-regular"
              unelevated
@@ -30,6 +31,7 @@
               @click="submitQuestion"
       />
     </div>
+    <next-course-button v-else class="finish-button" />
     <q-dialog v-model="showMessage" persistent>
       <q-card>
         <q-card-section class="row items-center no-wrap" v-if="summary('status', 'success')">
@@ -84,13 +86,14 @@
 import QuestionOption from "@/modules/main/pages/course/components/questionOption";
 import {createNamespacedHelpers} from "vuex-composition-helpers";
 import {ref} from "vue";
-import {filter, find, orderBy, pickBy} from 'lodash'
+import {filter, find, orderBy, pickBy, get} from 'lodash'
 import {notifyError, notifySuccess} from "@/shared/helpers/notify";
-import {summaryScore} from "@/modules/main/pages/course/store/helpers";
+import {contentHasFinished, summaryScore} from "@/modules/main/pages/course/store/helpers";
+import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
 const {useActions} = createNamespacedHelpers('course')
 
 export default {
-  components: {QuestionOption},
+  components: {NextCourseButton, QuestionOption},
   props: {
     contentable: {
       type: Object,
@@ -103,10 +106,15 @@ export default {
         canFinish = ref(false),
         inRequest = ref(false),
         showMessage = ref(false),
-        scoreQuestions = ref(null)
+        scoreQuestions = ref(null),
+        hasFinished = ref(false)
+
+    if(get(props.contentable, 'content.schoolclass.student_answers', []).length > 0
+        || contentHasFinished(props.contentable.content)){
+      hasFinished.value = true
+    }
 
     function checkIfCanFinish(){
-      console.log(1)
       canFinish.value = questionnaire.value.questions.length ===
           filter(data_form.value, (q) => !!q.answer_id).length
     }
@@ -118,8 +126,21 @@ export default {
       checkIfCanFinish()
     }
 
-    const {fetchQuestionnaireItems, classScoreTestAction, classScoreSaveAction, nextCourseAction, setOpenedCourseSchoolClass}
-        = useActions(['fetchQuestionnaireItems', 'classScoreTestAction', 'classScoreSaveAction', 'nextCourseAction', 'setOpenedCourseSchoolClass'])
+    const {
+      fetchQuestionnaireItems,
+      classScoreTestAction,
+      classScoreSaveAction,
+      nextCourseAction,
+      setOpenedCourseSchoolClass,
+      setSchoolClassToCourseContent
+    } = useActions([
+        'fetchQuestionnaireItems',
+      'classScoreTestAction',
+      'classScoreSaveAction',
+      'nextCourseAction',
+      'setOpenedCourseSchoolClass',
+      'setSchoolClassToCourseContent'
+    ])
 
     fetchQuestionnaireItems({questionnaire_id: props.contentable.questionnaire_id })
         .then( (data) => {
@@ -140,10 +161,26 @@ export default {
       }).finally( () => inRequest.value = false )
     }
 
+    function getClassFromSaveAction(data){
+      return {
+        finished_at: true,
+        content_id: props.contentable.content.id,
+        student_answers: get(data, 'questions', []).map( (q) => ({
+          answer: q.answer_id.join('.'),
+          correct_answer: q.correct_answer_id.join('.'),
+          ...q
+        }))
+      }
+    }
+
     function saveQuestion(){
       inRequest.value = true
       classScoreSaveAction(data_form.value).then( (data) => {
-        setOpenedCourseSchoolClass(data).then( () => {
+        hasFinished.value = true
+        Promise.all([
+          setSchoolClassToCourseContent(getClassFromSaveAction(data)),
+          setOpenedCourseSchoolClass(getClassFromSaveAction(data))
+        ]).then( () => {
           nextCourseAction().then( () => {
             notifySuccess()
           }).catch(() => {
@@ -170,16 +207,26 @@ export default {
       return null
     }
 
+
+    function st_answer(qt_id){
+      return find(
+          get(props.contentable, 'content.schoolclass.student_answers', []),
+          ({question_id}) => question_id === qt_id
+      )
+    }
+
     return {
       questionnaire,
       canFinish,
       showMessage,
       scoreQuestions,
+      hasFinished,
       inRequest,
       saveQuestion,
       pushQuestionToForm,
       summary,
       answer,
+      st_answer,
       submitQuestion,
     }
 

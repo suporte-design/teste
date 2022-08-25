@@ -30,7 +30,8 @@ export default {
         if(type.match('questionary')){
           dynamicComponentName.value = 'quiz-play'
           mutableContent.value = {
-            questionnaire_id: content.value.contentable_id
+            questionnaire_id: content.value.contentable_id,
+            content
           }
         } else if(type.match('text')){
           dynamicComponentName.value = 'reading-play'

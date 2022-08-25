@@ -8,10 +8,10 @@
     <div class="col-xs-12 col-sm-4">
       <div class="q-mt-none self-baseline default-rounded" :class="{'q-mt-lg': $q.platform.is.mobile,
       'q-ml-lg': !$q.platform.is.mobile}">
-        <h6 class="q-ma-none full-width">Destinatario do certificado: </h6>
+        <h6 class="q-ma-none full-width">Destinatário do certificado: </h6>
         <div class="row q-mt-lg no-wrap">
           <q-avatar>
-            <img src="https://cdn.quasar.dev/img/avatar.png">
+            <img :src="certificate.Data.photo_url">
           </q-avatar>
           <p class="text-weight-medium self-center q-mt-none q-mb-none q-ml-sm"
              :style="{fontSize: '1.3em'}">{{certificate.Data.nome}}</p>
@@ -19,7 +19,7 @@
         <div class="row q-mt-lg no-wrap">
           <h6 class="q-ma-none full-width">Sobre o curso: </h6>
         </div>
-        <course-item class="q-mt-lg" :course='certificate.Data' :pdf="certificate.certificate_Url.pdf" />
+        <course-item class="q-mt-lg c-course-item" :course='certificate.Data' :pdf="certificate.certificate_Url.pdf" />
       </div>
     </div>
   </div>
@@ -53,3 +53,20 @@ export default {
   }
 }
 </script>
+<style lang="scss">
+.c-course-item{
+  .q-img{
+    max-width: 185px;;
+  }
+  p{
+    font-size: 1.5em !important;
+  }
+}
+.mobile {
+  .c-course-item{
+    .q-img{
+      width: 100px;
+    }
+  }
+}
+</style>
