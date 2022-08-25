@@ -18,10 +18,10 @@
               'text-h5': $q.platform.is.mobile,
             }"
           >
-            Ops, ainda não encontramos nenhuma prêmio resgatado
+            {{ $t("notifications.alert_not_found") }}
           </div>
-          <div class="text-center text-weight-medium padding-top">
-            Continue pontuando!
+          <div class="text-center text-weight-medium text-h6 q-pa-md">
+            {{ $t("notifications.keep_trying") }}
           </div>
         </div>
       </template>

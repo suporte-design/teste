@@ -1,6 +1,6 @@
 <template>
   <h1
-    class="title text-h5 default-rounded"
+    class="title text-h5 default-rounded q-pa-md"
     :class="{
       skeleton: skeleton,
       'q-pa-sm bg-white default-shadow': floating,
@@ -34,8 +34,8 @@
   </h1>
 </template>
 <script>
-import { ref } from "vue";
 import ShowUpVideo from "@/modules/main/components/showUpVideo";
+import { ref } from "vue";
 
 export default {
   components: { ShowUpVideo },
@@ -65,13 +65,13 @@ export default {
     },
   },
   setup(props) {
-    const clicked_count = ref(0);
+    const clicked_count = ref(0),
+      onTooltipClick = () => {
+        if (props.video_url && props.video_url.length) {
+          clicked_count.value++;
+        }
+      };
 
-    function onTooltipClick() {
-      if (props.video_url && props.video_url.length) {
-        clicked_count.value++;
-      }
-    }
     return {
       clicked_count,
       onTooltipClick,

@@ -43,7 +43,7 @@
         >
           <div>
             <p class="text-weight-bold q-mb-sm text-pink-12">
-              -{{ point.amount }} {{ $t("my_points.points") }}
+              -{{ point.amount }} {{ $t("my_points.points_rescue") }}
             </p>
             <p
               class="text-caption q-ma-none text-pink-12"
@@ -58,13 +58,18 @@
         </div>
         <div v-else>
           <p class="text-weight-bold q-mt-lg text-green-5">
-            +{{ point.amount }} {{ $t("my_points.points") }}
+            +{{ point.amount }}
+            {{
+              $t("my_points.points", {
+                valid_from: formatDateValidFrom(point.valid_from),
+              })
+            }}
           </p>
           <p
             class="text-weight-bold q-mt-lg text-green-5"
             v-if="
               point.company_trigger.trigger.show_external_key == 1 &&
-              point.event != null
+                point.event != null
             "
           >
             {{
@@ -90,20 +95,20 @@ export default {
         points: "getPoints",
         in_request: "isPointerInRequest",
       }),
-      { fetchPoints } = useActions(["fetchPoints"]);
+      { fetchPoints } = useActions(["fetchPoints"]),
+      formatDate = (date) => moment(date).format("LLLL"),
+      formatDateValidFrom = (date) => moment(date).format("DD/MM/YYYY"),
+      getDescription = (obj) => (obj !== null ? obj.trigger.description : "--");
 
     onMounted(() => {
       fetchPoints();
     });
 
-    const formatDate = (date) => moment(date).format("LLLL");
-    const getDescription = (obj) =>
-      obj !== null ? obj.trigger.description : "--";
-
     return {
       in_request,
       points,
       formatDate,
+      formatDateValidFrom,
       getDescription,
     };
   },

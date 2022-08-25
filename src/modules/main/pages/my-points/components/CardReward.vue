@@ -10,21 +10,24 @@
   >
     <span class="card-reward-title text-justify">{{ title }}</span>
     <img src="../assets/icons/sinalization.svg" alt="" />
-    <span class="info-text card-reward-sub-title">
-      {{ isCompacted === true ? subTitle.substr(0, 99) + "..." : subTitle }}
-    </span>
-    <span
-      v-if="isCompacted"
-      @click="isCompacted = !isCompacted"
-      class="show-more-btn"
-      >mostrar mais</span
-    >
-    <span v-else @click="isCompacted = !isCompacted" class="show-more-btn"
-      >mostrar menos</span
-    >
-    <span class="info-text info-text-bottom card-reward-label">
-      {{ label.length > 0 ? label.substr(0, 20) : "" }}
-    </span>
+    <template v-if="subTitle != null">
+      <span class="info-text card-reward-sub-title">
+        {{ isCompacted === true ? subTitle.substr(0, 99) + "..." : subTitle }}
+      </span>
+
+      <span
+        v-if="isCompacted"
+        @click="isCompacted = !isCompacted"
+        class="show-more-btn"
+        >mostrar mais</span
+      >
+      <span v-else @click="isCompacted = !isCompacted" class="show-more-btn"
+        >mostrar menos</span
+      >
+      <span class="info-text info-text-bottom card-reward-label">
+        {{ label.length > 0 ? label.substr(0, 20) : "" }}
+      </span>
+    </template>
   </div>
 </template>
 <script>

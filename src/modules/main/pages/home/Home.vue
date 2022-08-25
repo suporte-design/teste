@@ -59,10 +59,15 @@
       </div>
     </div>
     <show-up />
-    <div class="q-mt-lg q-mb-sm row wrap-reverse justify-between">
-      <checklists />
-    </div>
     <checklist-banner />
+    <div class="row dash-grid q-col-gutter-sm">
+      <div class="col-8">
+        <checklists />
+      </div>
+      <div class="col-4">
+        <visitors-box-component />
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -70,18 +75,19 @@ import DashTitle from "@/modules/main/pages/home/components/dashTitle";
 import WidgetsContainer from "@/modules/main/pages/home/components/widgetsContainer";
 import MyStore from "@/modules/main/pages/home/components/myStore";
 import Voucher from "@/modules/main/pages/home/components/voucher";
+import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
 import Invite from "@/modules/main/pages/home/components/invite";
 import Products from "@/modules/main/pages/home/components/products";
 import Graph from "@/modules/main/pages/home/components/graph";
 import ShareNow from "@/modules/main/pages/home/components/shareNow";
 import ShowUp from "@/modules/main/pages/home/components/showUp";
-import moment from "moment";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import DateRangePicker from "@/modules/main/components/dateRangePicker";
 import ChecklistBanner from "../../components/checklistBanner";
 import Checklists from "../../components/checklists";
 import LastPointsReleased from "./components/lastPointsReleased";
 import { ref } from "vue";
+import moment from "moment";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
 export default {
@@ -99,6 +105,7 @@ export default {
     MyStore,
     WidgetsContainer,
     DashTitle,
+    visitorsBoxComponent,
   },
   setup() {
     const initial_date = {
@@ -114,14 +121,11 @@ export default {
         "fetchSpread",
         "fetchRewardLayout",
       ]);
-
     fetchSpread();
     fetchRewardLayout().finally(() => {
       initialized.value = true;
     });
-
     const { changeDateRange } = useActions(["changeDateRange"]);
-
     function picked({ value }) {
       changeDateRange(value);
     }

@@ -32,6 +32,7 @@ import { ref, nextTick } from "vue";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
+import { useReCaptcha } from "vue-recaptcha-v3";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 const { useActions, useGetters } = createNamespacedHelpers("auth");
@@ -65,51 +66,56 @@ export default {
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
       });
-    const route = useRoute();
-
-    const { fetchTerms } = useActions(["fetchTerms"]);
+    const route = useRoute(),
+      { fetchTerms } = useActions(["fetchTerms"]);
 
     let formData = {};
 
-    function submit() {
-      let socialNetworks =
-        formData.instagram && formData.instagram.length > 0
-          ? {
-              social_networks: [
-                {
-                  network: "instagram",
-                  content: formData.instagram,
-                },
-              ],
-            }
-          : {};
+    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha(),
+      submit = async () => {
+        // reCAPTCHA
+        await recaptchaLoaded();
+        let token = await executeRecaptcha("login");
+        let socialNetworks =
+          formData.instagram && formData.instagram.length > 0
+            ? {
+                social_networks: [
+                  {
+                    network: "instagram",
+                    content: formData.instagram,
+                  },
+                ],
+              }
+            : {};
 
-      let data = {
-        slug_parent: slugPartner.value,
-        slug: formData.store_name,
-        approved: 0,
-        email: formData.email,
-        fone: formData.phone,
-        facebook_id: formData.facebook_id,
-        ...socialNetworks,
-        password: formData.password,
-        pf_pj: formData.type_person,
-        nome: formData.complete_name,
-        ...(formData.type_as ? { partner_type: formData.type_as } : {}),
-        ...(formData.type_person === "pf"
-          ? {
-              pf_cpf: formData.document_cpf,
-            }
-          : {
-              pj_fantasia: formData.fantasy_name,
-              pj_cnpj: formData.document_pj,
-            }),
-        ...(route.query.indicated_by
-          ? { slug_indicated_by: route.query.indicated_by }
-          : {}),
+        let data = {
+          recaptcha_response: { token }.token,
+          slug_parent: slugPartner.value,
+          slug: formData.store_name,
+          approved: 0,
+          email: formData.email,
+          fone: formData.phone,
+          facebook_id: formData.facebook_id,
+          ...socialNetworks,
+          password: formData.password,
+          pf_pj: formData.type_person,
+          nome: formData.complete_name,
+          opt_in: formData.opt_in,
+          ...(formData.type_as ? { partner_type: formData.type_as } : {}),
+          ...(formData.type_person === "pf"
+            ? {
+                pf_cpf: formData.document_cpf,
+              }
+            : {
+                pj_fantasia: formData.fantasy_name,
+                pj_cnpj: formData.document_pj,
+              }),
+          ...(route.query.indicated_by
+            ? { slug_indicated_by: route.query.indicated_by }
+            : {}),
+        };
+        root.emit("submitted", Object.assign(route.query, data));
       };
-      root.emit("submitted", Object.assign(route.query, data));
-    }
 
     function onStepOneFinished(values) {
       formData = Object.assign(formData, values);
@@ -156,7 +162,6 @@ export default {
   font-size: 1em;
   font-weight: 400;
 }
-
 .mobile {
   .title {
     font-size: 1.2em;

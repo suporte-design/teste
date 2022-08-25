@@ -11,12 +11,11 @@
 </template>
 <script>
 import PageTitle from "../../components/page-title";
-
-import WidgetsContainer from "./components/widgetsContainer";
-import Rewards from "./components/rewards";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardsOpenedContainer from "./components/RewardsOpenedContainer";
 const { useActions } = createNamespacedHelpers("rescue_award");
+import WidgetsContainer from "./components/widgetsContainer";
+import Rewards from "./components/rewards";
 export default {
   components: {
     RewardsOpenedContainer,

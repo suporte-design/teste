@@ -33,6 +33,7 @@
           style="min-width: 100%"
           class="q-mb-sm"
           filled
+          :disable="verifyPix(structure.name, structure.maxlength)"
           :dense="$q.platform.is.mobile"
           bottom-slots
           clearable
@@ -40,17 +41,21 @@
           v-bind="field"
           :type="structure.type"
           :mask="structure.mask"
+          :reverse-fill-mask="false"
           :debounce="structure.debounce || null"
-          :disable="structure.name !== pix_selected.name"
           v-show="structure.name === pix_selected.name"
           :counter="!!structure.maxlength"
           :maxlength="structure.maxlength"
-          :model-value="value"
+          :model-value="
+            verifyPix(structure.name, structure.maxlength)
+              ? pix_cpf_cnpj
+              : value
+          "
           :label="structure.label"
           :error-message="errorMessage"
           :error="!!errorMessage"
         >
-          <template v-slot:before><q-icon :name="structure.icon" /></template>
+          <template v-slot:before><q-icon :name="structure.icon"/></template>
         </q-input>
       </Field>
     </q-card-section>
@@ -68,7 +73,7 @@
   </Form>
 </template>
 <script>
-import { ref, reactive, nextTick } from "vue";
+import { ref, reactive, nextTick, onMounted } from "vue";
 import { Field, Form } from "vee-validate";
 import {
   labels,
@@ -78,17 +83,29 @@ import {
 } from "@/shared/form-presets";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-const { useActions, useGetters } = createNamespacedHelpers("account");
+const { useGetters } = createNamespacedHelpers("account");
+import { useActions } from "vuex-composition-helpers";
 export default {
+  name: "BankAccountTypePix",
   components: {
     Field,
     Form,
   },
   setup() {
-    const in_request = ref(false);
-    const schema = ref(false);
-    const form_in_request = ref(true);
-    const form_ref = ref();
+    const in_request = ref(false),
+      schema = ref(false),
+      form_in_request = ref(true),
+      form_ref = ref(),
+      pix_cpf_cnpj = ref(null),
+      { pix_account, partner } = useGetters({
+        pix_account: "getPartnerPixAccount",
+        partner: "getPartnerAccount",
+      }),
+      { updateUserPartnerPix, fetchUserAction } = useActions({
+        updateUserPartnerPix: "account/updateUserPartnerPix",
+        fetchUserAction: "auth/fetchUserAction",
+      });
+
     const pix_types = [
       {
         label: "Email",
@@ -106,7 +123,7 @@ export default {
         name: "document_pj_pix",
       },
       {
-        label: "Numero do Celular",
+        label: "Número do Celular",
         value: "phone",
         name: "phone_pix",
       },
@@ -115,31 +132,24 @@ export default {
         value: "random",
         name: "random_key",
       },
-    ];
-    const pix_selected = ref(pix_types[0]);
-
-    const fieldsDefinitions = {
-      email_pix: "email",
-      document_cpf_pix: "cpf",
-      document_pj_pix: "cnpj",
-      phone_pix: "phone",
-      random_key: "random",
-    };
-
-    const { pix_account } = useGetters({
-      pix_account: "getPartnerPixAccount",
+    ].filter((el) => {
+      let type = partner.value.pf == "PF" ? "cnpj" : "cpf";
+      return el.value !== type;
     });
 
-    console.log(pix_account.value);
-
-    const structureForm = reactive(
-      getStructure(Object.keys(fieldsDefinitions))
-    );
-
-    function buildSchema(selected) {
-      schema.value = build(getMappedFields([selected.name]));
-      nextTick(() => form_ref.value.$forceUpdate());
-    }
+    const pix_selected = ref(pix_types[0]),
+      fieldsDefinitions = {
+        email_pix: "email",
+        document_cpf_pix: "cpf",
+        document_pj_pix: "cnpj",
+        phone_pix: "phone",
+        random_key: "random",
+      },
+      structureForm = reactive(getStructure(Object.keys(fieldsDefinitions))),
+      buildSchema = (selected) => {
+        schema.value = build(getMappedFields([selected.name]));
+        nextTick(() => form_ref.value.$forceUpdate());
+      };
 
     let initialValues = {};
     if (pix_account.value && pix_account.value.type) {
@@ -150,14 +160,17 @@ export default {
         }
       });
     }
-
     buildSchema(pix_selected.value);
-
-    const { updateUserPartnerPix } = useActions(["updateUserPartnerPix"]);
-    function onSubmit(values) {
+    const onSubmit = (values) => {
       let resource = {
         type: pix_selected.value.value,
-        content: values[pix_selected.value.name],
+        content:
+          pix_selected.value.value == "phone"
+            ? values[pix_selected.value.name].replace(/[^0-9]/g, "")
+            : pix_selected.value.value == "cpf" ||
+              pix_selected.value.value == "cnpj"
+            ? pix_cpf_cnpj.value
+            : values[pix_selected.value.name],
       };
       in_request.value = true;
       updateUserPartnerPix(Object.assign({}, resource))
@@ -172,9 +185,21 @@ export default {
           }
         })
         .finally(() => (in_request.value = false));
-    }
+    };
+
+    const verifyPix = (type) =>
+      type.includes("cpf") || type.includes("pj") ? true : false;
+
+    onMounted(() => {
+      fetchUserAction();
+      pix_cpf_cnpj.value =
+        partner.value.pf_pj == "PF"
+          ? partner.value.pf_cpf
+          : partner.value.pj_cnpj;
+    });
 
     return {
+      partner,
       form_in_request,
       in_request,
       form_ref,
@@ -182,10 +207,12 @@ export default {
       schema,
       initialValues,
       structureForm,
-      onSubmit,
-      buildSchema,
+      pix_cpf_cnpj,
       pix_types,
       pix_selected,
+      verifyPix,
+      onSubmit,
+      buildSchema,
     };
   },
 };

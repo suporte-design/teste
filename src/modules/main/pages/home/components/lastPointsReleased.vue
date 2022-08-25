@@ -18,15 +18,13 @@
         flat
         row-key="name"
       >
-        <template v-slot:bottom>
-          <div class="row justify-center full-width">
-            <router-link :to="{ name: 'my-points' }"
-              >Ver Meu Extrato Completo</router-link
-            >
-          </div>
-        </template>
       </q-table>
     </q-scroll-area>
+    <div class="row justify-center full-width">
+      <router-link :to="{ name: 'my-points' }" class="link"
+        >{{$t('global.show_extract')}}</router-link
+      >
+    </div>
   </div>
 </template>
 
@@ -79,6 +77,12 @@ export default {
 };
 </script>
 <style lang="scss">
+.link {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 11pt;
+  color: rgb(33, 100, 189);
+}
 #table_last_points {
   th {
     border: none !important;

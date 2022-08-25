@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="reward default-card-border default-rounded"
-    :class="{ disabled: canRescueValue() === false }"
-  >
+  <div class="reward default-card-border default-rounded q-ma-sm">
     <div class="title" v-html="title" />
     <div class="icon-content text-center">
       <q-img width="5em" :src="option.image" />
@@ -16,12 +13,24 @@
       />
     </div>
     <p
-      class="
-        text-negative text-center
-        bg-grey-11
-        default-rounded
-        text-weight-light text-subtitle-small
-      "
+      v-if="doc_pend.unfilled"
+      class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
+    >
+      {{ $t("my_points.award.doc_pend_rescue_value") }}
+      <q-icon
+        name="warning"
+        style="font-size: 20pt; cursor: pointer"
+        tooltip="Clique"
+        @click="showDocPendModal()"
+      >
+        <q-tooltip anchor="bottom middle" self="top middle">
+          {{ $t("my_points.award.doc_pend_rescue_alert") }}
+        </q-tooltip></q-icon
+      >
+    </p>
+    <p
+      v-if="canRescueValue() === false"
+      class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
     >
       {{ $t("my_points.award.min_rescue_value") }}
       <span>{{ toMoneyLabel(min_value) }}</span>
@@ -32,7 +41,7 @@
         class="q-mt-sm"
         :option="option"
         :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :data="{
           point: point,
           option: option,
@@ -44,32 +53,37 @@
         v-if="option.hasChildren && title !== 'Gift Card'"
         :option="option"
         :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         @selected="select"
       />
       <reward-confirmation-modal
         v-if="!option.hasChildren && title !== 'Gift Card'"
         :option="option"
         :recuse_in_request="in_request_modal"
-        :disabled="canRescueValue() === false"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+        :doc_pend="doc_pend"
         :data="{ amount: amount, min_value: min_value, point: point }"
       />
     </div>
   </div>
+  <docs-pend-component v-model="docPend" :docs_pend="doc_pend.pend" />
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardItems from "./reward-items";
-import RewardItems2 from "./reward-items2";
+import RewardItems2 from "./reward-items-more";
+import docsPendComponent from "./docsPendComponent.vue";
 import RewardConfirmationModal from "./reward-confirmation-modal";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 const { useGetters } = createNamespacedHelpers("rescue_award");
+import { ref } from "vue";
 
 export default {
   components: {
     RewardItems,
     RewardItems2,
     RewardConfirmationModal,
+    docsPendComponent,
   },
   props: {
     title: {
@@ -104,6 +118,7 @@ export default {
       type: Object,
       required: true,
     },
+    doc_pend: { type: Object, required: true },
   },
   setup(props) {
     const { in_request, in_request_modal } = useGetters({
@@ -119,14 +134,20 @@ export default {
       }[props.type];
     }
 
-    const canRescueValue = () => props.amount >= props.min_value;
+    const canRescueValue = () => props.amount >= props.min_value,
+      docPend = ref(false),
+      showDocPendModal = () => {
+        docPend.value = !docPend.value;
+      };
 
     return {
       toMoneyLabel,
       in_request,
       in_request_modal,
+      docPend,
       getImgByType,
       canRescueValue,
+      showDocPendModal,
     };
   },
 };

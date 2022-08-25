@@ -42,18 +42,18 @@ export default {
     },
   },
   setup(props) {
-    const prodImage = ref(props.product ? props.product.path : null);
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
     let imageSt = 1;
+    const prodImage = ref(props.product ? props.product.path : null),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
+      onErrorImage = () => {
+        if (imageSt === 1) {
+          prodImage.value = props.product.origin_link;
+          imageSt++;
+        } else {
+          prodImage.value = ImgNotFound;
+        }
+      };
 
-    function onErrorImage() {
-      if (imageSt === 1) {
-        prodImage.value = props.product.origin_link;
-        imageSt++;
-      } else {
-        prodImage.value = ImgNotFound;
-      }
-    }
     return {
       prodImage,
       onErrorImage,
@@ -63,5 +63,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
