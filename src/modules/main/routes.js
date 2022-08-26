@@ -8,12 +8,12 @@ export default [
     },
   },
   {
-    path: '/certificate/course/:slug',
-    name: 'public.course.certificate',
-    component: () => import('./pages/course/public.certificate'),
+    path: "/certificate/course/:slug",
+    name: "public.course.certificate",
+    component: () => import("./pages/course/public.certificate"),
     meta: {
       noAuth: true,
-    }
+    },
   },
   {
     path: "/",
@@ -156,17 +156,6 @@ export default [
         },
       },
       {
-        path: 'courses',
-        name: 'courses',
-        component: () => import('./pages/courses/index'),
-        meta: {
-          sort: -1,
-          visible: true,
-          label: "menu.courses",
-          icon: 'collections_bookmark'
-        }
-      },
-      {
         path: "notifications",
         name: "notifications",
         component: () => import("./pages/notifications"),
@@ -237,28 +226,28 @@ export default [
       },
 
       {
-        path: 'course/:id',
-        name: 'course',
-        component: () => import('./pages/course/index'),
+        path: "course/:id",
+        name: "course",
+        component: () => import("./pages/course/index"),
         meta: {
           visible: false,
-        }
+        },
       },
       {
-        path: 'course/:slug/certificate',
-        name: 'course.certificate',
-        component: () => import('./pages/course/certificate'),
+        path: "course/:slug/certificate",
+        name: "course.certificate",
+        component: () => import("./pages/course/certificate"),
         meta: {
           visible: false,
-        }
+        },
       },
       {
-        path: 'courses/desc/:slug',
-        name: 'courses.desc',
-        component: () => import('./pages/courses/show'),
+        path: "courses/desc/:slug",
+        name: "courses.desc",
+        component: () => import("./pages/courses/show"),
         meta: {
           visible: false,
-        }
+        },
       },
       {
         path: "commission",
@@ -279,7 +268,17 @@ export default [
           visible: false,
         },
       },
-
+      {
+        path: "courses",
+        name: "courses",
+        component: () => import("./pages/courses/index"),
+        meta: {
+          sort: 7,
+          visible: true,
+          label: "menu.courses",
+          icon: "collections_bookmark",
+        },
+      },
       {
         path: "/mag",
         name: "mag",
@@ -287,7 +286,7 @@ export default [
           window.open("https://mag.flip.net.br/", "_blank");
         },
         meta: {
-          sort: 7,
+          sort: 8,
           visible: true,
           label: "menu.mag",
           icon: "import_contacts",
@@ -298,7 +297,7 @@ export default [
         name: "faq",
         component: () => import("./pages/faq/index"),
         meta: {
-          sort: 8,
+          sort: 9,
           visible: true,
           label: "menu.faq",
           icon: "help",
@@ -309,7 +308,7 @@ export default [
         name: "exit",
         component: () => import("./pages/home/Home"),
         meta: {
-          sort: 9,
+          sort: 10,
           isRouteExit: true,
           visible: true,
           label: "dashboard.card_user.exit",

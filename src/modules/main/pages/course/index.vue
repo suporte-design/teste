@@ -1,11 +1,20 @@
 <template>
   <div class="content-custom-course" v-if="course">
     <div class="row q-mb-sm">
-      <q-btn flat color="blue-11" label="Meus Cursos" icon="reply" :to="{ name: 'courses', query: { tab: 'inProgress' } }" />
+      <q-btn
+        flat
+        color="blue-11"
+        label="Meus Cursos"
+        icon="reply"
+        :to="{ name: 'courses', query: { tab: 'inProgress' } }"
+      />
     </div>
     <div class="row course-row">
-      <course-control class="full-width course-control" :sections="course.sections" />
-      <course-content class="full-width course-content"/>
+      <course-control
+        class="full-width course-control"
+        :sections="course.sections"
+      />
+      <course-content class="full-width course-content" />
     </div>
     <finish-message :course="course" />
   </div>
@@ -13,60 +22,60 @@
 <script>
 import CourseControl from "@/modules/main/pages/course/components/courseControl";
 import CourseContent from "@/modules/main/pages/course/components/courseContent";
-import {useRoute} from "vue-router";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+import { useRoute } from "vue-router";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FinishMessage from "@/modules/main/pages/course/components/finishMessage";
-const {useActions, useGetters} = createNamespacedHelpers('course')
+const { useActions, useGetters } = createNamespacedHelpers("course");
 export default {
-  components: {FinishMessage, CourseContent, CourseControl},
-  setup(){
+  components: { FinishMessage, CourseContent, CourseControl },
+  setup() {
     const route = useRoute(),
-        {course} = useGetters({
-          course: 'getCourse'
-        }), {fetchCourseItems} = useActions(['fetchCourseItems'])
+      { course } = useGetters({
+        course: "getCourse",
+      }),
+      { fetchCourseItems } = useActions(["fetchCourseItems"]);
 
-    function initCourse(){
+    function initCourse() {
       fetchCourseItems({
-        enroll_id: route.params.id
-      }).then( (data) => {
-        course.value = data
-      })
+        enroll_id: route.params.id,
+      }).then((data) => {
+        course.value = data;
+      });
     }
 
-    initCourse()
+    initCourse();
 
     return {
-      course
-    }
-  }
-}
+      course,
+    };
+  },
+};
 </script>
 <style lang="scss">
-.content-custom-course{
+.content-custom-course {
   margin: -25px -20px;
-  .course-row{
+  .course-row {
     flex-wrap: nowrap;
     justify-content: center;
-
   }
 }
 @media only screen and (max-width: 800px) {
-  .content-custom-course{
-    .course-row{
+  .content-custom-course {
+    .course-row {
       flex-wrap: wrap-reverse;
     }
-    .course-content{
+    .course-content {
       margin-top: 10px;
-      &.video-type{
+      &.video-type {
         margin-bottom: 5em;
       }
     }
-    .course-control{
+    .course-control {
       margin-right: 10px !important;
       width: 100% !important;
-      max-width: unset!important;
-      .c-sections{
-        max-width: unset!important;
+      max-width: unset !important;
+      .c-sections {
+        max-width: unset !important;
       }
     }
   }

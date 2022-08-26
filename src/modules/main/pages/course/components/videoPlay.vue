@@ -2,12 +2,13 @@
   <div class="video-type" style="flex: 1">
     <div class="content-video">
       <iframe
-          width="100%"
-          height="100%"
-          frameborder="0"
-          :src="contentable.url"
-          allow="autoplay; encrypted-media"
-          allowfullscreen="">
+        width="100%"
+        height="100%"
+        frameborder="0"
+        :src="contentable.url"
+        allow="autoplay; encrypted-media"
+        allowfullscreen=""
+      >
       </iframe>
     </div>
     <next-course-button v-if="contentable.isFinished" class="finish-button" />
@@ -18,36 +19,34 @@
 import FinishButton from "@/modules/main/pages/course/components/finishButton";
 import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
 export default {
-  components: {NextCourseButton, FinishButton},
+  components: { NextCourseButton, FinishButton },
   props: {
     contentable: {
       type: Object,
-      required: true
-    }
-  }
-}
+      required: true,
+    },
+  },
+};
 </script>
 <style lang="scss">
-.video-type{
+.video-type {
   background: #2f3235;
-  .content-video{
+  .content-video {
     width: 100%;
     height: 100%;
     margin: 0 auto;
     padding: 10px;
-
   }
-  .finish-button{
+  .finish-button {
     background: #2f3235;
   }
 }
 
 @media only screen and (max-width: 450px) {
-  .video-type{
-    .content-video{
+  .video-type {
+    .content-video {
       width: 95%;
     }
   }
 }
-
 </style>

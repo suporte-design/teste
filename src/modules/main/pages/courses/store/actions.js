@@ -1,6 +1,6 @@
-import services from '@/shared/http'
-import * as types from './mutation-types'
-import { pickBy, filter} from "lodash";
+import services from "@/shared/http";
+import * as types from "./mutation-types";
+import { pickBy, filter } from "lodash";
 
 /**
  * set tab mode action
@@ -9,8 +9,8 @@ import { pickBy, filter} from "lodash";
  * @param payload
  */
 export const setTabModeData = ({ commit }, payload) => {
-    commit(types.SET_TAB_MODE, payload)
-}
+  commit(types.SET_TAB_MODE, payload);
+};
 
 /**
  * set courses action
@@ -19,8 +19,8 @@ export const setTabModeData = ({ commit }, payload) => {
  * @param payload
  */
 export const setCoursesData = ({ commit }, payload) => {
-    commit(types.SET_COURSES, payload)
-}
+  commit(types.SET_COURSES, payload);
+};
 
 /**
  * set courses action
@@ -29,8 +29,8 @@ export const setCoursesData = ({ commit }, payload) => {
  * @param payload
  */
 export const setCoursesFinishedData = ({ commit }, payload) => {
-    commit(types.SET_COURSES_FINISHED, payload)
-}
+  commit(types.SET_COURSES_FINISHED, payload);
+};
 
 /**
  * set courses action
@@ -39,8 +39,8 @@ export const setCoursesFinishedData = ({ commit }, payload) => {
  * @param payload
  */
 export const setCoursesInProcessData = ({ commit }, payload) => {
-    commit(types.SET_COURSES_IN_PROCESS, payload)
-}
+  commit(types.SET_COURSES_IN_PROCESS, payload);
+};
 
 /**
  * set filter action
@@ -49,9 +49,9 @@ export const setCoursesInProcessData = ({ commit }, payload) => {
  * @param payload
  */
 export const setFilterData = ({ commit, dispatch }, payload) => {
-    commit(types.SET_FILTER, payload);
-    dispatch('onFilterChanges')
-}
+  commit(types.SET_FILTER, payload);
+  dispatch("onFilterChanges");
+};
 
 /**
  * set categories action
@@ -60,8 +60,8 @@ export const setFilterData = ({ commit, dispatch }, payload) => {
  * @param payload
  */
 export const setCategoriesData = ({ commit }, payload) => {
-    commit(types.SET_CATEGORIES, payload)
-}
+  commit(types.SET_CATEGORIES, payload);
+};
 
 /**
  * set questions action
@@ -70,8 +70,8 @@ export const setCategoriesData = ({ commit }, payload) => {
  * @param in_request
  */
 export const setInRequest = ({ commit }, in_request) => {
-    commit(types.SET_IN_REQUEST, in_request)
-}
+  commit(types.SET_IN_REQUEST, in_request);
+};
 
 /**
  * set questions action
@@ -79,19 +79,19 @@ export const setInRequest = ({ commit }, in_request) => {
  * @param commit
  * @param in_request
  */
-export const setBadgeChanges = ({ state,commit }) => {
-    commit(types.SET_BADGE_CHANGES, state.badges_changed + 1)
-}
+export const setBadgeChanges = ({ state, commit }) => {
+  commit(types.SET_BADGE_CHANGES, state.badges_changed + 1);
+};
 
 export const onFilterChanges = ({ state, dispatch }) => {
+  dispatch("setBadgeChanges");
 
-    dispatch('setBadgeChanges')
-
-    switch (state.tab_mode) {
-        case "notEnrolled": dispatch('fetchCoursesAction'); break;
-    }
-}
-
+  switch (state.tab_mode) {
+    case "notEnrolled":
+      dispatch("fetchCoursesAction");
+      break;
+  }
+};
 
 /**
  * action to fetch question
@@ -101,23 +101,27 @@ export const onFilterChanges = ({ state, dispatch }) => {
  * @returns {Promise<unknown>}
  */
 export const fetchCoursesAction = ({ dispatch, getters }, payload) => {
+  return new Promise((resolve, reject) => {
+    dispatch("setInRequest", true);
 
-    return new Promise( (resolve, reject) => {
+    let params = Object.assign(
+      pickBy(getters.getFilter, (f) => f !== null) || {},
+      payload
+    );
+    if (params.categories) {
+      params.categories = params.categories.join(",");
+    }
 
-        dispatch('setInRequest', true)
-
-        let params = Object.assign(pickBy(getters.getFilter, (f) => f!== null) || {}, payload)
-        if(params.categories) {
-            params.categories = params.categories.join(',')
-        }
-
-        services.courses.notEnrolled(params).then( (resources) => {
-            dispatch('setCoursesData', resources)
-            resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
-    })
-}
+    services.courses
+      .notEnrolled(params)
+      .then((resources) => {
+        dispatch("setCoursesData", resources);
+        resolve();
+      })
+      .catch((error) => reject(error))
+      .finally(() => dispatch("setInRequest", false));
+  });
+};
 /**
  * action to fetch question
  *
@@ -125,24 +129,31 @@ export const fetchCoursesAction = ({ dispatch, getters }, payload) => {
  * @param payload
  * @returns {Promise<unknown>}
  */
-export const fetchCoursesInProgressAction = ({ dispatch, getters }, payload) => {
+export const fetchCoursesInProgressAction = (
+  { dispatch, getters },
+  payload
+) => {
+  return new Promise((resolve, reject) => {
+    dispatch("setInRequest", true);
 
-    return new Promise( (resolve, reject) => {
+    let params = Object.assign(
+      pickBy(getters.getFilter, (f) => f !== null) || {},
+      payload
+    );
+    if (params.categories) {
+      params.categories = params.categories.join(",");
+    }
 
-        dispatch('setInRequest', true)
-
-        let params = Object.assign(pickBy(getters.getFilter, (f) => f!== null) || {}, payload)
-        if(params.categories) {
-            params.categories = params.categories.join(',')
-        }
-
-        services.courses.inProgress(params).then( (resources) => {
-            dispatch('setCoursesInProcessData', resources)
-            resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
-    })
-}
+    services.courses
+      .inProgress(params)
+      .then((resources) => {
+        dispatch("setCoursesInProcessData", resources);
+        resolve();
+      })
+      .catch((error) => reject(error))
+      .finally(() => dispatch("setInRequest", false));
+  });
+};
 /**
  * action to fetch question
  *
@@ -151,23 +162,27 @@ export const fetchCoursesInProgressAction = ({ dispatch, getters }, payload) => 
  * @returns {Promise<unknown>}
  */
 export const fetchCoursesFinishedAction = ({ dispatch, getters }, payload) => {
+  return new Promise((resolve, reject) => {
+    dispatch("setInRequest", true);
 
-    return new Promise( (resolve, reject) => {
+    let params = Object.assign(
+      pickBy(getters.getFilter, (f) => f !== null) || {},
+      payload
+    );
+    if (params.categories) {
+      params.categories = params.categories.join(",");
+    }
 
-        dispatch('setInRequest', true)
-
-        let params = Object.assign(pickBy(getters.getFilter, (f) => f!== null) || {}, payload)
-        if(params.categories) {
-            params.categories = params.categories.join(',')
-        }
-
-        services.courses.finished(params).then( (resources) => {
-            dispatch('setCoursesFinishedData', resources)
-            resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
-    })
-}
+    services.courses
+      .finished(params)
+      .then((resources) => {
+        dispatch("setCoursesFinishedData", resources);
+        resolve();
+      })
+      .catch((error) => reject(error))
+      .finally(() => dispatch("setInRequest", false));
+  });
+};
 
 /**
  * action to fetch categories
@@ -176,13 +191,16 @@ export const fetchCoursesFinishedAction = ({ dispatch, getters }, payload) => {
  * @returns {Promise<unknown>}
  */
 export const fetchCategoriesAction = ({ dispatch }) => {
-    return new Promise( (resolve, reject) => {
-        services.courses.categories().then( (resources) => {
-            dispatch('setCategoriesData', resources)
-            resolve()
-        }).catch( (error) => reject(error) )
-    })
-}
+  return new Promise((resolve, reject) => {
+    services.courses
+      .categories()
+      .then((resources) => {
+        dispatch("setCategoriesData", resources);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
 
 /**
  * change filter categories action
@@ -192,13 +210,12 @@ export const fetchCategoriesAction = ({ dispatch }) => {
  * @param payload
  */
 export const setFilterCategoriesAction = ({ dispatch, getters }, payload) => {
+  const data = Object.assign(getters.getFilter, {
+    categories: payload,
+  });
 
-    const data = Object.assign(getters.getFilter, {
-        categories: payload
-    })
-
-    dispatch('setFilterData', data)
-}
+  dispatch("setFilterData", data);
+};
 
 /**
  * change filter categories action
@@ -208,11 +225,11 @@ export const setFilterCategoriesAction = ({ dispatch, getters }, payload) => {
  * @param payload
  */
 export const setPriceFilerAction = ({ dispatch, getters }, payload) => {
-    const data = Object.assign(getters.getFilter, {
-        value: payload
-    })
-    dispatch('setFilterData', data)
-}
+  const data = Object.assign(getters.getFilter, {
+    value: payload,
+  });
+  dispatch("setFilterData", data);
+};
 
 /**
  * change filter categories action
@@ -222,11 +239,11 @@ export const setPriceFilerAction = ({ dispatch, getters }, payload) => {
  * @param payload
  */
 export const setSearchFilerAction = ({ dispatch, getters }, payload) => {
-    const data = Object.assign(getters.getFilter, {
-        q: payload
-    })
-    dispatch('setFilterData', data)
-}
+  const data = Object.assign(getters.getFilter, {
+    q: payload,
+  });
+  dispatch("setFilterData", data);
+};
 /**
  * change filter categories action
  *
@@ -235,30 +252,25 @@ export const setSearchFilerAction = ({ dispatch, getters }, payload) => {
  * @param payload
  */
 export const resetAllFilterAction = ({ dispatch, getters }) => {
-    const data = Object.assign(getters.getFilter, {
-        q: null,
-        value: null,
-        categories: null
-    })
-    dispatch('setFilterData', data)
-}
+  const data = Object.assign(getters.getFilter, {
+    q: null,
+    value: null,
+    categories: null,
+  });
+  dispatch("setFilterData", data);
+};
 
-export const clearBadgeAction = ({ dispatch, getters }, {type, value}) => {
+export const clearBadgeAction = ({ dispatch, getters }, { type, value }) => {
+  const data = Object.assign(getters.getFilter, {});
 
-    const data = Object.assign(getters.getFilter, {})
-
-    if(type === 'categories'){
-        let filted = filter(
-            data.categories,
-            category => category !== value
-        )
-        data.categories = filted.length ? filted:null;
-    } else {
-        data[type] = null
-    }
-    dispatch('setFilterData', data)
-}
-
+  if (type === "categories") {
+    let filted = filter(data.categories, (category) => category !== value);
+    data.categories = filted.length ? filted : null;
+  } else {
+    data[type] = null;
+  }
+  dispatch("setFilterData", data);
+};
 
 /**
  * action to fetch course description
@@ -267,13 +279,16 @@ export const clearBadgeAction = ({ dispatch, getters }, {type, value}) => {
  * @param slug
  * @returns {Promise<unknown>}
  */
-export const fetchCourseBySlug = (context, {slug}) => {
-    return new Promise( (resolve, reject) => {
-        services.courses.courses_show(null, {slug}).then( (resources) => {
-            resolve(resources)
-        }).catch( (error) => reject(error) )
-    })
-}
+export const fetchCourseBySlug = (context, { slug }) => {
+  return new Promise((resolve, reject) => {
+    services.courses
+      .courses_show(null, { slug })
+      .then((resources) => {
+        resolve(resources);
+      })
+      .catch((error) => reject(error));
+  });
+};
 
 /**
  * action to fetch course description
@@ -282,10 +297,13 @@ export const fetchCourseBySlug = (context, {slug}) => {
  * @param id
  * @returns {Promise<unknown>}
  */
-export const actionToEnrollCourse = (context, {id}) => {
-    return new Promise( (resolve, reject) => {
-        services.courses.enroll({course_id:id}).then( (resources) => {
-            resolve(resources)
-        }).catch( (error) => reject(error) )
-    })
-}
+export const actionToEnrollCourse = (context, { id }) => {
+  return new Promise((resolve, reject) => {
+    services.courses
+      .enroll({ course_id: id })
+      .then((resources) => {
+        resolve(resources);
+      })
+      .catch((error) => reject(error));
+  });
+};

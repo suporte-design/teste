@@ -1,30 +1,38 @@
 <template>
   <div class="content-courses">
     <div class=" q-pa-sm bg-white default-card-border default-rounded">
-      <div class="row" :class="{
-      'no-wrap justify-between': $q.platform.is.desktop,
-      'justify-center': $q.platform.is.mobile,
-    }">
+      <div
+        class="row"
+        :class="{
+          'no-wrap justify-between': $q.platform.is.desktop,
+          'justify-center': $q.platform.is.mobile,
+        }"
+      >
         <q-tabs
-            no-caps
-            narrow-indicator
-            v-model="tab"
-            align="left"
-            dense
-            @update:model-value="onTabChange"
+          no-caps
+          narrow-indicator
+          v-model="tab"
+          align="left"
+          dense
+          @update:model-value="onTabChange"
         >
           <q-tab :ripple="false" name="notEnrolled" label="Inicio" />
           <q-tab :ripple="false" name="inProgress" label="Meus Cursos" />
           <q-tab :ripple="false" name="finished" label="Cursos Finalizados" />
         </q-tabs>
-        <search-filter v-if="tab === 'notEnrolled'" :class="{'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile}"/>
+        <search-filter
+          v-if="tab === 'notEnrolled'"
+          :class="{ 'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile }"
+        />
       </div>
-      <q-expansion-item v-if="tab === 'notEnrolled'"
-                        v-model="expandFilters"
-                        class="q-mt-sm"
-                        dense
-                        icon="filter_alt"
-                        label="Mais filtros">
+      <q-expansion-item
+        v-if="tab === 'notEnrolled'"
+        v-model="expandFilters"
+        class="q-mt-sm"
+        dense
+        icon="filter_alt"
+        label="Mais filtros"
+      >
         <div class="row q-pa-sm">
           <filter-category class="q-mr-sm" />
           <price-filter class="q-mr-sm" />
@@ -46,16 +54,16 @@
   </div>
 </template>
 <script>
-import {ref} from "vue";
+import { ref } from "vue";
 import FilterCategory from "@/modules/main/pages/courses/components/FilterCategory";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Badges from "@/modules/main/pages/courses/components/badges";
 import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
 import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
 import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
 import CoursesInProgress from "@/modules/main/pages/courses/components/CoursesInProgress";
 import CoursesFinished from "@/modules/main/pages/courses/components/CoursesFinished";
-import {useRoute} from "vue-router";
+import { useRoute } from "vue-router";
 const { useActions } = createNamespacedHelpers("courses");
 
 export default {
@@ -69,33 +77,34 @@ export default {
     FilterCategory,
   },
   setup() {
+    const { fetchCategoriesAction, resetAllFilterAction } = useActions([
+      "fetchCategoriesAction",
+      "resetAllFilterAction",
+    ]);
 
-    const {fetchCategoriesAction, resetAllFilterAction} =
-        useActions(['fetchCategoriesAction', 'resetAllFilterAction'])
+    fetchCategoriesAction();
 
-    fetchCategoriesAction()
+    const route = useRoute();
 
-    const route = useRoute()
+    const tab = ref(route.query.tab || "notEnrolled"),
+      expandFilters = ref(false);
 
-    const tab = ref(route.query.tab || 'notEnrolled'),
-        expandFilters = ref(false)
-
-    function onTabChange(tab){
-      expandFilters.value = false
-      resetAllFilterAction(tab)
+    function onTabChange(tab) {
+      expandFilters.value = false;
+      resetAllFilterAction(tab);
     }
 
     return {
       tab,
       expandFilters,
-      onTabChange
-    }
+      onTabChange,
+    };
   },
 };
 </script>
 <style scoped lang="scss">
-.mobile{
-  .content-courses{
+.mobile {
+  .content-courses {
     margin: 0 -15px;
   }
 }

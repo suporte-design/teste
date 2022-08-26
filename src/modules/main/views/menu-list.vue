@@ -66,19 +66,65 @@
         </q-item-section>
       </q-item>
     </template>
+    <q-item
+      v-if="showItem"
+      clickable
+      v-ripple
+      @click="showModalFunc()"
+      active-class="menu-item-active"
+    >
+      <q-tooltip
+        class="bg--admin desktop-only"
+        v-if="miniState"
+        anchor="center right"
+        :offset="miniState ? [5, 10] : null"
+        self="center left"
+      >
+        <span class="font-size-10 text-white">Atendimento</span>
+      </q-tooltip>
+      <q-item-section avatar>
+        <div>
+          <q-btn dense round flat icon="forum"> </q-btn>
+        </div>
+      </q-item-section>
+      <q-item-section> Atendimento</q-item-section>
+    </q-item>
   </q-list>
+  <contact-component
+    v-model="showModal"
+    @closeThisModal="showModalFunc()"
+    :customerService="getCustomerService"
+  />
 </template>
 <script>
-import { useActions } from "vuex-composition-helpers";
+import { useActions, useGetters } from "vuex-composition-helpers";
 import { useRouter } from "vue-router";
 import { sortBy } from "lodash";
+import { ref } from "vue";
+import ContactComponent from "./contact-component.vue";
 export default {
   props: {
     miniState: {
       type: Boolean,
     },
   },
+  components: { ContactComponent },
   setup() {
+    const showModal = ref(false);
+    const showItem = ref(false);
+    const { fetchCustomerServiceAction } = useActions({
+      fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
+    });
+    const { getCustomerService } = useGetters({
+      getCustomerService: "partner/getCustomerService",
+    });
+
+    fetchCustomerServiceAction().then(() => {
+      if (Object.keys(getCustomerService.value).length) {
+        showItem.value = !showItem.value;
+      }
+    });
+
     const routes = sortBy(
         useRouter()
           .getRoutes()
@@ -94,8 +140,14 @@ export default {
       };
 
     return {
+      showItem,
       signOut,
       routes: routes,
+      showModal,
+      getCustomerService,
+      showModalFunc: () => {
+        showModal.value = !showModal.value;
+      },
     };
   },
 };

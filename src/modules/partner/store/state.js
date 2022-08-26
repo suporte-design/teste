@@ -2,6 +2,7 @@
  * all states from store
  */
 export default {
-    partner: {},
-    parameters: {},
-}
+  partner: {},
+  parameters: {},
+  customer_service: {},
+};

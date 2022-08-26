@@ -4,7 +4,7 @@
       <q-card-section class="row items-center no-wrap">
         <q-avatar icon="check_circle" color="positive" text-color="white" />
         <span class="q-ml-sm text-weight-medium text-grey-8">
-          Parabéns!! Você concluiu o curso.<br>
+          Parabéns!! Você concluiu o curso.<br />
         </span>
       </q-card-section>
       <q-card-section>
@@ -13,43 +13,51 @@
         </span>
       </q-card-section>
       <q-card-actions align="right">
-        <q-btn flat label="Meu Cursos" color="dark"
-               :to="{ name: 'courses', query: { tab: 'finished' } }" v-close-popup />
-        <q-btn label="Ver Certificado" color="dark"
-               :to="{ name: 'course.certificate', params: {slug: course.slug} }"
-               v-close-popup />
+        <q-btn
+          flat
+          label="Meu Cursos"
+          color="dark"
+          :to="{ name: 'courses', query: { tab: 'finished' } }"
+          v-close-popup
+        />
+        <q-btn
+          label="Ver Certificado"
+          color="dark"
+          :to="{ name: 'course.certificate', params: { slug: course.slug } }"
+          v-close-popup
+        />
       </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
 <script>
-import {nextTick, ref, watch} from 'vue'
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-const {useGetters} = createNamespacedHelpers('course')
+import { nextTick, ref, watch } from "vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("course");
 export default {
-  props:{
+  props: {
     course: {
       type: Object,
-      require: true
-    }
+      require: true,
+    },
   },
-  setup(){
+  setup() {
     const showMessage = ref(false),
-        {finished} = useGetters({
-          finished: 'isCourseFinished'
-        })
+      { finished } = useGetters({
+        finished: "isCourseFinished",
+      });
 
-    watch( finished, () => {
-      nextTick( () => {
-        if(finished.value){
-          showMessage.value = true
+    watch(finished, () => {
+      nextTick(() => {
+        if (finished.value) {
+          showMessage.value = true;
         }
-      })
-    })
+      });
+    });
 
     return {
-      showMessage
-    }
-  }
-}
+      showMessage,
+    };
+  },
+};
 </script>
