@@ -9,14 +9,25 @@
             class="search-input"
             :placeholder="placeholder" />
       </label>
-      <button class="search-icon" @click="onOpen"><span></span></button>
+      <button
+          v-if="showCleanableButton()"
+          class="search-icon cleanable"
+          @click="onClear">
+        <q-icon name="close" size="sm" />
+      </button>
+      <button
+          v-else
+          class="search-icon"
+          @click="onOpen">
+        <span></span>
+      </button>
     </div>
     <span v-if="!expanded" class="close" @click="onClose">
     </span>
   </div>
 </template>
 <script>
-import { ref } from 'vue'
+import { ref,watch } from 'vue'
 import { debounce } from 'lodash'
 export default {
   emits: [ 'updated' ],
@@ -31,6 +42,9 @@ export default {
     },
     placeholder: {
       type: String,
+    },
+    clearWatch: {
+      type: Number
     }
   },
   setup(props, { emit }){
@@ -43,6 +57,12 @@ export default {
       searchValue.value = ''
       changedValue()
     }
+
+    const onClear = function (){
+      searchValue.value = ''
+      changedValue()
+    }
+
 
     const onOpen = function (){
       props.disabled
@@ -57,14 +77,23 @@ export default {
       }
     }
 
+    function showCleanableButton()
+    {
+      return props.expanded === true && searchValue.value.length > 0
+    }
+
     const onDebouncedChanged = debounce( changedValue, 1000)
+
+    watch(() => props.clearWatch, onClear)
 
     return {
       active,
       searchValue,
       onClose,
+      onClear,
       onOpen,
       onDebouncedChanged,
+      showCleanableButton,
     }
   }
 }
@@ -140,6 +169,11 @@ export default {
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
+
+.search-wrapper .input-holder .search-icon.cleanable > span {
+  display: none;
+}
+
 .search-wrapper.active .input-holder .search-icon {
   width: 40px;
   height:40px;

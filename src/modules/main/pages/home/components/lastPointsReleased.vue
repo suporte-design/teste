@@ -43,7 +43,7 @@ const columns = [
   {
     name: "amount",
     required: true,
-    label: "CRÉDITOS",
+    label: "PONTOS",
     field: (row) => row.amount,
     format: (val) => `${val}`,
     sortable: true,
