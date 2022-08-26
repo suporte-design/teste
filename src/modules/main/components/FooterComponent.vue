@@ -1,5 +1,5 @@
 <template>
-  <div class="q-ml-lg q-mr-lg">
+  <div class="q-ml-lg footer q-mr-lg">
     <q-item>
       <q-item-section>
         <q-item-label
@@ -26,3 +26,9 @@ export default {
   name: "FooterComponent",
 };
 </script>
+
+<style scoped>
+.footer {
+  margin-top: 150px;
+}
+</style>
