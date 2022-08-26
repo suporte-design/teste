@@ -60,6 +60,7 @@ export default {
   whatsapp: "Whatsapp",
   twitter: "Twitter",
   show_more: "Ver Mais",
+  show_less: 'Ver Menos',
   my_store: "Minha Loja",
   save: "Salvar",
   confirm: "confirmar",

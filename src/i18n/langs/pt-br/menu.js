@@ -9,7 +9,7 @@ export default {
   my_points: "Resgatar meus créditos",
   commission: "Minhas Bonificações ",
   extracts: "Extrato de cŕéditos",
-
+  courses: 'Cursos ',
   notifications: "Minhas notificações",
   my_points_recueds: "Meus Resgates",
   account: {

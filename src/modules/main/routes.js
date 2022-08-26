@@ -8,6 +8,14 @@ export default [
     },
   },
   {
+    path: '/certificate/course/:slug',
+    name: 'public.course.certificate',
+    component: () => import('./pages/course/public.certificate'),
+    meta: {
+      noAuth: true,
+    }
+  },
+  {
     path: "/",
     redirect: { name: "dashboard" },
     component: () => import("./views/main"),
@@ -148,6 +156,17 @@ export default [
         },
       },
       {
+        path: 'courses',
+        name: 'courses',
+        component: () => import('./pages/courses/index'),
+        meta: {
+          sort: -1,
+          visible: true,
+          label: "menu.courses",
+          icon: 'collections_bookmark'
+        }
+      },
+      {
         path: "notifications",
         name: "notifications",
         component: () => import("./pages/notifications"),
@@ -215,6 +234,31 @@ export default [
           label: "menu.sales",
           icon: "shopping_cart",
         },
+      },
+
+      {
+        path: 'course/:id',
+        name: 'course',
+        component: () => import('./pages/course/index'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
+        path: 'course/:slug/certificate',
+        name: 'course.certificate',
+        component: () => import('./pages/course/certificate'),
+        meta: {
+          visible: false,
+        }
+      },
+      {
+        path: 'courses/desc/:slug',
+        name: 'courses.desc',
+        component: () => import('./pages/courses/show'),
+        meta: {
+          visible: false,
+        }
       },
       {
         path: "commission",

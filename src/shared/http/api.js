@@ -3,7 +3,6 @@ import store from '@/store'
 
 import urls from './urls'
 
-
 const
     /**
      * base url from admin api
@@ -25,6 +24,11 @@ const
      * @type {string}
      */
     baseUrlReward = urls.baseUrlReward,
+    /**
+     * base url from reward api
+     * @type {string}
+     */
+    baseUrlLearning = urls.baseUrlLearning,
     /**
      * base url from default
      * @type {string}
@@ -57,6 +61,6 @@ api.interceptors.response.use(function (response) {
     return Promise.reject(error.response.data);
 });
 
-export { baseURL, baseUrlAdmin, baseUrlOMS, baseUrlCC, baseUrlReward }
+export { baseURL, baseUrlAdmin, baseUrlOMS, baseUrlCC, baseUrlReward, baseUrlLearning }
 
 export default api
