@@ -1,34 +1,31 @@
 <template>
   <div class="row justify-center">
     <q-btn
-        class="q-ma-sm default-rounded text-weight-regular"
-        unelevated
-        color="dark"
-        label="Proxima Aula"
-        @click="onButtonClick"
+      class="q-ma-sm default-rounded text-weight-regular"
+      unelevated
+      color="dark"
+      label="Proxima Aula"
+      @click="onButtonClick"
     />
   </div>
 </template>
 <script>
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {notifyError} from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { notifyError } from "@/shared/helpers/notify";
 
-const {useActions} = createNamespacedHelpers('course')
+const { useActions } = createNamespacedHelpers("course");
 export default {
-  setup(){
-
-    const {nextCourseAction} = useActions(['nextCourseAction'])
+  setup() {
+    const { nextCourseAction } = useActions(["nextCourseAction"]);
 
     return {
-      onButtonClick(){
-        nextCourseAction().catch( () => {
-          notifyError()
-        })
-      }
-    }
-  }
-}
+      onButtonClick() {
+        nextCourseAction().catch(() => {
+          notifyError();
+        });
+      },
+    };
+  },
+};
 </script>
-<style lang="scss">
-
-</style>
+<style lang="scss"></style>
