@@ -50,8 +50,8 @@
         :width="200"
         :breakpoint="400"
       >
-        <user-info :mini-state="miniState" />
-        <menu-list :mini-state="miniState" class="overflow-auto" />
+        <user-info :mini-state="miniState" style="z-index: 1;" />
+        <menu-list :mini-state="miniState" style="z-index: 2;" />
       </q-drawer>
       <q-page-container>
         <breadcrumbs v-if="false" />
