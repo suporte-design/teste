@@ -21,7 +21,7 @@
       >
         <div class="order-details-item">
           <div class="row">
-            <q-img width="3em" :src="`/icons-cards/${reward.option.image}`" />
+            <q-img width="4.2em" :src="`/icons-cards/${reward.option.image}`" />
             <div class="text-dark text-uppercase text-left">
               <span
                 style="font-size: 14pt; font-weight: bolder; margin: 15px"
@@ -69,21 +69,26 @@
   </div>
 </template>
 <script>
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import allAwards from "./all-awards";
 import { ref } from "vue";
 import { get } from "lodash";
 import moment from "moment";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import allAwards from "./all-awards";
+
 export default {
+  name: "all-awards-items",
+
   components: {
     allAwards,
   },
+
   props: {
     reward: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
     const show_products = ref(false);
     const created_date = moment(get(props.reward, "created_at")).format("LL");
@@ -96,6 +101,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .reward {
   cursor: pointer;

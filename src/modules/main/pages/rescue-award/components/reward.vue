@@ -131,7 +131,6 @@ export default {
         1: "/icons-cards/voucher.png",
         2: "/icons-cards/money.png",
         3: "/icons-cards/giftcard.png",
-        5: "/icons-cards/course.png",
       }[props.type];
     }
 
