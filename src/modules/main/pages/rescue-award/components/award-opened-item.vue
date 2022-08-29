@@ -72,8 +72,6 @@ export default {
           return "/icons-cards/money.png";
         case 11:
           return "/icons-cards/giftcard.png";
-        case 5:
-          return "/icons-cards/courses.png";
       }
     };
 
