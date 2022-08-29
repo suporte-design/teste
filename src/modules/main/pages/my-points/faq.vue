@@ -79,6 +79,7 @@
           :clusterId="item.id"
           :partner="partner"
           :clusterPartnerId="partner.cluster_id"
+          :carousel_images="item.carousel_images"
         />
       </div>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">

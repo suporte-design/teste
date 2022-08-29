@@ -79,42 +79,36 @@
             <p class="card-text">{{ toMoneyLabel(final) }}</p>
           </div>
         </div>
-        <div class="">
+        <div v-if="carousel_images">
           <q-carousel
             animated
             v-model="slide"
             infinite
-            arrows
+            :arrows="JSON.parse(carousel_images).length"
             :autoplay="true"
-            height="230px"
+            height="280px"
           >
             <q-carousel-slide
-              v-for="(teste, i) in testes"
+              v-for="(image, i) in JSON.parse(carousel_images)"
               :key="i"
               :name="i"
-              :img-src="teste.image"
+              :img-src="image.image_url"
             />
           </q-carousel>
-        </div>
-        <div
-          v-for="(teste, i) in testes"
-          :key="i"
-          class="q-mt-sm  text-weight-bolder "
-        >
-          <span
-            v-if="i == slide"
-            style="font-size: 9pt;"
-            class="q-pt-none q-pb-none align-center"
+
+          <div
+            v-for="(image, i) in JSON.parse(carousel_images)"
+            :key="i"
+            class="q-mt-sm  text-weight-bolder "
           >
-            {{ teste.title }}
-          </span>
-          <p
-            v-if="i == slide"
-            style="font-size: 9pt;"
-            class="q-pt-none text-grey-8 text-justify"
-          >
-            {{ teste.description }}
-          </p>
+            <p
+              v-if="i == slide"
+              style="font-size: 9pt;"
+              class="q-pt-none text-grey-8 text-justify"
+            >
+              {{ image.image_description }}
+            </p>
+          </div>
         </div>
       </q-card-section>
     </q-card>
@@ -156,6 +150,7 @@ export default {
     },
     clusterPartnerId: { required: true, default: null },
     partner: { required: true, type: Object },
+    carousel_images: { type: Object },
   },
   setup(props) {
     const isExpanded = ref(false),
@@ -179,27 +174,7 @@ export default {
       }, 800);
     });
 
-    const testes = ref([
-      {
-        image:
-          "https://post.healthline.com/wp-content/uploads/2020/04/makeup_composition_overhead-732x549-thumbnail.jpg",
-        description:
-          " Nesse nível, você parceiro My Mac Professional ganhará uma bolsa personalizada do programa, com 1 máscara de cílios MÁSCARA DE CÍLIOS M·A·C STACK e um LÁPIS DELINEADOR EM GEL M·A·C COLOUR EXCESS. Aproveite!",
-      },
-      {
-        image:
-          "https://resize.indiatvnews.com/en/resize/newbucket/715_-/2022/02/eyemakeup-1645030692.jpg",
-        description: "Kit Teste 2",
-      },
-      {
-        image:
-          "https://c.ndtvimg.com/2022-06/mc4gbsag_makeup650_625x300_01_June_22.jpg?ver-20220723.02",
-        description: "Kit Teste 3",
-      },
-    ]);
-
     return {
-      testes,
       showCard,
       isExpanded,
       cardPoints,
