@@ -73,7 +73,7 @@ export default {
         case 11:
           return "/icons-cards/giftcard.png";
         case 5:
-          return "/icons-cards/course.png";
+          return "/icons-cards/courses.png";
       }
     };
 
