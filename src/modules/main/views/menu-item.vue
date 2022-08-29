@@ -42,34 +42,11 @@ export default {
       type: Object,
     },
   },
-
-  setup() {
-    return {};
-  },
 };
 </script>
 
 <style scoped lang="scss">
 .font-size-10 {
   font-size: 11px;
-}
-.q-drawer .q-item.menu-item-active:before {
-  content: "";
-  height: 24px;
-  width: 3px;
-  position: absolute;
-  left: 0;
-  top: 13px;
-  border-radius: 4px;
-}
-.q-drawer .q-item__section--avatar {
-  min-width: 40px;
-}
-.q-drawer .q-item .q-icon {
-  font-size: 20px;
-}
-.q-drawer .q-item .q-item__label,
-.q-drawer .q-item .q-item__section {
-  font-size: 13px;
 }
 </style>

@@ -18,14 +18,16 @@
       <div class="text-grey-8 text-center">
         {{ customerService.description }}
       </div>
-      <div class="row justify-center q-mt-md q-mb-sm text-justify card-text">
+      <div
+        class="row justify-center q-mt-md q-mb-sm text-justify card-text q-pa-md"
+      >
         <q-card
           v-for="(item, i) in getValues(
             JSON.parse(customerService.value).types
           )"
           :key="i"
           style="cursor: pointer"
-          class="col-5 q-pt-lg q-pb-lg q-pr-sm q-pl-sm q-ma-sm bg-grey-4 card_conteiner"
+          class="col-12 col-md-5 q-pt-lg q-pb-lg q-pr-sm q-pl-sm q-ma-md bg-grey-4 card_conteiner"
           @click="getContacts(item.icon, item.value)"
           clicklable
         >
