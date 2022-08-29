@@ -10,7 +10,7 @@
         @click="showModalFunc()"
         :route="route"
         :miniState="miniState"
-        v-else-if="route.name == 'forum'"
+        v-else-if="route.name == 'forum' && showItem"
       />
       <menu-item
         @click="signOut()"
