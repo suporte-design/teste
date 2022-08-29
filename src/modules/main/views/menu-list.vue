@@ -1,10 +1,15 @@
 <template>
   <q-list padding class="fat">
-    <template v-for="(route, key) in routes" v-bind:key="key">
+    <template v-for="(route, key) in routes" :key="key">
       <menu-item
         :route="route"
         :miniState="miniState"
-        v-if="route.name == 'courses' && getCoursesTotal > 0"
+        v-if="!getDefaultRoutes(route)"
+      />
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'courses' && getCoursesTotal > 0"
       />
       <menu-item
         @click="showModalFunc()"
@@ -17,15 +22,6 @@
         :route="route"
         :miniState="miniState"
         v-else-if="route.name == 'exit'"
-      />
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-if="
-          route.name != 'courses' &&
-            route.name != 'exit' &&
-            route.name != 'forum'
-        "
       />
     </template>
   </q-list>
@@ -56,7 +52,15 @@ export default {
   components: { ContactComponent, MenuItem },
 
   setup() {
-    const showModal = ref(false),
+    const routes = sortBy(
+        useRouter()
+          .getRoutes()
+          .filter((r) => r.meta.visible),
+        (r) => r.meta.sort,
+        "asc"
+      ),
+      customRoutes = ref(["courses", "forum", "exit"]),
+      showModal = ref(false),
       showItem = ref(false),
       {
         signOutAction,
@@ -71,23 +75,16 @@ export default {
         getCustomerService: "partner/getCustomerService",
         getCoursesTotal: "courses/getCoursesTotal",
       }),
-      routes = sortBy(
-        useRouter()
-          .getRoutes()
-          .filter((r) => r.meta.visible),
-        (r) => r.meta.sort,
-        "asc"
-      ),
       signOut = () => {
         signOutAction().finally(() => location.reload());
-      };
+      },
+      getDefaultRoutes = (route) => customRoutes.value.includes(route.name);
 
     onMounted(() => {
       fetchAllCourses();
       fetchCustomerServiceAction().then(() => {
-        if (Object.keys(getCustomerService.value).length) {
+        if (Object.keys(getCustomerService.value).length)
           showItem.value = !showItem.value;
-        }
       });
     });
 
@@ -98,6 +95,7 @@ export default {
       getCoursesTotal,
       getCustomerService,
       signOut,
+      getDefaultRoutes,
       showModalFunc: () => {
         showModal.value = !showModal.value;
       },
