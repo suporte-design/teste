@@ -49,6 +49,7 @@
     </q-card>
   </q-dialog>
 </template>
+
 <script>
 import { defineComponent } from "vue";
 import {
@@ -59,43 +60,47 @@ import {
 } from "@/shared/helpers/networks";
 
 export default defineComponent({
+  name: "CustomerService",
+
   props: {
     customerService: {
       required: true,
     },
   },
-  name: "contactComponent",
+
   setup() {
     const obj = (customerServiceObject) => {
-      return Object.values(customerServiceObject);
-    };
-    const keys = (customerServiceObject, index) => {
-      return Object.keys(customerServiceObject)[index];
-    };
-    const url = (customerServiceObject) => {
-      return `/` + customerServiceObject.icon + `.png`;
-    };
-    const contacts = (item, value) => {
-      switch (item) {
-        case "envelope":
-          customerServiceEmail(value);
-          break;
-        case "whatsapp":
-          customerServiceWhatsapp(value);
-          break;
-        case "instagram":
-          customerServiceInstagram(value);
-          break;
-        case "chat":
-          customerServiceChat(false);
-          break;
-      }
-    };
+        return Object.values(customerServiceObject);
+      },
+      keys = (customerServiceObject, index) => {
+        return Object.keys(customerServiceObject)[index];
+      },
+      url = (customerServiceObject) => {
+        return `/` + customerServiceObject.icon + `.png`;
+      },
+      contacts = (item, value) => {
+        switch (item) {
+          case "envelope":
+            customerServiceEmail(value);
+            break;
+          case "whatsapp":
+            customerServiceWhatsapp(value);
+            break;
+          case "instagram":
+            customerServiceInstagram(value);
+            break;
+          case "chat":
+            customerServiceChat(false);
+            break;
+        }
+      };
+
     return { obj, keys, url, contacts };
   },
 });
 </script>
-<style lang="scss">
+
+<style lang="scss" scoped>
 $color: rgb(236, 236, 236);
 .title {
   font-size: 18px;
@@ -104,7 +109,6 @@ $color: rgb(236, 236, 236);
 .text-card {
   box-shadow: none;
 }
-
 .card_conteiner:hover {
   background-color: $color !important;
 }

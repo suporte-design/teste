@@ -1,94 +1,33 @@
 <template>
   <q-list padding class="fat">
     <template v-for="(route, key) in routes" v-bind:key="key">
-      <q-item
-        clickable
-        v-ripple
-        v-if="route.meta.isRouteExit != true"
-        :to="{ name: route.name }"
-        active-class="menu-item-active"
-      >
-        <q-tooltip
-          class="bg--admin desktop-only"
-          v-if="miniState"
-          anchor="center right"
-          :offset="miniState ? [5, 10] : null"
-          self="center left"
-        >
-          <span class="font-size-10 text-white">{{
-            $t(route.meta.label)
-          }}</span>
-        </q-tooltip>
-        <q-item-section avatar>
-          <div v-if="!route.meta.isNew">
-            <q-btn dense round flat :icon="route.meta.icon" />
-          </div>
-          <div v-if="route.meta.isNew">
-            <q-btn dense round flat :icon="route.meta.icon">
-              <q-badge floating color="blue" rounded />
-            </q-btn>
-          </div>
-        </q-item-section>
-        <q-item-section>
-          {{ $t(route.meta.label) }}
-        </q-item-section>
-      </q-item>
-      <q-item
-        clickable
-        v-ripple
-        v-else
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-if="route.name == 'courses' && getCoursesTotal > 0"
+      />
+      <menu-item
+        @click="showModalFunc()"
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'forum'"
+      />
+      <menu-item
         @click="signOut()"
-        active-class="menu-item-active"
-      >
-        <q-tooltip
-          class="bg--admin desktop-only"
-          v-if="miniState"
-          anchor="center right"
-          :offset="miniState ? [5, 10] : null"
-          self="center left"
-        >
-          <span class="font-size-10 text-white">{{
-            $t(route.meta.label)
-          }}</span>
-        </q-tooltip>
-        <q-item-section avatar>
-          <div v-if="!route.meta.isNew">
-            <q-btn dense round flat :icon="route.meta.icon" />
-          </div>
-          <div v-if="route.meta.isNew">
-            <q-btn dense round flat :icon="route.meta.icon">
-              <q-badge floating color="blue" rounded />
-            </q-btn>
-          </div>
-        </q-item-section>
-        <q-item-section>
-          {{ $t(route.meta.label) }}
-        </q-item-section>
-      </q-item>
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'exit'"
+      />
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-if="
+          route.name != 'courses' &&
+            route.name != 'exit' &&
+            route.name != 'forum'
+        "
+      />
     </template>
-    <q-item
-      v-if="showItem"
-      clickable
-      v-ripple
-      @click="showModalFunc()"
-      active-class="menu-item-active"
-    >
-      <q-tooltip
-        class="bg--admin desktop-only"
-        v-if="miniState"
-        anchor="center right"
-        :offset="miniState ? [5, 10] : null"
-        self="center left"
-      >
-        <span class="font-size-10 text-white">Atendimento</span>
-      </q-tooltip>
-      <q-item-section avatar>
-        <div>
-          <q-btn dense round flat icon="forum"> </q-btn>
-        </div>
-      </q-item-section>
-      <q-item-section> Atendimento</q-item-section>
-    </q-item>
   </q-list>
   <contact-component
     v-model="showModal"
@@ -96,55 +35,69 @@
     :customerService="getCustomerService"
   />
 </template>
+
 <script>
+import ContactComponent from "./contact-component.vue";
+import MenuItem from "./menu-item.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { useRouter } from "vue-router";
+import { ref, onMounted } from "vue";
 import { sortBy } from "lodash";
-import { ref } from "vue";
-import ContactComponent from "./contact-component.vue";
+
 export default {
+  name: "menu-list",
+
   props: {
     miniState: {
       type: Boolean,
     },
   },
-  components: { ContactComponent },
+
+  components: { ContactComponent, MenuItem },
+
   setup() {
-    const showModal = ref(false);
-    const showItem = ref(false);
-    const { fetchCustomerServiceAction } = useActions({
-      fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
-    });
-    const { getCustomerService } = useGetters({
-      getCustomerService: "partner/getCustomerService",
-    });
-
-    fetchCustomerServiceAction().then(() => {
-      if (Object.keys(getCustomerService.value).length) {
-        showItem.value = !showItem.value;
-      }
-    });
-
-    const routes = sortBy(
+    const showModal = ref(false),
+      showItem = ref(false),
+      {
+        signOutAction,
+        fetchCustomerServiceAction,
+        fetchAllCourses,
+      } = useActions({
+        signOutAction: "auth/signOutAction",
+        fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
+        fetchAllCourses: "courses/fetchAllCourses",
+      }),
+      { getCustomerService, getCoursesTotal } = useGetters({
+        getCustomerService: "partner/getCustomerService",
+        getCoursesTotal: "courses/getCoursesTotal",
+      }),
+      routes = sortBy(
         useRouter()
           .getRoutes()
           .filter((r) => r.meta.visible),
         (r) => r.meta.sort,
         "asc"
       ),
-      { signOutAction } = useActions({
-        signOutAction: "auth/signOutAction",
-      }),
       signOut = () => {
         signOutAction().finally(() => location.reload());
       };
 
+    onMounted(() => {
+      fetchAllCourses();
+      fetchCustomerServiceAction().then(() => {
+        if (Object.keys(getCustomerService.value).length) {
+          showItem.value = !showItem.value;
+        }
+      });
+    });
+
     return {
+      routes,
       showItem,
-      signOut,
-      routes: routes,
       showModal,
+      getCoursesTotal,
       getCustomerService,
+      signOut,
       showModalFunc: () => {
         showModal.value = !showModal.value;
       },
@@ -152,27 +105,3 @@ export default {
   },
 };
 </script>
-<style>
-.font-size-10 {
-  font-size: 11px;
-}
-.q-drawer .q-item.menu-item-active:before {
-  content: "";
-  height: 24px;
-  width: 3px;
-  position: absolute;
-  left: 0;
-  top: 13px;
-  border-radius: 4px;
-}
-.q-drawer .q-item__section--avatar {
-  min-width: 40px;
-}
-.q-drawer .q-item .q-icon {
-  font-size: 20px;
-}
-.q-drawer .q-item .q-item__label,
-.q-drawer .q-item .q-item__section {
-  font-size: 13px;
-}
-</style>

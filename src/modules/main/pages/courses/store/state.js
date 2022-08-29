@@ -2,6 +2,7 @@
  * all states from store
  */
 export default {
+  courses_list: [],
   courses: {},
   courses_in_process: {},
   courses_finished: {},

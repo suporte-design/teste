@@ -4,6 +4,12 @@
 import { baseUrlLearning } from "@/shared/http/api";
 
 export default {
+  coursesList: () => ({
+    method: "GET",
+    url: `api/v1/courses?`,
+    baseURL: baseUrlLearning,
+  }),
+
   /**
    * enrolled index
    *
