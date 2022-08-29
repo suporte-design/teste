@@ -80,6 +80,7 @@
     <user-terms-check />
   </div>
 </template>
+
 <script>
 import { ref } from "vue";
 import menuList from "./menu-list";
@@ -107,12 +108,12 @@ export default {
   },
   setup() {
     document.body.classList.add("theme-light-dark");
-    const miniState = ref(true);
-    const drawer = ref(false);
-    const { partner, logo } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-    });
+    const miniState = ref(true),
+      drawer = ref(false),
+      { partner, logo } = partnerNamespace.useGetters({
+        partner: "getPartner",
+        logo: "getPartnerParentLogo",
+      });
     return {
       partner,
       changeTheme: function() {
@@ -140,22 +141,19 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .mini-close-button-custom {
   position: absolute;
   left: -15px;
 }
-
 .mini-close-button {
   top: 100px;
   right: -10px;
 }
-
 .fat {
   height: calc(100% - 150px);
   margin-top: 100px;
 }
-
 .q-drawer .q-ripple {
   display: none;
 }

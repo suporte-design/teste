@@ -67,4 +67,16 @@ export default {
   [types.SET_TAB_MODE](state, value) {
     state.tab_mode = value;
   },
+
+    /**
+   * set tab mode
+   *
+   * @param state
+   * @param value
+   */
+     [types.SET_ALL_COURSES](state, value) {
+      state.courses_list = value;
+    },
+
+  
 };

@@ -73,6 +73,28 @@ export const setInRequest = ({ commit }, in_request) => {
   commit(types.SET_IN_REQUEST, in_request);
 };
 
+export const setAllCourses = ({ commit }, payload) => {
+  commit(types.SET_ALL_COURSES, payload);
+};
+
+/**
+ * @param {Dispatch} dispatch
+ * @param {number} payload
+ * @returns {Promise<void>}
+ */
+export const fetchAllCourses = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.courses
+      .coursesList(payload)
+      .then(({ data }) => {
+        console.log(data);
+        dispatch("setAllCourses", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 /**
  * set questions action
  *
@@ -122,6 +144,7 @@ export const fetchCoursesAction = ({ dispatch, getters }, payload) => {
       .finally(() => dispatch("setInRequest", false));
   });
 };
+
 /**
  * action to fetch question
  *
@@ -154,6 +177,7 @@ export const fetchCoursesInProgressAction = (
       .finally(() => dispatch("setInRequest", false));
   });
 };
+
 /**
  * action to fetch question
  *

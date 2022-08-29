@@ -9,9 +9,10 @@ export default {
   my_points: "Resgatar meus créditos",
   commission: "Minhas Bonificações ",
   extracts: "Extrato de cŕéditos",
-  courses: 'Cursos ',
+  courses: "Cursos ",
   notifications: "Minhas notificações",
   my_points_recueds: "Meus Resgates",
+  forum: "Atendimento",
   account: {
     index: "Meus Dados",
     children: {

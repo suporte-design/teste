@@ -275,6 +275,7 @@ export default [
         meta: {
           sort: 7,
           visible: true,
+          isCourseRoute: true,
           label: "menu.courses",
           icon: "collections_bookmark",
         },
@@ -305,10 +306,21 @@ export default [
       },
       {
         path: "",
-        name: "exit",
+        name: "forum",
         component: () => import("./pages/home/Home"),
         meta: {
           sort: 10,
+          visible: true,
+          label: "menu.forum",
+          icon: "forum",
+        },
+      },
+      {
+        path: "",
+        name: "exit",
+        component: () => import("./pages/home/Home"),
+        meta: {
+          sort: 11,
           isRouteExit: true,
           visible: true,
           label: "dashboard.card_user.exit",

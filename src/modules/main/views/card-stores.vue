@@ -59,38 +59,30 @@
     </q-menu>
   </q-btn>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+const { useGetters } = createNamespacedHelpers("partner");
 import CardStore from "@/modules/main/views/card-store";
 import { ref } from "vue";
 
-const { useGetters } = createNamespacedHelpers("partner");
-
 export default {
+  name: "card-stores",
+
   components: { CardStore },
+
   setup() {
     const { links } = useGetters({
-      links: "getStoreLinks",
-    });
-
-    function getName(link) {
-      if (typeof link === "string") {
-        let url = new URL(link),
-          host = url.host.replace("www.", "");
-
-        return host.split(".")[0];
-      } else {
-        return link.name;
-      }
-    }
-
-    function getLink(link) {
-      if (typeof link === "string") {
-        return link;
-      } else {
-        return link.content;
-      }
-    }
+        links: "getStoreLinks",
+      }),
+      getName = (link) => {
+        if (typeof link === "string") {
+          const url = new URL(link),
+            host = url.host.replace("www.", "");
+          return host.split(".")[0];
+        } else return link.name;
+      },
+      getLink = (link) => (typeof link === "string" ? link : link.content);
 
     return {
       links,

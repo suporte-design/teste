@@ -94,7 +94,9 @@ import { useActions, useGetters } from "vuex-composition-helpers";
 
 export default {
   name: "card-user",
+
   components: { Avatar },
+
   setup() {
     const { totalPoints } = useGetters({
         totalPoints: "home/getRewardPoints",

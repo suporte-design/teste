@@ -26,16 +26,17 @@
 
     <div class="box__description">
       <div class="box__description-container">
-        <div class="box__description-title">{{ $t('_404.title') }}</div>
-        <div class="box__description-text">{{ $t('_404.description') }}</div>
+        <div class="box__description-title">{{ $t("_404.title") }}</div>
+        <div class="box__description-text">{{ $t("_404.description") }}</div>
       </div>
 
-      <a href="/" target="_blank" class="box__button">{{ $t('_404.button') }}</a>
-
+      <a href="/" target="_blank" class="box__button">{{
+        $t("_404.button")
+      }}</a>
     </div>
-
   </div>
 </template>
+
 <style lang="scss">
 @import url(https://fonts.googleapis.com/css?family=Ubuntu);
 //variables
@@ -45,9 +46,10 @@ $t-purple: #f4f3ff;
 $pink: #2222;
 $white: #fff;
 
-html, body {
+html,
+body {
   background: $purple;
-  font-family: 'Ubuntu';
+  font-family: "Ubuntu";
 }
 * {
   box-sizing: border-box;
@@ -73,13 +75,14 @@ html, body {
     top: 30%;
     transform: translate(-50%, -30%);
 
-    .symbol{
+    .symbol {
       &:nth-child(1) {
-        opacity: .2;
+        opacity: 0.2;
         animation: shine 4s ease-in-out 3s infinite;
 
-        &:before, &:after {
-          content: '';
+        &:before,
+        &:after {
+          content: "";
           width: 12px;
           height: 4px;
           background: $white;
@@ -104,15 +107,16 @@ html, body {
         border: 4px solid;
         border-radius: 50%;
         border-color: $white;
-        opacity: .2;
+        opacity: 0.2;
         animation: shine 4s ease-in-out 1.3s infinite;
       }
       &:nth-child(3) {
-        opacity: .2;
-        animation: shine 3s ease-in-out .5s infinite;
+        opacity: 0.2;
+        animation: shine 3s ease-in-out 0.5s infinite;
 
-        &:before, &:after {
-          content: '';
+        &:before,
+        &:after {
+          content: "";
           width: 12px;
           height: 4px;
           background: $white;
@@ -129,11 +133,12 @@ html, body {
         }
       }
       &:nth-child(4) {
-        opacity: .2;
+        opacity: 0.2;
         animation: shine 6s ease-in-out 1.6s infinite;
 
-        &:before, &:after {
-          content: '';
+        &:before,
+        &:after {
+          content: "";
           width: 15px;
           height: 4px;
           background: $white;
@@ -158,15 +163,16 @@ html, body {
         border: 3px solid;
         border-radius: 50%;
         border-color: $white;
-        opacity: .2;
+        opacity: 0.2;
         animation: shine 1.7s ease-in-out 7s infinite;
       }
       &:nth-child(6) {
-        opacity: .2;
+        opacity: 0.2;
         animation: shine 2s ease-in-out 6s infinite;
 
-        &:before, &:after {
-          content: '';
+        &:before,
+        &:after {
+          content: "";
           width: 15px;
           height: 4px;
           background: $white;
@@ -222,18 +228,18 @@ html, body {
       }
 
       .box__ghost-bottom {
-        display:flex;
+        display: flex;
         position: absolute;
-        top:100%;
-        left:0;
-        right:0;
+        top: 100%;
+        left: 0;
+        right: 0;
 
         div {
-          flex-grow:1;
+          flex-grow: 1;
           position: relative;
-          top:-10px;
-          height:20px;
-          border-radius:100%;
+          top: -10px;
+          height: 20px;
+          border-radius: 100%;
           background-color: $white;
 
           &:nth-child(2n) {
@@ -248,7 +254,7 @@ html, body {
 
     .box__ghost-shadow {
       height: 20px;
-      box-shadow: 0 50px 15px 5px #3B3769;
+      box-shadow: 0 50px 15px 5px #3b3769;
       border-radius: 50%;
       margin: 0 auto;
       animation: smallnbig 3s ease-in-out infinite;
@@ -269,7 +275,7 @@ html, body {
       margin: 0 auto;
       .box__description-title {
         font-size: 24px;
-        letter-spacing: .5px;
+        letter-spacing: 0.5px;
       }
       .box__description-text {
         color: $t-purple;
@@ -293,12 +299,12 @@ html, body {
       padding: 0 70px;
       white-space: nowrap;
       margin-top: 25px;
-      transition: background .5s ease;
+      transition: background 0.5s ease;
       overflow: hidden;
       -webkit-mask-image: -webkit-radial-gradient(white, black);
 
       &:before {
-        content: '';
+        content: "";
         position: absolute;
         width: 20px;
         height: 100px;
@@ -307,7 +313,7 @@ html, body {
         left: 0;
         border: 2px solid $white;
         transform: translateX(-50px) rotate(45deg);
-        transition: transform .5s ease;
+        transition: transform 0.5s ease;
       }
 
       &:hover {
@@ -324,41 +330,63 @@ html, body {
 
 //keyframes
 @keyframes upndown {
-  0% {transform: translateY(5px);}
-  50% {transform: translateY(15px);}
-  100% {transform: translateY(5px);}
+  0% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(15px);
+  }
+  100% {
+    transform: translateY(5px);
+  }
 }
 @keyframes smallnbig {
-  0% {width: 90px;}
-  50% {width: 100px;}
-  100% {width: 90px;}
+  0% {
+    width: 90px;
+  }
+  50% {
+    width: 100px;
+  }
+  100% {
+    width: 90px;
+  }
 }
 @keyframes shine {
-  0% {opacity: .2;}
-  25% {opacity: .1;}
-  50% {opacity: .2;}
-  100% {opacity: .2;}
+  0% {
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0.2;
+  }
 }
 </style>
 <script>
-import {onMounted} from 'vue'
-import $ from 'jquery'
+import { onMounted } from "vue";
+import $ from "jquery";
 export default {
-  name: 'Error404',
-  setup(){
-    onMounted(()=>{
+  name: "Error404",
+  setup() {
+    onMounted(() => {
       let pageX = $(document).width();
       let pageY = $(document).height();
-      let mouseY=0;
-      let mouseX=0;
-      $(document).mousemove(function( event ) {
+      let mouseY = 0;
+      let mouseX = 0;
+      $(document).mousemove(function(event) {
         mouseY = event.pageY;
-        let yAxis = (pageY/2-mouseY)/pageY*300;
+        let yAxis = ((pageY / 2 - mouseY) / pageY) * 300;
         mouseX = event.pageX / -pageX;
         let xAxis = -mouseX * 100 - 100;
-        $('.box__ghost-eyes').css({ 'transform': 'translate('+ xAxis +'%,-'+ yAxis +'%)' });
+        $(".box__ghost-eyes").css({
+          transform: "translate(" + xAxis + "%,-" + yAxis + "%)",
+        });
       });
-    })
-  }
-}
+    });
+  },
+};
 </script>

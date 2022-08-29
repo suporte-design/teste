@@ -3,6 +3,18 @@
 */
 
 /**
+ * this method will return total courses that's published to show 'Cursos' menu
+ * @param courses_list
+ * @returns {*[]|*}
+ */
+export const getCoursesTotal = ({ courses_list }) => {
+  const courses = courses_list.filter(
+    (course) => (course.status == "Published")
+  );
+  return courses.length;
+};
+
+/**
  * @param courses
  * @returns {*[]|*}
  */
