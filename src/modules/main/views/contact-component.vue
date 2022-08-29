@@ -5,7 +5,7 @@
     seamless
     position="bottom"
   >
-    <q-card style="width: 754px; max-width: 95vw; height: 540px">
+    <q-card style="width: 754px; max-width: 95vw; height: 550px">
       <div
         class="q-mx-md q-mt-md q-mb-xs text-center text-grey-8 row items-center self-center"
       >
@@ -18,27 +18,29 @@
       <div class="text-grey-8 text-center">
         {{ customerService.description }}
       </div>
-      <div class="row q-mx-md q-my-xs justify-center text-justify card-text">
+      <div class="row justify-center q-mt-md q-mb-sm text-justify card-text">
         <q-card
-          v-for="(item, i) in obj(JSON.parse(customerService.value).types)"
+          v-for="(item, i) in getValues(
+            JSON.parse(customerService.value).types
+          )"
           :key="i"
-          style="width: 250px; max-width: 95vw; height: 180px; cursor: pointer"
-          class="q-ma-sm bg-grey-4 card_conteiner"
-          @click="contacts(item.icon, item.value)"
+          style="cursor: pointer"
+          class="col-5 q-pt-lg q-pb-lg q-pr-sm q-pl-sm q-ma-sm bg-grey-4 card_conteiner"
+          @click="getContacts(item.icon, item.value)"
           clicklable
         >
           <q-card-section>
             <q-img
-              :src="url(item)"
+              :src="getUrl(item)"
               width="30px"
               height="30px"
               class="q-mr-md"
             ></q-img
             ><span class="text-uppercase">
-              {{ keys(JSON.parse(customerService.value).types, i) }}</span
+              {{ getKeys(JSON.parse(customerService.value).types, i) }}</span
             >
+            <p class="q-mt-md">{{ item.subtext }}</p>
           </q-card-section>
-          <q-card-section>{{ item.subtext }} </q-card-section>
         </q-card>
       </div>
       <div class="text-center q-ma-sm">
@@ -60,7 +62,7 @@ import {
 } from "@/shared/helpers/networks";
 
 export default defineComponent({
-  name: "CustomerService",
+  name: "contact-component",
 
   props: {
     customerService: {
@@ -69,16 +71,16 @@ export default defineComponent({
   },
 
   setup() {
-    const obj = (customerServiceObject) => {
+    const getValues = (customerServiceObject) => {
         return Object.values(customerServiceObject);
       },
-      keys = (customerServiceObject, index) => {
+      getKeys = (customerServiceObject, index) => {
         return Object.keys(customerServiceObject)[index];
       },
-      url = (customerServiceObject) => {
+      getUrl = (customerServiceObject) => {
         return `/` + customerServiceObject.icon + `.png`;
       },
-      contacts = (item, value) => {
+      getContacts = (item, value) => {
         switch (item) {
           case "envelope":
             customerServiceEmail(value);
@@ -95,7 +97,7 @@ export default defineComponent({
         }
       };
 
-    return { obj, keys, url, contacts };
+    return { getValues, getKeys, getUrl, getContacts };
   },
 });
 </script>
