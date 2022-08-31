@@ -15,6 +15,13 @@ const SET_TOKEN_ROUTE_NAME = "save.token";
  * @returns {Promise<*>}
  */
 export default async (to, from, next) => {
+  let routeData = to.fullPath.split("/"),
+    lastRoute = from.fullPath.split("/");
+  if (routeData.includes("login") && routeData[2] != lastRoute[2]) {
+    await checkPartnerSlug(to.params.slug);
+    return next();
+  }
+
   if (to.name === SET_TOKEN_ROUTE_NAME) {
     setLocalToken(to.params.token);
     return next({ name: DASHBOARD_ROUTE_NAME });
