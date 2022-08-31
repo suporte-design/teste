@@ -425,5 +425,4 @@ export default function(names) {
   });
 
   return object;
-  return object;
 }
