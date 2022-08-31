@@ -7,9 +7,9 @@
     label="Upload Rpa"
   />
   <q-dialog v-model="dialog" persistent>
-    <q-card style="width: 700px; max-width: 80vw;">
+    <q-card style="width: 700px; max-width: 80vw">
       <q-card-section class="row items-center q-pb-none">
-        <div class="text-h6 text-uppercase text-grey-8">Upload RPA</div>
+        <div class="text-h6 text-uppercase text-grey-8">Upload NF</div>
         <q-space />
         <q-btn icon="close" flat round dense v-close-popup />
       </q-card-section>
@@ -17,7 +17,7 @@
       <q-linear-progress
         v-if="onUploading"
         :indeterminate="onUploading"
-        style="font-size: 20pt;"
+        style="font-size: 20pt"
         color="blue"
       />
       <div class="q-ma-md">
