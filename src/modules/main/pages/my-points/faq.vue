@@ -17,7 +17,7 @@
     >
       <title-group
         class="q-ml-sm text-uppercase"
-        icon="money"
+        icon="new_releases"
         :title="$t('my_points.faq.title_1')"
       ></title-group>
       <p class="container-limited-60 text-justify text-align-left">
@@ -26,7 +26,7 @@
       </p>
       <title-group
         class="desktop-container q-ml-sm text-uppercase"
-        icon="percent"
+        icon="trending_up"
         :title="$t('my_points.faq.title_2')"
       ></title-group>
       <div class="row q-mb-md">
@@ -51,13 +51,14 @@
         </div>
       </div>
     </div>
+
     <div
       class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
       v-if="clusters.length > 0"
     >
       <title-group
         class="desktop-container text-uppercase container-limited-60 q-ml-sm"
-        icon="calendar"
+        icon="beenhere"
         :title="$t('my_points.faq.title_3')"
       ></title-group>
 
@@ -76,12 +77,35 @@
           :initial="item.init_billing_range"
           :final="item.end_billing_range"
           :clusterId="item.id"
+          :partner="partner"
           :clusterPartnerId="partner.cluster_id"
+          :carousel_images="item.carousel_images"
         />
       </div>
       <p class="container-limited-60 text-justify q-mt-lg text-align-left">
         {{ $t("my_points.faq.text_5") }}
       </p>
+    </div>
+    <div
+      class="points-info-container q-pb-md q-mb-lg bg-white q-pa-md"
+      v-if="Object.keys(getSplitClustersRules).length"
+    >
+      <title-group
+        class="desktop-container text-uppercase container-limited-60 q-ml-sm"
+        icon="gavel"
+        :title="$t('my_points.faq.title_5')"
+      ></title-group>
+
+      <div class="q-mr-md q-ml-md">
+        <div v-for="(rule, i) in getSplitClustersRules" :key="i">
+          <div class="text-h6 text-uppercase text-grey-10 text-weight-bolder">
+            {{ rule.cluster }}
+          </div>
+          <p class="text-justify" style="font-size: 11pt;">
+            {{ rule.infos }}
+          </p>
+        </div>
+      </div>
     </div>
 
     <div
@@ -144,12 +168,14 @@ export default {
         getPartner,
         getCluster,
         getFaqQuestions,
+        getSplitClustersRules,
       } = useGetters([
         "getCommission",
         "getSplitExceptions",
         "getPartner",
         "getCluster",
         "getFaqQuestions",
+        "getSplitClustersRules",
       ]),
       {
         fetchCommission,
@@ -157,12 +183,14 @@ export default {
         fetchPartner,
         fetchSplitClusters,
         fetchFaqQuestions,
+        fetchSplitClustersRules,
       } = useActions([
         "fetchCommission",
         "fetchSplitExceptions",
         "fetchPartner",
         "fetchSplitClusters",
         "fetchFaqQuestions",
+        "fetchSplitClustersRules",
       ]),
       getCurrentCluster = (cluster_id) => {
         if (clusters.value.length > 0 && cluster_id != null) {
@@ -176,17 +204,21 @@ export default {
 
     // TODO: Essa forma de trabalhar com onMounted não é recomendável
     onMounted(async () => {
-      await fetchCommission();
-      pri.value = parseInt(getCommission.value[0].fixed_percent);
-      sec.value = parseInt(getCommission.value[1].fixed_percent);
-      await fetchSplitClusters();
-      clusters.value = getCluster.value;
-      await fetchFaqQuestions();
+      fetchSplitClustersRules({ keys: ["partner_cluster_rules"] });
+      fetchCommission().then(() => {
+        pri.value = parseInt(getCommission.value[0].fixed_percent);
+        sec.value = parseInt(getCommission.value[1].fixed_percent);
+      });
+      fetchSplitClusters().then(() => {
+        clusters.value = getCluster.value;
+      });
+      fetchFaqQuestions();
       await fetchPartner();
       partner.value = getPartner.value;
-      await fetchSplitExceptions();
-      splitException.value = getSplitExceptions.value;
-      await getCurrentCluster(partner.value.cluster_id);
+      getCurrentCluster(partner.value.cluster_id);
+      fetchSplitExceptions().then(() => {
+        splitException.value = getSplitExceptions.value;
+      });
     });
 
     return {
@@ -197,6 +229,7 @@ export default {
       getCommission,
       splitException,
       getFaqQuestions,
+      getSplitClustersRules,
       getCurrentCluster,
     };
   },

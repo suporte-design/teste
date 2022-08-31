@@ -3,7 +3,8 @@ export default {
     my_account: "Meus dados",
     id: "ID: {id}",
     how_to_earn: "Como ganhar mais créditos",
-    exit: "sair",
+    my_points: "Meus Créditos: <strong>{value}</strong>",
+    exit: "Sair",
   },
 
   title: "Dashboard",

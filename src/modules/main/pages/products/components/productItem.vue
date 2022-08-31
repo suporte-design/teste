@@ -27,19 +27,23 @@
           {{ product.name }}
         </p>
       </div>
-      <p class="p-price q-mt-lg column">
+      <div class="text-center p-price q-mb-md q-mt-lg column">
         <span
           class="color-purple"
-          v-if="
-            product.price != product.promotion_price &&
-            product.promotion_price != null
-          "
-          >{{ toMoneyLabel(product.promotion_price) }}</span
+          v-if="product.price > product.promotion_price"
         >
+          <span class="prod-line">
+            {{ toMoneyLabel(product.price) }}
+          </span>
+          <br />
+          <span class="prod-promotional">
+            {{ toMoneyLabel(product.promotion_price) }}
+          </span>
+        </span>
         <span class="color-purple" v-else>{{
           toMoneyLabel(product.price)
         }}</span>
-      </p>
+      </div>
       <q-separator />
       <bar-share
         :title="product.name"
@@ -50,11 +54,12 @@
   </div>
 </template>
 <script>
-import { ref } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyInfo } from "@/shared/helpers/notify";
 import BarShare from "@/modules/main/components/barShare";
+import { ref } from "vue";
+
 const UseAssents = createNamespacedHelpers("assents");
 const { useActions } = createNamespacedHelpers("products");
 
@@ -179,13 +184,14 @@ export default {
       flex: 1;
       padding: 5px;
     }
-
     .p-price {
-      font-size: 20px;
-      span {
-        text-align: center;
-        font-weight: 500;
-      }
+      font-size: 13pt;
+    }
+    .prod-promotional {
+      color: red;
+    }
+    .prod-line {
+      text-decoration: line-through;
     }
   }
 }
@@ -193,25 +199,11 @@ export default {
   .store-p-ct {
     .card-product {
       box-shadow: 0px 0px 6px -4px;
-      &:hover {
-        .p-description {
-        }
-      }
-      .favorite {
-      }
-      .card-picture {
-        img {
-        }
-        span {
-        }
-      }
       .p-description {
         font-size: 12px;
       }
       .p-price {
-        font-size: 14px;
-        span {
-        }
+        font-size: 14pt;
       }
     }
   }

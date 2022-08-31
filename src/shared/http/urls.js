@@ -1,47 +1,51 @@
 /**
  * check if is local mode
  */
-import Cookies from "js-cookie";
+import Cookies from 'js-cookie';
 
-let hasLcmSet = new URL(location.href).searchParams.get("lcm");
+let hasLcmSet = (new URL(location.href)).searchParams.get('lcm');
 
-if (hasLcmSet) {
-  Cookies.remove("set");
-  Cookies.set("lcm", hasLcmSet, { expires: 99999 });
+if(hasLcmSet){
+    Cookies.remove('set')
+    Cookies.set('lcm', hasLcmSet, { expires: 99999 })
 }
+
 
 //const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
 
-const mode = "production";
+const mode = "development";
 const urls = {
-  mode,
-  development: {
-    host: "https://homapi.flip.net.br",
-    baseURL: "https://homapi.flip.net.br/flip-child",
-    baseUrlAdmin: "https://homapi.flip.net.br/flip-child",
-    baseUrlReward: "https://homapi.flip.net.br/flip-reward",
-    baseUrlOMS: "https://homapi.flip.net.br/flip-oms",
-    baseUrlCC: "https://homapi.flip.net.br/flip-cc",
-  },
-  production: {
-    host: "https://api.flip.net.br",
-    baseURL: "https://api.flip.net.br/new-flip",
-    baseUrlAdmin: "https://api.flip.net.br/new-flip",
-    baseUrlReward: "https://api.flip.net.br/flip-rewards",
-    baseUrlOMS: "https://api.flip.net.br/oms",
-    baseUrlCC: "https://api.flip.net.br/cc",
-  },
-  local: {
-    host: "http://localhost:8090/",
-    baseURL: "http://localhost:8090",
-    baseUrlAdmin: "http://localhost:8090",
-    baseUrlOMS: "http://localhost:8091",
-    baseUrlReward: "http://localhost:8068",
-    baseUrlCC: "http://localhost:8110",
-  },
-};
+    mode,
+    development: {
+        host: 'https://homapi.flip.net.br',
+        baseURL: 'https://homapi.flip.net.br/flip-child',
+        baseUrlAdmin: 'https://homapi.flip.net.br/flip-child',
+        baseUrlReward: 'https://homapi.flip.net.br/flip-reward',
+        baseUrlOMS: 'https://homapi.flip.net.br/flip-oms',
+        baseUrlCC: 'https://homapi.flip.net.br/flip-cc',
+        baseUrlLearning: 'https://homapi.flip.net.br/flip-learning',
+    },
+    production: {
+        host: 'https://api.flip.net.br',
+        baseURL: 'https://api.flip.net.br/new-flip',
+        baseUrlAdmin: 'https://api.flip.net.br/new-flip',
+        baseUrlReward: 'https://api.flip.net.br/reward',
+        baseUrlOMS: 'https://api.flip.net.br/oms',
+        baseUrlCC: 'https://api.flip.net.br/cc',
+        baseUrlLearning: 'https://api.flip.net.br/learning',
+    },
+    local: {
+        host: 'http://localhost:8090/',
+        baseURL: 'http://localhost:8090',
+        baseUrlAdmin: 'http://localhost:8090',
+        baseUrlOMS: 'http://localhost:8091',
+        baseUrlReward: 'http://localhost:8068',
+        baseUrlCC: 'http://localhost:8110',
+        baseUrlLearning: 'http://localhost:8111',
+    }
+}
 
 export default {
-  ...urls[mode],
-  urls,
-};
+    ...urls[mode],
+    urls
+}

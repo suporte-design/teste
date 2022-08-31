@@ -104,6 +104,25 @@ const data = {
     icon: "badge",
     maxlength: "18",
   },
+  nome: {
+    name: "nome",
+    label: labels.nome,
+    icon: "contact_phone",
+  },
+  document_cpf_contact: {
+    mask: "###.###.###-##",
+    name: "document_cpf_contact",
+    label: labels.document_cpf_contact,
+    icon: "folder_shared",
+    maxlength: "14",
+  },
+  email_contact: {
+    type: "email",
+    name: "email_contact",
+    label: labels.email_contact,
+    icon: "email",
+    maxlength: "50",
+  },
   email: {
     type: "email",
     name: "email",
@@ -147,7 +166,6 @@ const data = {
     label: labels.pf_pis_pasep,
     icon: "radio_button_checked",
     maxlength: "15",
-    mask: "###.#####.##.#",
   },
   sex: {
     icon: "fas fa-venus-mars",
@@ -406,5 +424,6 @@ export default function(names) {
     }
   });
 
+  return object;
   return object;
 }

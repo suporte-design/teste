@@ -9,7 +9,7 @@
             <q-item-section avatar>
               <q-icon color="indigo-9" name="account_balance" />
             </q-item-section>
-            <q-item-section>Dados bancarios</q-item-section>
+            <q-item-section>Dados Bancários</q-item-section>
             <q-item-section side>
               <q-item-label caption>Contas&Pagamentos</q-item-label>
             </q-item-section>
@@ -19,7 +19,7 @@
             <q-item-section avatar>
               <q-icon color="indigo-9" name="share" />
             </q-item-section>
-            <q-item-section>Redes Socais</q-item-section>
+            <q-item-section>Redes Sociais</q-item-section>
             <q-item-section side>
               <q-item-label caption>Compartilhados</q-item-label>
             </q-item-section>

@@ -1,7 +1,7 @@
 <!--suppress CssUnusedSymbol -->
 <template>
   <div
-      class="q-mt-lg relative-position overflow-hidden wrap bg-white default-rounded default-shadow row"
+    class="q-mt-lg relative-position overflow-hidden wrap bg-white default-rounded default-shadow row"
   >
     <div class="safe-skeleton" v-if="in_request">
       <q-skeleton width="100%" height="100%" />
@@ -9,11 +9,29 @@
     <div class="column items-center margin-0-auto q-pt-lg min-width-x">
       <avatar class="avatar-border q-mb-sm bg-white" size="100px" />
       <upload-photo />
+      <div
+        v-if="
+          Object.keys(me_store_params).length > 0 &&
+            me_store_params.show_button_favorites_in_lp.value
+        "
+      >
+        <router-link :to="{ name: 'store' }" class="favorite_link">
+          <span class="text-blue-8 text-weight-bolder">{{
+            $t("me_store.add_favorites")
+          }}</span>
+        </router-link>
+      </div>
     </div>
+
     <div
-        class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
+      class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
     >
-      <q-toggle class="q-mb-lg" :model-value="toggle" v-model="toggle" @update:model-value="save">
+      <q-toggle
+        class="q-mb-lg"
+        :model-value="toggle"
+        v-model="toggle"
+        @update:model-value="save"
+      >
         <template v-slot:default>
           <q-item-label header class="text-weight-medium">
             {{ $t("me_store.authorize_social_networks") }}
@@ -29,8 +47,8 @@
             <q-icon color="indigo-9" name="share" />
           </q-item-section>
           <q-item-section>{{
-              $t("me_store.change_social_networks")
-            }}</q-item-section>
+            $t("me_store.change_social_networks")
+          }}</q-item-section>
           <q-item-section side>
             <q-item-label caption>{{ $t("me_store.shared") }}</q-item-label>
           </q-item-section>
@@ -38,30 +56,42 @@
         <q-separator :spaced="true" />
       </q-list>
       <q-input
-          debounce="1000"
-          maxlength="30"
-          counter
-          @clear="save"
-          @change="save"
-          v-model="title"
-          :model-value="title"
-          :label="$t('me_store.highlight_text')"
+        v-if="
+          Object.keys(me_store_params).length > 0 &&
+            !me_store_params.is_title_read_only_in_lp.value
+        "
+        debounce="1000"
+        :maxlength="
+          Object.keys(me_store_params).length > 0
+            ? me_store_params.num_limit_characters_title_lp.value
+            : 30
+        "
+        counter
+        @clear="save"
+        @change="save"
+        v-model="title"
+        :model-value="title"
+        :label="$t('me_store.highlight_text')"
       >
         <template v-slot:prepend>
           <q-icon name="drive_file_rename_outline" />
         </template>
       </q-input>
       <q-input
-          debounce="1000"
-          maxlength="60"
-          counter
-          type="textarea"
-          input-class="line-height"
-          @clear="save"
-          @change="save"
-          v-model="description"
-          :model-value="description"
-          :label="$t('me_store.highlight_description')"
+        debounce="1000"
+        :maxlength="
+          Object.keys(me_store_params).length > 0
+            ? me_store_params.num_limit_characters_description.value
+            : 255
+        "
+        counter
+        type="textarea"
+        input-class="line-height"
+        @clear="save"
+        @change="save"
+        v-model="description"
+        :model-value="description"
+        :label="$t('me_store.highlight_description')"
       >
         <template v-slot:prepend>
           <q-icon name="description" />
@@ -71,29 +101,37 @@
   </div>
 </template>
 <script>
-import { ref, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import Avatar from "@/modules/main/components/avatar";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import {notifyInfo} from "@/shared/helpers/notify";
+import { notifyInfo } from "@/shared/helpers/notify";
 const { useGetters, useActions } = createNamespacedHelpers("me_store");
 
 export default {
   components: { UploadPhoto, Avatar },
   setup() {
     const toggle = ref(false),
-        title = ref(null),
-        description = ref(null),
-        { in_request, ecomm } = useGetters({
-          ecomm: "getEcomm",
-          in_request: "isInRequest"
-        }),
-        { storeEcomm } = useActions(["storeEcomm"]);
+      title = ref(null),
+      description = ref(null),
+      { in_request, ecomm, me_store_params } = useGetters({
+        ecomm: "getEcomm",
+        in_request: "isInRequest",
+        me_store_params: "getMeStoreParams",
+      }),
+      { storeEcomm, fetchParametersByKeys } = useActions([
+        "storeEcomm",
+        "fetchParametersByKeys",
+      ]);
 
     function setValues() {
       if (Object.entries(ecomm.value).length === 0) return;
 
-      const { highlight_text, highlight_description, show_networks } = ecomm.value;
+      const {
+        highlight_text,
+        highlight_description,
+        show_networks,
+      } = ecomm.value;
 
       title.value = highlight_text;
       description.value = highlight_description;
@@ -106,28 +144,39 @@ export default {
       }
     });
 
-
     function save() {
       storeEcomm({
         highlight_text: title.value,
         highlight_description: description.value,
-        show_networks: toggle.value
-      }).catch( () => {
-        notifyInfo('notify.unprocessed_error_on_save')
-      })
+        show_networks: toggle.value,
+      }).catch(() => {
+        notifyInfo("notify.unprocessed_error_on_save");
+      });
     }
 
     setValues();
 
+    onMounted(() => {
+      fetchParametersByKeys({
+        keys: [
+          "num_limit_characters_description",
+          "num_limit_characters_title_lp",
+          "is_title_read_only_in_lp",
+          "show_button_favorites_in_lp",
+        ],
+      });
+    });
+
     return {
+      me_store_params,
       title,
       description,
       in_request,
       ecomm,
       toggle,
-      save
+      save,
     };
-  }
+  },
 };
 </script>
 <style scoped>
@@ -138,8 +187,9 @@ export default {
   z-index: 6;
   opacity: 0.9;
 }
-</style>
-<style>
+.favorite_link {
+  text-decoration: none;
+}
 input.line-height {
   line-height: 2 !important;
   resize: none !important;

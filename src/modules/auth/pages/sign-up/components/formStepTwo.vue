@@ -59,7 +59,9 @@
             </template>
           </q-input>
         </Field>
+        <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
+
       <q-btn
         color="grey"
         outline
@@ -94,7 +96,8 @@ export default {
     Form,
   },
   setup(props, root) {
-    const in_request = ref(false);
+    const in_request = ref(false),
+      opt_in = ref(true);
 
     const fieldsDefinitions = [
       "instagram",
@@ -115,16 +118,19 @@ export default {
 
     function onSubmit(values) {
       in_request.value = true;
+      console.log(opt_in.value);
+      values.opt_in = opt_in.value == true ? 1 : 0;
       root.emit("finished", values);
     }
 
     return {
+      opt_in,
       in_request,
       schema,
       initialValues,
       structureForm,
       onSubmit,
-      passwordIconClick: function () {
+      passwordIconClick: function() {
         if (structureForm.password.type === "text") {
           structureForm.password.type = "password";
         } else {

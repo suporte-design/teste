@@ -50,8 +50,8 @@
         :width="200"
         :breakpoint="400"
       >
-        <user-info :mini-state="miniState" />
-        <menu-list :mini-state="miniState" />
+        <user-info :mini-state="miniState" style="z-index: 1;" />
+        <menu-list :mini-state="miniState" style="z-index: 2;" />
       </q-drawer>
       <q-page-container>
         <breadcrumbs v-if="false" />
@@ -73,13 +73,14 @@
         />
         <q-page padding :style-fn="myTweak">
           <router-view></router-view>
-        </q-page> 
+        </q-page>
         <footer-component />
       </q-page-container>
     </q-layout>
     <user-terms-check />
   </div>
 </template>
+
 <script>
 import { ref } from "vue";
 import menuList from "./menu-list";
@@ -107,12 +108,12 @@ export default {
   },
   setup() {
     document.body.classList.add("theme-light-dark");
-    const miniState = ref(true);
-    const drawer = ref(false);
-    const { partner, logo } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-    });
+    const miniState = ref(true),
+      drawer = ref(false),
+      { partner, logo } = partnerNamespace.useGetters({
+        partner: "getPartner",
+        logo: "getPartnerParentLogo",
+      });
     return {
       partner,
       changeTheme: function() {
@@ -140,22 +141,19 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .mini-close-button-custom {
   position: absolute;
   left: -15px;
 }
-
 .mini-close-button {
   top: 100px;
   right: -10px;
 }
-
 .fat {
   height: calc(100% - 150px);
   margin-top: 100px;
 }
-
 .q-drawer .q-ripple {
   display: none;
 }

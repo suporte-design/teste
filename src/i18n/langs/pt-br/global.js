@@ -24,7 +24,7 @@ export default {
   pf_pis_pasep: "PIS/PASEP",
   pis_pasep: "PIS/PASEP",
   chave_pix: "Chave Pix",
-  end_numero: "Numero",
+  end_numero: "Número",
   pf_nascimento: "Data de Nascimento",
   period: "Periodo",
   moneyIcon: "R$",
@@ -46,7 +46,7 @@ export default {
   good_afternoon: "Boa tarde",
   good_morning: "Bom dia",
   early_bird: "Ual, de madrugada",
-  no_show_me_again: "Não me mostre novamente",
+  no_show_me_again: "Não exibir novamente",
   accept: "Aceitar",
   copy_link: "Copiar o link",
   external_link: "Link Externo",
@@ -60,6 +60,7 @@ export default {
   whatsapp: "Whatsapp",
   twitter: "Twitter",
   show_more: "Ver Mais",
+  show_less: 'Ver Menos',
   my_store: "Minha Loja",
   save: "Salvar",
   confirm: "confirmar",
@@ -79,4 +80,6 @@ export default {
   },
   show_extract: "Ver Meu Extrato Completo",
   u_are_here: "(Você está aqui)",
+  opt_in_terms:
+    "Autorizo o envio de mensagens transacionais e novidades para o meu e-mail.",
 };
