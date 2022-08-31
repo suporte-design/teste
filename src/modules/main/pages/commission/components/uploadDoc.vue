@@ -4,12 +4,12 @@
     outline
     color="white"
     class="q-mb-lg bg-red full-width default-rounded"
-    label="Upload Rpa"
+    label="Upload NF"
   />
   <q-dialog v-model="dialog" persistent>
     <q-card style="width: 700px; max-width: 80vw;">
       <q-card-section class="row items-center q-pb-none">
-        <div class="text-h6 text-uppercase text-grey-8">Upload RPA</div>
+        <div class="text-h6 text-uppercase text-grey-8">Upload NF</div>
         <q-space />
         <q-btn icon="close" flat round dense v-close-popup />
       </q-card-section>
@@ -30,6 +30,7 @@
           lazy-rules
         />
         <q-uploader
+                  max-file-size="716800"
           class="width-100"
           @uploading="onUploading = true"
           @finish="onUploadingSuccess()"
