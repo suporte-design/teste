@@ -4,7 +4,7 @@
     outline
     color="white"
     class="q-mb-lg bg-red full-width default-rounded"
-    label="Upload Rpa"
+    label="Upload NF"
   />
   <q-dialog v-model="dialog" persistent>
     <q-card style="width: 700px; max-width: 80vw">
@@ -30,6 +30,7 @@
           lazy-rules
         />
         <q-uploader
+                  max-file-size="716800"
           class="width-100"
           @uploading="onUploading = true"
           @finish="onUploadingSuccess()"
