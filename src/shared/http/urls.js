@@ -31,7 +31,7 @@ const urls = {
     baseUrlReward: "https://api.flip.net.br/reward",
     baseUrlOMS: "https://api.flip.net.br/oms",
     baseUrlCC: "https://api.flip.net.br/cc",
-    baseUrlLearning: "https://api.flip.net.br/learning",
+    baseUrlLearning: "https://api.flip.net.br/flip-learning",
   },
   local: {
     host: "http://localhost:8090/",
