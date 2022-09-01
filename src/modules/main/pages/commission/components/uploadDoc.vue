@@ -30,7 +30,8 @@
           lazy-rules
         />
         <q-uploader
-                  max-file-size="716800"
+          clearable
+          max-file-size="716800"
           class="width-100"
           @uploading="onUploading = true"
           @finish="onUploadingSuccess()"
