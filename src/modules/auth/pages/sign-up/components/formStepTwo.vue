@@ -25,6 +25,7 @@
             :error-message="errorMessage"
             :error="!!errorMessage"
             :options="structure.options"
+            option-label="singular_name"
           >
           </q-select>
           <q-input
