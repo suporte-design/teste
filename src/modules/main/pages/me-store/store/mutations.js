@@ -27,4 +27,12 @@ export default {
   [types.SET_ME_STORE_PARAMS](state, payload) {
     state.me_store_params = payload;
   },
+
+  /**
+   * @param state
+   * @param payload
+   */
+  [types.SET_PARTNER_ASSETS](state, payload) {
+    state.assets = payload;
+  },
 };
