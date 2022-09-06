@@ -33,6 +33,16 @@ export const setMeStoreParams = ({ commit }, payload) => {
 };
 
 /**
+ * set assets action
+ *
+ * @param commit
+ * @param payload
+ */
+export const setPartnerAssets = ({ commit }, payload) => {
+  commit(types.SET_PARTNER_ASSETS, payload);
+};
+
+/**
  * action to fetch question
  *
  * @param dispatch
@@ -96,5 +106,17 @@ export const fetchParametersByKeys = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => reject(error));
+  });
+};
+
+export const fetchPartnerStoreAssets = ({ dispatch }, payload) => {
+  return services.me_store.getAssetsByPartnerStore(payload).then((res) => {
+    dispatch("setPartnerAssets", res);
+  });
+};
+
+export const fetchSelectLibraryImage = ({ dispatch }, payload) => {
+  return services.me_store.uploadEcommPhoto(payload).then(() => {
+    dispatch("fetchPartnerStoreAssets");
   });
 };
