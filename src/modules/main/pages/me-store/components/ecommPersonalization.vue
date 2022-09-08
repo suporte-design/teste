@@ -26,12 +26,7 @@
     <div
       class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
     >
-      <q-toggle
-        class="q-mb-lg"
-        :model-value="toggle"
-        v-model="toggle"
-        @update:model-value="save"
-      >
+      <q-toggle class="q-mb-lg" v-model="toggle" @update:model-value="save">
         <template v-slot:default>
           <q-item-label header class="text-weight-medium">
             {{ $t("me_store.authorize_social_networks") }}
@@ -70,7 +65,6 @@
         @clear="save"
         @change="save"
         v-model="title"
-        :model-value="title"
         :label="$t('me_store.highlight_text')"
       >
         <template v-slot:prepend>
@@ -90,7 +84,6 @@
         @clear="save"
         @change="save"
         v-model="description"
-        :model-value="description"
         :label="$t('me_store.highlight_description')"
       >
         <template v-slot:prepend>
