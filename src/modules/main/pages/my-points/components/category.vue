@@ -23,42 +23,42 @@
     </div>
   </div>
 </template>
+
 <script>
 import PointsCounter from "./pointsCounter";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 const { useActions } = createNamespacedHelpers("my_points");
+
 export default {
+  name: "Category",
+
   components: { PointsCounter },
+
   emits: ["clicked"],
+
   props: {
     category: {
       require: true,
       type: Object,
     },
   },
+
   setup(props, root) {
-    const { fetchPoints } = useActions(["fetchPoints"]);
+    const { fetchPoints } = useActions(["fetchPoints"]),
+      openPointsExtract = () => {
+        fetchPoints({ filter_id: props.category.id });
+        root.emit("clicked");
+      };
 
-    function openPointsExtract() {
-      if (!props.category.total_points) {
-        return;
-      }
-
-      fetchPoints({ filter_id: props.category.id });
-      root.emit("clicked");
-    }
     return {
       openPointsExtract,
     };
   },
 };
 </script>
+
 <style scoped lang="scss">
 .category {
-  &.no-pointer {
-    opacity: 0.7;
-    cursor: not-allowed !important;
-  }
   background: white;
   color: #222;
   font-size: 1em;
