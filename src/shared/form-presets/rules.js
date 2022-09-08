@@ -32,11 +32,11 @@ export default {
     .label(labels.phone),
   document_pj: yup
     .string()
-    .testCNPJ()
+    .cnpj()
     .label(labels.document_pj),
   document_pj_no_required: yup
     .string()
-    .cnpj()
+    .testCNPJ() // Esse método valida o CNPJ, mas não verifica se já existe na plataforma
     .label(labels.document_pj),
   document_pj_pix: yup
     .string()
