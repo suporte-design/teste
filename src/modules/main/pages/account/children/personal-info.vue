@@ -46,6 +46,11 @@
           </q-select>
           <q-input
             v-else
+            :disable="
+              structure.label == 'CNPJ' || structure.label == 'CPF'
+                ? true
+                : false
+            "
             style="width: 100%"
             class="q-mb-sm"
             filled
