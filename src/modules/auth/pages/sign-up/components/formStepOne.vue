@@ -96,40 +96,40 @@ export default {
     },
   },
   setup(props, root) {
-    const formInReset = ref(false);
-    const in_request = ref(false);
-    const personType = ref(props.typePerson[0].toLowerCase());
-    const structureForm = ref(null);
-    const schema = ref(null);
-    const route = useRoute();
+    const formInReset = ref(false),
+      in_request = ref(false),
+      personType = ref(props.typePerson[0].toLowerCase()),
+      structureForm = ref(null),
+      schema = ref(null),
+      route = useRoute();
 
-    function buildFormSetup(type) {
+    const buildFormSetup = (type) => {
       const fieldsDefinitions =
         type === "pf"
           ? ["complete_name", "document_cpf", "email", "phone"]
           : ["fantasy_name", "complete_name", "document_pj", "email", "phone"];
 
       structureForm.value = getStructure(fieldsDefinitions);
-      if (type === "pj") {
+      if (type === "pj")
         structureForm.value.complete_name.label = labels.name_default_contact;
-      } else {
-        structureForm.value.complete_name.label = labels.complete_name;
-      }
+      else structureForm.value.complete_name.label = labels.complete_name;
+
       schema.value = build(getMappedFields(fieldsDefinitions));
+
       nextTick(() => {
         formInReset.value = false;
       });
-    }
+    };
 
     buildFormSetup(personType.value);
 
-    function onChangedTypePerson(newValue) {
+    const onChangedTypePerson = (newValue) => {
       formInReset.value = true;
       root.emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
-    }
+    };
 
-    let initialValues = ref({
+    const initialValues = ref({
       email: route.query.email || "",
       fantasy_name: "",
       document_cpf: "",
@@ -138,32 +138,31 @@ export default {
       phone: "",
     });
 
-    function keepValue(name, event) {
-      const newInitialValues = Object.assign({}, initialValues.value);
-      newInitialValues[name] = event.target.value;
-      initialValues.value = newInitialValues;
-    }
-
-    function onSubmit(values) {
-      in_request.value = true;
-      let data = {
-        ...values,
-        type_person: personType.value,
-        facebook_id: route.query.id || null,
+    const keepValue = (name, event) => {
+        const newInitialValues = Object.assign({}, initialValues.value);
+        newInitialValues[name] = event.target.value;
+        initialValues.value = newInitialValues;
+      },
+      onSubmit = (values) => {
+        in_request.value = true;
+        let data = {
+          ...values,
+          type_person: personType.value,
+          facebook_id: route.query.id || null,
+        };
+        root.emit("finished", data);
       };
-      root.emit("finished", data);
-    }
 
     return {
+      schema,
+      in_request,
       personType,
       formInReset,
-      in_request,
-      schema,
       initialValues,
       structureForm,
       onSubmit,
-      onChangedTypePerson,
       keepValue,
+      onChangedTypePerson,
       canShowLoginRoute(fieldName, msgError) {
         return fieldName === "email" && msgError && msgError.includes("base");
       },
