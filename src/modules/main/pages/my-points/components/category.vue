@@ -13,12 +13,11 @@
       <div class="c-icon">
         <q-icon :name="category.icon" />
       </div>
-      <div class="title self-center">
+      <div class="title self-center" style="text-transform: capitalize;">
         {{ category.description }}
       </div>
       <div class="row self-center justify-between">
         <points-counter class="self-center" :value="category.total_points" />
-        <q-icon class="q-ml-lg self-center" size="2em" name="navigate_next" />
       </div>
     </div>
   </div>
@@ -26,33 +25,17 @@
 
 <script>
 import PointsCounter from "./pointsCounter";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("my_points");
 
 export default {
   name: "Category",
 
   components: { PointsCounter },
 
-  emits: ["clicked"],
-
   props: {
     category: {
       require: true,
       type: Object,
     },
-  },
-
-  setup(props, root) {
-    const { fetchPoints } = useActions(["fetchPoints"]),
-      openPointsExtract = () => {
-        fetchPoints({ filter_id: props.category.id });
-        root.emit("clicked");
-      };
-
-    return {
-      openPointsExtract,
-    };
   },
 };
 </script>
