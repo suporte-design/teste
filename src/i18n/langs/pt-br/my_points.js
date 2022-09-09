@@ -143,6 +143,8 @@ export default {
     fee: "Taxa:",
   },
   filter: "Filtro",
+  no_categories: "Não há categorias para exibir.",
+  credits_by_category: "Créditos ganhos por categoria",
   card_extract: {
     creadit: "Créditos",
     available: "disponíveis",
