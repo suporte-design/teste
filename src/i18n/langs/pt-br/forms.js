@@ -26,7 +26,7 @@ export default {
     oneOf: "O campo {path} precisa ser igual a {ref}",
   },
   labels: {
-    email: "Email(Login na plataforma)",
+    email: "Email",
     store_name: "Nome da loja",
     complete_name: "Nome Completo",
     fantasy_name: "Nome Fantasia",
@@ -51,7 +51,6 @@ export default {
     uf_birth: "UF Nascimento",
     city_birth: "Cidade Nascimento",
     education: "Escolaridade",
-
     zip_code: "Cep",
     number: "Número",
     address: "Endereço",

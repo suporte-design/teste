@@ -338,14 +338,6 @@ export default [
     name: "404",
   },
   {
-    meta: {
-      noAuth: true,
-    },
-    path: "/404",
-    component: () => import("./views/404"),
-    name: "404",
-  },
-  {
     path: "/:catchAll(.*)*",
     component: () => import("./views/404"),
   },

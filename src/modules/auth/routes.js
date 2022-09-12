@@ -49,4 +49,12 @@ export default [
       },
     ],
   },
+  {
+    path: "/:slug/redirect/:routeName",
+    name: "redirect-login",
+    component: () => import("./pages/ConfigRedirectComponent"),
+    meta: {
+      noAuth: true,
+    },
+  },
 ];
