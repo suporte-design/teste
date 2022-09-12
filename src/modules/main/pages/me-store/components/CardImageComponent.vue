@@ -30,7 +30,7 @@
           icon="add"
           :loading="loading"
           v-if="!verifyImage(image.value)"
-          @click="selectImage(image.value)"
+          @click="selectImage({ url: image.value, id: image.id })"
         />
         <q-btn
           round
@@ -48,12 +48,12 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 const { useActions } = createNamespacedHelpers("me_store");
+import { baseURL } from "@/shared/http/api";
+import { useI18n } from "vue-i18n";
 import { Notify } from "quasar";
 import moment from "moment";
-import { ref } from "vue";
-import { useI18n } from "vue-i18n";
-import { baseURL } from "@/shared/http/api";
 import axios from "axios";
+import { ref } from "vue";
 
 export default {
   name: "CardImageComponent",
@@ -92,13 +92,13 @@ export default {
 
     const verifyImage = (image) => all_images.value.includes(image);
 
-    const selectImage = (imageUrl) => {
+    const selectImage = (image) => {
         loading.value = !loading.value;
         if (props.selectedTotal >= 5) {
           notify(t("library_assets.me_store.total_exceeded"), "red-4");
           return;
         }
-        fetchSelectLibraryImage({ photo: imageUrl })
+        fetchSelectLibraryImage({ photo: image.url, asset_id: image.id })
           .then(() => {
             setTimeout(() => {
               fetchEcomm().then((resources) => {
