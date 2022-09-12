@@ -30,7 +30,7 @@
           icon="add"
           :loading="loading"
           v-if="!verifyImage(image.value)"
-          @click="selectImage({ url: image.value, id: image.id })"
+          @click="selectImage(image)"
         />
         <q-btn
           round
@@ -98,7 +98,7 @@ export default {
           notify(t("library_assets.me_store.total_exceeded"), "red-4");
           return;
         }
-        fetchSelectLibraryImage({ photo: image.url, asset_id: image.id })
+        fetchSelectLibraryImage({ photo: image.value, asset_id: image.id })
           .then(() => {
             setTimeout(() => {
               fetchEcomm().then((resources) => {
