@@ -52,7 +52,6 @@ export default {
     font-weight: 500;
     color: #222;
   }
-
   .c-icon {
     background: #222;
     color: white;
@@ -65,7 +64,6 @@ export default {
     align-items: center;
   }
 }
-
 .desktop {
   .category {
     .row {
