@@ -69,11 +69,14 @@
     </div>
   </div>
 </template>
+
 <script>
-import moment from "moment";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import moment from "moment";
 
 export default {
+  name: "MovementItem",
+
   props: {
     orderId: {
       type: String,
@@ -99,6 +102,7 @@ export default {
       default: false,
     },
   },
+
   setup(props) {
     return {
       toMoneyLabel: toMoneyLabel,
@@ -109,33 +113,29 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .desktop .order-details-item {
   min-width: 130px;
 }
-
 .commission {
   font-size: 1.1em;
 }
-
 .mobile .commission-item-info > div {
   width: 100%;
 }
-
 .mobile .mobile-inline {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   margin-bottom: 10px;
 }
-
 .mobile .mobile-medium {
   font-weight: 500;
 }
 .mobile .size-small-mobile {
   font-size: 0.8em;
 }
-
 .bg-off {
   background-color: #ffffff9c !important;
 }

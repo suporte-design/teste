@@ -70,27 +70,31 @@
     </div>
   </div>
 </template>
+
 <script>
-import DashTitle from "@/modules/main/pages/home/components/dashTitle";
+import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
 import WidgetsContainer from "@/modules/main/pages/home/components/widgetsContainer";
+import DashTitle from "@/modules/main/pages/home/components/dashTitle";
+import DateRangePicker from "@/modules/main/components/dateRangePicker";
+import Products from "@/modules/main/pages/home/components/products";
+import ShareNow from "@/modules/main/pages/home/components/shareNow";
 import MyStore from "@/modules/main/pages/home/components/myStore";
 import Voucher from "@/modules/main/pages/home/components/voucher";
-import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Invite from "@/modules/main/pages/home/components/invite";
-import Products from "@/modules/main/pages/home/components/products";
-import Graph from "@/modules/main/pages/home/components/graph";
-import ShareNow from "@/modules/main/pages/home/components/shareNow";
 import ShowUp from "@/modules/main/pages/home/components/showUp";
-import DateRangePicker from "@/modules/main/components/dateRangePicker";
+import LastPointsReleased from "./components/lastPointsReleased";
+import Graph from "@/modules/main/pages/home/components/graph";
 import ChecklistBanner from "../../components/checklistBanner";
 import Checklists from "../../components/checklists";
-import LastPointsReleased from "./components/lastPointsReleased";
-import { ref } from "vue";
 import moment from "moment";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
+
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
 export default {
+  name: "Home",
+
   components: {
     LastPointsReleased,
     Checklists,
@@ -107,6 +111,7 @@ export default {
     DashTitle,
     visitorsBoxComponent,
   },
+
   setup() {
     const initial_date = {
         start: moment().subtract(1, "days"),
@@ -125,10 +130,10 @@ export default {
     fetchRewardLayout().finally(() => {
       initialized.value = true;
     });
-    const { changeDateRange } = useActions(["changeDateRange"]);
-    function picked({ value }) {
-      changeDateRange(value);
-    }
+    const { changeDateRange } = useActions(["changeDateRange"]),
+      picked = ({ value }) => {
+        changeDateRange(value);
+      };
 
     return {
       initialized,
@@ -140,6 +145,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .mobile {
   .dash-grid {

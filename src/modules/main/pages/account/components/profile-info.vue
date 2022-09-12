@@ -109,12 +109,17 @@ cc<template>
 </template>
 
 <script>
-import Avatar from "@/modules/main/components/avatar";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Avatar from "@/modules/main/components/avatar";
+
 const { useGetters } = createNamespacedHelpers("partner");
+
 export default {
+  name: "ProfileInfo",
+
   components: { UploadPhoto, Avatar },
+
   setup() {
     const { slugReadyOnly } = useGetters({
       slugReadyOnly: "getSlugIsReadyOnly",

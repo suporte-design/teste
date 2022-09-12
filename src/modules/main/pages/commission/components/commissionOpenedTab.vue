@@ -56,16 +56,18 @@
     </div>
   </div>
 </template>
+
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import PaidTotalItem from "./paidTotalItem";
-import { ref } from "vue";
-import PageSubtitle from "@/modules/main/components/page-subtitle";
-import movementItem from "./movementItem";
-import Pagination from "@/modules/main/components/pagination";
 import SummaryOpenedInfo from "@/modules/main/pages/commission/components/SummaryOpenedInfo";
 import SummarySkeleton from "@/modules/main/pages/commission/components/SummarySkeleton";
 import MovementItemEmpty from "@/modules/main/pages/commission/components/movementItemEmpty";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import PageSubtitle from "@/modules/main/components/page-subtitle";
+import Pagination from "@/modules/main/components/pagination";
+import PaidTotalItem from "./paidTotalItem";
+import movementItem from "./movementItem";
+import { ref } from "vue";
+
 const { useActions, useGetters } = createNamespacedHelpers("commission");
 
 export default {
@@ -79,18 +81,17 @@ export default {
     movementItem,
   },
   setup() {
-    const { fetchOpenedAction } = useActions(["fetchOpenedAction"]);
-
-    const { in_request, summary, movements, pagination } = useGetters({
-      in_request: "getOpenedInRequest",
-      summary: "getOpenedSummary",
-      movements: "getOpenedMovements",
-      pagination: "getOpenedPaginationResource",
-    });
+    const showBarInfo = ref(null),
+      { fetchOpenedAction } = useActions(["fetchOpenedAction"]),
+      { in_request, summary, movements, pagination } = useGetters({
+        in_request: "getOpenedInRequest",
+        summary: "getOpenedSummary",
+        movements: "getOpenedMovements",
+        pagination: "getOpenedPaginationResource",
+      });
 
     fetchOpenedAction();
 
-    const showBarInfo = ref(null);
     return {
       showBarInfo,
       in_request,

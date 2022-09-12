@@ -86,9 +86,8 @@
     </Form>
   </q-intersection>
 </template>
+
 <script>
-import { ref } from "vue";
-import { Field, Form } from "vee-validate";
 import {
   labels,
   getStructure,
@@ -100,13 +99,18 @@ import {
 import PageTitle from "@/modules/main/components/page-title";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { Field, Form } from "vee-validate";
+import { ref } from "vue";
 
 export default {
+  name: "PersonalInfo",
+
   components: {
     PageTitle,
     Field,
     Form,
   },
+
   setup() {
     const in_request = ref(false);
 
@@ -145,9 +149,8 @@ export default {
       ...(isJuridic ? juridic_type : physic_type),
     };
 
-    const structureForm = getStructure(Object.keys(fieldsDefinitions));
-
-    const schema = build(getMappedFields(Object.keys(fieldsDefinitions)));
+    const structureForm = getStructure(Object.keys(fieldsDefinitions)),
+      schema = build(getMappedFields(Object.keys(fieldsDefinitions)));
 
     let initialValues = buildInitialValues(
       fieldsDefinitions,
@@ -156,14 +159,13 @@ export default {
     );
 
     const { updateUserPartnerAction } = useActions({
-      updateUserPartnerAction: "account/updateUserPartnerAction",
-    });
+        updateUserPartnerAction: "account/updateUserPartnerAction",
+      }),
+      { fetchUserAction } = useActions({
+        fetchUserAction: "auth/fetchUserAction",
+      });
 
-    const { fetchUserAction } = useActions({
-      fetchUserAction: "auth/fetchUserAction",
-    });
-
-    function onSubmit(values) {
+    const onSubmit = (values) => {
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
@@ -196,7 +198,7 @@ export default {
       } else {
         notifySuccess("actions.data_changed_success");
       }
-    }
+    };
 
     return {
       in_request,

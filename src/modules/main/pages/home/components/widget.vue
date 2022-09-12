@@ -107,16 +107,20 @@
     </div>
   </div>
 </template>
+
 <script>
-import Vue3autocounter from "vue3-autocounter";
 import RickshawChart from "@/modules/main/pages/home/components/rickshawChart";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import Vue3autocounter from "vue3-autocounter";
 
 export default {
+  name: "Widget",
+
   components: {
     RickshawChart,
     "vue3-autocounter": Vue3autocounter,
   },
+
   props: {
     skeleton: {
       type: Boolean,
@@ -178,7 +182,6 @@ export default {
       toMoneyLabel,
       toPercent(v) {
         let value = parseFloat(parseFloat(v).toFixed(2));
-
         if (value > 100) {
           return `+100`;
         } else if (value < -100) {
@@ -196,6 +199,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .dash-widget {
   padding: 10px;

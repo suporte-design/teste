@@ -18,6 +18,8 @@ import moment from "moment";
 import { ref } from "vue";
 
 export default {
+  name: "DashTitle",
+
   setup() {
     const nowDate = ref(null),
       greeting_time = ref(null),
@@ -45,6 +47,7 @@ export default {
         }
       };
     setValue();
+
     return {
       nowDate,
       first_name,

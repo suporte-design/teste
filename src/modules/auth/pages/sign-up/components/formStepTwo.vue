@@ -119,7 +119,6 @@ export default {
 
     function onSubmit(values) {
       in_request.value = true;
-      console.log(opt_in.value);
       values.opt_in = opt_in.value == true ? 1 : 0;
       root.emit("finished", values);
     }

@@ -1,13 +1,24 @@
 <template>
-  <div v-if="in_request" class="my-store-skeleton full-width full-height bg-grey-3 relative-position row items-center"
-       :class="{'no-wrap justify-around ': !$q.platform.is.mobile, 'justify-center ': $q.platform.is.mobile}">
-    <q-skeleton  class="absolute-top" width="100%" height="100%" animation="blink" />
+  <div
+    v-if="in_request"
+    class="my-store-skeleton full-width full-height bg-grey-3 relative-position row items-center"
+    :class="{
+      'no-wrap justify-around ': !$q.platform.is.mobile,
+      'justify-center ': $q.platform.is.mobile,
+    }"
+  >
+    <q-skeleton
+      class="absolute-top"
+      width="100%"
+      height="100%"
+      animation="blink"
+    />
     <div class="q-ma-lg">
-      <q-skeleton  class="q-ma-lg" type="QAvatar" size="10em" />
+      <q-skeleton class="q-ma-lg" type="QAvatar" size="10em" />
       <q-skeleton type="text" width="100%" />
       <q-skeleton type="text" width="50%" />
     </div>
-    <div class="full-width row justify-center" >
+    <div class="full-width row justify-center">
       <q-skeleton width="100px" height="150px" />
       <q-skeleton class="q-ma-lg" width="100px" height="150px" />
       <q-skeleton width="100px" height="150px" />
@@ -22,37 +33,40 @@
     <q-img v-else :src="storeNotFoundMobile"></q-img>
   </div>
 </template>
+
 <script>
-import {createNamespacedHelpers} from "vuex-composition-helpers";
-import {ref} from "vue";
-const { useGetters, useActions } = createNamespacedHelpers('home')
-const UseAssents = createNamespacedHelpers('assents')
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
+
+const { useGetters, useActions } = createNamespacedHelpers("home");
+const UseAssents = createNamespacedHelpers("assents");
+
 export default {
-  setup(){
-
+  setup() {
     const in_request = ref(true),
-        {fetchEcomm} = useActions(['fetchEcomm']),
-        { ecomm } = useGetters({ ecomm: 'getEcomm' }),
-        { storeNotFound, storeNotFoundMobile } = UseAssents.useGetters([
-            'storeNotFound',
-            'storeNotFoundMobile'
-        ])
+      { fetchEcomm } = useActions(["fetchEcomm"]),
+      { ecomm } = useGetters({ ecomm: "getEcomm" }),
+      { storeNotFound, storeNotFoundMobile } = UseAssents.useGetters([
+        "storeNotFound",
+        "storeNotFoundMobile",
+      ]);
 
-    fetchEcomm().finally( () => in_request.value = false )
+    fetchEcomm().finally(() => (in_request.value = false));
 
-    return{
+    return {
       ecomm,
       in_request,
       storeNotFound,
-      storeNotFoundMobile
-    }
-  }
-}
+      storeNotFoundMobile,
+    };
+  },
+};
 </script>
+
 <style lang="scss">
 .mobile {
-  .my-store-skeleton{
-    zoom: .8;
+  .my-store-skeleton {
+    zoom: 0.8;
   }
 }
 </style>
