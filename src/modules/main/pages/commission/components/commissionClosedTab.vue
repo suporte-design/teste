@@ -60,17 +60,20 @@
 </template>
 
 <script>
+import SummaryClosedInfo from "@/modules/main/pages/commission/components/SummaryClosedInfo";
+import MovementItemEmpty from "@/modules/main/pages/commission/components/movementItemEmpty";
+import SummarySkeleton from "@/modules/main/pages/commission/components/SummarySkeleton";
+import PageSubtitle from "@/modules/main/components/page-subtitle";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PaidTotalItem from "./paidTotalItem";
-import { ref } from "vue";
-import PageSubtitle from "@/modules/main/components/page-subtitle";
 import movementItem from "./movementItem";
-import SummaryClosedInfo from "@/modules/main/pages/commission/components/SummaryClosedInfo";
-import SummarySkeleton from "@/modules/main/pages/commission/components/SummarySkeleton";
-import MovementItemEmpty from "@/modules/main/pages/commission/components/movementItemEmpty";
+import { ref } from "vue";
+
 const { useActions, useGetters } = createNamespacedHelpers("commission");
 
 export default {
+  name: "CommissionClosedTab",
+
   components: {
     MovementItemEmpty,
     SummarySkeleton,
@@ -79,20 +82,20 @@ export default {
     PaidTotalItem,
     movementItem,
   },
-  setup() {
-    const { fetchClosedAction } = useActions(["fetchClosedAction"]);
 
+  setup() {
     const { in_request, summary, movements, params, closure } = useGetters({
-      in_request: "getClosedInRequest",
-      summary: "getClosedSummary",
-      params: "getClosedParams",
-      closure: "getClosedClosure",
-      movements: "getClosedMovements",
-    });
+        in_request: "getClosedInRequest",
+        summary: "getClosedSummary",
+        params: "getClosedParams",
+        closure: "getClosedClosure",
+        movements: "getClosedMovements",
+      }),
+      { fetchClosedAction } = useActions(["fetchClosedAction"]),
+      showBarInfo = ref(null);
 
     fetchClosedAction();
 
-    const showBarInfo = ref(null);
     return {
       showBarInfo,
       in_request,

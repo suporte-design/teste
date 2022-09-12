@@ -70,10 +70,11 @@
 </template>
 
 <script>
-import CardImageComponent from "./CardImageComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("me_store");
+import CardImageComponent from "./CardImageComponent.vue";
 import { ref, watch } from "vue";
+
+const { useActions } = createNamespacedHelpers("me_store");
 
 export default {
   name: "ChooseImageComponent",

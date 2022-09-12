@@ -23,8 +23,11 @@
     </span>
   </div>
 </template>
+
 <script>
 export default {
+  name: "paidTotalItem",
+
   props: {
     icon: {
       type: String,
@@ -43,6 +46,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .money {
   font-size: 1.5em;

@@ -1,9 +1,9 @@
 <template>
   <div class="auth-content">
     <div class="auth window-width row justify-center items-center">
-      <q-card  class="default-rounded q-ma-md">
+      <q-card class="default-rounded q-ma-md">
         <q-card-section class="text-center">
-          <q-img  width="140px" :src="logo"/>
+          <q-img width="140px" :src="logo" />
         </q-card-section>
         <router-view></router-view>
       </q-card>
@@ -11,63 +11,64 @@
   </div>
 </template>
 <script>
-import {useGetters} from "vuex-composition-helpers";
-import { onMounted } from 'vue'
-import {useRoute} from "vue-router";
-import { useQuasar } from 'quasar'
-export default {
-  setup(){
+import { useGetters } from "vuex-composition-helpers";
+import { useRoute } from "vue-router";
+import { useQuasar } from "quasar";
+import { onMounted } from "vue";
 
+export default {
+  name: "Auth",
+
+  setup() {
     const { partner, logo } = useGetters({
-      partner: 'partner/getPartner',
-      logo: 'partner/getPartnerParentLogo',
+      partner: "partner/getPartner",
+      logo: "partner/getPartnerParentLogo",
     });
 
-    const route = useRoute()
-    const $q = useQuasar()
+    const route = useRoute(),
+      $q = useQuasar();
 
-    onMounted(()=>{
-      if(route.query.message){
+    onMounted(() => {
+      if (route.query.message) {
         $q.notify({
           progress: true,
-          position: 'top',
+          position: "top",
           timeout: 10000,
           avatar: partner.logo_foto || partner.logo,
-          type: 'info',
-          message: route.query.message
-        })
+          type: "info",
+          message: route.query.message,
+        });
       }
-    })
+    });
 
     return {
       partner,
       logo,
-    }
-
-  }
+    };
+  },
 };
 </script>
+
 <style lang="scss" scoped>
-.auth{
+.auth {
   width: 100%;
   min-height: 100vh;
   height: 100%;
 }
-
-.desktop{
-  .auth{
+.desktop {
+  .auth {
     background: #f0f0f0;
-    .q-card{
+    .q-card {
       width: 100%;
       max-width: 400px;
       box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
     }
   }
 }
-.mobile{
-  .auth{
+.mobile {
+  .auth {
     background: #f0f0f0;
-    .q-card{
+    .q-card {
       width: 100%;
       box-shadow: none;
       margin: 0;
@@ -79,7 +80,7 @@ export default {
 }
 </style>
 <style>
-html{
+html {
   overflow-x: hidden;
 }
 </style>

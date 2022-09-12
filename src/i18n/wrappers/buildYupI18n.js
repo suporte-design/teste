@@ -5,7 +5,6 @@ function formatValues(values, i18n) {
     .split(",")
     .map((v) => {
       if (v && v.length) {
-        console.log(v);
         let name = "forms.labels." + v.replace(/[^a-zA-Z ]/g, "").trim();
         return i18n.t(name);
       }

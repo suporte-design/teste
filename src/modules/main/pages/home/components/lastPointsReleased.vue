@@ -21,17 +21,18 @@
       </q-table>
     </q-scroll-area>
     <div class="row justify-center full-width">
-      <router-link :to="{ name: 'my-points' }" class="link"
-        >{{$t('global.show_extract')}}</router-link
-      >
+      <router-link :to="{ name: 'my-points' }" class="link">{{
+        $t("global.show_extract")
+      }}</router-link>
     </div>
   </div>
 </template>
 
 <script>
-import PageTitle from "../../../components/page-title";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import PageTitle from "../../../components/page-title";
 import moment from "moment";
+
 const columns = [
   {
     name: "action",
@@ -56,9 +57,14 @@ const columns = [
     sortable: true,
   },
 ];
+
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
+
 export default {
+  name: "LastPointsReleased",
+
   components: { PageTitle },
+
   setup() {
     const { rows, in_request } = useGetters({
         rows: "getPointsTypePoint",
@@ -76,6 +82,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .link {
   text-transform: uppercase;

@@ -115,9 +115,8 @@
     </q-card>
   </q-intersection>
 </template>
+
 <script>
-import { ref } from "vue";
-import { Field, Form } from "vee-validate";
 import {
   labels,
   getStructure,
@@ -126,12 +125,19 @@ import {
 } from "@/shared/form-presets";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
+import { Field, Form } from "vee-validate";
+import { ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("account");
+
 export default {
+  name: "DisableAccount",
+
   components: {
     Field,
     Form,
   },
+
   setup() {
     const in_request = ref(false),
       { disableAccount } = useActions({
@@ -165,6 +171,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .m-negative {
   margin-top: -20px;

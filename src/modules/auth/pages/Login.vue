@@ -64,15 +64,15 @@
 </template>
 
 <script>
+import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { rules, labels } from "@/shared/form-presets";
 import { notifyError } from "@/shared/helpers/notify";
-import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import { useRouter, useRoute } from "vue-router";
 import { Field, Form } from "vee-validate";
-import * as yup from "yup";
 import { ref, onMounted } from "vue";
+import * as yup from "yup";
 
 export default {
   name: "Login",

@@ -19,18 +19,22 @@
 
 <script>
 import EcommPersonalization from "@/modules/main/pages/me-store/components/ecommPersonalization";
-import PageTitle from "@/modules/main/components/page-title";
 import ImagesBoxes from "@/modules/main/pages/me-store/components/imagesBoxes";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions, useGetters } = createNamespacedHelpers("me_store");
+import PageTitle from "@/modules/main/components/page-title";
+
 import { ref } from "vue";
 
-export default {
-  components: { ImagesBoxes, EcommPersonalization, PageTitle },
-  setup() {
-    const toggle = ref(false);
+const { useActions, useGetters } = createNamespacedHelpers("me_store");
 
-    const { fetchEcomm } = useActions(["fetchEcomm"]),
+export default {
+  name: "MeStore",
+
+  components: { ImagesBoxes, EcommPersonalization, PageTitle },
+
+  setup() {
+    const toggle = ref(false),
+      { fetchEcomm } = useActions(["fetchEcomm"]),
       { can_add_photo, description, title } = useGetters({
         can_add_photo: "isCanAddPhoto",
         description: "getHelpDescription",

@@ -87,7 +87,6 @@ export const fetchAllCourses = ({ dispatch }, payload) => {
     services.courses
       .coursesList(payload)
       .then(({ data }) => {
-        console.log(data);
         dispatch("setAllCourses", data);
         resolve();
       })
