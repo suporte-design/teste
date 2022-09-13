@@ -21,6 +21,7 @@ export default {
   minimum_value_no_reached:
     "Seu saldo ainda não atingiu o valor mínimo de {label}, mas não se preocupe, o valor é acomulado para o proximo mês",
   to_receiver: "A receber",
+  protocol: "Protocolo de Solicitação",
   helper:
     "Essa é uma commisão gerada a partir de uma venda feita por você, aqui está o valor da venda, e o saldo a receber dela",
   upload_nf_fail: "Falha ao enviar a nota fiscal",
