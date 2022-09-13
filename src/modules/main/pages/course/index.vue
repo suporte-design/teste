@@ -19,15 +19,19 @@
     <finish-message :course="course" />
   </div>
 </template>
+
 <script>
 import CourseControl from "@/modules/main/pages/course/components/courseControl";
 import CourseContent from "@/modules/main/pages/course/components/courseContent";
-import { useRoute } from "vue-router";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FinishMessage from "@/modules/main/pages/course/components/finishMessage";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useRoute } from "vue-router";
+
 const { useActions, useGetters } = createNamespacedHelpers("course");
+
 export default {
   components: { FinishMessage, CourseContent, CourseControl },
+
   setup() {
     const route = useRoute(),
       { course } = useGetters({
@@ -35,13 +39,13 @@ export default {
       }),
       { fetchCourseItems } = useActions(["fetchCourseItems"]);
 
-    function initCourse() {
+    const initCourse = () => {
       fetchCourseItems({
         enroll_id: route.params.id,
       }).then((data) => {
         course.value = data;
       });
-    }
+    };
 
     initCourse();
 
@@ -51,6 +55,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .content-custom-course {
   margin: -25px -20px;

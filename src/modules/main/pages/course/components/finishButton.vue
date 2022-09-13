@@ -9,12 +9,16 @@
     />
   </div>
 </template>
+
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 
 const { useActions } = createNamespacedHelpers("course");
+
 export default {
+  name: "finishButton",
+
   setup() {
     const { finishClassAction } = useActions(["finishClassAction"]);
 
@@ -32,4 +36,3 @@ export default {
   },
 };
 </script>
-<style lang="scss"></style>

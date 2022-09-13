@@ -28,16 +28,19 @@
 </template>
 
 <script>
-import { parse, useCurrencyInput } from "vue-currency-input";
-import { useField } from "vee-validate";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { parse, useCurrencyInput } from "vue-currency-input";
 import { nextTick, watch, ref } from "vue";
+import { useField } from "vee-validate";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {
+  name: "PriceFilter",
+
   setup() {
-    const options = { currency: "BRL", locale: "br" };
-    const { inputRef } = useCurrencyInput(options);
+    const options = { currency: "BRL", locale: "br" },
+      { inputRef } = useCurrencyInput(options);
 
     const { badges_cleaned, filter } = useGetters({
         badges_cleaned: "getBadgeChanges",
@@ -45,16 +48,12 @@ export default {
       }),
       { setPriceFilerAction } = useActions(["setPriceFilerAction"]);
 
-    const { errorMessage, value } = useField("amount", validateMinValue);
-
-    function setFilterValue(value) {
-      let v = parse(value, options);
-      if (v > 0) {
-        setPriceFilerAction(parse(value, options));
-      } else {
-        setPriceFilerAction(null);
-      }
-    }
+    const { errorMessage, value } = useField("amount", validateMinValue),
+      setFilterValue = (value) => {
+        let v = parse(value, options);
+        if (v > 0) setPriceFilerAction(parse(value, options));
+        else setPriceFilerAction(null);
+      };
 
     watch(badges_cleaned, () => {
       nextTick(() => {
@@ -67,35 +66,27 @@ export default {
       });
     });
 
-    const validateMinValue = (value) => {
-      if (parse(value, options) < 0) {
-        return "Não pode ser menor que zero";
-      } else {
-        return true;
-      }
-    };
+    const validateMinValue = (value) =>
+        parse(value, options) < 0 ? "Não pode ser menor que zero" : true,
+      onShapeChange = (v) => {
+        value.value = null;
+        if (v) setPriceFilerAction(0);
+        else setPriceFilerAction(null);
+      },
+      shape = ref(false);
 
-    function onShapeChange(v) {
-      value.value = null;
-      if (v) {
-        setPriceFilerAction(0);
-      } else {
-        setPriceFilerAction(null);
-      }
-    }
-
-    const shape = ref(false);
     return {
+      value,
+      shape,
       inputRef,
       errorMessage,
-      value,
       setFilterValue,
-      shape,
       onShapeChange,
     };
   },
 };
 </script>
+
 <style lang="scss">
 .mobile {
   .input-price {

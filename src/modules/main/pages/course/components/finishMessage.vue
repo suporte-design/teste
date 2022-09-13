@@ -30,17 +30,23 @@
     </q-card>
   </q-dialog>
 </template>
+
 <script>
-import { nextTick, ref, watch } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { nextTick, ref, watch } from "vue";
+
 const { useGetters } = createNamespacedHelpers("course");
+
 export default {
+  name: "finishMessage",
+
   props: {
     course: {
       type: Object,
       require: true,
     },
   },
+
   setup() {
     const showMessage = ref(false),
       { finished } = useGetters({
@@ -49,9 +55,7 @@ export default {
 
     watch(finished, () => {
       nextTick(() => {
-        if (finished.value) {
-          showMessage.value = true;
-        }
+        if (finished.value) showMessage.value = true;
       });
     });
 

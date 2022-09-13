@@ -53,17 +53,19 @@
     </q-tab-panels>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
-import FilterCategory from "@/modules/main/pages/courses/components/FilterCategory";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Badges from "@/modules/main/pages/courses/components/badges";
-import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
-import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
 import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
 import CoursesInProgress from "@/modules/main/pages/courses/components/CoursesInProgress";
 import CoursesFinished from "@/modules/main/pages/courses/components/CoursesFinished";
+import FilterCategory from "@/modules/main/pages/courses/components/FilterCategory";
+import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
+import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
+import Badges from "@/modules/main/pages/courses/components/badges";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
+import { ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("courses");
 
 export default {
@@ -76,23 +78,22 @@ export default {
     Badges,
     FilterCategory,
   },
+
   setup() {
-    const { fetchCategoriesAction, resetAllFilterAction } = useActions([
-      "fetchCategoriesAction",
-      "resetAllFilterAction",
-    ]);
+    const route = useRoute(),
+      { fetchCategoriesAction, resetAllFilterAction } = useActions([
+        "fetchCategoriesAction",
+        "resetAllFilterAction",
+      ]);
 
     fetchCategoriesAction();
 
-    const route = useRoute();
-
     const tab = ref(route.query.tab || "notEnrolled"),
-      expandFilters = ref(false);
-
-    function onTabChange(tab) {
-      expandFilters.value = false;
-      resetAllFilterAction(tab);
-    }
+      expandFilters = ref(false),
+      onTabChange = (tab) => {
+        expandFilters.value = false;
+        resetAllFilterAction(tab);
+      };
 
     return {
       tab,
@@ -102,6 +103,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .mobile {
   .content-courses {

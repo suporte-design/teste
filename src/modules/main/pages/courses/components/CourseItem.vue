@@ -1,6 +1,6 @@
 <template>
   <div
-    class="course default-shadow default-card-border bg-white q-pa-lg default-rounded"
+    class="course default-shadow default-card-border bg-white q-pa-lg default-rounded "
   >
     <div class="title">{{ course.name }}</div>
     <div class="win-points q-mb-sm" v-if="course.points_if_complete">
@@ -37,10 +37,12 @@
     />
   </div>
 </template>
+
 <script>
-import { ref, computed } from "vue";
-import { isJson } from "@/shared/helpers/stringManipulations";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { isJson } from "@/shared/helpers/stringManipulations";
+import { ref, computed } from "vue";
+
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {
@@ -52,18 +54,14 @@ export default {
   },
   setup(props) {
     const pointToEnroll = ref(parseFloat(props.course.points_to_enroll)),
-      imageFetchFailed = ref(false);
-
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+      imageFetchFailed = ref(false),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const imageThumb = computed(() => {
-      if (imageFetchFailed.value) {
-        return ImgNotFound;
-      } else if (isJson(props.course.images_videos)) {
+      if (imageFetchFailed.value) return ImgNotFound;
+      else if (isJson(props.course.images_videos))
         return JSON.parse(props.course.images_videos).capa_medium;
-      } else {
-        return props.course.images_videos;
-      }
+      else return props.course.images_videos;
     });
 
     return {
@@ -74,6 +72,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .course {
   width: 100%;

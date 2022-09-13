@@ -31,26 +31,25 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {
+  name: "CourseFinishedItem",
+
   props: {
     course: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
     const pointToEnroll = ref(parseFloat(props.course.points_to_enroll)),
-      imageFetchFailed = ref(false);
-
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+      imageFetchFailed = ref(false),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const imageThumb = computed(() => {
-      if (imageFetchFailed.value) {
-        return ImgNotFound;
-      } else if (isJson(props.course.images_videos)) {
+      if (imageFetchFailed.value) return ImgNotFound;
+      else if (isJson(props.course.images_videos))
         return JSON.parse(props.course.images_videos).capa_medium;
-      } else {
-        return props.course.images_videos;
-      }
+      else return props.course.images_videos;
     });
 
     return {

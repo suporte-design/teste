@@ -38,13 +38,17 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref, computed } from "vue";
-import { isJson } from "@/shared/helpers/stringManipulations";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { isJson } from "@/shared/helpers/stringManipulations";
+import { ref, computed } from "vue";
+
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {
+  name: "CourseCertificate",
+
   props: {
     course: {
       type: Object,
@@ -55,11 +59,11 @@ export default {
       required: true,
     },
   },
+
   setup(props) {
     const pointToEnroll = ref(parseInt(props.course.points_to_enroll)),
-      imageFetchFailed = ref(false);
-
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+      imageFetchFailed = ref(false),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const imageThumb = computed(() => {
       if (imageFetchFailed.value) {
@@ -71,29 +75,25 @@ export default {
       }
     });
 
-    function downloadURI(dataUrl, filename) {
-      // Construct the 'a' element
-      var link = document.createElement("a");
-      link.download = filename;
-      link.target = "_blank";
+    const downloadURI = (dataUrl, filename) => {
+        var link = document.createElement("a");
+        link.download = filename;
+        link.target = "_blank";
 
-      // Construct the URI
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
 
-      // Cleanup the DOM
-      document.body.removeChild(link);
-    }
-
-    function download() {
-      downloadURI(
-        props.pdf,
-        "certificado_" +
-          props.course.nome.toLowerCase().replaceAll(" ", "_") +
-          ".pdf"
-      );
-    }
+        document.body.removeChild(link);
+      },
+      download = () => {
+        downloadURI(
+          props.pdf,
+          "certificado_" +
+            props.course.nome.toLowerCase().replaceAll(" ", "_") +
+            ".pdf"
+        );
+      };
 
     return {
       pointToEnroll,
@@ -104,6 +104,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .course-certificate {
   width: 100%;
