@@ -4,7 +4,7 @@
       class="q-ma-sm default-rounded text-weight-regular"
       unelevated
       color="dark"
-      label="Proxima Aula"
+      :label="$t('course.class.next')"
       @click="onButtonClick"
     />
   </div>

@@ -40,6 +40,7 @@
     </div>
   </div>
 </template>
+
 <script>
 import CourseItem from "@/modules/main/pages/course/components/CourseItem";
 import { createNamespacedHelpers } from "vuex-composition-helpers";

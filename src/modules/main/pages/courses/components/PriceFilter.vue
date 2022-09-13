@@ -18,11 +18,11 @@
     <q-checkbox
       @update:model-value="onShapeChange"
       class="q-mb-lg q-ml-lg"
-      left-label
+      right-label
       v-model="shape"
       color="black"
       dense
-      label="Apenas cursos gratuitos"
+      :label="$t('course.only_free_courses')"
     />
   </div>
 </template>

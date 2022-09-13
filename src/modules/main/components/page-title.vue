@@ -9,7 +9,7 @@
   >
     <span class="row justify-between">
       <span class="title-content row items-center">
-        <span>
+        <span class="text-uppercase">
           {{ $t(title) }}
         </span>
         <span class="q-ml-lg">

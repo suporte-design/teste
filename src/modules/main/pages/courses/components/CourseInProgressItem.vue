@@ -22,13 +22,15 @@
       :value="course.progress"
       color="primary"
     />
-    <div class="code">COD: {{ course.slug }}</div>
+    <div class="code">
+      {{ $t("course.cod", { value: course.slug }) }}
+    </div>
     <q-btn
       class="q-ma-sm default-rounded text-weight-regular full-width"
       unelevated
       color="dark"
       :to="{ name: 'course', params: { id: course.enroll_id } }"
-      label="Continuar"
+      :label="$t('course.continue')"
     />
   </div>
 </template>

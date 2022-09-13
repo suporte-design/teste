@@ -1,5 +1,5 @@
 export default {
-  title: "Extrato de créditos",
+  title: "Extrato de Créditos",
   rescueCredits: "Créditos Resgatados",
   title_how_get: "Como ganhar créditos",
   how_get: {

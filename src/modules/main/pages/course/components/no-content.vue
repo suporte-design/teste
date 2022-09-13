@@ -19,7 +19,7 @@
                 'text-h5': $q.platform.is.mobile,
               }"
             >
-              Nenhuma aula selecionada
+              {{ $t("course.no_class_selected") }}
             </div>
           </div>
         </template>
