@@ -112,7 +112,7 @@ export default {
       })
         .then(() => {
           if (hasLoginRoute.value) {
-            router.push({ name: hasLoginRoute.value });
+            router.push({ path: hasLoginRoute.value });
             deleteLoginRoute();
           } else router.push({ name: "dashboard" });
         })
