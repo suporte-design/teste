@@ -15,11 +15,14 @@
 </template>
 
 <script>
-import { ref, watch, nextTick } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref, watch, nextTick } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {
+  name: "FilterCategory",
+
   setup() {
     const { options, filter, badges_cleaned } = useGetters({
         options: "getCategories",
@@ -29,6 +32,12 @@ export default {
       { setFilterCategoriesAction } = useActions(["setFilterCategoriesAction"]),
       model = ref(null);
 
+    const setFilterValue = (categories) => {
+      setFilterCategoriesAction(
+        categories.length ? categories.map((category) => category.id) : null
+      );
+    };
+
     watch(badges_cleaned, () => {
       nextTick(() => {
         if (filter.value.categories && model.value) {
@@ -37,17 +46,9 @@ export default {
               model.value.splice(index, 1);
             }
           });
-        } else {
-          model.value = null;
-        }
+        } else model.value = null;
       });
     });
-
-    function setFilterValue(categories) {
-      setFilterCategoriesAction(
-        categories.length ? categories.map((category) => category.id) : null
-      );
-    }
 
     return {
       model,
@@ -57,7 +58,8 @@ export default {
   },
 };
 </script>
-<style lang="scss">
+
+<style lang="scss" scoped>
 .mobile {
   .input-category {
     width: 100%;

@@ -23,9 +23,11 @@
     </q-badge>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {

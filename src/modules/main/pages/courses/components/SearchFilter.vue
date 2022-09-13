@@ -7,14 +7,19 @@
     @updated="onUpdatedSearchValue"
   />
 </template>
+
 <script>
 import SearchBar from "@/modules/main/components/search-bar";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { nextTick, ref, watch } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {
+  name: "SearchFilter",
+
   components: { SearchBar },
+
   setup() {
     const clearWatch = ref(0),
       { badges_cleaned, filter } = useGetters({
@@ -23,21 +28,17 @@ export default {
       }),
       { setSearchFilerAction } = useActions(["setSearchFilerAction"]);
 
+    const onUpdatedSearchValue = (value) => {
+      if (value && value.length) setSearchFilerAction(value);
+      else setSearchFilerAction(null);
+    };
+
     watch(badges_cleaned, () => {
       nextTick(() => {
-        if (!filter.value.q) {
-          clearWatch.value++;
-        }
+        if (!filter.value.q) clearWatch.value++;
       });
     });
 
-    function onUpdatedSearchValue(value) {
-      if (value && value.length) {
-        setSearchFilerAction(value);
-      } else {
-        setSearchFilerAction(null);
-      }
-    }
     return {
       clearWatch,
       onUpdatedSearchValue,

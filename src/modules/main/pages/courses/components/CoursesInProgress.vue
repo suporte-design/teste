@@ -19,13 +19,19 @@
     <no-content v-if="courses.length === 0 && !in_request" />
   </div>
 </template>
+
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import CourseInProgressItem from "@/modules/main/pages/courses/components/CourseInProgressItem";
 import NoContent from "@/modules/main/pages/courses/components/no-content";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
+
 export default {
+  name: "CoursesInProgress",
+
   components: { NoContent, CourseInProgressItem },
+
   setup() {
     const { fetchCoursesInProgressAction } = useActions([
         "fetchCoursesInProgressAction",

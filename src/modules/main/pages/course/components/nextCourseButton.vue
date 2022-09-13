@@ -9,12 +9,16 @@
     />
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 
 const { useActions } = createNamespacedHelpers("course");
+
 export default {
+  name: "NextCourseButton",
+
   setup() {
     const { nextCourseAction } = useActions(["nextCourseAction"]);
 

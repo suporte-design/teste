@@ -23,25 +23,32 @@
     </div>
   </q-scroll-area>
 </template>
+
 <script>
 import CourseControlItem from "@/modules/main/pages/course/components/courseControlItem";
-import { pickBy, orderBy } from "lodash";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { pickBy, orderBy } from "lodash";
+
 const { useActions } = createNamespacedHelpers("course");
+
 export default {
+  name: "CourseControl",
+
   components: { CourseControlItem },
+
   props: {
     sections: {
       type: Array,
       required: true,
     },
   },
+
   setup(props) {
     let itemOpened = null;
 
     const { setOpenedCourse } = useActions(["setOpenedCourse"]);
 
-    function builtSections() {
+    const builtSections = () => {
       let items = orderBy(
         pickBy(
           props.sections,
@@ -73,7 +80,7 @@ export default {
         }
       });
       return items;
-    }
+    };
 
     return {
       builtSections,
@@ -98,6 +105,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .c-sections {
   background: #f7f7f794;

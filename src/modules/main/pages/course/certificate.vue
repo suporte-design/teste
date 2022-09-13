@@ -45,21 +45,26 @@ import CourseItem from "@/modules/main/pages/course/components/CourseItem";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("course");
+
 export default {
+  name: "certificate",
+
   components: { CourseItem },
+
   setup() {
     const route = useRoute(),
       certificate = ref(null),
       { fetchCertificate } = useActions(["fetchCertificate"]);
 
-    function initCourse() {
+    const initCourse = () => {
       fetchCertificate({
         slug: route.params.slug,
       }).then((data) => {
         certificate.value = data;
       });
-    }
+    };
 
     initCourse();
 
@@ -69,6 +74,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .c-course-item {
   .q-img {

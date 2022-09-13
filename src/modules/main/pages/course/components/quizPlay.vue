@@ -124,30 +124,36 @@
     </q-dialog>
   </div>
 </template>
+
 <script>
-import QuestionOption from "@/modules/main/pages/course/components/questionOption";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
-import { filter, find, orderBy, pickBy, get } from "lodash";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import {
   contentHasFinished,
   summaryScore,
 } from "@/modules/main/pages/course/store/helpers";
 import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
+import QuestionOption from "@/modules/main/pages/course/components/questionOption";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { filter, find, orderBy, pickBy, get } from "lodash";
+import { ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("course");
 
 export default {
+  name: "QuizPlay",
+
   components: { NextCourseButton, QuestionOption },
+
   props: {
     contentable: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
-    const questionnaire = ref(null);
-    const data_form = ref([]),
+    const questionnaire = ref(null),
+      data_form = ref([]),
       canFinish = ref(false),
       inRequest = ref(false),
       showMessage = ref(false),
@@ -162,21 +168,20 @@ export default {
       hasFinished.value = true;
     }
 
-    function checkIfCanFinish() {
-      canFinish.value =
-        questionnaire.value.questions.length ===
-        filter(data_form.value, (q) => !!q.answer_id).length;
-    }
-
-    function pushQuestionToForm(question) {
-      let newData = filter(
-        data_form.value,
-        (q) => q.question_id !== question.question_id
-      );
-      newData.push(question);
-      data_form.value = newData;
-      checkIfCanFinish();
-    }
+    const checkIfCanFinish = () => {
+        canFinish.value =
+          questionnaire.value.questions.length ===
+          filter(data_form.value, (q) => !!q.answer_id).length;
+      },
+      pushQuestionToForm = (question) => {
+        let newData = filter(
+          data_form.value,
+          (q) => q.question_id !== question.question_id
+        );
+        newData.push(question);
+        data_form.value = newData;
+        checkIfCanFinish();
+      };
 
     const {
       fetchQuestionnaireItems,
@@ -204,7 +209,7 @@ export default {
       questionnaire.value = data;
     });
 
-    function submitQuestion() {
+    const submitQuestion = () => {
       inRequest.value = true;
       classScoreTestAction(data_form.value)
         .then((score) => {
@@ -218,52 +223,51 @@ export default {
           }
         })
         .finally(() => (inRequest.value = false));
-    }
+    };
 
-    function getClassFromSaveAction(data) {
-      return {
-        finished_at: true,
-        content_id: props.contentable.content.id,
-        student_answers: get(data, "questions", []).map((q) => ({
-          answer: q.answer_id.join("."),
-          correct_answer: q.correct_answer_id.join("."),
-          ...q,
-        })),
+    const getClassFromSaveAction = (data) => {
+        return {
+          finished_at: true,
+          content_id: props.contentable.content.id,
+          student_answers: get(data, "questions", []).map((q) => ({
+            answer: q.answer_id.join("."),
+            correct_answer: q.correct_answer_id.join("."),
+            ...q,
+          })),
+        };
+      },
+      saveQuestion = () => {
+        inRequest.value = true;
+        classScoreSaveAction(data_form.value)
+          .then((data) => {
+            hasFinished.value = true;
+            Promise.all([
+              setSchoolClassToCourseContent(getClassFromSaveAction(data)),
+              setOpenedCourseSchoolClass(getClassFromSaveAction(data)),
+            ]).then(() => {
+              nextCourseAction()
+                .then(() => {
+                  notifySuccess();
+                })
+                .catch(() => {
+                  notifyError();
+                });
+            });
+          })
+          .catch(({ errors }) => {
+            notifyError();
+            if (errors) {
+              Object.values(errors).forEach(notifyError);
+            }
+          })
+          .finally(() => (inRequest.value = false));
       };
-    }
 
-    function saveQuestion() {
-      inRequest.value = true;
-      classScoreSaveAction(data_form.value)
-        .then((data) => {
-          hasFinished.value = true;
-          Promise.all([
-            setSchoolClassToCourseContent(getClassFromSaveAction(data)),
-            setOpenedCourseSchoolClass(getClassFromSaveAction(data)),
-          ]).then(() => {
-            nextCourseAction()
-              .then(() => {
-                notifySuccess();
-              })
-              .catch(() => {
-                notifyError();
-              });
-          });
-        })
-        .catch(({ errors }) => {
-          notifyError();
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
-        })
-        .finally(() => (inRequest.value = false));
-    }
-
-    function summary(py, compare = null) {
+    const summary = (py, compare = null) => {
       return summaryScore(scoreQuestions.value, py, compare);
-    }
+    };
 
-    function answer(qt_id) {
+    const answer = (qt_id) => {
       if (summary("status", "success") && scoreQuestions.value.questions) {
         return find(
           scoreQuestions.value.questions,
@@ -271,14 +275,13 @@ export default {
         );
       }
       return null;
-    }
+    };
 
-    function st_answer(qt_id) {
-      return find(
+    const st_answer = (qt_id) =>
+      find(
         get(props.contentable, "content.schoolclass.student_answers", []),
         ({ question_id }) => question_id === qt_id
       );
-    }
 
     return {
       questionnaire,
