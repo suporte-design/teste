@@ -26,14 +26,20 @@
     />
   </div>
 </template>
+
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Pagination from "@/modules/main/components/pagination";
 import CourseFinishedItem from "@/modules/main/pages/courses/components/CourseFinishedItem";
 import NoContent from "@/modules/main/pages/courses/components/no-content";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Pagination from "@/modules/main/components/pagination";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
+
 export default {
+  name: "CoursesFinished",
+
   components: { NoContent, CourseFinishedItem, Pagination },
+
   setup() {
     const { fetchCoursesFinishedAction } = useActions([
         "fetchCoursesFinishedAction",

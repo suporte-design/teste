@@ -2,10 +2,12 @@
 <template>
   <div class="rickshaw-chart" ref="rickshawRef"></div>
 </template>
+
 <script>
 import { onMounted, ref } from "vue";
 import { Graph } from "rickshaw";
 import { uniqueId } from "lodash";
+
 export default {
   props: {
     color: {
@@ -50,7 +52,6 @@ export default {
       });
 
       await graph.value.render();
-
       let s = rickshawRef.value.querySelector("svg g:last-child");
 
       s.insertAdjacentHTML(
@@ -72,6 +73,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .widget-footer {
   font-size: 13px;

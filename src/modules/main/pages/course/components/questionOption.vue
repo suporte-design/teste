@@ -43,12 +43,16 @@
     </p>
   </div>
 </template>
+
 <script>
-import { nextTick, ref, watch } from "vue";
 import { orderBy, pickBy, map, find } from "lodash";
+import { nextTick, ref, watch } from "vue";
 
 export default {
+  name: "QuestionOption",
+
   emits: ["updatedQuestion"],
+
   props: {
     question: {
       type: Object,
@@ -61,6 +65,7 @@ export default {
       type: Object,
     },
   },
+
   setup(props, root) {
     const question_type = "checkbox",
       group = ref([]),
@@ -74,7 +79,7 @@ export default {
       () => nextTick(() => checkAnswer())
     );
 
-    function builtGroup() {
+    const builtGroup = () => {
       if (props.st_answer) {
         disable.value = true;
 
@@ -90,80 +95,72 @@ export default {
           .split(",")
           .map((id) => parseInt(id));
       }
-    }
+    };
 
     builtGroup();
 
-    function builtOptions() {
-      let items = orderBy(
-        pickBy(props.question.answer_options, (s) => s.active === 1),
-        "sequence"
-      );
-
-      return map(items, (item) => ({
-        label: item.answer,
-        value: item.id,
-        color: "black",
-        iconName: "rule",
-      }));
-    }
-
-    function checkAnswer() {
-      if (props.answer) {
-        if (props.answer.status.toLowerCase() === "correct") {
-          isCorrect.value = true;
-        } else {
-          isCorrect.value = false;
+    const builtOptions = () => {
+        let items = orderBy(
+          pickBy(props.question.answer_options, (s) => s.active === 1),
+          "sequence"
+        );
+        return map(items, (item) => ({
+          label: item.answer,
+          value: item.id,
+          color: "black",
+          iconName: "rule",
+        }));
+      },
+      checkAnswer = () => {
+        if (props.answer) {
+          if (props.answer.status.toLowerCase() === "correct") {
+            isCorrect.value = true;
+          } else {
+            isCorrect.value = false;
+          }
         }
-      }
-    }
-
-    function getAnswerIcon({ value }) {
-      let answers =
-        (props.answer ? props.answer.correct_answer_id : null) ||
-        contentAnswer.value;
-      if (answers) {
-        if (find(answers, (v) => v == value)) {
-          return {
-            name: "done",
-            color: "positive",
-          };
-        } else {
-          return {
-            name: "dangerous",
-            color: "negative",
-          };
+      },
+      getAnswerIcon = ({ value }) => {
+        let answers =
+          (props.answer ? props.answer.correct_answer_id : null) ||
+          contentAnswer.value;
+        if (answers) {
+          if (find(answers, (v) => v == value)) {
+            return {
+              name: "done",
+              color: "positive",
+            };
+          } else {
+            return {
+              name: "dangerous",
+              color: "negative",
+            };
+          }
         }
-      }
-      return null;
-    }
-
-    function unificationOptionSelected() {
-      nextTick(() => {
-        // if(group.value.length > 1){
-        //   group.value = [
-        //     group.value[group.value.length-1]
-        //   ]
-        // }
-        root.emit("updatedQuestion", {
-          question_id: props.question.id,
-          answer_id: group.value || null,
+        return null;
+      },
+      unificationOptionSelected = () => {
+        nextTick(() => {
+          root.emit("updatedQuestion", {
+            question_id: props.question.id,
+            answer_id: group.value || null,
+          });
         });
-      });
-    }
+      };
 
     return {
-      getAnswerIcon,
-      unificationOptionSelected,
       options,
       group,
       isCorrect,
       disable,
       question_type,
+      getAnswerIcon,
+      unificationOptionSelected,
     };
   },
 };
 </script>
+
 <style lang="scss">
 .c-question {
   .explanation {

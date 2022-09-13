@@ -33,8 +33,6 @@ export default {
       widgets: "getWidgets",
     });
 
-    console.log(widgets);
-
     return {
       widgets,
     };

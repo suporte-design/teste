@@ -72,25 +72,31 @@
     </q-card-section>
   </Form>
 </template>
+
 <script>
-import { ref, reactive, nextTick, onMounted } from "vue";
-import { Field, Form } from "vee-validate";
 import {
   labels,
   getStructure,
   build,
   getMappedFields,
 } from "@/shared/form-presets";
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-const { useGetters } = createNamespacedHelpers("account");
+import { ref, reactive, nextTick, onMounted } from "vue";
 import { useActions } from "vuex-composition-helpers";
+import { Field, Form } from "vee-validate";
+
+const { useGetters } = createNamespacedHelpers("account");
+
 export default {
   name: "BankAccountTypePix",
+
   components: {
     Field,
     Form,
   },
+
   setup() {
     const in_request = ref(false),
       schema = ref(false),

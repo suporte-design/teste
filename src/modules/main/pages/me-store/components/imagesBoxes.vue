@@ -54,28 +54,26 @@ export default {
       modalView = ref(false);
 
     const {
-      pushNewImage,
-      deleteEcommPhoto,
-      fetchPartnerStoreAssets,
-    } = useActions([
-      "pushNewImage",
-      "deleteEcommPhoto",
-      "fetchPartnerStoreAssets",
-    ]);
-
-    function onUploadedImage(photo) {
-      pushNewImage(photo);
-      nextTick(() => (closeBoxes.value = false));
-    }
-
-    function onDeleteImage(id) {
-      deleteEcommPhoto({ id: id })
-        .catch(() => notifyInfo("notify.unprocessed_error_on_delete"))
-        .finally(() => {
-          closeBoxes.value = true;
-          nextTick(() => (closeBoxes.value = false));
-        });
-    }
+        pushNewImage,
+        deleteEcommPhoto,
+        fetchPartnerStoreAssets,
+      } = useActions([
+        "pushNewImage",
+        "deleteEcommPhoto",
+        "fetchPartnerStoreAssets",
+      ]),
+      onUploadedImage = (photo) => {
+        pushNewImage(photo);
+        nextTick(() => (closeBoxes.value = false));
+      },
+      onDeleteImage = (id) => {
+        deleteEcommPhoto({ id: id })
+          .catch(() => notifyInfo("notify.unprocessed_error_on_delete"))
+          .finally(() => {
+            closeBoxes.value = true;
+            nextTick(() => (closeBoxes.value = false));
+          });
+      };
 
     onMounted(() => {
       fetchPartnerStoreAssets({ page: 1 });
@@ -95,6 +93,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .card-carrousel-width {
   width: 200px;

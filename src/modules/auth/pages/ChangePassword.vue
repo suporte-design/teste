@@ -54,45 +54,48 @@
     </q-card-section>
   </Form>
 </template>
+
 <script>
-import { ref } from "vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { Notify } from "quasar";
-import { Field, Form } from "vee-validate";
-import { useRouter, useRoute } from "vue-router";
 import { rules, labels } from "@/shared/form-presets";
-import * as yup from "yup";
+import { useRouter, useRoute } from "vue-router";
+import { Field, Form } from "vee-validate";
 import { useI18n } from "vue-i18n";
+import { Notify } from "quasar";
+import * as yup from "yup";
+import { ref } from "vue";
 
 export default {
+  name: "ChangePassword",
+
   components: {
     Field,
     Form,
   },
+
   setup() {
-    const { t } = useI18n();
-    const in_request = ref(false);
+    const { t } = useI18n(),
+      in_request = ref(false),
+      router = useRouter(),
+      route = useRoute(),
+      initialValues = {};
 
     /**
      * definitions for form schema
-     * @returns {*}
      */
     const schema = (() => {
       const { password, passwordConfirmation } = rules;
-
       return yup.object({ password, passwordConfirmation });
     })();
 
-    const initialValues = {};
-
     const { changePassword } = useActions({
-      changePassword: "auth/changePassword",
-    });
+        changePassword: "auth/changePassword",
+      }),
+      { partner } = useGetters({
+        partner: "partner/getPartner",
+      });
 
-    const router = useRouter();
-    const route = useRoute();
-
-    function onSubmit(values, actions) {
+    const onSubmit = (values, actions) => {
       in_request.value = true;
 
       changePassword({
@@ -129,22 +132,13 @@ export default {
             });
           };
 
-          if (errors) {
-            Object.values(errors).forEach(notify);
-          }
-
-          if (message) {
-            notify(message);
-          }
+          if (errors) Object.values(errors).forEach(notify);
+          if (message) notify(message);
         })
         .finally(() => {
           in_request.value = false;
         });
-    }
-
-    const { partner } = useGetters({
-      partner: "partner/getPartner",
-    });
+    };
 
     return {
       partner,

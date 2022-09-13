@@ -40,19 +40,25 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref, watch, nextTick } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { contentHasFinished } from "@/modules/main/pages/course/store/helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
+import { ref, watch, nextTick } from "vue";
+
 const { useActions } = createNamespacedHelpers("course");
+
 export default {
+  name: "CourseContent",
+
   props: {
     content: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
     watch(props.content, () => {
       nextTick(() => {
@@ -62,42 +68,35 @@ export default {
 
     let isFinished = contentHasFinished(props.content);
     const { setOpenedCourse, fetchAttachment } = useActions([
-      "setOpenedCourse",
-      "fetchAttachment",
-    ]);
+        "setOpenedCourse",
+        "fetchAttachment",
+      ]),
+      onCourseClick = () => {
+        setOpenedCourse(props.content);
+      };
 
-    function onCourseClick() {
-      setOpenedCourse(props.content);
-    }
-
-    function downloadURI(dataUrl, filename) {
-      // Construct the 'a' element
-      var link = document.createElement("a");
-      link.download = filename;
-      link.target = "_blank";
-
-      // Construct the URI
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-
-      // Cleanup the DOM
-      document.body.removeChild(link);
-    }
-
-    function onAttClick(att) {
-      fetchAttachment({ id: att.id })
-        .then((att) => {
-          downloadURI(att, true);
-        })
-        .catch((reason) => {
-          if (reason && reason.errors) {
-            Object.values(reason.errors).forEach(notifyError);
-          } else {
-            notifyError();
-          }
-        });
-    }
+    const downloadURI = (dataUrl, filename) => {
+        var link = document.createElement("a");
+        link.download = filename;
+        link.target = "_blank";
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      },
+      onAttClick = (att) => {
+        fetchAttachment({ id: att.id })
+          .then((att) => {
+            downloadURI(att, true);
+          })
+          .catch((reason) => {
+            if (reason && reason.errors) {
+              Object.values(reason.errors).forEach(notifyError);
+            } else {
+              notifyError();
+            }
+          });
+      };
 
     const iconName = ref(null),
       finished = ref(isFinished);

@@ -305,34 +305,38 @@
     </q-dialog>
   </div>
 </template>
+
 <script>
-import { computed, ref } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useRoute, useRouter } from "vue-router";
-import { isJson } from "@/shared/helpers/stringManipulations";
-import { filter, isArray } from "lodash";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import ContentControl from "@/modules/main/components/contentControl";
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
+import ContentControl from "@/modules/main/components/contentControl";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { isJson } from "@/shared/helpers/stringManipulations";
+import { useRoute, useRouter } from "vue-router";
+import { filter, isArray } from "lodash";
+import { computed, ref } from "vue";
 import { Platform } from "quasar";
+
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {
+  name: "show",
+
   components: { CourseItem, ContentControl },
+
   setup() {
     const wrappedLayout = ref(
-      Platform.is.mobile || document.body.getBoundingClientRect().width < 800
-    );
-    const route = useRoute();
-    const router = useRouter();
+        Platform.is.mobile || document.body.getBoundingClientRect().width < 800
+      ),
+      route = useRoute(),
+      router = useRouter();
 
     const { fetchCourseBySlug, actionToEnrollCourse } = useActions([
-      "fetchCourseBySlug",
-      "actionToEnrollCourse",
-    ]);
-
-    const course = ref(null),
+        "fetchCourseBySlug",
+        "actionToEnrollCourse",
+      ]),
+      course = ref(null),
       in_request = ref(false),
       imageFetchFailed = ref(false),
       confirm = ref(false);
@@ -400,7 +404,7 @@ export default {
       }
     });
 
-    function fetchCourse() {
+    const fetchCourse = () => {
       in_request.value = true;
       fetchCourseBySlug({
         slug: route.params.slug,
@@ -411,11 +415,11 @@ export default {
         .finally(() => {
           in_request.value = false;
         });
-    }
+    };
 
     fetchCourse();
 
-    function enrollCourse() {
+    const enrollCourse = () => {
       actionToEnrollCourse({ id: course.value.id })
         .then((enroll) => {
           notifySuccess();
@@ -427,7 +431,7 @@ export default {
             Object.values(errors).forEach(notifyError);
           }
         });
-    }
+    };
 
     return {
       expand_description: ref(false),
@@ -444,6 +448,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .course-desc-content {
   .win-points {

@@ -66,14 +66,21 @@
     </q-img>
   </div>
 </template>
+
 <script>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import myUpload from "vue-image-crop-upload";
 import { ref, computed } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+
 const { useState } = createNamespacedHelpers("auth");
+
 export default {
+  name: "ImageUpLoader",
+
   components: { myUpload },
+
   emits: ["imageUploaded", "imageDeleted"],
+
   props: {
     image: {
       type: Object,
@@ -84,11 +91,12 @@ export default {
       require: true,
     },
   },
+
   setup(props, root) {
-    const show = ref(false);
-    const hasImage = computed(() => !!props.image.id);
-    const { token } = useState(["token"]);
-    const onLoading = ref(false);
+    const show = ref(false),
+      hasImage = computed(() => !!props.image.id),
+      { token } = useState(["token"]),
+      onLoading = ref(false);
 
     return {
       show,

@@ -3,170 +3,168 @@
 </template>
 
 <script>
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-import 'quill/dist/quill.bubble.css'
+import "quill/dist/quill.core.css";
+import "quill/dist/quill.snow.css";
+import "quill/dist/quill.bubble.css";
 
-import Quill from 'quill'
-import { onMounted, ref, watch, onUnmounted, onBeforeUnmount } from 'vue'
+import Quill from "quill";
+import { onMounted, ref, watch, onUnmounted, onBeforeUnmount } from "vue";
 
 const defaultOptions = {
-  theme: 'snow',
+  theme: "snow",
   boundary: document.body,
   modules: {
     toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['blockquote', 'code-block'],
+      ["bold", "italic", "underline", "strike"],
+      ["blockquote", "code-block"],
       [{ header: 1 }, { header: 2 }],
-      [{ list: 'ordered' }, { list: 'bullet' }],
-      [{ script: 'sub' }, { script: 'super' }],
-      [{ indent: '-1' }, { indent: '+1' }],
-      [{ direction: 'rtl' }],
-      [{ size: ['small', false, 'large', 'huge'] }],
+      [{ list: "ordered" }, { list: "bullet" }],
+      [{ script: "sub" }, { script: "super" }],
+      [{ indent: "-1" }, { indent: "+1" }],
+      [{ direction: "rtl" }],
+      [{ size: ["small", false, "large", "huge"] }],
       [{ header: [1, 2, 3, 4, 5, 6, false] }],
       [{ color: [] }, { background: [] }],
       [{ font: [] }],
       [{ align: [] }],
-      ['clean'],
-      ['link', 'image', 'video']
-    ]
+      ["clean"],
+      ["link", "image", "video"],
+    ],
   },
-  placeholder: 'Insert content here ...',
-  readOnly: false
-}
+  placeholder: "Insert content here ...",
+  readOnly: false,
+};
 export default {
-  name: 'quill-editor',
+  name: "quill-editor",
   props: {
     content: String,
     value: String,
     disabled: {
       type: Boolean,
-      default: false
+      default: false,
     },
     options: {
       type: Object,
       required: false,
-      default: () => ({})
-    }
+      default: () => ({}),
+    },
   },
-  emits: ['ready', 'change', 'input', 'blur', 'focus', 'update:value'],
+  emits: ["ready", "change", "input", "blur", "focus", "update:value"],
   setup(props, context) {
     const state = {
       editorOption: {},
-      quill: null
-    }
+      quill: null,
+    };
 
-    let _content = ''
-
-    watch(
-        () => props.value,
-        val => {
-          if (state.quill) {
-            if (val && val !== _content) {
-              _content = val
-              state.quill.setContents(val)
-            } else if (!val) {
-              state.quill.setText('')
-            }
-          }
-        }
-    )
+    let _content = "";
 
     watch(
-        () => props.content,
-        val => {
-          if (state.quill) {
-            if (val && val !== _content) {
-              _content = val
-              state.quill.setContents(val)
-            } else if (!val) {
-              state.quill.setText('')
-            }
+      () => props.value,
+      (val) => {
+        if (state.quill) {
+          if (val && val !== _content) {
+            _content = val;
+            state.quill.setContents(val);
+          } else if (!val) {
+            state.quill.setText("");
           }
         }
-    )
+      }
+    );
 
     watch(
-        () => props.disabled,
-        val => {
-          if (state.quill) {
-            state.quill.enable(!val)
+      () => props.content,
+      (val) => {
+        if (state.quill) {
+          if (val && val !== _content) {
+            _content = val;
+            state.quill.setContents(val);
+          } else if (!val) {
+            state.quill.setText("");
           }
         }
-    )
+      }
+    );
 
-    const editor = ref(null)
+    watch(
+      () => props.disabled,
+      (val) => {
+        if (state.quill) {
+          state.quill.enable(!val);
+        }
+      }
+    );
+
+    const editor = ref(null);
 
     const mergeOptions = (def, custom) => {
       for (const key in custom) {
-        if (!def[key] || key !== 'modules') {
-          def[key] = custom[key]
+        if (!def[key] || key !== "modules") {
+          def[key] = custom[key];
         } else {
-          mergeOptions(def[key], custom[key])
+          mergeOptions(def[key], custom[key]);
         }
       }
-      return def
-    }
+      return def;
+    };
 
     const initialize = () => {
       if (editor.value) {
         // Options
-        state.editorOption = mergeOptions(defaultOptions, props.options)
-        state.editorOption.readOnly = props.disabled ? true : false
+        state.editorOption = mergeOptions(defaultOptions, props.options);
+        state.editorOption.readOnly = props.disabled ? true : false;
         // Instance
-        state.quill = new Quill(editor.value, state.editorOption)
-        // console.log('intilized')
+        state.quill = new Quill(editor.value, state.editorOption);
 
         // Set editor content
         if (props.value) {
-          state.quill.setContents(props.value)
+          state.quill.setContents(props.value);
         }
 
         // Mark model as touched if editor lost focus
-        state.quill.on('selection-change', range => {
+        state.quill.on("selection-change", (range) => {
           if (!range) {
-            context.emit('blur', state.quill)
+            context.emit("blur", state.quill);
           } else {
-            context.emit('focus', state.quill)
+            context.emit("focus", state.quill);
           }
-        })
+        });
         // Update model if text changes
-        state.quill.on('text-change', () => {
+        state.quill.on("text-change", () => {
           // diabled editor after content initialized
           if (props.disabled) {
-            state.quill.enable(false)
+            state.quill.enable(false);
           }
-          let html = editor.value.children[0].innerHTML
-          const quill = state.quill
-          const text = state.quill.getText()
-          if (html === '<p><br></p>') html = ''
-          _content = html
-          context.emit('update:value', _content)
-          context.emit('change', { html, text, quill })
-        })
+          let html = editor.value.children[0].innerHTML;
+          const quill = state.quill;
+          const text = state.quill.getText();
+          if (html === "<p><br></p>") html = "";
+          _content = html;
+          context.emit("update:value", _content);
+          context.emit("change", { html, text, quill });
+        });
 
         // Emit ready event
-        context.emit('ready', state.quill)
+        context.emit("ready", state.quill);
       }
-    }
+    };
 
     onBeforeUnmount(() => {
-      const editorToolbar = editor.value.previousSibling
-      if (editorToolbar && editorToolbar.className.indexOf('ql-toolbar') > -1) {
-        editorToolbar.parentNode.removeChild(editorToolbar)
+      const editorToolbar = editor.value.previousSibling;
+      if (editorToolbar && editorToolbar.className.indexOf("ql-toolbar") > -1) {
+        editorToolbar.parentNode.removeChild(editorToolbar);
       }
-    })
+    });
 
     onMounted(() => {
-      initialize()
-    })
+      initialize();
+    });
 
     onUnmounted(() => {
-      state.quill = null
-    })
+      state.quill = null;
+    });
 
-    return { editor }
-  }
-}
+    return { editor };
+  },
+};
 </script>
-

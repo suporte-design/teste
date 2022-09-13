@@ -84,13 +84,10 @@ export const setCourseFinished = ({ commit }, payload) => {
  */
 export const nextCourseAction = ({ commit, state, dispatch }) => {
   let content = findNextContentAvailable(filterSection(state.course.sections));
-  console.log(content);
   if (content) {
     dispatch("setOpenedCourse", content);
     commit(types.SET_NEXT_COURSE_COUNT, state.count_course_next + 1);
-  } else {
-    dispatch("setCourseFinished", true);
-  }
+  } else dispatch("setCourseFinished", true);
 };
 
 /**

@@ -39,44 +39,43 @@
     </q-card-section>
   </Form>
 </template>
+
 <script>
-import { ref } from "vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { Notify } from "quasar";
-import { Field, Form } from "vee-validate";
-import { useRouter, useRoute } from "vue-router";
 import { rules, labels } from "@/shared/form-presets";
+import { useRouter, useRoute } from "vue-router";
+import { Field, Form } from "vee-validate";
+import { Notify } from "quasar";
 import * as yup from "yup";
+import { ref } from "vue";
 
 export default {
+  name: "RecoverConfirm",
+
   components: {
     Field,
     Form,
   },
+
   setup() {
-    const in_request = ref(false);
+    const router = useRouter(),
+      route = useRoute(),
+      df_text = "login.recover.orientation",
+      text_orientation = ref(df_text);
 
-    /**
-     * definitions for form schema
-     * @returns {*}
-     */
-    const schema = (() => {
-      const { code } = rules;
-
-      return yup.object({ code });
-    })();
-
-    const initialValues = {};
+    const in_request = ref(false),
+      schema = (() => {
+        const { code } = rules;
+        return yup.object({ code });
+      })(),
+      initialValues = {};
 
     const { sendCodeAction } = useActions({
-      sendCodeAction: "auth/sendCodeAction",
-    });
-
-    const router = useRouter();
-    const route = useRoute();
-
-    const df_text = "login.recover.orientation";
-    const text_orientation = ref(df_text);
+        sendCodeAction: "auth/sendCodeAction",
+      }),
+      { partner } = useGetters({
+        partner: "partner/getPartner",
+      });
 
     if (route.query.channel && route.query.channel) {
       text_orientation.value =
@@ -86,9 +85,8 @@ export default {
         }[route.query.channel] || df_text;
     }
 
-    function onSubmit(values, actions) {
+    const onSubmit = (values, actions) => {
       in_request.value = true;
-
       sendCodeAction({
         code: values.code,
         email: route.params.email,
@@ -105,7 +103,6 @@ export default {
         })
         .catch(({ errors, message }) => {
           actions.setFieldValue("password", "");
-
           const notify = (error) => {
             Notify.create({
               message: error,
@@ -115,22 +112,13 @@ export default {
             });
           };
 
-          if (errors) {
-            Object.values(errors).forEach(notify);
-          }
-
-          if (message) {
-            notify(message);
-          }
+          if (errors) Object.values(errors).forEach(notify);
+          if (message) notify(message);
         })
         .finally(() => {
           in_request.value = false;
         });
-    }
-
-    const { partner } = useGetters({
-      partner: "partner/getPartner",
-    });
+    };
 
     return {
       partner,

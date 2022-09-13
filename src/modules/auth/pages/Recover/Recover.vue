@@ -1,130 +1,134 @@
 <template>
   <h6 class="text-subtitle2 q-ml-lg">
-    {{  $t('login.recover.title') }}
+    {{ $t("login.recover.title") }}
   </h6>
   <channel-options
-      v-if="selectChannel"
-      :channels="channels"
-      :in_request="in_request"
-      @selected-channel="sendRecover"
+    v-if="selectChannel"
+    :channels="channels"
+    :in_request="in_request"
+    @selected-channel="sendRecover"
   />
-  <Form v-else
-        class="q-gutter-md"
-        :initial-values="{}"
-        :validation-schema="schema"
-        @submit="onSubmit"
+  <Form
+    v-else
+    class="q-gutter-md"
+    :initial-values="{}"
+    :validation-schema="schema"
+    @submit="onSubmit"
   >
     <q-card-section>
       <Field name="email" v-slot="{ errorMessage, value, field }">
         <q-input
-            autocomplete="on"
-            filled
-            :label="labels.email"
-            :placeholder="$t('forms.placeholders.email')"
-            :model-value="value"
-            v-bind="field"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
+          autocomplete="on"
+          filled
+          :label="labels.email"
+          :placeholder="$t('forms.placeholders.email')"
+          :model-value="value"
+          v-bind="field"
+          :error-message="errorMessage"
+          :error="!!errorMessage"
         />
       </Field>
       <q-btn
-          class="q-mt-md q-mb-lg bg-custom-color"
-          type="submit"
-          :label="$t('login.recover.submit')"
-          :loading="in_request"
-          :disable="in_request"
+        class="q-mt-md q-mb-lg bg-custom-color"
+        type="submit"
+        :label="$t('login.recover.submit')"
+        :loading="in_request"
+        :disable="in_request"
       />
     </q-card-section>
   </Form>
 </template>
-<script>
 
-import { ref } from "vue"
-import { rules, labels } from "@/shared/form-presets"
-import * as yup from "yup";
-import { Field, Form } from "vee-validate";
+<script>
 import ChannelOptions from "@/modules/auth/pages/Recover/components/ChannelOptions";
-import {useActions} from "vuex-composition-helpers";
-import {notifyError} from "@/shared/helpers/notify";
-import {Notify} from "quasar";
-import { useRouter, useRoute } from 'vue-router'
+import { useActions } from "vuex-composition-helpers";
+import { notifyError } from "@/shared/helpers/notify";
+import { rules, labels } from "@/shared/form-presets";
+import { useRouter, useRoute } from "vue-router";
+import { Field, Form } from "vee-validate";
+import { Notify } from "quasar";
+import * as yup from "yup";
+import { ref } from "vue";
+
 export default {
+  name: "Recover",
+
   components: {
     ChannelOptions,
     Field,
-    Form
+    Form,
   },
-  setup(){
 
+  setup() {
     const in_request = ref(false),
-        validation_email = ref(''),
-        selectChannel = ref(false),
-        channels = ref({}),
-        router = useRouter(),
-        route = useRoute(),
+      validation_email = ref(""),
+      selectChannel = ref(false),
+      channels = ref({}),
+      router = useRouter(),
+      route = useRoute(),
+      schema = (() => {
+        const { emailLogin } = rules;
+        return yup.object({ email: emailLogin });
+      })(),
+      { confirmYou, sendRecoveryCode } = useActions({
+        confirmYou: "auth/confirmYou",
+        sendRecoveryCode: "auth/sendRecoveryCode",
+      });
 
-        schema = (() => {
-          const { emailLogin } = rules
-          return yup.object( { email: emailLogin } )
-        })(),
-
-        { confirmYou, sendRecoveryCode } = useActions({
-          confirmYou: 'auth/confirmYou',
-          sendRecoveryCode: 'auth/sendRecoveryCode',
+    const sendRecover = (channel) => {
+        in_request.value = true;
+        sendRecoveryCode({
+          email: validation_email.value,
+          channel: channel,
+          slug: route.params.slug,
         })
-
-    function sendRecover(channel){
-      in_request.value = true
-      sendRecoveryCode({
-        email: validation_email.value,
-        channel: channel,
-        slug: route.params.slug,
-      }).then(() => {
-        router.push({ name: 'recover.confirm.code', params: {
-            email: validation_email.value,
-          }, query: {
-            channel: channel
-          }
-        })
-      }).catch(({ errors, message }) => {
-        const notify = (error) => {
-          Notify.create({
-            message: error,
-            position: 'top-right',
-            color: 'red',
-            icon: 'fas fa-exclamation'
+          .then(() => {
+            router.push({
+              name: "recover.confirm.code",
+              params: {
+                email: validation_email.value,
+              },
+              query: {
+                channel: channel,
+              },
+            });
           })
-        }
-        if(errors){
-          Object.values(errors).forEach( notify )
-        }
-        if(message){
-          notify(message)
-        }
-      }).finally(() => {
-        in_request.value = false
-      })
-    }
-
-    function onSubmit(values, actions){
-      in_request.value = true
-      confirmYou({
-        confirmation: values.email,
-      }).then((data) => {
-        validation_email.value = values.email
-        channels.value = data
-        if(data.whatsapp){
-          selectChannel.value = true
-        } else {
-          sendRecover('email')
-        }
-      }).catch(() => {
-        actions.setFieldValue( 'email', '' )
-        notifyError('login.recover.error.confirmation')
-      }).finally(() => {
-        in_request.value = false
-      })
-    }
+          .catch(({ errors, message }) => {
+            const notify = (error) => {
+              Notify.create({
+                message: error,
+                position: "top-right",
+                color: "red",
+                icon: "fas fa-exclamation",
+              });
+            };
+            if (errors) Object.values(errors).forEach(notify);
+            if (message) notify(message);
+          })
+          .finally(() => {
+            in_request.value = false;
+          });
+      },
+      onSubmit = (values, actions) => {
+        in_request.value = true;
+        confirmYou({
+          confirmation: values.email,
+        })
+          .then((data) => {
+            validation_email.value = values.email;
+            channels.value = data;
+            if (data.whatsapp) {
+              selectChannel.value = true;
+            } else sendRecover("email");
+          })
+          .catch(() => {
+            actions.setFieldValue("email", "");
+            notifyError("login.recover.error.confirmation");
+          })
+          .finally(() => {
+            in_request.value = false;
+          });
+      };
 
     return {
       in_request,
@@ -135,6 +139,6 @@ export default {
       onSubmit,
       sendRecover,
     };
-  }
+  },
 };
 </script>
