@@ -3,36 +3,39 @@
     <div class="input-holder">
       <label>
         <input
-            @keyup="onDebouncedChanged"
-            v-model="searchValue"
-            type="text"
-            class="search-input"
-            :placeholder="placeholder" />
+          @keyup="onDebouncedChanged"
+          v-model="searchValue"
+          type="text"
+          class="search-input"
+          :placeholder="placeholder"
+        />
       </label>
       <button
-          v-if="showCleanableButton()"
-          class="search-icon cleanable"
-          @click="onClear">
+        v-if="showCleanableButton()"
+        class="search-icon cleanable"
+        @click="onClear"
+      >
         <q-icon name="close" size="sm" />
       </button>
-      <button
-          v-else
-          class="search-icon"
-          @click="onOpen">
+      <button v-else class="search-icon" @click="onOpen">
         <span></span>
       </button>
     </div>
-    <span v-if="!expanded" class="close" @click="onClose">
-    </span>
+    <span v-if="!expanded" class="close" @click="onClose"> </span>
   </div>
 </template>
+
 <script>
-import { ref,watch } from 'vue'
-import { debounce } from 'lodash'
+import { ref, watch } from "vue";
+import { debounce } from "lodash";
+
 export default {
-  emits: [ 'updated' ],
+  name: "SearchBar",
+
+  emits: ["updated"],
+
   props: {
-    disabled:{
+    disabled: {
       type: Boolean,
       default: false,
     },
@@ -44,67 +47,60 @@ export default {
       type: String,
     },
     clearWatch: {
-      type: Number
-    }
+      type: Number,
+    },
   },
-  setup(props, { emit }){
-    const active = ref(false)
-    const searchValue = ref('')
-    const lastEmitedValue = ref('')
 
-    const onClose = function (){
-      active.value =false
-      searchValue.value = ''
-      changedValue()
-    }
+  setup(props, { emit }) {
+    const active = ref(false),
+      searchValue = ref(""),
+      lastEmitedValue = ref("");
 
-    const onClear = function (){
-      searchValue.value = ''
-      changedValue()
-    }
+    const onClose = () => {
+        active.value = false;
+        searchValue.value = "";
+        changedValue();
+      },
+      onClear = () => {
+        searchValue.value = "";
+        changedValue();
+      };
 
+    const onOpen = () => {
+        props.disabled ? (active.value = false) : (active.value = true);
+      },
+      changedValue = () => {
+        if (lastEmitedValue.value !== searchValue.value) {
+          emit("updated", searchValue.value);
+          lastEmitedValue.value = searchValue.value;
+        }
+      },
+      showCleanableButton = () =>
+        props.expanded === true && searchValue.value.length > 0;
 
-    const onOpen = function (){
-      props.disabled
-          ? active.value = false
-          : active.value =true
-    }
+    const onDebouncedChanged = debounce(changedValue, 1000);
 
-    function changedValue(){
-      if(lastEmitedValue.value !== searchValue.value){
-        emit('updated', searchValue.value )
-        lastEmitedValue.value = searchValue.value
-      }
-    }
-
-    function showCleanableButton()
-    {
-      return props.expanded === true && searchValue.value.length > 0
-    }
-
-    const onDebouncedChanged = debounce( changedValue, 1000)
-
-    watch(() => props.clearWatch, onClear)
+    watch(() => props.clearWatch, onClear);
 
     return {
       active,
       searchValue,
+      onDebouncedChanged,
       onClose,
       onClear,
       onOpen,
-      onDebouncedChanged,
       showCleanableButton,
-    }
-  }
-}
+    };
+  },
+};
 </script>
-<style lang="scss" scoped>
 
-.search-wrapper .close{
+<style lang="scss" scoped>
+.search-wrapper .close {
   visibility: hidden;
 }
 
-.search-wrapper.active .close{
+.search-wrapper.active .close {
   visibility: visible;
 }
 .search-wrapper {
@@ -116,20 +112,19 @@ export default {
 }
 
 .search-wrapper .input-holder {
-  width:40px;
+  width: 40px;
   overflow: hidden;
-  background: rgba(255,255,255,0);
-  border-radius:6px;
+  background: rgba(255, 255, 255, 0);
+  border-radius: 6px;
   position: relative;
   transition: all 0.3s ease-in-out;
 }
 
-.layout-mobile .uk-header-bar
-{
+.layout-mobile .uk-header-bar {
   margin: 4vh 0;
 }
 .search-wrapper.active .input-holder {
-  width:100%;
+  width: 100%;
 }
 
 .search-wrapper .input-holder .search-input {
@@ -156,16 +151,16 @@ export default {
   transform: translate(0, 0px);
 }
 .search-wrapper .input-holder .search-icon {
-  width:40px;
-  height:40px;
-  border:none;
-  border-radius:6px;
-  background: #FFF;
-  padding:0;
-  outline:none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0;
+  outline: none;
   position: relative;
   z-index: 2;
-  float:right;
+  float: right;
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
@@ -176,26 +171,27 @@ export default {
 
 .search-wrapper.active .input-holder .search-icon {
   width: 40px;
-  height:40px;
+  height: 40px;
   margin: 0;
   background: #ffffff;
   border-radius: 30px;
 }
 .search-wrapper .input-holder .search-icon span {
-  width:22px;
-  height:22px;
+  width: 22px;
+  height: 22px;
   display: inline-block;
   vertical-align: middle;
-  position:relative;
+  position: relative;
   transform: rotate(45deg);
-  transition: all .4s cubic-bezier(0.650, -0.600, 0.240, 1.650);
+  transition: all 0.4s cubic-bezier(0.65, -0.6, 0.24, 1.65);
 }
 .search-wrapper.active .input-holder .search-icon span {
   transform: rotate(-45deg);
 }
-.search-wrapper .input-holder .search-icon span::before, .search-wrapper .input-holder .search-icon span::after {
+.search-wrapper .input-holder .search-icon span::before,
+.search-wrapper .input-holder .search-icon span::after {
   position: absolute;
-  content:'';
+  content: "";
 }
 .search-wrapper .input-holder .search-icon span::before {
   width: 2px;
@@ -216,24 +212,25 @@ export default {
 .search-wrapper .close {
   position: absolute;
   z-index: 1;
-  top:10px;
-  right:20px;
-  width:25px;
-  height:25px;
+  top: 10px;
+  right: 20px;
+  width: 25px;
+  height: 25px;
   cursor: pointer;
   transform: rotate(-180deg);
-  transition: all .3s cubic-bezier(0.285, -0.450, 0.935, 0.110);
+  transition: all 0.3s cubic-bezier(0.285, -0.45, 0.935, 0.11);
   transition-delay: 0.2s;
 }
 .search-wrapper.active .close {
-  right:-50px;
+  right: -50px;
   transform: rotate(45deg);
-  transition: all .6s cubic-bezier(0.000, 0.105, 0.035, 1.570);
+  transition: all 0.6s cubic-bezier(0, 0.105, 0.035, 1.57);
   transition-delay: 0.5s;
 }
-.search-wrapper .close::before, .search-wrapper .close::after {
-  position:absolute;
-  content:'';
+.search-wrapper .close::before,
+.search-wrapper .close::after {
+  position: absolute;
+  content: "";
   background: #222222;
   border-radius: 2px;
 }
@@ -250,4 +247,3 @@ export default {
   top: 12px;
 }
 </style>
-

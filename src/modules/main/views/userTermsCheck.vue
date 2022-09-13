@@ -90,9 +90,10 @@
 <script>
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("auth");
 import quillEditor from "@/modules/main/components/quillEditor";
 import { reactive, ref, onMounted } from "vue";
+
+const { useActions } = createNamespacedHelpers("auth");
 
 export default {
   name: "userTermsCheck",

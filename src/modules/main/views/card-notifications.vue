@@ -26,6 +26,7 @@
 <script>
 import Messages from "@/modules/main/pages/notifications/components/messages";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+
 const { useGetters } = createNamespacedHelpers("notifications");
 
 export default {

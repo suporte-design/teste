@@ -7,8 +7,8 @@
 </template>
 
 <script>
-import checkAuth from "@/router/middleware/checkAuth";
 import { setLoginRoute } from "@/modules/partner/storage";
+import checkAuth from "@/router/middleware/checkAuth";
 import { useRoute, useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 

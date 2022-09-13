@@ -55,13 +55,13 @@
 </template>
 
 <script>
-import { defineComponent } from "vue";
 import {
   customerServiceChat,
   customerServiceEmail,
   customerServiceWhatsapp,
   customerServiceInstagram,
 } from "@/shared/helpers/networks";
+import { defineComponent } from "vue";
 
 export default defineComponent({
   name: "contact-component",

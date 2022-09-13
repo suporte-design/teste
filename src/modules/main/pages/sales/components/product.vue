@@ -76,6 +76,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .product-item {
   background: #f8f8f8;

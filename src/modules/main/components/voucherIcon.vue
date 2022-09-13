@@ -1,35 +1,42 @@
 <template>
-  <div class="ic-voucher row justify-end width-fit-content-flex" :class="{ skeleton: skeleton }">
-    <q-skeleton  v-if="skeleton" class="absolute-top" width="100%" height="100%" />
+  <div
+    class="ic-voucher row justify-end width-fit-content-flex"
+    :class="{ skeleton: skeleton }"
+  >
+    <q-skeleton
+      v-if="skeleton"
+      class="absolute-top"
+      width="100%"
+      height="100%"
+    />
     <div class="border-voucher width-fit-content-flex"></div>
-    <div class="content">
-      {{ value || '0' }} %
-    </div>
+    <div class="content">{{ value || "0" }} %</div>
   </div>
 </template>
+
 <script>
 export default {
+  name: "VoucherIcon",
+
   props: {
     value: {
-      default: '0'
+      default: "0",
     },
     skeleton: {
-      type: Boolean
-    }
+      type: Boolean,
+    },
   },
-  setup(){
-
-  }
-}
+};
 </script>
+
 <style scoped lang="scss">
-.ic-voucher{
+.ic-voucher {
   padding: 10px;
   border: #bdd6ff solid;
   height: 100px;
   max-width: 200px;
   position: relative;
-  .content{
+  .content {
     border-left: 2px #bdd6ff dashed;
     height: 100%;
     width: 80%;
@@ -39,7 +46,7 @@ export default {
     font-size: 28px;
     color: #bdd6ff;
   }
-  .border-voucher{
+  .border-voucher {
     background-color: white;
     border-radius: 50%;
     height: 50px;
@@ -50,17 +57,15 @@ export default {
     top: 24%;
   }
 }
-
-.ic-voucher.skeleton{
+.ic-voucher.skeleton {
   border: transparent solid;
-  .content{
+  .content {
     border-left: 2px grey dashed;
     color: grey;
   }
-  .border-voucher{
+  .border-voucher {
     background-color: transparent;
     border-right: grey solid;
   }
 }
-
 </style>

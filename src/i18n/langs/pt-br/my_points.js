@@ -6,7 +6,7 @@ export default {
     header: "Ações para pontuar",
   },
   award_rescue: "Resgatar",
-  how_to_rescue: "Resgatar meus créditos",
+  how_to_rescue: "Resgatar Meus Créditos",
   how_to_earn: "Como ganhar créditos",
   points_history: "Historico de créditos",
   you_accumulated: "Você acumulou",
@@ -23,7 +23,7 @@ export default {
     "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
   my_points: {
-    title: "Resgatar meus Créditos",
+    title: "Resgatar Meus Créditos",
   },
   reward_gift: {
     information: {
