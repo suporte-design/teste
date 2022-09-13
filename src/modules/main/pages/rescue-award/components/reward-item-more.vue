@@ -79,12 +79,17 @@
     <q-btn @click="openModal" color="white" label="Selecione" flat />
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { ref } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
+
 const { useGetters } = createNamespacedHelpers("auth");
+
 export default {
+  name: "RewardItemMore",
+
   props: {
     item: {
       type: Object,
@@ -95,6 +100,7 @@ export default {
       required: true,
     },
   },
+
   setup(props, root) {
     const dialog = ref(false),
       email = ref(""),
@@ -117,12 +123,10 @@ export default {
         ) {
           root.emit("selected", { ...props.item });
         } else {
-          if (email.value !== userEmail.value) {
-            emailWrong.value = true;
-          }
-          if (confirm.value.toLowerCase() !== "aceito") {
+          if (email.value !== userEmail.value) emailWrong.value = true;
+
+          if (confirm.value.toLowerCase() !== "aceito")
             confirmWrong.value = true;
-          }
         }
       };
 
@@ -141,6 +145,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .q-img {
   max-width: 120px;

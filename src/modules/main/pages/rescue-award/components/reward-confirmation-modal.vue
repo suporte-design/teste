@@ -82,12 +82,14 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-const { useActions } = createNamespacedHelpers("rescue_award");
 import { useRouter } from "vue-router";
 import { ref } from "vue";
 
+const { useActions } = createNamespacedHelpers("rescue_award");
+
 export default {
   name: "RewardConfirmationModal",
+  
   props: {
     disabled: {
       required: true,

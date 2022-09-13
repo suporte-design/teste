@@ -60,10 +60,14 @@
 
 <script>
 import Vue3autocounter from "vue3-autocounter";
+
 export default {
+  name: "Widget",
+
   components: {
     "vue3-autocounter": Vue3autocounter,
   },
+
   props: {
     skeleton: {
       type: Boolean,

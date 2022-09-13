@@ -1,30 +1,40 @@
 <template>
   <page-title :title="$t('notifications.title')" />
   <div class="default-card-border default-rounded bg-white overflow-hidden">
-    <messages :show-skeleton="inRequest" :show-icon="true" item-class="q-pa-md" :messages="notifications" />
+    <messages
+      :show-skeleton="inRequest"
+      :show-icon="true"
+      item-class="q-pa-md"
+      :messages="notifications"
+    />
   </div>
 </template>
-<script>
-import PageTitle from "@/modules/main/components/page-title";
-import Messages from "@/modules/main/pages/notifications/components/messages";
-import {createNamespacedHelpers} from "vuex-composition-helpers";
 
-const { useActions, useGetters } = createNamespacedHelpers('notifications')
+<script>
+import Messages from "@/modules/main/pages/notifications/components/messages";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import PageTitle from "@/modules/main/components/page-title";
+
+const { useActions, useGetters } = createNamespacedHelpers("notifications");
+
 export default {
-  components: {Messages, PageTitle},
-  setup(){
-    const { fetchNotificationsAction } = useActions(['fetchNotificationsAction'])
-    fetchNotificationsAction()
+  components: { Messages, PageTitle },
+
+  setup() {
+    const { fetchNotificationsAction } = useActions([
+      "fetchNotificationsAction",
+    ]);
+    fetchNotificationsAction();
 
     const { inRequest, notifications } = useGetters({
-      inRequest: 'getNotificationsOnRequest',
-      notifications: 'getAllNotifications',
-    })
+      inRequest: "getNotificationsOnRequest",
+      notifications: "getAllNotifications",
+    });
 
     return {
       inRequest,
-      notifications
-    }
-  }
-}
+      notifications,
+    };
+  },
+};
 </script>

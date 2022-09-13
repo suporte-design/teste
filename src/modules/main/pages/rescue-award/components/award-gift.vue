@@ -46,6 +46,7 @@
     </div>
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import AwardMoreInfo from "./award-more-info.vue";
@@ -53,13 +54,17 @@ import moment from "moment";
 import { ref } from "vue";
 
 export default {
+  name: "AwardGift",
+
   props: {
     reward: {
       type: Object,
       required: true,
     },
   },
+
   components: { AwardMoreInfo },
+
   setup() {
     const showMore = ref(false),
       getGiftImage = (json) => {
@@ -82,6 +87,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .body-content {
   background-color: white;

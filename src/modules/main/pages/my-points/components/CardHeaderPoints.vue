@@ -27,13 +27,20 @@
     </div>
   </div>
 </template>
+
 <script>
-import PointsCounter from "./pointsCounter";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import PointsCounter from "./pointsCounter";
+
 const { useGetters } = createNamespacedHelpers("my_points");
+
 export default {
+  name: "CardHeaderPoints",
+
   components: { PointsCounter },
+
   emits: ["goBack"],
+
   setup() {
     const { total } = useGetters({
       total: "getTotalPoints",
@@ -45,6 +52,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .card-header-points {
   background-color: #1a1a1a;

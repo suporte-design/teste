@@ -1,163 +1,156 @@
 // Export all getters from state
 
 /**
- * 
- * @param {*} reward_info 
- * @returns 
+ *
+ * @param {*} reward_info
+ * @returns
  */
 export const getTotalPointWidget = ({ reward_info }) => {
-    if (reward_info && reward_info.total_points) {
-        return reward_info.total_points
-    }
-    return 0
-}
+  if (reward_info && reward_info.total_points) {
+    return reward_info.total_points;
+  }
+  return 0;
+};
 
 /**
- * 
- * @param {*} state 
- * @param {*} getTotalPointWidget 
- * @returns 
+ *
+ * @param {*} state
+ * @param {*} getTotalPointWidget
+ * @returns
  */
 export const hasPointToRescue = (state, { getTotalPointWidget }) =>
-    getTotalPointWidget > 0
+  getTotalPointWidget > 0;
 
 /**
- * 
- * @param {*} reward_info 
- * @returns 
+ *
+ * @param {*} reward_info
+ * @returns
  */
 export const getConversionWidget = ({ reward_info }) => {
-    if (reward_info && reward_info.default_conversion_string) {
-        return reward_info.default_conversion_string
-    }
+  if (reward_info && reward_info.default_conversion_string) {
+    return reward_info.default_conversion_string;
+  }
 
-    return '---'
-}
+  return "---";
+};
 
 /**
- * 
- * @param {*} reward_info 
- * @returns 
+ *
+ * @param {*} reward_info
+ * @returns
  */
 export const getBonusWidget = ({ reward_info }) => {
-    if (reward_info && reward_info.bonificacao) {
-        return reward_info.bonificacao
-    }
-    return 0
-}
+  if (reward_info && reward_info.bonificacao) {
+    return reward_info.bonificacao;
+  }
+  return 0;
+};
 
 /**
- * 
- * @param {*} in_request 
- * @returns 
+ *
+ * @param {*} in_request
+ * @returns
  */
-export const isInRequest = ({ in_request }) =>
-    in_request
+export const isInRequest = ({ in_request }) => in_request;
 
 /**
- * 
- * @param {*} trade_on_request 
- * @returns 
+ *
+ * @param {*} trade_on_request
+ * @returns
  */
-export const tradeInRequest = ({ trade_on_request }) =>
-    trade_on_request
+export const tradeInRequest = ({ trade_on_request }) => trade_on_request;
 
 /**
- * 
- * @param {*} all_rewards 
- * @returns 
+ *
+ * @param {*} all_rewards
+ * @returns
  */
-export const getAllRewards = ({ all_rewards }) =>
-    all_rewards.data || []
+export const getAllRewards = ({ all_rewards }) => all_rewards.data || [];
 
 /**
- * 
- * @param {*} all_rewards 
- * @returns 
+ *
+ * @param {*} all_rewards
+ * @returns
  */
-export const getRewardsTotalPages = ({ all_rewards }) =>
-    all_rewards.meta
+export const getRewardsTotalPages = ({ all_rewards }) => all_rewards.meta;
 
 /**
- * 
- * @param {*} reward_info 
- * @returns 
+ *
+ * @param {*} reward_info
+ * @returns
  */
-export const getRewardOptions = ({ reward_info }) =>
-    reward_info.options || []
-
+export const getRewardOptions = ({ reward_info }) => reward_info.options || [];
 
 /**
- * 
- * @param {*} rewards_closed 
- * @returns 
+ *
+ * @param {*} rewards_closed
+ * @returns
  */
-export const getRewardClosed = ({ rewards_closed }) =>
-    rewards_closed || []
+export const getRewardClosed = ({ rewards_closed }) => rewards_closed || [];
 
 /**
- * 
- * @param {*} rewards_statuses 
- * @returns 
+ *
+ * @param {*} rewards_statuses
+ * @returns
  */
 export const getRewardsStatuses = ({ rewards_statuses }) => {
-    let status = [{
-        label: "Sem filtro",
-        value: '',
-    }]
-    rewards_statuses.forEach(element => {
-        status.push({
-            label: element.description,
-            value: element.type,
-        })
+  let status = [
+    {
+      label: "Sem filtro",
+      value: "",
+    },
+  ];
+  rewards_statuses.forEach((element) => {
+    status.push({
+      label: element.description,
+      value: element.type,
     });
-    return status || []
-}
+  });
+  return status || [];
+};
 
 /**
- * 
- * @param {*} rewards_opened 
- * @returns 
+ *
+ * @param {*} rewards_opened
+ * @returns
  */
-export const getRewardOpened = ({ rewards_opened }) =>
-    rewards_opened || []
+export const getRewardOpened = ({ rewards_opened }) => rewards_opened || [];
 
 /**
- * 
- * @param {*} last_rewards_opened 
- * @returns 
+ *
+ * @param {*} last_rewards_opened
+ * @returns
  */
 export const getLastRewardOpened = ({ last_rewards_opened }) =>
-    last_rewards_opened || []
+  last_rewards_opened || [];
 
 /**
- * 
- * @param {*} gift_cards 
- * @returns 
+ *
+ * @param {*} gift_cards
+ * @returns
  */
-export const getGiftCards = ({ gift_cards }) =>
-    gift_cards || []
+export const getGiftCards = ({ gift_cards }) => gift_cards || [];
 
 /**
- * 
- * @param {*} gift_card_suppliers 
- * @returns 
+ *
+ * @param {*} gift_card_suppliers
+ * @returns
  */
 export const getGiftCardSuppliers = ({ gift_card_suppliers }) =>
-    gift_card_suppliers || []
+  gift_card_suppliers || [];
 
 /**
- * 
- * @param {*} gift_card_categories 
- * @returns 
+ *
+ * @param {*} gift_card_categories
+ * @returns
  */
 export const getGiftCardCategories = ({ gift_card_categories }) =>
-    gift_card_categories || []
+  gift_card_categories || [];
 
 /**
- * 
- * @param {*} gift_card_departments 
- * @returns 
+ *
+ * @param {*} gift_card_departments
+ * @returns
  */
 export const getGiftCardDepartments = ({ gift_card_departments }) =>
-    gift_card_departments || []
+  gift_card_departments || [];

@@ -19,30 +19,34 @@
     </div>
   </div>
 </template>
+
 <script>
-import Products from "@/modules/main/pages/products/components/products";
-import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
 import CarouselBanner from "@/modules/main/pages/landing-pages/components/carouselBanner";
+import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
+import Products from "@/modules/main/pages/products/components/products";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
+import { ref } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("landing_page");
 
 export default {
+  name: "LpProducts",
+
   components: {
     CarouselBanner,
     ProductsSkeleton,
     Products,
   },
+
   setup() {
-    let { lp } = useGetters({
-      lp: "getLpProducts",
-    });
-
-    const { fetchLpProductsPublic } = useActions(["fetchLpProductsPublic"]),
-      in_request = ref(true);
-
     const route = useRoute();
+
+    const { lp } = useGetters({
+        lp: "getLpProducts",
+      }),
+      { fetchLpProductsPublic } = useActions(["fetchLpProductsPublic"]),
+      in_request = ref(true);
 
     fetchLpProductsPublic({
       params: {
@@ -59,6 +63,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 body {
   background-color: #f7f7f7;
@@ -74,7 +79,6 @@ body {
     }
   }
 }
-
 .mobile {
   .content {
     .lp-public-content {

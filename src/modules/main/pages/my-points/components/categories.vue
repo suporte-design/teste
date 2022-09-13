@@ -48,13 +48,18 @@
     </div>
   </div>
 </template>
+
 <script>
-import Category from "./category";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
 import CategorySkeleton from "./categorySkeleton";
+import Category from "./category";
+import { ref } from "vue";
+
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
+
 export default {
+  name: "Categories",
+  
   components: { CategorySkeleton, Category },
 
   emits: ["clicked"],

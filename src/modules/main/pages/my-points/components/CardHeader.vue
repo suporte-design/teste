@@ -50,10 +50,14 @@ import PointCard from "./PointCard";
 import { ref } from "vue";
 
 export default {
+  name: "CardHeader",
+
   components: {
     PointCard,
   },
+
   emits: ["clicked"],
+
   setup(props, root) {
     const in_request = ref(true),
       { points } = useGetters({
@@ -78,6 +82,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .point-content {
   background: #222;

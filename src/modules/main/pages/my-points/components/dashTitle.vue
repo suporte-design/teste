@@ -9,16 +9,20 @@
     </h2>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers("auth");
 import moment from "moment";
 import { ref } from "vue";
 
+const { useGetters } = createNamespacedHelpers("auth");
+
 export default {
+  name: "DashTitle",
+
   setup() {
-    const nowDate = ref(null);
-    const greeting_time = ref(null);
+    const nowDate = ref(null),
+      greeting_time = ref(null);
 
     const setValue = () => {
       greeting_time.value = getGreetingTime();
@@ -56,6 +60,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .text-subtitle1 {
   font-size: 22px;

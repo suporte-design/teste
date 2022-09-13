@@ -39,15 +39,20 @@
     </div>
   </div>
 </template>
+
 <script>
-import Reward from "./reward";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers("rescue_award");
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import RewardSkeleton from "./rewardSkeleton";
+import Reward from "./reward";
+
+const { useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
+  name: "Rewards",
+
   components: { RewardSkeleton, Reward },
+
   setup() {
     const { options, hasPointToRescue } = useGetters({
       hasPointToRescue: "hasPointToRescue",

@@ -120,6 +120,8 @@ import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { ref, onMounted } from "vue";
 
 export default {
+  name: "CardPoints",
+
   props: {
     backgroundColor: {
       type: String,
@@ -152,6 +154,7 @@ export default {
     partner: { required: true, type: Object },
     carousel_images: { type: Object },
   },
+
   setup(props) {
     const isExpanded = ref(false),
       cardPoints = ref(null),

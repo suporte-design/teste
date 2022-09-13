@@ -53,7 +53,7 @@
                   value: point.amount,
                 })
               "
-            />
+            ></p>
           </div>
         </div>
         <div v-else>
@@ -83,13 +83,17 @@
     </template>
   </q-timeline>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions, useGetters } = createNamespacedHelpers("my_points");
 import { onMounted } from "vue";
 import moment from "moment";
 
+const { useActions, useGetters } = createNamespacedHelpers("my_points");
+
 export default {
+  name: "PointsHistory",
+
   setup() {
     const { points, in_request } = useGetters({
         points: "getPoints",
@@ -114,6 +118,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .custom-entry {
   .q-timeline__subtitle {

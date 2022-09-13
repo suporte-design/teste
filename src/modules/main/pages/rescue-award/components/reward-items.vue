@@ -127,13 +127,17 @@
 <script>
 import RewardCardInformation from "./reward-card-information.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import RewardItem from "./reward-item";
 import { ref, onBeforeMount, watch } from "vue";
+import RewardItem from "./reward-item";
+
+const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
+  name: "RewardItems",
+
   components: { RewardCardInformation, RewardItem },
+  
   props: {
     disabled: {
       required: true,
@@ -152,6 +156,7 @@ export default {
       required: true,
     },
   },
+  
   setup(props) {
     const bar = ref(false),
       showFilters = ref(false),

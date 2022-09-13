@@ -9,6 +9,7 @@ export default {
   my_points: "Resgatar Meus Créditos",
   commission: "Minhas Bonificações ",
   extracts: "Extrato de Cŕéditos",
+  how_get: "Como Ganhar Créditos",
   courses: "Cursos ",
   notifications: "Minhas notificações",
   my_points_recueds: "Meus Resgates",

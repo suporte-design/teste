@@ -32,12 +32,18 @@
     </div>
   </div>
 </template>
+
 <script>
-import Widget from "./widget";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Widget from "./widget";
+
 const { useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
+  name: "WidgetsContainer",
+
   components: { Widget },
+
   setup() {
     const { in_request, total, conversion, bonus } = useGetters({
       in_request: "isInRequest",
@@ -55,4 +61,3 @@ export default {
   },
 };
 </script>
-<style lang="scss" scoped></style>

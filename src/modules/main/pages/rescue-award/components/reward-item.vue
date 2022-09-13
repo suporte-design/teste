@@ -312,16 +312,19 @@
 </template>
 
 <script>
-import VCard from "../../../components/v-card";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("rescue_award");
-const { useGetters } = createNamespacedHelpers("auth");
+import VCard from "../../../components/v-card";
 import helpers from "@/shared/helpers";
 import { ref } from "vue";
 
+const { useActions } = createNamespacedHelpers("rescue_award");
+const { useGetters } = createNamespacedHelpers("auth");
+
 export default {
+  name: "RewardItem",
+
   props: {
     item: {
       type: Object,
@@ -426,9 +429,7 @@ export default {
         if (JSON.parse(data.informacoes_adicionais).Informacao == undefined) {
           ableButtom1();
           return false;
-        } else {
-          return true;
-        }
+        } else return true;
       };
 
     return {

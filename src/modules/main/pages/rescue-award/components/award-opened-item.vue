@@ -45,11 +45,15 @@
     </div>
   </div>
 </template>
+
 <script>
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { get } from "lodash";
 import moment from "moment";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+
 export default {
+  name: "AwardOpenedItem",
+
   props: {
     reward: {
       type: Object,
@@ -83,6 +87,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .reward {
   &.AAP,

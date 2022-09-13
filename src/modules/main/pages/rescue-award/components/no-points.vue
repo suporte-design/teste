@@ -25,11 +25,15 @@
     </div>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 
 const { useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
+  name: "noPoints",
+
   setup() {
     const { hasPointToRescue, in_request } = useGetters({
       hasPointToRescue: "hasPointToRescue",

@@ -1,17 +1,17 @@
 export default {
   title: "Extrato de Créditos",
   rescueCredits: "Créditos Resgatados",
-  title_how_get: "Como ganhar créditos",
+  title_how_get: "Como Ganhar Créditos",
   how_get: {
     header: "Ações para pontuar",
   },
   award_rescue: "Resgatar",
   how_to_rescue: "Resgatar Meus Créditos",
-  how_to_earn: "Como ganhar créditos",
+  how_to_earn: "Como Ganhar Créditos",
   points_history: "Historico de créditos",
   you_accumulated: "Você acumulou",
   last_days: "nos ultimos 30 dias",
-  point_reward: "Resgate de créditos",
+  point_reward: "Resgate de Créditos",
   points:
     "Créditos (Esse valor estará disponível a partir do dia { valid_from })",
   points_rescue: "Créditos",

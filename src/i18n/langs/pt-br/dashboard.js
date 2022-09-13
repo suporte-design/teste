@@ -2,7 +2,7 @@ export default {
   card_user: {
     my_account: "Meus dados",
     id: "ID: {id}",
-    how_to_earn: "Como ganhar mais créditos",
+    how_to_earn: "Como Ganhar Mais Créditos",
     my_points: "Meus Créditos: <strong>{value}</strong>",
     exit: "Sair",
   },

@@ -32,15 +32,18 @@
 </template>
 
 <script>
-import PageTitle from "../../components/page-title";
-import NoAwardClosed from "./components/no-award-closed";
-import allAwardsItems from "./components/all-awards-items";
-import AwardPagination from "./components/award-pagination.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
+import AwardPagination from "./components/award-pagination.vue";
+import allAwardsItems from "./components/all-awards-items";
+import NoAwardClosed from "./components/no-award-closed";
+import PageTitle from "../../components/page-title";
 import { ref, watch, onMounted } from "vue";
 
+const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
+  name: "Closed",
+
   components: {
     allAwardsItems,
     NoAwardClosed,
@@ -76,9 +79,7 @@ export default {
         fetchFilterRewards(currentValue.value).finally(
           (in_request.value = false)
         );
-      } else {
-        fetchAllRewards().finally((in_request.value = false));
-      }
+      } else fetchAllRewards().finally((in_request.value = false));
     });
 
     return {
