@@ -5,9 +5,9 @@
     </q-menu>
   </q-btn>
 </template>
+
 <script>
 export default {
   name: "card-cluster",
-  components: {},
 };
 </script>

@@ -11,12 +11,16 @@
     </div>
   </q-scroll-area>
 </template>
+
 <script>
 import award from "./award";
 export default {
+  name: "Awards",
+
   components: {
     award,
   },
+
   props: {
     awards: {
       type: Array,
@@ -25,6 +29,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .awards-bar-scrollable {
   max-height: 350px;

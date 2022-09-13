@@ -84,13 +84,14 @@
     </q-menu>
   </q-btn>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useActions, useGetters } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
 import { computed, onMounted } from "vue";
 
 const { useState } = createNamespacedHelpers("auth");
-import { useActions, useGetters } from "vuex-composition-helpers";
 
 export default {
   name: "card-user",
@@ -127,4 +128,3 @@ export default {
   },
 };
 </script>
-<style scoped></style>

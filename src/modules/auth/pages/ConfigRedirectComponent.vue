@@ -7,8 +7,8 @@
 </template>
 
 <script>
-import checkAuth from "@/router/middleware/checkAuth";
 import { setLoginRoute } from "@/modules/partner/storage";
+import checkAuth from "@/router/middleware/checkAuth";
 import { useRoute, useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 
@@ -19,17 +19,23 @@ export default {
     const userLogged = ref(false),
       route = useRoute(),
       router = useRouter(),
-      path = route.fullPath.split("/").pop();
+      path = route.fullPath;
 
     onMounted(async () => {
       userLogged.value = await checkAuth();
-      if (userLogged.value && !path.includes("#")) router.push({ name: path });
-      else if (userLogged.value && path.includes("#")) {
-        setLoginRoute(path);
-        router.push({ name: path.split("#").shift() });
+
+      const parentSlug = path.split("/")[1],
+        accessPath = path.replace(`/${parentSlug}/redirect`, ""),
+        onlyPath = accessPath.split("#")[0];
+
+      if (userLogged.value && !accessPath.includes("#"))
+        router.push({ path: onlyPath });
+      else if (userLogged.value && accessPath.includes("#")) {
+        setLoginRoute(accessPath);
+        router.push({ path: onlyPath });
       } else {
-        setLoginRoute(path);
-        router.push({ name: "login" });
+        setLoginRoute(accessPath);
+        router.push({ path: `${parentSlug}/login` });
       }
     });
   },

@@ -25,14 +25,20 @@
     />
   </div>
 </template>
+
 <script>
-import BarShare from "@/modules/main/components/barShare";
-import { ref } from "vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import BarShare from "@/modules/main/components/barShare";
+import { ref } from "vue";
+
 const UseAssents = createNamespacedHelpers("assents");
+
 export default {
+  name: "ProductItemStore",
+
   components: { BarShare },
+
   props: {
     product: {
       type: Object,
@@ -41,6 +47,7 @@ export default {
       type: Boolean,
     },
   },
+
   setup(props) {
     let imageSt = 1;
     const prodImage = ref(props.product ? props.product.path : null),
@@ -62,5 +69,3 @@ export default {
   },
 };
 </script>
-
-<style></style>

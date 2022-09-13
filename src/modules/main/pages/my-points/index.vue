@@ -8,21 +8,22 @@
     <categories @clicked="pointHistoryAction" />
   </div>
 </template>
+
 <script>
 import PageTitle from "../../components/page-title";
 import CardHeader from "./components/CardHeader";
 import Categories from "./components/categories";
-import { ref } from "vue";
 import Points from "./components/points";
+import { ref } from "vue";
 
 export default {
   components: { Points, Categories, PageTitle, CardHeader },
-  setup() {
-    const show_points = ref(false);
 
-    function pointHistoryAction() {
-      show_points.value = !show_points.value;
-    }
+  setup() {
+    const show_points = ref(false),
+      pointHistoryAction = () => {
+        show_points.value = !show_points.value;
+      };
 
     return {
       pointHistoryAction,

@@ -23,6 +23,7 @@
     />
   </div>
 </template>
+
 <script>
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
 import NoContent from "@/modules/main/pages/courses/components/no-content";

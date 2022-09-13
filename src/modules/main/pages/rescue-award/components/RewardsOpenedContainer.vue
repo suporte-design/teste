@@ -13,15 +13,21 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers("rescue_award");
 import AwardOpenedItem from "./award-opened-item";
+
+const { useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
+  name: "RewardOpenedContainer",
+
   components: { AwardOpenedItem },
+
   setup() {
     const { in_request, last_reward_opened } = useGetters({
       in_request: "isInRequest",
       last_reward_opened: "getLastRewardOpened",
     });
+
     return {
       in_request,
       last_reward_opened,

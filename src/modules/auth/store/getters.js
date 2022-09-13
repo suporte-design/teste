@@ -1,50 +1,50 @@
-import { each } from 'lodash'
+import { each } from "lodash";
 /**
  * @param token
  * @returns {boolean}
  */
-export const hasToken = ({ token }) => !!token
+export const hasToken = ({ token }) => !!token;
 
 /**
  *
  * @param user
  * @returns {*}
  */
-export const getPhoto = ({ user }) => user.partner.logo_foto
+export const getPhoto = ({ user }) => user.partner.logo_foto;
 
 /**
  * @param user
  * @returns {string}
  */
-export const getFirstLatter = ({ user }) => user.nome[0] || '?'
+export const getFirstLatter = ({ user }) => user.nome[0] || "?";
 
 /**
  *
  * @param user
  * @return {*}
  */
-export const getFirstname = ({ user }) => user.nome.split(' ')[0] || user.nome
+export const getFirstname = ({ user }) => user.nome.split(" ")[0] || user.nome;
 
 /**
  *
  * @param user
  * @returns {*|null}
  */
-export const userPartnerId = ({ user }) => user.parceiro || null
+export const userPartnerId = ({ user }) => user.parceiro || null;
 
 /**
  *
  * @param user
  * @returns {*|null}
  */
-export const userSlug = ({ user }) => user.partner.slug || null
+export const userSlug = ({ user }) => user.partner.slug || null;
 
 /**
  *
  * @param user
  * @returns {*|null}
  */
-export const userEmail = ({ user }) => user.email || null
+export const userEmail = ({ user }) => user.email || null;
 
 /**
  *
@@ -52,25 +52,24 @@ export const userEmail = ({ user }) => user.email || null
  * @returns {*|null}
  */
 export const userEmailHidden = (state, getters) => {
-    if(getters.userEmail){
-        let replaced = '';
-        for(let i = -1; i < getters.userEmail.length; i++ ){
-            if(getters.userEmail.charAt(i) === '@') i = getters.userEmail.length;
-            else if(i > 2) replaced += getters.userEmail.charAt(i)
-        }
-
-        return getters.userEmail.replace(replaced, '*'.repeat(replaced.length))
+  if (getters.userEmail) {
+    let replaced = "";
+    for (let i = -1; i < getters.userEmail.length; i++) {
+      if (getters.userEmail.charAt(i) === "@") i = getters.userEmail.length;
+      else if (i > 2) replaced += getters.userEmail.charAt(i);
     }
-    return null
-}
+
+    return getters.userEmail.replace(replaced, "*".repeat(replaced.length));
+  }
+  return null;
+};
 
 /**
  *
  * @param user
  * @returns {*|null}
  */
-export const userId = ({ user }) => user.id || null
-
+export const userId = ({ user }) => user.id || null;
 
 /**
  * getter to skeleton description
@@ -78,20 +77,24 @@ export const userId = ({ user }) => user.id || null
  * @param sign_up_skeleton
  * @returns {*|{}}
  */
-export const getSignUpSkeleton = ({ sign_up_skeleton }) => sign_up_skeleton || {}
+export const getSignUpSkeleton = ({ sign_up_skeleton }) =>
+  sign_up_skeleton || {};
 
 export const getRegisterPersonType = ({ sign_up_skeleton }) => {
-    let types = ['PF', 'PJ']
-    if(sign_up_skeleton.params && sign_up_skeleton.params.user_who_can_register){
-        let value = sign_up_skeleton.params.user_who_can_register.value.toUpperCase()
-        if(value === 'PF'){
-            types = ['PF']
-        } else if( value === 'PJ' ){
-            types = ['PJ']
-        }
+  let types = ["PF", "PJ"];
+  if (
+    sign_up_skeleton.params &&
+    sign_up_skeleton.params.user_who_can_register
+  ) {
+    let value = sign_up_skeleton.params.user_who_can_register.value.toUpperCase();
+    if (value === "PF") {
+      types = ["PF"];
+    } else if (value === "PJ") {
+      types = ["PJ"];
     }
-    return types
-}
+  }
+  return types;
+};
 
 /**
  * export getter to skeleton sign up params
@@ -100,17 +103,16 @@ export const getRegisterPersonType = ({ sign_up_skeleton }) => {
  * @return {number}
  */
 export const getSignUpCreateApprovedStatus = ({ sign_up_skeleton }) => {
-    let status = 0
-    if(sign_up_skeleton && sign_up_skeleton.params){
-        each( sign_up_skeleton.params, (p) =>  {
-            if(p.var === 'default_partner_status'){
-                status = parseInt(p.value)
-            }
-        })
-    }
-    return status
-}
-
+  let status = 0;
+  if (sign_up_skeleton && sign_up_skeleton.params) {
+    each(sign_up_skeleton.params, (p) => {
+      if (p.var === "default_partner_status") {
+        status = parseInt(p.value);
+      }
+    });
+  }
+  return status;
+};
 
 /**
  * export getter to skeleton sign up params
@@ -119,14 +121,13 @@ export const getSignUpCreateApprovedStatus = ({ sign_up_skeleton }) => {
  * @return {number}
  */
 export const getSlugIsReadyOnly = ({ sign_up_skeleton }) => {
-    let status = false
-    if(sign_up_skeleton && sign_up_skeleton.params){
-        each( sign_up_skeleton.params, (p) =>  {
-            if(p.var === 'slug_readonly'){
-                status = p.value.toString() === 'true'
-            }
-        })
-    }
-    return status
-}
-
+  let status = false;
+  if (sign_up_skeleton && sign_up_skeleton.params) {
+    each(sign_up_skeleton.params, (p) => {
+      if (p.var === "slug_readonly") {
+        status = p.value.toString() === "true";
+      }
+    });
+  }
+  return status;
+};

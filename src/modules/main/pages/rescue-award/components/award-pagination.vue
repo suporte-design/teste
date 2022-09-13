@@ -3,12 +3,16 @@
     <q-pagination color="black" v-model="current" :max="total_page.last_page" />
   </div>
 </template>
+
 <script>
-import { ref, watch } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref, watch } from "vue";
+
 const { useActions } = createNamespacedHelpers("rescue_award");
 
 export default {
+  name: "AwardPagination",
+
   props: {
     total_page: {
       type: Object,
@@ -19,6 +23,7 @@ export default {
       required: true,
     },
   },
+
   setup(props) {
     const current = ref(1);
 

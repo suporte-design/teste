@@ -1,6 +1,7 @@
 <template>
   <span class="point">C</span>
 </template>
+
 <style scoped lang="scss">
 .point {
   padding: 8px 10px;

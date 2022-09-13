@@ -30,14 +30,13 @@
     </div>
   </div>
 </template>
+
 <script>
 export default {
-  components: {},
-  setup() {
-    return {};
-  },
+  name: "SaleItemSkeleton",
 };
 </script>
+
 <style lang="scss" scoped>
 .sale {
   .sale-item {

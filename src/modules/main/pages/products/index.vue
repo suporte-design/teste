@@ -69,13 +69,15 @@
     </q-tab-panel>
   </q-tab-panels>
 </template>
+
 <script>
-import pageTitle from "@/modules/main/components/page-title";
-import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
-import { ref, onMounted } from "vue";
-import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
 import FavoritesProductsContainer from "@/modules/main/pages/products/components/FavoritesProductsContainer";
+import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
+import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import pageTitle from "@/modules/main/components/page-title";
+import { ref, onMounted } from "vue";
+
 export default {
   components: {
     FavoritesProductsContainer,
@@ -83,6 +85,7 @@ export default {
     LandingPageEditor,
     pageTitle,
   },
+
   setup() {
     const tab = ref("favorites"),
       { user_id, user_slug, slug, products, getLandingPageLink } = useGetters({
@@ -115,7 +118,7 @@ export default {
   },
 };
 </script>
-<style scoped></style>
+
 <style lang="scss">
 /**
   no scoped style

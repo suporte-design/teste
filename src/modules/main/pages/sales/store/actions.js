@@ -1,6 +1,6 @@
-import services from '@/shared/http'
-import * as types from './mutation-types'
-import moment from 'moment'
+import services from "@/shared/http";
+import * as types from "./mutation-types";
+import moment from "moment";
 
 /**
  * set questions action
@@ -9,19 +9,20 @@ import moment from 'moment'
  * @param payload
  */
 export const setOrderData = ({ commit }, payload) => {
-    commit(types.SET_ORDERS, payload)
-}
+  commit(types.SET_ORDERS, payload);
+};
 
 export const setPeriodValue = ({ commit }, { period }) => {
+  const startDate = moment();
+  const dataFormatType = "YYYY-MM-DD";
 
-    const startDate = moment();
-    const dataFormatType = 'YYYY-MM-DD'
+  const created_at_end = startDate.format(dataFormatType);
+  const created_at_begin = startDate
+    .subtract(period, "days")
+    .format(dataFormatType);
 
-    const created_at_end = startDate.format(dataFormatType)
-    const created_at_begin = startDate.subtract(period, 'days').format(dataFormatType)
-
-    commit(types.SET_PERIOD, {created_at_end, created_at_begin})
-}
+  commit(types.SET_PERIOD, { created_at_end, created_at_begin });
+};
 
 /**
  * set questions action
@@ -30,8 +31,8 @@ export const setPeriodValue = ({ commit }, { period }) => {
  * @param in_request
  */
 export const setInRequest = ({ commit }, in_request) => {
-    commit(types.SET_IN_REQUEST, in_request)
-}
+  commit(types.SET_IN_REQUEST, in_request);
+};
 
 /**
  * action to fetch question
@@ -43,27 +44,34 @@ export const setInRequest = ({ commit }, in_request) => {
  * @param payload
  * @returns {*}
  */
-export const fetchOrdersAction = ({ dispatch, getters, state, rootGetters }, payload) => {
+export const fetchOrdersAction = (
+  { dispatch, getters, state, rootGetters },
+  payload
+) => {
+  return new Promise((resolve, reject) => {
+    if (!getters.getHasPeriod) {
+      dispatch("setPeriodValue", { period: 7 });
+    }
 
-    return new Promise( (resolve, reject) => {
+    dispatch("setInRequest", true);
 
-        if(! getters.getHasPeriod){
-            dispatch('setPeriodValue', { period: 7 })
-        }
+    let params = Object.assign(
+      {
+        ...state.period,
+        partner_id: rootGetters["auth/userPartnerId"],
+        orderby: "created_at|desc",
+        include_cancelled: true,
+      },
+      payload
+    );
 
-        dispatch('setInRequest', true)
-
-        let params = Object.assign({
-            ...state.period,
-            partner_id: rootGetters['auth/userPartnerId'],
-            orderby: "created_at|desc",
-            include_cancelled: true
-        }, payload)
-
-        services.sales.orders(params).then( (resources) => {
-            dispatch('setOrderData', resources)
-            resolve()
-        }).catch( (error) => reject(error) )
-            .finally( () => dispatch('setInRequest', false) )
-    })
-}
+    services.sales
+      .orders(params)
+      .then((resources) => {
+        dispatch("setOrderData", resources);
+        resolve();
+      })
+      .catch((error) => reject(error))
+      .finally(() => dispatch("setInRequest", false));
+  });
+};

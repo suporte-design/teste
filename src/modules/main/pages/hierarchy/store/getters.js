@@ -2,6 +2,6 @@
  * @param hierarchy
  * @return {{}}
  */
-export const getHierarchy = ({hierarchy}) => {
-    return hierarchy
-}
+export const getHierarchy = ({ hierarchy }) => {
+  return hierarchy;
+};

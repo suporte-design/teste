@@ -90,19 +90,13 @@ export default {
       get(props.sale, "customers.customer_p_f.name") ||
       get(props.sale, "customers.customer_p_j.customer_p_j");
 
-    const show_products = ref(false);
-
-    const created_date = moment(get(props.sale, "created_at")).format("LL");
-
-    const total = parseFloat(get(props.sale, "due_value") || 0);
-
-    const shipping_value = parseFloat(get(props.sale, "freight_value") || 0);
-
-    const status = get(props.sale, "order_status.description") || "unprocessed";
-
-    const status_class = get(props.sale, "order_status.mnemonico") || "unp";
-
-    const subtotal = total - shipping_value;
+    const show_products = ref(false),
+      created_date = moment(get(props.sale, "created_at")).format("LL"),
+      total = parseFloat(get(props.sale, "due_value") || 0),
+      shipping_value = parseFloat(get(props.sale, "freight_value") || 0),
+      status = get(props.sale, "order_status.description") || "unprocessed",
+      status_class = get(props.sale, "order_status.mnemonico") || "unp",
+      subtotal = total - shipping_value;
 
     const icon =
       {
@@ -131,6 +125,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .sale {
   &.AAP,

@@ -18,6 +18,7 @@ import { default as notifications } from "./notifications";
 import { default as partner } from "./partner";
 import { default as my_points } from "./my_points";
 import { default as library_assets } from "./library_assets";
+import { default as course } from "./course";
 
 export default {
   _404,
@@ -40,4 +41,5 @@ export default {
   global,
   my_points,
   library_assets,
+  course,
 };

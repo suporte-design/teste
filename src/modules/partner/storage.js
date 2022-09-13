@@ -38,6 +38,8 @@ export const deleteLoginRoute = () => Cookies.remove("route-to-redirect");
  * @param routeName
  */
 export const setLoginRoute = (routeName) => {
+  console.log(routeName);
+
   if (routeName.includes(ROUTES_WITH_TABS)) {
     const routeData = routeName.split("#");
     Cookies.set("route-to-redirect", routeData.shift(), {

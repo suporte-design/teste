@@ -43,6 +43,8 @@
 import { ref } from "vue";
 
 export default {
+  name: "Card",
+
   props: {
     title: {
       type: String,
@@ -77,6 +79,7 @@ export default {
       required: true,
     },
   },
+
   setup() {
     let isCompacted = ref(true),
       windowSize = ref(parseInt(Window.innerWidth) < 700);

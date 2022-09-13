@@ -68,11 +68,15 @@
   </div>
 </template>
 <script>
-import { ref } from "vue";
-import RewardItemMore from "./reward-item-more";
 import Pagination from "../../../components/pagination";
+import RewardItemMore from "./reward-item-more";
+import { ref } from "vue";
+
 export default {
+  name: "RewardItemsMore",
+
   components: { Pagination, RewardItemMore },
+
   props: {
     disabled: {
       required: true,
@@ -91,6 +95,7 @@ export default {
       required: true,
     },
   },
+  
   setup(props, root) {
     const resource = ref({}),
       bar = ref(false),

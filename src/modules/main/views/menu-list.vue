@@ -33,9 +33,9 @@
 </template>
 
 <script>
+import { useActions, useGetters } from "vuex-composition-helpers";
 import ContactComponent from "./contact-component.vue";
 import MenuItem from "./menu-item.vue";
-import { useActions, useGetters } from "vuex-composition-helpers";
 import { useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 import { sortBy } from "lodash";
