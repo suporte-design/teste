@@ -18,6 +18,7 @@
           :created-at="movement['created_at']"
           :to-receiver-value="movement['value']"
           :total-sale-value="movement['order_value']"
+          :reward-id="movement['reward_id']"
           :key="`movement-id-${movement['id']}`"
         />
       </div>
