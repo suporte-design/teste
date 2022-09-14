@@ -16,7 +16,7 @@
     transition-show="slide-up"
     transition-hide="slide-down"
   >
-    <q-card style="width: 750px; max-width: 80vw;">
+    <q-card style="width: 850px; max-width: 80vw;">
       <q-bar class="bg-black text-white">
         <q-icon name="photo_library" />
         <div class="text-bar">
@@ -57,11 +57,7 @@
             boundary-numbers
           />
         </div>
-        <div
-          v-else
-          class="bg-grey text-white text-center"
-          style="padding: 150px; border-radius: 10px"
-        >
+        <div v-else class="bg-grey-5 text-black text-center message">
           {{ $t("library_assets.me_store.no_images") }}
         </div>
       </q-card-section>
@@ -120,3 +116,11 @@ export default {
   },
 };
 </script>
+
+<style scoped lang="scss">
+.message {
+  padding: 150px;
+  border-radius: 10px;
+  font-size: 14pt;
+}
+</style>

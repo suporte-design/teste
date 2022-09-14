@@ -4,13 +4,13 @@
     v-if="resource.last_page > 1"
   >
     <q-pagination
+      color="black"
       v-model="current"
       :disable="disabled"
       @update:model-value="onUpdatedValue"
-      color="dark"
       :max-pages="$q.platform.is.mobile ? 7 : 10"
       :max="resource.last_page"
-      boundary-links
+      direction-links
     />
   </div>
 </template>
