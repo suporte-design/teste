@@ -4,8 +4,9 @@
       <choose-image-component
         :data="getAssets.data"
         :last_page="getAssets.last_page"
-        :selectedTotal="photos.length || [].length"
-        :photos="photos"
+        :selectedTotal="photosData.photos.length || [].length"
+        :photos="photosData.photos"
+        v-if="photosData.photos.length"
       />
       <div
         v-if="in_request === false && closeBoxes === false"
@@ -17,7 +18,7 @@
           :key="`image-upload-${index - 1}`"
         >
           <image-up-loader
-            :image="photos[index - 1] || {}"
+            :image="photosData.photos[index - 1] || []"
             :config="config"
             @image-uploaded="onUploadedImage"
             @image-deleted="onDeleteImage"
@@ -30,8 +31,8 @@
 
 <script>
 import ImageUpLoader from "@/modules/main/pages/me-store/components/imageUpLoader";
-import ChooseImageComponent from "./ChooseImageComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import ChooseImageComponent from "./ChooseImageComponent";
 import { notifyInfo } from "@/shared/helpers/notify";
 import { ref, nextTick, onMounted } from "vue";
 
@@ -43,9 +44,15 @@ export default {
   components: { ImageUpLoader, ChooseImageComponent },
 
   setup() {
-    const { photos, in_request, max_upload, config, getAssets } = useGetters({
+    const {
+        photosData,
+        in_request,
+        max_upload,
+        config,
+        getAssets,
+      } = useGetters({
         max_upload: "getPhotoMaxUpload",
-        photos: "getPhotos",
+        photosData: "getPhotos",
         config: "getImageUploadConf",
         in_request: "isInRequest",
         getAssets: "getAssets",
@@ -86,7 +93,7 @@ export default {
       closeBoxes,
       config,
       in_request,
-      photos,
+      photosData,
       onDeleteImage,
       onUploadedImage,
     };
