@@ -18,7 +18,7 @@ export default {
   points_message:
     "Ocorreu uma venda na plataforma. Nº do pedido: { external_key }",
   you_reward:
-    "Você realizou o resgate em <strong>{ type }</strong> com {value} dos seus créditos acumulados.",
+    "Você realizou o resgate em <strong>{ type }</strong> utilizando {value} dos seus créditos acumulados.",
   no_points:
     "Você ainda não atingiu uma quantidade de créditos que te permite sacar",
   no_stop: "Mas não desanime, continue tentando!!",
