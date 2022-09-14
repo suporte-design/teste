@@ -56,6 +56,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .q-list {
   list-style: none;

@@ -1,5 +1,5 @@
 <template>
-  <div class="row justify-center q-ma-lg">
+  <div class="row justify-center q-mb-lg q-mt-lg q-mr-sm q-ml-sm">
     <search-bar
       @updated="onSearchValueUpdated"
       :expanded="true"
@@ -7,7 +7,7 @@
       :placeholder="$t('products.search_product')"
     />
   </div>
-  <div class="row">
+  <div class="row" :class="$q.platform.is.mobile ? '' : 'q-mr-xl q-ml-xl'">
     <span class="alert-label">{{ $t("products.alert_label") }}</span>
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>

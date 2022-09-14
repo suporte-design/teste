@@ -33,6 +33,7 @@
       class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
     >
       {{ $t("my_points.award.min_rescue_value") }}
+      <br />
       <span>{{ toMoneyLabel(min_value) }}</span>
     </p>
     <div class="footer text-center">

@@ -7,8 +7,8 @@ import messages from "@/i18n/messages";
  * @type {Object}
  */
 const i18n = createI18n({
-    locale: 'pt-Br',
-    messages,
-})
+  locale: "pt-Br",
+  messages,
+});
 
-export default i18n
+export default i18n;

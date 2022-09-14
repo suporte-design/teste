@@ -108,9 +108,13 @@ export default {
   width: fit-content;
 }
 .search-wrapper.active {
-  width: calc(100% - 50px);
+  width: 90%;
 }
-
+.mobile {
+  .search-wrapper.active {
+    width: 100%;
+  }
+}
 .search-wrapper .input-holder {
   width: 40px;
   overflow: hidden;

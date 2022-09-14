@@ -18,17 +18,15 @@
           </q-item-label>
         </q-item>
       </div>
-      <div v-else>
+      <div v-else class="text-center">
         <a
           :href="getLandingPageLink + user_slug"
           target="_blank"
           rel="noopener noreferrer"
-          style="text-decoration: none"
+          style="text-decoration: none;"
         >
-          <q-item class="self-center q-mt-lg" target="_blank">
-            <q-item-label class="text-blue-11">
-              {{ $t("landing_page.seen_my_landing_page") }}
-            </q-item-label>
+          <q-item class="self-center q-mt-lg text-blue-11" target="_blank">
+            {{ $t("landing_page.seen_my_landing_page") }}
           </q-item></a
         >
       </div>
@@ -38,11 +36,9 @@
   <q-tabs
     v-model="tab"
     dense
-    class="text-grey custom-lp-tab q-ma-lg"
-    active-color="dark"
-    indicator-color="grey-6"
+    class="text-red custom-lp-tab"
+    active-color="black"
     align="center"
-    narrow-indicator
   >
     <q-tab name="products" :label="$t('products.my_products')" />
     <q-tab name="favorites" :label="$t('products.my_favorites')" />
@@ -120,26 +116,13 @@ export default {
 </script>
 
 <style lang="scss">
-/**
-  no scoped style
- */
-.desktop {
-  .custom-lp-tab {
-    display: flex;
-    justify-content: center;
-    .q-tabs__content {
-      .q-tab {
-        padding: 0 5em;
-      }
-    }
-  }
-}
-
 .custom-lp-tab {
   width: 100%;
+  display: flex;
+  justify-content: center;
   .q-tabs__content {
     background-color: #cfcfcf;
-    border-radius: 15px;
+    border-radius: 10px;
     max-width: fit-content;
     .q-tab__indicator {
       display: none;
