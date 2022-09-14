@@ -164,13 +164,13 @@ export default {
             lastViewId !== ck.id
           ) {
             checklist.value = ck;
-            seamless.value = true;
+            //   seamless.value = true;
           }
         });
       }
     };
 
-    fetchChecklistsAction();
+    fetchChecklistsAction().finally(setChecklist);
 
     return {
       seamless,
