@@ -70,11 +70,11 @@ export default {
 
     const getImgByType = (option_id) => {
       switch (option_id) {
-        case 9:
+        case 1:
           return "/icons-cards/voucher.png";
-        case 10:
+        case 2:
           return "/icons-cards/money.png";
-        case 11:
+        case 3:
           return "/icons-cards/giftcard.png";
       }
     };
