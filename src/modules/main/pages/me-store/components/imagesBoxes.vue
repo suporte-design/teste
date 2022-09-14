@@ -74,9 +74,6 @@ export default {
             nextTick(() => (closeBoxes.value = false));
           });
       };
-    const checkAsssetsData = (data) => {
-      return Object.keys(data).length > 0;
-    };
 
     onMounted(() => {
       fetchPartnerStoreAssets({ page: 1 });
@@ -92,7 +89,6 @@ export default {
       photos,
       onDeleteImage,
       onUploadedImage,
-      checkAsssetsData,
     };
   },
 };
