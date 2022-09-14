@@ -102,12 +102,12 @@ export default {
       onRequest = ref(false),
       checklist = ref(null),
       {
-        //  fetchChecklistsAction,
+        fetchChecklistsAction,
         setShowLatterChecklistAction,
         seenChecklistAction,
         checkUpChecklistAction,
       } = useActions([
-        //  "fetchChecklistsAction",
+        "fetchChecklistsAction",
         "checkUpChecklistAction",
         "setShowLatterChecklistAction",
         "seenChecklistAction",
@@ -164,13 +164,13 @@ export default {
             lastViewId !== ck.id
           ) {
             checklist.value = ck;
-            seamless.value = true;
+            //   seamless.value = true;
           }
         });
       }
     };
 
-    // fetchChecklistsAction().finally(setChecklist);
+    fetchChecklistsAction().finally(setChecklist);
 
     return {
       seamless,
