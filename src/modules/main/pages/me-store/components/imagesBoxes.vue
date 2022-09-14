@@ -4,9 +4,8 @@
       <choose-image-component
         :data="getAssets.data"
         :last_page="getAssets.last_page"
-        :selectedTotal="photosData.photos.length || [].length"
-        :photos="photosData.photos"
-        v-if="photosData.photos.length"
+        :selectedTotal="photos.length || [].length"
+        :photos="photos"
       />
       <div
         v-if="in_request === false && closeBoxes === false"
@@ -18,7 +17,7 @@
           :key="`image-upload-${index - 1}`"
         >
           <image-up-loader
-            :image="photosData.photos[index - 1] || []"
+            :image="photos[index - 1] || {}"
             :config="config"
             @image-uploaded="onUploadedImage"
             @image-deleted="onDeleteImage"
@@ -31,8 +30,8 @@
 
 <script>
 import ImageUpLoader from "@/modules/main/pages/me-store/components/imageUpLoader";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ChooseImageComponent from "./ChooseImageComponent";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyInfo } from "@/shared/helpers/notify";
 import { ref, nextTick, onMounted } from "vue";
 
@@ -44,15 +43,9 @@ export default {
   components: { ImageUpLoader, ChooseImageComponent },
 
   setup() {
-    const {
-        photosData,
-        in_request,
-        max_upload,
-        config,
-        getAssets,
-      } = useGetters({
+    const { photos, in_request, max_upload, config, getAssets } = useGetters({
         max_upload: "getPhotoMaxUpload",
-        photosData: "getPhotos",
+        photos: "getPhotos",
         config: "getImageUploadConf",
         in_request: "isInRequest",
         getAssets: "getAssets",
@@ -81,6 +74,9 @@ export default {
             nextTick(() => (closeBoxes.value = false));
           });
       };
+    const checkAsssetsData = (data) => {
+      return Object.keys(data).length > 0;
+    };
 
     onMounted(() => {
       fetchPartnerStoreAssets({ page: 1 });
@@ -93,9 +89,10 @@ export default {
       closeBoxes,
       config,
       in_request,
-      photosData,
+      photos,
       onDeleteImage,
       onUploadedImage,
+      checkAsssetsData,
     };
   },
 };

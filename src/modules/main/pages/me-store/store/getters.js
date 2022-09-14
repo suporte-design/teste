@@ -95,5 +95,5 @@ export const getMeStoreParams = (state) => {
  * @param state
  */
 export const getAssets = (state) => {
-  return state.assets || [];
+  return state.assets || {};
 };
