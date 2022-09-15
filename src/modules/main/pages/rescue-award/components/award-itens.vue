@@ -61,22 +61,28 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
-import { get } from "lodash";
-import moment from "moment";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import Awards from "./awards";
+import { get } from "lodash";
+import moment from "moment";
+import { ref } from "vue";
+
 export default {
+  name: "RewardItem",
+
   components: {
     Awards,
   },
+
   props: {
     reward: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
     const show_products = ref(false);
     const created_date = moment(get(props.reward, "created_at")).format("LL");
@@ -89,6 +95,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .reward {
   &.AAP,

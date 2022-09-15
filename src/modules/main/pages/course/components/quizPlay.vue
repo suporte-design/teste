@@ -44,15 +44,13 @@
         >
           <q-avatar icon="check_circle" color="positive" text-color="white" />
           <span class="q-ml-sm text-weight-medium text-grey-8">
-            Parabéns!! Você passou.<br />
-            Agora é muito importante que você salve o questionário para concluir
-            esta etapa.
+            {{ $t("course.quiz.congratulations") }}<br />
+            {{ $t("course.quiz.message_1") }}
           </span>
         </q-card-section>
         <q-card-section v-if="summary('status', 'success')">
           <span class="text-weight-medium text-grey-8">
-            Você também pode revisar o questionário agora, observe caso tenha
-            alguma anotação para você.
+            {{ $t("course.quiz.message_2") }}
           </span>
         </q-card-section>
         <q-card-section
@@ -61,8 +59,7 @@
         >
           <q-avatar icon="rule" color="negative" text-color="white" />
           <span class="q-ml-sm text-weight-medium text-grey-8">
-            Infelizmente você não obteve o numero de respostas corretas
-            necessárias para prosseguir, revise o questionário e tente novamente
+            {{ $t("course.quiz.message_3") }}
           </span>
         </q-card-section>
         <q-card-section>
@@ -72,9 +69,14 @@
               name="draw"
               size="1.5em"
             />
-            <div class="col-11">
-              Pontuação mínima: <b>{{ summary("minimun_score") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.min_points', {
+                  value: summary('minimun_score'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -82,9 +84,14 @@
               name="edit"
               size="1.5em"
             />
-            <div class="col-11">
-              Respostas corretas: <b>{{ summary("right") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.right_answers', {
+                  value: summary('right'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -92,9 +99,14 @@
               name="dangerous"
               size="1.5em"
             />
-            <div class="col-11">
-              Respostas incorretas: <b>{{ summary("wrong") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.wrong_answers', {
+                  value: summary('wrong'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -102,19 +114,34 @@
               name="dangerous"
               size="1.5em"
             />
-            <div class="col-11">
-              Pontuação: <b>{{ summary("score") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.total_answers', {
+                  value: summary('score'),
+                })
+              "
+            ></div>
           </div>
         </q-card-section>
         <q-card-actions align="right" v-if="summary('status', 'failed')">
-          <q-btn flat label="Entendi" color="dark" v-close-popup />
-        </q-card-actions>
-        <q-card-actions align="right" v-if="summary('status', 'success')">
-          <q-btn flat label="Revisar perguntas" color="dark" v-close-popup />
           <q-btn
             flat
-            label="Salvar"
+            :label="$t('course.quiz.ok')"
+            color="dark"
+            v-close-popup
+          />
+        </q-card-actions>
+        <q-card-actions align="right" v-if="summary('status', 'success')">
+          <q-btn
+            flat
+            :label="$t('course.quiz.review')"
+            color="dark"
+            v-close-popup
+          />
+          <q-btn
+            flat
+            :label="$t('course.quiz.save')"
             color="dark"
             @click="saveQuestion"
             v-close-popup

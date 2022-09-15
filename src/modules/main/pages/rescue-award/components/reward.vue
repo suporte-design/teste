@@ -33,6 +33,7 @@
       class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
     >
       {{ $t("my_points.award.min_rescue_value") }}
+      <br />
       <span>{{ toMoneyLabel(min_value) }}</span>
     </p>
     <div class="footer text-center">
@@ -68,23 +69,28 @@
   </div>
   <docs-pend-component v-model="docPend" :docs_pend="doc_pend.pend" />
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import RewardItems from "./reward-items";
-import RewardItems2 from "./reward-items-more";
-import docsPendComponent from "./docsPendComponent.vue";
-import RewardConfirmationModal from "./reward-confirmation-modal";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-const { useGetters } = createNamespacedHelpers("rescue_award");
+import RewardConfirmationModal from "./reward-confirmation-modal";
+import docsPendComponent from "./docsPendComponent.vue";
+import RewardItems2 from "./reward-items-more";
+import RewardItems from "./reward-items";
 import { ref } from "vue";
 
+const { useGetters } = createNamespacedHelpers("rescue_award");
+
 export default {
+  name: "Reward",
+
   components: {
     RewardItems,
     RewardItems2,
     RewardConfirmationModal,
     docsPendComponent,
   },
+
   props: {
     title: {
       type: String,
@@ -120,19 +126,20 @@ export default {
     },
     doc_pend: { type: Object, required: true },
   },
+
   setup(props) {
     const { in_request, in_request_modal } = useGetters({
       in_request: "tradeInRequest",
       in_request_modal: "tradeInRequest",
     });
 
-    function getImgByType() {
+    const getImgByType = () => {
       return {
         1: "/icons-cards/voucher.png",
         2: "/icons-cards/money.png",
         3: "/icons-cards/giftcard.png",
       }[props.type];
-    }
+    };
 
     const canRescueValue = () => props.amount >= props.min_value,
       docPend = ref(false),
@@ -152,6 +159,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .reward {
   &.disabled {

@@ -82,18 +82,20 @@
 </template>
 
 <script>
-import { ref } from "vue";
-import menuList from "./menu-list";
-import breadcrumbs from "./breadcrumbs";
-import cardUser from "./card-user";
-import cardNotifications from "./card-notifications";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import UserTermsCheck from "@/modules/main/views/userTermsCheck";
+import FooterComponent from "../components/FooterComponent.vue";
 import CardCluster from "@/modules/main/views/card-cluster";
 import CardStores from "@/modules/main/views/card-stores";
 import UserInfo from "@/modules/main/views/user-info";
-import UserTermsCheck from "@/modules/main/views/userTermsCheck";
-import FooterComponent from "../components/FooterComponent.vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import cardNotifications from "./card-notifications";
+import breadcrumbs from "./breadcrumbs";
+import cardUser from "./card-user";
+import menuList from "./menu-list";
+import { ref } from "vue";
+
 const partnerNamespace = createNamespacedHelpers("partner");
+
 export default {
   components: {
     UserTermsCheck,
@@ -114,8 +116,12 @@ export default {
         partner: "getPartner",
         logo: "getPartnerParentLogo",
       });
+
     return {
       partner,
+      logo,
+      drawer,
+      miniState,
       changeTheme: function() {
         if (document.body.classList.contains("theme-light-dark")) {
           document.body.classList.remove("theme-light-dark");
@@ -126,16 +132,8 @@ export default {
         }
       },
       myTweak() {
-        // "offset" is a Number (pixels) that refers to the total
-        // height of header + footer that occupies on screen,
-        // based on the QLayout "view" prop configuration
-
-        // this is actually what the default style-fn does in Quasar
         return { minHeight: "65vh" };
       },
-      logo,
-      drawer,
-      miniState,
     };
   },
 };

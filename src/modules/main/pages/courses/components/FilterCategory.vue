@@ -10,7 +10,7 @@
     v-model="model"
     :options="options"
     @update:model-value="setFilterValue"
-    label="Categoria"
+    :label="$t('course.category')"
   />
 </template>
 

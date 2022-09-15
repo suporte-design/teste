@@ -16,7 +16,10 @@
       :style="{ maxHeight: '120px', height: '100%' }"
       @error="imageFetchFailed = true"
     />
-    <div class="description" v-html="course.subtitle || 'Sem subtitulo'" />
+    <div
+      class="description"
+      v-html="course.subtitle || $t('course.no_subtitle')"
+    ></div>
     <div class="q-gutter-y-md column">
       <q-rating
         model-value="5"
@@ -33,7 +36,11 @@
       unelevated
       color="dark"
       :to="{ name: 'courses.desc', params: { slug: course.slug } }"
-      :label="pointToEnroll > 0 ? pointToEnroll + ' Créditos' : 'Gratuito'"
+      :label="
+        pointToEnroll > 0
+          ? pointToEnroll + $t('course.credit')
+          : $t('course.free')
+      "
     />
   </div>
 </template>

@@ -3,31 +3,34 @@
     class="course default-shadow default-card-border bg-white q-pa-lg default-rounded"
   >
     <q-item
-      class="title"
+      class="text-center text-weight-bold"
       :to="{ name: 'course', params: { id: course.enroll_id } }"
       >{{ course.name }}</q-item
     >
     <q-img
       :src="imageThumb"
       position="cover"
-      :style="{ maxHeight: '120px', height: '100%' }"
+      :style="{ maxHeight: '150px', height: '100%' }"
       @error="imageFetchFailed = true"
     />
     <q-linear-progress size="xl" :value="100" color="green" rounded />
-    <div class="code">COD: {{ course.slug }}</div>
+    <div class="code">
+      {{ $t("course.cod", { value: course.slug }) }}
+    </div>
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular full-width"
-      unelevated
+      class="default-rounded text-weight-regular full-width"
       color="dark"
       :to="{ name: 'course.certificate', params: { slug: course.enroll_slug } }"
-      label="Obter Certificado"
+      :label="$t('course.get_certificate')"
     />
   </div>
 </template>
+
 <script>
-import { ref, computed } from "vue";
-import { isJson } from "@/shared/helpers/stringManipulations";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { isJson } from "@/shared/helpers/stringManipulations";
+import { ref, computed } from "vue";
+
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {

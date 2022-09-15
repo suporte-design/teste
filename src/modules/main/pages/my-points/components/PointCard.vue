@@ -26,11 +26,17 @@
     </div>
   </div>
 </template>
+
 <script>
 import PointsCounter from "./pointsCounter";
+
 export default {
+  name: "PointCard",
+
   components: { PointsCounter },
+
   emits: ["clicked"],
+
   props: {
     value: {
       type: Number,
@@ -52,6 +58,7 @@ export default {
       type: String,
     },
   },
+
   setup() {
     return {
       getImg: (img) => `/dash-icons/${img}`,
@@ -59,6 +66,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .label-color {
   color: #79899d;

@@ -13,16 +13,22 @@
     </div>
   </div>
 </template>
+
 <script>
+import CarouselBanner from "@/modules/main/pages/landing-pages/components/carouselBanner";
 import SelectBanners from "@/modules/main/pages/landing-pages/components/selectBanners";
-import { ref } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyInfo } from "@/shared/helpers/notify";
-import CarouselBanner from "@/modules/main/pages/landing-pages/components/carouselBanner";
 import { filter, find } from "lodash";
+import { ref } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("landing_page");
+
 export default {
+  name: "LandingPageEditor",
+
   components: { CarouselBanner, SelectBanners },
+
   setup() {
     const { fetchLpProducts, storeLpBannersSelected } = useActions([
         "fetchLpProducts",
@@ -36,26 +42,25 @@ export default {
 
     fetchLpProducts().finally(() => (inRequest.value = false));
 
-    function onBannerSelected(ids) {
-      inRequest.value = true;
-      storeLpBannersSelected(ids)
-        .then(() => {
-          notifyInfo("notify.success");
-        })
-        .catch(() => {
-          notifyInfo("notify.success");
-        })
-        .finally(() => (inRequest.value = false));
-    }
-
-    const getBanners = () => {
-      return filter(available_banners.value, (b) => {
-        return !!find(
-          selected_banners.value,
-          (s) => s.lp_template_carousel_id === b.id
-        );
-      });
-    };
+    const onBannerSelected = (ids) => {
+        inRequest.value = true;
+        storeLpBannersSelected(ids)
+          .then(() => {
+            notifyInfo("notify.success");
+          })
+          .catch(() => {
+            notifyInfo("notify.success");
+          })
+          .finally(() => (inRequest.value = false));
+      },
+      getBanners = () => {
+        return filter(available_banners.value, (b) => {
+          return !!find(
+            selected_banners.value,
+            (s) => s.lp_template_carousel_id === b.id
+          );
+        });
+      };
 
     return {
       inRequest,

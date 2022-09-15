@@ -4,7 +4,7 @@
       class="q-ma-sm default-rounded text-weight-regular"
       unelevated
       color="dark"
-      label="Marcar como concluido"
+      :label="$t('course.finish_buttom')"
       @click="onButtonClick"
     />
   </div>

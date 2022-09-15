@@ -27,10 +27,13 @@
             />
 
             <div v-if="!skeleton">
-              <span class="text-weight-bold mobile-medium">
-                {{ $t("global.order") }}:
+              <span
+                class="text-weight-bold mobile-medium text-uppercase"
+                style="font-size: 10pt;"
+              >
+                {{ $t("commission.protocol") }}:
               </span>
-              #{{ orderExternalId }}
+              #{{ rewardId }}
             </div>
           </div>
           <div>
@@ -56,10 +59,6 @@
             class="text-subtitle2"
             animation="fade"
           />
-          <div v-if="!skeleton" class="row justify-between">
-            <span class="q-mr-sm">{{ $t("commission.the_sale") }}:</span>
-            <span>{{ toMoneyLabel(totalSaleValue) }}</span>
-          </div>
           <div v-if="!skeleton" class="text-weight-medium row justify-between">
             <span class="q-mr-sm">{{ $t("commission.to_receiver") }}:</span>
             <span>{{ toMoneyLabel(toReceiverValue) }}</span>
@@ -82,6 +81,9 @@ export default {
       type: String,
     },
     orderExternalId: {
+      type: String,
+    },
+    rewardId: {
       type: String,
     },
     totalSaleValue: {

@@ -35,12 +35,17 @@
     </q-item>
   </q-slide-item>
 </template>
+
 <script>
-import moment from "moment";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifyInfo } from "@/shared/helpers/notify";
+import moment from "moment";
+
 const { useActions } = createNamespacedHelpers("notifications");
+
 export default {
+  name: "MessageItem",
+
   props: {
     itemClass: {
       type: String,
@@ -58,15 +63,15 @@ export default {
       required: true,
     },
   },
+
   setup(props) {
     const { putNotificationAsReadAction } = useActions([
       "putNotificationAsReadAction",
     ]);
 
-    function setItemAsReady(action = null) {
-      if (props.message.read_at) {
-        return action ? action() : null;
-      }
+    const setItemAsReady = (action = null) => {
+      if (props.message.read_at) return action ? action() : null;
+
       putNotificationAsReadAction(props.message)
         .then(() => {
           notifyInfo("notifications.readySuccess");
@@ -77,53 +82,53 @@ export default {
         .finally(() => {
           if (action) action();
         });
-    }
+    };
 
     let startTime = moment(props.message.start_date);
     const dateFormatted = startTime.isSame(new Date(), "day")
       ? startTime.calendar()
       : startTime.format("LL");
 
-    function getContentFormatted() {
-      if (typeof props.message.content === "object") {
-        if (
-          props.message.content &&
-          Object.prototype.hasOwnProperty.call(props.message.content, "body")
-        ) {
-          return props.message.content.body;
-        } else return null;
-      } else {
-        return props.message.content;
-      }
-    }
-
-    function routeName() {
-      if (typeof props.message.content === "object") {
-        if (
-          props.message.content &&
-          Object.prototype.hasOwnProperty.call(
-            props.message.content,
-            "route_name"
-          )
-        ) {
-          return { name: props.message.content.route_name };
+    const getContentFormatted = () => {
+        if (typeof props.message.content === "object") {
+          if (
+            props.message.content &&
+            Object.prototype.hasOwnProperty.call(props.message.content, "body")
+          ) {
+            return props.message.content.body;
+          } else return null;
+        } else {
+          return props.message.content;
         }
-      }
-      return null;
-    }
+      },
+      routeName = () => {
+        if (typeof props.message.content === "object") {
+          if (
+            props.message.content &&
+            Object.prototype.hasOwnProperty.call(
+              props.message.content,
+              "route_name"
+            )
+          ) {
+            return { name: props.message.content.route_name };
+          }
+        }
+        return null;
+      };
 
     return {
+      dateFormatted,
+      routeName,
+      setItemAsReady,
+      getContentFormatted,
       onLeft({ reset }) {
         setItemAsReady(reset);
       },
-      setItemAsReady,
-      getContentFormatted,
-      routeName,
-      dateFormatted,
     };
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .text-cs-subtitle {
   font-weight: 300 !important;

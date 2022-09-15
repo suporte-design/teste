@@ -39,7 +39,7 @@
       </template>
     </q-option-group>
     <p v-else class="text-negative default-card-border q-mt-lg">
-      Sem respostas cadastradas para a pergunta
+      {{ $t("course.no_answers_to_question") }}
     </p>
   </div>
 </template>

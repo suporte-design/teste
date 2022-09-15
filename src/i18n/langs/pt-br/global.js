@@ -1,5 +1,4 @@
 export default {
-  
   moneyTypeLabel: "R$",
   products: "Produtos",
   total: "Total",
@@ -61,7 +60,7 @@ export default {
   whatsapp: "Whatsapp",
   twitter: "Twitter",
   show_more: "Ver Mais",
-  show_less: 'Ver Menos',
+  show_less: "Ver Menos",
   my_store: "Minha Loja",
   save: "Salvar",
   confirm: "confirmar",

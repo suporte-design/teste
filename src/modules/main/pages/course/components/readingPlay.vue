@@ -3,7 +3,7 @@
     <div class="reading-play">
       <div class="content">
         <p class="title" v-if="contentable.name">{{ contentable.name }}</p>
-        <div v-html="contentable.text" />
+        <div v-html="contentable.text"></div>
       </div>
     </div>
     <next-course-button v-if="contentable.isFinished" class="finish-button" />

@@ -30,6 +30,7 @@
 
 <script>
 import BarShare from "@/modules/main/components/barShare";
+
 export default {
   name: "card-store",
 

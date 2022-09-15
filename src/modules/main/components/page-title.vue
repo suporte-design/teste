@@ -9,7 +9,7 @@
   >
     <span class="row justify-between">
       <span class="title-content row items-center">
-        <span>
+        <span class="text-uppercase">
           {{ $t(title) }}
         </span>
         <span class="q-ml-lg">
@@ -33,12 +33,16 @@
     </span>
   </h1>
 </template>
+
 <script>
 import ShowUpVideo from "@/modules/main/components/showUpVideo";
 import { ref } from "vue";
 
 export default {
+  name: "PageTitle",
+
   components: { ShowUpVideo },
+
   props: {
     titleClass: {
       type: Object,
@@ -64,6 +68,7 @@ export default {
       required: true,
     },
   },
+
   setup(props) {
     const clicked_count = ref(0),
       onTooltipClick = () => {
@@ -79,6 +84,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .title {
   color: #3e4956;
@@ -109,7 +115,6 @@ export default {
     content: none;
   }
 }
-
 .mobile {
   .title {
     font-size: 15px;

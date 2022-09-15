@@ -68,6 +68,7 @@
     <all-awards :reward="reward" />
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import allAwards from "./all-awards";

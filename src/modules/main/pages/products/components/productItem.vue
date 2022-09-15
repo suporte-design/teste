@@ -53,28 +53,34 @@
     </div>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { notifyInfo } from "@/shared/helpers/notify";
 import BarShare from "@/modules/main/components/barShare";
+import { notifyInfo } from "@/shared/helpers/notify";
 import { ref } from "vue";
 
 const UseAssents = createNamespacedHelpers("assents");
 const { useActions } = createNamespacedHelpers("products");
 
 export default {
+  name: "ProductItem",
+
   components: { BarShare },
+
   props: {
     product: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
-    const prodImage = ref(props.product.path);
-    const favoriteInProcess = ref(false);
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+    const prodImage = ref(props.product.path),
+      favoriteInProcess = ref(false),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+
     let imageSt = 1;
 
     const { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
@@ -82,7 +88,7 @@ export default {
       "removeProductsFromFavorite",
     ]);
 
-    function favoriteClick() {
+    const favoriteClick = () => {
       favoriteInProcess.value = true;
       let process = null;
       if (!props.product.favorite) {
@@ -99,26 +105,26 @@ export default {
         });
       }
       process.finally(() => {});
-    }
+    };
 
-    function onErrorImage() {
+    const onErrorImage = () => {
       if (imageSt === 1) {
         prodImage.value = props.product.origin_link;
         imageSt++;
       } else {
         prodImage.value = ImgNotFound;
       }
-    }
+    };
 
-    function openProduct() {
+    const openProduct = () => {
       window.open(props.product.shared_link, "_blank");
-    }
+    };
 
     return {
       prodImage,
       favoriteInProcess,
-      favoriteClick,
       toMoneyLabel,
+      favoriteClick,
       onErrorImage,
       openProduct,
     };
