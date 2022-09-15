@@ -85,12 +85,11 @@ export default {
       { token } = authNamespace.useState(["token"]);
 
     const getAllImages = () => {
-      all_images.value = props.photos.map((image) => image.full_url);
-    };
+        all_images.value = props.photos.map((image) => image.full_url);
+      },
+      verifyImage = (image) => all_images.value.includes(image);
 
     getAllImages();
-
-    const verifyImage = (image) => all_images.value.includes(image);
 
     const selectImage = (image) => {
         loading.value = !loading.value;
@@ -107,7 +106,7 @@ export default {
                 });
                 notify(t("library_assets.me_store.success"), "blue");
               });
-            }, 500);
+            }, 1000);
           })
           .catch(() => {
             notify(t("library_assets.me_store.fail"), "red");
