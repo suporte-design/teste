@@ -102,7 +102,10 @@ import { notifyInfo } from "@/shared/helpers/notify";
 const { useGetters, useActions } = createNamespacedHelpers("me_store");
 
 export default {
+  name: "EcommPersonalization",
+
   components: { UploadPhoto, Avatar },
+
   setup() {
     const toggle = ref(false),
       title = ref(null),
@@ -117,7 +120,7 @@ export default {
         "fetchParametersByKeys",
       ]);
 
-    function setValues() {
+    const setValues = () => {
       if (Object.entries(ecomm.value).length === 0) return;
 
       const {
@@ -129,7 +132,7 @@ export default {
       title.value = highlight_text;
       description.value = highlight_description;
       toggle.value = !!show_networks;
-    }
+    };
 
     watch(in_request, () => {
       if (in_request.value === false) {
@@ -137,7 +140,7 @@ export default {
       }
     });
 
-    function save() {
+    const save = () => {
       storeEcomm({
         highlight_text: title.value,
         highlight_description: description.value,
@@ -145,7 +148,7 @@ export default {
       }).catch(() => {
         notifyInfo("notify.unprocessed_error_on_save");
       });
-    }
+    };
 
     setValues();
 
@@ -172,6 +175,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .safe-skeleton {
   position: absolute;

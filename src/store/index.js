@@ -1,7 +1,7 @@
-import { createStore } from 'vuex'
+import { createStore } from "vuex";
 
-import modules from '@/store/modules'
+import modules from "@/store/modules";
 
 export default createStore({
-  modules: modules
-})
+  modules: modules,
+});

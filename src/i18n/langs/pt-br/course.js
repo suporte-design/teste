@@ -40,7 +40,7 @@ export default {
   get_certificate: "Obter certificado",
   cod: "COD: { value }",
 
-  credits: " Créditos",
+  credit: " Créditos",
   free: "Gratuito",
   no_subtitle: "Sem subtítulo",
   category: "Categoria",

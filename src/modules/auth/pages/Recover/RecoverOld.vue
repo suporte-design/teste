@@ -75,7 +75,7 @@ export default {
         partner: "partner/getPartner",
       });
 
-    function onSubmit(values, actions) {
+    const onSubmit = (values, actions) => {
       in_request.value = true;
       sendEmailAction({
         email: values.email,
@@ -107,7 +107,7 @@ export default {
         .finally(() => {
           in_request.value = false;
         });
-    }
+    };
 
     return {
       partner,

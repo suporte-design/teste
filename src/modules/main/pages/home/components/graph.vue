@@ -24,14 +24,19 @@
     />
   </div>
 </template>
+
 <script>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import VueHighcharts from "vue3-highcharts";
 import { ref, computed } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 
 const { useActions, useGetters } = createNamespacedHelpers("home");
+
 export default {
+  name: "Graph",
+
   components: { "vue3-highcharts": VueHighcharts },
+
   setup() {
     const in_request = ref(true),
       { data } = useGetters({ data: "getVisitantsGraphData" }),
@@ -109,7 +114,7 @@ export default {
       };
     });
 
-    function fakeChart() {
+    const fakeChart = () => {
       let series = [];
       while (series.length < 15) {
         series.push(Math.floor(Math.random() * 100) + 1);
@@ -127,19 +132,17 @@ export default {
       ];
 
       return fake;
-    }
+    };
 
     const onRender = () => {
-      console.log("Chart rendered");
-    };
-
-    const onUpdate = () => {
-      console.log("Chart updated");
-    };
-
-    const onDestroy = () => {
-      console.log("Chart destroyed");
-    };
+        console.log("Chart rendered");
+      },
+      onUpdate = () => {
+        console.log("Chart updated");
+      },
+      onDestroy = () => {
+        console.log("Chart destroyed");
+      };
 
     return {
       in_request,
@@ -152,6 +155,7 @@ export default {
   },
 };
 </script>
+
 <style scoped lang="scss">
 .vue-highcharts {
   width: 100%;

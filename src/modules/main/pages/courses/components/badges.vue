@@ -38,9 +38,9 @@ export default {
       { clearBadgeAction } = useActions(["clearBadgeAction"]),
       model = ref(null);
 
-    function remove(badge) {
+    const remove = (badge) => {
       clearBadgeAction(badge);
-    }
+    };
 
     return {
       model,

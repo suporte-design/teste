@@ -142,7 +142,7 @@ export default {
     const rootForm = ref(undefined);
     rootForm.value = undefined;
 
-    function onSubmit(values) {
+    const onSubmit = (values) => {
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
@@ -159,7 +159,7 @@ export default {
       } else {
         notifySuccess("actions.address_changed_success");
       }
-    }
+    };
 
     const onZipCodeChanged = (value) => {
       rootForm.value.validationSchema.fields.zip_code
