@@ -229,7 +229,7 @@
                 name="videocam"
                 size="1.5em"
               />
-              <div class="col-11">Arquivos de video</div>
+              <div class="col-11">Arquivos de vídeo</div>
             </div>
             <div
               class="row no-wrap text-grey-7 q-mt-md"
@@ -251,7 +251,7 @@
                 name="playlist_add"
                 size="1.5em"
               />
-              <div class="col-11">Questionario de conteudo</div>
+              <div class="col-11">Questionário de conteúdo</div>
             </div>
             <div class="row no-wrap text-grey-7 q-mt-md">
               <q-icon
@@ -279,7 +279,7 @@
               class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md"
               v-if="course.points_to_enroll"
             >
-              Serão cobrados da sua conta o valor de
+              Serão cobrados o valor de
               {{ course.points_to_enroll }} créditos da sua conta,
             </p>
             <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md" v-else>
