@@ -99,7 +99,7 @@ export default {
           recaptcha_response: { token }.token,
           slug_parent: slugPartner.value,
           slug: formData.store_name,
-          approved: 0,
+          // approved: 0,
           email: formData.email,
           fone: formData.phone,
           facebook_id: formData.facebook_id,
