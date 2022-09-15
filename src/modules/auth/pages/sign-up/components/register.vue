@@ -23,21 +23,24 @@
     <footer-content v-if="docContent" :doc-content="docContent" />
   </q-intersection>
 </template>
+
 <script>
-import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import ConfirmDialog from "@/modules/auth/pages/sign-up/components/confirmDialog";
 import FooterContent from "@/modules/auth/pages/sign-up/components/footerContent";
+import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
-import { ref, nextTick } from "vue";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useRoute } from "vue-router";
 import { useReCaptcha } from "vue-recaptcha-v3";
+import { useRoute } from "vue-router";
+import { ref, nextTick } from "vue";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 const { useActions, useGetters } = createNamespacedHelpers("auth");
 
 export default {
+  name: "Register",
+
   components: {
     FormStepTwo,
     FormStepOne,
@@ -45,7 +48,9 @@ export default {
     ConfirmDialog,
     SocialSignUp,
   },
+
   emits: ["submitted"],
+
   props: {
     layout: {
       require: true,
@@ -56,17 +61,19 @@ export default {
       type: Array,
     },
   },
+
   setup(props, root) {
-    const stepper = ref(1);
-    const docContent = ref(null);
+    const stepper = ref(1),
+      docContent = ref(null);
+
     const { slugPartner } = partnerNamespace.useGetters({
         slugPartner: "getPartnerSlug",
       }),
       { slug_readonly, person_types } = useGetters({
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
-      });
-    const route = useRoute(),
+      }),
+      route = useRoute(),
       { fetchTerms } = useActions(["fetchTerms"]);
 
     let formData = {};
@@ -117,35 +124,33 @@ export default {
         root.emit("submitted", Object.assign(route.query, data));
       };
 
-    function onStepOneFinished(values) {
-      formData = Object.assign(formData, values);
-      stepper.value = 2;
-    }
-
-    function onStepTwoFinished(values) {
-      formData = Object.assign(formData, values);
-      submit();
-    }
-
-    function changedPersonType(type) {
-      docContent.value = null;
-      nextTick(() => {
-        fetchTerms({ type }).then(({ data }) => {
-          docContent.value = {
-            content: data.length ? data[0].doc : [],
-            type: type,
-          };
+    const onStepOneFinished = (values) => {
+        formData = Object.assign(formData, values);
+        stepper.value = 2;
+      },
+      onStepTwoFinished = (values) => {
+        formData = Object.assign(formData, values);
+        submit();
+      },
+      changedPersonType = (type) => {
+        docContent.value = null;
+        nextTick(() => {
+          fetchTerms({ type }).then(({ data }) => {
+            docContent.value = {
+              content: data.length ? data[0].doc : [],
+              type: type,
+            };
+          });
         });
-      });
-    }
+      };
 
     changedPersonType("pf");
 
     return {
-      person_types,
-      slug_readonly,
       stepper,
       docContent,
+      person_types,
+      slug_readonly,
       changedPersonType,
       onStepOneFinished,
       onStepTwoFinished,
@@ -153,6 +158,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .title {
   font-size: 25px;
