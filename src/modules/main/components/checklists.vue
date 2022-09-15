@@ -15,13 +15,18 @@
     </div>
   </div>
 </template>
+
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Checklist from "./checklist";
+
 const { useGetters } = createNamespacedHelpers("components");
 
 export default {
+  name: "Checklists",
+
   components: { Checklist },
+
   setup() {
     const { checklists } = useGetters({
       checklists: "getChecklists",

@@ -173,7 +173,6 @@ export const fetchVerifyLandingPageLink = ({ dispatch }, payload) => {
     services.products
       .landingPageLink(payload)
       .then(({ partner_landing_page_link }) => {
-        console.log(partner_landing_page_link.value);
         dispatch("setLandingPageLink", partner_landing_page_link.value);
         resolve();
       })

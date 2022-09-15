@@ -38,13 +38,14 @@
 </template>
 
 <script>
-import period from "./components/period";
-import saleItem from "./components/sale-item";
-import pageTitle from "@/modules/main/components/page-title";
-import Pagination from "@/modules/main/components/pagination";
-import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import SaleItemSkeleton from "@/modules/main/pages/sales/components/sale-item-skeleton";
+import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Pagination from "@/modules/main/components/pagination";
+import pageTitle from "@/modules/main/components/page-title";
+import saleItem from "./components/sale-item";
+import period from "./components/period";
+
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
 export default {
@@ -56,6 +57,7 @@ export default {
     pageTitle,
     saleItem,
   },
+
   setup() {
     const { in_request, sales, pagination } = useGetters({
         in_request: "getInRequest",
@@ -75,5 +77,3 @@ export default {
   },
 };
 </script>
-
-<style scoped lang="scss"></style>

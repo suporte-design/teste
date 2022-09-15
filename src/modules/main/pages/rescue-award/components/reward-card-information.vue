@@ -23,14 +23,17 @@
 
 <script>
 import { ref } from "vue";
+
 export default {
   name: "reward-card-information",
+
   props: {
     data: {
       type: String,
       required: true,
     },
   },
+
   setup() {
     const show_infos = ref(true);
     return {

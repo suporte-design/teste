@@ -5,19 +5,24 @@
     </q-item-section>
     <q-item-section class="full-width">
       <q-item-label class="text-cs-title">
-        <q-skeleton width="100px"  />
+        <q-skeleton width="100px" />
       </q-item-label>
-      <q-item-label class="full-width  text-cs-subtitle"><q-skeleton/></q-item-label>
+      <q-item-label class="full-width  text-cs-subtitle"
+        ><q-skeleton
+      /></q-item-label>
     </q-item-section>
   </q-item>
 </template>
+
 <script>
 export default {
+  name: "MessageItemSkeleton",
+
   props: {
     showIcon: {
       type: Boolean,
       required: true,
     },
   },
-}
+};
 </script>

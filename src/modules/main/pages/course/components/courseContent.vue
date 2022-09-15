@@ -7,17 +7,23 @@
   </component>
   <no-content v-else />
 </template>
+
 <script>
-import VideoPlay from "@/modules/main/pages/course/components/videoPlay";
+import { contentHasFinished } from "@/modules/main/pages/course/store/helpers";
 import ReadingPlay from "@/modules/main/pages/course/components/readingPlay";
+import NoContent from "@/modules/main/pages/course/components/no-content";
+import VideoPlay from "@/modules/main/pages/course/components/videoPlay";
 import QuizPlay from "@/modules/main/pages/course/components/quizPlay";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref, watch, nextTick } from "vue";
-import NoContent from "@/modules/main/pages/course/components/no-content";
-import { contentHasFinished } from "@/modules/main/pages/course/store/helpers";
+
 const { useGetters } = createNamespacedHelpers("course");
+
 export default {
+  name: "CourseContent",
+
   components: { NoContent, QuizPlay, ReadingPlay, VideoPlay },
+
   setup() {
     const { content } = useGetters({
         content: "getCourseOpened",
@@ -25,7 +31,7 @@ export default {
       dynamicComponentName = ref(null),
       mutableContent = ref(null);
 
-    function setDynamicComponent() {
+    const setDynamicComponent = () => {
       if (content.value) {
         mutableContent.value = content.value.contentable;
         mutableContent.value.isFinished = contentHasFinished(content.value);
@@ -45,7 +51,9 @@ export default {
       } else {
         mutableContent.value = null;
       }
-    }
+    };
+
+    setDynamicComponent();
 
     watch(content, () => {
       dynamicComponentName.value = null;
@@ -53,8 +61,6 @@ export default {
         setDynamicComponent();
       });
     });
-
-    setDynamicComponent();
 
     return {
       content,
@@ -64,4 +70,3 @@ export default {
   },
 };
 </script>
-<style lang="scss"></style>

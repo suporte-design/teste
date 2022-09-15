@@ -1,4 +1,4 @@
-import { baseUrlAdmin } from "@/shared/http/api";
+import { baseUrlAdmin, baseURL } from "@/shared/http/api";
 
 /**
  * @me_store-services
@@ -46,5 +46,14 @@ export default {
     method: "GET",
     url: "api/v1/parameters/byKeys",
     baseURL: baseUrlAdmin,
+  }),
+
+  /**
+   * @returns {{method: string, url: string, baseURL: string}}
+   */
+  getAssetsByPartnerStore: () => ({
+    method: "GET",
+    url: "api/v1/assets?target=partner_store",
+    baseURL: baseURL,
   }),
 };

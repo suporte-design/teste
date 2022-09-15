@@ -62,33 +62,28 @@
     </div>
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import moment from "moment";
 import { ref } from "vue";
 
 export default {
+  name: "AwardVoucher",
+
   props: {
     reward: {
       type: Object,
       required: true,
     },
   },
+
   setup() {
     const showMore = ref(false);
 
-    const formatDescription = (txt) => {
-      return txt.substring(0, 200);
-    };
-
-    const formatDate = (date) => {
-      return moment(date).format("DD/MM/YYYY  HH:mm:ss");
-    };
-
-    const changeCodeValue = (txt) => {
-      const code = txt.substring(0, 2);
-      return `${code}*********`;
-    };
+    const formatDescription = (txt) => txt.substring(0, 200),
+      formatDate = (date) => moment(date).format("DD/MM/YYYY  HH:mm:ss"),
+      changeCodeValue = (txt) => `${txt.substring(0, 2)}*********`;
 
     return {
       formatDescription,
@@ -101,6 +96,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .body-content {
   background-color: white;

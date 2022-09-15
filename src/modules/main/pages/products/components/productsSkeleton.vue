@@ -5,20 +5,25 @@
     </div>
   </div>
 </template>
+
 <script>
 import ProductSkeleton from "@/modules/main/pages/products/components/productSkeleton";
+
 export default {
-  components: {ProductSkeleton}
-}
+  name: "ProductsSkeleton",
+
+  components: { ProductSkeleton },
+};
 </script>
+
 <style scoped lang="scss">
-.min-width-p{
+.min-width-p {
   max-width: 250px;
 }
-.mobile{
-  .min-width-p{
+.mobile {
+  .min-width-p {
     min-width: 250px;
-    zoom: .5;
+    zoom: 0.5;
   }
 }
 </style>

@@ -19,6 +19,7 @@
 </template>
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+
 const partnerNamespace = createNamespacedHelpers("partner");
 const authNamespace = createNamespacedHelpers("auth");
 

@@ -38,15 +38,21 @@
     </q-item>
   </div>
 </template>
+
 <script>
-import { ref } from "vue";
-import myUpload from "vue-image-crop-upload";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifyInfo } from "@/shared/helpers/notify";
+import myUpload from "vue-image-crop-upload";
+import { ref } from "vue";
+
 const accountStore = createNamespacedHelpers("account");
 const authStore = createNamespacedHelpers("auth");
+
 export default {
+  name: "UploadPhoto",
+
   components: { myUpload },
+  
   setup() {
     const dialog = ref(false),
       { config } = accountStore.useGetters({
@@ -57,13 +63,12 @@ export default {
       { removeAccountPhoto } = accountStore.useActions(["removeAccountPhoto"]),
       inRequest = ref(false);
 
-    function cropUploadSuccess(partner) {
-      setUserPartnerAction(partner);
-    }
+    const cropUploadSuccess = (partner) => {
+        setUserPartnerAction(partner);
+      },
+      cropUploadFail = () => {};
 
-    function cropUploadFail() {}
-
-    function deletePhotoClick() {
+    const deletePhotoClick = () => {
       inRequest.value = true;
       removeAccountPhoto()
         .then(() => {
@@ -73,18 +78,17 @@ export default {
           notifyError("notify.unprocessed_error_on_delete");
         })
         .finally(() => (inRequest.value = false));
-    }
-
-    function showUploader() {
-      dialog.value = true;
-    }
-
-    const srcFileSet = () => {
-      // tamanho da imagem como 1mb
-      if (photo && photo.length > 0) {
-        return photo[0].url;
-      }
     };
+
+    const showUploader = () => {
+        dialog.value = true;
+      },
+      srcFileSet = () => {
+        // tamanho da imagem como 1mb
+        if (photo && photo.length > 0) {
+          return photo[0].url;
+        }
+      };
 
     return {
       dialog,

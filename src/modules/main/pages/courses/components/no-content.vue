@@ -19,7 +19,7 @@
                 'text-h5': $q.platform.is.mobile,
               }"
             >
-              Nenhum curso aqui, por enquanto...
+              {{ $t("course.no_courses") }}
             </div>
           </div>
         </template>

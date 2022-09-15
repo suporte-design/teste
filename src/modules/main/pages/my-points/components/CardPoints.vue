@@ -95,20 +95,6 @@
               :img-src="image.image_url"
             />
           </q-carousel>
-
-          <div
-            v-for="(image, i) in JSON.parse(carousel_images)"
-            :key="i"
-            class="q-mt-sm  text-weight-bolder "
-          >
-            <p
-              v-if="i == slide"
-              style="font-size: 9pt;"
-              class="q-pt-none text-grey-8 text-justify"
-            >
-              {{ image.image_description }}
-            </p>
-          </div>
         </div>
       </q-card-section>
     </q-card>
@@ -120,6 +106,8 @@ import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { ref, onMounted } from "vue";
 
 export default {
+  name: "CardPoints",
+
   props: {
     backgroundColor: {
       type: String,
@@ -152,6 +140,7 @@ export default {
     partner: { required: true, type: Object },
     carousel_images: { type: Object },
   },
+
   setup(props) {
     const isExpanded = ref(false),
       cardPoints = ref(null),

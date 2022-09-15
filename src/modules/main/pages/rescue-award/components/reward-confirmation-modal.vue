@@ -82,12 +82,14 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-const { useActions } = createNamespacedHelpers("rescue_award");
 import { useRouter } from "vue-router";
 import { ref } from "vue";
 
+const { useActions } = createNamespacedHelpers("rescue_award");
+
 export default {
   name: "RewardConfirmationModal",
+
   props: {
     disabled: {
       required: true,
@@ -106,15 +108,13 @@ export default {
   setup(props) {
     const router = useRouter(),
       { rescueReward } = useActions(["rescueReward"]),
-      canRescueValue = () => {
-        return props.data.amount >= props.data.min_value;
-      },
+      canRescueValue = () => props.data.amount >= props.data.min_value,
       select = (item = null) => {
         item;
         if (canRescueValue()) {
           let data = {
             amount: props.data.point,
-            reward_option_id: props.option.reward_option_id,
+            reward_option_type: 2, // 2 type of money reward
             external_id: null,
             quantity: 1,
           };

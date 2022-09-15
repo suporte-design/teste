@@ -192,73 +192,71 @@
     </q-dialog>
   </div>
 </template>
+
 <script>
-import { computed, ref } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useRoute, useRouter } from "vue-router";
-import { isJson } from "@/shared/helpers/stringManipulations";
-import { filter, isArray } from "lodash";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { isJson } from "@/shared/helpers/stringManipulations";
+import { useRoute, useRouter } from "vue-router";
+import { filter, isArray } from "lodash";
+import { computed, ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers("assents");
+
 export default {
+  name: "show_old",
+
   setup() {
-    const route = useRoute();
-    const router = useRouter();
-
-    const { fetchCourseBySlug, actionToEnrollCourse } = useActions([
-      "fetchCourseBySlug",
-      "actionToEnrollCourse",
-    ]);
-
-    const course = ref(null),
+    const route = useRoute(),
+      router = useRouter(),
+      { fetchCourseBySlug, actionToEnrollCourse } = useActions([
+        "fetchCourseBySlug",
+        "actionToEnrollCourse",
+      ]),
+      course = ref(null),
       in_request = ref(false),
       imageFetchFailed = ref(false),
       confirm = ref(false);
 
-    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
-
-    const imageThumb = computed(() => {
-      if (imageFetchFailed.value || course.value === null) {
-        return ImgNotFound;
-      } else if (isJson(course.value.images_videos)) {
-        return JSON.parse(course.value.images_videos).capa_medium;
-      } else {
-        return course.value.images_videos;
-      }
-    });
+    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
+      imageThumb = computed(() => {
+        if (imageFetchFailed.value || course.value === null) {
+          return ImgNotFound;
+        } else if (isJson(course.value.images_videos)) {
+          return JSON.parse(course.value.images_videos).capa_medium;
+        } else {
+          return course.value.images_videos;
+        }
+      });
 
     const requisites = computed(() => {
-      if (course.value === null) {
-        return [];
-      } else if (isJson(course.value.skills_required)) {
-        return JSON.parse(course.value.skills_required);
-      } else if (isArray(course.value.skills_required)) {
-        return course.value.skills_required;
-      } else {
-        return course.value.skills_required;
-      }
-    });
+        if (course.value === null) return [];
+        else if (isJson(course.value.skills_required))
+          return JSON.parse(course.value.skills_required);
+        else if (isArray(course.value.skills_required))
+          return course.value.skills_required;
+        else return course.value.skills_required;
+      }),
+      contentCourse = computed(() => {
+        if (course.value === null) {
+          return {
+            video: 0,
+            post: 0,
+          };
+        } else {
+          return {
+            video: filter(course.value.contents, (c) => {
+              return c.contentable_type.toLowerCase().match("video") !== null;
+            }).length,
+            post: filter(course.value.contents, (c) => {
+              return c.contentable_type.toLowerCase().match("text") !== null;
+            }).length,
+          };
+        }
+      });
 
-    const contentCourse = computed(() => {
-      if (course.value === null) {
-        return {
-          video: 0,
-          post: 0,
-        };
-      } else {
-        return {
-          video: filter(course.value.contents, (c) => {
-            return c.contentable_type.toLowerCase().match("video") !== null;
-          }).length,
-          post: filter(course.value.contents, (c) => {
-            return c.contentable_type.toLowerCase().match("text") !== null;
-          }).length,
-        };
-      }
-    });
-
-    function fetchCourse() {
+    const fetchCourse = () => {
       in_request.value = true;
       fetchCourseBySlug({
         slug: route.params.slug,
@@ -269,11 +267,11 @@ export default {
         .finally(() => {
           in_request.value = false;
         });
-    }
+    };
 
     fetchCourse();
 
-    function enrollCourse() {
+    const enrollCourse = () => {
       actionToEnrollCourse({ id: course.value.id })
         .then((enroll) => {
           notifySuccess();
@@ -281,24 +279,23 @@ export default {
         })
         .catch(({ errors }) => {
           notifyError();
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
+          if (errors) Object.values(errors).forEach(notifyError);
         });
-    }
+    };
 
     return {
-      expand_description: ref(false),
       course,
       confirm,
+      imageThumb,
       requisites,
       contentCourse,
+      expand_description: ref(false),
       enrollCourse,
-      imageThumb,
     };
   },
 };
 </script>
+
 <style scoped lang="scss">
 .content-description {
   position: relative;

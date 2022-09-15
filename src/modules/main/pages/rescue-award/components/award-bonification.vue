@@ -39,12 +39,15 @@
     </div>
   </div>
 </template>
+
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import moment from "moment";
 import { ref } from "vue";
 
 export default {
+  name: "AwardBonification",
+
   props: {
     reward: {
       type: Object,
@@ -53,13 +56,8 @@ export default {
   },
 
   setup() {
-    const formatDate = (date) => {
-      return moment(date).format("DD/MM/YYYY  HH:mm:ss");
-    };
-
-    const formatPrevDate = (date) => {
-      return moment(date).format("DD/MM/YYYY");
-    };
+    const formatDate = (date) => moment(date).format("DD/MM/YYYY  HH:mm:ss");
+    const formatPrevDate = (date) => moment(date).format("DD/MM/YYYY");
 
     return {
       formatDate,
@@ -70,6 +68,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .body-content {
   background-color: white;

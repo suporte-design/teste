@@ -18,17 +18,15 @@
           </q-item-label>
         </q-item>
       </div>
-      <div v-else>
+      <div v-else class="text-center">
         <a
           :href="getLandingPageLink + user_slug"
           target="_blank"
           rel="noopener noreferrer"
-          style="text-decoration: none"
+          style="text-decoration: none;"
         >
-          <q-item class="self-center q-mt-lg" target="_blank">
-            <q-item-label class="text-blue-11">
-              {{ $t("landing_page.seen_my_landing_page") }}
-            </q-item-label>
+          <q-item class="self-center q-mt-lg text-blue-11" target="_blank">
+            {{ $t("landing_page.seen_my_landing_page") }}
           </q-item></a
         >
       </div>
@@ -38,11 +36,9 @@
   <q-tabs
     v-model="tab"
     dense
-    class="text-grey custom-lp-tab q-ma-lg"
-    active-color="dark"
-    indicator-color="grey-6"
+    class="text-red custom-lp-tab"
+    active-color="black"
     align="center"
-    narrow-indicator
   >
     <q-tab name="products" :label="$t('products.my_products')" />
     <q-tab name="favorites" :label="$t('products.my_favorites')" />
@@ -69,13 +65,15 @@
     </q-tab-panel>
   </q-tab-panels>
 </template>
+
 <script>
-import pageTitle from "@/modules/main/components/page-title";
-import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
-import { ref, onMounted } from "vue";
-import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
 import FavoritesProductsContainer from "@/modules/main/pages/products/components/FavoritesProductsContainer";
+import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
+import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import pageTitle from "@/modules/main/components/page-title";
+import { ref, onMounted } from "vue";
+
 export default {
   components: {
     FavoritesProductsContainer,
@@ -83,6 +81,7 @@ export default {
     LandingPageEditor,
     pageTitle,
   },
+
   setup() {
     const tab = ref("favorites"),
       { user_id, user_slug, slug, products, getLandingPageLink } = useGetters({
@@ -115,28 +114,15 @@ export default {
   },
 };
 </script>
-<style scoped></style>
-<style lang="scss">
-/**
-  no scoped style
- */
-.desktop {
-  .custom-lp-tab {
-    display: flex;
-    justify-content: center;
-    .q-tabs__content {
-      .q-tab {
-        padding: 0 5em;
-      }
-    }
-  }
-}
 
+<style lang="scss">
 .custom-lp-tab {
   width: 100%;
+  display: flex;
+  justify-content: center;
   .q-tabs__content {
     background-color: #cfcfcf;
-    border-radius: 15px;
+    border-radius: 10px;
     max-width: fit-content;
     .q-tab__indicator {
       display: none;

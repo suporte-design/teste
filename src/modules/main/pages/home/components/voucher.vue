@@ -1,5 +1,8 @@
 <template>
-  <div v-if="in_request" class="full-width full-height bg-grey-3 relative-position column justify-between">
+  <div
+    v-if="in_request"
+    class="full-width full-height bg-grey-3 relative-position column justify-between"
+  >
     <q-skeleton
       class="absolute-top"
       width="100%"
@@ -14,14 +17,17 @@
       <q-skeleton width="100%" height="40px" />
     </div>
   </div>
-  <div v-if="voucher" class="card-voucher full-height q-pa-md bg-white text-ds-grey" >
-    <div v-if="!voucher" class="title" >{{ $t("dashboard.voucher_title") }}</div>
+  <div
+    v-if="voucher"
+    class="card-voucher full-height q-pa-md bg-white text-ds-grey"
+  >
+    <div v-if="!voucher" class="title">{{ $t("dashboard.voucher_title") }}</div>
     <page-title
-        :floating="false"
-        :title-class="{'title-small': true}"
-        :tooltip="partnerVoucherHelp"
-        :title='$t("dashboard.voucher_title")'
-        class="q-mb-lg"
+      :floating="false"
+      :title-class="{ 'title-small': true }"
+      :tooltip="partnerVoucherHelp"
+      :title="$t('dashboard.voucher_title')"
+      class="q-mb-lg"
     >
     </page-title>
     <div class="row text-center justify-center q-ma-lg">
@@ -39,10 +45,10 @@
   </div>
   <div v-else class="card-voucher full-height q-pa-md bg-white text-ds-grey">
     <page-title
-        :floating="false"
-        :title-class="{'title-small': true}"
-        :title='$t("dashboard.voucher_title")'
-        class="q-mb-lg"
+      :floating="false"
+      :title-class="{ 'title-small': true }"
+      :title="$t('dashboard.voucher_title')"
+      class="q-mb-lg"
     >
     </page-title>
     <div class="row text-center justify-center q-ma-lg">
@@ -54,20 +60,23 @@
     </div>
   </div>
 </template>
+
 <script>
-import VoucherIcon from "@/modules/main/components/voucherIcon";
-import BarShare from "@/modules/main/components/barShare";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
+import VoucherIcon from "@/modules/main/components/voucherIcon";
 import PageTitle from "@/modules/main/components/page-title";
+import BarShare from "@/modules/main/components/barShare";
+import { ref } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
-
 const partnerStore = createNamespacedHelpers("partner");
 
 export default {
+  name: "Voucher",
+
   components: { BarShare, VoucherIcon, PageTitle },
+
   setup() {
     const in_request = ref(true),
       { voucher } = useGetters({
@@ -81,15 +90,7 @@ export default {
         partnerVoucherHelp: "getPartnerVoucherHelp",
       });
 
-    function getLink(link){
-      if(typeof link === "string"){
-        return link
-      }
-      else {
-        return link.content
-      }
-    }
-
+    const getLink = (link) => (typeof link === "string" ? link : link.content);
 
     fetchVoucher().finally(() => (in_request.value = false));
 
@@ -104,6 +105,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .card-voucher .title {
   text-transform: uppercase;

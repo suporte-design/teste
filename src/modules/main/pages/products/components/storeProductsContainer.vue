@@ -1,5 +1,5 @@
 <template>
-  <div class="row justify-center q-ma-lg">
+  <div class="row justify-center q-mb-lg q-mt-lg q-mr-sm q-ml-sm">
     <search-bar
       @updated="onSearchValueUpdated"
       :expanded="true"
@@ -7,7 +7,7 @@
       :placeholder="$t('products.search_custom')"
     />
   </div>
-  <div class="row">
+  <div class="row" :class="$q.platform.is.mobile ? '' : 'q-mr-xl q-ml-xl'">
     <span class="alert-label">{{ $t("products.alert_label") }}</span>
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>
@@ -25,17 +25,23 @@
     />
   </div>
 </template>
+
 <script>
-import SearchBar from "@/modules/main/components/search-bar";
 import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
 import Products from "@/modules/main/pages/products/components/products";
 import CardInfo from "@/modules/main/pages/me-store/components/card-info";
-import { ref } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import SearchBar from "@/modules/main/components/search-bar";
 import Pagination from "@/modules/main/components/pagination";
+import { ref } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("products");
+
 export default {
+  name: "StoreProductsContainer",
+
   components: { Pagination, CardInfo, Products, ProductsSkeleton, SearchBar },
+
   setup() {
     const { products, pagination } = useGetters({
         products: "getStoreProducts",
@@ -47,17 +53,16 @@ export default {
       ]),
       in_request = ref(true);
 
-    function fetch(payload = {}) {
-      in_request.value = true;
-      fetchStoreProductsAction(payload).finally(
-        () => (in_request.value = false)
-      );
-    }
-
-    function onSearchValueUpdated(value) {
-      setStoreFilterValue({ filter: value });
-      fetch();
-    }
+    const fetch = (payload = {}) => {
+        in_request.value = true;
+        fetchStoreProductsAction(payload).finally(
+          () => (in_request.value = false)
+        );
+      },
+      onSearchValueUpdated = (value) => {
+        setStoreFilterValue({ filter: value });
+        fetch();
+      };
 
     fetch();
 
@@ -71,6 +76,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .alert-label {
   font-size: 0.9em;

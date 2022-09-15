@@ -13,17 +13,21 @@
     />
   </div>
 </template>
+
 <script>
-import awardGift from "./award-gift.vue";
-import awardVoucher from "./award-voucher.vue";
 import awardBonification from "./award-bonification.vue";
+import awardVoucher from "./award-voucher.vue";
+import awardGift from "./award-gift.vue";
 
 export default {
+  name: "AllAwards",
+
   components: {
     awardGift,
     awardVoucher,
     awardBonification,
   },
+
   props: {
     reward: {
       type: Object,

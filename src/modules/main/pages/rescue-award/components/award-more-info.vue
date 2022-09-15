@@ -16,23 +16,28 @@
     </q-card>
   </q-expansion-item>
 </template>
+
 <script>
 export default {
   name: "award-more-info",
+
   props: {
     moreinfo: {
       type: Array,
       required: true,
     },
   },
+
   setup(props) {
     const verifyMoreInfo = () => {
       return props.moreinfo.length;
     };
+
     return { verifyMoreInfo };
   },
 };
 </script>
+
 <style scoped>
 .label {
   color: blue;

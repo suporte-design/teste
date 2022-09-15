@@ -11,10 +11,13 @@
     :autoinit="true"
   />
 </template>
+
 <script>
 import Vue3AutoCounter from "vue3-autocounter";
 
 export default {
+  name: "PointsCounter",
+
   props: {
     colorClass: {
       default: "colorClassBlack",
@@ -24,11 +27,13 @@ export default {
       default: 0,
     },
   },
+
   components: {
     "vue3-autocounter": Vue3AutoCounter,
   },
 };
 </script>
+
 <style lang="scss">
 .colorClassWhite {
   color: #c6c6c6;

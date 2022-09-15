@@ -4,8 +4,12 @@
   </div>
 </template>
 <script>
+
 import Certificate from "@/modules/main/pages/course/certificate";
+
 export default {
+  name: "public.certificate",
+  
   components: { Certificate },
 };
 </script>

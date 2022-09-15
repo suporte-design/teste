@@ -30,8 +30,10 @@
     </template>
   </div>
 </template>
+
 <script>
 import { ref } from "vue";
+
 export default {
   name: "card-reward",
   props: {
@@ -48,14 +50,17 @@ export default {
       default: "",
     },
   },
+
   setup() {
     const isCompacted = ref(true);
+
     return {
       isCompacted,
     };
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .card-reward {
   width: 100%;

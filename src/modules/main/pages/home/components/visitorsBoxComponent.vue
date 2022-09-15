@@ -17,7 +17,6 @@
           class="full-width"
           color="dark"
           :label="$t('global.period')"
-          :model-value="model"
           v-model="model"
         />
       </div>
@@ -73,23 +72,26 @@
 </template>
 
 <script>
-import VueHighcharts from "vue3-highcharts";
-import PageTitle from "@/modules/main/components/page-title";
-import Vue3autocounter from "vue3-autocounter";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters, useActions } = createNamespacedHelpers("home");
-import i18n from "@/i18n/wrappers/i18n";
-const t = i18n.global.t;
+import PageTitle from "@/modules/main/components/page-title";
 import { reactive, ref, onMounted, watch, computed } from "vue";
+import Vue3autocounter from "vue3-autocounter";
+import VueHighcharts from "vue3-highcharts";
+import i18n from "@/i18n/wrappers/i18n";
 import moment from "moment";
+
+const t = i18n.global.t;
+const { useGetters, useActions } = createNamespacedHelpers("home");
 
 export default {
   name: "visitorsBoxComponent",
+
   components: {
     PageTitle,
     "vue3-autocounter": Vue3autocounter,
     "vue3-highcharts": VueHighcharts,
   },
+
   setup() {
     const model = ref({
         label: t("sales.today"),

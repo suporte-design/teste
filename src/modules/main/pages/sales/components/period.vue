@@ -7,7 +7,6 @@
       class="bg-white"
       outlined
       :label="$t('global.period')"
-      :model-value="model"
       v-model="model"
       @update:model-value="periodChanged"
     />
@@ -15,18 +14,23 @@
 </template>
 
 <script>
-import { ref, reactive } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("sales");
 import i18n from "@/i18n/wrappers/i18n";
+import { ref, reactive } from "vue";
+
+const { useActions } = createNamespacedHelpers("sales");
 const t = i18n.global.t;
+
 export default {
+  name: "Period",
+
   props: {
     disabled: {
       types: Boolean,
       default: false,
     },
   },
+
   setup() {
     const model = ref({
         label: t("sales.lasted_n_days", { n: 7 }),

@@ -86,8 +86,14 @@ export const getImageUploadConf = (state, getters, rootState) => {
 
 /**
  * @param state
-
  */
 export const getMeStoreParams = (state) => {
   return state.me_store_params || {};
+};
+
+/**
+ * @param state
+ */
+export const getAssets = (state) => {
+  return state.assets || {};
 };

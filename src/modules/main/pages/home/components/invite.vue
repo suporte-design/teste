@@ -29,8 +29,8 @@
   >
     <page-title
       class="q-mb-lg"
-      :title="$t('dashboard.invite_title',{ value: maxValue })"
-      :title-class="{'title-small': true}"
+      :title="$t('dashboard.invite_title', { value: maxValue })"
+      :title-class="{ 'title-small': true }"
       :tooltip="bonusInviteHelp"
       :floating="false"
     >
@@ -53,15 +53,21 @@
         </q-item-label>
       </q-knob>
     </div>
-    <bar-share :title="message" :link="signUpRoute.url" class="full-width" color="#79899d" />
+    <bar-share
+      :title="message"
+      :link="signUpRoute.url"
+      class="full-width"
+      color="#79899d"
+    />
   </div>
 </template>
+
 <script>
-import BarShare from "@/modules/main/components/barShare";
-import { ref } from "vue";
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
-import { useRouter } from "vue-router";
 import PageTitle from "@/modules/main/components/page-title";
+import BarShare from "@/modules/main/components/barShare";
+import { useRouter } from "vue-router";
+import { ref } from "vue";
 
 const namespacedHelpers = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
@@ -74,7 +80,7 @@ export default {
 
     const valueBase = ref(0),
       maxValue = ref(0),
-      message = ref(''),
+      message = ref(""),
       percent = ref(0),
       { invites } = namespacedHelpers.useGetters({
         invites: "getInvites",
@@ -87,18 +93,17 @@ export default {
         bonusInviteHelp: "getPartnerBonusInviteHelp",
       });
 
-    const { fetchInvites } = namespacedHelpers.useActions(["fetchInvites"]);
-
-    const router = useRouter();
-    const signUpRoute = router.resolve({
-      name: "sign.up",
-      params: {
-        slug: partner_slug.value,
-      },
-      query: {
-        indicated_by: user_slug.value,
-      },
-    });
+    const { fetchInvites } = namespacedHelpers.useActions(["fetchInvites"]),
+      router = useRouter(),
+      signUpRoute = router.resolve({
+        name: "sign.up",
+        params: {
+          slug: partner_slug.value,
+        },
+        query: {
+          indicated_by: user_slug.value,
+        },
+      });
 
     signUpRoute.url = window.location.origin + signUpRoute.href;
 
@@ -128,6 +133,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .card-invite .title {
   text-transform: uppercase;

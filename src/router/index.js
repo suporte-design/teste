@@ -1,13 +1,13 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import beforeEach from './beforeEach'
+import { createRouter, createWebHistory } from "vue-router";
+import beforeEach from "./beforeEach";
 
-import routes from './routes'
+import routes from "./routes";
 
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
-  routes
-})
+  routes,
+});
 
-router.beforeEach(beforeEach)
+router.beforeEach(beforeEach);
 
-export default router
+export default router;

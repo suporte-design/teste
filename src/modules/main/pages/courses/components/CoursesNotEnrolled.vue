@@ -23,14 +23,20 @@
     />
   </div>
 </template>
+
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
-import Pagination from "@/modules/main/components/pagination";
 import NoContent from "@/modules/main/pages/courses/components/no-content";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Pagination from "@/modules/main/components/pagination";
+
 const { useGetters, useActions } = createNamespacedHelpers("courses");
+
 export default {
+  name: "CoursesNotEnrolled",
+
   components: { NoContent, Pagination, CourseItem },
+
   setup() {
     const { fetchCoursesAction } = useActions(["fetchCoursesAction"]),
       { courses, in_request, pagination } = useGetters({
@@ -50,17 +56,16 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .courses-wrapper {
-  max-width: 1320px;
   margin: 0 auto;
 }
-
 .course-display {
   width: 100%;
   max-width: 300px;
   height: 400px;
-  margin: 10px 15px;
+  margin: 5px 5px;
 }
 .mobile {
   .course-display {

@@ -44,15 +44,13 @@
         >
           <q-avatar icon="check_circle" color="positive" text-color="white" />
           <span class="q-ml-sm text-weight-medium text-grey-8">
-            Parabéns!! Você passou.<br />
-            Agora é muito importante que você salve o questionário para concluir
-            esta etapa.
+            {{ $t("course.quiz.congratulations") }}<br />
+            {{ $t("course.quiz.message_1") }}
           </span>
         </q-card-section>
         <q-card-section v-if="summary('status', 'success')">
           <span class="text-weight-medium text-grey-8">
-            Você também pode revisar o questionário agora, observe caso tenha
-            alguma anotação para você.
+            {{ $t("course.quiz.message_2") }}
           </span>
         </q-card-section>
         <q-card-section
@@ -61,8 +59,7 @@
         >
           <q-avatar icon="rule" color="negative" text-color="white" />
           <span class="q-ml-sm text-weight-medium text-grey-8">
-            Infelizmente você não obteve o numero de respostas corretas
-            necessárias para prosseguir, revise o questionário e tente novamente
+            {{ $t("course.quiz.message_3") }}
           </span>
         </q-card-section>
         <q-card-section>
@@ -72,9 +69,14 @@
               name="draw"
               size="1.5em"
             />
-            <div class="col-11">
-              Pontuação mínima: <b>{{ summary("minimun_score") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.min_points', {
+                  value: summary('minimun_score'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -82,9 +84,14 @@
               name="edit"
               size="1.5em"
             />
-            <div class="col-11">
-              Respostas corretas: <b>{{ summary("right") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.right_answers', {
+                  value: summary('right'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -92,9 +99,14 @@
               name="dangerous"
               size="1.5em"
             />
-            <div class="col-11">
-              Respostas incorretas: <b>{{ summary("wrong") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.wrong_answers', {
+                  value: summary('wrong'),
+                })
+              "
+            ></div>
           </div>
           <div class="row no-wrap text-grey-7 q-mt-md">
             <q-icon
@@ -102,19 +114,34 @@
               name="dangerous"
               size="1.5em"
             />
-            <div class="col-11">
-              Pontuação: <b>{{ summary("score") }}</b>
-            </div>
+            <div
+              class="col-11"
+              v-html="
+                $t('course.quiz.total_answers', {
+                  value: summary('score'),
+                })
+              "
+            ></div>
           </div>
         </q-card-section>
         <q-card-actions align="right" v-if="summary('status', 'failed')">
-          <q-btn flat label="Entendi" color="dark" v-close-popup />
-        </q-card-actions>
-        <q-card-actions align="right" v-if="summary('status', 'success')">
-          <q-btn flat label="Revisar perguntas" color="dark" v-close-popup />
           <q-btn
             flat
-            label="Salvar"
+            :label="$t('course.quiz.ok')"
+            color="dark"
+            v-close-popup
+          />
+        </q-card-actions>
+        <q-card-actions align="right" v-if="summary('status', 'success')">
+          <q-btn
+            flat
+            :label="$t('course.quiz.review')"
+            color="dark"
+            v-close-popup
+          />
+          <q-btn
+            flat
+            :label="$t('course.quiz.save')"
             color="dark"
             @click="saveQuestion"
             v-close-popup
@@ -124,30 +151,36 @@
     </q-dialog>
   </div>
 </template>
+
 <script>
-import QuestionOption from "@/modules/main/pages/course/components/questionOption";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
-import { filter, find, orderBy, pickBy, get } from "lodash";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import {
   contentHasFinished,
   summaryScore,
 } from "@/modules/main/pages/course/store/helpers";
 import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
+import QuestionOption from "@/modules/main/pages/course/components/questionOption";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { filter, find, orderBy, pickBy, get } from "lodash";
+import { ref } from "vue";
+
 const { useActions } = createNamespacedHelpers("course");
 
 export default {
+  name: "QuizPlay",
+
   components: { NextCourseButton, QuestionOption },
+
   props: {
     contentable: {
       type: Object,
       required: true,
     },
   },
+
   setup(props) {
-    const questionnaire = ref(null);
-    const data_form = ref([]),
+    const questionnaire = ref(null),
+      data_form = ref([]),
       canFinish = ref(false),
       inRequest = ref(false),
       showMessage = ref(false),
@@ -162,21 +195,20 @@ export default {
       hasFinished.value = true;
     }
 
-    function checkIfCanFinish() {
-      canFinish.value =
-        questionnaire.value.questions.length ===
-        filter(data_form.value, (q) => !!q.answer_id).length;
-    }
-
-    function pushQuestionToForm(question) {
-      let newData = filter(
-        data_form.value,
-        (q) => q.question_id !== question.question_id
-      );
-      newData.push(question);
-      data_form.value = newData;
-      checkIfCanFinish();
-    }
+    const checkIfCanFinish = () => {
+        canFinish.value =
+          questionnaire.value.questions.length ===
+          filter(data_form.value, (q) => !!q.answer_id).length;
+      },
+      pushQuestionToForm = (question) => {
+        let newData = filter(
+          data_form.value,
+          (q) => q.question_id !== question.question_id
+        );
+        newData.push(question);
+        data_form.value = newData;
+        checkIfCanFinish();
+      };
 
     const {
       fetchQuestionnaireItems,
@@ -204,7 +236,7 @@ export default {
       questionnaire.value = data;
     });
 
-    function submitQuestion() {
+    const submitQuestion = () => {
       inRequest.value = true;
       classScoreTestAction(data_form.value)
         .then((score) => {
@@ -218,52 +250,51 @@ export default {
           }
         })
         .finally(() => (inRequest.value = false));
-    }
+    };
 
-    function getClassFromSaveAction(data) {
-      return {
-        finished_at: true,
-        content_id: props.contentable.content.id,
-        student_answers: get(data, "questions", []).map((q) => ({
-          answer: q.answer_id.join("."),
-          correct_answer: q.correct_answer_id.join("."),
-          ...q,
-        })),
+    const getClassFromSaveAction = (data) => {
+        return {
+          finished_at: true,
+          content_id: props.contentable.content.id,
+          student_answers: get(data, "questions", []).map((q) => ({
+            answer: q.answer_id.join("."),
+            correct_answer: q.correct_answer_id.join("."),
+            ...q,
+          })),
+        };
+      },
+      saveQuestion = () => {
+        inRequest.value = true;
+        classScoreSaveAction(data_form.value)
+          .then((data) => {
+            hasFinished.value = true;
+            Promise.all([
+              setSchoolClassToCourseContent(getClassFromSaveAction(data)),
+              setOpenedCourseSchoolClass(getClassFromSaveAction(data)),
+            ]).then(() => {
+              nextCourseAction()
+                .then(() => {
+                  notifySuccess();
+                })
+                .catch(() => {
+                  notifyError();
+                });
+            });
+          })
+          .catch(({ errors }) => {
+            notifyError();
+            if (errors) {
+              Object.values(errors).forEach(notifyError);
+            }
+          })
+          .finally(() => (inRequest.value = false));
       };
-    }
 
-    function saveQuestion() {
-      inRequest.value = true;
-      classScoreSaveAction(data_form.value)
-        .then((data) => {
-          hasFinished.value = true;
-          Promise.all([
-            setSchoolClassToCourseContent(getClassFromSaveAction(data)),
-            setOpenedCourseSchoolClass(getClassFromSaveAction(data)),
-          ]).then(() => {
-            nextCourseAction()
-              .then(() => {
-                notifySuccess();
-              })
-              .catch(() => {
-                notifyError();
-              });
-          });
-        })
-        .catch(({ errors }) => {
-          notifyError();
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
-        })
-        .finally(() => (inRequest.value = false));
-    }
-
-    function summary(py, compare = null) {
+    const summary = (py, compare = null) => {
       return summaryScore(scoreQuestions.value, py, compare);
-    }
+    };
 
-    function answer(qt_id) {
+    const answer = (qt_id) => {
       if (summary("status", "success") && scoreQuestions.value.questions) {
         return find(
           scoreQuestions.value.questions,
@@ -271,14 +302,13 @@ export default {
         );
       }
       return null;
-    }
+    };
 
-    function st_answer(qt_id) {
-      return find(
+    const st_answer = (qt_id) =>
+      find(
         get(props.contentable, "content.schoolclass.student_answers", []),
         ({ question_id }) => question_id === qt_id
       );
-    }
 
     return {
       questionnaire,

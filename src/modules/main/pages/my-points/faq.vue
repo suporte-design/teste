@@ -140,22 +140,27 @@
     </div>
   </q-page>
 </template>
+
 <script>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import TitleGroup from "./components/TitleGroup.vue";
 import PageTitle from "../../components/page-title";
 import CardPoints from "./components/CardPoints";
 import CardReward from "./components/CardReward";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import TitleGroup from "./components/TitleGroup.vue";
 import { ref, onMounted } from "vue";
+
 const { useActions, useGetters } = createNamespacedHelpers("my_points");
 
 export default {
+  name: "faq",
+
   components: {
     CardPoints,
     TitleGroup,
     CardReward,
     PageTitle,
   },
+
   setup() {
     const pri = ref(""),
       sec = ref(""),

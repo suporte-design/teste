@@ -26,15 +26,17 @@
     />
   </div>
 </template>
+
 <script>
+import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
+import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
+import Products from "@/modules/main/pages/products/components/products";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import productsSearch from "@/modules/main/components/search-bar";
 import pageTitle from "@/modules/main/components/page-title";
-import Products from "@/modules/main/pages/products/components/products";
-import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Pagination from "@/modules/main/components/pagination";
 import CardInfo from "@/modules/main/components/card-info";
-import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
+
 const { useGetters, useActions } = createNamespacedHelpers("store");
 const authNamespaced = createNamespacedHelpers("auth");
 const partnerNamespaced = createNamespacedHelpers("partner");
@@ -49,8 +51,9 @@ export default {
     productsSearch,
     pageTitle,
   },
+
   setup() {
-    let { in_request, products, pagination } = useGetters({
+    const { in_request, products, pagination } = useGetters({
         in_request: "getInRequest",
         products: "getProducts",
         pagination: "getPaginationResource",
@@ -76,10 +79,10 @@ export default {
 
     fetchProductsAction();
 
-    function onSearchValueUpdated(value) {
+    const onSearchValueUpdated = (value) => {
       setFilterValue({ filter: value });
       fetchProductsAction();
-    }
+    };
 
     return {
       in_request,

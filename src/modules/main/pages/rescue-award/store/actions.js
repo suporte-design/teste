@@ -288,7 +288,6 @@ export const rescueReward = ({ dispatch }, payload) => {
       .rescueReward(payload)
       .then(() => {
         resolve();
-        console.log("DOUGLAS DA SILVA VULCANO");
         dispatch("fetchReward");
         dispatch("setTradeInRequest", false);
       })

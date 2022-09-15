@@ -3,18 +3,23 @@
     <div class="reading-play">
       <div class="content">
         <p class="title" v-if="contentable.name">{{ contentable.name }}</p>
-        <div v-html="contentable.text" />
+        <div v-html="contentable.text"></div>
       </div>
     </div>
     <next-course-button v-if="contentable.isFinished" class="finish-button" />
     <finish-button v-else class="finish-button" />
   </div>
 </template>
+
 <script>
-import FinishButton from "@/modules/main/pages/course/components/finishButton";
 import NextCourseButton from "@/modules/main/pages/course/components/nextCourseButton";
+import FinishButton from "@/modules/main/pages/course/components/finishButton";
+
 export default {
+  name: "ReadingPlay",
+
   components: { NextCourseButton, FinishButton },
+
   props: {
     contentable: {
       type: Object,
@@ -23,6 +28,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .reading-play {
   width: 100%;

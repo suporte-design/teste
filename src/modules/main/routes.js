@@ -170,7 +170,7 @@ export default [
         component: () => import("./pages/my-points/faq"),
         meta: {
           sort: 1,
-          label: "Como ganhar créditos",
+          label: "menu.how_get",
           icon: "timeline",
           visible: true,
           //isNew: true,
@@ -212,7 +212,6 @@ export default [
           // isNew: true,
         },
       },
-
       {
         path: "sales",
         name: "sales",
@@ -224,7 +223,6 @@ export default [
           icon: "shopping_cart",
         },
       },
-
       {
         path: "course/:id",
         name: "course",
@@ -328,14 +326,6 @@ export default [
         },
       },
     ],
-  },
-  {
-    meta: {
-      noAuth: true,
-    },
-    path: "/404",
-    component: () => import("./views/404"),
-    name: "404",
   },
   {
     meta: {

@@ -10,12 +10,14 @@
   <rewards />
 </template>
 <script>
-import PageTitle from "../../components/page-title";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardsOpenedContainer from "./components/RewardsOpenedContainer";
-const { useActions } = createNamespacedHelpers("rescue_award");
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import WidgetsContainer from "./components/widgetsContainer";
+import PageTitle from "../../components/page-title";
 import Rewards from "./components/rewards";
+
+const { useActions } = createNamespacedHelpers("rescue_award");
+
 export default {
   components: {
     RewardsOpenedContainer,
@@ -23,6 +25,7 @@ export default {
     WidgetsContainer,
     PageTitle,
   },
+
   setup() {
     const { fetchReward } = useActions(["fetchReward"]);
     fetchReward();

@@ -26,12 +26,7 @@
     <div
       class="q-ml-lg q-mb-lg q-pt-lg q-pr-lg width-fit-content-flex min-width-x"
     >
-      <q-toggle
-        class="q-mb-lg"
-        :model-value="toggle"
-        v-model="toggle"
-        @update:model-value="save"
-      >
+      <q-toggle class="q-mb-lg" v-model="toggle" @update:model-value="save">
         <template v-slot:default>
           <q-item-label header class="text-weight-medium">
             {{ $t("me_store.authorize_social_networks") }}
@@ -70,7 +65,6 @@
         @clear="save"
         @change="save"
         v-model="title"
-        :model-value="title"
         :label="$t('me_store.highlight_text')"
       >
         <template v-slot:prepend>
@@ -90,7 +84,6 @@
         @clear="save"
         @change="save"
         v-model="description"
-        :model-value="description"
         :label="$t('me_store.highlight_description')"
       >
         <template v-slot:prepend>
@@ -109,7 +102,10 @@ import { notifyInfo } from "@/shared/helpers/notify";
 const { useGetters, useActions } = createNamespacedHelpers("me_store");
 
 export default {
+  name: "EcommPersonalization",
+
   components: { UploadPhoto, Avatar },
+
   setup() {
     const toggle = ref(false),
       title = ref(null),
@@ -124,7 +120,7 @@ export default {
         "fetchParametersByKeys",
       ]);
 
-    function setValues() {
+    const setValues = () => {
       if (Object.entries(ecomm.value).length === 0) return;
 
       const {
@@ -136,7 +132,7 @@ export default {
       title.value = highlight_text;
       description.value = highlight_description;
       toggle.value = !!show_networks;
-    }
+    };
 
     watch(in_request, () => {
       if (in_request.value === false) {
@@ -144,7 +140,7 @@ export default {
       }
     });
 
-    function save() {
+    const save = () => {
       storeEcomm({
         highlight_text: title.value,
         highlight_description: description.value,
@@ -152,7 +148,7 @@ export default {
       }).catch(() => {
         notifyInfo("notify.unprocessed_error_on_save");
       });
-    }
+    };
 
     setValues();
 
@@ -179,6 +175,7 @@ export default {
   },
 };
 </script>
+
 <style scoped>
 .safe-skeleton {
   position: absolute;

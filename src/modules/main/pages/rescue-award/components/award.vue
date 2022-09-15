@@ -24,8 +24,11 @@
     </div>
   </div>
 </template>
+
 <script>
 export default {
+  name: "Award",
+
   props: {
     award: {
       type: Object,
@@ -34,6 +37,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .award-item {
   background: #f8f8f8;
