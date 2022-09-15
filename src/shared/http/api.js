@@ -1,39 +1,38 @@
 import axios from "axios";
-import store from '@/store'
+import store from "@/store";
 
-import urls from './urls'
+import urls from "./urls";
 
-const
-    /**
-     * base url from admin api
-     * @type {string}
-     */
-    baseUrlAdmin = urls.baseUrlAdmin,
-    /**
-     * base url from oms api
-     * @type {string}
-     */
-    baseUrlOMS = urls.baseUrlOMS,
-    /**
-     * base url from cc api
-     * @type {string}
-     */
-    baseUrlCC = urls.baseUrlCC,
-    /**
-     * base url from reward api
-     * @type {string}
-     */
-    baseUrlReward = urls.baseUrlReward,
-    /**
-     * base url from reward api
-     * @type {string}
-     */
-    baseUrlLearning = urls.baseUrlLearning,
-    /**
-     * base url from default
-     * @type {string}
-     */
-    baseURL = urls.baseURL
+const /**
+   * base url from admin api
+   * @type {string}
+   */
+  baseUrlAdmin = urls.baseUrlAdmin,
+  /**
+   * base url from oms api
+   * @type {string}
+   */
+  baseUrlOMS = urls.baseUrlOMS,
+  /**
+   * base url from cc api
+   * @type {string}
+   */
+  baseUrlCC = urls.baseUrlCC,
+  /**
+   * base url from reward api
+   * @type {string}
+   */
+  baseUrlReward = urls.baseUrlReward,
+  /**
+   * base url from reward api
+   * @type {string}
+   */
+  baseUrlLearning = urls.baseUrlLearning,
+  /**
+   * base url from default
+   * @type {string}
+   */
+  baseURL = urls.baseURL;
 
 /**
  * create api resource
@@ -41,26 +40,34 @@ const
  * @type {AxiosInstance}
  */
 const api = axios.create({
-    baseURL: baseURL,
-})
+  baseURL: baseURL,
+});
 
-api.interceptors.response.use(function (response) {
+api.interceptors.response.use(
+  function(response) {
     // Any status code that lie within the range of 2xx cause this function to trigger
     // Do something with response data
 
     return response.data;
-}, function (error) {
-
+  },
+  function(error) {
     if (error.response.status === 401) {
-        store.dispatch('auth/signOutAction')
-            .then(() => window.location.reload())
+      store.dispatch("auth/signOutAction").then(() => window.location.reload());
     }
 
     // Any status codes that falls outside the range of 2xx cause this function to trigger
     // Do something with response error
     return Promise.reject(error.response.data);
-});
+  }
+);
 
-export { baseURL, baseUrlAdmin, baseUrlOMS, baseUrlCC, baseUrlReward, baseUrlLearning }
+export {
+  baseURL,
+  baseUrlAdmin,
+  baseUrlOMS,
+  baseUrlCC,
+  baseUrlReward,
+  baseUrlLearning,
+};
 
-export default api
+export default api;

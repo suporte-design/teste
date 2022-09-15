@@ -1,5 +1,4 @@
 /**
  * all states from store
  */
-export default {
-}
+export default {};

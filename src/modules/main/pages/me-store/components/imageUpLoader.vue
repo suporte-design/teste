@@ -18,9 +18,10 @@
     <q-img
       @error="hasImage = false"
       class="default-rounded"
-      :src="image.full_url"
+      :src="verifyImages(image)"
       width="100%"
       height="100%"
+      id="teste"
     >
       <div
         class="loading-display row items-center justify-center "
@@ -71,6 +72,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import myUpload from "vue-image-crop-upload";
 import { ref, computed } from "vue";
+import $ from "jquery";
 
 const { useState } = createNamespacedHelpers("auth");
 
@@ -98,18 +100,39 @@ export default {
       { token } = useState(["token"]),
       onLoading = ref(false);
 
+    const verifyImages = (image) => {
+      if (image.full_url)
+        return checkStatus(image.full_url) == 200
+          ? image.full_url
+          : "/awards-icons/img_not_found.png";
+    };
+
+    /**
+     * verify if image exists on S3 and return status
+     * @param {string} imageUrl
+     */
+    const checkStatus = (imageUrl) => {
+      const http = $.ajax({
+        type: "GET",
+        url: imageUrl,
+        async: false,
+      });
+      return http.status;
+    };
+
     return {
       show,
       token,
       onLoading,
       hasImage,
+      verifyImages,
+      cropUploadFail() {},
       toggleShow() {
         show.value = !show.value;
       },
       cropUploadSuccess(photo) {
         root.emit("imageUploaded", photo);
       },
-      cropUploadFail() {},
       deleteClick() {
         onLoading.value = true;
         root.emit("imageDeleted", props.image.id);
@@ -118,6 +141,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss">
 .card-image,
 .loading-display {

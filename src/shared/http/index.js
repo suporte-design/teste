@@ -1,10 +1,10 @@
 import services from "./services";
-import api from './api'
+import api from "./api";
 
-const setBearerToken = token => {
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`
-}
+const setBearerToken = (token) => {
+  api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+};
 
 export default services;
 
-export { api, setBearerToken }
+export { api, setBearerToken };

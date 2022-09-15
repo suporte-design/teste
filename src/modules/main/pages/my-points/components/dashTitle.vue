@@ -33,24 +33,23 @@ export default {
     setValue();
 
     const { first_name } = useGetters({
-      first_name: "getFirstname",
-    });
-
-    function getGreetingTime() {
-      let data = [
-          [22, "global.working_late"],
-          [18, "global.good_evening"],
-          [12, "global.good_afternoon"],
-          [5, "global.good_morning"],
-          [0, "global.early_bird"],
-        ],
-        hr = new Date().getHours();
-      for (let i = 0; i < data.length; i++) {
-        if (hr >= data[i][0]) {
-          return data[i][1];
+        first_name: "getFirstname",
+      }),
+      getGreetingTime = () => {
+        let data = [
+            [22, "global.working_late"],
+            [18, "global.good_evening"],
+            [12, "global.good_afternoon"],
+            [5, "global.good_morning"],
+            [0, "global.early_bird"],
+          ],
+          hr = new Date().getHours();
+        for (let i = 0; i < data.length; i++) {
+          if (hr >= data[i][0]) {
+            return data[i][1];
+          }
         }
-      }
-    }
+      };
 
     return {
       nowDate,

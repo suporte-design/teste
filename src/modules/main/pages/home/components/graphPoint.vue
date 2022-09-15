@@ -108,7 +108,7 @@ export default {
       };
     });
 
-    function fakeChart() {
+    const fakeChart = () => {
       let series = [];
       while (series.length < 15) {
         series.push(Math.floor(Math.random() * 100) + 1);
@@ -125,7 +125,7 @@ export default {
         },
       ];
       return fake;
-    }
+    };
 
     const onRender = () => {
         console.log("Chart rendered");

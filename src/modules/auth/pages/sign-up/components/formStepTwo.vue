@@ -109,19 +109,18 @@ export default {
 
     const structureForm = reactive(getStructure(fieldsDefinitions));
 
-    if (structureForm.type_as) {
+    if (structureForm.type_as)
       structureForm.type_as.options = [...props.typePerson];
-    }
 
     const schema = build(getMappedFields(fieldsDefinitions));
 
     let initialValues = {};
 
-    function onSubmit(values) {
+    const onSubmit = (values) => {
       in_request.value = true;
       values.opt_in = opt_in.value == true ? 1 : 0;
       root.emit("finished", values);
-    }
+    };
 
     return {
       opt_in,
