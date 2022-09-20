@@ -81,8 +81,6 @@ export default {
 
   components: { myUpload },
 
-  emits: ["imageUploaded", "imageDeleted"],
-
   props: {
     image: {
       type: Object,
@@ -94,17 +92,24 @@ export default {
     },
   },
 
-  setup(props, root) {
+  emits: ["imageUploaded", "imageDeleted"],
+
+  setup(props, { emit }) {
     const show = ref(false),
       hasImage = computed(() => !!props.image.id),
       { token } = useState(["token"]),
       onLoading = ref(false);
 
     const verifyImages = (image) => {
-      if (image.full_url)
-        return checkStatus(image.full_url) == 200
-          ? image.full_url
-          : "/awards-icons/img_not_found.png";
+      let result = "";
+      if (image.full_url) {
+        result =
+          checkStatus(image.full_url) == 200
+            ? image.full_url
+            : "/awards-icons/img_not_found.png";
+      }
+
+      return result;
     };
 
     /**
@@ -131,11 +136,11 @@ export default {
         show.value = !show.value;
       },
       cropUploadSuccess(photo) {
-        root.emit("imageUploaded", photo);
+        emit("imageUploaded", photo);
       },
       deleteClick() {
         onLoading.value = true;
-        root.emit("imageDeleted", props.image.id);
+        emit("imageDeleted", props.image.id);
       },
     };
   },

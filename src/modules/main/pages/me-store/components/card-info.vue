@@ -58,7 +58,5 @@ export default {
 
 .mobile .paid-total {
   box-shadow: none !important;
-  /*  background: white !important;
-  border: 1px solid #c8caff !important;*/
 }
 </style>
