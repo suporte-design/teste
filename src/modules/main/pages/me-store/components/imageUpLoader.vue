@@ -72,7 +72,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import myUpload from "vue-image-crop-upload";
 import { ref, computed } from "vue";
-import $ from "jquery";
+// import $ from "jquery";
 
 const { useState } = createNamespacedHelpers("auth");
 
@@ -101,29 +101,26 @@ export default {
       onLoading = ref(false);
 
     const verifyImages = (image) => {
-      let result = "";
+      //  let result = "";
       if (image.full_url) {
-        result =
-          checkStatus(image.full_url) == 200
-            ? image.full_url
-            : "/awards-icons/img_not_found.png";
+        return image.full_url
+          ? image.full_url
+          : "/awards-icons/img_not_found.png";
       }
-
-      return result;
     };
 
     /**
      * verify if image exists on S3 and return status
      * @param {string} imageUrl
-     */
     const checkStatus = (imageUrl) => {
       const http = $.ajax({
         type: "GET",
         url: imageUrl,
         async: false,
       });
+
       return http.status;
-    };
+    };     */
 
     return {
       show,
