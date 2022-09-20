@@ -98,15 +98,14 @@ export default {
           notify(t("library_assets.me_store.total_exceeded"), "red-4");
           return;
         }
+
         fetchSelectLibraryImage({ photo: image.value, asset_id: image.id })
           .then(() => {
             setTimeout(() => {
-              fetchEcomm().then(async (resources) => {
+              fetchEcomm().then((resources) => {
                 notify(t("library_assets.me_store.success"), "blue");
-                await setEcommData(resources.data).then(() => {
-                  setTimeout(() => {
-                    getAllImages();
-                  }, 1000);
+                setEcommData(resources.data).then(() => {
+                  getAllImages();
                 });
               });
             }, 1000);

@@ -4,7 +4,7 @@ export default {
   tab_closed: "Fechado",
   unfilledTitle: "Os Seguintes campos do seu cadastro não foram preenchidos",
   unfilledDsc:
-    " Clique aqui e corriga até o dia {date} para que seja possivel prosseguir com o pagamento",
+    " Clique aqui e corriga até o dia {date} para que seja possivel prosseguir com o pagamento.",
   drives: "movimentações",
   amount_to_receiver: "Saldo a receber",
   amount_to_received: "Total de bônus",

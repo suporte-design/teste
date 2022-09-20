@@ -93,12 +93,14 @@
     </div>
   </div>
 </template>
+
 <script>
-import { ref, watch, onMounted } from "vue";
-import Avatar from "@/modules/main/components/avatar";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Avatar from "@/modules/main/components/avatar";
 import { notifyInfo } from "@/shared/helpers/notify";
+import { ref, watch, onMounted } from "vue";
+
 const { useGetters, useActions } = createNamespacedHelpers("me_store");
 
 export default {
@@ -135,9 +137,7 @@ export default {
     };
 
     watch(in_request, () => {
-      if (in_request.value === false) {
-        setValues();
-      }
+      if (in_request.value === false) setValues();
     });
 
     const save = () => {
@@ -150,9 +150,8 @@ export default {
       });
     };
 
-    setValues();
-
     onMounted(() => {
+      setValues();
       fetchParametersByKeys({
         keys: [
           "num_limit_characters_description",
