@@ -14,7 +14,6 @@
       <product-item
         :product="product"
         :key="`product-item-${product.id}`"
-        v-if="product.price"
       />
     </div>
   </div>
