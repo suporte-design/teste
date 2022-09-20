@@ -10,4 +10,5 @@ export default {
   my_products: "Produtos",
   alert_label:
     "* Em caso de divergência de preços, é válido o preço do produto no momento em que o mesmo é adicionado ao carrinho.",
+  no_price_avaible: "Preço indisponível",
 };
