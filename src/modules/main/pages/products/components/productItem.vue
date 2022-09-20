@@ -36,7 +36,7 @@
             {{ toMoneyLabel(product.price) }}
           </span>
           <br />
-          <span class="prod-promotional">
+          <span class="prod-promotional" v-if="product.promotion_price">
             {{ toMoneyLabel(product.promotion_price) }}
           </span>
         </span>

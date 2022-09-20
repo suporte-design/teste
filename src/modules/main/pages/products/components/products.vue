@@ -8,16 +8,22 @@
   >
     <div
       class="prod-display"
-      v-for="product in products"
+      v-for="product in allProducts"
       :key="`xs-${product.id}`"
     >
-      <product-item :product="product" :key="`product-item-${product.id}`" />
+      <product-item
+        :product="product"
+        :key="`product-item-${product.id}`"
+        v-if="product.price"
+      />
     </div>
   </div>
 </template>
 
 <script>
 import ProductItem from "@/modules/main/pages/products/components/productItem";
+import { ref } from "vue";
+
 export default {
   name: "Products",
 
@@ -28,6 +34,14 @@ export default {
       type: Array,
       required: true,
     },
+  },
+
+  setup(props) {
+    const allProducts = ref(props.products.filter((p) => p.price));
+
+    return {
+      allProducts,
+    };
   },
 };
 </script>
