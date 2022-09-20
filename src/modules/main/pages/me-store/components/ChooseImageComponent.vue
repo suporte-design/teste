@@ -72,6 +72,7 @@ import { ref, watch } from "vue";
 
 const { useActions } = createNamespacedHelpers("me_store");
 
+
 export default {
   name: "ChooseImageComponent",
 

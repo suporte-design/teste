@@ -23,7 +23,7 @@ import ImagesBoxes from "@/modules/main/pages/me-store/components/imagesBoxes";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("me_store");
 
@@ -41,7 +41,9 @@ export default {
         title: "getTitle",
       });
 
-    fetchEcomm();
+    onMounted(() => {
+      fetchEcomm();
+    });
 
     return {
       toggle,
