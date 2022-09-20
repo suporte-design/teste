@@ -101,7 +101,6 @@ export default {
       onLoading = ref(false);
 
     const verifyImages = (image) => {
-      //  let result = "";
       if (image.full_url) {
         return image.full_url
           ? image.full_url
@@ -118,9 +117,9 @@ export default {
         url: imageUrl,
         async: false,
       });
-
       return http.status;
-    };     */
+    };     
+    */
 
     return {
       show,
