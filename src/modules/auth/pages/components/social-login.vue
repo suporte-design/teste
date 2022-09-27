@@ -1,8 +1,16 @@
 <template>
   <div class="row justify-end">
-    <div class="text-subtitle2 q-ml-sm">{{ $t("login.connect_with") }}</div>
+    <div class="text-subtitle2 q-ml-sm" v-if="isEnableFacebookLogin">
+      {{ $t("login.connect_with") }}
+    </div>
     <div class="q-pa-md q-gutter-sm">
-      <q-btn @click="open('facebook')" round color="primary" icon="facebook" />
+      <q-btn
+        @click="open('facebook')"
+        round
+        color="primary"
+        icon="facebook"
+        v-if="isEnableFacebookLogin"
+      />
       <q-btn
         v-if="false"
         @click="open('twitter')"
@@ -25,7 +33,8 @@
 <script>
 import { useRoute, useRouter } from "vue-router";
 import { baseURL } from "@/shared/http/api";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+import axios from "axios";
 
 export default {
   name: "SocialLogin",
@@ -33,7 +42,8 @@ export default {
   setup() {
     const apiLogins = ref(null),
       routes = useRouter(),
-      route = useRoute();
+      route = useRoute(),
+      isEnableFacebookLogin = ref(false);
 
     const redirect_url = routes.resolve({
         name: "save.token",
@@ -75,10 +85,30 @@ export default {
       },
       open = (type) => (window.location.href = getLink(type));
 
+    const verifySocialLogin = (slug) => {
+      axios
+        .get(
+          `${baseURL}/api/v1/parameters/p/${slug}/login_with_social_networks`
+        )
+        .then((res) => {
+          isEnableFacebookLogin.value = JSON.parse(
+            res.data.value
+          ).social_networks.facebook;
+        })
+        .catch(() => {
+          isEnableFacebookLogin.value = !isEnableFacebookLogin.value;
+        });
+    };
+
+    onMounted(() => {
+      verifySocialLogin(route.params.slug);
+    });
+
     return {
       apiLogins,
       getLink,
       open,
+      isEnableFacebookLogin,
     };
   },
 };
