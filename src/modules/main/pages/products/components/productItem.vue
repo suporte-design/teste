@@ -30,13 +30,13 @@
       <div class="text-center p-price q-mb-md q-mt-lg column">
         <span
           class="color-purple"
-          v-if="product.price > product.promotion_price"
+          v-if="product.price > product.promotion_price && product.promotion_price"
         >
           <span class="prod-line">
             {{ toMoneyLabel(product.price) }}
           </span>
           <br />
-          <span class="prod-promotional">
+          <span class="prod-promotional" v-if="product.promotion_price">
             {{ toMoneyLabel(product.promotion_price) }}
           </span>
         </span>

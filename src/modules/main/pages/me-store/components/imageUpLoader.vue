@@ -72,7 +72,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import myUpload from "vue-image-crop-upload";
 import { ref, computed } from "vue";
-import $ from "jquery";
+// import $ from "jquery";
 
 const { useState } = createNamespacedHelpers("auth");
 
@@ -80,8 +80,6 @@ export default {
   name: "ImageUpLoader",
 
   components: { myUpload },
-
-  emits: ["imageUploaded", "imageDeleted"],
 
   props: {
     image: {
@@ -94,23 +92,25 @@ export default {
     },
   },
 
-  setup(props, root) {
+  emits: ["imageUploaded", "imageDeleted"],
+
+  setup(props, { emit }) {
     const show = ref(false),
       hasImage = computed(() => !!props.image.id),
       { token } = useState(["token"]),
       onLoading = ref(false);
 
     const verifyImages = (image) => {
-      if (image.full_url)
-        return checkStatus(image.full_url) == 200
+      if (image.full_url) {
+        return image.full_url
           ? image.full_url
           : "/awards-icons/img_not_found.png";
+      }
     };
 
     /**
      * verify if image exists on S3 and return status
      * @param {string} imageUrl
-     */
     const checkStatus = (imageUrl) => {
       const http = $.ajax({
         type: "GET",
@@ -118,7 +118,8 @@ export default {
         async: false,
       });
       return http.status;
-    };
+    };     
+    */
 
     return {
       show,
@@ -131,11 +132,11 @@ export default {
         show.value = !show.value;
       },
       cropUploadSuccess(photo) {
-        root.emit("imageUploaded", photo);
+        emit("imageUploaded", photo);
       },
       deleteClick() {
         onLoading.value = true;
-        root.emit("imageDeleted", props.image.id);
+        emit("imageDeleted", props.image.id);
       },
     };
   },

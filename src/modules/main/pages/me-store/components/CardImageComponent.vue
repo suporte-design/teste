@@ -47,13 +47,14 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useActions } = createNamespacedHelpers("me_store");
 import { baseURL } from "@/shared/http/api";
 import { useI18n } from "vue-i18n";
 import { Notify } from "quasar";
 import moment from "moment";
 import axios from "axios";
 import { ref } from "vue";
+
+const { useActions } = createNamespacedHelpers("me_store");
 
 export default {
   name: "CardImageComponent",
@@ -97,14 +98,15 @@ export default {
           notify(t("library_assets.me_store.total_exceeded"), "red-4");
           return;
         }
+
         fetchSelectLibraryImage({ photo: image.value, asset_id: image.id })
           .then(() => {
             setTimeout(() => {
               fetchEcomm().then((resources) => {
+                notify(t("library_assets.me_store.success"), "blue");
                 setEcommData(resources.data).then(() => {
                   getAllImages();
                 });
-                notify(t("library_assets.me_store.success"), "blue");
               });
             }, 1000);
           })

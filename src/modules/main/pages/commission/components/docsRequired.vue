@@ -32,6 +32,7 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { onMounted } from "vue";
 import moment from "moment";
 
 const { useState, useGetters, useActions } = createNamespacedHelpers(
@@ -42,15 +43,19 @@ export default {
   name: "DocsRequired",
 
   setup() {
-    const { dueDate } = useGetters({ dueDate: "getClosedDate" }),
+    const { unfilledDocs } = useState(["unfilledDocs"]),
+      { dueDate } = useGetters({ dueDate: "getClosedDate" }),
       { fetchDocsUnfilled } = useActions(["fetchDocsUnfilled"]);
 
-    fetchDocsUnfilled();
+    const dateFormatted = moment(dueDate).format("DD/MM/YYYY");
 
-    const { unfilledDocs } = useState(["unfilledDocs"]);
+    onMounted(() => {
+      fetchDocsUnfilled();
+    });
 
     return {
-      dateFormatted: moment(dueDate.value).format("LL"),
+      dueDate,
+      dateFormatted,
       unfilledDocs,
     };
   },
