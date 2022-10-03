@@ -45,10 +45,9 @@
           >
             <template v-slot:before><q-icon :name="structure.icon"/></template>
             <template v-if="structure.name === 'store_name'" v-slot:hint>
+              <div v-for="(link,i) in my_url" :key="i">
               <strong v-html="$t('account.you_store')" />
-              <a class="text-grey-10" style="font-weight: 500" :href="my_url">{{
-                my_url[0]
-              }}</a>
+              <a class="text-grey-10" style="font-weight: 500" :href="my_url[i]">{{ my_url[i] }}</a></div>
             </template>
           </q-input>
         </Field>
