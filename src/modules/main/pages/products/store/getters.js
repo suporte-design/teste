@@ -7,10 +7,8 @@
  * @returns {*[]|*}
  */
 export const getStoreProducts = ({ store_products }) => {
-  if (store_products.data) {
-    return store_products.data;
-  }
-  return [];
+  if (store_products.data) return store_products.data.filter((p) => p.price);
+  else return [];
 };
 
 /**
@@ -35,10 +33,9 @@ export const hasStoreProductFilter = ({ store_search_filter }) =>
  * @returns {*[]|*}
  */
 export const getFavoritesProducts = ({ favorites_products }) => {
-  if (favorites_products.data) {
-    return favorites_products.data;
-  }
-  return [];
+  if (favorites_products.data)
+    return favorites_products.data.filter((p) => p.price);
+  else return [];
 };
 
 /**
