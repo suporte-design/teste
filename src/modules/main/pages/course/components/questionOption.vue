@@ -70,7 +70,6 @@ export default {
     const question_type = "checkbox",
       group = ref([]),
       disable = ref(false),
-      options = builtOptions(),
       isCorrect = ref(null),
       contentAnswer = ref(null);
 
@@ -80,26 +79,21 @@ export default {
     );
 
     const builtGroup = () => {
-      if (props.st_answer) {
-        disable.value = true;
+        if (props.st_answer) {
+          disable.value = true;
 
-        if (parseFloat(props.st_answer.score) > 0) {
-          isCorrect.value = true;
-        } else {
-          isCorrect.value = false;
+          if (parseFloat(props.st_answer.score) > 0) isCorrect.value = true;
+          else isCorrect.value = false;
+
+          group.value = props.st_answer.answer
+            .split(",")
+            .map((id) => parseInt(id));
+          contentAnswer.value = props.st_answer.correct_answer
+            .split(",")
+            .map((id) => parseInt(id));
         }
-        group.value = props.st_answer.answer
-          .split(",")
-          .map((id) => parseInt(id));
-        contentAnswer.value = props.st_answer.correct_answer
-          .split(",")
-          .map((id) => parseInt(id));
-      }
-    };
-
-    builtGroup();
-
-    const builtOptions = () => {
+      },
+      builtOptions = () => {
         let items = orderBy(
           pickBy(props.question.answer_options, (s) => s.active === 1),
           "sequence"
@@ -113,11 +107,9 @@ export default {
       },
       checkAnswer = () => {
         if (props.answer) {
-          if (props.answer.status.toLowerCase() === "correct") {
+          if (props.answer.status.toLowerCase() === "correct")
             isCorrect.value = true;
-          } else {
-            isCorrect.value = false;
-          }
+          else isCorrect.value = false;
         }
       },
       getAnswerIcon = ({ value }) => {
@@ -125,17 +117,16 @@ export default {
           (props.answer ? props.answer.correct_answer_id : null) ||
           contentAnswer.value;
         if (answers) {
-          if (find(answers, (v) => v == value)) {
+          if (find(answers, (v) => v == value))
             return {
               name: "done",
               color: "positive",
             };
-          } else {
+          else
             return {
               name: "dangerous",
               color: "negative",
             };
-          }
         }
         return null;
       },
@@ -147,6 +138,9 @@ export default {
           });
         });
       };
+
+    const options = builtOptions();
+    builtGroup();
 
     return {
       options,
