@@ -30,8 +30,8 @@
             </p>
             <p v-if="point.e_type == 'point' " class="text-green-5">
             {{ getDescription(point.company_trigger) }}      
-            <span v-if="point.company_trigger.trigger.slug =='course'"  class="text-bold " style="color: grey">[id: {{   point.event.external_key}}]</span> 
-            <span v-if="point.company_trigger.trigger.slug =='buy'"  class="text-bold " style="color: grey">[pedido : {{   point.event.external_key}}]</span> 
+            <span v-if="point.company_trigger.trigger.slug =='course'"  class="text-bold" style="color:#ababab"  >[{{$t("my_points.id")}}: {{   point.event.external_key}}]</span> 
+            <span v-if="point.company_trigger.trigger.slug =='buy'"  class="text-bold " style="color:#ababab">[{{$t("my_points.order")}}  {{   point.event.external_key}}]</span> 
             </p>
 
             <p class="date text-uppercase">
@@ -138,6 +138,7 @@ export default {
 .q-timeline__content {
   margin-top: -15px;
 }
+
 .timeline-entry-content {
   .q-timeline-entry-title {
     font-size: 0.9em;
