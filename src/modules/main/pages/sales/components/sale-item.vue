@@ -51,11 +51,13 @@
         <div class="d-badge text-grey-9 desktop-only">
           {{ products.length }} {{ $t("global.products") }}
         </div>
+
         <products :products="products" />
         <sale-item-details
           :shipping="shipping_value"
           :subtotal="subtotal"
           :total="total"
+          :discount="discount"
         />
       </div>
     </div>
@@ -96,8 +98,8 @@ export default {
       shipping_value = parseFloat(get(props.sale, "freight_value") || 0),
       status = get(props.sale, "order_status.description") || "unprocessed",
       status_class = get(props.sale, "order_status.mnemonico") || "unp",
-      subtotal = total - shipping_value;
-
+      subtotal = total - shipping_value,
+      discount = parseFloat(get(props.sale,"discount_value") || 0 );
     const icon =
       {
         FAT: "paid",
@@ -109,6 +111,7 @@ export default {
     };
 
     return {
+      discount,
       icon,
       total,
       status,
