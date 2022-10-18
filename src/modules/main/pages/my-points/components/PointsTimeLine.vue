@@ -26,14 +26,16 @@
         <template v-slot:subtitle>
           <div class="row no-wrap justify-between">
             <p v-if="point.e_type === 'reward'" class="text-pink-12">
-              {{ $t("my_points.point_reward") }}
+              {{ $t("my_points.point_reward") }} 
             </p>
-            <p v-if="point.e_type == 'point'" class="text-green-5">
-              {{ getDescription(point.company_trigger) }}
+            <p v-if="point.e_type == 'point' " class="text-green-5">
+            {{ getDescription(point.company_trigger) }}      
+            <span v-if="point.company_trigger.trigger.slug =='course'"  class="text-bold" style="color:#ababab"  >[{{$t("my_points.id")}}: {{   point.event.external_key}}]</span> 
+            <span v-if="point.company_trigger.trigger.slug =='buy'"  class="text-bold " style="color:#ababab">[{{$t("my_points.order")}}  {{   point.event.external_key}}]</span> 
             </p>
 
             <p class="date text-uppercase">
-              {{ formatDate(point.created_at) }}
+              {{ formatDate(point.created_at) }} 
             </p>
           </div>
         </template>
@@ -136,6 +138,7 @@ export default {
 .q-timeline__content {
   margin-top: -15px;
 }
+
 .timeline-entry-content {
   .q-timeline-entry-title {
     font-size: 0.9em;
