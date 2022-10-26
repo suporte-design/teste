@@ -116,6 +116,7 @@ export default {
             : {
                 pj_fantasia: formData.fantasy_name,
                 pj_cnpj: formData.document_pj,
+                pj_cpf_contato: formData.document_cpf_contact,
               }),
           ...(route.query.indicated_by
             ? { slug_indicated_by: route.query.indicated_by }
