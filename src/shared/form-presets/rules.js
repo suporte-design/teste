@@ -18,6 +18,10 @@ export default {
     .string()
     .cpf()
     .label(labels.document_cpf),
+    document_cpf_contact:yup
+    .string()
+    .cpf()
+    .label(labels.document_cpf),
   document_cpf_no_required: yup
     .string()
     .cpf()

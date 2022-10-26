@@ -107,7 +107,7 @@ export default {
       const fieldsDefinitions =
         type === "pf"
           ? ["complete_name", "document_cpf", "email", "phone"]
-          : ["fantasy_name", "complete_name", "document_pj", "email", "phone"];
+          : ["fantasy_name", "complete_name", "document_pj","document_cpf_contact" ,"email", "phone"];
 
       structureForm.value = getStructure(fieldsDefinitions);
       if (type === "pj")
@@ -134,6 +134,7 @@ export default {
       fantasy_name: "",
       document_cpf: "",
       document_pj: "",
+      document_cpf_contact:"",
       complete_name: route.query.name || "",
       phone: "",
     });
