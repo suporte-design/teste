@@ -24,15 +24,15 @@ export default {
       userLogged.value = await checkAuth();
 
       const parentSlug = route.params.slug,
-        accessPath = `/` + route.fullPath.split("/").pop(),
-        onlyPath = accessPath.split("#").shift();
+        pathToAccess = `/` + route.fullPath.split("/").pop(),
+        pathWithoutParam = pathToAccess.split("#").shift();
 
       if (userLogged.value) {
-        if (accessPath.includes("#")) setLoginRoute(accessPath);
-        router.push({ path: onlyPath });
+        if (pathToAccess.includes("#")) setLoginRoute(pathToAccess);
+        router.push({ path: pathWithoutParam });
       } else {
-        setLoginRoute(accessPath);
-        router.push({ path: `/${parentSlug}/login` });
+        setLoginRoute(pathToAccess);
+        router.push({ name: "login", params: { slug: parentSlug } });
       }
     });
   },
