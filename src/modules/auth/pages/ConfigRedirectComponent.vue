@@ -18,24 +18,21 @@ export default {
   setup() {
     const userLogged = ref(false),
       route = useRoute(),
-      router = useRouter(),
-      path = route.fullPath;
+      router = useRouter();
 
     onMounted(async () => {
       userLogged.value = await checkAuth();
 
-      const parentSlug = path.split("/")[1],
-        accessPath = path.replace(`/${parentSlug}/redirect`, ""),
-        onlyPath = accessPath.split("#")[0];
+      const parentSlug = route.params.slug,
+        pathToAccess = `/` + route.fullPath.split("/").pop(),
+        pathWithoutParam = pathToAccess.split("#").shift();
 
-      if (userLogged.value && !accessPath.includes("#"))
-        router.push({ path: onlyPath });
-      else if (userLogged.value && accessPath.includes("#")) {
-        setLoginRoute(accessPath);
-        router.push({ path: onlyPath });
+      if (userLogged.value) {
+        if (pathToAccess.includes("#")) setLoginRoute(pathToAccess);
+        router.push({ path: pathWithoutParam });
       } else {
-        setLoginRoute(accessPath);
-        router.push({ path: `${parentSlug}/login` });
+        setLoginRoute(pathToAccess);
+        router.push({ name: "login", params: { slug: parentSlug } });
       }
     });
   },
