@@ -4,6 +4,7 @@ export default {
   total: "Total",
   quantity: "Quantidade",
   subtotal: "Subtotal",
+  discont:"Desconto",
   shipping: "Frete",
   nome: "Nome",
   tax: "Imposto",
