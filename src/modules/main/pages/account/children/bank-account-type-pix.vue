@@ -114,7 +114,7 @@ export default {
 
     const pix_types = [
       {
-        label: "Email",
+        label: "E-mail",
         value: "email",
         name: "email_pix",
       },

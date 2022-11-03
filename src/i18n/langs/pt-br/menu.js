@@ -20,7 +20,7 @@ export default {
       address: "Endereço",
       "bank-account": "Conta Bancaria",
       "change-password": "Alterar senha",
-      "change-email": "Alterar email",
+      "change-email": "Alterar e-mail",
       "personal-info": "Meus Dados",
       "change-space": "Altera nome do espaço",
       "social-account": "Social",
