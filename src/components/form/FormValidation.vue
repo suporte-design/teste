@@ -10,7 +10,7 @@
         <!-- Do this if you have only one or a few places that need validation -->
         <Field name="email" v-slot="{ errorMessage, value, field }">
           <q-input
-            label="Email"
+            label="E-mail"
             placeholder="user@example.com"
             :model-value="value"
             v-bind="field"
