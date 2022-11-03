@@ -2,7 +2,7 @@ export default {
   change_photo: "Mudar foto",
   delete_photo: "Excluir foto",
   change_password: "Alterar senha",
-  change_email: "Alterar email",
+  change_email: "Alterar e-mail",
   account: "Meus Dados",
   address: "Endereço",
   bank_account: "Conta Bancaria",

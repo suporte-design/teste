@@ -7,8 +7,8 @@ export default {
   address_on_changed_error: "não foi possivel alterar o endereço",
   bank_account_changed_success: "Dados Bancários alterados com sucesso",
   bank_account_on_changed_error: "Erro ao tentar alterar os dados bancários",
-  email_changed_success: "Email alterado com sucess!",
-  email_on_changed_error: "Erro na alteração de email!",
+  email_changed_success: "E-mail alterado com sucess!",
+  email_on_changed_error: "Erro na alteração de e-mail!",
   store_name_on_changed_error: "Erro ao tentar alterar o nome do seu espaço",
   store_name_changed_success: "Nome do seu espaço foi alterado com sucesso",
 };
