@@ -30,6 +30,13 @@ const data = {
     icon: "format_quote",
     maxlength: "100",
   },
+  name_default_contact:{
+    name: "name_default_contact",
+    label: labels.name_default_contact,
+    icon: "format_quote",
+    maxlength: "100",
+  }
+  ,
   fantasy_name: {
     name: "fantasy_name",
     label: labels.fantasy_name,

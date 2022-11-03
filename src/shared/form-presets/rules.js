@@ -8,6 +8,10 @@ export default {
     .string()
     .required()
     .label(labels.complete_name),
+    name_default_contact:yup
+    .string()
+    .required()
+    .label(labels.name_default_contact),
   fantasy_name: yup
     .string()
     .required()
