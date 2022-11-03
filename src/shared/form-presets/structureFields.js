@@ -30,13 +30,12 @@ const data = {
     icon: "format_quote",
     maxlength: "100",
   },
-  name_default_contact:{
+  name_default_contact: {
     name: "name_default_contact",
     label: labels.name_default_contact,
     icon: "format_quote",
     maxlength: "100",
-  }
-  ,
+  },
   fantasy_name: {
     name: "fantasy_name",
     label: labels.fantasy_name,
@@ -423,7 +422,7 @@ const data = {
  * @param names
  * @returns {*}
  */
-export default function(names) {
+export default function (names) {
   let object = {};
   names.map((name) => {
     if (data[name]) {

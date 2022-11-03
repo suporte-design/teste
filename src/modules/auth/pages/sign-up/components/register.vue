@@ -111,11 +111,10 @@ export default {
           ...(formData.type_person === "pf"
             ? {
                 pf_cpf: formData.document_cpf,
-                          nome: formData.complete_name,
-
+                nome: formData.complete_name,
               }
             : {
-              pj_nome_contato: formData.name_default_contact,
+                pj_nome_contato: formData.name_default_contact,
 
                 pj_fantasia: formData.fantasy_name,
                 pj_cnpj: formData.document_pj,
