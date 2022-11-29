@@ -20,31 +20,70 @@
         v-for="point in points"
         :key="point.id"
         class="custom-entry"
-        :icon="point.e_type === 'reward' ? 'fas fa-gift' : void 1"
-        :color="point.e_type === 'reward' ? 'pink-12' : 'green-5'"
+        :icon="
+          point.e_type === 'reward'
+            ? 'fas fa-gift'
+            : point.e_type === 'point_canceled_after_rescued'
+            ? 'cancel'
+            : void 1
+        "
+        :color="point.e_type === 'point' ? 'green-10' : 'pink-12'"
       >
         <template v-slot:subtitle>
           <div class="row no-wrap justify-between">
-            <p v-if="point.e_type === 'reward'" class="text-pink-12">
-              {{ $t("my_points.point_reward") }} 
+            <p
+              v-if="
+                point.e_type === 'point_canceled_after_rescued' ||
+                point.e_type === 'reward'
+              "
+              class="text-pink-12 text-weight-bold"
+            >
+              {{
+                $t(
+                  point.e_type === "point_canceled_after_rescued"
+                    ? "my_points.point_canceled_after_rescued"
+                    : "my_points.point_reward"
+                )
+              }}
             </p>
-            <p v-if="point.e_type == 'point' " class="text-green-5">
-            {{ getDescription(point.company_trigger) }}      
-            <span v-if="point.company_trigger.trigger.slug =='course'"  class="text-bold" style="color:#ababab"  >[{{$t("my_points.id")}}: {{   point.event.external_key}}]</span> 
-            <span v-if="point.company_trigger.trigger.slug =='buy'"  class="text-bold " style="color:#ababab">[{{$t("my_points.order")}}  {{   point.event.external_key}}]</span> 
+
+            <p
+              v-if="point.e_type === 'point'"
+              class="text-green-10 text-weight-bold"
+            >
+              {{ getDescription(point.company_trigger) }}
+              <span
+                v-if="
+                  point.company_trigger.trigger.slug == 'course' ||
+                  point.company_trigger.trigger.slug == 'buy'
+                "
+                class="text-bold"
+                style="color: #ababab"
+                >[{{
+                  $t(
+                    point.company_trigger.trigger.slug == "course"
+                      ? "my_points.id"
+                      : "my_points.order"
+                  )
+                }}
+                {{ getExternalKey(point) }}]</span
+              >
             </p>
 
             <p class="date text-uppercase">
-              {{ formatDate(point.created_at) }} 
+              {{ formatDate(point.created_at) }}
             </p>
           </div>
         </template>
         <div
-          v-if="point.e_type === 'reward'"
+          v-if="
+            point.e_type === 'reward' ||
+            point.e_type === 'point_canceled_after_rescued'
+          "
           class="row timeline-entry-content no-wrap justify-between"
         >
-          <div>
-            <p class="text-weight-bold q-mb-sm text-pink-12">
+          <div v-if="point.e_type === 'reward'">
+            <p class="text-caption q-mb-sm text-pink-12">
               -{{ point.amount }} {{ $t("my_points.points_rescue") }}
             </p>
             <p
@@ -57,10 +96,31 @@
               "
             ></p>
           </div>
+          <div v-if="point.e_type === 'point_canceled_after_rescued'">
+            <p class="text-caption q-mb-sm text-pink-12">
+              -{{ point.points_canceled }} {{ $t("my_points.points_rescue") }}
+            </p>
+            <p
+              class="text-caption q-ma-none text-pink-12"
+              v-html="$t('my_points.point_canceled_after_rescued_description')"
+            ></p>
+          </div>
         </div>
         <div v-else>
-          <p class="text-weight-bold q-mt-lg text-green-5">
-            +{{ point.amount }}
+          <span
+            class="text-caption q-mb-sm text-pink-12"
+            v-if="point.points_canceled && point.points_canceled != 0"
+          >
+            {{
+              $t("my_points.point_partially_canceled", {
+                points_canceled: point.points_canceled,
+                amount: point.amount,
+              })
+            }}</span
+          >
+          <p class="text-caption q-mt-lg text-green-10">
+            +{{ point.amount - point.points_canceled }}
+
             {{
               $t("my_points.points", {
                 valid_from: formatDateValidFrom(point.valid_from),
@@ -68,10 +128,10 @@
             }}
           </p>
           <p
-            class="text-weight-bold q-mt-lg text-green-5"
+            class="text-caption q-mt-lg text-green-10"
             v-if="
               point.company_trigger.trigger.show_external_key == 1 &&
-                point.event != null
+              point.event != null
             "
           >
             {{
@@ -106,16 +166,19 @@ export default {
       formatDateValidFrom = (date) => moment(date).format("DD/MM/YYYY"),
       getDescription = (obj) => (obj !== null ? obj.trigger.description : "--");
 
-    onMounted(() => {
-      fetchPoints();
-    });
+    const getExternalKey = (obj) => {
+      if (obj.event) return obj.event.external_key;
+    };
+
+    onMounted(() => fetchPoints());
 
     return {
       in_request,
       points,
       formatDate,
-      formatDateValidFrom,
       getDescription,
+      getExternalKey,
+      formatDateValidFrom,
     };
   },
 };

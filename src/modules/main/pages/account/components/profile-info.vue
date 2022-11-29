@@ -44,6 +44,7 @@ cc<template>
             <q-item-label caption>Informações pessoais</q-item-label>
           </q-item-section>
         </q-item>
+        <div v-if="getExternalKey(me_store_params) != 'NONE'">
         <q-separator spaced inset="item" />
         <q-item clickable :to="{ name: 'account.bank-account' }">
           <q-item-section avatar>
@@ -53,7 +54,7 @@ cc<template>
           <q-item-section side>
             <q-item-label caption>Contas&Pagamentos</q-item-label>
           </q-item-section>
-        </q-item>
+        </q-item></div>
         <q-separator spaced inset="item" />
         <q-item clickable :to="{ name: 'account.social-account' }">
           <q-item-section avatar>
@@ -110,10 +111,10 @@ cc<template>
 
 <script>
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
+import { onMounted } from "vue";
 
-const { useGetters } = createNamespacedHelpers("partner");
 
 export default {
   name: "ProfileInfo",
@@ -122,11 +123,28 @@ export default {
 
   setup() {
     const { slugReadyOnly } = useGetters({
-      slugReadyOnly: "getSlugIsReadyOnly",
+      slugReadyOnly: "partner/getSlugIsReadyOnly",
     });
+        const { fetchParametersByKeys } = useActions({
+      fetchParametersByKeys: "me_store/fetchParametersByKeys",
+    });
+        const { me_store_params } = useGetters({
+        me_store_params: "me_store/getMeStoreParams",
+      });
+    onMounted(() => {
+      fetchParametersByKeys({
+        keys: ["payment_method"],
+      });
+    });
+        const getExternalKey = (obj) => {
+      if (obj.payment_method) return obj.payment_method.value;
+    };
+
 
     return {
       slugReadyOnly,
+      getExternalKey,
+      me_store_params
     };
   },
 };

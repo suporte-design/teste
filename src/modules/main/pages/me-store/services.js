@@ -48,12 +48,12 @@ export default {
     baseURL: baseUrlAdmin,
   }),
 
-  /**
+/**
    * @returns {{method: string, url: string, baseURL: string}}
    */
-  getAssetsByPartnerStore: () => ({
-    method: "GET",
-    url: "api/v1/assets?target=partner_store",
-    baseURL: baseURL,
-  }),
+ getAssetsByPartnerStore: () => ({
+  method: "GET",
+  url: `api/v1/assets?target=partner_store_default&page=1`,
+  baseURL: baseURL,
+}),
 };

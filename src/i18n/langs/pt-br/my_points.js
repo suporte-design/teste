@@ -5,6 +5,9 @@ export default {
   how_get: {
     header: "Ações para pontuar",
   },
+point_partially_canceled:"{points_canceled} dos {amount} créditos que você receberia foram cancelados",
+  point_canceled_after_rescued:"Créditos Cancelados",
+  point_canceled_after_rescued_description: "Ocorreu um cancelamento de evento na plataforma (o evento que gerou os créditos foi cancelado total ou parcialmente)",
   award_rescue: "Resgatar",
   how_to_rescue: "Resgatar Meus Créditos",
   how_to_earn: "Como Ganhar Créditos",
