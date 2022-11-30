@@ -43,11 +43,8 @@
             <template v-slot:before><q-icon :name="structure.icon" /></template>
           </q-input>
         </Field>
-        <div class="text-grey-9 q-ml-md" style="font-size:9pt">
-          Os dados salvos nesta aba “Dados Sociais” -<span class="text-weight-bold"> inclusive WhatsApp</span> -
-          poderão ser compartilhados publicamente na sua área de parceiro.
-          Clientes potenciais poderão entrar em contato com você. Somente digite
-          esses dados se estiver de acordo com o compartilhamento com clientes.
+        <div class="text-grey-9 q-ml-md" style="font-size:9pt" v-html="$t('account.social_account_alert')">
+
         </div>
       </q-card-section>
 

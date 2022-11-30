@@ -53,7 +53,7 @@ export default {
    */
  getAssetsByPartnerStore: () => ({
   method: "GET",
-  url: `api/v1/assets?target=partner_store_default&page=1`,
+  url: `api/v1/assets`,
   baseURL: baseURL,
 }),
 };
