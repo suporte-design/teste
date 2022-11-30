@@ -3,6 +3,8 @@ export default {
   products: "Produtos",
   total: "Total",
   quantity: "Quantidade",
+  quantity_canceled: "Quantidade Cancelada",
+  canceled_exchanged_products: "Produtos Cancelados ou Trocados",
   subtotal: "Subtotal",
   discont:"Desconto",
   shipping: "Frete",

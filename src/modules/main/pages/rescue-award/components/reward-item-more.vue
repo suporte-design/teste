@@ -12,7 +12,7 @@
         </p>
         <q-input
           filled
-          label="Email"
+          label="E-mail"
           dense
           v-model="email"
           lazy-rules

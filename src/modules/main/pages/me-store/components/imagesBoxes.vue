@@ -53,15 +53,12 @@ export default {
       closeBoxes = ref(false),
       modalView = ref(false);
 
-    const {
-        pushNewImage,
-        deleteEcommPhoto,
-        fetchPartnerStoreAssets,
-      } = useActions([
-        "pushNewImage",
-        "deleteEcommPhoto",
-        "fetchPartnerStoreAssets",
-      ]),
+    const { pushNewImage, deleteEcommPhoto, fetchPartnerStoreAssets } =
+        useActions([
+          "pushNewImage",
+          "deleteEcommPhoto",
+          "fetchPartnerStoreAssets",
+        ]),
       onUploadedImage = (photo) => {
         pushNewImage(photo);
         nextTick(() => (closeBoxes.value = false));
@@ -75,9 +72,9 @@ export default {
           });
       };
 
-    onMounted(() => {
-      fetchPartnerStoreAssets({ page: 1 });
-    });
+    onMounted(() =>
+      fetchPartnerStoreAssets({ page: 1, target: "partner_store" })
+    );
 
     return {
       modalView,

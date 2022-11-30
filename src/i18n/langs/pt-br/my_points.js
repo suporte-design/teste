@@ -5,6 +5,9 @@ export default {
   how_get: {
     header: "Ações para pontuar",
   },
+point_partially_canceled:"{points_canceled} dos {amount} créditos que você receberia foram cancelados",
+  point_canceled_after_rescued:"Créditos Cancelados",
+  point_canceled_after_rescued_description: "Ocorreu um cancelamento de evento na plataforma (o evento que gerou os créditos foi cancelado total ou parcialmente)",
   award_rescue: "Resgatar",
   how_to_rescue: "Resgatar Meus Créditos",
   how_to_earn: "Como Ganhar Créditos",
@@ -45,7 +48,7 @@ export default {
     confirm_email: "Confirme seu e-mail cadastral.",
     confirm_check: "Eu li e concordo com as regras estipuladas pelo parceiro.",
     alerts: {
-      alert_email: "Email não confere!",
+      alert_email: "E-mail não confere!",
       alert_check: "Você precisa confirmar os termos.",
     },
     expansion_item_title: "INFORMAÇÕES ADICIONAIS",
@@ -116,7 +119,7 @@ export default {
       prev_payment_date: "Data prevista de pagamento: { date }",
       payment_date: "Data de pagamento: { date }",
       free_date: "Liberado em: { date }",
-      send_email: "Email de envio: { email }",
+      send_email: "E-mail de envio: { email }",
     },
     card_value: "Valor: { value }",
   },
@@ -128,14 +131,14 @@ export default {
   },
   reward_item_more: {
     warning_invited_gift: "Giftcard será enviado para seu e-mail de cadastro",
-    warning_invalid_email: "Email não confere!",
+    warning_invalid_email: "E-mail não confere!",
     warning_action:
       "Você não conseguirá desfazer essa ação, após clicar no Enviar",
-    warning_gift_send: "O vale presente será enviado para o email cadastral.",
+    warning_gift_send: "O vale presente será enviado para o e-mail cadastral.",
     warning_voucher_acess:
       "Qualquer um com acesso ao seu e-mail, poderá usar o seu voucher.",
     warning_security_email_postal:
-      "Garanta que o email está correto e somente você tem acesso à sua caixa postal",
+      "Garanta que o e-mail está correto e somente você tem acesso à sua caixa postal",
     warning_security_gift:
       "Mantenha o código do seu vale presente privado, não compartilhe com terceiros",
     type_agree: "Digite 'Aceito'",

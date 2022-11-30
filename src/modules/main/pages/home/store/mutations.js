@@ -153,4 +153,8 @@ export default {
   [types.SET_VISITORS_DATA](state, data) {
     state.visitors_data = data;
   },
+
+  [types.SET_BANNER](state,data){
+    state.banner = data
+  }
 };

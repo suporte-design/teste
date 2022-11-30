@@ -1,6 +1,7 @@
 <template>
   <div v-if="initialized">
     <dash-title class="q-mb-lg" />
+            <carouselComponent/>
     <date-range-picker
       v-show="dashboard_mode === 'commission'"
       name="range_date"
@@ -9,7 +10,9 @@
       output_format="YYYY-MM-DD"
       @picked="picked"
     />
+
     <widgets-container class="q-mt-lg default-card-border" />
+
     <div v-if="dashboard_mode === 'commission'">
       <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
         <div class="col-8">
@@ -72,6 +75,7 @@
 </template>
 
 <script>
+import carouselComponent from "@/modules/main/pages/home/components/carouselComponent"
 import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
 import WidgetsContainer from "@/modules/main/pages/home/components/widgetsContainer";
 import DashTitle from "@/modules/main/pages/home/components/dashTitle";
@@ -96,6 +100,7 @@ export default {
   name: "Home",
 
   components: {
+    carouselComponent,
     LastPointsReleased,
     Checklists,
     ChecklistBanner,

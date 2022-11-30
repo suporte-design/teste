@@ -19,6 +19,7 @@ import { default as partner } from "./partner";
 import { default as my_points } from "./my_points";
 import { default as library_assets } from "./library_assets";
 import { default as course } from "./course";
+import {default as image_links} from "./image_links"
 
 export default {
   _404,
@@ -42,4 +43,5 @@ export default {
   my_points,
   library_assets,
   course,
+  image_links
 };
