@@ -1,5 +1,5 @@
 <template>
-  <div class="q-mt-md ">
+  <div class="q-mt-md " v-if="getBanner.length">
     <q-carousel
       animated
       v-model="slide"
