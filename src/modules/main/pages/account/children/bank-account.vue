@@ -11,17 +11,11 @@
           name="bank"
           icon="account_balance"
           label="Banco"
-          v-if="
-            getExternalKey(me_store_params) == 'CC' ||
-              getExternalKey(me_store_params) == 'ALL'
-          "
+          v-if="['CC', 'ALL'].includes(getExternalKey(me_store_params))"
         />
         <q-tab
           name="pix"
-          v-if="
-            getExternalKey(me_store_params) == 'PIX' ||
-              getExternalKey(me_store_params) == 'ALL'
-          "
+          v-if="['PIX', 'ALL'].includes(getExternalKey(me_store_params))"
         >
           <template v-slot:default>
             <svg
