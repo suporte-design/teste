@@ -5,7 +5,7 @@
     </div>
     <div class="row justify-center flex-center">
       <div class="p-container q-ml-lg">
-        <div class="title text-grey-8 row no-wrap" style="font-size: 12pt;">
+        <div class="title text-grey-8 row no-wrap" style="font-size: 12pt">
           {{ product.title }}
           <span class="text-weight-thin">
             <small class="text-weight-bold q-ml-xs">{{ product["sku"] }}</small>
@@ -13,7 +13,13 @@
         </div>
         <div class="column q-mt-sm">
           <span class="text-grey-8">
-            {{ $t("global.quantity") }}:
+            {{
+              $t(
+                isCanceled
+                  ? "global.quantity_canceled"
+                  : "global.quantity"
+              )
+            }}:
             <small class="text-grey-8 text-weight-medium">{{
               product.quantity
             }}</small>
@@ -51,6 +57,11 @@ export default {
     product: {
       type: Object,
       required: true,
+    },
+    isCanceled: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
   },
   setup(props) {

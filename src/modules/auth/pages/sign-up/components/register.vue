@@ -106,14 +106,16 @@ export default {
           ...socialNetworks,
           password: formData.password,
           pf_pj: formData.type_person,
-          nome: formData.complete_name,
           opt_in: formData.opt_in,
           ...(formData.type_as ? { partner_type: formData.type_as } : {}),
           ...(formData.type_person === "pf"
             ? {
                 pf_cpf: formData.document_cpf,
+                nome: formData.complete_name,
               }
             : {
+                pj_nome_contato: formData.name_default_contact,
+
                 pj_fantasia: formData.fantasy_name,
                 pj_cnpj: formData.document_pj,
                 pj_cpf_contato: formData.document_cpf_contact,

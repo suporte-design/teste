@@ -15,8 +15,8 @@ export default {
       sms: "SMS",
       on_whatsapp: "No celular terminado em ",
       on_sms: "No celular terminado em ",
-      on_email: "No email terminado em ",
-      email: "Email",
+      on_email: "No e-mail terminado em ",
+      email: "E-mail",
     },
     change_password: {
       orientation_first:

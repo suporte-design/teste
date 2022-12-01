@@ -107,11 +107,19 @@ export default {
       const fieldsDefinitions =
         type === "pf"
           ? ["complete_name", "document_cpf", "email", "phone"]
-          : ["fantasy_name", "complete_name", "document_pj","document_cpf_contact" ,"email", "phone"];
+          : [
+              "fantasy_name",
+              "name_default_contact",
+              "document_pj",
+              "document_cpf_contact",
+              "email",
+              "phone",
+            ];
 
       structureForm.value = getStructure(fieldsDefinitions);
       if (type === "pj")
-        structureForm.value.complete_name.label = labels.name_default_contact;
+        structureForm.value.name_default_contact.label =
+          labels.name_default_contact;
       else structureForm.value.complete_name.label = labels.complete_name;
 
       schema.value = build(getMappedFields(fieldsDefinitions));
@@ -134,7 +142,8 @@ export default {
       fantasy_name: "",
       document_cpf: "",
       document_pj: "",
-      document_cpf_contact:"",
+      document_cpf_contact: "",
+      name_default_contact: route.query.name || "",
       complete_name: route.query.name || "",
       phone: "",
     });

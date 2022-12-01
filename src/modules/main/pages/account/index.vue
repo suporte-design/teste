@@ -30,7 +30,7 @@
             clickable
             v-ripple
           >
-            <q-item-label class="text-h6 text-item">Mudar Email</q-item-label>
+            <q-item-label class="text-h6 text-item">Mudar E-mail</q-item-label>
           </q-item>
           <q-item
             :to="{ name: 'account.disable-account' }"

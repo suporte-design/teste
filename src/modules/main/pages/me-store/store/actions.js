@@ -110,8 +110,14 @@ export const fetchParametersByKeys = ({ dispatch }, payload) => {
 };
 
 export const fetchPartnerStoreAssets = ({ dispatch }, payload) => {
-  return services.me_store.getAssetsByPartnerStore(payload).then((res) => {
-    dispatch("setPartnerAssets", res);
+  return new Promise((resolve, reject) => {
+    services.me_store
+      .getAssetsByPartnerStore(payload)
+      .then((res) => {
+        dispatch("setPartnerAssets", res);
+        resolve();
+      })
+      .catch((error) => reject(error));
   });
 };
 
