@@ -24,17 +24,22 @@ import { defineComponent, ref, onMounted } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useQuasar } from "quasar";
 
-const { useGetters, useActions } = createNamespacedHelpers("home");
+const homeNamespaced = createNamespacedHelpers("home");
+const authNamespaced = createNamespacedHelpers("auth");
 
 export default defineComponent({
   name: "carouselComponent",
+
   setup() {
-    const $q = useQuasar(),
+    const $q = useQuasar(),     
+    {userSlug} = authNamespaced.useGetters({
+        userSlug: "userSlug"}),
       windowOpen = (item) =>
-        window.open(item.link_to_open, item.link_to_open_target),
-      { fetchBanner } = useActions(["fetchBanner"]),
-      { getBanner } = useGetters({
+        window.open(item.link_to_open.replace('{slug_parceiro}',userSlug.value)  , item.link_to_open_target),
+      { fetchBanner } = homeNamespaced.useActions(["fetchBanner"]),
+      { getBanner } = homeNamespaced.useGetters({
         getBanner: "getBanner",
+        
       });
 
     onMounted(() => {
