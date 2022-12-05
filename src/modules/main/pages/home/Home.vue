@@ -1,7 +1,7 @@
 <template>
   <div v-if="initialized">
     <dash-title class="q-mb-lg" />
-            <carouselComponent/>
+    <carouselComponent />
     <date-range-picker
       v-show="dashboard_mode === 'commission'"
       name="range_date"
@@ -75,7 +75,7 @@
 </template>
 
 <script>
-import carouselComponent from "@/modules/main/pages/home/components/carouselComponent"
+import carouselComponent from "@/modules/main/pages/home/components/carouselComponent";
 import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
 import WidgetsContainer from "@/modules/main/pages/home/components/widgetsContainer";
 import DashTitle from "@/modules/main/pages/home/components/dashTitle";
