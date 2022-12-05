@@ -23,31 +23,33 @@
             @error="onErrorImage"
           />
         </div>
-        <p class="p-description">
-          {{ product.name }}
-        </p>
+        <p class="p-description" v-html="product.name" />
       </div>
       <div class="text-center p-price q-mb-md q-mt-lg column">
         <span
           class="color-purple"
-          v-if="product.price > product.promotion_price && product.promotion_price"
+          v-if="
+            product.price > product.promotion_price && product.promotion_price
+          "
         >
-          <span class="prod-line">
-            {{ toMoneyLabel(product.price) }}
-          </span>
+          <span class="prod-line" v-html="toMoneyLabel(product.price)" />
           <br />
-          <span class="prod-promotional" v-if="product.promotion_price">
-            {{ toMoneyLabel(product.promotion_price) }}
-          </span>
+          <span
+            class="prod-promotional"
+            v-if="product.promotion_price"
+            v-html="toMoneyLabel(product.promotion_price)"
+          />
         </span>
-        <span class="color-purple" v-else>{{
-          toMoneyLabel(product.price)
-        }}</span>
+        <span
+          class="color-purple"
+          v-else
+          v-html="toMoneyLabel(product.price)"
+        />
       </div>
       <q-separator />
       <bar-share
         :title="product.name"
-        :link="product.shared_link"
+        :link="getSharedLink(product.shared_link)"
         class="q-ma-sm full-height"
       />
     </div>
@@ -61,8 +63,9 @@ import BarShare from "@/modules/main/components/barShare";
 import { notifyInfo } from "@/shared/helpers/notify";
 import { ref } from "vue";
 
-const UseAssents = createNamespacedHelpers("assents");
-const { useActions } = createNamespacedHelpers("products");
+const { useActions } = createNamespacedHelpers("products"),
+  authNamespaced = createNamespacedHelpers("auth"),
+  UseAssents = createNamespacedHelpers("assents");
 
 export default {
   name: "ProductItem",
@@ -77,56 +80,58 @@ export default {
   },
 
   setup(props) {
-    const prodImage = ref(props.product.path),
-      favoriteInProcess = ref(false),
-      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
-
     let imageSt = 1;
 
-    const { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
-      "setProductsAsFavorite",
-      "removeProductsFromFavorite",
-    ]);
+    const prodImage = ref(props.product.path),
+      favoriteInProcess = ref(false);
+
+    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
+      { userSlug } = authNamespaced.useGetters(["userSlug"]),
+      { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
+        "setProductsAsFavorite",
+        "removeProductsFromFavorite",
+      ]);
 
     const favoriteClick = () => {
       favoriteInProcess.value = true;
-      let process = null;
-      if (!props.product.favorite) {
-        process = setProductsAsFavorite({ prod_id: props.product.id }).then(
-          () => {
+      if (!props.product.favorite)
+        setProductsAsFavorite({ prod_id: props.product.id })
+          .then(() => {
             notifyInfo("products.product_marked_as_favorite");
-          }
-        );
-      } else {
-        process = removeProductsFromFavorite({
+          })
+          .finally(() => {});
+      else
+        removeProductsFromFavorite({
           prod_id: props.product.id,
-        }).then(() => {
-          notifyInfo("products.product_removed_from_favorite");
-        });
-      }
-      process.finally(() => {});
+        })
+          .then(() => {
+            notifyInfo("products.product_removed_from_favorite");
+          })
+          .finally(() => {});
     };
 
     const onErrorImage = () => {
-      if (imageSt === 1) {
-        prodImage.value = props.product.origin_link;
-        imageSt++;
-      } else {
-        prodImage.value = ImgNotFound;
-      }
-    };
-
-    const openProduct = () => {
-      window.open(props.product.shared_link, "_blank");
-    };
+        if (imageSt === 1) {
+          prodImage.value = props.product.origin_link;
+          imageSt++;
+        } else prodImage.value = ImgNotFound;
+      },
+      openProduct = () =>
+        window.open(getSharedLink(props.product.shared_link), "_blank"),
+      getSharedLink = (link) =>
+        link.includes("{slug_parceiro}")
+          ? link.replace(/{slug_parceiro}/g, userSlug.value)
+          : link;
 
     return {
+      userSlug,
       prodImage,
-      favoriteInProcess,
       toMoneyLabel,
-      favoriteClick,
-      onErrorImage,
+      favoriteInProcess,
       openProduct,
+      onErrorImage,
+      favoriteClick,
+      getSharedLink,
     };
   },
 };

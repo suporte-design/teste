@@ -9,38 +9,42 @@
       autoplay
     >
       <q-img
-        v-for="(item, i) in getBanner"
         :key="i"
         :name="i + 1"
         :src="item.value"
         @click="windowOpen(item)"
+        v-for="(item, i) in getBanner"
       />
     </q-carousel>
   </div>
 </template>
 
 <script>
-import { defineComponent, ref, onMounted } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { defineComponent, ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
 
-const homeNamespaced = createNamespacedHelpers("home");
-const authNamespaced = createNamespacedHelpers("auth");
+const homeNamespaced = createNamespacedHelpers("home"),
+  authNamespaced = createNamespacedHelpers("auth");
 
 export default defineComponent({
   name: "carouselComponent",
 
   setup() {
-    const $q = useQuasar(),     
-    {userSlug} = authNamespaced.useGetters({
-        userSlug: "userSlug"}),
-      windowOpen = (item) =>
-        window.open(item.link_to_open.replace('{slug_parceiro}',userSlug.value)  , item.link_to_open_target),
+    const $q = useQuasar(),
+      { userSlug } = authNamespaced.useGetters({
+        userSlug: "userSlug",
+      }),
       { fetchBanner } = homeNamespaced.useActions(["fetchBanner"]),
       { getBanner } = homeNamespaced.useGetters({
         getBanner: "getBanner",
-        
       });
+
+    const windowOpen = (item) =>
+      window.open(
+        item.link_to_open.replace(/{slug_parceiro}/g, userSlug.value),
+        item.link_to_open_target
+      );
 
     onMounted(() => {
       fetchBanner({
@@ -51,9 +55,9 @@ export default defineComponent({
     });
 
     return {
-      windowOpen,
-      slide: ref(1),
       getBanner,
+      slide: ref(1),
+      windowOpen,
     };
   },
 });
