@@ -89,7 +89,7 @@ export const getStoreLinks = (state, getters, rootState, rootGetter) => {
         links_store_analyze.push(
           link
             .substring(0, link.length - partner_slug.length)
-            .replace("{slug_parceiro}", partner_slug)
+            .replace(/{slug_parceiro}/g, partner_slug)
         );
     });
 
