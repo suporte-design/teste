@@ -32,7 +32,7 @@
         </div>
       </div>
       <q-card-actions align="center">
-        <q-btn flat :label="$t('global.accept')" color="primary" v-close-popup />
+        <q-btn flat :label="$t('global.close')" color="primary" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>
