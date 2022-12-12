@@ -101,9 +101,10 @@ export default {
       opt_in = ref(true);
 
     const fieldsDefinitions = [
-      "instagram",
+      
       ...(props.typePerson.length > 0 ? ["type_as"] : []),
       ...(props.slugReadyOnly ? [] : ["store_name"]),
+      "email",
       "password",
     ];
 
@@ -114,7 +115,7 @@ export default {
 
     const schema = build(getMappedFields(fieldsDefinitions));
 
-    let initialValues = {};
+    let initialValues = {       };
 
     const onSubmit = (values) => {
       in_request.value = true;
