@@ -59,6 +59,7 @@ export default {
   phone: yup
     .string()
     .phone()
+    .required()
     .label(labels.phone),
 
   sex: yup.string().label(labels.sex),
@@ -73,7 +74,10 @@ export default {
   mother_name: yup.string().label(labels.mother_name),
   uf_birth: yup.object().label(labels.uf_birth),
   city_birth: yup.string().label(labels.city_birth),
-  education: yup.object().label(labels.education),
+  education: yup
+    .object()
+    .label(labels.education)
+    .nullable(),
   type_as: yup
     .object()
     .required()
