@@ -37,11 +37,9 @@ export function getFormValuesChanged(presets, initialValues, values) {
     if (values[field] === initialValues[field]) {
       return;
     }
-    if (typeof values[field] === "object") {
-      payload[presets[field]] = values[field].value;
-    } else {
-      payload[presets[field]] = values[field];
-    }
+    if (typeof values[field] === "object")
+      payload[presets[field]] = values[field] ? values[field].value : null;
+    else payload[presets[field]] = values[field];
   });
 
   return payload;
