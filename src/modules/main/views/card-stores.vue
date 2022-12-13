@@ -6,12 +6,17 @@
         class="text-capitalize text-weight-regular row no-wrap"
         :style="$q.platform.is.mobile ? 'font-size: 0.9em' : ''"
       >
-        {{ $t("global.my_store") }}
+        {{ $t("global.my_store") }} 
       </span>
       <q-icon name="expand_more" />
     </div>
     <q-menu class="q-mt-lg" :offset="[10, 10]">
-      <card-store v-if="links.length === 1" :link_store="getLink(links[0])" />
+      <card-store
+        v-if="links.length === 1"
+        :link_store="getLink(links[0])"
+        :me_store_params="me_store_params"
+      />
+      
       <q-tabs
         v-else-if="links.length > 1"
         v-model="tab"
@@ -62,9 +67,11 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-const { useGetters } = createNamespacedHelpers("partner");
 import CardStore from "@/modules/main/views/card-store";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+
+const meStoreNamespaced = createNamespacedHelpers("me_store");
+const { useGetters } = createNamespacedHelpers("partner");
 
 export default {
   name: "card-stores",
@@ -75,6 +82,12 @@ export default {
     const { links } = useGetters({
         links: "getStoreLinks",
       }),
+      { fetchParametersByKeys } = meStoreNamespaced.useActions([
+        "fetchParametersByKeys",
+      ]),
+      { me_store_params } = meStoreNamespaced.useGetters({
+        me_store_params: "getMeStoreParams",
+      }),
       getName = (link) => {
         if (typeof link === "string") {
           const url = new URL(link),
@@ -84,7 +97,16 @@ export default {
       },
       getLink = (link) => (typeof link === "string" ? link : link.content);
 
+    onMounted(async () => {
+      await fetchParametersByKeys({
+        keys: ["whatsapp_group", "telegram_group"],
+      });
+    });
+
+    
+
     return {
+      me_store_params,
       links,
       getName,
       getLink,

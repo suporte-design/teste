@@ -9,6 +9,7 @@
       autoplay
     >
       <q-img
+      style="cursor: pointer"
         v-for="(item, i) in getBanner"
         :key="i"
         :name="i + 1"

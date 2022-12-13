@@ -4,6 +4,22 @@
   </div>
   <q-list style="min-width: 100px">
     <q-item
+      v-for="(item, i) in socialMedia"
+      :key="i"
+      target="_blank"
+      :href="item.value"
+    >
+      <q-item-section avatar>
+        <q-avatar>
+          <q-img :src="item.icon" height="20px" width="20px" />
+        </q-avatar>
+      </q-item-section>
+      <q-item-section class="text-no-wrap">
+        {{ item.text }}
+      </q-item-section>
+    </q-item>
+    <q-separator></q-separator>
+    <q-item
       target="_blank"
       tag="a"
       v-if="link_store"
@@ -13,7 +29,7 @@
       active-class="menu-item-active"
     >
       <q-item-section>
-        Abrir em nova guia
+        {{ $t("card_store_menu.open_on_new_window") }}
       </q-item-section>
       <q-item-section avatar>
         <q-icon name="open_in_new" />
@@ -22,14 +38,18 @@
   </q-list>
   <q-item-section class="q-pa-md">
     <q-item-label class="q-mb-lg">
-      Compartilhar em
+      {{ $t("card_store_menu.share") }}
     </q-item-label>
     <bar-share title="" description="" :link="link_store" />
   </q-item-section>
 </template>
 
 <script>
+import i18n from "@/i18n/wrappers/i18n";
+
 import BarShare from "@/modules/main/components/barShare";
+import { ref } from "vue";
+const t = i18n.global.t;
 
 export default {
   name: "card-store",
@@ -42,6 +62,27 @@ export default {
     link_store: {
       required: true,
     },
+    me_store_params: {
+      type: Object,
+    },
+  },
+  setup(props) {
+    const socialMedia = ref([]);
+
+    Object.values(props.me_store_params).forEach((element) => {
+      socialMedia.value.push(element);
+    });
+
+    socialMedia.value.forEach((e, i) => {
+      socialMedia.value[i]["text"] = t(`card_store_menu.social.${i}.text`);
+      socialMedia.value[i]["icon"] = t(
+        `card_store_menu.social.${i}.s3_asset_icon`
+      );
+    });
+
+    return {
+      socialMedia,
+    };
   },
 };
 </script>
