@@ -110,7 +110,7 @@ point_partially_canceled:"{points_canceled} dos {amount} créditos que você rec
     title: "Meus Resgates",
     help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
     show_voucher_code: "Visualizar código: ",
-    bonification_award: "Fique atento á data prevista de pagamento.",
+    bonification_award: "Fique atento à data prevista de pagamento.",
     voucher_award: "Voucher { parent }",
     credit_used: "Créditos utilizados: { value }",
     finantial_value: "Valor de: { value }",
