@@ -89,3 +89,7 @@ export const getImageUploadConf = (state, getters, rootState) => {
         field: 'photo',
     }
 }
+
+export const getUserDocuments = (state) => {
+    return state.documents || ['teste'];
+  };

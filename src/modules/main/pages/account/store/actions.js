@@ -169,3 +169,24 @@ export const disableAccount = async ({ dispatch }) => {
         await dispatch('auth/signOutAction', resource, { root: true })
     })
 }
+
+
+export const setUserDocuments = ({ commit }, value) => {
+    commit(types.SET_DOCUMENTS, value)
+}
+
+
+export const fetchUserDocs = ({ dispatch},payload) => {
+    return new Promise((resolve, reject) => {
+      services.account
+        .userDocs(payload)
+        .then((payload) => {
+            console.log('aqui',payload)
+          dispatch("setUserDocuments", payload);
+          resolve();
+        })
+        .catch((error) => {
+            console.log('error')
+            reject(error)});
+    });
+  };
