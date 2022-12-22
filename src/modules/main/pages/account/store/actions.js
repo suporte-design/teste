@@ -181,12 +181,10 @@ export const fetchUserDocs = ({ dispatch},payload) => {
       services.account
         .userDocs(payload)
         .then((payload) => {
-            console.log('aqui',payload)
           dispatch("setUserDocuments", payload);
           resolve();
         })
         .catch((error) => {
-            console.log('error')
             reject(error)});
     });
   };
