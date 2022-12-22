@@ -84,6 +84,28 @@ cc<template>
             <q-item-label caption>Loja</q-item-label>
           </q-item-section>
         </q-item>
+        <div v-if="getUserDocuments.length">
+        <q-separator spaced inset="item" />
+        
+                <q-item
+                
+          
+          clickable
+          :to="{ name: 'account.my-documents' }"
+        >
+          <q-item-section avatar>
+            <q-icon color="indigo-9" name="description" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Meus Docs</q-item-label>
+            <q-item-label caption lines="2">
+              Visualize seus documentos
+            </q-item-label>
+          </q-item-section>
+          <q-item-section side>
+            <q-item-label caption>Documentos</q-item-label>
+          </q-item-section>
+        </q-item></div>
         <q-separator spaced inset="item" />
         <q-item clickable :to="{ name: 'account.disable-account' }">
           <q-item-section avatar>
@@ -125,16 +147,19 @@ export default {
     const { slugReadyOnly } = useGetters({
       slugReadyOnly: "partner/getSlugIsReadyOnly",
     });
-        const { fetchParametersByKeys } = useActions({
+        const { fetchParametersByKeys,fetchUserDocs } = useActions({
       fetchParametersByKeys: "me_store/fetchParametersByKeys",
+      fetchUserDocs: "account/fetchUserDocs"
     });
-        const { me_store_params } = useGetters({
+        const { me_store_params,getUserDocuments } = useGetters({
         me_store_params: "me_store/getMeStoreParams",
+        getUserDocuments:"account/getUserDocuments"
       });
     onMounted(() => {
       fetchParametersByKeys({
         keys: ["payment_method"],
       });
+      fetchUserDocs()
     });
         const getExternalKey = (obj) => {
       if (obj.payment_method) return obj.payment_method.value;
@@ -144,7 +169,8 @@ export default {
     return {
       slugReadyOnly,
       getExternalKey,
-      me_store_params
+      me_store_params,
+      getUserDocuments
     };
   },
 };
