@@ -6,7 +6,7 @@
     <div class="row justify-center flex-center">
       <div class="p-container q-ml-lg">
         <div class="title text-grey-8 row no-wrap" style="font-size: 12pt">
-          {{ product.title }}
+          {{ product.title }} teste
           <span class="text-weight-thin">
             <small class="text-weight-bold q-ml-xs">{{ product["sku"] }}</small>
           </span>
@@ -68,21 +68,12 @@ export default {
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const getImage = () => {
-      if (get(props.product, "link_img_produto")) {
+    
         return get(props.product, "link_img_produto") || ImgNotFound.value;
-      } else if (props.product.sku) {
-        const skuAssets = get(props.product.sku.prod, "assets");
-        return skuAssets
-          ? skuAssets[0].s3_url + "/" + skuAssets[0].path
-          : ImgNotFound.value;
-      } else {
-        const prodAssets = get(props.product.prod, "assets");
-        return prodAssets
-          ? prodAssets[0].s3_url + "/" + prodAssets[0].path
-          : ImgNotFound.value;
-      }
+    
     };
-
+console.log(ImgNotFound.value)
+console.log(get(props.product, "link_img_produto"))
     return { getImage, toMoneyLabel: toMoneyLabel };
   },
 };
