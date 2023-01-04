@@ -6,7 +6,7 @@
     <div class="row justify-center flex-center">
       <div class="p-container q-ml-lg">
         <div class="title text-grey-8 row no-wrap" style="font-size: 12pt">
-          {{ product.title }} teste
+          {{ product.title }}
           <span class="text-weight-thin">
             <small class="text-weight-bold q-ml-xs">{{ product["sku"] }}</small>
           </span>
@@ -14,11 +14,7 @@
         <div class="column q-mt-sm">
           <span class="text-grey-8">
             {{
-              $t(
-                isCanceled
-                  ? "global.quantity_canceled"
-                  : "global.quantity"
-              )
+              $t(isCanceled ? "global.quantity_canceled" : "global.quantity")
             }}:
             <small class="text-grey-8 text-weight-medium">{{
               product.quantity
@@ -68,9 +64,7 @@ export default {
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const getImage = () => {
-    
-        return get(props.product, "link_img_produto") || ImgNotFound.value;
-    
+      return get(props.product, "link_img_produto") || ImgNotFound.value;
     };
 
     return { getImage, toMoneyLabel: toMoneyLabel };
