@@ -72,8 +72,7 @@ export default {
         return get(props.product, "link_img_produto") || ImgNotFound.value;
     
     };
-console.log(ImgNotFound.value)
-console.log(get(props.product, "link_img_produto"))
+
     return { getImage, toMoneyLabel: toMoneyLabel };
   },
 };
