@@ -3,6 +3,7 @@
     <span> {{ link_store }}</span>
   </div>
   <q-list style="min-width: 100px">
+    <div v-if="socialMedia.length > 0">
     <template  v-for="(item, i) in socialMedia">
       <q-item
       v-if="item.value"
@@ -20,7 +21,7 @@
           {{ item.text }}
         </q-item-section>
       </q-item></template>
-      <q-separator></q-separator>
+      <q-separator></q-separator></div>
     
     <q-item
       target="_blank"

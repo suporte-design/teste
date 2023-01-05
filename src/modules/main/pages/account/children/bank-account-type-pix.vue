@@ -139,7 +139,7 @@ export default {
         name: "random_key",
       },
     ].filter((el) => {
-      let type = partner.value.pf == "PF" ? "cnpj" : "cpf";
+      let type = partner.value.pf == "PF" ? "cpf" : "cnpj";
       return el.value !== type;
     });
 
