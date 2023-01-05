@@ -136,6 +136,16 @@ export default [
             },
           },
           {
+            path: "my-documents",
+            name: "account.my-documents",
+            component: () => import("./pages/account/children/my-documents"),
+            meta: {
+              visible: false,
+              label: "menu.account.children.my-documents",
+              icon: "store",
+            },
+          },
+          {
             path: "change-space",
             name: "account.change-space",
             component: () => import("./pages/account/children/change-space"),
