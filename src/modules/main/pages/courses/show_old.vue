@@ -117,7 +117,7 @@
                 >Ganhe até
                 <b
                   >{{ parseInt(course.points_if_complete) }} créditos +
-                  variavél</b
+                  variável</b
                 >
                 ao completar o curso</span
               >

@@ -16,10 +16,6 @@
       :style="{ maxHeight: '120px', height: '100%' }"
       @error="imageFetchFailed = true"
     />
-    <div
-      class="description"
-      v-html="course.subtitle || $t('course.no_subtitle')"
-    ></div>
     <div class="q-gutter-y-md column">
       <q-rating
         model-value="5"
