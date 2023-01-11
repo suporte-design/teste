@@ -139,8 +139,14 @@ export default {
         docContent.value = null;
         nextTick(() => {
           fetchTerms({ type }).then(({ data }) => {
+            let mergedDocs = { ops: [] };
+
+            mergedDocs.ops = data.reduce((acc, e) => {
+              return acc.concat(e.doc.ops);
+            }, []);
+
             docContent.value = {
-              content: data.length ? data[0].doc : [],
+              content: data.length ? mergedDocs : [],
               type: type,
             };
           });

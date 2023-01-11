@@ -62,7 +62,7 @@
       </Field>
     </q-card-section>
     <q-btn
-      color="grey"
+      color="white"
       outline
       class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
       type="submit"
@@ -106,13 +106,13 @@ export default {
     const buildFormSetup = (type) => {
       const fieldsDefinitions =
         type === "pf"
-          ? ["complete_name", "document_cpf", "email", "phone"]
+          ? ["complete_name", "document_cpf", "instagram", "phone"]
           : [
               "fantasy_name",
               "name_default_contact",
               "document_pj",
               "document_cpf_contact",
-              "email",
+              "instagram",
               "phone",
             ];
 
@@ -138,7 +138,6 @@ export default {
     };
 
     const initialValues = ref({
-      email: route.query.email || "",
       fantasy_name: "",
       document_cpf: "",
       document_pj: "",

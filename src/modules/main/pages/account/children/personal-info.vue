@@ -42,7 +42,9 @@
             :error="!!errorMessage"
             :options="structure.options"
           >
-            <template v-slot:before><q-icon :name="structure.icon"/></template>
+            <template v-slot:before>
+              <q-icon :name="structure.icon" />
+            </template>
           </q-select>
           <q-input
             v-else
@@ -68,7 +70,9 @@
             :error-message="errorMessage"
             :error="!!errorMessage"
           >
-            <template v-slot:before><q-icon :name="structure.icon"/></template>
+            <template v-slot:before>
+              <q-icon :name="structure.icon" />
+            </template>
           </q-input>
         </Field>
       </q-card-section>
@@ -96,9 +100,9 @@ import {
   buildInitialValues,
   getFormValuesChanged,
 } from "@/shared/form-presets";
-import PageTitle from "@/modules/main/components/page-title";
-import { useGetters, useActions } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { useGetters, useActions } from "vuex-composition-helpers";
+import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
 import { ref } from "vue";
 
@@ -112,11 +116,10 @@ export default {
   },
 
   setup() {
-    const in_request = ref(false);
-
-    const { partner } = useGetters({
-      partner: "account/getPartnerAccount",
-    });
+    const in_request = ref(false),
+      { partner } = useGetters({
+        partner: "account/getPartnerAccount",
+      });
 
     let physic_type = {
         complete_name: "nome",
@@ -181,15 +184,11 @@ export default {
             notifySuccess("actions.data_changed_success");
           })
           .catch(({ errors, message }) => {
-            const notify = (error) => {
-              notifyError(error, false);
-            };
-            if (errors) {
-              Object.values(errors).forEach(notify);
-            }
-            if (message) {
-              notify(message);
-            }
+            const notify = (error) => notifyError(error, false);
+
+            if (errors) Object.values(errors).forEach(notify);
+
+            if (message) notify(message);
           })
           .finally(() => {
             in_request.value = false;
@@ -201,9 +200,9 @@ export default {
     };
 
     return {
-      in_request,
       labels,
       schema,
+      in_request,
       initialValues,
       structureForm,
       onSubmit,

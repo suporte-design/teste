@@ -5,6 +5,9 @@ export default {
   how_get: {
     header: "Ações para pontuar",
   },
+point_partially_canceled:"{points_canceled} dos {amount} créditos que você receberia foram cancelados",
+  point_canceled_after_rescued:"Créditos Cancelados",
+  point_canceled_after_rescued_description: "Ocorreu um cancelamento de evento na plataforma (o evento que gerou os créditos foi cancelado total ou parcialmente)",
   award_rescue: "Resgatar",
   how_to_rescue: "Resgatar Meus Créditos",
   how_to_earn: "Como Ganhar Créditos",
@@ -107,7 +110,7 @@ export default {
     title: "Meus Resgates",
     help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
     show_voucher_code: "Visualizar código: ",
-    bonification_award: "Fique atento á data prevista de pagamento.",
+    bonification_award: "Fique atento à data prevista de pagamento.",
     voucher_award: "Voucher { parent }",
     credit_used: "Créditos utilizados: { value }",
     finantial_value: "Valor de: { value }",

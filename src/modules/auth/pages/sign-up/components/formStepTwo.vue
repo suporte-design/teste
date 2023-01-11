@@ -64,7 +64,7 @@
       </q-card-section>
 
       <q-btn
-        color="grey"
+        color="white"
         outline
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
         type="submit"
@@ -101,9 +101,10 @@ export default {
       opt_in = ref(true);
 
     const fieldsDefinitions = [
-      "instagram",
+      
       ...(props.typePerson.length > 0 ? ["type_as"] : []),
       ...(props.slugReadyOnly ? [] : ["store_name"]),
+      "email",
       "password",
     ];
 
@@ -114,7 +115,7 @@ export default {
 
     const schema = build(getMappedFields(fieldsDefinitions));
 
-    let initialValues = {};
+    let initialValues = {       };
 
     const onSubmit = (values) => {
       in_request.value = true;

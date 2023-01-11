@@ -6,4 +6,4 @@ export default {
   in_request: false,
   me_store_params: {},
   assets: [],
-};
+}

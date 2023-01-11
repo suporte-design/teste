@@ -1,4 +1,5 @@
 export default {
+  canceled_order_message: "Este pedido teve uma troca ou cancelamento parcial",
   title: "Minhas vendas",
   unitValue: "Valor Unit:",
   today: "Hoje",

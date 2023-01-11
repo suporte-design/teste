@@ -168,6 +168,7 @@ const data = {
   },
   pf_pis_pasep: {
     type: "text",
+    mask: "###.#####.##-#",
     name: "pf_pis_pasep",
     label: labels.pf_pis_pasep,
     icon: "radio_button_checked",

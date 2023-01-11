@@ -1,18 +1,22 @@
 <template>
   <page-title class="q-mb-lg" :title="$t('account.bank_account')" />
+
   <q-intersection
-    class="
-      full-height
-      default-shadow default-rounded
-      bg-white
-      full-height-intersection
-    "
+    class="full-height default-shadow default-rounded bg-white full-height-intersection"
     transition="slide-up"
   >
     <div class="q-gutter-y-md">
       <q-tabs v-model="tab" dense class="bg-grey-11 q-pa-sm text-grey-8">
-        <q-tab name="bank" icon="account_balance" label="Banco" />
-        <q-tab name="pix">
+        <q-tab
+          name="bank"
+          icon="account_balance"
+          label="Banco"
+          v-if="['CC', 'ALL'].includes(getExternalKey(me_store_params))"
+        />
+        <q-tab
+          name="pix"
+          v-if="['PIX', 'ALL'].includes(getExternalKey(me_store_params))"
+        >
           <template v-slot:default>
             <svg
               width="1.8em"
@@ -37,6 +41,7 @@
         </q-tab>
       </q-tabs>
     </div>
+
     <q-tab-panels
       v-model="tab"
       animated
@@ -45,11 +50,16 @@
       transition-prev="jump-up"
       transition-next="jump-up"
     >
-      <q-tab-panel name="bank">
+      <q-tab-panel
+        name="bank"
+        v-if="['CC', 'ALL'].includes(getExternalKey(me_store_params))"
+      >
         <bank-account-type-bank />
       </q-tab-panel>
-
-      <q-tab-panel name="pix">
+      <q-tab-panel
+        name="pix"
+        v-if="['PIX', 'ALL'].includes(getExternalKey(me_store_params))"
+      >
         <bank-account-type-pix />
       </q-tab-panel>
     </q-tab-panels>
@@ -57,13 +67,11 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import BankAccountTypeBank from "./bank-account-type-bank";
 import BankAccountTypePix from "./bank-account-type-pix";
-import { ref } from "vue";
-
-const { useGetters } = createNamespacedHelpers("account");
+import { ref, onMounted } from "vue";
 
 export default {
   name: "BankAccount",
@@ -71,13 +79,31 @@ export default {
   components: { BankAccountTypePix, BankAccountTypeBank, PageTitle },
 
   setup() {
-    const { partner } = useGetters({ partner: "getPartnerAccount" }),
+    const { fetchParametersByKeys } = useActions({
+        fetchParametersByKeys: "me_store/fetchParametersByKeys",
+      }),
+      { me_store_params } = useGetters({
+        me_store_params: "me_store/getMeStoreParams",
+      }),
       tab = ref("bank");
 
-    if (partner.value.pix_account) tab.value = "pix";
+    const getExternalKey = (obj) => {
+      if (obj.payment_method) return obj.payment_method.value;
+    };
+
+    onMounted(async () => {
+      await fetchParametersByKeys({
+        keys: ["payment_method"],
+      });
+
+      tab.value =
+        getExternalKey(me_store_params.value) == "CC" ? "bank" : "pix";
+    });
 
     return {
       tab,
+      me_store_params,
+      getExternalKey,
     };
   },
 };

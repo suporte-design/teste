@@ -60,37 +60,43 @@ export const getPartnerSuffixParam = () => {
  * @returns {*[]}
  */
 export const getStoreLinks = (state, getters, rootState, rootGetter) => {
-  /*    let url = new URL(state.parameters.link_store.value)
-    url.searchParams.append(getters.getPartnerSuffixParam, getters.getPartnerSlug)
-    url.searchParams.set(getters.getPartnerSuffixParam, getters.getPartnerSlug)
-
-    return url.toString()*/
-  const __get = (name) => {
-    if (state.parameters[name] && state.parameters[name].value) {
-      return typeof state.parameters[name].value === "string"
+  const __get = (name) =>
+    state.parameters[name] && state.parameters[name].value
+      ? typeof state.parameters[name].value === "string"
         ? [state.parameters[name].value]
-        : state.parameters[name].value;
-    }
-    return [];
-  };
+        : state.parameters[name].value
+      : [];
 
   if (rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length) {
     let links =
       __get("link_appsflyer_partner").length > 0
         ? [...__get("link_appsflyer_partner")]
         : [...__get("link_store")];
-    return links.map((link) => {
-      const concat = (s) =>
-        s ? s + rootGetter["auth/userSlug"] : "no-url-on-parameter/";
-      if (typeof link === "string") {
-        return concat(link);
-      } else {
-        return { ...link, content: concat(link.content) };
-      }
+
+    const partner_slug = rootGetter["auth/userSlug"];
+
+    let link_store_default = links.map((link) => {
+        const concat = (s) => (s ? s + partner_slug : "no-url-on-parameter/");
+
+        return typeof link === "string"
+          ? concat(link)
+          : { ...link, content: concat(link.content) };
+      }),
+      links_store_analyze = []; // If the link store parameter contains the {partner slug} parameter, this variable will be returned with the formatting
+
+    link_store_default.forEach((link) => {
+      if (link.includes("{slug_parceiro}"))
+        links_store_analyze.push(
+          link
+            .substring(0, link.length - partner_slug.length)
+            .replace(/{slug_parceiro}/g, partner_slug)
+        );
     });
-  } else {
-    return [];
-  }
+
+    return links_store_analyze.length
+      ? links_store_analyze
+      : link_store_default;
+  } else return [];
 };
 
 /**
@@ -98,9 +104,7 @@ export const getStoreLinks = (state, getters, rootState, rootGetter) => {
  * @param getters
  * @returns {*}
  */
-export const getStoreLink = (state, getters) => {
-  return getters.getStoreLinks[0];
-};
+export const getStoreLink = (state, getters) => getters.getStoreLinks[0];
 
 /**
  * export getter to skeleton sign up params

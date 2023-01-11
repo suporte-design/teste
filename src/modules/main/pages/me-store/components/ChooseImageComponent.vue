@@ -106,7 +106,7 @@ export default {
       { fetchPartnerStoreAssets } = useActions(["fetchPartnerStoreAssets"]);
 
     watch(current, (currentValue) => {
-      fetchPartnerStoreAssets({ page: currentValue });
+      fetchPartnerStoreAssets({ page: currentValue, target: 'partner_store'} );
     });
 
     return {

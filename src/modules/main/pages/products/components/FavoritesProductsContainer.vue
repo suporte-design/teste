@@ -8,7 +8,7 @@
     />
   </div>
   <div class="row" :class="$q.platform.is.mobile ? '' : 'q-mr-xl q-ml-xl'">
-    <span class="alert-label">{{ $t("products.alert_label") }}</span>
+    <span class="alert-label" v-html="$t('products.alert_label')" />
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>
   <products v-if="!in_request" :products="products" />
@@ -16,7 +16,7 @@
     v-if="products.length === 0 && !in_request"
     :title="$t('products.no_products_title')"
     :subtitle="$t('products.no_products_subtitle')"
-  ></card-info>
+  />
   <div class="q-pa-lg flex flex-center">
     <pagination
       :disabled="in_request"
@@ -28,8 +28,8 @@
 
 <script>
 import ProductsSkeleton from "@/modules/main/pages/products/components/productsSkeleton";
-import Products from "@/modules/main/pages/products/components/products";
 import CardInfo from "@/modules/main/pages/me-store/components/card-info";
+import Products from "@/modules/main/pages/products/components/products";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Pagination from "@/modules/main/components/pagination";
 import SearchBar from "@/modules/main/components/search-bar";
@@ -60,9 +60,8 @@ export default {
         in_request.value = true;
         fetchFavoriteProductsAction(payload).finally(() => {
           in_request.value = false;
-          if (products.value.length === 0 && noTabChange.value === false) {
+          if (products.value.length === 0 && noTabChange.value === false)
             root.emit("noFavoriteProducts", null);
-          }
         });
       },
       onSearchValueUpdated = (value) => {
@@ -74,9 +73,9 @@ export default {
     fetch();
 
     return {
-      in_request,
       products,
       pagination,
+      in_request,
       fetch,
       onSearchValueUpdated,
     };

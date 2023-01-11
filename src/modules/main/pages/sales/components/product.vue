@@ -5,7 +5,7 @@
     </div>
     <div class="row justify-center flex-center">
       <div class="p-container q-ml-lg">
-        <div class="title text-grey-8 row no-wrap" style="font-size: 12pt;">
+        <div class="title text-grey-8 row no-wrap" style="font-size: 12pt">
           {{ product.title }}
           <span class="text-weight-thin">
             <small class="text-weight-bold q-ml-xs">{{ product["sku"] }}</small>
@@ -13,7 +13,9 @@
         </div>
         <div class="column q-mt-sm">
           <span class="text-grey-8">
-            {{ $t("global.quantity") }}:
+            {{
+              $t(isCanceled ? "global.quantity_canceled" : "global.quantity")
+            }}:
             <small class="text-grey-8 text-weight-medium">{{
               product.quantity
             }}</small>
@@ -52,24 +54,17 @@ export default {
       type: Object,
       required: true,
     },
+    isCanceled: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
   },
   setup(props) {
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
 
     const getImage = () => {
-      if (get(props.product, "link_img_produto")) {
-        return get(props.product, "link_img_produto") || ImgNotFound.value;
-      } else if (props.product.sku) {
-        const skuAssets = get(props.product.sku.prod, "assets");
-        return skuAssets
-          ? skuAssets[0].s3_url + "/" + skuAssets[0].path
-          : ImgNotFound.value;
-      } else {
-        const prodAssets = get(props.product.prod, "assets");
-        return prodAssets
-          ? prodAssets[0].s3_url + "/" + prodAssets[0].path
-          : ImgNotFound.value;
-      }
+      return get(props.product, "link_img_produto") || ImgNotFound.value;
     };
 
     return { getImage, toMoneyLabel: toMoneyLabel };

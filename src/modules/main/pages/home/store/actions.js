@@ -2,6 +2,17 @@ import services from "@/shared/http";
 import * as types from "./mutation-types";
 import moment from "moment";
 
+
+/**
+ * set assets action
+ *
+ * @param commit
+ * @param payload
+ */
+ export const setBanner = ({ commit }, payload) => {
+  commit(types.SET_BANNER, payload);
+};
+
 /**
  * @param commit
  * @param dt
@@ -456,6 +467,18 @@ export const fetchVisitors = ({ dispatch }, payload) => {
       .getVisitors(payload)
       .then(async (resource) => {
         dispatch("setVisitorsData", resource.data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchBanner = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.me_store
+      .getAssetsByPartnerStore(payload)
+      .then(({data}) => {
+        dispatch("setBanner", data);
         resolve();
       })
       .catch((error) => reject(error));
