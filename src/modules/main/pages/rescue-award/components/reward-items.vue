@@ -137,7 +137,7 @@ export default {
   name: "RewardItems",
 
   components: { RewardCardInformation, RewardItem },
-  
+
   props: {
     disabled: {
       required: true,
@@ -156,7 +156,7 @@ export default {
       required: true,
     },
   },
-  
+
   setup(props) {
     const bar = ref(false),
       showFilters = ref(false),

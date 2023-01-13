@@ -192,7 +192,7 @@
             unelevated
             color="dark"
             @click="confirm = true"
-            label="Quero me inscrever"
+            :label="$t('missions.enroll')"
             :class="{
               'q-mb-lg': !wrappedLayout,
               'q-mt-lg column reverse': wrappedLayout,
