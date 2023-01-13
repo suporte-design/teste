@@ -32,7 +32,18 @@
               class="q-mb-sm q-mt-md"
             >
               <q-icon name="arrow_right" size="20px" class="q-mr-sm" />
-              {{ requirement.description + ": " + requirement.value }}
+              <span
+                v-html="
+                  requirement.value && requirement.helper
+                    ? $t('missions.requirement', {
+                        value: getRequirement(
+                          requirement.helper,
+                          requirement.value
+                        ),
+                      })
+                    : requirement.description
+                "
+              />
             </div>
           </div>
         </q-card-section>
