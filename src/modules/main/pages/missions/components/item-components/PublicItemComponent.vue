@@ -36,7 +36,7 @@
         />
         <div
           class="text-justify"
-          :class="$q.platform.is.desktop ? 'q-mt-sm' : ''"
+          :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span v-if="mission.briefing">
             <span
