@@ -1,0 +1,206 @@
+import {
+  showNotifyFailToResponses,
+  showNotifyFailToResponses422,
+} from "@/shared/helpers/notify";
+import * as types from "@/modules/main/pages/missions/store/mutation-types";
+import services from "@/shared/http";
+
+export const setMissions = ({ commit }, payload) => {
+  commit(types.SET_MISSIONS, payload);
+};
+
+export const setSubLast = ({ commit }, payload) => {
+  commit(types.SET_SUB_LAST, payload);
+};
+
+export const setNotSubMissions = ({ commit }, payload) => {
+  commit(types.SET_NOT_SUB_MISSIONS, payload);
+};
+
+export const setFinishedMissions = ({ commit }, payload) => {
+  commit(types.SET_FINISHED_MISSIONS, payload);
+};
+
+export const setNotSubLast = ({ commit }, payload) => {
+  commit(types.SET_NOT_SUB_LAST, payload);
+};
+
+export const setShowMission = ({ commit }, payload) => {
+  commit(types.SET_SHOW_MISSION, payload);
+};
+
+export const setSubsQuestions = ({ commit }, payload) => {
+  commit(types.SET_SUBS_QUESTIONS, payload);
+};
+
+export const setFinishedDetails = ({ commit }, payload) => {
+  commit(types.SET_FINISHED_DETAILS, payload);
+};
+
+export const setPublicMissions = ({ commit }, payload) => {
+  commit(types.SET_PUBLIC_MISSIONS, payload);
+};
+
+export const setPublicFinished = ({ commit }, payload) => {
+  commit(types.SET_PUBLIC_FINISHED, payload);
+};
+
+export const fetchMissionsServices = ({ dispatch }) => {
+  dispatch("fetchMissions");
+  dispatch("fetchNotSubMissions");
+  dispatch("fetchFinishedMissions", {
+    status: ["mission_finished", "mission_paid"],
+  });
+};
+
+export const fetchMissions = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .getMissions(payload)
+      .then((res) => {
+        dispatch("setMissions", res.data);
+        dispatch("setSubLast", res.last_page);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchNotSubMissions = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .getNotSubMissions(payload)
+      .then((res) => {
+        dispatch("setNotSubMissions", res.data);
+        dispatch("setNotSubLast", res.last_page);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchFinishedMissions = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .getMissionsFinished(payload)
+      .then((res) => {
+        dispatch("setFinishedMissions", res.data);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchCreateContent = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .createContent(payload)
+      .then(() => {
+        dispatch("fetchMissions");
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchShowMission = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showMission({}, payload)
+      .then((res) => {
+        dispatch("setShowMission", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchSubscribe = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .subscribe({}, payload)
+      .then((res) => {
+        dispatch("setSubsQuestions", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses422(error);
+        reject(error);
+      });
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchSendAwnswers = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .sendAnswers(payload)
+      .then(() => {
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchFinishedDetails = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .finishedDetails({}, payload)
+      .then((res) => {
+        dispatch("setFinishedDetails", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchPublicMissions = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .publicMissions(payload)
+      .then((res) => {
+        dispatch("setPublicMissions", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchPublicFinished = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .finishedMissions(payload)
+      .then((res) => {
+        dispatch("setPublicFinished", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
