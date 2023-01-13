@@ -3,22 +3,26 @@
     <span> {{ link_store }}</span>
   </div>
   <q-list style="min-width: 100px">
-    <q-item
-      v-for="(item, i) in socialMedia"
-      :key="i"
-      target="_blank"
-      :href="item.value"
-    >
-      <q-item-section avatar>
-        <q-avatar>
-          <q-img :src="item.icon" height="20px" width="20px" />
-        </q-avatar>
-      </q-item-section>
-      <q-item-section class="text-no-wrap">
-        {{ item.text }}
-      </q-item-section>
-    </q-item>
-    <q-separator></q-separator>
+    <div v-if="socialMedia.length > 0">
+    <template  v-for="(item, i) in socialMedia">
+      <q-item
+      v-if="item.value"
+       
+        :key="i"
+        target="_blank"
+        :href="item.value"
+      >
+        <q-item-section avatar>
+          <q-avatar>
+            <q-img :src="item.icon" height="20px" width="20px" />
+          </q-avatar>
+        </q-item-section>
+        <q-item-section class="text-no-wrap">
+          {{ item.text }}
+        </q-item-section>
+      </q-item></template>
+      <q-separator></q-separator></div>
+    
     <q-item
       target="_blank"
       tag="a"
@@ -79,7 +83,6 @@ export default {
         `card_store_menu.social.${i}.s3_asset_icon`
       );
     });
-
     return {
       socialMedia,
     };

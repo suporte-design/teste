@@ -1,6 +1,7 @@
 <template>
   <div class="q-mt-md " v-if="getBanner.length">
     <q-carousel
+      style="cursor:pointer"
       animated
       v-model="slide"
       :arrows="getBanner.length > 1"

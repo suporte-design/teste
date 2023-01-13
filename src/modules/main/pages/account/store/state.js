@@ -4,4 +4,5 @@
 export default {
     banks: [],
     bank_filter_need: '',
+    documents:[]
 }

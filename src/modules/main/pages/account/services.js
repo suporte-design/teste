@@ -1,3 +1,4 @@
+
 /**
  * @sales-services
  */
@@ -53,4 +54,8 @@ export default {
    * @return {{method: string, url: string}}
    */
   disable: () => ({ method: "DELETE", url: "api/v1/user/disable" }),
-};
+
+  userDocs : () =>({method:"GET",url:"api/v1/partner-doc/list"}),
+  uploadDocs: ()=>({method:"POST",url:"api/v1/partner-doc/partner-doc"})
+}
+

@@ -53,7 +53,7 @@ export default {
   accept: "Aceitar",
   copy_link: "Copiar o link",
   external_link: "Link Externo",
-  copy_link_description: "Copiar link & Descrição",
+  copy_link_description: "Copiar Descrição",
   copied: {
     success: "Copiado!",
     error: "Não foi possivél copiar :(",

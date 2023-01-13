@@ -64,7 +64,7 @@
       </q-card-section>
 
       <q-btn
-        color="grey"
+        color="white"
         outline
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
         type="submit"
