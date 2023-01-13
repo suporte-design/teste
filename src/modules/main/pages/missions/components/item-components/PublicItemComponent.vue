@@ -40,7 +40,7 @@
         >
           <span v-if="mission.briefing">
             <span
-              style="font-size: 11pt;"
+              style="font-size: 10pt;"
               v-html="getBriefing(mission.briefing)"
             />
             <a
@@ -102,7 +102,7 @@ export default {
 
     const getImage = () => (asset ? asset.url : ImgNotFound),
       getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 300 : 420) + "...";
+        briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
 
     const showModalFn = () => (alertModal.value = true);
 
