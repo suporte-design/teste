@@ -45,16 +45,17 @@ cc<template>
           </q-item-section>
         </q-item>
         <div v-if="getExternalKey(me_store_params) != 'NONE'">
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.bank-account' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="account_balance" />
-          </q-item-section>
-          <q-item-section>Dados Bancários</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Contas&Pagamentos</q-item-label>
-          </q-item-section>
-        </q-item></div>
+          <q-separator spaced inset="item" />
+          <q-item clickable :to="{ name: 'account.bank-account' }">
+            <q-item-section avatar>
+              <q-icon color="indigo-9" name="account_balance" />
+            </q-item-section>
+            <q-item-section>Dados Bancários</q-item-section>
+            <q-item-section side>
+              <q-item-label caption>Contas&Pagamentos</q-item-label>
+            </q-item-section>
+          </q-item>
+        </div>
         <q-separator spaced inset="item" />
         <q-item clickable :to="{ name: 'account.social-account' }">
           <q-item-section avatar>
@@ -85,27 +86,23 @@ cc<template>
           </q-item-section>
         </q-item>
         <div v-if="getUserDocuments.length">
-        <q-separator spaced inset="item" />
-        
-                <q-item
-                
-          
-          clickable
-          :to="{ name: 'account.my-documents' }"
-        >
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="description" />
-          </q-item-section>
-          <q-item-section>
-            <q-item-label>Meus Docs</q-item-label>
-            <q-item-label caption lines="2">
-              Visualize seus documentos
-            </q-item-label>
-          </q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Documentos</q-item-label>
-          </q-item-section>
-        </q-item></div>
+          <q-separator spaced inset="item" />
+
+          <q-item clickable :to="{ name: 'account.my-documents' }">
+            <q-item-section avatar>
+              <q-icon color="indigo-9" name="description" />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>Meus Docs</q-item-label>
+              <q-item-label caption lines="2">
+                Visualize seus documentos
+              </q-item-label>
+            </q-item-section>
+            <q-item-section side>
+              <q-item-label caption>Documentos</q-item-label>
+            </q-item-section>
+          </q-item>
+        </div>
         <q-separator spaced inset="item" />
         <q-item clickable :to="{ name: 'account.disable-account' }">
           <q-item-section avatar>
@@ -137,40 +134,38 @@ import { useGetters, useActions } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
 import { onMounted } from "vue";
 
-
 export default {
   name: "ProfileInfo",
 
   components: { UploadPhoto, Avatar },
 
   setup() {
-    const { slugReadyOnly } = useGetters({
-      slugReadyOnly: "partner/getSlugIsReadyOnly",
-    });
-        const { fetchParametersByKeys,fetchUserDocs } = useActions({
-      fetchParametersByKeys: "me_store/fetchParametersByKeys",
-      fetchUserDocs: "account/fetchUserDocs"
-    });
-        const { me_store_params,getUserDocuments } = useGetters({
+    const { fetchParametersByKeys, fetchUserDocs } = useActions({
+        fetchParametersByKeys: "me_store/fetchParametersByKeys",
+        fetchUserDocs: "account/fetchUserDocs",
+      }),
+      { me_store_params, getUserDocuments, slugReadyOnly } = useGetters({
         me_store_params: "me_store/getMeStoreParams",
-        getUserDocuments:"account/getUserDocuments"
+        getUserDocuments: "account/getUserDocuments",
+        slugReadyOnly: "partner/getSlugIsReadyOnly",
       });
+
+    const getExternalKey = (obj) => {
+      if (obj.payment_method) return obj.payment_method.value;
+    };
+
     onMounted(() => {
       fetchParametersByKeys({
         keys: ["payment_method"],
       });
-      fetchUserDocs()
+      fetchUserDocs();
     });
-        const getExternalKey = (obj) => {
-      if (obj.payment_method) return obj.payment_method.value;
-    };
-
 
     return {
       slugReadyOnly,
       getExternalKey,
       me_store_params,
-      getUserDocuments
+      getUserDocuments,
     };
   },
 };

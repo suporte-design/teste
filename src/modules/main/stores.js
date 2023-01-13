@@ -13,6 +13,8 @@ import rescue_award from "./pages/rescue-award/store";
 import hierarchy from "./pages/hierarchy/store";
 import courses from "./pages/courses/store";
 import course from "./pages/course/store";
+import missions from "./pages/missions/store";
+import views from "./views/store";
 
 /**
  * export all the store modules
@@ -33,4 +35,6 @@ export default {
   components,
   courses,
   course,
+  missions,
+  views,
 };

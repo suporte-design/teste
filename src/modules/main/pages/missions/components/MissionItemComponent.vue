@@ -1,0 +1,232 @@
+<template>
+  <div
+    class="q-ma-sm default-shadow default-card-border bg-white q-pa-md default-rounded"
+  >
+    <div class="row">
+      <div class="col-12 col-md-2">
+        <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
+        <q-card-action class="row">
+          <q-btn
+            dense
+            unelevated
+            color="dark"
+            icon="visibility"
+            v-if="tab !== 'inProgress'"
+            :label="$t('missions.show_more')"
+            @click.prevent="
+              redirect(
+                tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+              )
+            "
+            :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
+            class="default-rounded text-white full-width q-mt-sm"
+          />
+
+          <q-btn
+            dense
+            unelevated
+            color="blue-8"
+            v-if="tab == 'finished'"
+            icon="switch_access_shortcut"
+            :label="$t('missions.details')"
+            @click="getDetails(mission.mission.slug, mission.partner_id)"
+            :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
+            class="default-rounded text-white full-width q-mt-sm"
+          />
+        </q-card-action>
+      </div>
+      <div class="col-12 col-md-4">
+        <basic-info-component
+          :mission="tab == 'notEnrolled' ? mission : mission.mission"
+          v-if="tab !== 'inProgress'"
+        />
+        <manage-component :data="mission" v-if="tab == 'inProgress'" />
+      </div>
+      <div
+        class="col-12 col-md-6"
+        :class="$q.platform.is.desktop ? 'separator' : ''"
+      >
+        <div
+          class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
+          v-html="$t('missions.briefing')"
+        />
+        <div
+          class="text-justify"
+          :class="$q.platform.is.desktop ? 'q-mt-sm' : ''"
+        >
+          <span
+            style="font-size: 11pt;"
+            v-if="
+              tab == 'notEnrolled' ? mission.briefing : mission.mission.briefing
+            "
+          >
+            <span
+              v-html="
+                getBriefing(
+                  tab == 'notEnrolled'
+                    ? mission.briefing
+                    : mission.mission.briefing
+                )
+              "
+            />
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary text-weight-bolder"
+              @click.prevent="
+                redirect(
+                  tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+                )
+              "
+              >{{ $t("missions.show_more") }}</a
+            >
+          </span>
+          <div v-else v-html="$t('missions.not_briefing')" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <finished-details-component
+    v-model="finishedModal"
+    :finished_details="getFinishedDetails[0]"
+  />
+</template>
+
+<script>
+import FinishedDetailsComponent from "./internal-components/FinishedDetailsComponent.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import BasicInfoComponent from "./BasicInfoComponent.vue";
+import ManageComponent from "./ManageComponent.vue";
+import { useRouter } from "vue-router";
+import { useQuasar } from "quasar";
+import { ref } from "vue";
+
+const useAssents = createNamespacedHelpers("assents"),
+  useMissions = createNamespacedHelpers("missions");
+
+export default {
+  name: "MissionItemComponent",
+
+  components: {
+    FinishedDetailsComponent,
+    BasicInfoComponent,
+    ManageComponent,
+  },
+
+  props: {
+    tab: {
+      type: String,
+      required: true,
+    },
+    mission: {
+      type: Object,
+      required: true,
+    },
+  },
+
+  setup(props) {
+    const router = useRouter(),
+      $q = useQuasar(),
+      finishedModal = ref(false);
+
+    const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
+        "fetchShowMission",
+        "fetchFinishedDetails",
+      ]),
+      { getFinishedDetails } = useMissions.useGetters(["getFinishedDetails"]),
+      { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
+      // eslint-disable-next-line vue/no-setup-props-destructure
+      { asset, mission } = props.mission;
+
+    const getImage = () =>
+        props.tab == "notEnrolled"
+          ? asset
+            ? asset.url
+            : ImgNotFound
+          : mission.asset
+          ? mission.asset.url
+          : ImgNotFound,
+      getBriefing = (briefing) =>
+        briefing.substring(0, $q.screen.width < 1600 ? 300 : 450) + "...",
+      redirect = (slug) =>
+        fetchShowMission({ slug }).then(() => {
+          router.push({
+            name: props.tab == "notEnrolled" ? "view-mission" : "view-finished",
+            params: { slug },
+          });
+        }),
+      getDetails = async (slug, id) => {
+        await fetchFinishedDetails({ slug, id });
+        finishedModal.value = true;
+      };
+
+    return {
+      finishedModal,
+      getFinishedDetails,
+      redirect,
+      getImage,
+      getDetails,
+      getBriefing,
+    };
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.card-title {
+  font-size: 14pt;
+}
+.card-targets {
+  width: 30px;
+  height: 30px;
+}
+.card-data {
+  font-size: 13pt;
+}
+.separator {
+  border-left: 1px solid #ccc;
+  padding-left: 20px;
+}
+
+@media screen and (max-width: 1600px) {
+  .card-title {
+    font-size: 12pt;
+  }
+  .card-targets {
+    width: 25px;
+    height: 25px;
+  }
+  .card-hashtags {
+    font-size: 9pt;
+  }
+  .card-data {
+    font-size: 10pt;
+  }
+}
+
+@media screen and (max-width: 1368px) {
+  .card-title {
+    font-size: 10pt;
+  }
+  .card-targets {
+    width: 25px;
+    height: 25px;
+  }
+  .card-hashtags {
+    font-size: 8pt;
+  }
+  .card-data {
+    font-size: 9pt;
+  }
+}
+
+.mobile {
+  .card-title {
+    font-size: 10pt;
+  }
+  .card-data {
+    font-size: 11pt;
+  }
+}
+</style>

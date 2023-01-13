@@ -49,3 +49,31 @@ export const notifyError = (message = "notify.error", translate = true) => {
     icon: "fas fa-exclamation",
   });
 };
+
+/**
+ * @param errors
+ */
+export const showNotifyFailToResponses422 = (errors) => {
+  const allErrors = errors.errors;
+  Object.values(allErrors).forEach((message) => {
+    Notify.create({
+      message: message,
+      color: "red",
+      position: "top-right",
+    });
+  });
+};
+
+/**
+ * @param errors
+ */
+export const showNotifyFailToResponses = (errors) => {
+  const allErrors = errors.response.data.errors;
+  Object.values(allErrors).forEach((message) => {
+    Notify.create({
+      message: message,
+      color: "red",
+      position: "top-right",
+    });
+  });
+};

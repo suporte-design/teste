@@ -24,10 +24,15 @@ const /**
    */
   baseUrlReward = urls.baseUrlReward,
   /**
-   * base url from reward api
+   * base url from learning api
    * @type {string}
    */
   baseUrlLearning = urls.baseUrlLearning,
+  /**
+   * base url from missions api
+   * @type {string}
+   */
+  baseUrlMissions = urls.baseUrlMissions,
   /**
    * base url from default
    * @type {string}
@@ -68,6 +73,7 @@ export {
   baseUrlCC,
   baseUrlReward,
   baseUrlLearning,
+  baseUrlMissions,
 };
 
 export default api;

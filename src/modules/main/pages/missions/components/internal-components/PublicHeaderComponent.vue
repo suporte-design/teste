@@ -1,0 +1,92 @@
+<template>
+  <div class="q-pa-sm bg-white">
+    <div
+      class="row"
+      :class="{
+        'justify-center': $q.platform.is.mobile,
+        'justify-between': $q.platform.is.desktop,
+      }"
+    >
+      <div :class="$q.platform.is.desktop ? 'q-ml-lg' : ''">
+        <q-img src="/flip/flip-icon.png" width="60px" />
+      </div>
+
+      <template v-if="$q.platform.is.mobile">
+        <div>
+          <q-btn
+            unelevated
+            color="dark"
+            icon="language"
+            class="default-rounded q-ml-xl q-mt-sm"
+            :label="$t('missions.return_site')"
+          />
+        </div>
+        <q-tabs
+          dense
+          no-caps
+          align="left"
+          v-model="tab"
+          narrow-indicator
+          class="q-mt-md"
+          @update:model-value="onTabChange"
+        >
+          <q-tab
+            :name="tab"
+            :ripple="false"
+            :label="$t('missions.' + tab)"
+            v-for="(tab, i) in ['notEnrolled', 'finished']"
+            :key="i"
+          />
+        </q-tabs>
+      </template>
+
+      <template v-else>
+        <q-tabs
+          dense
+          no-caps
+          align="left"
+          v-model="tab"
+          narrow-indicator
+          @update:model-value="onTabChange"
+        >
+          <q-tab
+            :name="tab"
+            :ripple="false"
+            :label="$t('missions.' + tab)"
+            v-for="(tab, i) in ['notEnrolled', 'finished']"
+            :key="i"
+          />
+        </q-tabs>
+        <div class="q-mt-sm">
+          <q-btn
+            unelevated
+            color="dark"
+            icon="language"
+            class="default-rounded"
+            :label="$t('missions.return_site')"
+          />
+        </div>
+      </template>
+    </div>
+  </div>
+</template>
+
+<script>
+import { ref, watch } from "vue";
+
+export default {
+  name: "PublicHeaderComponent",
+
+  emits: ["tabChange"],
+
+  setup(props, { emit }) {
+    const tab = ref("notEnrolled");
+
+    watch(tab, (current) => emit("tabChange", current));
+
+    return {
+      tab,
+    };
+  },
+};
+</script>
