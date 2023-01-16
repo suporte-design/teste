@@ -1,22 +1,4 @@
 <template>
-  <q-dialog v-model="confirmationDialog">
-    <q-card width-container class="q-pa-lg">
-      <div class="row justify-center">
-        <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
-      </div>
-      <div class="row justify-center q-mt-sm">
-        <p>{{ $t("my_points.reward_gift.final_confirmation") }}</p>
-      </div>
-      <q-card-actions
-        class="row justify-center"
-        style="width: 100%; padding-top: 1rem"
-      >
-        <q-btn color="black" label="Confirmar" @click="onSubmit()" />
-        <q-btn label="Cancelar" v-close-popup />
-      </q-card-actions>
-    </q-card>
-  </q-dialog>
-
   <q-dialog v-model="dialog">
     <q-card class="width-container">
       <q-card-section class="row items-center q-pb-none">
@@ -309,9 +291,16 @@
       v-on:openDetails="openDetails"
     />
   </div>
+    <reward-confirmation-modal-component
+    v-model="confirmationDialog"
+    :image="'/present-icon.svg'"
+    :message="$t('my_points.reward_gift.final_confirmation')"
+    @submit="onSubmit()"
+  />
 </template>
 
 <script>
+import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
@@ -342,6 +331,7 @@ export default {
 
   components: {
     VCard,
+    rewardConfirmationModalComponent
   },
 
   setup(props) {

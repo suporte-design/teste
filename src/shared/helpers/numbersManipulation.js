@@ -30,10 +30,6 @@ export function toMoneyLabel(value) {
  * @param value
  * @returns {string}
  */
-export function checkPrePaidCardNumber(value){
-    if(value.substring(0,7) == "5290 53" ){
-        return true
-    }else{
-        return "O número do cartão é inválido"
-    }
+export function checkPrePaidCardNumber(value) {
+  return value.substring(0, 7) == "5290 53" || t("validations.numbers_manipulations.invalid_number_card");
 }

@@ -22,8 +22,9 @@ import { default as landing_page } from "./landing_page";
 import { default as notifications } from "./notifications";
 import { default as library_assets } from "./library_assets";
 import { default as card_store_menu } from "./card_store_menu";
-
+import { default as validations} from "./validations"
 export default {
+  validations,
   faq,
   _404,
   menu,

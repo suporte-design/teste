@@ -12,42 +12,41 @@
       </div>
       <div
         v-if="partner.pf_pj == 'PF'"
-        :class="$q.screen.gt.xs ? 'row justify-left q-ml-xl':''"
-        style="font-size:13pt"
+        class="textStyle row"
       >
-        <div class="q-pa-sm">
-          <div v-for="(item, i) in pfPartner" :key="i">
-            <span class="text-weight-bold"
+        <div class="col-12 col-md-6 ">
+          <template v-for="(item, i) in pfPartner" :key="i" >
+            <span class="text-weight-bold "
               >{{ $t(`my_points.reward_pre_paid_card.pf.${i}`) }}:</span
             >
             {{ item }} <br />
-          </div>
+          </template>
         </div>
-        <div  :class="$q.screen.gt.xs ? 'q-ml-xl':'q-pa-sm'">
-          <div v-for="(item, i) in address" :key="i">
+        <div  class="col-12 col-md-6 ">
+          <template v-for="(item, i) in address" :key="i">
             <span class="text-weight-bold"
               >{{ $t(`my_points.reward_pre_paid_card.address.${i}`) }}:</span
             >
             {{ item }} <br />
-          </div>
+          </template>
         </div>
       </div>
-      <div v-if="partner.pf_pj == 'PJ'">
+      <div v-if="partner.pf_pj == 'PJ'" class="col-12 col-md-6 ">
         <div class="q-pa-sm">
-          <div v-for="(item, i) in pjPartner" :key="i">
+          <template v-for="(item, i) in pjPartner" :key="i">
             <span class="text-weight-bold"
               >{{ $t(`my_points.reward_pre_paid_card.pf.${i}`) }}:</span
             >
             {{ item }} <br />
-          </div>
+          </template>
         </div>
-        <div class="q-ml-xl">
-          <div v-for="(item, i) in address" :key="i">
+        <div class="col-12 col-md-6 ">
+          <template v-for="(item, i) in address" :key="i">
             <span class="text-weight-bold"
               >{{ $t(`my_points.reward_pre_paid_card.address.${i}`) }}:</span
             >
             {{ item }} <br />
-          </div>
+          </template>
         </div>
       </div>
     </q-card>
@@ -127,5 +126,9 @@ export default defineComponent({
 }
 .warningCardStyle {
   max-height: 50% !important;
+}
+
+.textStyle{
+  font-size:12pt
 }
 </style>
