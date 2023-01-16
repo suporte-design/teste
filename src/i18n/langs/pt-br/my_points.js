@@ -5,9 +5,11 @@ export default {
   how_get: {
     header: "Ações para pontuar",
   },
-point_partially_canceled:"{points_canceled} dos {amount} créditos que você receberia foram cancelados",
-  point_canceled_after_rescued:"Créditos Cancelados",
-  point_canceled_after_rescued_description: "Ocorreu um cancelamento de evento na plataforma (o evento que gerou os créditos foi cancelado total ou parcialmente)",
+  point_partially_canceled:
+    "{points_canceled} dos {amount} créditos que você receberia foram cancelados",
+  point_canceled_after_rescued: "Créditos Cancelados",
+  point_canceled_after_rescued_description:
+    "Ocorreu um cancelamento de evento na plataforma (o evento que gerou os créditos foi cancelado total ou parcialmente)",
   award_rescue: "Resgatar",
   how_to_rescue: "Resgatar Meus Créditos",
   how_to_earn: "Como Ganhar Créditos",
@@ -15,8 +17,8 @@ point_partially_canceled:"{points_canceled} dos {amount} créditos que você rec
   you_accumulated: "Você acumulou",
   last_days: "nos ultimos 30 dias",
   point_reward: "Resgate de Créditos",
-  id:"ID:",
-  order:"Pedido:",
+  id: "ID:",
+  order: "Pedido:",
   points:
     "Créditos (Esse valor estará disponível a partir do dia { valid_from })",
   points_rescue: "Créditos",
@@ -29,6 +31,41 @@ point_partially_canceled:"{points_canceled} dos {amount} créditos que você rec
   no_stop: "Mas não desanime, continue tentando!!",
   my_points: {
     title: "Resgatar Meus Créditos",
+  },
+  reward_pre_paid_card: {
+    edit:"Editar",
+    taxesAndFees: "Taxas/Impostos",
+    description: "Descrição",
+    disclaimer:
+      "Você está prestes a recarregar {value} em seu {option}, confirme o número do seu cartão, para prosseguir com esta ação",
+    disclaimer2:
+      "O cartão será enviado para o endereço acima. O envio para endereço errado gerará duas cobranças de frete. Favor confirmar antes de seguir.",
+    alert:
+      "Para realizar a solicação do CARTÃO MASTERCARD, leia antes a  <strong>'DESCRIÇÃO'</strong>.",
+    op0label: "Receber um novo cartão pré-pago",
+    op1label: "Recarregar cartão pré-pago",
+
+    pf: {
+      name: "Nome",
+      cpf: "CPF",
+      gender: "Sexo",
+      phone: "Celular",
+      email: "E-mail",
+    },
+    pj: {
+      social: "Razão Social",
+      cnpj: "CNPJ",
+      email: "E-mail",
+      phone: "Celular",
+    },
+    address: {
+      cep: "CEP",
+      street: "Rua",
+      number: "Número",
+      district: "Bairro",
+      complement: "Complemento",
+      stateAndcity: "Cidade/Estado",
+    },
   },
   reward_gift: {
     information: {

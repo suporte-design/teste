@@ -24,3 +24,17 @@ export function toMoney(value){
 export function toMoneyLabel(value){
     return `${t('global.moneyTypeLabel')} ${toMoney(value)}`
 }
+
+/**
+ * to money value with local format
+ *
+ * @param value
+ * @returns {string}
+ */
+export function checkPrePaidCardNumber(value){
+    if(value.substring(0,7) == "5290 53" ){
+        return true
+    }else{
+        return "O número do cartão é inválido"
+    }
+}
