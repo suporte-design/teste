@@ -192,7 +192,7 @@
             unelevated
             color="dark"
             @click="confirm = true"
-            label="Quero me inscrever"
+            :label="$t('missions.enroll')"
             :class="{
               'q-mb-lg': !wrappedLayout,
               'q-mt-lg column reverse': wrappedLayout,
@@ -212,7 +212,7 @@
                 >Ganhe até
                 <b
                   >{{ parseFloat(course.points_if_complete) }} créditos +
-                  variavél</b
+                  variável</b
                 >
                 ao completar o curso</span
               >

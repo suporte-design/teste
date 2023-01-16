@@ -12,6 +12,11 @@
         v-else-if="route.name == 'courses' && getCoursesTotal > 0"
       />
       <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'missions' && getMenuParam"
+      />
+      <menu-item
         @click="showModalFunc()"
         :route="route"
         :miniState="miniState"
@@ -59,29 +64,33 @@ export default {
         (r) => r.meta.sort,
         "asc"
       ),
-      customRoutes = ref(["courses", "forum", "exit"]),
+      customRoutes = ref(["courses", "forum", "exit", "missions"]),
       showModal = ref(false),
       showItem = ref(false),
       {
         signOutAction,
         fetchCustomerServiceAction,
         fetchAllCourses,
+        fetchParametersByKeys,
       } = useActions({
         signOutAction: "auth/signOutAction",
         fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
         fetchAllCourses: "courses/fetchAllCourses",
+        fetchParametersByKeys: "views/fetchParametersByKeys",
       }),
-      { getCustomerService, getCoursesTotal } = useGetters({
+      { getCustomerService, getCoursesTotal, getMenuParam } = useGetters({
         getCustomerService: "partner/getCustomerService",
         getCoursesTotal: "courses/getCoursesTotal",
+        getMenuParam: "views/getMenuParam",
       }),
-      signOut = () => {
-        signOutAction().finally(() => location.reload());
-      },
+      signOut = () => signOutAction().finally(() => location.reload()),
       getDefaultRoutes = (route) => customRoutes.value.includes(route.name);
 
     onMounted(() => {
       fetchAllCourses();
+      fetchParametersByKeys({
+        keys: ["mission_menu"],
+      });
       fetchCustomerServiceAction().then(() => {
         if (Object.keys(getCustomerService.value).length)
           showItem.value = !showItem.value;
@@ -92,6 +101,7 @@ export default {
       routes,
       showItem,
       showModal,
+      getMenuParam,
       getCoursesTotal,
       getCustomerService,
       signOut,

@@ -16,6 +16,14 @@ export default [
     },
   },
   {
+    path: "/missions/public",
+    name: "public.missions",
+    component: () => import("./pages/missions/PublicMissionPage"),
+    meta: {
+      noAuth: true,
+    },
+  },
+  {
     path: "/",
     redirect: { name: "dashboard" },
     component: () => import("./views/main"),
@@ -234,6 +242,44 @@ export default [
         },
       },
       {
+        path: "commission",
+        name: "commission",
+        component: () => import("./pages/commission/index"),
+        meta: {
+          sort: 6,
+          visible: true,
+          label: "menu.commission",
+          icon: "paid",
+        },
+      },
+      {
+        path: "missions",
+        name: "missions",
+        component: () => import("./pages/missions/index"),
+        meta: {
+          sort: 6,
+          visible: true,
+          label: "menu.missions",
+          icon: "menu_book",
+        },
+      },
+      {
+        path: "missions/:slug",
+        name: "view-mission",
+        component: () => import("./pages/missions/ViewMissionPage"),
+        meta: {
+          visible: false,
+        },
+      },
+      {
+        path: "missions/finished/:slug",
+        name: "view-finished",
+        component: () => import("./pages/missions/ViewMissionPage"),
+        meta: {
+          visible: false,
+        },
+      },
+      {
         path: "course/:id",
         name: "course",
         component: () => import("./pages/course/index"),
@@ -257,17 +303,7 @@ export default [
           visible: false,
         },
       },
-      {
-        path: "commission",
-        name: "commission",
-        component: () => import("./pages/commission/index"),
-        meta: {
-          sort: 6,
-          visible: true,
-          label: "menu.commission",
-          icon: "paid",
-        },
-      },
+
       {
         path: "my-points/awards/all",
         name: "my-points.awards.closed",

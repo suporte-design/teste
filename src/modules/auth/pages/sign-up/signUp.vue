@@ -6,6 +6,7 @@
     size="10px"
     skip-hijack
   />
+
   <q-intersection
     transition="slide-up"
     class="full-width full-height overflow-hidden"

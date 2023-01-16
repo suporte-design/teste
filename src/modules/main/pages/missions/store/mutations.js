@@ -1,0 +1,46 @@
+import * as types from "./mutation-types";
+
+/**
+ * Export all mutations
+ */
+export default {
+  [types.SET_MISSIONS](state, payload) {
+    state.missions = payload;
+  },
+
+  [types.SET_SUB_LAST](state, payload) {
+    state.subs_last = payload;
+  },
+
+  [types.SET_NOT_SUB_MISSIONS](state, payload) {
+    state.not_subs_missions = payload;
+  },
+
+  [types.SET_FINISHED_MISSIONS](state, payload) {
+    state.finished_missions = payload;
+  },
+
+  [types.SET_NOT_SUB_LAST](state, payload) {
+    state.not_subs_last = payload;
+  },
+
+  [types.SET_SHOW_MISSION](state, payload) {
+    state.mission = payload;
+  },
+
+  [types.SET_SUBS_QUESTIONS](state, payload) {
+    state.subs_questions = payload;
+  },
+
+  [types.SET_FINISHED_DETAILS](state, payload) {
+    state.finished_details = payload;
+  },
+
+  [types.SET_PUBLIC_MISSIONS](state, payload) {
+    state.public_missions = payload;
+  },
+
+  [types.SET_PUBLIC_FINISHED](state, payload) {
+    state.public_finished = payload;
+  },
+};

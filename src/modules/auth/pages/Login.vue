@@ -87,11 +87,12 @@ export default {
     const router = useRouter(),
       route = useRoute(),
       in_request = ref(false),
-      hasLoginRoute = ref(""),
-      schema = (() => {
-        const { emailLogin, password } = rules;
-        return yup.object({ email: emailLogin, password });
-      })();
+      hasLoginRoute = ref("");
+
+    const schema = (() => {
+      const { emailLogin, password } = rules;
+      return yup.object({ email: emailLogin, password });
+    })();
 
     const urlParams = new URLSearchParams(window.location.search),
       initialValues = { email: urlParams.get("email") };
@@ -118,16 +119,12 @@ export default {
         })
         .catch(({ errors, message }) => {
           actions.setFieldValue("password", "");
-          const notify = (error) => {
-            notifyError(error, false);
-          };
+          const notify = (error) => notifyError(error, false);
+
           if (errors) Object.values(errors).forEach(notify);
           if (message) notify(message);
         })
-        .finally(() => {
-          in_request.value = false;
-          deleteLoginRoute();
-        });
+        .finally(() => (in_request.value = false));
     };
 
     onMounted(() => {
