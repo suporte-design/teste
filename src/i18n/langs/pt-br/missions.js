@@ -24,6 +24,7 @@ export default {
   rewards_ok: "Prêmio enviado",
   rewards_waiting: "Aguardando envio",
   shipping_details: "Detalhes do envio:",
+  show_rewards: "Ver prêmios",
 
   credit_if_complete_show:
     " Ganhe até <b>{ value } créditos</b> ao completar essa missão!",
@@ -48,7 +49,7 @@ export default {
     1: {
       icon: "upload",
       color: "primary",
-      label: "Enviar conteúdo",
+      label: "Enviar Conteúdo",
       type: "upload",
     },
   },
@@ -74,7 +75,7 @@ export default {
     "O progresso da missão será atualizado sempre que o seu conteúdo for aprovado pelo administrador.",
 
   no_contents: "Nenhum conteúdo enviado para este passo.",
-  send_content: "Enviar conteúdo",
+  send_content: "Enviar Conteúdo",
 
   required: "O campo {value} é obrigatório",
 

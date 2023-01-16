@@ -51,15 +51,40 @@
         </span>
       </div>
     </div>
+    <div class="col-12 q-mt-md" v-if="mission.rewards.length">
+      <a
+        href="#"
+        class="text-primary text-weight-bolder"
+        @click.prevent="rewardModal = true"
+        style="text-decoration: none;"
+      >
+        <span
+          ><q-icon name="redeem" style="font-size: 14pt;" />
+          {{ $t("missions.show_rewards") }}</span
+        ></a
+      >
+    </div>
   </div>
+
+  <rewards-component
+    v-if="mission.rewards.length"
+    v-model="rewardModal"
+    :rewards="mission.rewards"
+  />
 </template>
 
 <script>
+import RewardsComponent from "./internal-components/RewardsComponent.vue";
 import { useI18n } from "vue-i18n";
 import moment from "moment";
+import { ref } from "vue";
 
 export default {
   name: "BasicInfoComponent",
+
+  components: {
+    RewardsComponent,
+  },
 
   props: {
     mission: {
@@ -69,7 +94,8 @@ export default {
   },
 
   setup() {
-    const { t } = useI18n();
+    const { t } = useI18n(),
+      rewardModal = ref(false);
 
     const verifyPeriod = (mission) => mission.time_in_days || mission.start_at,
       getEventPeriod = (mission) =>
@@ -81,6 +107,7 @@ export default {
             });
 
     return {
+      rewardModal,
       verifyPeriod,
       getEventPeriod,
     };
