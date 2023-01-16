@@ -86,7 +86,8 @@ export default {
 
   setup(props) {
     const userLogged = ref(false),
-      router = useRouter();
+      router = useRouter(),
+      getRequirement = (helper, value) => helper.replace("{value}", value);
 
     const redirect = async (slug) => {
       userLogged.value = await checkAuth();
@@ -106,6 +107,7 @@ export default {
 
     return {
       redirect,
+      getRequirement,
     };
   },
 };

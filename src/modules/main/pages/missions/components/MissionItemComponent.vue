@@ -52,10 +52,10 @@
         />
         <div
           class="text-justify"
-          :class="$q.platform.is.desktop ? 'q-mt-sm' : ''"
+          :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span
-            style="font-size: 11pt;"
+            :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
             v-if="
               tab == 'notEnrolled' ? mission.briefing : mission.mission.briefing
             "
@@ -187,6 +187,12 @@ export default {
 .separator {
   border-left: 1px solid #ccc;
   padding-left: 20px;
+}
+.font-size-1 {
+  font-size: 11pt;
+}
+.font-size-2 {
+  font-size: 10pt;
 }
 
 @media screen and (max-width: 1600px) {

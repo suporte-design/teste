@@ -7,8 +7,9 @@
     />
     <div class="row q-mb-md card-data">
       <div class="col-12 col-md-12 q-mt-md">
-        <q-icon name="monetization_on" />
+        <q-icon name="monetization_on" class="text-red" />
         <span
+          class="text-red"
           v-if="mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_with_reward', {
@@ -17,6 +18,7 @@
           "
         />
         <span
+          class="text-red"
           v-else-if="!mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_show', {
@@ -24,7 +26,11 @@
             })
           "
         />
-        <span v-else v-html="$t('missions.credit_if_complete_only_reward')" />
+        <span
+          v-else
+          class="text-red"
+          v-html="$t('missions.credit_if_complete_only_reward')"
+        />
       </div>
       <div class="col-12 col-md-6 q-mt-md" v-if="verifyPeriod(mission)">
         <span>
