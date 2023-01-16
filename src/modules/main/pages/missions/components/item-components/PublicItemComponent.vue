@@ -40,7 +40,7 @@
         >
           <span v-if="mission.briefing">
             <span
-              style="font-size: 10pt;"
+              :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
               v-html="getBriefing(mission.briefing)"
             />
             <a
@@ -120,44 +120,26 @@ export default {
 .card-title {
   font-size: 14pt;
 }
-.card-targets {
-  width: 30px;
-  height: 30px;
+.font-size-1 {
+  font-size: 11pt;
 }
-
+.font-size-2 {
+  font-size: 10pt;
+}
 .separator {
   border-left: 1px solid #ccc;
   padding-left: 20px;
 }
-.text-size-1 {
-  font-size: 9pt;
-}
-.text-size-2 {
-  font-size: 11pt;
-}
+
 @media screen and (max-width: 1600px) {
   .card-title {
     font-size: 12pt;
-  }
-  .card-targets {
-    width: 25px;
-    height: 25px;
-  }
-  .card-hashtags {
-    font-size: 9pt;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
     font-size: 10pt;
-  }
-  .card-targets {
-    width: 25px;
-    height: 25px;
-  }
-  .card-hashtags {
-    font-size: 8pt;
   }
 }
 
