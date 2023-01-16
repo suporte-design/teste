@@ -41,15 +41,28 @@
           <span v-if="mission.briefing">
             <span
               :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
-              v-html="getBriefing(mission.briefing)"
-            />
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              @click.prevent="showModalFn()"
-              class="text-primary text-weight-bolder"
-              >{{ $t("missions.show_more") }}</a
+            >
+              <span
+                v-html="
+                  getBriefing(
+                    tab == 'notEnrolled'
+                      ? mission.briefing
+                      : mission.mission.briefing
+                  )
+                "
+              />
+              <a
+                href="#"
+                target="_blank"
+                class="text-primary text-weight-bolder"
+                style="text-decoration: none"
+                @click.prevent="
+                  redirect(
+                    tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+                  )
+                "
+                >{{ $t("missions.show_more") }}
+              </a></span
             >
           </span>
           <div v-else v-html="$t('missions.not_briefing')" />
@@ -94,7 +107,8 @@ export default {
 
   setup(props) {
     const $q = useQuasar(),
-      alertModal = ref(false);
+      alertModal = ref(false),
+      rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
@@ -108,6 +122,7 @@ export default {
 
     return {
       alertModal,
+      rewardModal,
       getImage,
       showModalFn,
       getBriefing,

@@ -72,8 +72,8 @@
             <a
               href="#"
               target="_blank"
-              rel="noopener noreferrer"
               class="text-primary text-weight-bolder"
+              style="text-decoration: none"
               @click.prevent="
                 redirect(
                   tab == 'notEnrolled' ? mission.slug : mission.mission.slug
