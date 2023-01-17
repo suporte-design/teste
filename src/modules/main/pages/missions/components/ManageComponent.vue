@@ -41,7 +41,7 @@
       v-if="uploadBtn()"
     >
       <q-tooltip class="bg-black">{{
-        $t("0-.1.label")
+        $t("missions.progress_actions.1.label")
       }}</q-tooltip>
     </q-btn>
     <!--

@@ -27,7 +27,8 @@
         <div class="q-pa-sm q-mt-sm bg-grey-3 default-rounded">
           <div class="row">
             <div
-              class="col-12 col-md-3"
+              class="col-12"
+              :class="$q.screen.width > 1368 ? 'col-md-3' : 'col-md-4'"
               v-for="(reward, i) in mission.rewards"
               :key="i"
             >

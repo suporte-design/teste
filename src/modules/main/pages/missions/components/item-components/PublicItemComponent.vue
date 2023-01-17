@@ -40,16 +40,29 @@
         >
           <span v-if="mission.briefing">
             <span
-              style="font-size: 10pt;"
-              v-html="getBriefing(mission.briefing)"
-            />
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              @click.prevent="showModalFn()"
-              class="text-primary text-weight-bolder"
-              >{{ $t("missions.show_more") }}</a
+              :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
+            >
+              <span
+                v-html="
+                  getBriefing(
+                    tab == 'notEnrolled'
+                      ? mission.briefing
+                      : mission.mission.briefing
+                  )
+                "
+              />
+              <a
+                href="#"
+                target="_blank"
+                class="text-primary text-weight-bolder"
+                style="text-decoration: none"
+                @click.prevent="
+                  redirect(
+                    tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+                  )
+                "
+                >{{ $t("missions.show_more") }}
+              </a></span
             >
           </span>
           <div v-else v-html="$t('missions.not_briefing')" />
@@ -94,7 +107,8 @@ export default {
 
   setup(props) {
     const $q = useQuasar(),
-      alertModal = ref(false);
+      alertModal = ref(false),
+      rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
@@ -108,6 +122,7 @@ export default {
 
     return {
       alertModal,
+      rewardModal,
       getImage,
       showModalFn,
       getBriefing,
@@ -120,44 +135,26 @@ export default {
 .card-title {
   font-size: 14pt;
 }
-.card-targets {
-  width: 30px;
-  height: 30px;
+.font-size-1 {
+  font-size: 11pt;
 }
-
+.font-size-2 {
+  font-size: 10pt;
+}
 .separator {
   border-left: 1px solid #ccc;
   padding-left: 20px;
 }
-.text-size-1 {
-  font-size: 9pt;
-}
-.text-size-2 {
-  font-size: 11pt;
-}
+
 @media screen and (max-width: 1600px) {
   .card-title {
     font-size: 12pt;
-  }
-  .card-targets {
-    width: 25px;
-    height: 25px;
-  }
-  .card-hashtags {
-    font-size: 9pt;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
     font-size: 10pt;
-  }
-  .card-targets {
-    width: 25px;
-    height: 25px;
-  }
-  .card-hashtags {
-    font-size: 8pt;
   }
 }
 
