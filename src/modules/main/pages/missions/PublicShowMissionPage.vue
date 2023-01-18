@@ -2,15 +2,12 @@
   <div class="content-missions bg-grey-4">
     <public-header-component @tabChange="tab = $event" />
 
-    <div class="bg-grey-4" :class="$q.platform.is.mobile ? '' : 'page-body'">
+    <div
+      class="bg-grey-4"
+      :class="$q.platform.is.mobile ? 'q-pa-md' : 'page-body'"
+    >
       <div class="q-pa-sm q-mt-lg bg-white default-rounded">
-        <div
-          class="row"
-          :class="{
-            'justify-center': $q.platform.is.mobile,
-            'no-wrap justify-between': $q.platform.is.desktop,
-          }"
-        >
+        <div class="row no-wrap justify-between">
           <q-btn
             flat
             icon="reply"
@@ -18,6 +15,13 @@
             :to="{ name: 'public.missions' }"
             :label="$t('global.back')"
           />
+          <div>
+            <q-img
+              style="width: 90px;"
+              v-if="Object.keys(getShowPublicMission).length"
+              :src="getShowPublicMission.partner.logo_foto_link"
+            />
+          </div>
         </div>
       </div>
 
@@ -72,7 +76,7 @@ export default {
       { getShowPublicMission } = useGetters(["getShowPublicMission"]),
       { fetchShowPublic } = useActions(["fetchShowPublic"]);
 
-    onMounted(async () => await fetchShowPublic({ slug: route.params.slug }));
+    onMounted(() => fetchShowPublic({ slug: route.params.slug }));
 
     return {
       alertModal,
