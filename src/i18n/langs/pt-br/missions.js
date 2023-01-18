@@ -3,14 +3,15 @@ export default {
   applications: "Inscrições",
   inProgress: "Em progresso",
   finished: "Finalizadas",
-  return_site: "Voltar ao site Flip.net",
+  return_site: "site Flip.net",
 
   send: "Enviar",
   next: "Próximo",
   back: "Voltar",
 
   no_content: "Não há missões disponíveis no momento",
-  show_more: "Ver mais",
+  show_more: "Continuar lendo",
+  show_more_mission: "detalhes da missão",
   period_label: "Período",
   period: "{d1} à {d2}",
   credit_if_complete: "{value} créditos + prêmios",
@@ -65,7 +66,7 @@ export default {
   public_modal:
     "Caso não atenda aos requisitos, sua inscrição não será aprovada.",
   public_modal_no_requirements:
-    "A seguinte missão não possui pré-requisitos, vá em frente e se inscreva!",
+    "A seguinte missão não possui pré requisitos, vá em frente e se inscreva!",
 
   step: "Passo {value}",
   my_progress: "Meu progresso",
@@ -120,15 +121,15 @@ export default {
     "Você deve ser o proprietário dos direitos autorais do conteúdo enviado. Tenha cuidado para não violar os direitos autorais e a privacidade de terceiros.",
 
   hasnt_briefing: "Não há briefing disponível para essa missão.",
-  has_requirements: "Com requisitos",
-  hasnt_requirements: "Sem requisitos",
+  has_requirements: "Pré requisitos",
+  hasnt_requirements: "Sem pré requisitos",
   behaviors: "Comportamentos",
   hasnt_behaviors: "Sem comportamentos",
 
   mission_details: "Detalhes da missão",
   briefing: "Briefing",
   not_briefing: "Nenhum briefing disponível.",
-  reward: "Prêmiações",
+  reward: "Premiações",
   requirements: "Requisitos",
   requirement: " {value}",
   enroll: "Quero me inscrever",

@@ -22,7 +22,7 @@
             color="dark"
             icon="visibility"
             :disabled="tab == 'finished'"
-            :label="$t('missions.show_more')"
+            :label="$t('missions.show_more_mission')"
             @click.prevent="redirect(mission.slug)"
             :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
             class="default-rounded text-white full-width q-mt-sm"
@@ -77,8 +77,8 @@
               <a
                 href="#"
                 target="_blank"
-                class="text-primary text-weight-bolder"
-                style="text-decoration: none"
+                class="text-weight-bolder"
+                style="text-decoration: none; color: #44CFCB;"
                 @click.prevent="
                   redirect(
                     tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -154,7 +154,7 @@ export default {
 
 <style scoped lang="scss">
 .card-title {
-  font-size: 14pt;
+  font-size: 15pt;
 }
 .font-size-1 {
   font-size: 11pt;
@@ -167,21 +167,41 @@ export default {
   padding-left: 20px;
 }
 
+.card-title {
+  font-size: 15pt;
+}
+.card-data {
+  font-size: 12pt;
+}
+
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 12pt;
+    font-size: 15pt;
+  }
+  .card-targets {
+    width: 25px;
+    height: 25px;
+  }
+  .card-data {
+    font-size: 10pt;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
+    font-size: 12pt;
+  }
+  .card-data {
     font-size: 10pt;
   }
 }
 
 .mobile {
   .card-title {
-    font-size: 14pt;
+    font-size: 15pt;
+  }
+  .card-data {
+    font-size: 10pt;
   }
 }
 </style>

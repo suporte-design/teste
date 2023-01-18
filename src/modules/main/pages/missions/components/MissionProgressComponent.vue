@@ -22,7 +22,7 @@
           color="dark"
           icon="visibility"
           v-if="tab == 'notEnrolled'"
-          :label="$t('missions.show_more')"
+          :label="$t('missions.show_more_mission')"
           class="default-rounded text-white full-width q-mt-sm"
           :to="{ name: 'view-mission', params: { slug: mission.slug } }"
         />

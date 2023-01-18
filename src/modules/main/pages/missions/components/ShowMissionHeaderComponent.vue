@@ -12,9 +12,9 @@
           <q-badge
             rounded
             :key="i"
-            color="yellow-9"
+            color="info"
             :label="hashtag"
-            class="q-pa-sm"
+            class="q-pa-sm text-weight-bold"
             v-for="(hashtag, i) in JSON.parse(mission.hashtags)"
           />
         </div>
