@@ -12,4 +12,5 @@ export default {
   finished_details: {},
   public_missions: {},
   public_finished: {},
+  show_public_mission: {},
 };

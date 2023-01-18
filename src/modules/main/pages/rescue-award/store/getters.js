@@ -1,5 +1,6 @@
 // Export all getters from state
 
+
 /**
  *
  * @param {*} reward_info
@@ -154,3 +155,11 @@ export const getGiftCardCategories = ({ gift_card_categories }) =>
  */
 export const getGiftCardDepartments = ({ gift_card_departments }) =>
   gift_card_departments || [];
+
+  /**
+ *
+ * @param {*} pre_paid_card_info
+ * @returns
+ */
+export const getPrePaidCardInfo = ({ pre_paid_card_info }) =>
+  pre_paid_card_info || {};

@@ -45,6 +45,10 @@ export const setPublicFinished = ({ commit }, payload) => {
   commit(types.SET_PUBLIC_FINISHED, payload);
 };
 
+export const setShowPublic = ({ commit }, payload) => {
+  commit(types.SET_SHOW_PUBLIC, payload);
+};
+
 export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions");
   dispatch("fetchNotSubMissions");
@@ -196,6 +200,21 @@ export const fetchPublicFinished = ({ dispatch }, payload) => {
       .finishedMissions(payload)
       .then((res) => {
         dispatch("setPublicFinished", res);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchShowPublic = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showPublicMission({}, payload)
+      .then((res) => {
+        dispatch("setShowPublic", res);
         resolve();
       })
       .catch((error) => {

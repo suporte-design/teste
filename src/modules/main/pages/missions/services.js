@@ -107,4 +107,14 @@ export default {
     url: "/api/v1/missions/public?status=finished",
     baseURL: baseUrlMissions,
   }),
+
+  /**
+   * @api-version 1
+   * @returns {{method: string, url: string, baseURL: string}}
+   */
+  showPublicMission: () => ({
+    method: "GET",
+    url: "/api/v1/missions/public/{slug}",
+    baseURL: baseUrlMissions,
+  }),
 };
