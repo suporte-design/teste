@@ -62,9 +62,7 @@
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span v-if="mission.briefing">
-            <span
-              :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
-            >
+            <span class="card-data">
               <span
                 v-html="
                   getBriefing(
@@ -156,12 +154,7 @@ export default {
 .card-title {
   font-size: 15pt;
 }
-.font-size-1 {
-  font-size: 11pt;
-}
-.font-size-2 {
-  font-size: 10pt;
-}
+
 .separator {
   border-left: 1px solid #ccc;
   padding-left: 20px;

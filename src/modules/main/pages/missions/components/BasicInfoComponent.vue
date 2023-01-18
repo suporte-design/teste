@@ -58,7 +58,9 @@
         @click.prevent="rewardModal = true"
         style="text-decoration: none;"
       >
-        <span class="card-data" style="color: #44CFCB; "
+        <span
+          class="card-data"
+          :class="$route.name == 'missions' ? '' : 'link-public'"
           ><q-icon name="redeem" /> {{ $t("missions.show_rewards") }}</span
         ></a
       >
@@ -120,6 +122,10 @@ export default {
 }
 .card-data {
   font-size: 12pt;
+}
+
+.link-public {
+  color: #44cfcb;
 }
 
 @media screen and (max-width: 1600px) {
