@@ -1,5 +1,5 @@
 <template>
-  <q-card class="q-ma-sm">
+  <q-card flat class="q-ma-sm">
     <q-img
       v-if="reward.images.length == 0"
       :ratio="16 / 9"

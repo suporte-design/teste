@@ -4,6 +4,15 @@
     :class="tab == 'finished' ? 'bg-grey-3' : 'bg-white'"
   >
     <div class="row">
+      <q-space />
+      <q-img
+        class="q-mb-sm"
+        style="width: 90px;"
+        v-if="$q.platform.is.mobile"
+        :src="mission.partner.logo_foto_link"
+      />
+    </div>
+    <div class="row">
       <div class="col-12 col-md-3">
         <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
         <q-card-action class="row">
@@ -30,10 +39,24 @@
         class="col-12 col-md-5"
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
-        <div
-          class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-          v-html="$t('missions.briefing')"
-        />
+        <div class="row">
+          <div class="col-md-3">
+            <div
+              :class="$q.platform.is.mobile ? 'q-mt-md' : ''"
+              class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
+              v-html="$t('missions.briefing')"
+            />
+          </div>
+          <q-space />
+          <div>
+            <q-img
+              class="q-mt-sm"
+              style="width: 90px;"
+              v-if="$q.platform.is.desktop"
+              :src="mission.partner.logo_foto_link"
+            />
+          </div>
+        </div>
         <div
           class="text-justify"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
@@ -79,7 +102,9 @@ import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
 
-const useAssents = createNamespacedHelpers("assents");
+const useAssents = createNamespacedHelpers("assents"),
+  { useActions } = createNamespacedHelpers("missions");
+
 export default {
   name: "PublicItemComponent",
 
@@ -104,6 +129,7 @@ export default {
       rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
+      { fetchShowPublic } = useActions(["fetchShowPublic"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset } = props.mission;
 
@@ -112,7 +138,9 @@ export default {
         briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
 
     const redirect = (slug) =>
-      router.push({ name: "public.missions-show", params: { slug } });
+      fetchShowPublic({ slug }).then(() =>
+        router.push({ name: "public.missions-show", params: { slug } })
+      );
 
     return {
       rewardModal,
