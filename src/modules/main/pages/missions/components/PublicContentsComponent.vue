@@ -16,7 +16,7 @@
       </div>
     </div>
     <pagination-component
-      :max="last_page + 2"
+      :max="last_page"
       :current="current"
       @changeCurrent="current = $event"
     />
