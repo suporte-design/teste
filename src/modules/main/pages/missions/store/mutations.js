@@ -43,4 +43,8 @@ export default {
   [types.SET_PUBLIC_FINISHED](state, payload) {
     state.public_finished = payload;
   },
+
+  [types.SET_SHOW_PUBLIC](state, payload) {
+    state.show_public_mission = payload;
+  }
 };

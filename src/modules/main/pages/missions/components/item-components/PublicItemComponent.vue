@@ -4,6 +4,15 @@
     :class="tab == 'finished' ? 'bg-grey-3' : 'bg-white'"
   >
     <div class="row">
+      <q-space />
+      <q-img
+        class="q-mb-sm"
+        style="width: 90px;"
+        v-if="$q.platform.is.mobile"
+        :src="mission.partner.logo_foto_link"
+      />
+    </div>
+    <div class="row">
       <div class="col-12 col-md-3">
         <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
         <q-card-action class="row">
@@ -14,7 +23,7 @@
             icon="visibility"
             :disabled="tab == 'finished'"
             :label="$t('missions.show_more')"
-            @click.prevent="showModalFn()"
+            @click.prevent="redirect(mission.slug)"
             :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
             class="default-rounded text-white full-width q-mt-sm"
           />
@@ -30,10 +39,24 @@
         class="col-12 col-md-5"
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
-        <div
-          class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-          v-html="$t('missions.briefing')"
-        />
+        <div class="row">
+          <div class="col-md-3">
+            <div
+              :class="$q.platform.is.mobile ? 'q-mt-md' : ''"
+              class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
+              v-html="$t('missions.briefing')"
+            />
+          </div>
+          <q-space />
+          <div>
+            <q-img
+              class="q-mt-sm"
+              style="width: 90px;"
+              v-if="$q.platform.is.desktop"
+              :src="mission.partner.logo_foto_link"
+            />
+          </div>
+        </div>
         <div
           class="text-justify"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
@@ -70,28 +93,23 @@
       </div>
     </div>
   </div>
-  <public-alert-component
-    v-model="alertModal"
-    :slug="mission.slug"
-    :company_slug="mission.partner.slug"
-    :requirements="mission.requirements"
-  />
 </template>
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import PublicAlertComponent from "./PublicAlertComponent.vue";
 import BasicInfoComponent from "../BasicInfoComponent.vue";
+import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
 
-const useAssents = createNamespacedHelpers("assents");
+const useAssents = createNamespacedHelpers("assents"),
+  { useActions } = createNamespacedHelpers("missions");
+
 export default {
   name: "PublicItemComponent",
 
   components: {
     BasicInfoComponent,
-    PublicAlertComponent,
   },
 
   props: {
@@ -107,10 +125,11 @@ export default {
 
   setup(props) {
     const $q = useQuasar(),
-      alertModal = ref(false),
+      router = useRouter(),
       rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
+      { fetchShowPublic } = useActions(["fetchShowPublic"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset } = props.mission;
 
@@ -118,13 +137,15 @@ export default {
       getBriefing = (briefing) =>
         briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
 
-    const showModalFn = () => (alertModal.value = true);
+    const redirect = (slug) =>
+      fetchShowPublic({ slug }).then(() =>
+        router.push({ name: "public.missions-show", params: { slug } })
+      );
 
     return {
-      alertModal,
       rewardModal,
       getImage,
-      showModalFn,
+      redirect,
       getBriefing,
     };
   },

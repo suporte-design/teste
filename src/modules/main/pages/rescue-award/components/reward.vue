@@ -51,19 +51,31 @@
         }"
       />
       <reward-items2
-        v-if="option.hasChildren && title !== 'Gift Card'"
+        v-if="option.hasChildren && title !== 'Gift Card' && type !== '6'"
         :option="option"
         :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         @selected="select"
       />
       <reward-confirmation-modal
-        v-if="!option.hasChildren && title !== 'Gift Card'"
+        v-if="!option.hasChildren && title !== 'Gift Card' && type !== '6'"
         :option="option"
         :recuse_in_request="in_request_modal"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
         :data="{ amount: amount, min_value: min_value, point: point }"
+      />
+      <rewardPrepaidCardComponent
+        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6'"
+        :option="option"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+        :doc_pend="doc_pend"
+        :data="{
+          amount: amount,
+          option: option,
+          min_value: min_value,
+          point: point,
+        }"
       />
     </div>
   </div>
@@ -74,6 +86,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import RewardConfirmationModal from "./reward-confirmation-modal";
+import rewardPrepaidCardComponent from "./rewardPrepaidCardComponent.vue";
 import docsPendComponent from "./docsPendComponent.vue";
 import RewardItems2 from "./reward-items-more";
 import RewardItems from "./reward-items";
@@ -88,6 +101,7 @@ export default {
     RewardItems,
     RewardItems2,
     RewardConfirmationModal,
+    rewardPrepaidCardComponent,
     docsPendComponent,
   },
 
