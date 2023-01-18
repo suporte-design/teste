@@ -72,9 +72,7 @@ export default {
       { getShowPublicMission } = useGetters(["getShowPublicMission"]),
       { fetchShowPublic } = useActions(["fetchShowPublic"]);
 
-    onMounted(async () => {
-      await fetchShowPublic({ slug: route.params.slug });
-    });
+    onMounted(async () => await fetchShowPublic({ slug: route.params.slug }));
 
     return {
       alertModal,
