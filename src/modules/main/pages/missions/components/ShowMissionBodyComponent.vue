@@ -83,7 +83,7 @@
           }"
         >
           <span style="font-size: 12pt;">
-            <q-icon name="monetization_on" image.png />
+            <q-icon name="monetization_on" />
             <span
               style="color: #FF56A1;"
               v-if="mission.rewards.length && mission.credits_if_complete"
