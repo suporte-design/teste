@@ -12,6 +12,10 @@ export const setRewardInfo = ({ commit }, payload) => {
   commit(types.SET_REWARD_INFO, payload);
 };
 
+export const setPrePaidCardInfo = ({ commit }, payload) => {
+  commit(types.SET_PRE_PAID_CARD_INFO, payload);
+};
+
 /**
  * set suppliers action
  *
@@ -407,5 +411,26 @@ export const fetchGiftCardDepartments = ({ dispatch }) => {
       })
       .catch((error) => reject(error))
       .finally(() => dispatch("setGiftCardDepartments", false));
+  });
+};
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const prePaidCardRescue = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.rescue_award
+      .prePaidCardRescue(payload)
+      .then((response) => {
+        dispatch("setPrePaidCardInfo",response);
+        resolve();
+      })
+      .catch((error) => {
+        reject(error);
+      });
   });
 };

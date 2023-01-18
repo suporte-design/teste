@@ -23,3 +23,13 @@ export function toMoney(value) {
 export function toMoneyLabel(value) {
   return `${t("global.moneyTypeLabel")} ${toMoney(value)}`;
 }
+
+/**
+ * to money value with local format
+ *
+ * @param value
+ * @returns {string}
+ */
+export function checkPrePaidCardNumber(value) {
+  return value.substring(0, 7) == "5290 53" || t("validations.numbers_manipulations.invalid_number_card");
+}

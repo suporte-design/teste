@@ -1,4 +1,7 @@
 import StringMask from "string-mask/src/string-mask";
+import i18n from "@/i18n/wrappers/i18n";
+
+const t = i18n.global.t;
 
 /**
  * @param value
@@ -44,12 +47,14 @@ export function hashFnv32a(str, asString, seed) {
  */
 export const emailValidation = (value, currentValue, field) => {
   if (value == "")
-    return (value && value.length > 0) || `O campo ${field} é obrigatório`;
+    return (value && value.length > 0) || t("validations.string_manipulations.required_field", {field:
+      field});
   else {
     let validateEmail = /\S+@\S+\.\S+/;
     return (
       (validateEmail.test(value) && value === currentValue) ||
-      `O campo ${field} não corresponde`
+      t("validations.string_manipulations.unmatched_field", {field:
+        field})
     );
   }
 };
