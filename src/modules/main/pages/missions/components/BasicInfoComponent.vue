@@ -7,9 +7,9 @@
     />
     <div class="row q-mb-md card-data">
       <div class="col-12 col-md-12 q-mt-md">
-        <q-icon name="monetization_on" class="text-red" />
+        <q-icon name="monetization_on" style="color: #FF56A1;" />
         <span
-          class="text-red"
+          style="color: #FF56A1;"
           v-if="mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_with_reward', {
@@ -18,7 +18,7 @@
           "
         />
         <span
-          class="text-red"
+          style="color: #FF56A1;"
           v-else-if="!mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_show', {
@@ -28,7 +28,7 @@
         />
         <span
           v-else
-          class="text-red"
+          style="color: #FF56A1;"
           v-html="$t('missions.credit_if_complete_only_reward')"
         />
       </div>
@@ -59,8 +59,9 @@
         style="text-decoration: none;"
       >
         <span
-          ><q-icon name="redeem" style="font-size: 14pt;" />
-          {{ $t("missions.show_rewards") }}</span
+          class="card-data"
+          :class="$route.name == 'missions' ? '' : 'link-public'"
+          ><q-icon name="redeem" /> {{ $t("missions.show_rewards") }}</span
         ></a
       >
     </div>
@@ -117,15 +118,19 @@ export default {
 
 <style scoped lang="scss">
 .card-title {
-  font-size: 14pt;
+  font-size: 15pt;
 }
 .card-data {
   font-size: 12pt;
 }
 
+.link-public {
+  color: #44cfcb;
+}
+
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 12pt;
+    font-size: 15pt;
   }
   .card-targets {
     width: 25px;
@@ -138,10 +143,10 @@ export default {
 
 @media screen and (max-width: 1368px) {
   .card-title {
-    font-size: 10pt;
+    font-size: 12pt;
   }
   .card-data {
-    font-size: 9pt;
+    font-size: 10pt;
   }
 }
 
@@ -150,7 +155,7 @@ export default {
     font-size: 15pt;
   }
   .card-data {
-    font-size: 12pt;
+    font-size: 10pt;
   }
 }
 </style>

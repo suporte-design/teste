@@ -12,7 +12,7 @@
             color="dark"
             icon="visibility"
             v-if="tab !== 'inProgress'"
-            :label="$t('missions.show_more')"
+            :label="$t('missions.show_more_mission')"
             @click.prevent="
               redirect(
                 tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -47,6 +47,7 @@
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
         <div
+          style="font-size: 15pt;"
           class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
           v-html="$t('missions.briefing')"
         />

@@ -1,8 +1,11 @@
 <template>
-  <div class="content-missions bg-grey-4">
+  <div class="content-missions" style="background-color:#F1F1F1;">
     <public-header-component :tab="tab" @tabChange="tab = $event" />
 
-    <div class="bg-grey-4" :class="$q.platform.is.mobile ? '' : 'page-body'">
+    <div
+      style="background-color:#F1F1F1;"
+      :class="$q.platform.is.mobile ? '' : 'page-body'"
+    >
       <div class="q-pr-lg q-pl-lg q-mt-lg">
         <q-carousel
           v-model="slide"
