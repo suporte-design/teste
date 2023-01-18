@@ -63,8 +63,8 @@ export default {
     });
 
     return {
-      getShowMission,
       showModal,
+      getShowMission,
       showModalFn: () => (showModal.value = !showModal.value),
     };
   },

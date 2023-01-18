@@ -14,7 +14,7 @@
             icon="visibility"
             :disabled="tab == 'finished'"
             :label="$t('missions.show_more')"
-            @click.prevent="showModalFn()"
+            @click.prevent="redirect(mission.slug)"
             :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
             class="default-rounded text-white full-width q-mt-sm"
           />
@@ -70,18 +70,12 @@
       </div>
     </div>
   </div>
-  <public-alert-component
-    v-model="alertModal"
-    :slug="mission.slug"
-    :company_slug="mission.partner.slug"
-    :requirements="mission.requirements"
-  />
 </template>
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import PublicAlertComponent from "./PublicAlertComponent.vue";
 import BasicInfoComponent from "../BasicInfoComponent.vue";
+import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
 
@@ -91,7 +85,6 @@ export default {
 
   components: {
     BasicInfoComponent,
-    PublicAlertComponent,
   },
 
   props: {
@@ -107,7 +100,7 @@ export default {
 
   setup(props) {
     const $q = useQuasar(),
-      alertModal = ref(false),
+      router = useRouter(),
       rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
@@ -118,13 +111,13 @@ export default {
       getBriefing = (briefing) =>
         briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
 
-    const showModalFn = () => (alertModal.value = true);
+    const redirect = (slug) =>
+      router.push({ name: "public.missions-show", params: { slug } });
 
     return {
-      alertModal,
       rewardModal,
       getImage,
-      showModalFn,
+      redirect,
       getBriefing,
     };
   },

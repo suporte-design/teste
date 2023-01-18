@@ -28,6 +28,7 @@
           v-model="tab"
           narrow-indicator
           class="q-mt-md"
+          v-if="$route.name == 'public.missions'"
           @update:model-value="onTabChange"
         >
           <q-tab
@@ -47,6 +48,7 @@
           align="left"
           v-model="tab"
           narrow-indicator
+          v-if="$route.name == 'public.missions'"
           @update:model-value="onTabChange"
         >
           <q-tab

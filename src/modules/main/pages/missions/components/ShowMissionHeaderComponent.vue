@@ -19,7 +19,7 @@
           />
         </div>
         <p
-          :class="$q.platform.is.desktop ? '' : 'text-justify'"
+          :class="$q.platform.is.desktop ? 'q-mr-md' : 'text-justify'"
           class="text-blue-grey-9 q-mb-md q-mt-lg"
           style="font-size: 12pt;"
           v-html="mission.short_description"

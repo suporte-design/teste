@@ -45,6 +45,18 @@
     >
       <template v-if="$route.name !== 'view-finished'">
         <q-btn
+          v-if="$route.name == 'public.missions-show'"
+          unelevated
+          color="dark"
+          @click="wantEnrollFn()"
+          :label="$t('missions.enroll')"
+          :class="{
+            'q-mb-lg': !wrappedLayout,
+          }"
+          class="default-rounded text-weight-regular full-width"
+        />
+        <q-btn
+          v-else
           unelevated
           color="dark"
           @click="enrollFn()"
@@ -61,6 +73,7 @@
           }"
           class="default-rounded text-weight-regular full-width"
         />
+
         <div
           class="text-red-8 text-center"
           :class="{
@@ -187,7 +200,7 @@ export default {
     },
   },
 
-  emits: ["enroll"],
+  emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
     const { t } = useI18n(),
@@ -195,7 +208,8 @@ export default {
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
         Platform.is.mobile || document.body.getBoundingClientRect().width < 800
-      );
+      ),
+      wantEnrollFn = () => emit("wantEnroll");
 
     const getEventPeriod = () =>
       props.mission.time_in_days
@@ -210,6 +224,7 @@ export default {
     return {
       wrappedLayout,
       enrollFn,
+      wantEnrollFn,
       getRequirement,
       getEventPeriod,
     };

@@ -24,6 +24,14 @@ export default [
     },
   },
   {
+    path: "/missions/public/:slug",
+    name: "public.missions-show",
+    component: () => import("./pages/missions/PublicShowMissionPage"),
+    meta: {
+      noAuth: true,
+    },
+  },
+  {
     path: "/",
     redirect: { name: "dashboard" },
     component: () => import("./views/main"),
