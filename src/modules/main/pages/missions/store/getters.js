@@ -54,3 +54,9 @@ export const getPublicMissions = ({ public_missions }) => public_missions || {};
  * @param public_finished
  */
 export const getPublicFinished = ({ public_finished }) => public_finished || {};
+
+/**
+ * @param show_public_mission
+ */
+export const getShowPublicMission = ({ show_public_mission }) =>
+  show_public_mission || {};
