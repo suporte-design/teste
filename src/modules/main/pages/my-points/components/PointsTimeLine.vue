@@ -46,7 +46,6 @@
                 )
               }}
             </p>
-
             <p
               v-if="point.e_type === 'point'"
               class="text-green-10 text-weight-bold"
@@ -55,7 +54,8 @@
               <span
                 v-if="
                   point.company_trigger.trigger.slug == 'course' ||
-                  point.company_trigger.trigger.slug == 'buy'
+                  point.company_trigger.trigger.slug == 'buy' ||
+                  point.company_trigger.trigger.slug =='creditos_anteriores'
                 "
                 class="text-bold"
                 style="color: #ababab"
