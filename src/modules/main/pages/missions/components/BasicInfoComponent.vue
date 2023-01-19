@@ -1,5 +1,5 @@
 <template>
-  <div :class="$q.platform.is.desktop ? 'q-ml-lg' : ''">
+  <div :class="$q.platform.is.desktop ? 'q-ml-lg q-mr-md' : ''">
     <div
       class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
       :class="$q.platform.is.desktop ? '' : 'q-mt-lg text-h6'"
@@ -118,7 +118,7 @@ export default {
 
 <style scoped lang="scss">
 .card-title {
-  font-size: 15pt;
+  font-size: 14pt;
 }
 .card-data {
   font-size: 12pt;
@@ -134,7 +134,7 @@ export default {
 
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 15pt;
+    font-size: 13pt;
   }
   .card-targets {
     width: 25px;

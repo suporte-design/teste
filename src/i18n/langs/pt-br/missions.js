@@ -162,7 +162,7 @@ export default {
   data: {
     nome: " <b>Nome:</b> {value}",
     email_principal: " <b>E-mail:</b> {value}",
-    celular: " <b>Celular:</b> {value}",
+    fone: " <b>Celular:</b> {value}",
     end_cep: " <b>CEP:</b> {value}",
     end_rua: " <b>Rua:</b> {value}",
     end_numero: " <b>Número:</b> {value}",

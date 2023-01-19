@@ -58,7 +58,7 @@
           </div>
         </div>
         <div
-          class="text-justify"
+          class="text-justify card-data"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span v-if="mission.short_description">
@@ -144,7 +144,7 @@ export default {
 
 <style scoped lang="scss">
 .card-title {
-  font-size: 15pt;
+  font-size: 14pt;
 }
 
 .separator {
@@ -161,7 +161,7 @@ export default {
 
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 15pt;
+    font-size: 13pt;
   }
   .card-targets {
     width: 25px;
