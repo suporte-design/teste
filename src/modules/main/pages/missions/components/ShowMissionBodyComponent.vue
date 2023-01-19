@@ -83,9 +83,9 @@
           }"
         >
           <span style="font-size: 12pt;">
-            <q-icon name="monetization_on" />
+            <q-icon name="monetization_on" class="label-color" />
             <span
-              style="color: #FF56A1;"
+              class="label-color"
               v-if="mission.rewards.length && mission.credits_if_complete"
               v-html="
                 $t('missions.credit_if_complete_with_reward', {
@@ -94,7 +94,7 @@
               "
             />
             <span
-              style="color: #FF56A1;"
+              class="label-color"
               v-else-if="!mission.rewards.length && mission.credits_if_complete"
               v-html="
                 $t('missions.credit_if_complete_show', {
@@ -104,6 +104,7 @@
             />
             <span
               v-else
+              class="label-color"
               v-html="$t('missions.credit_if_complete_only_reward')"
             />
           </span>
@@ -240,5 +241,8 @@ export default {
 .icon {
   font-size: 14pt;
   margin-right: 5px;
+}
+.label-color {
+  color: #ff56a1;
 }
 </style>

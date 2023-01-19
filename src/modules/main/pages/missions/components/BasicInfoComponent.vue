@@ -7,9 +7,9 @@
     />
     <div class="row q-mb-md card-data">
       <div class="col-12 col-md-12 q-mt-md">
-        <q-icon name="monetization_on" style="color: #FF56A1;" />
+        <q-icon name="monetization_on" class="label-color" />
         <span
-          style="color: #FF56A1;"
+          class="label-color"
           v-if="mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_with_reward', {
@@ -18,7 +18,7 @@
           "
         />
         <span
-          style="color: #FF56A1;"
+          class="label-color"
           v-else-if="!mission.rewards.length && mission.credits_if_complete"
           v-html="
             $t('missions.credit_if_complete_show', {
@@ -28,7 +28,7 @@
         />
         <span
           v-else
-          style="color: #FF56A1;"
+          class="label-color"
           v-html="$t('missions.credit_if_complete_only_reward')"
         />
       </div>
@@ -126,6 +126,10 @@ export default {
 
 .link-public {
   color: #44cfcb;
+}
+
+.label-color {
+  color: #ff56a1;
 }
 
 @media screen and (max-width: 1600px) {

@@ -49,7 +49,7 @@
         <div
           style="font-size: 15pt;"
           class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-          v-html="$t('missions.briefing')"
+          v-html="$t('missions.description')"
         />
         <div
           class="text-justify"
@@ -58,15 +58,17 @@
           <span
             :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
             v-if="
-              tab == 'notEnrolled' ? mission.briefing : mission.mission.briefing
+              tab == 'notEnrolled'
+                ? mission.short_description
+                : mission.mission.short_description
             "
           >
             <span
               v-html="
                 getBriefing(
                   tab == 'notEnrolled'
-                    ? mission.briefing
-                    : mission.mission.briefing
+                    ? mission.short_description
+                    : mission.mission.short_description
                 )
               "
             />
@@ -83,9 +85,19 @@
               >{{ $t("missions.show_more") }}</a
             >
           </span>
-          <div v-else v-html="$t('missions.not_briefing')" />
+          <div v-else v-html="$t('missions.not_description')" />
         </div>
-      </div>
+
+        <!--
+        <div class="q-gutter-md q-mt-md">
+          <q-icon
+            :key="i"
+            size="30px"
+            :name="network.icon"
+            v-for="(network, i) in filterNetworks(networks)"
+          />
+        </div>
+      --></div>
     </div>
   </div>
   <finished-details-component
@@ -102,6 +114,7 @@ import ManageComponent from "./ManageComponent.vue";
 import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
+// import { useI18n } from "vue-i18n";
 
 const useAssents = createNamespacedHelpers("assents"),
   useMissions = createNamespacedHelpers("missions");
@@ -128,7 +141,9 @@ export default {
 
   setup(props) {
     const router = useRouter(),
+      //   networks = ref([]),
       $q = useQuasar(),
+      //  { t } = useI18n(),
       finishedModal = ref(false);
 
     const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
@@ -149,7 +164,7 @@ export default {
           ? mission.asset.url
           : ImgNotFound,
       getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 300 : 450) + "...",
+        briefing.substring(0, $q.screen.width < 1600 ? 380 : 480) + "...",
       redirect = (slug) =>
         fetchShowMission({ slug }).then(() => {
           router.push({
@@ -162,13 +177,48 @@ export default {
         finishedModal.value = true;
       };
 
+    /*
+
+    const filterNetworks = (networks) =>
+      networks.filter(
+        (network, index, self) =>
+          index ===
+          self.findIndex(
+            (t) =>
+              t.icon === network.icon &&
+              t.icon === network.icon &&
+              t.icon === network.icon
+          )
+      );
+
+   
+
+     const generateNetworks = (includes) =>
+        includes
+          .filter((i) => i.target_name !== t("missions.targets.flip"))
+          .map((i) => ({
+            icon:
+              i.target_name == t("missions.targets.social")
+                ? "fas fa-globe"
+                : `fab fa-${i.target_name.toLowerCase()}`,
+          }));
+
+    networks.value = generateNetworks(
+      props.tab == "notEnrolled"
+        ? props.mission.mission_include
+        : props.mission.mission.mission_include
+    );
+    */
+
     return {
+      // networks,
       finishedModal,
       getFinishedDetails,
       redirect,
       getImage,
       getDetails,
       getBriefing,
+      // filterNetworks,
     };
   },
 };

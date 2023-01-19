@@ -128,7 +128,8 @@ export default {
 
   mission_details: "Detalhes da missão",
   briefing: "Briefing",
-  not_briefing: "Nenhum briefing disponível.",
+  description: "Descrição",
+  not_description: "Nenhuma descrição disponível.",
   reward: "Premiações",
   requirements: "Requisitos",
   requirement: " {value}",
