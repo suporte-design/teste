@@ -1,6 +1,6 @@
 <template>
   <div
-    class="q-ma-sm default-shadow default-card-border bg-white q-pa-md default-rounded"
+    class="q-mb-md default-shadow default-card-border bg-white q-pa-md default-rounded"
   >
     <div class="row">
       <div class="col-12 col-md-2">
@@ -36,18 +36,19 @@
         </q-card-action>
       </div>
       <div class="col-12 col-md-4">
-        <basic-info-component
-          :mission="tab == 'notEnrolled' ? mission : mission.mission"
-          v-if="tab !== 'inProgress'"
-        />
-        <manage-component :data="mission" v-if="tab == 'inProgress'" />
+        <div class="q-ma-sm">
+          <basic-info-component
+            :mission="tab == 'notEnrolled' ? mission : mission.mission"
+            v-if="tab !== 'inProgress'"
+          />
+          <manage-component :data="mission" v-if="tab == 'inProgress'" />
+        </div>
       </div>
       <div
         class="col-12 col-md-6"
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
         <div
-          style="font-size: 15pt;"
           class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
           v-html="$t('missions.description')"
         />
@@ -56,7 +57,7 @@
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span
-            :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
+            :class="'card-data'"
             v-if="
               tab == 'notEnrolled'
                 ? mission.short_description

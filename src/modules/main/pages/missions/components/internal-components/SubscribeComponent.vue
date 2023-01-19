@@ -109,7 +109,7 @@ export default {
       data = ref([
         "nome",
         "email_principal",
-        "celular",
+        "fone",
         "end_cep",
         "end_rua",
         "end_numero",
