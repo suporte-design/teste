@@ -44,6 +44,7 @@
         </q-tab-panel>
       </q-tab-panels>
     </div>
+    <footer-component />
   </div>
 </template>
 
@@ -51,6 +52,7 @@
 import PublicHeaderComponent from "./components/internal-components/PublicHeaderComponent.vue";
 import PublicContentsComponent from "./components/PublicContentsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import FooterComponent from "../../components/FooterComponent.vue";
 import { onMounted, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
@@ -58,7 +60,11 @@ const { useActions, useGetters } = createNamespacedHelpers("missions");
 export default {
   name: "PublicMissionPage",
 
-  components: { PublicHeaderComponent, PublicContentsComponent },
+  components: {
+    PublicHeaderComponent,
+    PublicContentsComponent,
+    FooterComponent,
+  },
 
   setup() {
     const { getPublicMissions, getPublicFinished } = useGetters([

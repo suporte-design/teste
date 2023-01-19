@@ -7,7 +7,7 @@
       <q-space />
       <q-img
         class="q-mb-sm"
-        style="width: 90px;"
+        style="width: 80px;"
         v-if="$q.platform.is.mobile"
         :src="mission.partner.logo_foto_link"
       />
@@ -29,7 +29,7 @@
           />
         </q-card-action>
       </div>
-      <div class="col-12 col-md-4">
+      <div class="col-12 col-md-4 ">
         <div class="col-12 col-md-4">
           <basic-info-component :mission="mission" />
           <manage-component :data="mission" />
@@ -44,14 +44,14 @@
             <div
               :class="$q.platform.is.mobile ? 'q-mt-md' : ''"
               class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-              v-html="$t('missions.briefing')"
+              v-html="$t('missions.description')"
             />
           </div>
           <q-space />
           <div>
             <q-img
-              class="q-mt-sm"
-              style="width: 90px;"
+              class="q-mt-md"
+              style="width: 70px;"
               v-if="$q.platform.is.desktop"
               :src="mission.partner.logo_foto_link"
             />
@@ -61,17 +61,9 @@
           class="text-justify"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
-          <span v-if="mission.briefing">
+          <span v-if="mission.short_description">
             <span class="card-data">
-              <span
-                v-html="
-                  getBriefing(
-                    tab == 'notEnrolled'
-                      ? mission.briefing
-                      : mission.mission.briefing
-                  )
-                "
-              />
+              <span v-html="getBriefing(mission.short_description)" />
               <a
                 href="#"
                 target="_blank"
@@ -86,7 +78,7 @@
               </a></span
             >
           </span>
-          <div v-else v-html="$t('missions.not_briefing')" />
+          <div v-else v-html="$t('missions.not_description')" />
         </div>
       </div>
     </div>
@@ -133,7 +125,7 @@ export default {
 
     const getImage = () => (asset ? asset.url : ImgNotFound),
       getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
+        briefing.substring(0, $q.screen.width < 1600 ? 350 : 480) + "...";
 
     const redirect = (slug) =>
       fetchShowPublic({ slug }).then(() =>

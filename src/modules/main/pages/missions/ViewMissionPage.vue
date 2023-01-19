@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-sm bg-white default-rounded">
+  <div class="q-pa-sm bg-white default-rounded ">
     <div
       class="row"
       :class="{
