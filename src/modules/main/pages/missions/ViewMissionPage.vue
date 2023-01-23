@@ -62,7 +62,8 @@ export default {
       if (!Object.keys(getShowMission.value).length)
         await fetchShowMission({ slug: route.params.slug });
       if (LocalStorage.getItem("wanna_enroll")) {
-        showModal.value = true;
+        if (getShowMission.value.participants.length == 0)
+          showModal.value = true;
         LocalStorage.remove("wanna_enroll");
       }
     });

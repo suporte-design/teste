@@ -156,9 +156,6 @@ export default {
   padding-left: 20px;
 }
 
-.card-title {
-  font-size: 15pt;
-}
 .card-data {
   font-size: 12pt;
 }
