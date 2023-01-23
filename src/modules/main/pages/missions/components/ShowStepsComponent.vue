@@ -55,7 +55,11 @@
                   class="q-pa-md bg-grey-4 text-justify q-mr-md q-ml-md"
                   style="border-radius: 5px"
                 >
-                  <span v-html="d.todo" />
+                  <div
+                    class="q-ma-sm  bg-white q-pa-md default-rounded full-height"
+                  >
+                    <span v-html="d.todo" />
+                  </div>
                   <div class="row q-mb-md " style="margin-top: -20px;">
                     <div
                       class="col-md-4 q-mt-md"

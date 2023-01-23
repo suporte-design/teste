@@ -78,7 +78,11 @@
               </a></span
             >
           </span>
-          <div v-else v-html="$t('missions.not_description')" />
+          <div
+            v-else
+            class="card-data"
+            v-html="$t('missions.not_description')"
+          />
         </div>
       </div>
     </div>

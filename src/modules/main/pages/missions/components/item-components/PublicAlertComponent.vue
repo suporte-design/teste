@@ -67,6 +67,7 @@ import { setLoginRoute } from "@/modules/partner/storage";
 import checkAuth from "@/router/middleware/checkAuth";
 import { useRouter } from "vue-router";
 import { ref } from "vue";
+import { LocalStorage } from "quasar";
 
 const { useActions } = createNamespacedHelpers("auth");
 const partnerNamespace = createNamespacedHelpers("partner");
@@ -111,22 +112,27 @@ export default {
 
       if (!userLogged.value) {
         setLoginRoute(`/missions/${slug}`);
-        router.push({
-          name: "login",
-          params: { slug: props.company_slug },
-        });
+        redirectRoute("login", props.company_slug);
       } else {
-        if (slugPartner.value != slug) {
+        if (slugPartner.value != props.company_slug) {
           await signOutAction();
           await fetchPartnerBySlugAction({ slug: props.company_slug });
+          setLoginRoute(`/missions/${slug}`);
+          redirectRoute("login", props.company_slug);
+        } else {
+          LocalStorage.set("wanna_enroll", true);
+          redirectRoute("view-mission", slug);
         }
+
         in_request.value = false;
-        router.push({
-          name: "view-mission",
-          params: { slug },
-        });
       }
     };
+
+    const redirectRoute = (name, slug) =>
+      router.push({
+        name,
+        params: { slug },
+      });
 
     return {
       in_request,

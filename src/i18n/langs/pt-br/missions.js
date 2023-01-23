@@ -10,6 +10,7 @@ export default {
   back: "Voltar",
 
   no_content: "Não há missões disponíveis no momento",
+  no_content_sent: "Nenhum conteúdo enviado",
   show_more: "Continuar lendo",
   show_more_mission: "detalhes da missão",
   period_label: "Período",

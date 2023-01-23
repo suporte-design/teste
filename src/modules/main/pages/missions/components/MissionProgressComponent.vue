@@ -1,38 +1,41 @@
 <template>
-  <div
-    class=" default-shadow default-card-border bg-white q-pa-md default-rounded"
-  >
-    <div class="row">
-      <q-badge
-        outline
-        rounded
-        :color="getBadgePaticipantColor(mission.status.status)"
-        class="text-uppercase text-weight-bolder  card-badge"
-        :label="mission.status.description"
-      />
-      <div class="col-12 q-mt-sm">
-        <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
-      </div>
-      <div class="col-12">
-        <basic-info-component :mission="mission" v-if="tab == 'notEnrolled'" />
-        <template v-if="tab == 'inProgress'">
-          <manage-component
-            :data="mission"
-            @reload="show_side = $event"
-            v-if="show_side"
-          />
-        </template>
-      </div>
-      <div class="col-12">
-        <q-btn
-          unelevated
-          color="dark"
-          icon="visibility"
-          v-if="tab == 'notEnrolled'"
-          :label="$t('missions.show_more_mission')"
-          class="default-rounded text-white full-width q-mt-sm"
-          :to="{ name: 'view-mission', params: { slug: mission.slug } }"
+  <div class="q-ma-sm q-pa-md default-rounded bg-white full-height">
+    <div>
+      <div class="row">
+        <q-badge
+          outline
+          rounded
+          :color="getBadgePaticipantColor(mission.status.status)"
+          class="text-uppercase text-weight-bolder  card-badge"
+          :label="mission.status.description"
         />
+        <div class="col-12 q-mt-sm">
+          <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
+        </div>
+        <div class="col-12 q-mt-sm">
+          <basic-info-component
+            :mission="mission"
+            v-if="tab == 'notEnrolled'"
+          />
+          <template v-if="tab == 'inProgress'">
+            <manage-component
+              :data="mission"
+              @reload="show_side = $event"
+              v-if="show_side"
+            />
+          </template>
+        </div>
+        <div class="col-12">
+          <q-btn
+            unelevated
+            color="dark"
+            icon="visibility"
+            v-if="tab == 'notEnrolled'"
+            :label="$t('missions.show_more_mission')"
+            class="default-rounded text-white full-width q-mt-sm"
+            :to="{ name: 'view-mission', params: { slug: mission.slug } }"
+          />
+        </div>
       </div>
     </div>
   </div>

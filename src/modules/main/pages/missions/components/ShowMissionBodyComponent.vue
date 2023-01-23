@@ -49,7 +49,7 @@
           unelevated
           color="dark"
           @click="wantEnrollFn()"
-          :label="$t('missions.enroll')"
+          :label="$t('Tenho interesse')"
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"

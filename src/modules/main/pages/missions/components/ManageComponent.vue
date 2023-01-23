@@ -10,9 +10,22 @@
       :label="getCurrentStep().content[0].statuses.description"
     />
   </div>
+  <div class="row" v-else>
+    <q-space />
+    <q-badge
+      rounded
+      color="blue"
+      class="text-uppercase card-badge"
+      :label="$t('missions.no_content_sent')"
+    />
+  </div>
   <div
     class="card-title q-mb-sm q-mr-sm text-weight-bolder text-uppercase text-justify"
-    v-html="data.mission.title"
+    v-html="
+      data.mission.title.length > 35
+        ? data.mission.title.slice(0, 35) + '...'
+        : data.mission.title
+    "
   />
   <div class="card-data">
     <q-linear-progress size="30px" :value="progress" color="green">
