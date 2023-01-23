@@ -137,6 +137,7 @@ export default {
   enroll: "Quero me inscrever",
   cant_enroll: "Você já está inscrito nessa missão",
   enroll_modal: "Inscrever-se",
+  wanna_enroll: "Tenho interesse",
   subscribe: "Inscrever-se",
   to_progress: "Prosseguir com a inscrição",
   enroll_msg:
