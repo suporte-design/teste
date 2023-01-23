@@ -145,7 +145,7 @@ export default {
   enroll_questions:
     "Para prosseguir com a inscrição, responda as perguntas abaixo. Essas informações serão usadas para avaliar se você está apto a participar dessa missão.",
   enroll_conditions:
-    "Após verificar se os dados estão corretos, digite <b>CONFIRMAR</b> no campo a baixo",
+    "Após verificar se os dados estão corretos, digite <b>CONFIRMAR</b> no campo abaixo",
   confirm: "confirmar",
 
   my_data: "Meus dados",
