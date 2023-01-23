@@ -32,6 +32,26 @@
               v-html="$t('missions.step', { value: step.sequence })"
             />
             <span v-html="step.todo" />
+
+            <div class="row q-mb-md " style="margin-top: -20px;">
+              <div
+                class="col-md-4 q-mt-md"
+                v-for="(t, i) in step.targets"
+                :key="i"
+              >
+                <div
+                  class="q-ma-sm bg-white q-pa-md default-rounded full-height"
+                >
+                  <span class="text-weight-bold"
+                    ><q-icon :name="getTargetIcon(t.target)" />
+                    {{ t.target }}
+                  </span>
+                  <div class="q-mt-sm">
+                    <span v-html="t.pivot.description" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <q-form class="q-mt-md" greedy @submit="submit()">
@@ -342,6 +362,13 @@ export default {
         }));
     });
 
+    const getTargetIcon = (target) => {
+      return target == t("missions.targets.social") ||
+        target == t("missions.targets.flip")
+        ? "fas fa-globe"
+        : `fab fa-${target.toLowerCase()}`;
+    };
+
     return {
       tab,
       tabs,
@@ -353,6 +380,7 @@ export default {
       content_posted,
       submit,
       clearData,
+      getTargetIcon,
       getBack: (value) => {
         const index = tab_labels.value.indexOf(value);
         if (index > 0) tab.value = tab_labels.value[index - 1];
@@ -370,7 +398,7 @@ export default {
 
 <style lang="scss" scoped>
 .form {
-  width: 900px;
+  width: 1200px;
   max-width: 80vw;
 }
 .mobile {

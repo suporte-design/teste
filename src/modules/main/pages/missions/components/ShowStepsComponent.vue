@@ -52,10 +52,31 @@
             >
               <div>
                 <div
-                  class="q-pa-md bg-grey-4 text-justify q-ma-md"
+                  class="q-pa-md bg-grey-4 text-justify q-mr-md q-ml-md"
                   style="border-radius: 5px"
-                  v-html="d.todo"
-                />
+                >
+                  <span v-html="d.todo" />
+                  <div class="row q-mb-md " style="margin-top: -20px;">
+                    <div
+                      class="col-md-4 q-mt-md"
+                      v-for="(t, i) in d.targets"
+                      :key="i"
+                    >
+                      <div
+                        class="q-ma-sm  bg-white q-pa-md default-rounded full-height"
+                      >
+                        <span class="text-weight-bold"
+                          ><q-icon :name="getTargetIcon(t.target)" />
+                          {{ t.target }}
+                        </span>
+                        <div class="q-mt-sm">
+                          <span v-html="t.pivot.description" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <q-timeline
                   class="q-pa-md"
                   color="secondary"
@@ -87,6 +108,7 @@
 
 <script>
 import UploadedContentComponent from "./UploadedContentComponent.vue";
+import { useI18n } from "vue-i18n";
 
 export default {
   name: "ShowStepsComponent",
@@ -115,13 +137,22 @@ export default {
   },
 
   setup() {
+    const { t } = useI18n();
+
     const getIcon = (id, current) => {
       if (!current || id > current) return "more_horiz";
       else if (id == current) return "account_circle";
       else if (id < current) return "done";
     };
 
-    return { getIcon };
+    const getTargetIcon = (target) => {
+      return target == t("missions.targets.social") ||
+        target == t("missions.targets.flip")
+        ? "fas fa-globe"
+        : `fab fa-${target.toLowerCase()}`;
+    };
+
+    return { getIcon, getTargetIcon };
   },
 };
 </script>

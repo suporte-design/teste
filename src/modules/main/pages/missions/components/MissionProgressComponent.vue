@@ -1,9 +1,16 @@
 <template>
   <div
-    class="q-ma-md default-shadow default-card-border bg-white q-pa-md default-rounded"
+    class=" default-shadow default-card-border bg-white q-pa-md default-rounded"
   >
     <div class="row">
-      <div class="col-12">
+      <q-badge
+        outline
+        rounded
+        :color="getBadgePaticipantColor(mission.status.status)"
+        class="text-uppercase text-weight-bolder  card-badge"
+        :label="mission.status.description"
+      />
+      <div class="col-12 q-mt-sm">
         <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
       </div>
       <div class="col-12">
@@ -74,15 +81,35 @@ export default {
         : ImgNotFound;
     };
 
+    const getBadgePaticipantColor = (status) => {
+      switch (status) {
+        case "approved":
+          return "green-7";
+        case "cancelled":
+          return "red-7";
+        case "blocked":
+          return "grey-7";
+        case "analyzing":
+          return "blue-7";
+        case "disapproved":
+          return "red-9";
+      }
+    };
+
     return {
       show_side,
       getImage,
+      getBadgePaticipantColor,
     };
   },
 };
 </script>
 
 <style scoped lang="scss">
+.card-badge {
+  padding: 10px;
+  margin: auto;
+}
 .card-title {
   font-size: 12pt;
 }

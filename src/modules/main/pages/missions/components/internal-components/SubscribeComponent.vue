@@ -30,6 +30,16 @@
                 :completedData="completedData"
                 :getPartnerAccount="getPartnerAccount"
               />
+              <div class="">
+                <div class="q-pa-md default-rounded text-justify">
+                  <span v-html="$t('missions.enroll_conditions')" />
+                </div>
+                <div class="row">
+                  <div class="col-md-6" style="margin: auto;">
+                    <q-input dense filled v-model="confirmValue" />
+                  </div>
+                </div>
+              </div>
             </div>
             <div v-if="step == 2">
               <div
@@ -67,7 +77,7 @@
                 color="dark"
                 type="submit"
                 :loading="in_request"
-                :disable="nullData.length > 0"
+                :disable="!ableButton()"
                 :label="$t('missions.to_progress')"
                 class="default-rounded text-weight-regular"
               />
@@ -106,8 +116,12 @@ export default {
     const step = ref(1),
       router = useRouter(),
       { t } = useI18n(),
+      { getSubsQuestions } = useGetters(["getSubsQuestions"]),
+      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
       data = ref([
-        "nome",
+        getPartnerAccount.value.pf_pj.toLowerCase() == "pj"
+          ? "pj_fantasia"
+          : "nome",
         "email_principal",
         "fone",
         "end_cep",
@@ -120,7 +134,8 @@ export default {
       questions = ref([]),
       nullData = ref([]),
       completedData = ref([]),
-      in_request = ref(false);
+      in_request = ref(false),
+      confirmValue = ref("");
 
     const {
         fetchSubscribe,
@@ -131,8 +146,6 @@ export default {
         "fetchSendAwnswers",
         "fetchMissionsServices",
       ]),
-      { getSubsQuestions } = useGetters(["getSubsQuestions"]),
-      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
       getPartnerData = () => {
         data.value.forEach((i) => {
           if (!getPartnerAccount.value[i]) nullData.value.push(i);
@@ -170,7 +183,12 @@ export default {
       clearData = () => {
         questions.value = [];
         step.value = 1;
+        confirmValue.value = "";
       };
+
+    const ableButton = () =>
+      nullData.value.length == 0 &&
+      confirmValue.value.toLowerCase() == t("missions.confirm");
 
     onMounted(() => getPartnerData());
 
@@ -179,11 +197,13 @@ export default {
       nullData,
       questions,
       in_request,
+      confirmValue,
       completedData,
       getSubsQuestions,
       getPartnerAccount,
       submit,
       clearData,
+      ableButton,
       submitAnswers,
     };
   },

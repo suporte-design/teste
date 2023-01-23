@@ -38,7 +38,7 @@
           {{ getEventPeriod(mission) }}
         </span>
       </div>
-      <div class="col-12 col-md-6 q-mt-md">
+      <div class="col-12 col-md-6 q-mt-md" v-if="mission.requirements.length">
         <span>
           <q-icon name="hourglass_empty" />
           {{
@@ -50,20 +50,27 @@
           }}
         </span>
       </div>
-    </div>
-    <div class="col-12 q-mt-md" v-if="mission.rewards.length">
-      <a
-        href="#"
-        class="text-primary text-weight-bolder"
-        @click.prevent="rewardModal = true"
-        style="text-decoration: none;"
-      >
-        <span
-          class="card-data"
-          :class="$route.name == 'missions' ? '' : 'link-public'"
-          ><q-icon name="redeem" /> {{ $t("missions.show_rewards") }}</span
-        ></a
-      >
+      <div class="col-12 col-md-6 q-mt-md" v-if="mission.level">
+        <span>
+          <q-icon name="insights" />
+          {{ $t(mission.level.level) }}
+        </span>
+      </div>
+
+      <div class="col-12 col-md-6 q-mt-md" v-if="mission.rewards.length">
+        <a
+          href="#"
+          class="text-primary text-weight-bolder"
+          @click.prevent="rewardModal = true"
+          style="text-decoration: none;"
+        >
+          <span
+            class="card-data"
+            :class="$route.name == 'missions' ? '' : 'link-public'"
+            ><q-icon name="redeem" /> {{ $t("missions.show_rewards") }}</span
+          ></a
+        >
+      </div>
     </div>
   </div>
 

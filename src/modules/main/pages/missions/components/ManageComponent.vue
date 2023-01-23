@@ -1,11 +1,13 @@
 <template>
-  <div class="row">
+  <div class="row" v-if="getCurrentStep().content.length">
     <q-space />
     <q-badge
       rounded
-      :color="getBadgePaticipantColor(data.status.status)"
+      :color="
+        getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
+      "
       class="text-uppercase card-badge"
-      :label="data.status.description"
+      :label="getCurrentStep().content[0].statuses.description"
     />
   </div>
   <div
@@ -44,13 +46,6 @@
         $t("missions.progress_actions.1.label")
       }}</q-tooltip>
     </q-btn>
-    <!--
-    <q-btn flat icon="cancel" color="red" @click="showModal('exit')">
-      <q-tooltip class="bg-black">{{
-        $t("missions.progress_actions.2.label")
-      }}</q-tooltip>
-    </q-btn>
-    -->
   </q-card-actions>
 
   <show-steps-component
@@ -117,16 +112,14 @@ export default {
 
     const getBadgePaticipantColor = (status) => {
       switch (status) {
-        case "approved":
+        case "Content_approved":
           return "green-7";
-        case "cancelled":
-          return "red-7";
-        case "blocked":
-          return "grey-7";
-        case "analyzing":
+        case "Content_received":
           return "blue-7";
-        case "disapproved":
+        case "Content_reproved":
           return "red-9";
+        case "Content_to_be_improved":
+          return "orange";
       }
     };
 

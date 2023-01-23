@@ -142,6 +142,9 @@ export default {
     "Para prosseguir com a inscrição, confirme seus dados abaixo. Em caso de pendências, atualize-os e tente novamente.",
   enroll_questions:
     "Para prosseguir com a inscrição, responda as perguntas abaixo. Essas informações serão usadas para avaliar se você está apto a participar dessa missão.",
+  enroll_conditions:
+    "Após verificar se os dados estão corretos, digite <b>CONFIRMAR</b> no campo a baixo",
+  confirm: "confirmar",
 
   my_data: "Meus dados",
   data_pending: "Dados pendentes",
@@ -161,6 +164,7 @@ export default {
 
   data: {
     nome: " <b>Nome:</b> {value}",
+    pj_fantasia: " <b>Nome fantasia:</b> {value}",
     email_principal: " <b>E-mail:</b> {value}",
     fone: " <b>Celular:</b> {value}",
     end_cep: " <b>CEP:</b> {value}",
