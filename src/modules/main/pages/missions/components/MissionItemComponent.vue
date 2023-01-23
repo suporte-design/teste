@@ -86,19 +86,13 @@
               >{{ $t("missions.show_more") }}</a
             >
           </span>
-          <div v-else v-html="$t('missions.not_description')" />
-        </div>
-
-        <!--
-        <div class="q-gutter-md q-mt-md">
-          <q-icon
-            :key="i"
-            size="30px"
-            :name="network.icon"
-            v-for="(network, i) in filterNetworks(networks)"
+          <div
+            v-else
+            class="card-data"
+            v-html="$t('missions.not_description')"
           />
         </div>
-      --></div>
+      </div>
     </div>
   </div>
   <finished-details-component

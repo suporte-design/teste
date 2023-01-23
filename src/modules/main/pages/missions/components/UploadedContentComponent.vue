@@ -11,7 +11,7 @@
       }}
     </template>
 
-    <div class="bg-grey-3 q-pa-md" style="border-radius: 10px">
+    <div class="bg-grey-3 q-pa-md border">
       <div class="row">
         <div
           class="col-12 col-md-6"
@@ -24,8 +24,8 @@
 
         <div class="col-12" v-if="content.content_feedbacks">
           <div
-            class="bg-white q-ma-sm q-pa-md"
-            style="border-radius: 10px"
+            class="bg-white q-ma-sm q-pa-md border"
+            :class="getFeedbackColor(index)"
             v-if="content.content_feedbacks.observation.length"
           >
             <q-icon name="flag" style="font-size: 16pt" />
@@ -80,9 +80,16 @@ export default {
           default:
             return "";
         }
-      };
+      },
+      getFeedbackColor = (i) => (i == 0 ? "text-orange" : "text-red");
 
-    return { getTimlineIcon, getTimlineColor };
+    return { getTimlineIcon, getTimlineColor, getFeedbackColor };
   },
 };
 </script>
+
+<style scoped>
+.border {
+  border-radius: 10px;
+}
+</style>
