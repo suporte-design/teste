@@ -20,7 +20,7 @@
             :img-src="
               $q.platform.is.mobile
                 ? '/missions-icons/banner-mobile.jpg'
-                : '/missions-icons/banner.jpg'
+                : 'https://flipnet-assets.s3.sa-east-1.amazonaws.com/missions/public/SALESALESALE+(1).jpg'
             "
           />
         </q-carousel>
