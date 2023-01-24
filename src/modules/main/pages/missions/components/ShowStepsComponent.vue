@@ -56,11 +56,11 @@
                   style="border-radius: 5px"
                 >
                   <div
-                    class="q-ma-sm  bg-white q-pa-md default-rounded full-height"
+                    class="q-ma-sm bg-white q-pa-md default-rounded full-height"
                   >
                     <span v-html="d.todo" />
                   </div>
-                  <div class="row q-mb-md " style="margin-top: -20px;">
+                  <div class="row q-mb-md" style="margin-top: -20px;">
                     <div
                       class="col-md-4 q-mt-md"
                       v-for="(t, i) in d.targets"
@@ -150,9 +150,10 @@ export default {
     };
 
     const getTargetIcon = (target) => {
-      return target == t("missions.targets.social") ||
-        target == t("missions.targets.flip")
+      return target == t("missions.targets.flip")
         ? "fas fa-globe"
+        : target == t("missions.targets.social")
+        ? `fab fa-google-${target.toLowerCase()}`
         : `fab fa-${target.toLowerCase()}`;
     };
 

@@ -106,7 +106,7 @@ export default {
 
   targets: {
     flip: "Flip.net",
-    social: "Rede social",
+    social: "Drive",
   },
 
   validations: {

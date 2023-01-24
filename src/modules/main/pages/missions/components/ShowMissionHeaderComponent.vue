@@ -95,6 +95,8 @@ export default {
       .map((i) => ({
         icon:
           i.target_name == t("missions.targets.social")
+            ? `fab fa-google-${i.target_name.toLowerCase()}`
+            : i.target_name == t("missions.targets.social")
             ? "fas fa-globe"
             : `fab fa-${i.target_name.toLowerCase()}`,
       }));
