@@ -28,10 +28,12 @@
             class="bg-grey-4 q-pa-md text-justify q-mb-lg"
           >
             <div
-              class="text-uppercase text-weight-bolder q-mb-sm"
+              class="text-uppercase text-weight-bolder q-pl-md q-mb-sm"
               v-html="$t('missions.step', { value: step.sequence })"
             />
-            <span v-html="step.todo" />
+            <div class="q-ma-sm bg-white q-pa-md default-rounded full-height">
+              <span v-html="step.todo" />
+            </div>
 
             <div class="row q-mb-md " style="margin-top: -20px;">
               <div
@@ -357,15 +359,18 @@ export default {
           label: i.target,
           icon:
             i.target == t("missions.targets.social")
+              ? `fab fa-google-${i.target.toLowerCase()}`
+              : i.target == t("missions.targets.social")
               ? "fas fa-globe"
               : `fab fa-${i.target.toLowerCase()}`,
         }));
     });
 
     const getTargetIcon = (target) => {
-      return target == t("missions.targets.social") ||
-        target == t("missions.targets.flip")
+      return target == t("missions.targets.flip")
         ? "fas fa-globe"
+        : target == t("missions.targets.social")
+        ? `fab fa-google-${target.toLowerCase()}`
         : `fab fa-${target.toLowerCase()}`;
     };
 

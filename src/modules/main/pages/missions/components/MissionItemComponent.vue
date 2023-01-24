@@ -109,7 +109,6 @@ import ManageComponent from "./ManageComponent.vue";
 import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
-// import { useI18n } from "vue-i18n";
 
 const useAssents = createNamespacedHelpers("assents"),
   useMissions = createNamespacedHelpers("missions");
@@ -136,9 +135,7 @@ export default {
 
   setup(props) {
     const router = useRouter(),
-      //   networks = ref([]),
       $q = useQuasar(),
-      //  { t } = useI18n(),
       finishedModal = ref(false);
 
     const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
@@ -172,48 +169,13 @@ export default {
         finishedModal.value = true;
       };
 
-    /*
-
-    const filterNetworks = (networks) =>
-      networks.filter(
-        (network, index, self) =>
-          index ===
-          self.findIndex(
-            (t) =>
-              t.icon === network.icon &&
-              t.icon === network.icon &&
-              t.icon === network.icon
-          )
-      );
-
-   
-
-     const generateNetworks = (includes) =>
-        includes
-          .filter((i) => i.target_name !== t("missions.targets.flip"))
-          .map((i) => ({
-            icon:
-              i.target_name == t("missions.targets.social")
-                ? "fas fa-globe"
-                : `fab fa-${i.target_name.toLowerCase()}`,
-          }));
-
-    networks.value = generateNetworks(
-      props.tab == "notEnrolled"
-        ? props.mission.mission_include
-        : props.mission.mission.mission_include
-    );
-    */
-
     return {
-      // networks,
       finishedModal,
       getFinishedDetails,
       redirect,
       getImage,
       getDetails,
       getBriefing,
-      // filterNetworks,
     };
   },
 };
