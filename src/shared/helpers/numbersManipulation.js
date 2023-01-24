@@ -24,6 +24,27 @@ export function toMoneyLabel(value) {
   return `${t("global.moneyTypeLabel")} ${toMoney(value)}`;
 }
 
+export function duplicateCount(string) {
+  const stringArray = string.replaceAll(" ","")
+
+  let numbers = ["0000000000","1111111111","2222222222",
+  "3333333333",
+  "4444444444",
+  "5555555555",
+  "6666666666",
+  "7777777777",
+  "8888888888",
+  "9999999999"]
+  for(let i = 0;i< numbers.length; i++){
+    if(numbers[i] == stringArray){
+      return false
+    }
+  }
+
+return true 
+
+}
+
 /**
  * to money value with local format
  *
@@ -31,5 +52,14 @@ export function toMoneyLabel(value) {
  * @returns {string}
  */
 export function checkPrePaidCardNumber(value) {
-  return value.substring(0, 7) == "5290 53" || t("validations.numbers_manipulations.invalid_number_card");
+  let cardNumberLength = false;
+  console.log(duplicateCount(value.substring(7, 19)));
+  if (value.length == 19 && duplicateCount(value.substring(7, 19))) {
+    cardNumberLength = true;
+    return (
+      (value.substring(0, 7) == "5290 53" && cardNumberLength) ||
+      t("validations.numbers_manipulations.invalid_number_card")
+    );
+  }
+  return t("validations.numbers_manipulations.invalid_number_card");
 }
