@@ -16,7 +16,7 @@ export default [
     },
   },
   {
-    path: "/missions/public",
+    path: "/missions/public/:slug",
     name: "public.missions",
     component: () => import("./pages/missions/PublicMissionPage"),
     meta: {
@@ -24,7 +24,7 @@ export default [
     },
   },
   {
-    path: "/missions/public/:slug",
+    path: "/missions/public/mission/:slug",
     name: "public.missions-show",
     component: () => import("./pages/missions/PublicShowMissionPage"),
     meta: {
