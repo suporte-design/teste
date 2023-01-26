@@ -81,6 +81,7 @@ export default {
 
   required: "O campo {value} é obrigatório",
 
+  content_info: "Visualizar informações do conteúdo",
   title_content: "<b>Título:</b> {value}",
   description_content: "<b>Descrição:</b> {value}",
 

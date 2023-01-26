@@ -25,7 +25,7 @@ export default {
   <q-expansion-item
     v-model="expanded"
     icon="info"
-    label="Visualizar informações do conteúdo"
+    :label="$t('missions.content_info')"
     class="q-ma-sm bg-grey-4"
     style="border-radius: 10px"
   >
