@@ -54,6 +54,7 @@ import PublicContentsComponent from "./components/PublicContentsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../../components/FooterComponent.vue";
 import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
 
@@ -67,6 +68,9 @@ export default {
   },
 
   setup() {
+    const route = useRoute(),
+      slug = route.params.slug;
+
     const { getPublicMissions, getPublicFinished } = useGetters([
         "getPublicMissions",
         "getPublicFinished",
@@ -78,13 +82,16 @@ export default {
       tab = ref("notEnrolled");
 
     const filter = (value, tab) => {
-      if (tab === "notEnrolled") fetchPublicMissions({ page: value });
-      else fetchPublicFinished({ page: value });
+      const routeParams =
+        slug == "all" ? { page: value } : { slug, page: value };
+
+      if (tab === "notEnrolled") fetchPublicMissions(routeParams);
+      else fetchPublicFinished(routeParams);
     };
 
     onMounted(() => {
-      fetchPublicMissions();
-      fetchPublicFinished();
+      fetchPublicMissions(slug == "all" ? {} : { slug });
+      fetchPublicFinished(slug == "all" ? {} : { slug });
     });
 
     return {

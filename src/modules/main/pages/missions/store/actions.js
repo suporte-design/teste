@@ -182,7 +182,7 @@ export const fetchFinishedDetails = ({ dispatch }, payload) => {
 export const fetchPublicMissions = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.missions
-      .publicMissions(payload)
+      .publicMissions(payload, {})
       .then((res) => {
         dispatch("setPublicMissions", res);
         resolve();

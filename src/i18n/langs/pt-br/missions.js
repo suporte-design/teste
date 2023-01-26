@@ -81,6 +81,9 @@ export default {
 
   required: "O campo {value} é obrigatório",
 
+  title_content: "<b>Título:</b> {value}",
+  description_content: "<b>Descrição:</b> {value}",
+
   upload_mimes: {
     image: ".jpg, .jpeg, .png, .gif, .svg, .webp",
     video: ".mp4, .webm, .ogg",

@@ -12,6 +12,7 @@
     </template>
 
     <div class="bg-grey-3 q-pa-md border">
+      <more-info-component :content_infos="content" />
       <div class="row">
         <div
           class="col-12 col-md-6"
@@ -40,6 +41,7 @@
 <script>
 import CurrentItensComponent from "./item-components/CurrentItensComponent.vue";
 import OldestItensComponent from "./item-components/OldestItensComponent.vue";
+import MoreInfoComponent from "./internal-components/MoreInfoComponent.vue";
 
 export default {
   name: "UploadedContentComponent",
@@ -47,6 +49,7 @@ export default {
   components: {
     CurrentItensComponent,
     OldestItensComponent,
+    MoreInfoComponent,
   },
 
   props: {
