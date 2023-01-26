@@ -344,12 +344,11 @@ export default {
         (i) => i.target == t("missions.targets.flip")
       );
 
-      option_labels.value =
-        upload_type.value && props.step.targets.length >= 1
-          ? 1
-          : !upload_type.value && props.step.targets.length >= 1
-          ? 2
-          : 3;
+      option_labels.value = upload_type.value && props.step.targets.length > 1
+        ? 1
+        : !upload_type.value && props.step.targets.length >= 1
+        ? 2
+        : 3;
 
       content_posted.value = props.step.targets
         .filter((i) => i.target !== t("missions.targets.flip"))
