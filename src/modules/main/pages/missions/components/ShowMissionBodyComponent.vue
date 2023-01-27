@@ -65,10 +65,18 @@
             $t(
               mission.participants.length
                 ? 'missions.cant_enroll'
+                : mission.limit == mission.total_participants
+                ? 'limite de inscritos alcançado'
                 : 'missions.enroll'
             )
           "
-          :disable="mission.participants.length ? true : false"
+          :disable="
+            mission.participants.length
+              ? true
+              : mission.limit == mission.total_participants
+              ? true
+              : false
+          "
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
@@ -86,49 +94,49 @@
             <q-icon name="monetization_on" class="label-color" />
             <span
               class="label-color"
-              v-if="mission.rewards.length && mission.credits_if_complete"
               v-html="
-                $t('missions.credit_if_complete_with_reward', {
-                  value: mission.credits_if_complete,
-                })
+                getLabel(mission.rewards.length, mission.credits_if_complete)
               "
-            />
-            <span
-              class="label-color"
-              v-else-if="!mission.rewards.length && mission.credits_if_complete"
-              v-html="
-                $t('missions.credit_if_complete_show', {
-                  value: mission.credits_if_complete,
-                })
-              "
-            />
-            <span
-              v-else
-              class="label-color"
-              v-html="$t('missions.credit_if_complete_only_reward')"
             />
           </span>
         </div>
       </template>
-      <div
-        :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
-        v-if="mission.start_at"
-      >
-        <div
-          class="text-h6 text-uppercase"
-          v-html="$t('missions.period_label')"
-        />
-        <div class="q-mt-sm">
-          <q-icon name="event" style="font-size: 14pt;" />
-          <span
-            v-html="
-              $t('missions.requirement', {
-                value: getEventPeriod(),
-              })
-            "
-          />
+
+      <div class="q-mt-md">
+        <div class="text-h6 text-uppercase" v-html="$t('Participantes')" />
+        <div v-if="mission.limit">
+          <div class="q-mt-sm">
+            <q-icon name="groups" class="icon" />
+            <span
+              v-html="
+                $t('missions.control_participants', {
+                  value1: mission.total_participants,
+                  value2: mission.limit,
+                })
+              "
+            />
+          </div>
+        </div>
+        <div v-else>
+          <div class="q-mt-sm">
+            <span>
+              <q-icon name="groups" class="icon" />
+              <span v-html="$t('Nâo há limite de participantes')" />
+            </span>
+          </div>
         </div>
       </div>
+
+      <template v-for="(p, i) in periods" :key="i">
+        <div :class="'q-mt-lg'" v-if="p.verify">
+          <div class="text-h6 text-uppercase" v-html="$t(p.label)" />
+          <div class="q-mt-sm">
+            <q-icon name="event" style="font-size: 14pt;" />
+            <span v-html="p.value" class="q-ml-sm" />
+          </div>
+        </div>
+      </template>
+
       <div class="q-mt-lg">
         <div
           class="text-h6 text-uppercase"
@@ -185,10 +193,13 @@
 </template>
 
 <script>
+import {
+  getLabel,
+  getEventPeriod,
+  getEventPeriodSubs,
+} from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
-import { useI18n } from "vue-i18n";
 import { Platform } from "quasar";
-import moment from "moment";
 import { ref } from "vue";
 
 export default {
@@ -208,27 +219,31 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
-    const { t } = useI18n(),
-      getRequirement = (helper, value) => helper.replace("{value}", value),
+    const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
         Platform.is.mobile || document.body.getBoundingClientRect().width < 800
       ),
       wantEnrollFn = () => emit("wantEnroll");
 
-    const getEventPeriod = () =>
-      props.mission.time_in_days
-        ? t("missions.time_in_days", {
-            value: props.mission.time_in_days,
-          })
-        : t("missions.period", {
-            d1: moment(props.mission.start_at).format("DD/MM/YYYY"),
-            d2: moment(props.mission.end_at).format("DD/MM/YYYY"),
-          });
+    const periods = ref([
+      {
+        verify: props.mission.subscribe_start_at,
+        label: "missions.period_subs_label",
+        value: getEventPeriodSubs(props.mission),
+      },
+      {
+        verify: props.mission.start_at,
+        label: "missions.period_label",
+        value: getEventPeriod(props.mission),
+      },
+    ]);
 
     return {
+      periods,
       wrappedLayout,
       enrollFn,
+      getLabel,
       wantEnrollFn,
       getRequirement,
       getEventPeriod,

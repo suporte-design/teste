@@ -1,6 +1,10 @@
 <template>
   <div class="content-missions" style="background-color:#F1F1F1;">
-    <public-header-component :tab="tab" @tabChange="tab = $event" />
+    <public-header-component
+      :tab="tab"
+      @tabChange="tab = $event"
+      :logo="getPartnerParentLogo"
+    />
 
     <div
       style="background-color:#F1F1F1;"
@@ -53,10 +57,11 @@ import PublicHeaderComponent from "./components/internal-components/PublicHeader
 import PublicContentsComponent from "./components/PublicContentsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../../components/FooterComponent.vue";
+import { useRoute, useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
-import { useRoute } from "vue-router";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
+const partner = createNamespacedHelpers("partner");
 
 export default {
   name: "PublicMissionPage",
@@ -69,7 +74,9 @@ export default {
 
   setup() {
     const route = useRoute(),
-      slug = route.params.slug;
+      router = useRouter(),
+      slug = ref(route.params.slugCompany),
+      tab = ref("notEnrolled");
 
     const { getPublicMissions, getPublicFinished } = useGetters([
         "getPublicMissions",
@@ -79,19 +86,32 @@ export default {
         "fetchPublicMissions",
         "fetchPublicFinished",
       ]),
-      tab = ref("notEnrolled");
+      { fetchPartnerBySlugAction } = partner.useActions([
+        "fetchPartnerBySlugAction",
+      ]),
+      { getPartnerSlug, getPartnerParentLogo } = partner.useGetters([
+        "getPartnerSlug",
+        "getPartnerParentLogo",
+      ]);
 
     const filter = (value, tab) => {
       const routeParams =
-        slug == "all" ? { page: value } : { slug, page: value };
+        slug.value == "all"
+          ? { page: value }
+          : { slug: slug.value, page: value };
 
       if (tab === "notEnrolled") fetchPublicMissions(routeParams);
       else fetchPublicFinished(routeParams);
     };
 
-    onMounted(() => {
-      fetchPublicMissions(slug == "all" ? {} : { slug });
-      fetchPublicFinished(slug == "all" ? {} : { slug });
+    onMounted(async () => {
+      if (slug.value != "all")
+        await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
+          router.push({ name: "404" })
+        );
+
+      fetchPublicMissions(slug.value == "all" ? {} : { slug: slug.value });
+      fetchPublicFinished(slug.value == "all" ? {} : { slug: slug.value });
     });
 
     return {
@@ -99,6 +119,8 @@ export default {
       slide: ref(1),
       getPublicMissions,
       getPublicFinished,
+      getPartnerSlug,
+      getPartnerParentLogo,
       filter,
     };
   },
