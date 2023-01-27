@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-sm bg-white default-rounded">
+  <div class="q-pa-sm bg-white default-rounded ">
     <div
       class="row"
       :class="{
@@ -39,6 +39,7 @@ import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue"
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
+import { LocalStorage } from "quasar";
 
 const { useGetters, useActions } = createNamespacedHelpers("missions");
 
@@ -57,9 +58,14 @@ export default {
       { getShowMission } = useGetters(["getShowMission"]),
       { fetchShowMission } = useActions(["fetchShowMission"]);
 
-    onMounted(() => {
+    onMounted(async () => {
       if (!Object.keys(getShowMission.value).length)
-        fetchShowMission({ slug: route.params.slug });
+        await fetchShowMission({ slug: route.params.slug });
+      if (LocalStorage.getItem("wanna_enroll")) {
+        if (getShowMission.value.participants.length == 0)
+          showModal.value = true;
+        LocalStorage.remove("wanna_enroll");
+      }
     });
 
     return {

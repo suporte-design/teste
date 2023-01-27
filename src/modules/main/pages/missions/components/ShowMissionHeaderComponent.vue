@@ -12,9 +12,9 @@
           <q-badge
             rounded
             :key="i"
-            color="yellow-9"
+            color="info"
             :label="hashtag"
-            class="q-pa-sm"
+            class="q-pa-sm text-weight-bold"
             v-for="(hashtag, i) in JSON.parse(mission.hashtags)"
           />
         </div>
@@ -95,6 +95,8 @@ export default {
       .map((i) => ({
         icon:
           i.target_name == t("missions.targets.social")
+            ? `fab fa-google-${i.target_name.toLowerCase()}`
+            : i.target_name == t("missions.targets.social")
             ? "fas fa-globe"
             : `fab fa-${i.target_name.toLowerCase()}`,
       }));

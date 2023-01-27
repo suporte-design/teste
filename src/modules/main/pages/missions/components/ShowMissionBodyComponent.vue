@@ -49,11 +49,12 @@
           unelevated
           color="dark"
           @click="wantEnrollFn()"
-          :label="$t('missions.enroll')"
+          :label="$t('missions.wanna_enroll')"
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
-          class="default-rounded text-weight-regular full-width"
+          class="default-rounded text-weight-bolder full-width q-pa-md"
+          style="font-size: 14pt;"
         />
         <q-btn
           v-else
@@ -71,7 +72,8 @@
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
-          class="default-rounded text-weight-regular full-width"
+          class="default-rounded text-weight-bolder full-width q-pa-md"
+          style="font-size: 14pt;"
         />
 
         <div
@@ -81,8 +83,9 @@
           }"
         >
           <span style="font-size: 12pt;">
-            <q-icon name="monetization_on" />
+            <q-icon name="monetization_on" class="label-color" />
             <span
+              class="label-color"
               v-if="mission.rewards.length && mission.credits_if_complete"
               v-html="
                 $t('missions.credit_if_complete_with_reward', {
@@ -91,6 +94,7 @@
               "
             />
             <span
+              class="label-color"
               v-else-if="!mission.rewards.length && mission.credits_if_complete"
               v-html="
                 $t('missions.credit_if_complete_show', {
@@ -100,6 +104,7 @@
             />
             <span
               v-else
+              class="label-color"
               v-html="$t('missions.credit_if_complete_only_reward')"
             />
           </span>
@@ -236,5 +241,8 @@ export default {
 .icon {
   font-size: 14pt;
   margin-right: 5px;
+}
+.label-color {
+  color: #ff56a1;
 }
 </style>

@@ -17,7 +17,7 @@
           />
           <div>
             <q-img
-              style="width: 90px;"
+              style="width: 90px; margin-right: 20px;"
               v-if="Object.keys(getShowPublicMission).length"
               :src="getShowPublicMission.partner.logo_foto_link"
             />
@@ -39,6 +39,7 @@
         />
       </div>
     </div>
+    <footer-component />
   </div>
   <public-alert-component
     v-if="Object.keys(getShowPublicMission).length"
@@ -54,6 +55,7 @@ import PublicHeaderComponent from "./components/internal-components/PublicHeader
 import PublicAlertComponent from "./components/item-components/PublicAlertComponent.vue";
 import ShowMissionHeaderComponent from "./components/ShowMissionHeaderComponent.vue";
 import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue";
+import FooterComponent from "../../components/FooterComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
@@ -68,6 +70,7 @@ export default {
     ShowMissionHeaderComponent,
     ShowMissionBodyComponent,
     PublicAlertComponent,
+    FooterComponent,
   },
 
   setup() {

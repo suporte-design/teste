@@ -7,7 +7,7 @@
       <q-space />
       <q-img
         class="q-mb-sm"
-        style="width: 90px;"
+        style="width: 80px;"
         v-if="$q.platform.is.mobile"
         :src="mission.partner.logo_foto_link"
       />
@@ -22,14 +22,14 @@
             color="dark"
             icon="visibility"
             :disabled="tab == 'finished'"
-            :label="$t('missions.show_more')"
+            :label="$t('missions.show_more_mission')"
             @click.prevent="redirect(mission.slug)"
             :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
             class="default-rounded text-white full-width q-mt-sm"
           />
         </q-card-action>
       </div>
-      <div class="col-12 col-md-4">
+      <div class="col-12 col-md-4 ">
         <div class="col-12 col-md-4">
           <basic-info-component :mission="mission" />
           <manage-component :data="mission" />
@@ -44,41 +44,31 @@
             <div
               :class="$q.platform.is.mobile ? 'q-mt-md' : ''"
               class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-              v-html="$t('missions.briefing')"
+              v-html="$t('missions.description')"
             />
           </div>
           <q-space />
           <div>
             <q-img
-              class="q-mt-sm"
-              style="width: 90px;"
+              class="q-mt-md"
+              style="width: 70px;"
               v-if="$q.platform.is.desktop"
               :src="mission.partner.logo_foto_link"
             />
           </div>
         </div>
         <div
-          class="text-justify"
+          class="text-justify card-data"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
-          <span v-if="mission.briefing">
-            <span
-              :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
-            >
-              <span
-                v-html="
-                  getBriefing(
-                    tab == 'notEnrolled'
-                      ? mission.briefing
-                      : mission.mission.briefing
-                  )
-                "
-              />
+          <span v-if="mission.short_description">
+            <span class="card-data">
+              <span v-html="getBriefing(mission.short_description)" />
               <a
                 href="#"
                 target="_blank"
-                class="text-primary text-weight-bolder"
-                style="text-decoration: none"
+                class="text-weight-bolder"
+                style="text-decoration: none; color: #44CFCB;"
                 @click.prevent="
                   redirect(
                     tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -88,7 +78,11 @@
               </a></span
             >
           </span>
-          <div v-else v-html="$t('missions.not_briefing')" />
+          <div
+            v-else
+            class="card-data"
+            v-html="$t('missions.not_description')"
+          />
         </div>
       </div>
     </div>
@@ -135,7 +129,7 @@ export default {
 
     const getImage = () => (asset ? asset.url : ImgNotFound),
       getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 250 : 420) + "...";
+        briefing.substring(0, $q.screen.width < 1600 ? 350 : 480) + "...";
 
     const redirect = (slug) =>
       fetchShowPublic({ slug }).then(() =>
@@ -156,32 +150,44 @@ export default {
 .card-title {
   font-size: 14pt;
 }
-.font-size-1 {
-  font-size: 11pt;
-}
-.font-size-2 {
-  font-size: 10pt;
-}
+
 .separator {
   border-left: 1px solid #ccc;
   padding-left: 20px;
 }
 
+.card-data {
+  font-size: 12pt;
+}
+
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 12pt;
+    font-size: 13pt;
+  }
+  .card-targets {
+    width: 25px;
+    height: 25px;
+  }
+  .card-data {
+    font-size: 10pt;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
+    font-size: 12pt;
+  }
+  .card-data {
     font-size: 10pt;
   }
 }
 
 .mobile {
   .card-title {
-    font-size: 14pt;
+    font-size: 15pt;
+  }
+  .card-data {
+    font-size: 10pt;
   }
 }
 </style>

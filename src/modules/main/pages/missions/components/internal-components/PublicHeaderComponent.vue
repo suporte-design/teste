@@ -8,7 +8,7 @@
       }"
     >
       <div :class="$q.platform.is.desktop ? 'q-ml-lg' : ''">
-        <q-img src="/flip/flip-icon.png" width="60px" />
+        <q-img src="/flip/flip-icon.png" width="85px" />
       </div>
 
       <template v-if="$q.platform.is.mobile">
@@ -17,7 +17,7 @@
             unelevated
             color="dark"
             icon="language"
-            class="default-rounded q-ml-xl q-mt-sm"
+            class="default-rounded q-ml-xl q-mt-lg"
             :label="$t('missions.return_site')"
           />
         </div>
@@ -42,24 +42,26 @@
       </template>
 
       <template v-else>
-        <q-tabs
-          dense
-          no-caps
-          align="left"
-          v-model="tab"
-          narrow-indicator
-          v-if="$route.name == 'public.missions'"
-          @update:model-value="onTabChange"
-        >
-          <q-tab
-            :name="tab"
-            :ripple="false"
-            :label="$t('missions.' + tab)"
-            v-for="(tab, i) in ['notEnrolled', 'finished']"
-            :key="i"
-          />
-        </q-tabs>
-        <div class="q-mt-sm">
+        <div class="q-mt-lg">
+          <q-tabs
+            dense
+            no-caps
+            align="left"
+            v-model="tab"
+            narrow-indicator
+            v-if="$route.name == 'public.missions'"
+            @update:model-value="onTabChange"
+          >
+            <q-tab
+              :name="tab"
+              :ripple="false"
+              :label="$t('missions.' + tab)"
+              v-for="(tab, i) in ['notEnrolled', 'finished']"
+              :key="i"
+            />
+          </q-tabs>
+        </div>
+        <div class="q-mt-lg">
           <q-btn
             unelevated
             color="dark"

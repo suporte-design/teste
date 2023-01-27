@@ -1,8 +1,11 @@
 <template>
-  <div class="content-missions bg-grey-4">
+  <div class="content-missions" style="background-color:#F1F1F1;">
     <public-header-component :tab="tab" @tabChange="tab = $event" />
 
-    <div class="bg-grey-4" :class="$q.platform.is.mobile ? '' : 'page-body'">
+    <div
+      style="background-color:#F1F1F1;"
+      :class="$q.platform.is.mobile ? '' : 'page-body'"
+    >
       <div class="q-pr-lg q-pl-lg q-mt-lg">
         <q-carousel
           v-model="slide"
@@ -17,7 +20,7 @@
             :img-src="
               $q.platform.is.mobile
                 ? '/missions-icons/banner-mobile.jpg'
-                : '/missions-icons/banner.jpg'
+                : 'https://flipnet-assets.s3.sa-east-1.amazonaws.com/missions/public/SALESALESALE+(1).jpg'
             "
           />
         </q-carousel>
@@ -41,6 +44,7 @@
         </q-tab-panel>
       </q-tab-panels>
     </div>
+    <footer-component />
   </div>
 </template>
 
@@ -48,16 +52,25 @@
 import PublicHeaderComponent from "./components/internal-components/PublicHeaderComponent.vue";
 import PublicContentsComponent from "./components/PublicContentsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import FooterComponent from "../../components/FooterComponent.vue";
 import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
 
 export default {
   name: "PublicMissionPage",
 
-  components: { PublicHeaderComponent, PublicContentsComponent },
+  components: {
+    PublicHeaderComponent,
+    PublicContentsComponent,
+    FooterComponent,
+  },
 
   setup() {
+    const route = useRoute(),
+      slug = route.params.slug;
+
     const { getPublicMissions, getPublicFinished } = useGetters([
         "getPublicMissions",
         "getPublicFinished",
@@ -69,13 +82,16 @@ export default {
       tab = ref("notEnrolled");
 
     const filter = (value, tab) => {
-      if (tab === "notEnrolled") fetchPublicMissions({ page: value });
-      else fetchPublicFinished({ page: value });
+      const routeParams =
+        slug == "all" ? { page: value } : { slug, page: value };
+
+      if (tab === "notEnrolled") fetchPublicMissions(routeParams);
+      else fetchPublicFinished(routeParams);
     };
 
     onMounted(() => {
-      fetchPublicMissions();
-      fetchPublicFinished();
+      fetchPublicMissions(slug == "all" ? {} : { slug });
+      fetchPublicFinished(slug == "all" ? {} : { slug });
     });
 
     return {
