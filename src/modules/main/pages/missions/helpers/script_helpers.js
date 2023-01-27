@@ -3,6 +3,8 @@ import moment from "moment";
 
 const t = i18n.global.t;
 
+const formatDate = (date) => moment(date).format("DD/MM/YY");
+
 /**
  * generate formData from payload dinamically
  * @param {*} payload
@@ -40,12 +42,27 @@ export const getEventPeriod = (mission) =>
   mission.time_in_days
     ? t("missions.time_in_days", { value: mission.time_in_days })
     : t("missions.period", {
-        d1: moment(mission.start_at).format("DD/MM/YY"),
-        d2: moment(mission.end_at).format("DD/MM/YY"),
+        d1: formatDate(mission.start_at),
+        d2: formatDate(mission.end_at),
       });
+
+/**
+ * @param {*} mission
+ */
+export const getEventPeriodSubs = (mission) =>
+  t("missions.period", {
+    d1: formatDate(mission.subscribe_start_at),
+    d2: formatDate(mission.subscribe_end_at),
+  });
 
 /**
  * @param {*} title
  */
 export const formatTitle = (title) =>
   title.length > 30 ? `${title.substring(0, 30)}...` : title;
+
+/**
+ * @param {*} desc
+ */
+export const getDescription = (desc, q) =>
+  desc.substring(0, q.screen.width < 1600 ? 380 : 480) + "...";

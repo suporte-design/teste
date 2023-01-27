@@ -65,10 +65,18 @@
             $t(
               mission.participants.length
                 ? 'missions.cant_enroll'
+                : mission.limit == mission.total_participants
+                ? 'limite de inscritos alcançado'
                 : 'missions.enroll'
             )
           "
-          :disable="mission.participants.length ? true : false"
+          :disable="
+            mission.participants.length
+              ? true
+              : mission.limit == mission.total_participants
+              ? true
+              : false
+          "
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
@@ -93,44 +101,41 @@
           </span>
         </div>
       </template>
-      <div
-        :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
-        v-if="mission.subscribe_start_at"
-      >
-        <div
-          class="text-h6 text-uppercase"
-          v-html="$t('missions.period_subs_label')"
-        />
-        <div class="q-mt-sm">
-          <q-icon name="event" style="font-size: 14pt;" />
-          <span
-            v-html="
-              $t('missions.requirement', {
-                value: getEventPeriod(mission),
-              })
-            "
-          />
+
+      <div class="q-mt-md">
+        <div class="text-h6 text-uppercase" v-html="$t('Participantes')" />
+        <div v-if="mission.limit">
+          <div class="q-mt-sm">
+            <q-icon name="groups" class="icon" />
+            <span
+              v-html="
+                $t('missions.control_participants', {
+                  value1: mission.total_participants,
+                  value2: mission.limit,
+                })
+              "
+            />
+          </div>
+        </div>
+        <div v-else>
+          <div class="q-mt-sm">
+            <span>
+              <q-icon name="groups" class="icon" />
+              <span v-html="$t('Nâo há limite de participantes')" />
+            </span>
+          </div>
         </div>
       </div>
-      <div
-        :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
-        v-if="mission.start_at"
-      >
-        <div
-          class="text-h6 text-uppercase"
-          v-html="$t('missions.period_label')"
-        />
-        <div class="q-mt-sm">
-          <q-icon name="event" style="font-size: 14pt;" />
-          <span
-            v-html="
-              $t('missions.requirement', {
-                value: getEventPeriod(mission),
-              })
-            "
-          />
+
+      <template v-for="(p, i) in periods" :key="i">
+        <div :class="'q-mt-lg'" v-if="p.verify">
+          <div class="text-h6 text-uppercase" v-html="$t(p.label)" />
+          <div class="q-mt-sm">
+            <q-icon name="event" style="font-size: 14pt;" />
+            <span v-html="p.value" class="q-ml-sm" />
+          </div>
         </div>
-      </div>
+      </template>
 
       <div class="q-mt-lg">
         <div
@@ -188,8 +193,12 @@
 </template>
 
 <script>
+import {
+  getLabel,
+  getEventPeriod,
+  getEventPeriodSubs,
+} from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
-import { getEventPeriod, getLabel } from "../helpers/script_helpers";
 import { Platform } from "quasar";
 import { ref } from "vue";
 
@@ -217,7 +226,21 @@ export default {
       ),
       wantEnrollFn = () => emit("wantEnroll");
 
+    const periods = ref([
+      {
+        verify: props.mission.subscribe_start_at,
+        label: "missions.period_subs_label",
+        value: getEventPeriodSubs(props.mission),
+      },
+      {
+        verify: props.mission.start_at,
+        label: "missions.period_label",
+        value: getEventPeriod(props.mission),
+      },
+    ]);
+
     return {
+      periods,
       wrappedLayout,
       enrollFn,
       getLabel,

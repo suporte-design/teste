@@ -181,4 +181,6 @@ export default {
     end_cidade: " <b>Cidade:</b> {value}",
     end_uf: " <b>Estado:</b> {value}",
   },
+
+  control_participants: "Vagas disponíveis: {value1} <b>/ {value2}</b>",
 };

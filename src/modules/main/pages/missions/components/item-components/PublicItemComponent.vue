@@ -63,7 +63,7 @@
         >
           <span v-if="mission.short_description">
             <span class="card-data">
-              <span v-html="getBriefing(mission.short_description)" />
+              <span v-html="getDescription(mission.short_description, $q)" />
               <a
                 href="#"
                 target="_blank"
@@ -92,8 +92,9 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import BasicInfoComponent from "../BasicInfoComponent.vue";
-import { useRouter } from "vue-router";
-import { useQuasar } from "quasar";
+import { getDescription } from "../../helpers/script_helpers";
+import { useRoute, useRouter } from "vue-router";
+import { LocalStorage } from "quasar";
 import { ref } from "vue";
 
 const useAssents = createNamespacedHelpers("assents"),
@@ -118,8 +119,8 @@ export default {
   },
 
   setup(props) {
-    const $q = useQuasar(),
-      router = useRouter(),
+    const router = useRouter(),
+      route = useRoute(),
       rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
@@ -127,20 +128,20 @@ export default {
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset } = props.mission;
 
-    const getImage = () => (asset ? asset.url : ImgNotFound),
-      getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 350 : 480) + "...";
+    const getImage = () => (asset ? asset.url : ImgNotFound);
 
-    const redirect = (slug) =>
+    const redirect = (slug) => {
+      LocalStorage.set("returnPublic", route.params.slugCompany);
       fetchShowPublic({ slug }).then(() =>
         router.push({ name: "public.missions-show", params: { slug } })
       );
+    };
 
     return {
       rewardModal,
       getImage,
       redirect,
-      getBriefing,
+      getDescription,
     };
   },
 };

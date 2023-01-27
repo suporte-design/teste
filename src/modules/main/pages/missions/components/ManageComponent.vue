@@ -24,7 +24,7 @@
     v-html="formatTitle(data.mission.title)"
   />
   <div class="card-data">
-    <q-linear-progress size="30px" :value="progress" color="green">
+    <q-linear-progress size="30px" :value="progress / 100" color="green">
       <div class="absolute-full flex flex-center">
         <q-badge color="white" text-color="black" :label="progressLabel" />
       </div>
@@ -59,7 +59,7 @@
 
   <show-steps-component
     v-model="stepsModal"
-    :progress="progress"
+    :progress="progress / 100"
     :data="data.mission.steps"
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
@@ -129,7 +129,7 @@ export default {
     const progress = computed(() =>
         total_partner_contents == 0
           ? 0
-          : (total_partner_contents * 100) / (total_mission_steps * 100)
+          : (total_partner_contents / total_mission_steps) * 100
       ),
       showModal = (type) => {
         switch (type) {
@@ -182,7 +182,7 @@ export default {
       getEventPeriod,
       getCurrentStep,
       getBadgePaticipantColor,
-      progressLabel: computed(() => (progress.value * 100).toFixed(0) + "%"),
+      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
       closeModal: async () => {
         emit("reload", false);
         uploadLinks.value = false;
