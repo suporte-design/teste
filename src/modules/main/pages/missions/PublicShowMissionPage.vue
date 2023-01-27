@@ -79,7 +79,7 @@ export default {
       const slug = LocalStorage.getItem("returnPublic");
       router.push({
         name: "public.missions",
-        params: { slugCompany: slug },
+        params: { slugCompany: slug ? slug : "all" },
       });
     };
 
