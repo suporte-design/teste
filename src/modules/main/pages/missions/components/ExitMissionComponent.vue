@@ -38,10 +38,6 @@
 <script>
 export default {
   name: "ExitMissionComponent",
-
-  setup() {
-    return {};
-  },
 };
 </script>
 

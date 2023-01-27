@@ -3,33 +3,14 @@
     <div
       class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
       :class="$q.platform.is.desktop ? '' : 'q-mt-lg text-h6'"
-      v-html="mission.title"
+      v-html="formatTitle(mission.title)"
     />
     <div class="row q-mb-md card-data">
       <div class="col-12 col-md-12 q-mt-md">
         <q-icon name="monetization_on" class="label-color" />
         <span
           class="label-color"
-          v-if="mission.rewards.length && mission.credits_if_complete"
-          v-html="
-            $t('missions.credit_if_complete_with_reward', {
-              value: mission.credits_if_complete,
-            })
-          "
-        />
-        <span
-          class="label-color"
-          v-else-if="!mission.rewards.length && mission.credits_if_complete"
-          v-html="
-            $t('missions.credit_if_complete_show', {
-              value: mission.credits_if_complete,
-            })
-          "
-        />
-        <span
-          v-else
-          class="label-color"
-          v-html="$t('missions.credit_if_complete_only_reward')"
+          v-html="getLabel(mission.rewards.length, mission.credits_if_complete)"
         />
       </div>
       <div class="col-12 col-md-6 q-mt-md" v-if="verifyPeriod(mission)">
@@ -83,8 +64,11 @@
 
 <script>
 import RewardsComponent from "./internal-components/RewardsComponent.vue";
-import { useI18n } from "vue-i18n";
-import moment from "moment";
+import {
+  getLabel,
+  getEventPeriod,
+  formatTitle,
+} from "../helpers/script_helpers";
 import { ref } from "vue";
 
 export default {
@@ -102,20 +86,13 @@ export default {
   },
 
   setup() {
-    const { t } = useI18n(),
-      rewardModal = ref(false);
-
-    const verifyPeriod = (mission) => mission.time_in_days || mission.start_at,
-      getEventPeriod = (mission) =>
-        mission.time_in_days
-          ? t("missions.time_in_days", { value: mission.time_in_days })
-          : t("missions.period", {
-              d1: moment(mission.start_at).format("DD/MM/YY"),
-              d2: moment(mission.end_at).format("DD/MM/YY"),
-            });
+    const rewardModal = ref(false),
+      verifyPeriod = (mission) => mission.time_in_days || mission.start_at;
 
     return {
       rewardModal,
+      getLabel,
+      formatTitle,
       verifyPeriod,
       getEventPeriod,
     };

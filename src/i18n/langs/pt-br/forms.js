@@ -2,10 +2,10 @@ export default {
   date_rage_picker: {
     customization: "Personalizar",
     last_day: "Ultimo dia",
-    last_15_days: "Ultimos 15 dias",
-    last_30_days: "Ultimos 30 dias",
-    last_60_days: "Ultimos 60 dias",
-    last_90_days: "Ultimos 90 dias",
+    last_15_days: "últimos 15 dias",
+    last_30_days: "últimos 30 dias",
+    last_60_days: "últimos 60 dias",
+    last_90_days: "últimos 90 dias",
   },
   validation: {
     custom: {

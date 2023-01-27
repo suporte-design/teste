@@ -86,30 +86,32 @@
             <q-icon name="monetization_on" class="label-color" />
             <span
               class="label-color"
-              v-if="mission.rewards.length && mission.credits_if_complete"
               v-html="
-                $t('missions.credit_if_complete_with_reward', {
-                  value: mission.credits_if_complete,
-                })
+                getLabel(mission.rewards.length, mission.credits_if_complete)
               "
-            />
-            <span
-              class="label-color"
-              v-else-if="!mission.rewards.length && mission.credits_if_complete"
-              v-html="
-                $t('missions.credit_if_complete_show', {
-                  value: mission.credits_if_complete,
-                })
-              "
-            />
-            <span
-              v-else
-              class="label-color"
-              v-html="$t('missions.credit_if_complete_only_reward')"
             />
           </span>
         </div>
       </template>
+      <div
+        :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
+        v-if="mission.subscribe_start_at"
+      >
+        <div
+          class="text-h6 text-uppercase"
+          v-html="$t('missions.period_subs_label')"
+        />
+        <div class="q-mt-sm">
+          <q-icon name="event" style="font-size: 14pt;" />
+          <span
+            v-html="
+              $t('missions.requirement', {
+                value: getEventPeriod(mission),
+              })
+            "
+          />
+        </div>
+      </div>
       <div
         :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
         v-if="mission.start_at"
@@ -123,12 +125,13 @@
           <span
             v-html="
               $t('missions.requirement', {
-                value: getEventPeriod(),
+                value: getEventPeriod(mission),
               })
             "
           />
         </div>
       </div>
+
       <div class="q-mt-lg">
         <div
           class="text-h6 text-uppercase"
@@ -186,9 +189,8 @@
 
 <script>
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
-import { useI18n } from "vue-i18n";
+import { getEventPeriod, getLabel } from "../helpers/script_helpers";
 import { Platform } from "quasar";
-import moment from "moment";
 import { ref } from "vue";
 
 export default {
@@ -208,27 +210,17 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
-    const { t } = useI18n(),
-      getRequirement = (helper, value) => helper.replace("{value}", value),
+    const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
         Platform.is.mobile || document.body.getBoundingClientRect().width < 800
       ),
       wantEnrollFn = () => emit("wantEnroll");
 
-    const getEventPeriod = () =>
-      props.mission.time_in_days
-        ? t("missions.time_in_days", {
-            value: props.mission.time_in_days,
-          })
-        : t("missions.period", {
-            d1: moment(props.mission.start_at).format("DD/MM/YYYY"),
-            d2: moment(props.mission.end_at).format("DD/MM/YYYY"),
-          });
-
     return {
       wrappedLayout,
       enrollFn,
+      getLabel,
       wantEnrollFn,
       getRequirement,
       getEventPeriod,

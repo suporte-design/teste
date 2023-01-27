@@ -10,10 +10,11 @@ export default {
   back: "Voltar",
 
   no_content: "Não há missões disponíveis no momento",
-  no_content_sent: "Nenhum conteúdo enviado",
+  no_content_sent: "Aguardando conteúdo",
   show_more: "Continuar lendo",
   show_more_mission: "detalhes da missão",
-  period_label: "Período",
+  period_subs_label: "Período de inscrição",
+  period_label: "Período de vigência",
   period: "{d1} à {d2}",
   credit_if_complete: "{value} créditos + prêmios",
   credit_if_complete_progress: "Você poderá ganhar até {value} créditos",
@@ -30,12 +31,11 @@ export default {
 
   credit_if_complete_show:
     " Ganhe até <b>{ value } créditos</b> ao completar essa missão!",
-
   credit_if_complete_with_reward:
     " Ganhe até <b>{ value } créditos + prêmios</b> ao completar essa missão!",
-
   credit_if_complete_only_reward:
     " Ganhe <b>prêmios</b> ao completar essa missão!",
+  only_reward: " Ganhe bonificação por suas vendas!",
 
   statuses: {
     wait_content: "Aguardando conteúdo",
