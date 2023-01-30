@@ -29,13 +29,24 @@
       v-if="Object.keys(getShowMission).length"
     />
   </div>
-  <subscribe-component v-model="showModal" :slug="getShowMission.slug" />
+  <subscribe-component
+    v-model="showModal"
+    v-if="showModal"
+    @showTerm="showTerm = true"
+    :slug="getShowMission.slug"
+  />
+  <show-term-component
+    v-if="showTerm"
+    v-model="showTerm"
+    :term="getShowMission.terms.terms_participation"
+  />
 </template>
 
 <script>
 import SubscribeComponent from "./components/internal-components/SubscribeComponent.vue";
 import ShowMissionHeaderComponent from "./components/ShowMissionHeaderComponent.vue";
 import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue";
+import ShowTermComponent from "./components/internal-components/ShowTermComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
@@ -50,11 +61,13 @@ export default {
     ShowMissionHeaderComponent,
     ShowMissionBodyComponent,
     SubscribeComponent,
+    ShowTermComponent,
   },
 
   setup() {
     const route = useRoute(),
       showModal = ref(false),
+      showTerm = ref(false),
       { getShowMission } = useGetters(["getShowMission"]),
       { fetchShowMission } = useActions(["fetchShowMission"]);
 
@@ -70,6 +83,7 @@ export default {
 
     return {
       showModal,
+      showTerm,
       getShowMission,
       showModalFn: () => (showModal.value = !showModal.value),
     };

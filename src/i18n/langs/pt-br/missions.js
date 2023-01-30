@@ -138,7 +138,7 @@ export default {
   reward: "Premiações",
   requirements: "Requisitos",
   requirement: " {value}",
-  
+
   enroll: "Quero me inscrever",
   cant_enroll: "Você já está inscrito nessa missão",
   enroll_modal: "Inscrever-se",
@@ -188,4 +188,7 @@ export default {
   },
 
   control_participants: "Vagas disponíveis: {value1} <b>/ {value2}</b>",
+
+  terms: "Li e aceito os <b>termos de uso</b>",
+  terms_label: "Termos de uso",
 };
