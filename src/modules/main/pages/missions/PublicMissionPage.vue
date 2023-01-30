@@ -1,15 +1,12 @@
 <template>
-  <div class="content-missions" style="background-color:#F1F1F1;">
+  <div class="content-missions container">
     <public-header-component
       :tab="tab"
       @tabChange="tab = $event"
       :logo="getPartnerParentLogo"
     />
 
-    <div
-      style="background-color:#F1F1F1;"
-      :class="$q.platform.is.mobile ? '' : 'page-body'"
-    >
+    <div class="container" :class="$q.platform.is.mobile ? '' : 'page-body'">
       <div class="q-pr-lg q-pl-lg q-mt-lg">
         <q-carousel
           v-model="slide"
@@ -60,8 +57,8 @@ import FooterComponent from "../../components/FooterComponent.vue";
 import { useRoute, useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
 
-const { useActions, useGetters } = createNamespacedHelpers("missions");
-const partner = createNamespacedHelpers("partner");
+const { useActions, useGetters } = createNamespacedHelpers("missions"),
+  partner = createNamespacedHelpers("partner");
 
 export default {
   name: "PublicMissionPage",
@@ -76,7 +73,8 @@ export default {
     const route = useRoute(),
       router = useRouter(),
       slug = ref(route.params.slugCompany),
-      tab = ref("notEnrolled");
+      tab = ref("notEnrolled"),
+      paramDefault = ref("all");
 
     const { getPublicMissions, getPublicFinished } = useGetters([
         "getPublicMissions",
@@ -96,7 +94,7 @@ export default {
 
     const filter = (value, tab) => {
       const routeParams =
-        slug.value == "all"
+        slug.value == paramDefault.value
           ? { page: value }
           : { slug: slug.value, page: value };
 
@@ -105,13 +103,17 @@ export default {
     };
 
     onMounted(async () => {
-      if (slug.value != "all")
+      if (slug.value != paramDefault.value)
         await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
           router.push({ name: "404" })
         );
 
-      fetchPublicMissions(slug.value == "all" ? {} : { slug: slug.value });
-      fetchPublicFinished(slug.value == "all" ? {} : { slug: slug.value });
+      fetchPublicMissions(
+        slug.value == paramDefault.value ? {} : { slug: slug.value }
+      );
+      fetchPublicFinished(
+        slug.value == paramDefault.value ? {} : { slug: slug.value }
+      );
     });
 
     return {
@@ -128,8 +130,20 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
+
+.container {
+  background-color: $publicBackgroundColor;
+}
+
 .page-body {
-  width: 85%;
+  width: $publicContainer;
   margin: auto;
+}
+.mobile {
+  .page-body {
+    width: $publicContainerMob;
+    margin: auto;
+  }
 }
 </style>

@@ -1,9 +1,7 @@
 <template>
-  <div class="content-missions bg-grey-4">
-    <!-- <public-header-component @tabChange="tab = $event" /> -->
-
+  <div class="container">
     <div
-      class="bg-grey-4 q-pt-lg"
+      class="q-pt-lg"
       v-if="Object.keys(getShowPublicMission).length"
       :class="$q.platform.is.mobile ? 'q-pa-md' : 'page-body'"
     >
@@ -95,6 +93,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
+.container {
+  background-color: $publicBackgroundColor;
+}
 .page-body {
   width: 85%;
   margin: auto;
