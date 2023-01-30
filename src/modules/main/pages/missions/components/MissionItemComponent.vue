@@ -66,10 +66,11 @@
           >
             <span
               v-html="
-                getBriefing(
+                getDescription(
                   tab == 'notEnrolled'
                     ? mission.short_description
-                    : mission.mission.short_description
+                    : mission.mission.short_description,
+                  $q
                 )
               "
             />
@@ -104,10 +105,10 @@
 <script>
 import FinishedDetailsComponent from "./internal-components/FinishedDetailsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { getDescription } from "../helpers/script_helpers";
 import BasicInfoComponent from "./BasicInfoComponent.vue";
 import ManageComponent from "./ManageComponent.vue";
 import { useRouter } from "vue-router";
-import { useQuasar } from "quasar";
 import { ref } from "vue";
 
 const useAssents = createNamespacedHelpers("assents"),
@@ -135,7 +136,6 @@ export default {
 
   setup(props) {
     const router = useRouter(),
-      $q = useQuasar(),
       finishedModal = ref(false);
 
     const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
@@ -148,16 +148,15 @@ export default {
       { asset, mission } = props.mission;
 
     const getImage = () =>
-        props.tab == "notEnrolled"
-          ? asset
-            ? asset.url
-            : ImgNotFound
-          : mission.asset
-          ? mission.asset.url
-          : ImgNotFound,
-      getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 380 : 480) + "...",
-      redirect = (slug) =>
+      props.tab == "notEnrolled"
+        ? asset
+          ? asset.url
+          : ImgNotFound
+        : mission.asset
+        ? mission.asset.url
+        : ImgNotFound;
+
+    const redirect = (slug) =>
         fetchShowMission({ slug }).then(() => {
           router.push({
             name: props.tab == "notEnrolled" ? "view-mission" : "view-finished",
@@ -175,7 +174,7 @@ export default {
       redirect,
       getImage,
       getDetails,
-      getBriefing,
+      getDescription,
     };
   },
 };

@@ -74,30 +74,23 @@ export default {
       { asset, mission } = props.mission,
       show_side = ref(true);
 
-    const getImage = () => {
-      return props.tab == "notEnrolled"
-        ? asset
-          ? asset.url
-          : ImgNotFound
-        : mission.asset
-        ? mission.asset.url
-        : ImgNotFound;
+    const getAssetUrl = (tab, asset) => {
+        if (tab === "notEnrolled") return asset ? asset.url : ImgNotFound;
+
+        return mission.asset ? mission.asset.url : ImgNotFound;
+      },
+      getImage = () => getAssetUrl(props.tab, asset);
+
+    const colorMapping = {
+      approved: "green-7",
+      cancelled: "red-7",
+      blocked: "grey-7",
+      analyzing: "blue-7",
+      disapproved: "red-9",
     };
 
-    const getBadgePaticipantColor = (status) => {
-      switch (status) {
-        case "approved":
-          return "green-7";
-        case "cancelled":
-          return "red-7";
-        case "blocked":
-          return "grey-7";
-        case "analyzing":
-          return "blue-7";
-        case "disapproved":
-          return "red-9";
-      }
-    };
+    const getBadgePaticipantColor = (status) =>
+      colorMapping[status] || "primary";
 
     return {
       show_side,

@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-sm bg-white">
+  <div class=" bg-white" :class="$q.platform.is.mobile ? 'q-pa-lg' : 'q-pa-md'">
     <div
       class="row"
       :class="{
@@ -7,13 +7,34 @@
         'justify-between': $q.platform.is.desktop,
       }"
     >
-      <div :class="$q.platform.is.desktop ? 'q-ml-lg' : ''">
-        <q-img src="/flip/flip-icon.png" width="85px" />
+      <div
+        :class="
+          $route.params.slugCompany == 'all'
+            ? ''
+            : $q.platform.is.mobile
+            ? 'col-12 text-center'
+            : ''
+        "
+      >
+        <q-img
+          :src="
+            $route.params.slugCompany != 'all' ? logo : '/flip/flip-icon.png'
+          "
+          :width="$route.params.slugCompany != 'all' ? '105px' : '85px'"
+          :class="
+            $route.params.slugCompany != 'all'
+              ? $q.platform.is.mobile
+                ? 'q-mt-lg '
+                : 'q-mt-sm'
+              : ''
+          "
+        />
       </div>
 
       <template v-if="$q.platform.is.mobile">
         <div>
           <q-btn
+            v-if="$route.params.slugCompany == 'all'"
             unelevated
             color="dark"
             icon="language"
@@ -67,6 +88,7 @@
             color="dark"
             icon="language"
             class="default-rounded"
+            v-if="$route.params.slugCompany == 'all'"
             :label="$t('missions.return_site')"
           />
         </div>
@@ -80,6 +102,13 @@ import { ref, watch } from "vue";
 
 export default {
   name: "PublicHeaderComponent",
+
+  props: {
+    logo: {
+      type: String,
+      required: true,
+    },
+  },
 
   emits: ["tabChange"],
 

@@ -1,26 +1,3 @@
-<script>
-import { ref } from "vue";
-
-export default {
-  name: "MoreInfoComponent",
-
-  props: {
-    content_infos: {
-      type: Object,
-      required: true,
-    },
-  },
-
-  setup() {
-    const expanded = ref(false);
-
-    return {
-      expanded,
-    };
-  },
-};
-</script>
-
 <template>
   <q-expansion-item
     v-model="expanded"
@@ -45,3 +22,26 @@ export default {
     </q-card>
   </q-expansion-item>
 </template>
+
+<script>
+import { ref } from "vue";
+
+export default {
+  name: "MoreInfoComponent",
+
+  props: {
+    content_infos: {
+      type: Object,
+      required: true,
+    },
+  },
+
+  setup() {
+    const expanded = ref(false);
+
+    return {
+      expanded,
+    };
+  },
+};
+</script>

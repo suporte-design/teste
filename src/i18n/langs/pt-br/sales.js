@@ -4,5 +4,5 @@ export default {
   unitValue: "Valor Unit:",
   today: "Hoje",
   yesterday: "Ontem",
-  lasted_n_days: "Ultimos {n} dias",
+  lasted_n_days: "Últimos {n} dias",
 };

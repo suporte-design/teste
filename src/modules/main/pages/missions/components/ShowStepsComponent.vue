@@ -40,13 +40,7 @@
               expand-separator
               switch-toggle-side
               v-for="(d, i) in data"
-              :icon="
-                current == d.id
-                  ? 'sentiment_satisfied'
-                  : current > d.id || current < d.id
-                  ? 'done'
-                  : 'pending'
-              "
+              :icon="getIcon(d.id, current)"
               :default-opened="current == d.id"
               :label="$t('missions.step', { value: d.sequence })"
             >
@@ -144,17 +138,20 @@ export default {
     const { t } = useI18n();
 
     const getIcon = (id, current) => {
-      if (!current || id > current) return "more_horiz";
-      else if (id == current) return "account_circle";
-      else if (id < current) return "done";
+      if (!current) return "more_horiz";
+      return id < current
+        ? "done"
+        : id === current
+        ? "account_circle"
+        : "more_horiz";
     };
 
     const getTargetIcon = (target) => {
-      return target == t("missions.targets.flip")
-        ? "fas fa-globe"
-        : target == t("missions.targets.social")
-        ? `fab fa-google-${target.toLowerCase()}`
-        : `fab fa-${target.toLowerCase()}`;
+      const targetIcons = {
+        [t("missions.targets.flip")]: "fas fa-globe",
+        [t("missions.targets.social")]: `fab fa-google-${target.toLowerCase()}`,
+      };
+      return targetIcons[target] || `fab fa-${target.toLowerCase()}`;
     };
 
     return { getIcon, getTargetIcon };
