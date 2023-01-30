@@ -30,7 +30,7 @@
                 :completedData="completedData"
                 :getPartnerAccount="getPartnerAccount"
               />
-              <div class="">
+              <div>
                 <div class="q-pa-md default-rounded text-justify">
                   <span v-html="$t('missions.enroll_conditions')" />
                 </div>
@@ -40,7 +40,18 @@
                   </div>
                 </div>
               </div>
+              <div class="q-gutter-sm q-mt-md">
+                <span
+                  ><q-checkbox v-model="terms" />
+                  <span
+                    @click="showTermFn()"
+                    v-html="$t('missions.terms')"
+                    class="term-link"
+                  />
+                </span>
+              </div>
             </div>
+
             <div v-if="step == 2">
               <div
                 class="bg-yellow-4 q-pa-md default-rounded q-mb-lg text-justify"
@@ -60,6 +71,7 @@
                 />
               </div>
             </div>
+
             <q-separator class="q-ma-md" />
             <q-card-actions align="right">
               <q-btn
@@ -92,6 +104,7 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PartnerAccountComponent from "./PartnerAccountComponent.vue";
+// import ShowTermComponent from "./ShowTermComponent.vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
@@ -110,9 +123,15 @@ export default {
       type: String,
       required: true,
     },
+    term: {
+      type: String,
+      required: true,
+    },
   },
 
-  setup() {
+  emits: ["showTerm"],
+
+  setup(props, { emit }) {
     const step = ref(1),
       router = useRouter(),
       { t } = useI18n(),
@@ -135,7 +154,9 @@ export default {
       nullData = ref([]),
       completedData = ref([]),
       in_request = ref(false),
-      confirmValue = ref("");
+      confirmValue = ref(""),
+      terms = ref(false),
+      showTerm = ref(false);
 
     const {
         fetchSubscribe,
@@ -186,14 +207,21 @@ export default {
         confirmValue.value = "";
       };
 
-    const ableButton = () =>
-      nullData.value.length == 0 &&
-      confirmValue.value.toLowerCase() == t("missions.confirm");
+    const ableButton = () => {
+      if (terms.value == false) return false;
+      else
+        return (
+          nullData.value.length == 0 &&
+          confirmValue.value.toLowerCase() == t("missions.confirm")
+        );
+    };
 
     onMounted(() => getPartnerData());
 
     return {
       step,
+      terms,
+      showTerm,
       nullData,
       questions,
       in_request,
@@ -205,12 +233,18 @@ export default {
       clearData,
       ableButton,
       submitAnswers,
+      showTermFn: () => emit("showTerm"),
     };
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.term-link {
+  color: rgb(38, 46, 93);
+  text-decoration: underline;
+  cursor: pointer;
+}
 .border-left {
   border-left: 1px solid rgb(199, 198, 198);
 }
