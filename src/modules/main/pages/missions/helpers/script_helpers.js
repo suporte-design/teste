@@ -1,9 +1,7 @@
 import i18n from "@/i18n/wrappers/i18n";
-import moment from "moment";
+import { formatDate } from "@/shared/helpers/numbersManipulation";
 
 const t = i18n.global.t;
-
-const formatDate = (date) => moment(date).format("DD/MM/YY");
 
 /**
  * generate formData from payload dinamically

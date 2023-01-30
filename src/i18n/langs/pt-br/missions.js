@@ -138,10 +138,15 @@ export default {
   reward: "Premiações",
   requirements: "Requisitos",
   requirement: " {value}",
+  
   enroll: "Quero me inscrever",
   cant_enroll: "Você já está inscrito nessa missão",
   enroll_modal: "Inscrever-se",
   wanna_enroll: "Tenho interesse",
+  enroll_not_started: "Incrições não iniciadas",
+  enroll_ended: "Incrições encerradas",
+  enroll_limit: "Limite de inscrições atingido",
+
   subscribe: "Inscrever-se",
   to_progress: "Prosseguir com a inscrição",
   enroll_msg:

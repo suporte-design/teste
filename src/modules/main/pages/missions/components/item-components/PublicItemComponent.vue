@@ -67,8 +67,7 @@
               <a
                 href="#"
                 target="_blank"
-                class="text-weight-bolder"
-                style="text-decoration: none; color: #44CFCB;"
+                class="text-weight-bolder link-color"
                 @click.prevent="
                   redirect(
                     tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -148,8 +147,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
+
 .card-title {
-  font-size: 14pt;
+  font-size: $cardTitle;
 }
 
 .separator {
@@ -158,37 +159,42 @@ export default {
 }
 
 .card-data {
-  font-size: 12pt;
+  font-size: $cardData;
+}
+
+.link-color {
+  color: $greenColorSite;
+  text-decoration: none;
 }
 
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 13pt;
+    font-size: $cardTitle1600;
   }
   .card-targets {
     width: 25px;
     height: 25px;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardData1600;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
-    font-size: 12pt;
+    font-size: $cardTitle1368;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardData1368;
   }
 }
 
 .mobile {
   .card-title {
-    font-size: 15pt;
+    font-size: $cardTitleMob;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardDataMob;
   }
 }
 </style>

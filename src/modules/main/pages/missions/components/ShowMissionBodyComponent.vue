@@ -61,29 +61,14 @@
           unelevated
           color="dark"
           @click="enrollFn()"
-          :label="
-            $t(
-              mission.participants.length
-                ? 'missions.cant_enroll'
-                : mission.limit == mission.total_participants
-                ? 'limite de inscritos alcançado'
-                : 'missions.enroll'
-            )
-          "
-          :disable="
-            mission.participants.length
-              ? true
-              : mission.limit == mission.total_participants
-              ? true
-              : false
-          "
+          :label="$t(getButtonLabel(mission))"
+          :disable="verifyDisable(mission)"
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
           class="default-rounded text-weight-bolder full-width q-pa-md"
           style="font-size: 14pt;"
         />
-
         <div
           class="text-red-8 text-center"
           :class="{
@@ -200,6 +185,7 @@ import {
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
 import { Platform } from "quasar";
+import moment from "moment";
 import { ref } from "vue";
 
 export default {
@@ -224,7 +210,10 @@ export default {
       wrappedLayout = ref(
         Platform.is.mobile || document.body.getBoundingClientRect().width < 800
       ),
-      wantEnrollFn = () => emit("wantEnroll");
+      wantEnrollFn = () => emit("wantEnroll"),
+      subStartDate = ref(null),
+      subEndDate = ref(null),
+      nowDate = ref(null);
 
     const periods = ref([
       {
@@ -239,25 +228,72 @@ export default {
       },
     ]);
 
+    const verifyDisable = ({
+      limit,
+      participants,
+      total_participants,
+      subscribe_vigente,
+      subscribe_start_at,
+      subscribe_end_at,
+    }) => {
+      if (participants.length) return true;
+      if (limit == total_participants) return true;
+
+      subStartDate.value = moment(subscribe_start_at);
+      subEndDate.value = moment(subscribe_end_at);
+      nowDate.value = moment();
+
+      if (subscribe_vigente == false)
+        return nowDate.value.isBetween(subStartDate.value, subEndDate.value)
+          ? false
+          : true;
+
+      return false;
+    };
+
+    const getButtonLabel = ({
+      limit,
+      participants,
+      total_participants,
+      subscribe_vigente,
+    }) => {
+      if (participants.length) return "missions.cant_enroll";
+
+      if (limit == total_participants) return "missions.enroll_limit";
+
+      if (subscribe_vigente == false) {
+        if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
+        else if (nowDate.value < subStartDate.value)
+          return "missions.enroll_not_started";
+      }
+      return "missions.enroll";
+    };
+
     return {
       periods,
+      nowDate,
+      subEndDate,
+      subStartDate,
       wrappedLayout,
       enrollFn,
       getLabel,
       wantEnrollFn,
+      verifyDisable,
       getRequirement,
       getEventPeriod,
+      getButtonLabel,
     };
   },
 };
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
 .icon {
   font-size: 14pt;
   margin-right: 5px;
 }
 .label-color {
-  color: #ff56a1;
+  color: $pinkColorSite;
 }
 </style>

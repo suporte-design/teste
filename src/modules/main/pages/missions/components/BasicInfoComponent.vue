@@ -101,49 +101,50 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
 .card-title {
-  font-size: 14pt;
+  font-size: $cardTitle;
 }
 .card-data {
-  font-size: 12pt;
+  font-size: $cardData;
 }
 
 .link-public {
-  color: #44cfcb;
+  color: $greenColorSite;
 }
 
 .label-color {
-  color: #ff56a1;
+  color: $pinkColorSite;
 }
 
 @media screen and (max-width: 1600px) {
   .card-title {
-    font-size: 13pt;
+    font-size: $cardTitle1600;
   }
   .card-targets {
     width: 25px;
     height: 25px;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardData1600;
   }
 }
 
 @media screen and (max-width: 1368px) {
   .card-title {
-    font-size: 12pt;
+    font-size: $cardTitle1368;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardData1368;
   }
 }
 
 .mobile {
   .card-title {
-    font-size: 15pt;
+    font-size: $cardTitleMob;
   }
   .card-data {
-    font-size: 10pt;
+    font-size: $cardDataMob;
   }
 }
 </style>
