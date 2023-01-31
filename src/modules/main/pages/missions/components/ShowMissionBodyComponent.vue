@@ -49,7 +49,8 @@
           unelevated
           color="dark"
           @click="wantEnrollFn()"
-          :label="$t('missions.wanna_enroll')"
+          :label="$t(getButtonLabel(mission, 'public'))"
+          :disable="verifyDisable(mission, 'public')"
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
@@ -61,8 +62,8 @@
           unelevated
           color="dark"
           @click="enrollFn()"
-          :label="$t(getButtonLabel(mission))"
-          :disable="verifyDisable(mission)"
+          :label="$t(getButtonLabel(mission, 'private'))"
+          :disable="verifyDisable(mission, 'private')"
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
@@ -228,16 +229,18 @@ export default {
       },
     ]);
 
-    const verifyDisable = ({
-      limit,
-      participants,
-      total_participants,
-      subscribe_vigente,
-      subscribe_start_at,
-      subscribe_end_at,
-    }) => {
-      if (participants.length) return true;
-      if (limit == total_participants) return true;
+    const verifyDisable = (
+      {
+        limit,
+        participants,
+        total_participants,
+        subscribe_vigente,
+        subscribe_start_at,
+        subscribe_end_at,
+      },
+      type
+    ) => {
+      if (type === "private" && participants.length) return true;
 
       subStartDate.value = moment(subscribe_start_at);
       subEndDate.value = moment(subscribe_end_at);
@@ -248,25 +251,27 @@ export default {
           ? false
           : true;
 
+      if (limit <= total_participants) return true;
+
       return false;
     };
 
-    const getButtonLabel = ({
-      limit,
-      participants,
-      total_participants,
-      subscribe_vigente,
-    }) => {
-      if (participants.length) return "missions.cant_enroll";
+    const getButtonLabel = (
+      { limit, participants, total_participants, subscribe_vigente },
+      type // public or private
+    ) => {
+      if (type === "private" && participants.length)
+        return "missions.cant_enroll";
 
-      if (limit == total_participants) return "missions.enroll_limit";
-
-      if (subscribe_vigente == false) {
+      if (subscribe_vigente === false) {
         if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
         else if (nowDate.value < subStartDate.value)
           return "missions.enroll_not_started";
       }
-      return "missions.enroll";
+
+      if (limit <= total_participants) return "missions.enroll_limit";
+
+      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
     };
 
     return {
@@ -282,6 +287,7 @@ export default {
       getRequirement,
       getEventPeriod,
       getButtonLabel,
+      // getButtonLabelPublic,
     };
   },
 };

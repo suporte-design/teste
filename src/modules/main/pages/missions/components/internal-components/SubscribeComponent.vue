@@ -36,7 +36,7 @@
                 </div>
                 <div class="row">
                   <div class="col-md-6" style="margin: auto;">
-                    <q-input dense filled v-model="confirmValue" />
+                    <q-input dense autofocus filled v-model="confirmValue" />
                   </div>
                 </div>
               </div>
@@ -104,7 +104,6 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PartnerAccountComponent from "./PartnerAccountComponent.vue";
-// import ShowTermComponent from "./ShowTermComponent.vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
