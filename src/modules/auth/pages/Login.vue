@@ -55,7 +55,7 @@
         {{ $t("login.forgetPassword") }}
       </q-item-label>
     </q-item>
-    <q-item :to="{ name: 'sign.up' }">
+    <q-item @click="redirectToSignUp()" clickable>
       <q-item-label>
         {{ $t("login.createAccount") }}
       </q-item-label>
@@ -67,6 +67,7 @@
 import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
+import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
 import { rules, labels } from "@/shared/form-presets";
 import { notifyError } from "@/shared/helpers/notify";
 import { useRouter, useRoute } from "vue-router";
@@ -112,6 +113,7 @@ export default {
         slug: route.params.slug,
       })
         .then(() => {
+          deleteUtmParams();
           if (hasLoginRoute.value) {
             router.push({ path: hasLoginRoute.value });
             deleteLoginRoute();
@@ -127,6 +129,17 @@ export default {
         .finally(() => (in_request.value = false));
     };
 
+    const redirectToSignUp = () => {
+      const utmParams = getUtmParams();
+
+      if (utmParams) {
+        router.push({
+          name: "sign.up",
+          query: { ...JSON.parse(utmParams) },
+        });
+      } else router.push({ name: "sign.up" });
+    };
+
     onMounted(() => {
       const loginRoute = getLoginRoute();
       if (loginRoute) hasLoginRoute.value = loginRoute;
@@ -139,6 +152,7 @@ export default {
       in_request,
       initialValues,
       onSubmit,
+      redirectToSignUp,
     };
   },
 };

@@ -63,11 +63,12 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { generateUtmUrl } from "@/shared/helpers/utmHelper";
 import { setLoginRoute } from "@/modules/partner/storage";
 import checkAuth from "@/router/middleware/checkAuth";
 import { useRouter } from "vue-router";
-import { ref } from "vue";
 import { LocalStorage } from "quasar";
+import { ref } from "vue";
 
 const { useActions } = createNamespacedHelpers("auth");
 const partnerNamespace = createNamespacedHelpers("partner");
@@ -77,6 +78,10 @@ export default {
 
   props: {
     slug: {
+      type: String,
+      required: true,
+    },
+    mission_title: {
       type: String,
       required: true,
     },
@@ -106,6 +111,16 @@ export default {
         signOutAction: "signOutAction",
       });
 
+    const setUtmParams = () => {
+      const utmParams = {
+        utm_source: "flipnet",
+        utm_medium: "missoes",
+        utm_campaign: props.mission_title.replace(/ /g, "_"),
+      };
+
+      generateUtmUrl(utmParams);
+    };
+
     const redirect = async (slug) => {
       userLogged.value = await checkAuth();
       in_request.value = true;
@@ -113,8 +128,10 @@ export default {
       if (!userLogged.value) {
         setLoginRoute(`/missions/${slug}`);
         redirectRoute("login", props.company_slug);
+        setUtmParams();
       } else {
         if (slugPartner.value != props.company_slug) {
+          setUtmParams();
           await signOutAction();
           await fetchPartnerBySlugAction({ slug: props.company_slug });
           setLoginRoute(`/missions/${slug}`);
