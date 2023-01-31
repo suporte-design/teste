@@ -36,6 +36,7 @@
   <public-alert-component
     v-if="Object.keys(getShowPublicMission).length"
     v-model="alertModal"
+    :mission_title="getShowPublicMission.title"
     :slug="getShowPublicMission.slug"
     :company_slug="getShowPublicMission.partner.slug"
     :requirements="getShowPublicMission.requirements"
@@ -43,15 +44,14 @@
 </template>
 
 <script>
-// import PublicHeaderComponent from "./components/internal-components/PublicHeaderComponent.vue";
 import PublicAlertComponent from "./components/item-components/PublicAlertComponent.vue";
 import ShowMissionHeaderComponent from "./components/ShowMissionHeaderComponent.vue";
 import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue";
 import FooterComponent from "../../components/FooterComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute, useRouter } from "vue-router";
-import { onMounted, ref } from "vue";
 import { LocalStorage } from "quasar";
+import { onMounted, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
 
