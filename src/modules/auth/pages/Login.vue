@@ -130,14 +130,14 @@ export default {
     };
 
     const redirectToSignUp = () => {
-      const utmParams = getUtmParams();
-
-      if (utmParams) {
-        router.push({
+      const utmParams = getUtmParams(),
+        routeConf = {
           name: "sign.up",
-          query: { ...JSON.parse(utmParams) },
-        });
-      } else router.push({ name: "sign.up" });
+        };
+
+      if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };
+
+      router.push(routeConf);
     };
 
     onMounted(() => {
