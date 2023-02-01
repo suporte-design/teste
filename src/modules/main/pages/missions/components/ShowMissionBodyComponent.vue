@@ -1,14 +1,8 @@
 <template>
-  <div
-    :class="{
-      'q-mt-lg': wrappedLayout,
-      'col-12': wrappedLayout,
-      'col-md-8': !wrappedLayout,
-    }"
-  >
+  <div class="col-12 col-md-8">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
-      :class="$q.platform.is.desktop ? 'q-mr-md' : ''"
+      :class="$q.screen.width > 1025 ? 'q-mr-md' : 'q-mt-md'"
     >
       <div class="text-h6 text-uppercase" v-html="$t('missions.briefing')" />
       <div
@@ -39,37 +33,28 @@
       </div>
     </div>
   </div>
-  <div :class="{ 'col-12': wrappedLayout, 'col-md-4': !wrappedLayout }">
+  <div class="col-12 col-md-4">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
     >
       <template v-if="$route.name !== 'view-finished'">
         <q-btn
-          v-if="$route.name == 'public.missions-show'"
           unelevated
           color="dark"
-          @click="wantEnrollFn()"
-          :label="$t(getButtonLabel(mission, 'public'))"
-          :disable="verifyDisable(mission, 'public')"
+          @click="isPublicRoute ? wantEnrollFn() : enrollFn()"
+          :label="
+            $t(getButtonLabel(mission, isPublicRoute ? 'public' : 'private'))
+          "
+          :disable="
+            verifyDisable(mission, isPublicRoute ? 'public' : 'private')
+          "
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
           class="default-rounded text-weight-bolder full-width q-pa-md"
           style="font-size: 14pt;"
         />
-        <q-btn
-          v-else
-          unelevated
-          color="dark"
-          @click="enrollFn()"
-          :label="$t(getButtonLabel(mission, 'private'))"
-          :disable="verifyDisable(mission, 'private')"
-          :class="{
-            'q-mb-lg': !wrappedLayout,
-          }"
-          class="default-rounded text-weight-bolder full-width q-pa-md"
-          style="font-size: 14pt;"
-        />
+
         <div
           class="text-red-8 text-center"
           :class="{
@@ -89,7 +74,10 @@
       </template>
 
       <div class="q-mt-md">
-        <div class="text-h6 text-uppercase" v-html="$t('Participantes')" />
+        <div
+          class="text-h6 text-uppercase"
+          v-html="$t('missions.participants')"
+        />
         <div v-if="mission.limit">
           <div class="q-mt-sm">
             <q-icon name="groups" class="icon" />
@@ -107,7 +95,7 @@
           <div class="q-mt-sm">
             <span>
               <q-icon name="groups" class="icon" />
-              <span v-html="$t('Nâo há limite de participantes')" />
+              <span v-html="$t('missions.enroll_no_limit')" />
             </span>
           </div>
         </div>
@@ -185,6 +173,7 @@ import {
   getEventPeriodSubs,
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
+import { useRoute } from "vue-router";
 import { Platform } from "quasar";
 import moment from "moment";
 import { ref } from "vue";
@@ -196,6 +185,7 @@ export default {
     RewardCardComponent,
   },
 
+  
   props: {
     mission: {
       type: Object,
@@ -206,6 +196,8 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
+    const route = useRoute();
+
     const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
@@ -251,7 +243,7 @@ export default {
           ? false
           : true;
 
-      if (limit <= total_participants) return true;
+      if (limit && limit <= total_participants) return true;
 
       return false;
     };
@@ -269,7 +261,7 @@ export default {
           return "missions.enroll_not_started";
       }
 
-      if (limit <= total_participants) return "missions.enroll_limit";
+      if (limit && limit <= total_participants) return "missions.enroll_limit";
 
       return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
     };
@@ -280,6 +272,7 @@ export default {
       subEndDate,
       subStartDate,
       wrappedLayout,
+      isPublicRoute: route.name == "public.missions-show",
       enrollFn,
       getLabel,
       wantEnrollFn,
@@ -287,7 +280,6 @@ export default {
       getRequirement,
       getEventPeriod,
       getButtonLabel,
-      // getButtonLabelPublic,
     };
   },
 };

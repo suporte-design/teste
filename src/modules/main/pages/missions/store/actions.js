@@ -1,7 +1,4 @@
-import {
-  showNotifyFailToResponses,
-  showNotifyFailToResponses422,
-} from "@/shared/helpers/notify";
+import { showNotifyFailToResponses } from "@/shared/helpers/notify";
 import * as types from "@/modules/main/pages/missions/store/mutation-types";
 import services from "@/shared/http";
 
@@ -143,7 +140,7 @@ export const fetchSubscribe = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses422(error);
+        showNotifyFailToResponses(error);
         reject(error);
       });
   });
