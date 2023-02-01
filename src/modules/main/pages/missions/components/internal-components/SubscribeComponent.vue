@@ -187,7 +187,7 @@ export default {
             } else
               await fetchMissionsServices().then(() => {
                 notifySuccess(t("missions.register_success"));
-                setTimeout(() => router.push({ name: "missions" }), 1000);
+                router.push({ name: "missions" });
               });
           })
           .finally(() => (in_request.value = false));

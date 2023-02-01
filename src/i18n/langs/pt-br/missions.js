@@ -146,6 +146,7 @@ export default {
   enroll_not_started: "Incrições não iniciadas",
   enroll_ended: "Incrições encerradas",
   enroll_limit: "Limite de inscrições atingido",
+  enroll_no_limit: "Sem limite de inscrições",
 
   subscribe: "Inscrever-se",
   to_progress: "Prosseguir com a inscrição",
@@ -187,6 +188,7 @@ export default {
     end_uf: " <b>Estado:</b> {value}",
   },
 
+  participants: "Participantes",
   control_participants: "Vagas disponíveis: {value1} <b>/ {value2}</b>",
 
   terms: "Li e aceito os <b>termos de uso</b>",
