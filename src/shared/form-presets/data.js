@@ -67,3 +67,11 @@ export const typesAsValues = () => {
   };
   return Object.entries(levels).map((lv) => ({ label: lv[1], value: lv[0] }));
 };
+
+export const genderOption = () => {
+  let levels = {
+    1: "Masculino",
+    2: "Feminino",
+  };
+  return Object.entries(levels).map((lv) => ({ label: lv[1], value: lv[0] }));
+};

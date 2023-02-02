@@ -1,8 +1,12 @@
 <template>
-  <div class="content-missions bg-grey-4">
-    <public-header-component :tab="tab" @tabChange="tab = $event" />
+  <div class="content-missions container">
+    <public-header-component
+      :tab="tab"
+      @tabChange="tab = $event"
+      :logo="getPartnerParentLogo"
+    />
 
-    <div class="bg-grey-4" :class="$q.platform.is.mobile ? '' : 'page-body'">
+    <div class="container" :class="$q.platform.is.mobile ? '' : 'page-body'">
       <div class="q-pr-lg q-pl-lg q-mt-lg">
         <q-carousel
           v-model="slide"
@@ -17,7 +21,7 @@
             :img-src="
               $q.platform.is.mobile
                 ? '/missions-icons/banner-mobile.jpg'
-                : '/missions-icons/banner.jpg'
+                : 'https://flipnet-assets.s3.sa-east-1.amazonaws.com/missions/public/SALESALESALE+(1).jpg'
             "
           />
         </q-carousel>
@@ -41,6 +45,7 @@
         </q-tab-panel>
       </q-tab-panels>
     </div>
+    <footer-component />
   </div>
 </template>
 
@@ -48,16 +53,29 @@
 import PublicHeaderComponent from "./components/internal-components/PublicHeaderComponent.vue";
 import PublicContentsComponent from "./components/PublicContentsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import FooterComponent from "../../components/FooterComponent.vue";
+import { useRoute, useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
 
-const { useActions, useGetters } = createNamespacedHelpers("missions");
+const { useActions, useGetters } = createNamespacedHelpers("missions"),
+  partner = createNamespacedHelpers("partner");
 
 export default {
   name: "PublicMissionPage",
 
-  components: { PublicHeaderComponent, PublicContentsComponent },
+  components: {
+    PublicHeaderComponent,
+    PublicContentsComponent,
+    FooterComponent,
+  },
 
   setup() {
+    const route = useRoute(),
+      router = useRouter(),
+      slug = ref(route.params.slugCompany),
+      tab = ref("notEnrolled"),
+      paramDefault = ref("all");
+
     const { getPublicMissions, getPublicFinished } = useGetters([
         "getPublicMissions",
         "getPublicFinished",
@@ -66,16 +84,36 @@ export default {
         "fetchPublicMissions",
         "fetchPublicFinished",
       ]),
-      tab = ref("notEnrolled");
+      { fetchPartnerBySlugAction } = partner.useActions([
+        "fetchPartnerBySlugAction",
+      ]),
+      { getPartnerSlug, getPartnerParentLogo } = partner.useGetters([
+        "getPartnerSlug",
+        "getPartnerParentLogo",
+      ]);
 
     const filter = (value, tab) => {
-      if (tab === "notEnrolled") fetchPublicMissions({ page: value });
-      else fetchPublicFinished({ page: value });
+      const routeParams =
+        slug.value == paramDefault.value
+          ? { page: value }
+          : { slug: slug.value, page: value };
+
+      if (tab === "notEnrolled") fetchPublicMissions(routeParams);
+      else fetchPublicFinished(routeParams);
     };
 
-    onMounted(() => {
-      fetchPublicMissions();
-      fetchPublicFinished();
+    onMounted(async () => {
+      if (slug.value != paramDefault.value)
+        await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
+          router.push({ name: "404" })
+        );
+
+      fetchPublicMissions(
+        slug.value == paramDefault.value ? {} : { slug: slug.value }
+      );
+      fetchPublicFinished(
+        slug.value == paramDefault.value ? {} : { slug: slug.value }
+      );
     });
 
     return {
@@ -83,6 +121,8 @@ export default {
       slide: ref(1),
       getPublicMissions,
       getPublicFinished,
+      getPartnerSlug,
+      getPartnerParentLogo,
       filter,
     };
   },
@@ -90,8 +130,20 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
+
+.container {
+  background-color: $publicBackgroundColor;
+}
+
 .page-body {
-  width: 85%;
+  width: $publicContainer;
   margin: auto;
+}
+.mobile {
+  .page-body {
+    width: $publicContainerMob;
+    margin: auto;
+  }
 }
 </style>

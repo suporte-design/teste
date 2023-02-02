@@ -1,19 +1,30 @@
 <template>
-  <div class="row">
+  <div class="row" v-if="getCurrentStep().content.length">
     <q-space />
     <q-badge
       rounded
-      :color="getBadgePaticipantColor(data.status.status)"
+      :color="
+        getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
+      "
       class="text-uppercase card-badge"
-      :label="data.status.description"
+      :label="getCurrentStep().content[0].statuses.description"
+    />
+  </div>
+  <div class="row" v-else>
+    <q-space />
+    <q-badge
+      rounded
+      color="blue"
+      class="text-uppercase card-badge"
+      :label="$t('missions.no_content_sent')"
     />
   </div>
   <div
     class="card-title q-mb-sm q-mr-sm text-weight-bolder text-uppercase text-justify"
-    v-html="data.mission.title"
+    v-html="formatTitle(data.mission.title)"
   />
   <div class="card-data">
-    <q-linear-progress size="30px" :value="progress" color="green">
+    <q-linear-progress size="30px" :value="progress / 100" color="green">
       <div class="absolute-full flex flex-center">
         <q-badge color="white" text-color="black" :label="progressLabel" />
       </div>
@@ -44,18 +55,11 @@
         $t("missions.progress_actions.1.label")
       }}</q-tooltip>
     </q-btn>
-    <!--
-    <q-btn flat icon="cancel" color="red" @click="showModal('exit')">
-      <q-tooltip class="bg-black">{{
-        $t("missions.progress_actions.2.label")
-      }}</q-tooltip>
-    </q-btn>
-    -->
   </q-card-actions>
 
   <show-steps-component
     v-model="stepsModal"
-    :progress="progress"
+    :progress="progress / 100"
     :data="data.mission.steps"
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
@@ -74,9 +78,8 @@ import UploadComponent from "./internal-components/UploadComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ExitMissionComponent from "./ExitMissionComponent.vue";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
+import { formatTitle, getEventPeriod } from "../helpers/script_helpers";
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
-import moment from "moment";
 
 const { useActions } = createNamespacedHelpers("missions");
 
@@ -99,8 +102,7 @@ export default {
   emits: ["reload"],
 
   setup(props, { emit }) {
-    const { t } = useI18n(),
-      // eslint-disable-next-line vue/no-setup-props-destructure
+    const // eslint-disable-next-line vue/no-setup-props-destructure
       {
         status,
         mission,
@@ -115,25 +117,19 @@ export default {
       exitMission = ref(false),
       uploadLinks = ref(false);
 
-    const getBadgePaticipantColor = (status) => {
-      switch (status) {
-        case "approved":
-          return "green-7";
-        case "cancelled":
-          return "red-7";
-        case "blocked":
-          return "grey-7";
-        case "analyzing":
-          return "blue-7";
-        case "disapproved":
-          return "red-9";
-      }
+    const badgeColors = {
+      Content_approved: "green-7",
+      Content_received: "blue-7",
+      Content_reproved: "red-9",
+      Content_to_be_improved: "orange",
     };
+
+    const getBadgePaticipantColor = (status) => badgeColors[status] || "gray";
 
     const progress = computed(() =>
         total_partner_contents == 0
           ? 0
-          : (total_partner_contents * 100) / (total_mission_steps * 100)
+          : (total_partner_contents / total_mission_steps) * 100
       ),
       showModal = (type) => {
         switch (type) {
@@ -149,31 +145,30 @@ export default {
         }
       };
 
-    const verifyPeriod = (mission) => mission.time_in_days || mission.start_at,
-      getEventPeriod = (mission) =>
-        mission.time_in_days
-          ? t("missions.time_in_days", { value: mission.time_in_days })
-          : t("missions.period", {
-              d1: moment(mission.start_at).format("DD/MM/YY"),
-              d2: moment(mission.end_at).format("DD/MM/YY"),
-            });
+    const verifyPeriod = (mission) => mission.time_in_days || mission.start_at;
 
     const getCurrentStep = () =>
-        current_mission_steps
-          ? mission.steps.find((e) => e.id == current_mission_steps)
-          : mission.steps[0],
-      uploadBtn = () => {
-        if (status.status == "approved") {
-          let cs = getCurrentStep();
-          if (Object.keys(cs).length)
-            return cs.content.length &&
-              (cs.content[0].status == "Content_received" ||
-                cs.content[0].status == "Content_approved")
-              ? false
-              : true;
-          return true;
-        } else return false;
-      };
+      current_mission_steps
+        ? mission.steps.find((e) => e.id == current_mission_steps)
+        : mission.steps[0];
+
+    const hasContent = (currentStep) => currentStep.content.length;
+
+    const isContentReceivedOrApproved = (currentStep) =>
+      currentStep.content[0].status === "Content_received" ||
+      currentStep.content[0].status === "Content_approved";
+
+    const uploadBtn = () => {
+      const currentStep = getCurrentStep();
+
+      if (status.status !== "approved") return false;
+
+      if (!Object.keys(currentStep).length) return true;
+
+      return (
+        !hasContent(currentStep) || !isContentReceivedOrApproved(currentStep)
+      );
+    };
 
     return {
       progress,
@@ -182,11 +177,12 @@ export default {
       exitMission,
       showModal,
       uploadBtn,
+      formatTitle,
       verifyPeriod,
       getEventPeriod,
       getCurrentStep,
       getBadgePaticipantColor,
-      progressLabel: computed(() => (progress.value * 100).toFixed(0) + "%"),
+      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
       closeModal: async () => {
         emit("reload", false);
         uploadLinks.value = false;

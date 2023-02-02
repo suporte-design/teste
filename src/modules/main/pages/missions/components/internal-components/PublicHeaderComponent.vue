@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-sm bg-white">
+  <div class=" bg-white" :class="$q.platform.is.mobile ? 'q-pa-lg' : 'q-pa-md'">
     <div
       class="row"
       :class="{
@@ -7,17 +7,38 @@
         'justify-between': $q.platform.is.desktop,
       }"
     >
-      <div :class="$q.platform.is.desktop ? 'q-ml-lg' : ''">
-        <q-img src="/flip/flip-icon.png" width="60px" />
+      <div
+        :class="
+          $route.params.slugCompany == 'all'
+            ? ''
+            : $q.platform.is.mobile
+            ? 'col-12 text-center'
+            : ''
+        "
+      >
+        <q-img
+          :src="
+            $route.params.slugCompany != 'all' ? logo : '/flip/flip-icon.png'
+          "
+          :width="$route.params.slugCompany != 'all' ? '105px' : '85px'"
+          :class="
+            $route.params.slugCompany != 'all'
+              ? $q.platform.is.mobile
+                ? 'q-mt-lg '
+                : 'q-mt-sm'
+              : ''
+          "
+        />
       </div>
 
       <template v-if="$q.platform.is.mobile">
         <div>
           <q-btn
+            v-if="$route.params.slugCompany == 'all'"
             unelevated
             color="dark"
             icon="language"
-            class="default-rounded q-ml-xl q-mt-sm"
+            class="default-rounded q-ml-xl q-mt-lg"
             :label="$t('missions.return_site')"
           />
         </div>
@@ -42,29 +63,32 @@
       </template>
 
       <template v-else>
-        <q-tabs
-          dense
-          no-caps
-          align="left"
-          v-model="tab"
-          narrow-indicator
-          v-if="$route.name == 'public.missions'"
-          @update:model-value="onTabChange"
-        >
-          <q-tab
-            :name="tab"
-            :ripple="false"
-            :label="$t('missions.' + tab)"
-            v-for="(tab, i) in ['notEnrolled', 'finished']"
-            :key="i"
-          />
-        </q-tabs>
-        <div class="q-mt-sm">
+        <div class="q-mt-lg">
+          <q-tabs
+            dense
+            no-caps
+            align="left"
+            v-model="tab"
+            narrow-indicator
+            v-if="$route.name == 'public.missions'"
+            @update:model-value="onTabChange"
+          >
+            <q-tab
+              :name="tab"
+              :ripple="false"
+              :label="$t('missions.' + tab)"
+              v-for="(tab, i) in ['notEnrolled', 'finished']"
+              :key="i"
+            />
+          </q-tabs>
+        </div>
+        <div class="q-mt-lg">
           <q-btn
             unelevated
             color="dark"
             icon="language"
             class="default-rounded"
+            v-if="$route.params.slugCompany == 'all'"
             :label="$t('missions.return_site')"
           />
         </div>
@@ -78,6 +102,13 @@ import { ref, watch } from "vue";
 
 export default {
   name: "PublicHeaderComponent",
+
+  props: {
+    logo: {
+      type: String,
+      required: true,
+    },
+  },
 
   emits: ["tabChange"],
 

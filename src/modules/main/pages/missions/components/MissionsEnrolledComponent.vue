@@ -9,7 +9,7 @@
     >
       <div
         :key="`xs-${mission.id}`"
-        class="col-12"
+        class="col-12 q-mt-md"
         :class="$q.screen.width <= 1368 ? 'col-md-4' : 'col-md-3'"
         v-for="mission in mission_enrolled"
       >

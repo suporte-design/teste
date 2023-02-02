@@ -1,25 +1,10 @@
 import { Notify } from "quasar";
 import i18n from "@/i18n/wrappers/i18n";
+import { logOutOnUnauthorized } from "@/modules/auth/storage";
 const t = i18n.global.t;
 
-/**
- *
- * @param {String} message
- * @param {Boolean} translate
- * @returns {String}
- */
-const getMessage = (message, translate) => {
-  if (translate) {
-    return t(message);
-  }
+const getMessage = (message, translate) => (translate ? t(message) : message);
 
-  return message;
-};
-
-/**
- * @param message
- * @param translate
- */
 export const notifySuccess = (message = "notify.success", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
@@ -29,18 +14,10 @@ export const notifySuccess = (message = "notify.success", translate = true) => {
   });
 };
 
-/**
- * @param message
- * @param translate
- */
 export const notifyInfo = (message, translate = true) => {
   Notify.create(getMessage(message, translate));
 };
 
-/**
- * @param message
- * @param translate
- */
 export const notifyError = (message = "notify.error", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
@@ -50,9 +27,6 @@ export const notifyError = (message = "notify.error", translate = true) => {
   });
 };
 
-/**
- * @param errors
- */
 export const showNotifyFailToResponses422 = (errors) => {
   const allErrors = errors.errors;
   Object.values(allErrors).forEach((message) => {
@@ -65,15 +39,16 @@ export const showNotifyFailToResponses422 = (errors) => {
 };
 
 /**
- * @param errors
+ * notification to fail responses
  */
 export const showNotifyFailToResponses = (errors) => {
-  const allErrors = errors.response.data.errors;
-  Object.values(allErrors).forEach((message) => {
-    Notify.create({
-      message: message,
-      color: "red",
-      position: "top-right",
+  const errorData = errors.response.data;
+  if (errorData.errors) {
+    const allErrors = errors.response.data.errors;
+    Object.values(allErrors).forEach((message) => {
+      notifyError(message, false);
     });
-  });
+  } else notifyError(errorData.message, false);
+
+  logOutOnUnauthorized(errorData.message);
 };

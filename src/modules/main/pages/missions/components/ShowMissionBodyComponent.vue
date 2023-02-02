@@ -1,14 +1,8 @@
 <template>
-  <div
-    :class="{
-      'q-mt-lg': wrappedLayout,
-      'col-12': wrappedLayout,
-      'col-md-8': !wrappedLayout,
-    }"
-  >
+  <div class="col-12 col-md-8">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
-      :class="$q.platform.is.desktop ? 'q-mr-md' : ''"
+      :class="$q.screen.width > 1025 ? 'q-mr-md' : 'q-mt-md'"
     >
       <div class="text-h6 text-uppercase" v-html="$t('missions.briefing')" />
       <div
@@ -39,39 +33,26 @@
       </div>
     </div>
   </div>
-  <div :class="{ 'col-12': wrappedLayout, 'col-md-4': !wrappedLayout }">
+  <div class="col-12 col-md-4">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
     >
       <template v-if="$route.name !== 'view-finished'">
         <q-btn
-          v-if="$route.name == 'public.missions-show'"
           unelevated
           color="dark"
-          @click="wantEnrollFn()"
-          :label="$t('missions.enroll')"
-          :class="{
-            'q-mb-lg': !wrappedLayout,
-          }"
-          class="default-rounded text-weight-regular full-width"
-        />
-        <q-btn
-          v-else
-          unelevated
-          color="dark"
-          @click="enrollFn()"
+          @click="isPublicRoute ? wantEnrollFn() : enrollFn()"
           :label="
-            $t(
-              mission.participants.length
-                ? 'missions.cant_enroll'
-                : 'missions.enroll'
-            )
+            $t(getButtonLabel(mission, isPublicRoute ? 'public' : 'private'))
           "
-          :disable="mission.participants.length ? true : false"
+          :disable="
+            verifyDisable(mission, isPublicRoute ? 'public' : 'private')
+          "
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
-          class="default-rounded text-weight-regular full-width"
+          class="default-rounded text-weight-bolder full-width q-pa-md"
+          style="font-size: 14pt;"
         />
 
         <div
@@ -81,49 +62,55 @@
           }"
         >
           <span style="font-size: 12pt;">
-            <q-icon name="monetization_on" />
+            <q-icon name="monetization_on" class="label-color" />
             <span
-              v-if="mission.rewards.length && mission.credits_if_complete"
+              class="label-color"
               v-html="
-                $t('missions.credit_if_complete_with_reward', {
-                  value: mission.credits_if_complete,
-                })
+                getLabel(mission.rewards.length, mission.credits_if_complete)
               "
-            />
-            <span
-              v-else-if="!mission.rewards.length && mission.credits_if_complete"
-              v-html="
-                $t('missions.credit_if_complete_show', {
-                  value: mission.credits_if_complete,
-                })
-              "
-            />
-            <span
-              v-else
-              v-html="$t('missions.credit_if_complete_only_reward')"
             />
           </span>
         </div>
       </template>
-      <div
-        :class="$route.name !== 'view-finished' ? 'q-mt-lg' : ''"
-        v-if="mission.start_at"
-      >
+
+      <div class="q-mt-md">
         <div
           class="text-h6 text-uppercase"
-          v-html="$t('missions.period_label')"
+          v-html="$t('missions.participants')"
         />
-        <div class="q-mt-sm">
-          <q-icon name="event" style="font-size: 14pt;" />
-          <span
-            v-html="
-              $t('missions.requirement', {
-                value: getEventPeriod(),
-              })
-            "
-          />
+        <div v-if="mission.limit">
+          <div class="q-mt-sm">
+            <q-icon name="groups" class="icon" />
+            <span
+              v-html="
+                $t('missions.control_participants', {
+                  value1: mission.total_participants,
+                  value2: mission.limit,
+                })
+              "
+            />
+          </div>
+        </div>
+        <div v-else>
+          <div class="q-mt-sm">
+            <span>
+              <q-icon name="groups" class="icon" />
+              <span v-html="$t('missions.enroll_no_limit')" />
+            </span>
+          </div>
         </div>
       </div>
+
+      <template v-for="(p, i) in periods" :key="i">
+        <div :class="'q-mt-lg'" v-if="p.verify">
+          <div class="text-h6 text-uppercase" v-html="$t(p.label)" />
+          <div class="q-mt-sm">
+            <q-icon name="event" style="font-size: 14pt;" />
+            <span v-html="p.value" class="q-ml-sm" />
+          </div>
+        </div>
+      </template>
+
       <div class="q-mt-lg">
         <div
           class="text-h6 text-uppercase"
@@ -180,8 +167,13 @@
 </template>
 
 <script>
+import {
+  getLabel,
+  getEventPeriod,
+  getEventPeriodSubs,
+} from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
-import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
 import { Platform } from "quasar";
 import moment from "moment";
 import { ref } from "vue";
@@ -193,6 +185,7 @@ export default {
     RewardCardComponent,
   },
 
+  
   props: {
     mission: {
       type: Object,
@@ -203,38 +196,102 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
-    const { t } = useI18n(),
-      getRequirement = (helper, value) => helper.replace("{value}", value),
+    const route = useRoute();
+
+    const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
         Platform.is.mobile || document.body.getBoundingClientRect().width < 800
       ),
-      wantEnrollFn = () => emit("wantEnroll");
+      wantEnrollFn = () => emit("wantEnroll"),
+      subStartDate = ref(null),
+      subEndDate = ref(null),
+      nowDate = ref(null);
 
-    const getEventPeriod = () =>
-      props.mission.time_in_days
-        ? t("missions.time_in_days", {
-            value: props.mission.time_in_days,
-          })
-        : t("missions.period", {
-            d1: moment(props.mission.start_at).format("DD/MM/YYYY"),
-            d2: moment(props.mission.end_at).format("DD/MM/YYYY"),
-          });
+    const periods = ref([
+      {
+        verify: props.mission.subscribe_start_at,
+        label: "missions.period_subs_label",
+        value: getEventPeriodSubs(props.mission),
+      },
+      {
+        verify: props.mission.start_at,
+        label: "missions.period_label",
+        value: getEventPeriod(props.mission),
+      },
+    ]);
+
+    const verifyDisable = (
+      {
+        limit,
+        participants,
+        total_participants,
+        subscribe_vigente,
+        subscribe_start_at,
+        subscribe_end_at,
+      },
+      type
+    ) => {
+      if (type === "private" && participants.length) return true;
+
+      subStartDate.value = moment(subscribe_start_at);
+      subEndDate.value = moment(subscribe_end_at);
+      nowDate.value = moment();
+
+      if (subscribe_vigente == false)
+        return nowDate.value.isBetween(subStartDate.value, subEndDate.value)
+          ? false
+          : true;
+
+      if (limit && limit <= total_participants) return true;
+
+      return false;
+    };
+
+    const getButtonLabel = (
+      { limit, participants, total_participants, subscribe_vigente },
+      type // public or private
+    ) => {
+      if (type === "private" && participants.length)
+        return "missions.cant_enroll";
+
+      if (subscribe_vigente === false) {
+        if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
+        else if (nowDate.value < subStartDate.value)
+          return "missions.enroll_not_started";
+      }
+
+      if (limit && limit <= total_participants) return "missions.enroll_limit";
+
+      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
+    };
 
     return {
+      periods,
+      nowDate,
+      subEndDate,
+      subStartDate,
       wrappedLayout,
+      isPublicRoute: route.name == "public.missions-show",
       enrollFn,
+      getLabel,
       wantEnrollFn,
+      verifyDisable,
       getRequirement,
       getEventPeriod,
+      getButtonLabel,
     };
   },
 };
 </script>
 
 <style scoped lang="scss">
+@import "src/styles/app.scss";
 .icon {
   font-size: 14pt;
   margin-right: 5px;
+}
+.label-color {
+  color: $pinkColorSite;
 }
 </style>

@@ -1,12 +1,12 @@
 import i18n from "@/i18n/wrappers/i18n";
+import moment from "moment";
 
 const t = i18n.global.t;
-/**
- * to money value format
- *
- * @param value
- * @returns {string}
- */
+
+export const formatDate = (date) => moment(date).format("DD/MM/YY");
+
+export const formatFullDate = (date) => moment(date).format("DD/MM/YYYY");
+
 export function toMoney(value) {
   return parseFloat(value)
     .toFixed(2)
@@ -14,12 +14,6 @@ export function toMoney(value) {
     .replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
 }
 
-/**
- * to money value with local format
- *
- * @param value
- * @returns {string}
- */
 export function toMoneyLabel(value) {
   return `${t("global.moneyTypeLabel")} ${toMoney(value)}`;
 }
@@ -48,12 +42,6 @@ export function validateLuhn(number) {
 }
 
 
-/**
- * to money value with local format
- *
- * @param value
- * @returns {string}
- */
 export function checkPrePaidCardNumber(value) {
   let cardNumberLength = false;
   if (value.length == 19 && duplicateCount(value.substring(7, 19))) {
@@ -65,3 +53,4 @@ export function checkPrePaidCardNumber(value) {
   }
   return t("validations.numbers_manipulations.invalid_number_card");
 }
+

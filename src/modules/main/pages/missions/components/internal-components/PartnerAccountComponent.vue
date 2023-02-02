@@ -8,12 +8,12 @@
         class="text-uppercase q-mb-sm text-weight-bold "
         v-html="$t('missions.my_data')"
       />
-      <p :key="i" v-for="(d, i) in completedData">
+      <div :key="i" v-for="(d, i) in completedData">
         <q-icon name="arrow_right" />
         <span
           v-html="$t(`missions.data.${d}`, { value: getPartnerAccount[d] })"
         />
-      </p>
+      </div>
     </div>
     <div
       v-if="nullData.length"
@@ -24,9 +24,9 @@
         class="text-uppercase q-mb-sm text-weight-bold"
         v-html="$t('missions.data_pending')"
       />
-      <p :key="i" v-for="(d, i) in nullData">
+      <div :key="i" v-for="(d, i) in nullData">
         <q-icon name="close" color="red" /> {{ $t(`missions.${d}`) }}
-      </p>
+      </div>
     </div>
   </div>
 </template>

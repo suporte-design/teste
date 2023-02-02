@@ -16,7 +16,7 @@ export default [
     },
   },
   {
-    path: "/missions/public",
+    path: "/public/missions/:slugCompany",
     name: "public.missions",
     component: () => import("./pages/missions/PublicMissionPage"),
     meta: {
@@ -24,7 +24,7 @@ export default [
     },
   },
   {
-    path: "/missions/public/:slug",
+    path: "/public/mission/:slug",
     name: "public.missions-show",
     component: () => import("./pages/missions/PublicShowMissionPage"),
     meta: {
@@ -274,7 +274,7 @@ export default [
       {
         path: "missions/:slug",
         name: "view-mission",
-        component: () => import("./pages/missions/ViewMissionPage"),
+        component: () => import("./pages/missions/ShowMissionPage"),
         meta: {
           visible: false,
         },
@@ -282,7 +282,7 @@ export default [
       {
         path: "missions/finished/:slug",
         name: "view-finished",
-        component: () => import("./pages/missions/ViewMissionPage"),
+        component: () => import("./pages/missions/ShowMissionPage"),
         meta: {
           visible: false,
         },
@@ -390,6 +390,9 @@ export default [
     name: "404",
   },
   {
+    meta: {
+      noAuth: true,
+    },
     path: "/:catchAll(.*)*",
     component: () => import("./views/404"),
   },

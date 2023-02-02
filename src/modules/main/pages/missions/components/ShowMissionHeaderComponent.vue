@@ -12,9 +12,9 @@
           <q-badge
             rounded
             :key="i"
-            color="yellow-9"
+            color="info"
             :label="hashtag"
-            class="q-pa-sm"
+            class="q-pa-sm text-weight-bold"
             v-for="(hashtag, i) in JSON.parse(mission.hashtags)"
           />
         </div>
@@ -48,7 +48,6 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useI18n } from "vue-i18n";
-import moment from "moment";
 import { ref } from "vue";
 
 const useAssents = createNamespacedHelpers("assents");
@@ -69,41 +68,27 @@ export default {
       { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       getImage = (asset) => (asset ? asset.url : ImgNotFound);
 
-    const verifyPeriod = (mission) => mission.time_in_days || mission.start_at,
-      getEventPeriod = (mission) =>
-        mission.time_in_days
-          ? t("missions.time_in_days", { value: mission.time_in_days })
-          : t("missions.period", {
-              d1: moment(mission.start_at).format("DD/MM/YY"),
-              d2: moment(mission.end_at).format("DD/MM/YY"),
-            });
-
     const filterNetworks = (networks) =>
       networks.filter(
         (network, index, self) =>
-          index ===
-          self.findIndex(
-            (t) =>
-              t.icon === network.icon &&
-              t.icon === network.icon &&
-              t.icon === network.icon
-          )
+          index === self.findIndex((t) => t.icon === network.icon)
       );
 
     networks.value = props.mission.mission_include
       .filter((i) => i.target_name !== t("missions.targets.flip"))
-      .map((i) => ({
-        icon:
-          i.target_name == t("missions.targets.social")
-            ? "fas fa-globe"
-            : `fab fa-${i.target_name.toLowerCase()}`,
-      }));
+      .map((i) => {
+        let icon = "";
+        if (i.target_name === t("missions.targets.social")) {
+          icon = `fab fa-google-${i.target_name.toLowerCase()}`;
+        } else if (i.target_name === t("missions.targets.social")) {
+          icon = "fas fa-globe";
+        } else icon = `fab fa-${i.target_name.toLowerCase()}`;
+        return { icon };
+      });
 
     return {
       networks,
       getImage,
-      verifyPeriod,
-      getEventPeriod,
       filterNetworks,
     };
   },

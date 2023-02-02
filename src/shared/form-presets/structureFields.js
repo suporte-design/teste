@@ -3,6 +3,7 @@ import {
   brUFs,
   educationLevels,
   typesAsValues,
+  genderOption
 } from "@/shared/form-presets/data";
 
 /**
@@ -175,8 +176,9 @@ const data = {
     maxlength: "15",
   },
   sex: {
+    options:genderOption(),
     icon: "fas fa-venus-mars",
-    type: "text",
+    type: "select",
     name: "sex",
     label: labels.sex,
     maxlength: null,

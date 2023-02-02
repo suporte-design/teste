@@ -6,10 +6,15 @@
         :miniState="miniState"
         v-if="!getDefaultRoutes(route)"
       />
-      <menu-item
+            <menu-item
         :route="route"
         :miniState="miniState"
         v-else-if="route.name == 'courses' && getCoursesTotal > 0"
+      />
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'store' && partner.id != 7112 "
       />
       <menu-item
         :route="route"
@@ -28,7 +33,9 @@
         :miniState="miniState"
         v-else-if="route.name == 'exit'"
       />
+
     </template>
+
   </q-list>
   <contact-component
     v-model="showModal"
@@ -44,6 +51,9 @@ import MenuItem from "./menu-item.vue";
 import { useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 import { sortBy } from "lodash";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+
+const partnerNamespace = createNamespacedHelpers("partner");
 
 export default {
   name: "menu-list",
@@ -57,6 +67,9 @@ export default {
   components: { ContactComponent, MenuItem },
 
   setup() {
+        const { partner } = partnerNamespace.useGetters({
+        partner: "getPartner",
+      });
     const routes = sortBy(
         useRouter()
           .getRoutes()
@@ -64,7 +77,7 @@ export default {
         (r) => r.meta.sort,
         "asc"
       ),
-      customRoutes = ref(["courses", "forum", "exit", "missions"]),
+      customRoutes = ref(["courses", "forum", "exit", "missions","store"]),
       showModal = ref(false),
       showItem = ref(false),
       {
@@ -96,8 +109,8 @@ export default {
           showItem.value = !showItem.value;
       });
     });
-
     return {
+      partner,
       routes,
       showItem,
       showModal,

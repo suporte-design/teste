@@ -1,6 +1,6 @@
 <template>
   <div
-    class="q-ma-sm default-shadow default-card-border bg-white q-pa-md default-rounded"
+    class="q-mb-md default-shadow default-card-border bg-white q-pa-md default-rounded"
   >
     <div class="row">
       <div class="col-12 col-md-2">
@@ -12,7 +12,7 @@
             color="dark"
             icon="visibility"
             v-if="tab !== 'inProgress'"
-            :label="$t('missions.show_more')"
+            :label="$t('missions.show_more_mission')"
             @click.prevent="
               redirect(
                 tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -36,11 +36,13 @@
         </q-card-action>
       </div>
       <div class="col-12 col-md-4">
-        <basic-info-component
-          :mission="tab == 'notEnrolled' ? mission : mission.mission"
-          v-if="tab !== 'inProgress'"
-        />
-        <manage-component :data="mission" v-if="tab == 'inProgress'" />
+        <div class="q-ma-sm">
+          <basic-info-component
+            :mission="tab == 'notEnrolled' ? mission : mission.mission"
+            v-if="tab !== 'inProgress'"
+          />
+          <manage-component :data="mission" v-if="tab == 'inProgress'" />
+        </div>
       </div>
       <div
         class="col-12 col-md-6"
@@ -48,24 +50,27 @@
       >
         <div
           class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-          v-html="$t('missions.briefing')"
+          v-html="$t('missions.description')"
         />
         <div
           class="text-justify"
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span
-            :class="$q.screen.width > 1368 ? 'font-size-1' : 'font-size-2'"
+            :class="'card-data'"
             v-if="
-              tab == 'notEnrolled' ? mission.briefing : mission.mission.briefing
+              tab == 'notEnrolled'
+                ? mission.short_description
+                : mission.mission.short_description
             "
           >
             <span
               v-html="
-                getBriefing(
+                getDescription(
                   tab == 'notEnrolled'
-                    ? mission.briefing
-                    : mission.mission.briefing
+                    ? mission.short_description
+                    : mission.mission.short_description,
+                  $q
                 )
               "
             />
@@ -82,7 +87,11 @@
               >{{ $t("missions.show_more") }}</a
             >
           </span>
-          <div v-else v-html="$t('missions.not_briefing')" />
+          <div
+            v-else
+            class="card-data"
+            v-html="$t('missions.not_description')"
+          />
         </div>
       </div>
     </div>
@@ -96,10 +105,10 @@
 <script>
 import FinishedDetailsComponent from "./internal-components/FinishedDetailsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { getDescription } from "../helpers/script_helpers";
 import BasicInfoComponent from "./BasicInfoComponent.vue";
 import ManageComponent from "./ManageComponent.vue";
 import { useRouter } from "vue-router";
-import { useQuasar } from "quasar";
 import { ref } from "vue";
 
 const useAssents = createNamespacedHelpers("assents"),
@@ -127,7 +136,6 @@ export default {
 
   setup(props) {
     const router = useRouter(),
-      $q = useQuasar(),
       finishedModal = ref(false);
 
     const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
@@ -140,16 +148,15 @@ export default {
       { asset, mission } = props.mission;
 
     const getImage = () =>
-        props.tab == "notEnrolled"
-          ? asset
-            ? asset.url
-            : ImgNotFound
-          : mission.asset
-          ? mission.asset.url
-          : ImgNotFound,
-      getBriefing = (briefing) =>
-        briefing.substring(0, $q.screen.width < 1600 ? 300 : 450) + "...",
-      redirect = (slug) =>
+      props.tab == "notEnrolled"
+        ? asset
+          ? asset.url
+          : ImgNotFound
+        : mission.asset
+        ? mission.asset.url
+        : ImgNotFound;
+
+    const redirect = (slug) =>
         fetchShowMission({ slug }).then(() => {
           router.push({
             name: props.tab == "notEnrolled" ? "view-mission" : "view-finished",
@@ -167,7 +174,7 @@ export default {
       redirect,
       getImage,
       getDetails,
-      getBriefing,
+      getDescription,
     };
   },
 };

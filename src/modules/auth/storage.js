@@ -22,3 +22,10 @@ export const deleteLocalToken = () => localStorage.removeItem("token");
  * @param token
  */
 export const setLocalToken = (token) => localStorage.setItem("token", token);
+
+export const logOutOnUnauthorized = (message) => {
+  if (message.toLowerCase() === "unauthorized") {
+    deleteLocalToken();
+    window.location.reload();
+  }
+};

@@ -30,7 +30,28 @@
                 :completedData="completedData"
                 :getPartnerAccount="getPartnerAccount"
               />
+              <div>
+                <div class="q-pa-md default-rounded text-justify">
+                  <span v-html="$t('missions.enroll_conditions')" />
+                </div>
+                <div class="row">
+                  <div class="col-md-6" style="margin: auto;">
+                    <q-input dense autofocus filled v-model="confirmValue" />
+                  </div>
+                </div>
+              </div>
+              <div class="q-gutter-sm q-mt-md">
+                <span
+                  ><q-checkbox v-model="terms" />
+                  <span
+                    @click="showTermFn()"
+                    v-html="$t('missions.terms')"
+                    class="term-link"
+                  />
+                </span>
+              </div>
             </div>
+
             <div v-if="step == 2">
               <div
                 class="bg-yellow-4 q-pa-md default-rounded q-mb-lg text-justify"
@@ -50,6 +71,7 @@
                 />
               </div>
             </div>
+
             <q-separator class="q-ma-md" />
             <q-card-actions align="right">
               <q-btn
@@ -67,7 +89,7 @@
                 color="dark"
                 type="submit"
                 :loading="in_request"
-                :disable="nullData.length > 0"
+                :disable="!ableButton()"
                 :label="$t('missions.to_progress')"
                 class="default-rounded text-weight-regular"
               />
@@ -100,16 +122,26 @@ export default {
       type: String,
       required: true,
     },
+    term: {
+      type: String,
+      required: true,
+    },
   },
 
-  setup() {
+  emits: ["showTerm"],
+
+  setup(props, { emit }) {
     const step = ref(1),
       router = useRouter(),
       { t } = useI18n(),
+      { getSubsQuestions } = useGetters(["getSubsQuestions"]),
+      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
       data = ref([
-        "nome",
+        getPartnerAccount.value.pf_pj.toLowerCase() == "pj"
+          ? "pj_fantasia"
+          : "nome",
         "email_principal",
-        "celular",
+        "fone",
         "end_cep",
         "end_rua",
         "end_numero",
@@ -120,7 +152,10 @@ export default {
       questions = ref([]),
       nullData = ref([]),
       completedData = ref([]),
-      in_request = ref(false);
+      in_request = ref(false),
+      confirmValue = ref(""),
+      terms = ref(false),
+      showTerm = ref(false);
 
     const {
         fetchSubscribe,
@@ -131,8 +166,6 @@ export default {
         "fetchSendAwnswers",
         "fetchMissionsServices",
       ]),
-      { getSubsQuestions } = useGetters(["getSubsQuestions"]),
-      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
       getPartnerData = () => {
         data.value.forEach((i) => {
           if (!getPartnerAccount.value[i]) nullData.value.push(i);
@@ -154,7 +187,7 @@ export default {
             } else
               await fetchMissionsServices().then(() => {
                 notifySuccess(t("missions.register_success"));
-                setTimeout(() => router.push({ name: "missions" }), 1000);
+                router.push({ name: "missions" });
               });
           })
           .finally(() => (in_request.value = false));
@@ -170,27 +203,47 @@ export default {
       clearData = () => {
         questions.value = [];
         step.value = 1;
+        confirmValue.value = "";
       };
+
+    const ableButton = () => {
+      if (terms.value == false) return false;
+      else
+        return (
+          nullData.value.length == 0 &&
+          confirmValue.value.toLowerCase() == t("missions.confirm")
+        );
+    };
 
     onMounted(() => getPartnerData());
 
     return {
       step,
+      terms,
+      showTerm,
       nullData,
       questions,
       in_request,
+      confirmValue,
       completedData,
       getSubsQuestions,
       getPartnerAccount,
       submit,
       clearData,
+      ableButton,
       submitAnswers,
+      showTermFn: () => emit("showTerm"),
     };
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.term-link {
+  color: rgb(38, 46, 93);
+  text-decoration: underline;
+  cursor: pointer;
+}
 .border-left {
   border-left: 1px solid rgb(199, 198, 198);
 }

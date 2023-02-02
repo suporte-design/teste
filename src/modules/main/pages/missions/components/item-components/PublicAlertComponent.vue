@@ -51,6 +51,7 @@
           <q-btn
             color="black"
             class="q-ml-sm"
+            :loading="in_request"
             @click="redirect(slug)"
             :label="$t('missions.go_to_mission')"
           />
@@ -61,16 +62,26 @@
 </template>
 
 <script>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { generateUtmUrl } from "@/shared/helpers/utmHelper";
 import { setLoginRoute } from "@/modules/partner/storage";
 import checkAuth from "@/router/middleware/checkAuth";
 import { useRouter } from "vue-router";
+import { LocalStorage } from "quasar";
 import { ref } from "vue";
+
+const { useActions } = createNamespacedHelpers("auth");
+const partnerNamespace = createNamespacedHelpers("partner");
 
 export default {
   name: "PublicAlertComponent",
 
   props: {
     slug: {
+      type: String,
+      required: true,
+    },
+    mission_title: {
       type: String,
       required: true,
     },
@@ -86,26 +97,62 @@ export default {
 
   setup(props) {
     const userLogged = ref(false),
+      in_request = ref(false),
       router = useRouter(),
       getRequirement = (helper, value) => helper.replace("{value}", value);
 
+    const { slugPartner } = partnerNamespace.useGetters({
+        slugPartner: "getPartnerSlug",
+      }),
+      { fetchPartnerBySlugAction } = partnerNamespace.useActions({
+        fetchPartnerBySlugAction: "fetchPartnerBySlugAction",
+      }),
+      { signOutAction } = useActions({
+        signOutAction: "signOutAction",
+      });
+
+    const setUtmParams = () => {
+      const utmParams = {
+        utm_source: "flipnet",
+        utm_medium: "missoes",
+        utm_campaign: props.mission_title.replace(/ /g, "_"),
+      };
+
+      generateUtmUrl(utmParams);
+    };
+
     const redirect = async (slug) => {
       userLogged.value = await checkAuth();
+      in_request.value = true;
 
       if (!userLogged.value) {
         setLoginRoute(`/missions/${slug}`);
-        router.push({
-          name: "login",
-          params: { slug: props.company_slug },
-        });
-      } else
-        router.push({
-          name: "view-mission",
-          params: { slug },
-        });
+        redirectRoute("login", props.company_slug);
+        setUtmParams();
+      } else {
+        if (slugPartner.value != props.company_slug) {
+          setUtmParams();
+          await signOutAction();
+          await fetchPartnerBySlugAction({ slug: props.company_slug });
+          setLoginRoute(`/missions/${slug}`);
+          redirectRoute("login", props.company_slug);
+        } else {
+          LocalStorage.set("wanna_enroll", true);
+          redirectRoute("view-mission", slug);
+        }
+
+        in_request.value = false;
+      }
     };
 
+    const redirectRoute = (name, slug) =>
+      router.push({
+        name,
+        params: { slug },
+      });
+
     return {
+      in_request,
       redirect,
       getRequirement,
     };
