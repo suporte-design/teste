@@ -19,12 +19,13 @@ export function toMoneyLabel(value) {
 }
 
 export function duplicateCount(string) {
-  const stringArray = string.replaceAll(" ","")
+  const stringUnspaced = string.replaceAll(" ","")
    let regex = (/^(?!(\d)\1{9,})\d*$/);
-   return regex.test(stringArray);
+   return regex.test(stringUnspaced);
 }
 
-export function validateLuhn(number) {
+export function validateLuhn(numberMasked) {
+  const number = numberMasked.replaceAll(" ","")
   let sum = 0;
   let alternate = false;
   for (let i = number.length - 1; i >= 0; i--) {
