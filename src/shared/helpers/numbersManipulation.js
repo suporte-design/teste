@@ -26,24 +26,27 @@ export function toMoneyLabel(value) {
 
 export function duplicateCount(string) {
   const stringArray = string.replaceAll(" ","")
-
-  let numbers = ["0000000000","1111111111","2222222222",
-  "3333333333",
-  "4444444444",
-  "5555555555",
-  "6666666666",
-  "7777777777",
-  "8888888888",
-  "9999999999"]
-  for(let i = 0;i< numbers.length; i++){
-    if(numbers[i] == stringArray){
-      return false
-    }
-  }
-
-return true 
-
+   let regex = (/^(?!(\d)\1{9,})\d*$/);
+   return regex.test(stringArray);
 }
+
+export function validateLuhn(number) {
+  let sum = 0;
+  let alternate = false;
+  for (let i = number.length - 1; i >= 0; i--) {
+    let n = parseInt(number.charAt(i), 10);
+    if (alternate) {
+      n *= 2;
+      if (n > 9) {
+        n = (n % 10) + 1;
+      }
+    }
+    sum += n;
+    alternate = !alternate;
+  }
+  return (sum % 10 === 0);
+}
+
 
 /**
  * to money value with local format
@@ -53,11 +56,10 @@ return true
  */
 export function checkPrePaidCardNumber(value) {
   let cardNumberLength = false;
-  console.log(duplicateCount(value.substring(7, 19)));
   if (value.length == 19 && duplicateCount(value.substring(7, 19))) {
     cardNumberLength = true;
     return (
-      (value.substring(0, 7) == "5290 53" && cardNumberLength) ||
+      (value.substring(0, 7) == "5290 53" && cardNumberLength && validateLuhn(value)) ||
       t("validations.numbers_manipulations.invalid_number_card")
     );
   }
