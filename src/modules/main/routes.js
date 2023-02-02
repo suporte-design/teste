@@ -274,7 +274,7 @@ export default [
       {
         path: "missions/:slug",
         name: "view-mission",
-        component: () => import("./pages/missions/ViewMissionPage"),
+        component: () => import("./pages/missions/ShowMissionPage"),
         meta: {
           visible: false,
         },
@@ -282,7 +282,7 @@ export default [
       {
         path: "missions/finished/:slug",
         name: "view-finished",
-        component: () => import("./pages/missions/ViewMissionPage"),
+        component: () => import("./pages/missions/ShowMissionPage"),
         meta: {
           visible: false,
         },

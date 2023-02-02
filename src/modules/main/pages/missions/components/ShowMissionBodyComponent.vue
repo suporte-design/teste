@@ -1,14 +1,8 @@
 <template>
-  <div
-    :class="{
-      'q-mt-lg': wrappedLayout,
-      'col-12': wrappedLayout,
-      'col-md-8': !wrappedLayout,
-    }"
-  >
+  <div class="col-12 col-md-8">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
-      :class="$q.platform.is.desktop ? 'q-mr-md' : ''"
+      :class="$q.screen.width > 1025 ? 'q-mr-md' : 'q-mt-md'"
     >
       <div class="text-h6 text-uppercase" v-html="$t('missions.briefing')" />
       <div
@@ -39,36 +33,28 @@
       </div>
     </div>
   </div>
-  <div :class="{ 'col-12': wrappedLayout, 'col-md-4': !wrappedLayout }">
+  <div class="col-12 col-md-4">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
     >
       <template v-if="$route.name !== 'view-finished'">
         <q-btn
-          v-if="$route.name == 'public.missions-show'"
           unelevated
           color="dark"
-          @click="wantEnrollFn()"
-          :label="$t('missions.wanna_enroll')"
+          @click="isPublicRoute ? wantEnrollFn() : enrollFn()"
+          :label="
+            $t(getButtonLabel(mission, isPublicRoute ? 'public' : 'private'))
+          "
+          :disable="
+            verifyDisable(mission, isPublicRoute ? 'public' : 'private')
+          "
           :class="{
             'q-mb-lg': !wrappedLayout,
           }"
           class="default-rounded text-weight-bolder full-width q-pa-md"
           style="font-size: 14pt;"
         />
-        <q-btn
-          v-else
-          unelevated
-          color="dark"
-          @click="enrollFn()"
-          :label="$t(getButtonLabel(mission))"
-          :disable="verifyDisable(mission)"
-          :class="{
-            'q-mb-lg': !wrappedLayout,
-          }"
-          class="default-rounded text-weight-bolder full-width q-pa-md"
-          style="font-size: 14pt;"
-        />
+
         <div
           class="text-red-8 text-center"
           :class="{
@@ -88,7 +74,10 @@
       </template>
 
       <div class="q-mt-md">
-        <div class="text-h6 text-uppercase" v-html="$t('Participantes')" />
+        <div
+          class="text-h6 text-uppercase"
+          v-html="$t('missions.participants')"
+        />
         <div v-if="mission.limit">
           <div class="q-mt-sm">
             <q-icon name="groups" class="icon" />
@@ -106,7 +95,7 @@
           <div class="q-mt-sm">
             <span>
               <q-icon name="groups" class="icon" />
-              <span v-html="$t('Nâo há limite de participantes')" />
+              <span v-html="$t('missions.enroll_no_limit')" />
             </span>
           </div>
         </div>
@@ -184,6 +173,7 @@ import {
   getEventPeriodSubs,
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
+import { useRoute } from "vue-router";
 import { Platform } from "quasar";
 import moment from "moment";
 import { ref } from "vue";
@@ -195,6 +185,7 @@ export default {
     RewardCardComponent,
   },
 
+  
   props: {
     mission: {
       type: Object,
@@ -205,6 +196,8 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
+    const route = useRoute();
+
     const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
       wrappedLayout = ref(
@@ -228,16 +221,18 @@ export default {
       },
     ]);
 
-    const verifyDisable = ({
-      limit,
-      participants,
-      total_participants,
-      subscribe_vigente,
-      subscribe_start_at,
-      subscribe_end_at,
-    }) => {
-      if (participants.length) return true;
-      if (limit == total_participants) return true;
+    const verifyDisable = (
+      {
+        limit,
+        participants,
+        total_participants,
+        subscribe_vigente,
+        subscribe_start_at,
+        subscribe_end_at,
+      },
+      type
+    ) => {
+      if (type === "private" && participants.length) return true;
 
       subStartDate.value = moment(subscribe_start_at);
       subEndDate.value = moment(subscribe_end_at);
@@ -248,25 +243,27 @@ export default {
           ? false
           : true;
 
+      if (limit && limit <= total_participants) return true;
+
       return false;
     };
 
-    const getButtonLabel = ({
-      limit,
-      participants,
-      total_participants,
-      subscribe_vigente,
-    }) => {
-      if (participants.length) return "missions.cant_enroll";
+    const getButtonLabel = (
+      { limit, participants, total_participants, subscribe_vigente },
+      type // public or private
+    ) => {
+      if (type === "private" && participants.length)
+        return "missions.cant_enroll";
 
-      if (limit == total_participants) return "missions.enroll_limit";
-
-      if (subscribe_vigente == false) {
+      if (subscribe_vigente === false) {
         if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
         else if (nowDate.value < subStartDate.value)
           return "missions.enroll_not_started";
       }
-      return "missions.enroll";
+
+      if (limit && limit <= total_participants) return "missions.enroll_limit";
+
+      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
     };
 
     return {
@@ -275,6 +272,7 @@ export default {
       subEndDate,
       subStartDate,
       wrappedLayout,
+      isPublicRoute: route.name == "public.missions-show",
       enrollFn,
       getLabel,
       wantEnrollFn,

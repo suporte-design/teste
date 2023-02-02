@@ -3,23 +3,10 @@ import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
 
-/**
- * @param value
- * @returns {*}
- */
 export function toPhone(value) {
   return new StringMask("+00 (00) 0000-0000").apply(value);
 }
 
-/**
- * Calculate a 32 bit FNV-1a hash
- *
- * @param {string} str the input value
- * @param {boolean} [asString=false] set to true to return the hash value as
- *     8-digit hex string instead of an integer
- * @param {integer} [seed] optionally pass the hash of the previous chunk
- * @returns {integer | string}
- */
 export function hashFnv32a(str, asString, seed) {
   /*jshint bitwise:false */
   let i,
@@ -38,33 +25,21 @@ export function hashFnv32a(str, asString, seed) {
   return h_val >>> 0;
 }
 
-/**
- *
- * @param {*} value
- * @param {*} currentValue
- * @param {*} field
- * @returns
- */
 export const emailValidation = (value, currentValue, field) => {
   if (value == "")
-    return (value && value.length > 0) || t("validations.string_manipulations.required_field", {field:
-      field});
+    return (
+      (value && value.length > 0) ||
+      t("validations.string_manipulations.required_field", { field: field })
+    );
   else {
     let validateEmail = /\S+@\S+\.\S+/;
     return (
       (validateEmail.test(value) && value === currentValue) ||
-      t("validations.string_manipulations.unmatched_field", {field:
-        field})
+      t("validations.string_manipulations.unmatched_field", { field: field })
     );
   }
 };
 
-/**
- * check if string is an json
- *
- * @param item
- * @returns {boolean}
- */
 export function isJson(item) {
   item = typeof item !== "string" ? JSON.stringify(item) : item;
 
@@ -74,9 +49,7 @@ export function isJson(item) {
     return false;
   }
 
-  if (typeof item === "object" && item !== null) {
-    return true;
-  }
+  if (typeof item === "object" && item !== null) return true;
 
   return false;
 }

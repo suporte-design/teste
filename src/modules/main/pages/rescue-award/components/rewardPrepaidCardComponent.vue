@@ -4,6 +4,7 @@
       class="q-ma-sm default-rounded text-weight-regular"
       @click="openModal()"
       :disable="disabled"
+      :loading="recuse_in_request"
       unelevated
       color="dark"
       :label="$t('global.select')"
@@ -202,6 +203,7 @@
                 type="text"
                 v-model="cardNumber"
                 label="Número do cartão"
+                lazy-rules="ondemand"
                 :rules="[(value) => checkPrePaidCardNumber(value)]"
               />
             </div>
@@ -241,7 +243,7 @@
     v-model="confirmationDialog"
     :image="'/present-icon.svg'"
     :message="$t('my_points.reward_gift.final_confirmation')"
-    @submit="onSubmit()"
+    @submit="onSubmit(group)"
   />
 </template>
 
@@ -268,12 +270,17 @@ export default {
       type: Object,
       required: true,
     },
+    recuse_in_request: {
+      type: Boolean,
+      required: true,
+    },
   },
 
   setup(props) {
-    const { partner, PrePaidCardInfo } = useGetters({
+    let PrePaidCardInfo = ref(null);
+    const { partner, getPrePaidCardInfo } = useGetters({
         partner: "account/getPartnerAccount",
-        PrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
+        getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
       }),
       { rescueReward, fetchReward, prePaidCardRescue } = useActions({
         rescueReward: "rescue_award/rescueReward",
@@ -312,22 +319,21 @@ export default {
           ? JSON.parse(images).g
           : "/awards-icons/img_not_found.png",
       openModal = async () => {
-        load.value = true;
-        await prePaidCardRescue({ value: props.option.total_points }).then(
-          () => {
-            dialog.value = true;
-          }
-        );
-        load.value = false;
+        await prePaidCardRescue({ value: props.option.total_points });
+        PrePaidCardInfo.value = getPrePaidCardInfo.value;
+        dialog.value = true;
       },
-      onSubmit = () => {
+      onSubmit = (group) => {
+        let prepaidNumber = {accesso_card:cardNumber.value.replaceAll(" ","")}
         let data = {
           partner_email: partner.email_principal,
-          amount: parseFloat(PrePaidCardInfo.value.preco_de),
+          amount: parseFloat(PrePaidCardInfo.value[group].preco_de),
           reward_option_id: props.data.option.reward_option_id,
-          external_id: PrePaidCardInfo.value.codigo,
+          external_id: PrePaidCardInfo.value[group].codigo,
           quantity: 1,
-        };
+          ...(group == 1 && prepaidNumber)
+         };
+
         if (canRescueValue()) {
           rescueReward(data)
             .then(() => {
@@ -342,6 +348,7 @@ export default {
       };
 
     return {
+      PrePaidCardInfo,
       load,
       options,
       group,
@@ -357,7 +364,6 @@ export default {
       confirmationDialog,
       onSubmit,
       checkPrePaidCardNumber,
-      PrePaidCardInfo,
     };
   },
 };
@@ -368,7 +374,6 @@ export default {
   min-width: 60vw;
   max-width: 60vw;
 }
-
 
 .image-align {
   text-align: center;
@@ -414,10 +419,10 @@ export default {
   }
 }
 
-.mobile{
-.width-container {
-  min-width: 95vw;
-  padding-left: 10px;
-}
+.mobile {
+  .width-container {
+    min-width: 95vw;
+    padding-left: 10px;
+  }
 }
 </style>

@@ -55,7 +55,7 @@ import { LocalStorage } from "quasar";
 const { useGetters, useActions } = createNamespacedHelpers("missions");
 
 export default {
-  name: "ViewMissionPage",
+  name: "ShowMissionPage",
 
   components: {
     ShowMissionHeaderComponent,
