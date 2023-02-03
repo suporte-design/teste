@@ -23,8 +23,17 @@ export const deleteLocalToken = () => localStorage.removeItem("token");
  */
 export const setLocalToken = (token) => localStorage.setItem("token", token);
 
-export const logOutOnUnauthorized = (message) => {
-  if (message.toLowerCase() === "unauthorized") {
+
+/**
+ * this function is used to log out the user when the token is expired or is invalid
+ * @param message
+ */
+export const LogOutUnauthenticated = (message) => {
+  const normalizeMessage = message.toLocaleLowerCase().replace(/[^\w\s]/gi, "");
+  if (
+    normalizeMessage === "unauthorized" ||
+    normalizeMessage === "unauthenticated"
+  ) {
     deleteLocalToken();
     window.location.reload();
   }

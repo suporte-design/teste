@@ -1,6 +1,6 @@
 import { Notify } from "quasar";
 import i18n from "@/i18n/wrappers/i18n";
-import { logOutOnUnauthorized } from "@/modules/auth/storage";
+import { LogOutUnauthenticated } from "@/modules/auth/storage";
 const t = i18n.global.t;
 
 const getMessage = (message, translate) => (translate ? t(message) : message);
@@ -50,5 +50,5 @@ export const showNotifyFailToResponses = (errors) => {
     });
   } else notifyError(errorData.message, false);
 
-  logOutOnUnauthorized(errorData.message);
+  LogOutUnauthenticated(errorData.message);
 };
