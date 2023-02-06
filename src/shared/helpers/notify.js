@@ -27,28 +27,22 @@ export const notifyError = (message = "notify.error", translate = true) => {
   });
 };
 
-export const showNotifyFailToResponses422 = (errors) => {
-  const allErrors = errors.errors;
-  Object.values(allErrors).forEach((message) => {
-    Notify.create({
-      message: message,
-      color: "red",
-      position: "top-right",
-    });
-  });
-};
-
 /**
  * notification to fail responses
  */
 export const showNotifyFailToResponses = (errors) => {
   const errorData = errors.response.data;
+
   if (errorData.errors) {
     const allErrors = errors.response.data.errors;
-    Object.values(allErrors).forEach((message) => {
-      notifyError(message, false);
-    });
+    showFailMessages(allErrors);
   } else notifyError(errorData.message, false);
 
   LogOutUnauthenticated(errorData.message);
+};
+
+export const showFailMessages = (messages) => {
+  messages.forEach((message) => {
+    notifyError(message, false);
+  });
 };

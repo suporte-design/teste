@@ -54,12 +54,6 @@ export const getEventPeriodSubs = (mission) =>
   });
 
 /**
- * @param {*} title
- */
-export const formatTitle = (title) =>
-  title.length > 30 ? `${title.substring(0, 30)}...` : title;
-
-/**
  * @param {*} desc
  */
 export const getDescription = (desc, q) =>
