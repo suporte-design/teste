@@ -1,7 +1,4 @@
 import StringMask from "string-mask/src/string-mask";
-import i18n from "@/i18n/wrappers/i18n";
-
-const t = i18n.global.t;
 
 export function toPhone(value) {
   return new StringMask("+00 (00) 0000-0000").apply(value);
@@ -24,21 +21,6 @@ export function hashFnv32a(str, asString, seed) {
   }
   return h_val >>> 0;
 }
-
-export const emailValidation = (value, currentValue, field) => {
-  if (value == "")
-    return (
-      (value && value.length > 0) ||
-      t("validations.string_manipulations.required_field", { field: field })
-    );
-  else {
-    let validateEmail = /\S+@\S+\.\S+/;
-    return (
-      (validateEmail.test(value) && value === currentValue) ||
-      t("validations.string_manipulations.unmatched_field", { field: field })
-    );
-  }
-};
 
 export function isJson(item) {
   item = typeof item !== "string" ? JSON.stringify(item) : item;
