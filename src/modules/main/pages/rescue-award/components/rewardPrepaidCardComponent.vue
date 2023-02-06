@@ -196,15 +196,15 @@
           <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
             <div align="center">
               <q-input
-                style="max-width:350px; width:100%"
-                mask="#### #### #### ####"
-                ref="ageRef"
                 filled
                 type="text"
+                ref="ageRef"
                 v-model="cardNumber"
                 label="Número do cartão"
-                lazy-rules="ondemand"
+                mask="#### #### #### ####"
+                style="max-width:350px; width:100%"
                 :rules="[(value) => checkPrePaidCardNumber(value)]"
+                lazy-rules="ondemand"
               />
             </div>
             <q-toggle
@@ -248,19 +248,20 @@
 </template>
 
 <script>
-import {
-  toMoneyLabel,
-  checkPrePaidCardNumber,
-} from "@/shared/helpers/numbersManipulation";
 import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
+import { checkPrePaidCardNumber } from "@/shared/helpers/validationHelper";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import prePaidCardInformation from "./prePaidCardInformation.vue";
 import { useGetters, useActions } from "vuex-composition-helpers";
-import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { ref } from "vue";
+
 export default {
   name: "rewardPrepaidCardComponent",
+
   components: { prePaidCardInformation, rewardConfirmationModalComponent },
+
   props: {
     option: {
       type: Object,
@@ -278,6 +279,7 @@ export default {
 
   setup(props) {
     let PrePaidCardInfo = ref(null);
+
     const { partner, getPrePaidCardInfo } = useGetters({
         partner: "account/getPartnerAccount",
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
@@ -302,19 +304,22 @@ export default {
           label: t("my_points.reward_pre_paid_card.op1label"),
           value: 1,
         },
-      ],
-      load = ref(false),
+      ];
+
+    const load = ref(false),
       group = ref(0),
       cardNumber = ref(""),
       wasRead = ref(true),
       dialog = ref(false),
       confirm = ref(""),
-      confirmationDialog = ref(false),
-      confirmModal = () => {
+      confirmationDialog = ref(false);
+
+    const confirmModal = () => {
         if (wasRead.value == true) confirmationDialog.value = true;
       },
-      canRescueValue = () => props.data.amount >= props.data.min_value,
-      getImages = (images) =>
+      canRescueValue = () => props.data.amount >= props.data.min_value;
+
+    const getImages = (images) =>
         images != null
           ? JSON.parse(images).g
           : "/awards-icons/img_not_found.png",
@@ -322,48 +327,49 @@ export default {
         await prePaidCardRescue({ value: props.option.total_points });
         PrePaidCardInfo.value = getPrePaidCardInfo.value;
         dialog.value = true;
-      },
-      onSubmit = (group) => {
-        let prepaidNumber = {accesso_card:cardNumber.value.replaceAll(" ","")}
-        let data = {
-          partner_email: partner.email_principal,
-          amount: parseFloat(PrePaidCardInfo.value[group].preco_de),
-          reward_option_id: props.data.option.reward_option_id,
-          external_id: PrePaidCardInfo.value[group].codigo,
-          quantity: 1,
-          ...(group == 1 && prepaidNumber)
-         };
-
-        if (canRescueValue()) {
-          rescueReward(data)
-            .then(() => {
-              fetchReward();
-            })
-            .catch(() => notifyError())
-            .finally(() => {
-              notifySuccess();
-              window.location.reload();
-            });
-        }
       };
 
+    const onSubmit = (group) => {
+      let prepaidNumber = {
+        accesso_card: cardNumber.value.replace(/\s/g, ""),
+      };
+
+      let data = {
+        partner_email: partner.email_principal,
+        amount: parseFloat(PrePaidCardInfo.value[group].preco_de),
+        reward_option_id: props.data.option.reward_option_id,
+        external_id: PrePaidCardInfo.value[group].codigo,
+        quantity: 1,
+        ...(group == 1 && prepaidNumber),
+      };
+
+      if (canRescueValue())
+        rescueReward(data)
+          .then(() => fetchReward())
+          .catch(() => notifyError())
+          .finally(() => {
+            notifySuccess();
+            window.location.reload();
+          });
+    };
+
     return {
-      PrePaidCardInfo,
       load,
-      options,
       group,
-      getImages,
-      cardNumber,
-      openModal,
-      isCompacted,
-      confirmModal,
       dialog,
+      options,
       confirm,
-      toMoneyLabel,
       wasRead,
+      cardNumber,
+      isCompacted,
+      toMoneyLabel,
+      PrePaidCardInfo,
       confirmationDialog,
-      onSubmit,
       checkPrePaidCardNumber,
+      onSubmit,
+      getImages,
+      openModal,
+      confirmModal,
     };
   },
 };
@@ -374,7 +380,6 @@ export default {
   min-width: 60vw;
   max-width: 60vw;
 }
-
 .image-align {
   text-align: center;
 }
@@ -418,7 +423,6 @@ export default {
     width: 100%;
   }
 }
-
 .mobile {
   .width-container {
     min-width: 95vw;

@@ -1,10 +1,11 @@
 <template>
   <div :class="$q.platform.is.desktop ? 'q-ml-lg q-mr-md' : ''">
-    <div
+    <q-item-label
+      lines="1"
       class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
       :class="$q.platform.is.desktop ? '' : 'q-mt-lg text-h6'"
-      v-html="formatTitle(mission.title)"
-    />
+      >{{ mission.title }}</q-item-label
+    >
     <div class="row q-mb-md card-data">
       <div class="col-12 col-md-12 q-mt-md">
         <q-icon name="monetization_on" class="label-color" />
@@ -64,11 +65,7 @@
 
 <script>
 import RewardsComponent from "./internal-components/RewardsComponent.vue";
-import {
-  getLabel,
-  getEventPeriod,
-  formatTitle,
-} from "../helpers/script_helpers";
+import { getLabel, getEventPeriod } from "../helpers/script_helpers";
 import { ref } from "vue";
 
 export default {
@@ -92,7 +89,6 @@ export default {
     return {
       rewardModal,
       getLabel,
-      formatTitle,
       verifyPeriod,
       getEventPeriod,
     };

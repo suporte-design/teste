@@ -62,20 +62,20 @@
           :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
         >
           <span v-if="mission.short_description">
-            <span class="card-data">
-              <span v-html="getDescription(mission.short_description, $q)" />
-              <a
-                href="#"
-                target="_blank"
-                class="text-weight-bolder link-color"
-                @click.prevent="
-                  redirect(
-                    tab == 'notEnrolled' ? mission.slug : mission.mission.slug
-                  )
-                "
-                >{{ $t("missions.show_more") }}
-              </a></span
-            >
+            <q-item-label class="card-data" lines="3">
+              <span v-html="mission.short_description" />
+            </q-item-label>
+            <a
+              href="#"
+              target="_blank"
+              class="text-weight-bolder link-color"
+              @click.prevent="
+                redirect(
+                  tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+                )
+              "
+              >{{ $t("missions.show_more") }}
+            </a>
           </span>
           <div
             v-else

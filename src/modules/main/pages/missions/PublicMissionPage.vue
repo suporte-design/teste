@@ -131,11 +131,9 @@ export default {
 
 <style scoped lang="scss">
 @import "src/styles/app.scss";
-
 .container {
   background-color: $publicBackgroundColor;
 }
-
 .page-body {
   width: $publicContainer;
   margin: auto;

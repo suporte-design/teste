@@ -68,8 +68,8 @@ import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
+import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
-import { notifyError } from "@/shared/helpers/notify";
 import { useRouter, useRoute } from "vue-router";
 import { Field, Form } from "vee-validate";
 import { ref, onMounted } from "vue";
@@ -105,11 +105,11 @@ export default {
         partner: "partner/getPartner",
       });
 
-    const onSubmit = (values, actions) => {
+    const onSubmit = ({ email, password }, actions) => {
       in_request.value = true;
       signInAction({
-        email: values.email,
-        senha: values.password,
+        email,
+        senha: password,
         slug: route.params.slug,
       })
         .then(() => {
@@ -119,12 +119,9 @@ export default {
             deleteLoginRoute();
           } else router.push({ name: "dashboard" });
         })
-        .catch(({ errors, message }) => {
+        .catch((error) => {
+          showFailMessages(error.errors);
           actions.setFieldValue("password", "");
-          const notify = (error) => notifyError(error, false);
-
-          if (errors) Object.values(errors).forEach(notify);
-          if (message) notify(message);
         })
         .finally(() => (in_request.value = false));
     };
@@ -136,13 +133,13 @@ export default {
         };
 
       if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };
-
       router.push(routeConf);
     };
 
     onMounted(() => {
       const loginRoute = getLoginRoute();
       if (loginRoute) hasLoginRoute.value = loginRoute;
+      if (!Object.keys(partner.value).length) router.push({ name: "404" });
     });
 
     return {
