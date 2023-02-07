@@ -60,7 +60,10 @@
 
           <div
             class="bg-grey-4 default-rounded q-mt-sm q-pb-xs"
-            v-if="finished_details.mission.rewards.length"
+            v-if="
+              finished_details.mission.rewards &&
+                finished_details.mission.rewards.length
+            "
           >
             <q-item>
               <q-item-section side>

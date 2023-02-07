@@ -1,5 +1,5 @@
-import { showNotifyFailToResponses } from "@/shared/helpers/notify";
 import * as types from "@/modules/main/pages/missions/store/mutation-types";
+import helpers from "@/shared/helpers";
 import services from "@/shared/http";
 
 export const setMissions = ({ commit }, payload) => {
@@ -64,7 +64,7 @@ export const fetchMissions = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -80,7 +80,7 @@ export const fetchNotSubMissions = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -95,7 +95,7 @@ export const fetchFinishedMissions = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -110,7 +110,7 @@ export const fetchCreateContent = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -125,7 +125,7 @@ export const fetchShowMission = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -140,7 +140,22 @@ export const fetchSubscribe = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchUnsubscribe = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .unsubscribe({ reason: "unsubscribe" }, payload)
+      .then((res) => {
+        dispatch("setSubsQuestions", res);
+        resolve();
+      })
+      .catch((error) => {
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -155,7 +170,7 @@ export const fetchSendAwnswers = ({}, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -170,7 +185,7 @@ export const fetchFinishedDetails = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -185,7 +200,7 @@ export const fetchPublicMissions = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -200,7 +215,7 @@ export const fetchPublicFinished = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });
@@ -215,7 +230,7 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        helpers.notify.showNotifyFailToResponses(error);
         reject(error);
       });
   });

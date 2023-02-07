@@ -104,13 +104,13 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PartnerAccountComponent from "./PartnerAccountComponent.vue";
-import { notifySuccess } from "@/shared/helpers/notify";
-import { onMounted, ref } from "vue";
+import helpers from "@/shared/helpers";
 import { useRouter } from "vue-router";
+import { onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const usePartner = createNamespacedHelpers("account");
-const { useActions, useGetters } = createNamespacedHelpers("missions");
+const usePartner = createNamespacedHelpers("account"),
+  { useActions, useGetters } = createNamespacedHelpers("missions");
 
 export default {
   name: "SubscribeComponent",
@@ -186,7 +186,7 @@ export default {
               step.value = 2;
             } else
               await fetchMissionsServices().then(() => {
-                notifySuccess(t("missions.register_success"));
+                helpers.notify.notifySuccess(t("missions.register_success"));
                 router.push({ name: "missions" });
               });
           })

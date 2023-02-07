@@ -51,7 +51,7 @@
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
   />
-  <exit-mission-component v-model="exitMission" />
+  <exit-mission-component v-model="exitMission" :data="data" />
   <upload-component
     v-if="uploadLinks"
     v-model="uploadLinks"
@@ -61,10 +61,10 @@
 </template>
 
 <script>
+import ExitMissionComponent from "./internal-components/ExitMissionComponent.vue";
 import UploadComponent from "./internal-components/UploadComponent.vue";
 import { getBadgePaticipantColor } from "../helpers/script_helpers";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import ExitMissionComponent from "./ExitMissionComponent.vue";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -146,16 +146,23 @@ export default {
       {
         icon: "menu_open",
         color: "black",
-        tooltip: t("missions.progress_actions.0.label"),
+        tooltip: t("missions.progress_actions.progress_tooltip"),
         action: () => showModal("show"),
         condition: status.status !== "analyzing",
       },
       {
         icon: "upload",
         color: "primary",
-        tooltip: t("missions.progress_actions.1.label"),
+        tooltip: t("missions.progress_actions.content_tooltip"),
         action: () => showModal("upload"),
         condition: uploadBtn(),
+      },
+      {
+        icon: "exit_to_app",
+        color: "red",
+        tooltip: t("missions.progress_actions.exit_tooltip"),
+        action: () => showModal("exit"),
+        condition: true,
       },
     ];
 
