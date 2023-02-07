@@ -54,13 +54,20 @@ export const getEventPeriodSubs = (mission) =>
   });
 
 /**
- * @param {*} title
- */
-export const formatTitle = (title) =>
-  title.length > 30 ? `${title.substring(0, 30)}...` : title;
-
-/**
  * @param {*} desc
  */
 export const getDescription = (desc, q) =>
   desc.substring(0, q.screen.width < 1600 ? 380 : 480) + "...";
+
+/**
+ * @param {*} status
+ */
+export const getBadgePaticipantColor = (status) => {
+  const badgeColors = {
+    Content_approved: "green-7",
+    Content_received: "blue-7",
+    Content_reproved: "red-9",
+    Content_to_be_improved: "orange",
+  };
+  badgeColors[status];
+};

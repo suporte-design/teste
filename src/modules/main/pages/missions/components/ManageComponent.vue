@@ -1,28 +1,26 @@
 <template>
-  <div class="row" v-if="getCurrentStep().content.length">
+  <div class="row">
     <q-space />
     <q-badge
       rounded
       :color="
-        getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
+        getCurrentStep().content.length
+          ? getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
+          : 'grey-7'
       "
       class="text-uppercase card-badge"
-      :label="getCurrentStep().content[0].statuses.description"
+      :label="
+        getCurrentStep().content.length
+          ? getCurrentStep().content[0].statuses.description
+          : $t('missions.no_content_sent')
+      "
     />
   </div>
-  <div class="row" v-else>
-    <q-space />
-    <q-badge
-      rounded
-      color="blue"
-      class="text-uppercase card-badge"
-      :label="$t('missions.no_content_sent')"
-    />
-  </div>
-  <div
-    class="card-title q-mb-sm q-mr-sm text-weight-bolder text-uppercase text-justify"
-    v-html="formatTitle(data.mission.title)"
-  />
+  <q-item-label
+    lines="1"
+    class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
+    >{{ data.mission.title }}</q-item-label
+  >
   <div class="card-data">
     <q-linear-progress size="30px" :value="progress / 100" color="green">
       <div class="absolute-full flex flex-center">
@@ -33,28 +31,17 @@
 
   <q-card-actions class="row q-mt-sm q-pb-none">
     <q-space />
-    <q-btn
-      flat
-      icon="menu_open"
-      color="black"
-      @click="showModal('show')"
-      v-if="data.status.status !== 'analyzing'"
-    >
-      <q-tooltip class="bg-black">{{
-        $t("missions.progress_actions.0.label")
-      }}</q-tooltip>
-    </q-btn>
-    <q-btn
-      flat
-      icon="upload"
-      color="primary"
-      @click="showModal('upload')"
-      v-if="uploadBtn()"
-    >
-      <q-tooltip class="bg-black">{{
-        $t("missions.progress_actions.1.label")
-      }}</q-tooltip>
-    </q-btn>
+    <template v-for="(action, i) in actionsConfig()" :key="i">
+      <q-btn
+        flat
+        :icon="action.icon"
+        :color="action.color"
+        @click="action.action"
+        v-if="action.condition"
+      >
+        <q-tooltip class="bg-black">{{ $t(action.tooltip) }}</q-tooltip>
+      </q-btn>
+    </template>
   </q-card-actions>
 
   <show-steps-component
@@ -75,11 +62,12 @@
 
 <script>
 import UploadComponent from "./internal-components/UploadComponent.vue";
+import { getBadgePaticipantColor } from "../helpers/script_helpers";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ExitMissionComponent from "./ExitMissionComponent.vue";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
-import { formatTitle, getEventPeriod } from "../helpers/script_helpers";
 import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 const { useActions } = createNamespacedHelpers("missions");
 
@@ -102,29 +90,20 @@ export default {
   emits: ["reload"],
 
   setup(props, { emit }) {
-    const // eslint-disable-next-line vue/no-setup-props-destructure
+    const { t } = useI18n(),
+      // eslint-disable-next-line vue/no-setup-props-destructure
       {
         status,
         mission,
         total_mission_steps,
         current_mission_steps,
         total_partner_contents,
-      } = props.data;
-
-    const { fetchMissions } = useActions(["fetchMissions"]);
+      } = props.data,
+      { fetchMissions } = useActions(["fetchMissions"]);
 
     const stepsModal = ref(false),
       exitMission = ref(false),
       uploadLinks = ref(false);
-
-    const badgeColors = {
-      Content_approved: "green-7",
-      Content_received: "blue-7",
-      Content_reproved: "red-9",
-      Content_to_be_improved: "orange",
-    };
-
-    const getBadgePaticipantColor = (status) => badgeColors[status] || "gray";
 
     const progress = computed(() =>
         total_partner_contents == 0
@@ -145,14 +124,10 @@ export default {
         }
       };
 
-    const verifyPeriod = (mission) => mission.time_in_days || mission.start_at;
-
     const getCurrentStep = () =>
       current_mission_steps
         ? mission.steps.find((e) => e.id == current_mission_steps)
         : mission.steps[0];
-
-    const hasContent = (currentStep) => currentStep.content.length;
 
     const isContentReceivedOrApproved = (currentStep) =>
       currentStep.content[0].status === "Content_received" ||
@@ -160,29 +135,41 @@ export default {
 
     const uploadBtn = () => {
       const currentStep = getCurrentStep();
-
       if (status.status !== "approved") return false;
-
       if (!Object.keys(currentStep).length) return true;
-
       return (
-        !hasContent(currentStep) || !isContentReceivedOrApproved(currentStep)
+        !currentStep.content.length || !isContentReceivedOrApproved(currentStep)
       );
     };
+
+    const actionsConfig = () => [
+      {
+        icon: "menu_open",
+        color: "black",
+        tooltip: t("missions.progress_actions.0.label"),
+        action: () => showModal("show"),
+        condition: status.status !== "analyzing",
+      },
+      {
+        icon: "upload",
+        color: "primary",
+        tooltip: t("missions.progress_actions.1.label"),
+        action: () => showModal("upload"),
+        condition: uploadBtn(),
+      },
+    ];
 
     return {
       progress,
       stepsModal,
       uploadLinks,
       exitMission,
+      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
       showModal,
       uploadBtn,
-      formatTitle,
-      verifyPeriod,
-      getEventPeriod,
+      actionsConfig,
       getCurrentStep,
       getBadgePaticipantColor,
-      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
       closeModal: async () => {
         emit("reload", false);
         uploadLinks.value = false;

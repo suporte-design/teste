@@ -18,40 +18,30 @@ export function toMoneyLabel(value) {
   return `${t("global.moneyTypeLabel")} ${toMoney(value)}`;
 }
 
-export function duplicateCount(string) {
-  const stringUnspaced = string.replaceAll(" ","")
-   let regex = (/^(?!(\d)\1{9,})\d*$/);
-   return regex.test(stringUnspaced);
-}
+export const validateRepeatedNumbers = (value) => {
+  let validateRepeatedNumbers = /^(?!(\d)\1{3})\d{4}$/;
+  return validateRepeatedNumbers.test(value);
+};
 
-export function validateLuhn(numberMasked) {
-  const number = numberMasked.replaceAll(" ","")
+export const calculateSum = (number, alternate) => {
   let sum = 0;
-  let alternate = false;
   for (let i = number.length - 1; i >= 0; i--) {
     let n = parseInt(number.charAt(i), 10);
     if (alternate) {
       n *= 2;
-      if (n > 9) {
-        n = (n % 10) + 1;
-      }
+      if (n > 9) n = (n % 10) + 1;
     }
     sum += n;
     alternate = !alternate;
   }
-  return (sum % 10 === 0);
-}
+  return sum;
+};
 
+export const validateLuhn = (numberMasked) => {
+  let alternate = false;
 
-export function checkPrePaidCardNumber(value) {
-  let cardNumberLength = false;
-  if (value.length == 19 && duplicateCount(value.substring(7, 19))) {
-    cardNumberLength = true;
-    return (
-      (value.substring(0, 7) == "5290 53" && cardNumberLength && validateLuhn(value)) ||
-      t("validations.numbers_manipulations.invalid_number_card")
-    );
-  }
-  return t("validations.numbers_manipulations.invalid_number_card");
-}
+  const number = numberMasked.replace(/\s/g, ""),
+    sum = calculateSum(number, alternate);
 
+  return sum % 10 === 0;
+};
