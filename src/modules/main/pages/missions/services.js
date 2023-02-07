@@ -68,6 +68,12 @@ export default {
     baseURL: baseUrlMissions,
   }),
 
+  unsubscribe: () => ({
+    method: "POST",
+    url: "/api/v1/subscribe/unsubscribe/{id}",
+    baseURL: baseUrlMissions,
+  }),
+
   /**
    * @api-version 1
    * @returns {{method: string, url: string, baseURL: string}}

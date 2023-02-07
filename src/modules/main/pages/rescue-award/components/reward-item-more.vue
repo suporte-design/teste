@@ -60,8 +60,8 @@
         </div>
       </q-card-section>
       <q-card-actions align="center" class="text-primary">
-        <q-btn color="dark" label="Enviar" @click="onButtonClick" />
-        <q-btn color="dark" label="Cancelar" v-close-popup />
+        <q-btn color="dark" :label="$t('global.send')" @click="onButtonClick" />
+        <q-btn color="dark" :label="$t('global.cancel')" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>

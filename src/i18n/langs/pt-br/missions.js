@@ -42,18 +42,9 @@ export default {
   },
 
   progress_actions: {
-    0: {
-      icon: "menu_open",
-      color: "black",
-      label: "Meu Progresso",
-      type: "show",
-    },
-    1: {
-      icon: "upload",
-      color: "primary",
-      label: "Enviar Conteúdo",
-      type: "upload",
-    },
+    progress_tooltip: "Meu Progresso",
+    content_tooltip: "Enviar Conteúdo",
+    exit_tooltip: "Sair da missão",
   },
 
   go_to_mission: "Ir para a missão",
@@ -141,6 +132,7 @@ export default {
 
   enroll: "Quero me inscrever",
   cant_enroll: "Você já está inscrito nessa missão",
+  is_unsubscribed: "Você deixou essa missão",
   enroll_modal: "Inscrever-se",
   wanna_enroll: "Tenho interesse",
   enroll_not_started: "Incrições não iniciadas",

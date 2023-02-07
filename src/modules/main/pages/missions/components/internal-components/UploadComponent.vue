@@ -235,11 +235,13 @@
 </template>
 
 <script>
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { generateformData } from "../../helpers/script_helpers";
 import { computed, onMounted, ref } from "vue";
+import helpers from "@/shared/helpers";
 import { useI18n } from "vue-i18n";
+
+const { notifyError, notifySuccess } = helpers.notify;
 
 const { useActions } = createNamespacedHelpers("missions");
 
@@ -344,11 +346,12 @@ export default {
         (i) => i.target == t("missions.targets.flip")
       );
 
-      option_labels.value = upload_type.value && props.step.targets.length > 1
-        ? 1
-        : !upload_type.value && props.step.targets.length >= 1
-        ? 2
-        : 3;
+      option_labels.value =
+        upload_type.value && props.step.targets.length > 1
+          ? 1
+          : !upload_type.value && props.step.targets.length >= 1
+          ? 2
+          : 3;
 
       content_posted.value = props.step.targets
         .filter((i) => i.target !== t("missions.targets.flip"))

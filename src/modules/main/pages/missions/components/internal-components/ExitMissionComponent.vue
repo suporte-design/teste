@@ -19,6 +19,8 @@
         <q-card-actions align="right">
           <q-btn
             color="black"
+            :loading="in_request"
+            @click="exitMission()"
             class="default-rounded q-pa-md"
             :label="$t('global.confirm')"
           />
@@ -36,8 +38,38 @@
 </template>
 
 <script>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
+
+const { useActions } = createNamespacedHelpers("missions");
+
 export default {
   name: "ExitMissionComponent",
+
+  props: {
+    data: {
+      type: Object,
+      default: () => {},
+    },
+  },
+
+  setup(props) {
+    const in_request = ref(false);
+
+    const { fetchMissionsServices, fetchUnsubscribe } = useActions([
+      "fetchMissionsServices",
+      "fetchUnsubscribe",
+    ]);
+
+    const exitMission = () => {
+      in_request.value = true;
+      fetchUnsubscribe({ id: props.data.id })
+        .then(() => fetchMissionsServices())
+        .finally(() => (in_request.value = false));
+    };
+
+    return { in_request, exitMission };
+  },
 };
 </script>
 

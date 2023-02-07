@@ -185,7 +185,6 @@ export default {
     RewardCardComponent,
   },
 
-  
   props: {
     mission: {
       type: Object,
@@ -253,7 +252,9 @@ export default {
       type // public or private
     ) => {
       if (type === "private" && participants.length)
-        return "missions.cant_enroll";
+        return participants[0].status.status == "cancelled"
+          ? "missions.is_unsubscribed"
+          : "missions.cant_enroll";
 
       if (subscribe_vigente === false) {
         if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
