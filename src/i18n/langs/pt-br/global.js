@@ -32,6 +32,7 @@ export default {
   period: "Periodo",
   moneyIcon: "R$",
   order: "Pedido",
+  send: "Enviar",
   cancel: "Cancelar",
   continue: "Continuar",
   select: "Selecionar",

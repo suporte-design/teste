@@ -260,12 +260,12 @@
           <div align="right">
             <q-btn
               class="button-style"
-              label="Enviar"
+              :label="$t('global.send')"
               color="black"
               type="submit"
             />
             <q-btn
-              label="Cancelar"
+              :label="$t('global.cancel')"
               color="primary"
               flat
               class="q-ml-sm button-style"
