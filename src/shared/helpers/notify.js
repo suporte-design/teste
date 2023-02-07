@@ -32,10 +32,11 @@ export const notifyError = (message = "notify.error", translate = true) => {
  */
 export const showNotifyFailToResponses = (errors) => {
   const errorData = errors.response.data;
-
   if (errorData.errors) {
     const allErrors = errors.response.data.errors;
-    showFailMessages(allErrors);
+    Object.values(allErrors).forEach((message) => {
+      notifyError(message, false);
+    });
   } else notifyError(errorData.message, false);
 
   LogOutUnauthenticated(errorData.message);
