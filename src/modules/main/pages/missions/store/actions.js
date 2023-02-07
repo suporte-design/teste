@@ -1,5 +1,8 @@
 import * as types from "@/modules/main/pages/missions/store/mutation-types";
-import { showNotifyFailToResponses } from "@/shared/helpers/notify";
+import {
+  showNotifyFailToResponses,
+  showFailMessages,
+} from "@/shared/helpers/notify";
 import services from "@/shared/http";
 
 export const setMissions = ({ commit }, payload) => {
@@ -140,7 +143,7 @@ export const fetchSubscribe = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        showFailMessages(Object.values(error.errors));
         reject(error);
       });
   });
