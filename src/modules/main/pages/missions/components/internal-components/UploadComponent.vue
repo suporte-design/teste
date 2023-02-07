@@ -235,13 +235,11 @@
 </template>
 
 <script>
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { generateformData } from "../../helpers/script_helpers";
 import { computed, onMounted, ref } from "vue";
-import helpers from "@/shared/helpers";
 import { useI18n } from "vue-i18n";
-
-const { notifyError, notifySuccess } = helpers.notify;
 
 const { useActions } = createNamespacedHelpers("missions");
 
