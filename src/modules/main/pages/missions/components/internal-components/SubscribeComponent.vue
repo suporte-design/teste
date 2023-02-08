@@ -104,7 +104,7 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PartnerAccountComponent from "./PartnerAccountComponent.vue";
-import helpers from "@/shared/helpers";
+import { notifySuccess } from "@/shared/helpers/notify";
 import { useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -186,7 +186,7 @@ export default {
               step.value = 2;
             } else
               await fetchMissionsServices().then(() => {
-                helpers.notify.notifySuccess(t("missions.register_success"));
+                notifySuccess(t("missions.register_success"));
                 router.push({ name: "missions" });
               });
           })

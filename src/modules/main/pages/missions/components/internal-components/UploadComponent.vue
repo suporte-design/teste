@@ -235,13 +235,11 @@
 </template>
 
 <script>
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { generateformData } from "../../helpers/script_helpers";
 import { computed, onMounted, ref } from "vue";
-import helpers from "@/shared/helpers";
 import { useI18n } from "vue-i18n";
-
-const { notifyError, notifySuccess } = helpers.notify;
 
 const { useActions } = createNamespacedHelpers("missions");
 
@@ -296,13 +294,7 @@ export default {
           (c) => c.url_posted.length > 0
         );
 
-        if (
-          payload.value.title.length == 0 &&
-          payload.value.description.length == 0
-        ) {
-          notifyError(t("missions.validations.data_error"));
-          return;
-        } else if (tab_labels.value.includes("link") && !all_filled) {
+        if (tab_labels.value.includes("link") && !all_filled) {
           notifyError(t("missions.validations.links"));
           return;
         } else if (tab_labels.value.includes("upload") && !file.value) {
