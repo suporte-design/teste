@@ -14,9 +14,14 @@
           :label="$t('global.back')"
         />
         <div>
+          <!--
           <q-img
             style="width: 90px; margin-right: 20px;"
-            :src="getShowPublicMission.partner.logo_foto_link"
+            :src="getImage(getShowPublicMission.partner.logo_foto_link)"
+          />-->
+          <q-img
+            style="width: 90px; margin-right: 20px;"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Android_O_Preview_Logo.png/1024px-Android_O_Preview_Logo.png"
           />
         </div>
       </div>
@@ -54,6 +59,7 @@ import { LocalStorage } from "quasar";
 import { onMounted, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
+const UseAssents = createNamespacedHelpers("assents");
 
 export default {
   name: "PublicMissionPage",
@@ -71,6 +77,7 @@ export default {
       router = useRouter(),
       alertModal = ref(false),
       { getShowPublicMission } = useGetters(["getShowPublicMission"]),
+      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
       { fetchShowPublic } = useActions(["fetchShowPublic"]);
 
     const getPublicReturn = () => {
@@ -81,10 +88,13 @@ export default {
       });
     };
 
+    const getImage = (/*image*/) => ImgNotFound;// (image ? image : ImgNotFound);
+
     onMounted(() => fetchShowPublic({ slug: route.params.slug }));
 
     return {
       alertModal,
+      getImage,
       getShowPublicMission,
       getPublicReturn,
     };

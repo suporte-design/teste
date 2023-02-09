@@ -66,7 +66,7 @@ export default {
     const { t } = useI18n(),
       networks = ref([]),
       { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
-      getImage = (asset) => (asset ? asset.url : ImgNotFound);
+      getImage = (/*asset*/) => /*(asset ? asset.url :*/ ImgNotFound; //);
 
     const filterNetworks = (networks) =>
       networks.filter(
