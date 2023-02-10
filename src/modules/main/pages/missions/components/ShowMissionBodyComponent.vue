@@ -225,7 +225,7 @@ export default {
       { limit, participants, total_participants, subscribe_vigente },
       type
     ) =>
-      (type === "private" && participants.length) ||
+      (type === "private" && participants.length > 0) ||
       !subscribe_vigente ||
       (limit && total_participants >= limit);
 
