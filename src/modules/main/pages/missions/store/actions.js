@@ -233,7 +233,6 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
         reject(error);
       });
   });
