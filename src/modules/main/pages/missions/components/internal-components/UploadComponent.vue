@@ -275,13 +275,14 @@ export default {
       });
 
     const tabs = computed(() => {
+      const allTabs = {
+        1: ["info", "link", "upload"],
+        2: ["info", "link"],
+        3: ["info", "upload"],
+      };
+
       // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-      tab_labels.value =
-        option_labels.value == 1
-          ? ["info", "link", "upload"]
-          : option_labels.value == 2
-          ? ["info", "link"]
-          : ["info", "upload"];
+      tab_labels.value = allTabs[option_labels.value];
 
       return tab_labels.value.map((tab) => ({
         name: tab,
@@ -289,49 +290,48 @@ export default {
       }));
     });
 
+    const isFormValid = () =>
+      tab_labels.value.includes("upload")
+        ? !!file.value
+        : !tab_labels.value.includes("link") ||
+          content_posted.value.every((c) => c.url_posted.length > 0);
+
+    const generateFormData = () => {
+      const formData = generateformData(payload.value);
+      if (tab_labels.value.includes("upload"))
+        formData.append("file[]", file.value);
+      if (tab_labels.value.includes("link"))
+        formData.append("content_posted", JSON.stringify(content_posted.value));
+      return formData;
+    };
+
     const submit = () => {
-        const all_filled = content_posted.value.every(
-          (c) => c.url_posted.length > 0
-        );
+      if (!isFormValid()) notifyError(t("missions.validations.error"));
+      else {
+        let formData = generateFormData();
 
-        if (tab_labels.value.includes("link") && !all_filled) {
-          notifyError(t("missions.validations.links"));
-          return;
-        } else if (tab_labels.value.includes("upload") && !file.value) {
-          notifyError(t("missions.validations.file"));
-          return;
-        } else {
-          let formData = generateformData(payload.value);
+        in_request.value = true;
+        fetchCreateContent(formData)
+          .then(() => {
+            notifySuccess(t("missions.validations.success"));
+            emit("close");
+            clearData();
+          })
+          .finally(() => (in_request.value = false));
+      }
+    };
 
-          if (tab_labels.value.includes("upload"))
-            formData.append("file[]", file.value);
-
-          if (tab_labels.value.includes("link"))
-            formData.append(
-              "content_posted",
-              JSON.stringify(content_posted.value)
-            );
-          in_request.value = true;
-          fetchCreateContent(formData)
-            .then(() => {
-              notifySuccess(t("missions.validations.success"));
-              emit("close");
-              clearData();
-            })
-            .finally(() => (in_request.value = false));
-        }
-      },
-      clearData = () => {
-        payload.value = {
-          title: "",
-          hashtags: [],
-          description: "",
-          mission_todo_id: props.step.id,
-          mission_id: props.step.mission_id,
-        };
-        content_posted.value = [];
-        file.value = null;
+    const clearData = () => {
+      payload.value = {
+        title: "",
+        hashtags: [],
+        description: "",
+        mission_todo_id: props.step.id,
+        mission_id: props.step.mission_id,
       };
+      content_posted.value = [];
+      file.value = null;
+    };
 
     onMounted(() => {
       upload_type.value = props.step.targets.find(

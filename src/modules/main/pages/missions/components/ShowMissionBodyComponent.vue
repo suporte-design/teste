@@ -200,13 +200,13 @@ export default {
     const route = useRoute(),
       q = useQuasar();
 
-    const getRequirement = (helper, value) => helper.replace("{value}", value),
-      enrollFn = () => emit("enroll"),
-      wrappedLayout = ref(q.platform.is.mobile || q.screen.width < 800),
-      wantEnrollFn = () => emit("wantEnroll"),
-      subStartDate = ref(null),
+    const subStartDate = ref(null),
       subEndDate = ref(null),
       nowDate = ref(null);
+
+    const getRequirement = (helper, value) => helper.replace("{value}", value),
+      enrollFn = () => emit("enroll"),
+      wantEnrollFn = () => emit("wantEnroll");
 
     const periods = ref([
       {
@@ -265,14 +265,14 @@ export default {
       nowDate,
       subEndDate,
       subStartDate,
-      wrappedLayout,
-      isPublicRoute: route.name == "public.missions-show",
       enrollFn,
       getLabel,
       wantEnrollFn,
       verifyDisable,
       getRequirement,
       getButtonLabel,
+      isPublicRoute: route.name == "public.missions-show",
+      wrappedLayout: ref(q.platform.is.mobile || q.screen.width < 800),
     };
   },
 };
