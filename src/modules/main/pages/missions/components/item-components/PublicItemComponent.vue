@@ -69,6 +69,7 @@
               href="#"
               target="_blank"
               class="text-weight-bolder link-color"
+              v-if="mission.short_description.length > 200"
               @click.prevent="
                 redirect(
                   tab == 'notEnrolled' ? mission.slug : mission.mission.slug

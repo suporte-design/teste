@@ -14,14 +14,9 @@
           :label="$t('global.back')"
         />
         <div>
-          <!--
           <q-img
             style="width: 90px; margin-right: 20px;"
-            :src="getImage(getShowPublicMission.partner.logo_foto_link)"
-          />-->
-          <q-img
-            style="width: 90px; margin-right: 20px;"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Android_O_Preview_Logo.png/1024px-Android_O_Preview_Logo.png"
+            :src="getShowPublicMission.partner.logo_foto_link"
           />
         </div>
       </div>
@@ -55,17 +50,14 @@ import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue"
 import FooterComponent from "../../components/FooterComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute, useRouter } from "vue-router";
-import { LocalStorage } from "quasar";
-import { onMounted, ref } from "vue";
+import { LocalStorage, useQuasar } from "quasar";
+import { onBeforeMount, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
-const UseAssents = createNamespacedHelpers("assents");
-
 export default {
   name: "PublicMissionPage",
 
   components: {
-    //  PublicHeaderComponent,
     ShowMissionHeaderComponent,
     ShowMissionBodyComponent,
     PublicAlertComponent,
@@ -73,12 +65,12 @@ export default {
   },
 
   setup() {
-    const route = useRoute(),
-      router = useRouter(),
+    const { getShowPublicMission } = useGetters(["getShowPublicMission"]),
+      { fetchShowPublic } = useActions(["fetchShowPublic"]),
       alertModal = ref(false),
-      { getShowPublicMission } = useGetters(["getShowPublicMission"]),
-      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
-      { fetchShowPublic } = useActions(["fetchShowPublic"]);
+      $q = useQuasar(),
+      router = useRouter(),
+      route = useRoute();
 
     const getPublicReturn = () => {
       const slug = LocalStorage.getItem("returnPublic");
@@ -88,13 +80,15 @@ export default {
       });
     };
 
-    const getImage = (/*image*/) => ImgNotFound;// (image ? image : ImgNotFound);
-
-    onMounted(() => fetchShowPublic({ slug: route.params.slug }));
+    onBeforeMount(async () => {
+      $q.loading.show();
+      await fetchShowPublic({ slug: route.params.slug }).then(() =>
+        $q.loading.hide()
+      );
+    });
 
     return {
       alertModal,
-      getImage,
       getShowPublicMission,
       getPublicReturn,
     };

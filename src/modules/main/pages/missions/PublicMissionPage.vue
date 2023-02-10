@@ -6,7 +6,7 @@
       :logo="getPartnerParentLogo"
     />
 
-    <div class="container" :class="{ 'page-body': $q.platform.is.mobile }">
+    <div class="container" :class="{ 'page-body': $q.platform.is.desktop }">
       <div class="q-pr-lg q-pl-lg q-mt-lg">
         <q-carousel
           v-model="slide"
