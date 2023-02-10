@@ -1,5 +1,4 @@
 <template>
-  <!--
   <div class="container">
     <div
       class="q-pt-lg"
@@ -17,11 +16,7 @@
         <div>
           <q-img
             style="width: 90px; margin-right: 20px;"
-            :src="getImage(getShowPublicMission.partner.logo_foto_link)"
-          />
-          <q-img
-            style="width: 90px; margin-right: 20px;"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Android_O_Preview_Logo.png/1024px-Android_O_Preview_Logo.png"
+            :src="getShowPublicMission.partner.logo_foto_link"
           />
         </div>
       </div>
@@ -45,47 +40,37 @@
     :slug="getShowPublicMission.slug"
     :company_slug="getShowPublicMission.partner.slug"
     :requirements="getShowPublicMission.requirements"
-  /> -->
-  <div class="q-pa-xl">
-    <pre>{{ getShowPublicMission }}</pre>
-  </div>
+  />
 </template>
 
 <script>
-// import PublicAlertComponent from "./components/item-components/PublicAlertComponent.vue";
-//import ShowMissionHeaderComponent from "./components/ShowMissionHeaderComponent.vue";
-//import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue";
-//import FooterComponent from "../../components/FooterComponent.vue";
+import PublicAlertComponent from "./components/item-components/PublicAlertComponent.vue";
+import ShowMissionHeaderComponent from "./components/ShowMissionHeaderComponent.vue";
+import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue";
+import FooterComponent from "../../components/FooterComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useRoute /**useRouter */ } from "vue-router";
-// import { LocalStorage } from "quasar";
-import { onMounted /* ref*/ } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { LocalStorage, useQuasar } from "quasar";
+import { onBeforeMount, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
-// UseAssents = createNamespacedHelpers("assents");
-
 export default {
   name: "PublicMissionPage",
 
-  // components: {
-  //  PublicHeaderComponent,
-  // ShowMissionHeaderComponent,
-  //  ShowMissionBodyComponent,
-  //  PublicAlertComponent,
-  //  FooterComponent,
-  // },
+  components: {
+    ShowMissionHeaderComponent,
+    ShowMissionBodyComponent,
+    PublicAlertComponent,
+    FooterComponent,
+  },
 
   setup() {
     const { getShowPublicMission } = useGetters(["getShowPublicMission"]),
       { fetchShowPublic } = useActions(["fetchShowPublic"]),
-      // router = useRouter(),
-      route = useRoute();
-    /*      
-
-    const route = useRoute(),
       alertModal = ref(false),
-      { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
-
+      $q = useQuasar(),
+      router = useRouter(),
+      route = useRoute();
 
     const getPublicReturn = () => {
       const slug = LocalStorage.getItem("returnPublic");
@@ -95,18 +80,17 @@ export default {
       });
     };
 
-    const getImage = (image) => ImgNotFound; // (image ? image : ImgNotFound);
+    onBeforeMount(async () => {
+      $q.loading.show();
+      await fetchShowPublic({ slug: route.params.slug }).then(() =>
+        $q.loading.hide()
+      );
+    });
 
-
-*/ onMounted(
-      async () => await fetchShowPublic({ slug: route.params.slug })
-    );
     return {
+      alertModal,
       getShowPublicMission,
-      //alertModal,
-      //getImage,
-      //getShowPublicMission,
-      // getPublicReturn,
+      getPublicReturn,
     };
   },
 };
