@@ -82,9 +82,14 @@ export default {
 
     onBeforeMount(async () => {
       $q.loading.show();
-      await fetchShowPublic({ slug: route.params.slug }).then(() =>
-        $q.loading.hide()
-      );
+      await fetchShowPublic({ slug: route.params.slug })
+        .catch(() => {
+          router.push({
+            name: "public.missions",
+            params: { slugCompany: "all" },
+          });
+        })
+        .finally(() => $q.loading.hide());
     });
 
     return {

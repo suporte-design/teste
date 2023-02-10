@@ -173,10 +173,12 @@ import {
   getEventPeriodSubs,
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
+import helpers from "@/shared/helpers";
 import { useRoute } from "vue-router";
 import { ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
-import moment from "moment";
+
+const formatTimestamp = helpers.numbersManipulation.formatTimestamp;
 
 export default {
   name: "ShowMissionBodyComponent",
@@ -222,44 +224,40 @@ export default {
     const verifyDisable = (
       { limit, participants, total_participants, subscribe_vigente },
       type
-    ) => {
-      if (type === "private" && participants.length) return true;
-
-      if (subscribe_vigente == false) return true;
-
-      if (limit && limit <= total_participants) return true;
-
-      return false;
-    };
+    ) =>
+      (type === "private" && participants.length) ||
+      !subscribe_vigente ||
+      (limit && total_participants >= limit);
 
     const getButtonLabel = (
       { limit, participants, total_participants, subscribe_vigente },
-      type // public or private
+      type
     ) => {
-      if (type === "private" && participants.length)
-        return participants[0].status.status == "cancelled"
+      if (type === "private" && participants.length) {
+        return participants[0].status.status === "cancelled"
           ? "missions.is_unsubscribed"
           : "missions.cant_enroll";
-
-      if (subscribe_vigente === false) {
-        if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
-        else if (nowDate.value < subStartDate.value)
-          return "missions.enroll_not_started";
       }
 
-      if (limit && limit <= total_participants) return "missions.enroll_limit";
+      if (!subscribe_vigente) {
+        return nowDate.value > subEndDate.value
+          ? "missions.enroll_ended"
+          : nowDate.value < subStartDate.value
+          ? "missions.enroll_not_started"
+          : "missions.enroll";
+      }
 
-      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
+      return limit && total_participants >= limit
+        ? "missions.enroll_limit"
+        : type === "private"
+        ? "missions.enroll"
+        : "missions.wanna_enroll";
     };
 
     onMounted(() => {
-      subStartDate.value = moment(props.mission.subscribe_start_at).format(
-        "YYYY-MM-DD HH:mm:ss"
-      );
-      subEndDate.value = moment(props.mission.subscribe_end_at).format(
-        "YYYY-MM-DD HH:mm:ss"
-      );
-      nowDate.value = moment(new Date()).format("YYYY-MM-DD HH:mm:ss");
+      subStartDate.value = formatTimestamp(props.mission.subscribe_start_at);
+      subEndDate.value = formatTimestamp(props.mission.subscribe_end_at);
+      nowDate.value = formatTimestamp(new Date());
     });
 
     return {

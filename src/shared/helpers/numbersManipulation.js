@@ -7,6 +7,9 @@ export const formatDate = (date) => moment(date).format("DD/MM/YY");
 
 export const formatFullDate = (date) => moment(date).format("DD/MM/YYYY");
 
+export const formatTimestamp = (date) =>
+  moment(date).format("YYYY-MM-DD HH:mm:ss");
+
 export function toMoney(value) {
   return parseFloat(value)
     .toFixed(2)
