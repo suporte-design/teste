@@ -174,9 +174,9 @@ import {
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
 import { useRoute } from "vue-router";
+import { ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
 import moment from "moment";
-import { ref } from "vue";
 
 export default {
   name: "ShowMissionBodyComponent",
@@ -220,27 +220,12 @@ export default {
     ]);
 
     const verifyDisable = (
-      {
-        limit,
-        participants,
-        total_participants,
-        subscribe_vigente,
-        subscribe_start_at,
-        subscribe_end_at,
-      },
+      { limit, participants, total_participants, subscribe_vigente },
       type
     ) => {
       if (type === "private" && participants.length) return true;
 
-      subStartDate.value = moment(subscribe_start_at);
-      subEndDate.value = moment(subscribe_end_at);
-      nowDate.value = moment();
-
-      if (subscribe_vigente == false)
-        return nowDate.value >=
-          (subStartDate.value && nowDate.value <= subEndDate.value)
-          ? false
-          : true;
+      if (subscribe_vigente == false) return true;
 
       if (limit && limit <= total_participants) return true;
 
@@ -266,6 +251,16 @@ export default {
 
       return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
     };
+
+    onMounted(() => {
+      subStartDate.value = moment(props.mission.subscribe_start_at).format(
+        "YYYY-MM-DD HH:mm:ss"
+      );
+      subEndDate.value = moment(props.mission.subscribe_end_at).format(
+        "YYYY-MM-DD HH:mm:ss"
+      );
+      nowDate.value = moment(new Date()).format("YYYY-MM-DD HH:mm:ss");
+    });
 
     return {
       periods,
