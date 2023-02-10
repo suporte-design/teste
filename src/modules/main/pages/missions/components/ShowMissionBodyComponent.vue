@@ -169,8 +169,8 @@
 <script>
 import {
   getLabel,
-  // getEventPeriod,
-  //  getEventPeriodSubs,
+  getEventPeriod,
+  getEventPeriodSubs,
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
 import { useRoute } from "vue-router";
@@ -210,12 +210,12 @@ export default {
       {
         verify: props.mission.subscribe_start_at,
         label: "missions.period_subs_label",
-        value: "label para corrigir", //getEventPeriodSubs(props.mission),
+        value: getEventPeriodSubs(props.mission),
       },
       {
         verify: props.mission.start_at,
         label: "missions.period_label",
-        value: "label para corrigir", //getEventPeriod(props.mission),
+        value: getEventPeriod(props.mission),
       },
     ]);
 
@@ -237,7 +237,8 @@ export default {
       nowDate.value = moment();
 
       if (subscribe_vigente == false)
-        return nowDate.value.isBetween(subStartDate.value, subEndDate.value)
+        return nowDate.value >=
+          (subStartDate.value && nowDate.value <= subEndDate.value)
           ? false
           : true;
 
@@ -278,7 +279,6 @@ export default {
       wantEnrollFn,
       verifyDisable,
       getRequirement,
-      //getEventPeriod,
       getButtonLabel,
     };
   },
