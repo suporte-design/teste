@@ -43,7 +43,7 @@ export const showNotifyFailToResponses = (errors) => {
 };
 
 export const showFailMessages = (messages) => {
-  messages.forEach((message) => {
+  Object.values(messages).forEach((message) => {
     notifyError(message, false);
   });
 };

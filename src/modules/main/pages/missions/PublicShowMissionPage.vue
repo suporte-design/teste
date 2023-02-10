@@ -50,16 +50,14 @@ import ShowMissionBodyComponent from "./components/ShowMissionBodyComponent.vue"
 import FooterComponent from "../../components/FooterComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute, useRouter } from "vue-router";
-import { LocalStorage } from "quasar";
-import { onMounted, ref } from "vue";
+import { LocalStorage, useQuasar } from "quasar";
+import { onBeforeMount, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
-
 export default {
   name: "PublicMissionPage",
 
   components: {
-    //  PublicHeaderComponent,
     ShowMissionHeaderComponent,
     ShowMissionBodyComponent,
     PublicAlertComponent,
@@ -67,11 +65,12 @@ export default {
   },
 
   setup() {
-    const route = useRoute(),
-      router = useRouter(),
+    const { getShowPublicMission } = useGetters(["getShowPublicMission"]),
+      { fetchShowPublic } = useActions(["fetchShowPublic"]),
       alertModal = ref(false),
-      { getShowPublicMission } = useGetters(["getShowPublicMission"]),
-      { fetchShowPublic } = useActions(["fetchShowPublic"]);
+      $q = useQuasar(),
+      router = useRouter(),
+      route = useRoute();
 
     const getPublicReturn = () => {
       const slug = LocalStorage.getItem("returnPublic");
@@ -81,7 +80,17 @@ export default {
       });
     };
 
-    onMounted(() => fetchShowPublic({ slug: route.params.slug }));
+    onBeforeMount(async () => {
+      $q.loading.show();
+      await fetchShowPublic({ slug: route.params.slug })
+        .catch(() => {
+          router.push({
+            name: "public.missions",
+            params: { slugCompany: "all" },
+          });
+        })
+        .finally(() => $q.loading.hide());
+    });
 
     return {
       alertModal,

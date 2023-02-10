@@ -74,15 +74,18 @@ export default {
           index === self.findIndex((t) => t.icon === network.icon)
       );
 
+    const targetIcons = {
+      [t("missions.targets.flip")]: "",
+      [t("missions.targets.social")]: "fab fa-google-social",
+      [t("missions.targets.global")]: "fas fa-globe",
+    };
+
     networks.value = props.mission.mission_include
       .filter((i) => i.target_name !== t("missions.targets.flip"))
       .map((i) => {
-        let icon = "";
-        if (i.target_name === t("missions.targets.social")) {
-          icon = `fab fa-google-${i.target_name.toLowerCase()}`;
-        } else if (i.target_name === t("missions.targets.social")) {
-          icon = "fas fa-globe";
-        } else icon = `fab fa-${i.target_name.toLowerCase()}`;
+        const icon =
+          targetIcons[i.target_name.toLowerCase()] ||
+          `fab fa-${i.target_name.toLowerCase()}`;
         return { icon };
       });
 

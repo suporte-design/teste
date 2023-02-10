@@ -77,6 +77,7 @@
             <a
               href="#"
               target="_blank"
+              v-if="mission.short_description.length > 200"
               class="text-primary text-weight-bolder"
               style="text-decoration: none"
               @click.prevent="

@@ -1,5 +1,5 @@
 <template>
-  <div class="col-12 col-md-8">
+  <div class="col-12 col-md-8" v-if="Object.keys(mission).length">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
       :class="$q.screen.width > 1025 ? 'q-mr-md' : 'q-mt-md'"
@@ -33,7 +33,7 @@
       </div>
     </div>
   </div>
-  <div class="col-12 col-md-4">
+  <div class="col-12 col-md-4" v-if="Object.keys(mission).length">
     <div
       class="default-card-border full-height default-rounded bg-white q-pa-lg"
     >
@@ -173,10 +173,12 @@ import {
   getEventPeriodSubs,
 } from "../helpers/script_helpers";
 import RewardCardComponent from "./internal-components/RewardCardComponent.vue";
+import helpers from "@/shared/helpers";
 import { useRoute } from "vue-router";
-import { Platform } from "quasar";
-import moment from "moment";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+import { useQuasar } from "quasar";
+
+const formatTimestamp = helpers.numbersManipulation.formatTimestamp;
 
 export default {
   name: "ShowMissionBodyComponent",
@@ -195,17 +197,16 @@ export default {
   emits: ["enroll", "wantEnroll"],
 
   setup(props, { emit }) {
-    const route = useRoute();
+    const route = useRoute(),
+      q = useQuasar();
+
+    const subStartDate = ref(null),
+      subEndDate = ref(null),
+      nowDate = ref(null);
 
     const getRequirement = (helper, value) => helper.replace("{value}", value),
       enrollFn = () => emit("enroll"),
-      wrappedLayout = ref(
-        Platform.is.mobile || document.body.getBoundingClientRect().width < 800
-      ),
-      wantEnrollFn = () => emit("wantEnroll"),
-      subStartDate = ref(null),
-      subEndDate = ref(null),
-      nowDate = ref(null);
+      wantEnrollFn = () => emit("wantEnroll");
 
     const periods = ref([
       {
@@ -221,66 +222,57 @@ export default {
     ]);
 
     const verifyDisable = (
-      {
-        limit,
-        participants,
-        total_participants,
-        subscribe_vigente,
-        subscribe_start_at,
-        subscribe_end_at,
-      },
+      { limit, participants, total_participants, subscribe_vigente },
       type
-    ) => {
-      if (type === "private" && participants.length) return true;
-
-      subStartDate.value = moment(subscribe_start_at);
-      subEndDate.value = moment(subscribe_end_at);
-      nowDate.value = moment();
-
-      if (subscribe_vigente == false)
-        return nowDate.value.isBetween(subStartDate.value, subEndDate.value)
-          ? false
-          : true;
-
-      if (limit && limit <= total_participants) return true;
-
-      return false;
-    };
+    ) =>
+      (type === "private" && participants.length > 0) ||
+      !subscribe_vigente ||
+      (limit && total_participants >= limit);
 
     const getButtonLabel = (
       { limit, participants, total_participants, subscribe_vigente },
-      type // public or private
+      type
     ) => {
-      if (type === "private" && participants.length)
-        return participants[0].status.status == "cancelled"
+      if (type === "private" && participants.length) {
+        return participants[0].status.status === "cancelled"
           ? "missions.is_unsubscribed"
           : "missions.cant_enroll";
-
-      if (subscribe_vigente === false) {
-        if (nowDate.value > subEndDate.value) return "missions.enroll_ended";
-        else if (nowDate.value < subStartDate.value)
-          return "missions.enroll_not_started";
       }
 
-      if (limit && limit <= total_participants) return "missions.enroll_limit";
+      if (!subscribe_vigente) {
+        return nowDate.value > subEndDate.value
+          ? "missions.enroll_ended"
+          : nowDate.value < subStartDate.value
+          ? "missions.enroll_not_started"
+          : "missions.enroll";
+      }
 
-      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
+      return limit && total_participants >= limit
+        ? "missions.enroll_limit"
+        : type === "private"
+        ? "missions.enroll"
+        : "missions.wanna_enroll";
     };
+
+    onMounted(() => {
+      subStartDate.value = formatTimestamp(props.mission.subscribe_start_at);
+      subEndDate.value = formatTimestamp(props.mission.subscribe_end_at);
+      nowDate.value = formatTimestamp(new Date());
+    });
 
     return {
       periods,
       nowDate,
       subEndDate,
       subStartDate,
-      wrappedLayout,
-      isPublicRoute: route.name == "public.missions-show",
       enrollFn,
       getLabel,
       wantEnrollFn,
       verifyDisable,
       getRequirement,
-      getEventPeriod,
       getButtonLabel,
+      isPublicRoute: route.name == "public.missions-show",
+      wrappedLayout: ref(q.platform.is.mobile || q.screen.width < 800),
     };
   },
 };

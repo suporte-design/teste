@@ -69,6 +69,7 @@
               href="#"
               target="_blank"
               class="text-weight-bolder link-color"
+              v-if="mission.short_description.length > 200"
               @click.prevent="
                 redirect(
                   tab == 'notEnrolled' ? mission.slug : mission.mission.slug
@@ -96,8 +97,9 @@ import { useRoute, useRouter } from "vue-router";
 import { LocalStorage } from "quasar";
 import { ref } from "vue";
 
-const useAssents = createNamespacedHelpers("assents"),
-  { useActions } = createNamespacedHelpers("missions");
+const useAssents = createNamespacedHelpers("assents");
+
+//  { useActions } = createNamespacedHelpers("missions");
 
 export default {
   name: "PublicItemComponent",
@@ -123,7 +125,7 @@ export default {
       rewardModal = ref(false);
 
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
-      { fetchShowPublic } = useActions(["fetchShowPublic"]),
+      //{ fetchShowPublic } = useActions(["fetchShowPublic"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset } = props.mission;
 
@@ -131,9 +133,12 @@ export default {
 
     const redirect = (slug) => {
       LocalStorage.set("returnPublic", route.params.slugCompany);
+      router.push({ name: "public.missions-show", params: { slug } });
+      /*
       fetchShowPublic({ slug }).then(() =>
         router.push({ name: "public.missions-show", params: { slug } })
       );
+      */
     };
 
     return {

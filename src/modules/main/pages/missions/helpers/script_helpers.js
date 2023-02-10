@@ -71,3 +71,5 @@ export const getBadgePaticipantColor = (status) => {
   };
   badgeColors[status];
 };
+
+
