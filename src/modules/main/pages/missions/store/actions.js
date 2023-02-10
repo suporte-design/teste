@@ -113,7 +113,7 @@ export const fetchCreateContent = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        showFailMessages(error.errors);
         reject(error);
       });
   });
@@ -143,7 +143,7 @@ export const fetchSubscribe = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showFailMessages(Object.values(error.errors));
+        showFailMessages(error.errors);
         reject(error);
       });
   });
@@ -233,7 +233,6 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
         reject(error);
       });
   });
