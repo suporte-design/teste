@@ -8,14 +8,7 @@
           'no-wrap justify-between': $q.platform.is.desktop,
         }"
       >
-        <q-tabs
-          dense
-          no-caps
-          align="left"
-          v-model="tab"
-          narrow-indicator
-          @update:model-value="onTabChange"
-        >
+        <q-tabs dense no-caps align="left" v-model="tab" narrow-indicator>
           <q-tab
             :name="tab"
             :ripple="false"
@@ -27,7 +20,12 @@
       </div>
     </div>
     <badges />
-    <q-tab-panels class="bg-transparent" v-model="tab" animated>
+    <q-tab-panels
+      class="bg-transparent"
+      v-model="tab"
+      animated
+      v-if="!in_request"
+    >
       <q-tab-panel class="no-scroll no-padding" name="notEnrolled">
         <missions-not-enrolled-component
           :tab="tab"
@@ -67,6 +65,8 @@ export default {
   },
 
   setup() {
+    const in_request = ref(false);
+
     const { fetchMissionsServices } = useActions(["fetchMissionsServices"]),
       { getMissions, getNotSubsMissions, getFinishedMissions } = useGetters([
         "getMissions",
@@ -75,13 +75,19 @@ export default {
       ]),
       tab = ref("notEnrolled");
 
-    onMounted(async () => await fetchMissionsServices());
+    onMounted(() => {
+      in_request.value = true;
+      fetchMissionsServices().finally(() => {
+        in_request.value = false;
+      });
+    });
 
     return {
       tab,
       getMissions,
       getNotSubsMissions,
       getFinishedMissions,
+      in_request,
     };
   },
 };

@@ -54,12 +54,6 @@ export const getEventPeriodSubs = (mission) =>
   });
 
 /**
- * @param {*} desc
- */
-export const getDescription = (desc, q) =>
-  desc.substring(0, q.screen.width < 1600 ? 380 : 480) + "...";
-
-/**
  * @param {*} status
  */
 export const getBadgePaticipantColor = (status) => {
@@ -71,5 +65,3 @@ export const getBadgePaticipantColor = (status) => {
   };
   badgeColors[status];
 };
-
-

@@ -1,10 +1,10 @@
 <template>
   <div v-if="mission_not_enrolled.length">
     <div
-      class="row q-pt-lg"
+      class="row "
       :class="{
         'justify-start': $q.platform.is.mobile,
-        'justify-start': !$q.platform.is.mobile,
+        'q-pt-lg': $q.platform.is.desktop,
       }"
     >
       <div

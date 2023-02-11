@@ -92,7 +92,6 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import BasicInfoComponent from "../BasicInfoComponent.vue";
-import { getDescription } from "../../helpers/script_helpers";
 import { useRoute, useRouter } from "vue-router";
 import { LocalStorage } from "quasar";
 import { ref } from "vue";
@@ -145,7 +144,6 @@ export default {
       rewardModal,
       getImage,
       redirect,
-      getDescription,
     };
   },
 };
