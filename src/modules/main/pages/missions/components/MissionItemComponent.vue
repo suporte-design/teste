@@ -49,36 +49,33 @@
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
         <div
-          class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
+          class="card-title q-mt-md text-weight-bolder text-uppercase text-justify"
           v-html="$t('missions.description')"
         />
         <div
           class="text-justify"
-          :class="$q.platform.is.desktop ? 'q-mt-md' : ''"
+          :class="$q.platform.is.desktop ? 'q-mt-sm' : ''"
         >
-          <span
-            :class="'card-data'"
+          <div
             v-if="
               tab == 'notEnrolled'
-                ? mission.short_description
-                : mission.mission.short_description
+                ? mission.short_description.length
+                : mission.mission.short_description.length
             "
           >
-            <span
+            <q-item-label
+              lines="2"
+              class="card-data"
               v-html="
-                getDescription(
-                  tab == 'notEnrolled'
-                    ? mission.short_description
-                    : mission.mission.short_description,
-                  $q
-                )
+                tab == 'notEnrolled'
+                  ? mission.short_description
+                  : mission.mission.short_description
               "
             />
             <a
               href="#"
               target="_blank"
-              v-if="mission.short_description.length > 200"
-              class="text-primary text-weight-bolder"
+              class="text-primary text-weight-bolder card-data"
               style="text-decoration: none"
               @click.prevent="
                 redirect(
@@ -87,7 +84,7 @@
               "
               >{{ $t("missions.show_more") }}</a
             >
-          </span>
+          </div>
           <div
             v-else
             class="card-data"
@@ -106,7 +103,6 @@
 <script>
 import FinishedDetailsComponent from "./internal-components/FinishedDetailsComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { getDescription } from "../helpers/script_helpers";
 import BasicInfoComponent from "./BasicInfoComponent.vue";
 import ManageComponent from "./ManageComponent.vue";
 import { useRouter } from "vue-router";
@@ -175,7 +171,6 @@ export default {
       redirect,
       getImage,
       getDetails,
-      getDescription,
     };
   },
 };
