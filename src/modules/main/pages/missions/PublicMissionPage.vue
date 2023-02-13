@@ -26,6 +26,7 @@
           />
         </q-carousel>
       </div>
+      {{ getPublicHeader }}
       <q-tab-panels class="bg-transparent" v-model="tab" animated>
         <q-tab-panel name="notEnrolled">
           <public-contents-component
@@ -76,13 +77,23 @@ export default {
       tab = ref("notEnrolled"),
       paramDefault = ref("all");
 
-    const { getPublicMissions, getPublicFinished } = useGetters([
+    const {
+        getPublicMissions,
+        getPublicFinished,
+        getPublicHeader,
+      } = useGetters([
         "getPublicMissions",
         "getPublicFinished",
+        "getPublicHeader",
       ]),
-      { fetchPublicMissions, fetchPublicFinished } = useActions([
+      {
+        fetchPublicMissions,
+        fetchPublicFinished,
+        fetchPublicHeader,
+      } = useActions([
         "fetchPublicMissions",
         "fetchPublicFinished",
+        "fetchPublicHeader",
       ]),
       { fetchPartnerBySlugAction } = partner.useActions([
         "fetchPartnerBySlugAction",
@@ -107,11 +118,13 @@ export default {
         await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
           router.push({ name: "404" })
         );
-
       fetchPublicMissions(
         slug.value == paramDefault.value ? {} : { slug: slug.value }
       );
       fetchPublicFinished(
+        slug.value == paramDefault.value ? {} : { slug: slug.value }
+      );
+      fetchPublicHeader(
         slug.value == paramDefault.value ? {} : { slug: slug.value }
       );
     });
@@ -122,6 +135,7 @@ export default {
       getPublicMissions,
       getPublicFinished,
       getPartnerSlug,
+      getPublicHeader,
       getPartnerParentLogo,
       filter,
     };

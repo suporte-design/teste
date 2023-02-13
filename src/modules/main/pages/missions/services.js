@@ -123,4 +123,14 @@ export default {
     url: "/api/v1/missions/public/{slug}",
     baseURL: baseUrlMissions,
   }),
+
+  /**
+   * @api-version 1
+   * @returns {{method: string, url: string, baseURL: string}}
+   */
+  showPublicHeader: () => ({
+    method: "GET",
+    url: "/api/v1/missions/public/{slug}",
+    baseURL: baseUrlMissions,
+  }),
 };

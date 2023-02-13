@@ -60,3 +60,8 @@ export const getPublicFinished = ({ public_finished }) => public_finished || {};
  */
 export const getShowPublicMission = ({ show_public_mission }) =>
   show_public_mission || {};
+
+/**
+ * @param public_header
+ */
+export const getPublicHeader = ({ public_header }) => public_header || [];

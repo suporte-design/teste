@@ -49,6 +49,10 @@ export const setShowPublic = ({ commit }, payload) => {
   commit(types.SET_SHOW_PUBLIC, payload);
 };
 
+export const setPublicHeader = ({ commit }, payload) => {
+  commit(types.SET_PUBLIC_HEADER, payload);
+};
+
 export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions");
   dispatch("fetchNotSubMissions");
@@ -230,6 +234,20 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
       .showPublicMission({}, payload)
       .then((res) => {
         dispatch("setShowPublic", res);
+        resolve();
+      })
+      .catch((error) => {
+        reject(error);
+      });
+  });
+};
+
+export const fetchPublicHeader = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showPublicHeader({}, payload)
+      .then((res) => {
+        dispatch("setPublicHeader", res);
         resolve();
       })
       .catch((error) => {
