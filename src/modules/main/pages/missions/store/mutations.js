@@ -46,5 +46,9 @@ export default {
 
   [types.SET_SHOW_PUBLIC](state, payload) {
     state.show_public_mission = payload;
-  }
+  },
+
+  [types.SET_PUBLIC_HEADER](state, payload) {
+    state.public_header = payload;
+  },
 };

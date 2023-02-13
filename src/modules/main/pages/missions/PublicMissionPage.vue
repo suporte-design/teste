@@ -11,18 +11,17 @@
         <q-carousel
           v-model="slide"
           :autoplay="true"
+          :arrows="getPublicHeader.length > 1"
           transition-prev="slide-right"
           transition-next="slide-left"
           @mouseleave="autoplay = true"
           @mouseenter="autoplay = false"
         >
           <q-carousel-slide
-            :name="1"
-            :img-src="
-              $q.platform.is.mobile
-                ? '/missions-icons/banner-mobile.jpg'
-                : 'https://flipnet-assets.s3.sa-east-1.amazonaws.com/missions/public/SALESALESALE+(1).jpg'
-            "
+            v-for="(slide, i) in getPublicHeader"
+            :key="i"
+            :name="i"
+            :img-src="slide.value"
           />
         </q-carousel>
       </div>
@@ -56,6 +55,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../../components/FooterComponent.vue";
 import { useRoute, useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
+import { useQuasar } from "quasar";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions"),
   partner = createNamespacedHelpers("partner");
@@ -74,15 +74,28 @@ export default {
       router = useRouter(),
       slug = ref(route.params.slugCompany),
       tab = ref("notEnrolled"),
-      paramDefault = ref("all");
+      paramDefault = ref("all"),
+      q = useQuasar();
 
-    const { getPublicMissions, getPublicFinished } = useGetters([
+    const {
+        getPublicMissions,
+        getPublicFinished,
+        getPublicHeader,
+      } = useGetters([
         "getPublicMissions",
         "getPublicFinished",
+        "getPublicHeader",
       ]),
-      { fetchPublicMissions, fetchPublicFinished } = useActions([
+      {
+        fetchPublicMissions,
+        fetchPublicFinished,
+        fetchPublicHeader,
+        fetchPublicHeaderCompany,
+      } = useActions([
         "fetchPublicMissions",
         "fetchPublicFinished",
+        "fetchPublicHeader",
+        "fetchPublicHeaderCompany",
       ]),
       { fetchPartnerBySlugAction } = partner.useActions([
         "fetchPartnerBySlugAction",
@@ -103,10 +116,25 @@ export default {
     };
 
     onMounted(async () => {
-      if (slug.value != paramDefault.value)
+      if (slug.value != paramDefault.value) {
         await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
           router.push({ name: "404" })
         );
+
+        fetchPublicHeaderCompany({
+          slug: slug.value,
+          target: `target=${
+            q.platform.is.mobile
+              ? "company_mission_header_mobile"
+              : "company_mission_header"
+          }`,
+        });
+      } else
+        fetchPublicHeader({
+          target: q.platform.is.mobile
+            ? "mission_header_mobile"
+            : "mission_header",
+        });
 
       fetchPublicMissions(
         slug.value == paramDefault.value ? {} : { slug: slug.value }
@@ -122,6 +150,7 @@ export default {
       getPublicMissions,
       getPublicFinished,
       getPartnerSlug,
+      getPublicHeader,
       getPartnerParentLogo,
       filter,
     };
