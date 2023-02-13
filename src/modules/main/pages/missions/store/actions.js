@@ -236,22 +236,31 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
         dispatch("setShowPublic", res);
         resolve();
       })
-      .catch((error) => {
-        reject(error);
-      });
+      .catch((error) => reject(error));
   });
 };
 
 export const fetchPublicHeader = ({ dispatch }, payload) => {
+  console.log("payload", payload);
   return new Promise((resolve, reject) => {
     services.missions
-      .showPublicHeader({}, payload)
-      .then((res) => {
-        dispatch("setPublicHeader", res);
+      .showPublicHeader(payload)
+      .then(({ data }) => {
+        dispatch("setPublicHeader", data);
         resolve();
       })
-      .catch((error) => {
-        reject(error);
-      });
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchPublicHeaderCompany = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showPublicHeaderCompany({}, payload)
+      .then(({ data }) => {
+        dispatch("setPublicHeader", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
   });
 };

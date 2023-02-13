@@ -1,4 +1,4 @@
-import { baseUrlMissions } from "@/shared/http/api";
+import { baseUrlMissions, baseUrl } from "@/shared/http/api";
 
 /**
  * @mission-services
@@ -130,7 +130,17 @@ export default {
    */
   showPublicHeader: () => ({
     method: "GET",
-    url: "/api/v1/missions/public/{slug}",
-    baseURL: baseUrlMissions,
+    url: "/api/v1/assets/public/list-by-company",
+    baseURL: baseUrl,
+  }),
+
+  /**
+   * @api-version 1
+   * @returns {{method: string, url: string, baseURL: string}}
+   */
+  showPublicHeaderCompany: () => ({
+    method: "GET",
+    url: "/api/v1/assets/public/list-by-company/{slug}?{target}",
+    baseURL: baseUrl,
   }),
 };
