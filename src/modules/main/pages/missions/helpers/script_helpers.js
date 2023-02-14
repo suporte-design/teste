@@ -63,7 +63,7 @@ export const getBadgePaticipantColor = (status) => {
     Content_reproved: "red-9",
     Content_to_be_improved: "orange",
   };
-  badgeColors[status];
+  return badgeColors[status];
 };
 
 export const getTargetIcon = (target) => {
