@@ -354,7 +354,12 @@ export default {
           url_posted: "",
           target_id: i.id,
           label: i.target,
-          icon: getTargetIcon(i.target),
+          icon:
+            i.target == t("missions.targets.social")
+              ? `fab fa-google-${i.target.toLowerCase()}`
+              : i.target == t("missions.targets.social")
+              ? "fas fa-globe"
+              : `fab fa-${i.target.toLowerCase()}`,
         }));
     });
 
