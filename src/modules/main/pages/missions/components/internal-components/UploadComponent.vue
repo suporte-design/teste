@@ -235,9 +235,9 @@
 </template>
 
 <script>
+import { generateformData, getTargetIcon } from "../../helpers/script_helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { generateformData } from "../../helpers/script_helpers";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
@@ -258,7 +258,7 @@ export default {
   setup(props, { emit }) {
     const { fetchCreateContent } = useActions(["fetchCreateContent"]),
       { t } = useI18n(),
-      tab = ref("info"),
+      tab = ref("link"),
       tab_labels = ref([]),
       in_request = ref(false);
 
@@ -277,12 +277,15 @@ export default {
     const tabs = computed(() => {
       const allTabs = {
         1: [/*"info", */ "link", "upload"],
-        2: [/*"info",*/ "link"],
-        3: [/*"info",*/ "upload"],
+        2: [/*"info", */ "link"],
+        3: [/*"info", */ "upload"],
       };
 
       // eslint-disable-next-line vue/no-side-effects-in-computed-properties
       tab_labels.value = allTabs[option_labels.value];
+
+      // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+      tab.value = allTabs[option_labels.value][0];
 
       return tab_labels.value.map((tab) => ({
         name: tab,
@@ -359,14 +362,6 @@ export default {
               : `fab fa-${i.target.toLowerCase()}`,
         }));
     });
-
-    const getTargetIcon = (target) => {
-      return target == t("missions.targets.flip")
-        ? "fas fa-globe"
-        : target == t("missions.targets.social")
-        ? `fab fa-google-${target.toLowerCase()}`
-        : `fab fa-${target.toLowerCase()}`;
-    };
 
     return {
       tab,
