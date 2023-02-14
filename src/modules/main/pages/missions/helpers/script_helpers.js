@@ -65,3 +65,11 @@ export const getBadgePaticipantColor = (status) => {
   };
   badgeColors[status];
 };
+
+export const getTargetIcon = (target) => {
+  return target == t("missions.targets.flip")
+    ? "fas fa-globe"
+    : target == t("missions.targets.social")
+    ? `fab fa-google-${target.toLowerCase()}`
+    : `fab fa-${target.toLowerCase()}`;
+};

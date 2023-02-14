@@ -109,6 +109,7 @@ export default {
     file: "O arquivo é obrigatório",
     links: "Preencha todos os campos de links",
     success: "Conteúdo enviado com sucesso",
+    error: "Preencha todos os campos correntamente.",
   },
 
   select_file: "Selecione um arquivo",
