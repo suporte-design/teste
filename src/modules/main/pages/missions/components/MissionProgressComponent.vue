@@ -6,7 +6,7 @@
           outline
           rounded
           :color="getBadgePaticipantColor(mission.status.status)"
-          class="text-uppercase text-weight-bolder  card-badge"
+          class="text-uppercase text-weight-bolder card-badge"
           :label="mission.status.description"
         />
         <div class="col-12 q-mt-sm">

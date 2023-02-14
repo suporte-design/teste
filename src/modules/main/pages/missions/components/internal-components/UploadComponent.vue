@@ -276,9 +276,9 @@ export default {
 
     const tabs = computed(() => {
       const allTabs = {
-        1: ["info", "link", "upload"],
-        2: ["info", "link"],
-        3: ["info", "upload"],
+        1: [/*"info", */ "link", "upload"],
+        2: [/*"info",*/ "link"],
+        3: [/*"info",*/ "upload"],
       };
 
       // eslint-disable-next-line vue/no-side-effects-in-computed-properties

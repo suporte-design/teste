@@ -47,7 +47,7 @@ export default {
     exit_tooltip: "Sair da missão",
   },
 
-  go_to_mission: "Ir para a missão",
+  go_to_mission: "Logar e ir para a missão",
   exit_mission: "Deixar missão",
   exit_mission_confirm:
     "Essa ação fará com que todo o seu progresso na missão seja excluido permanentemente, Você está certo(a) que deseja continuar?",
@@ -135,8 +135,8 @@ export default {
   is_unsubscribed: "Você deixou essa missão",
   enroll_modal: "Inscrever-se",
   wanna_enroll: "Tenho interesse",
-  enroll_not_started: "Incrições não iniciadas",
-  enroll_ended: "Incrições encerradas",
+  enroll_not_started: "Inscrições não iniciadas",
+  enroll_ended: "Inscrições encerradas",
   enroll_limit: "Limite de inscrições atingido",
   enroll_no_limit: "Sem limite de inscrições",
 
@@ -147,7 +147,7 @@ export default {
   enroll_questions:
     "Para prosseguir com a inscrição, responda as perguntas abaixo. Essas informações serão usadas para avaliar se você está apto a participar dessa missão.",
   enroll_conditions:
-    "Após verificar se os dados estão corretos, digite <b>CONFIRMAR</b> no campo abaixo",
+    "Em uma missão poderão ser enviados materiais, produtos ou prêmios para seu endereço. Também poderão ser feitas comunicações por e-mail. Se os seus dados estiverem corretos, digite <b>CONFIRMAR</b>",
   confirm: "confirmar",
 
   my_data: "Meus dados",
@@ -185,4 +185,5 @@ export default {
 
   terms: "Li e aceito os <b>termos de uso</b>",
   terms_label: "Termos de uso",
+  congrats_finished: "Parabéns, você concluiu essas missões!",
 };

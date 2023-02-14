@@ -14,10 +14,12 @@
           ? getCurrentStep().content[0].statuses.description
           : $t('missions.no_content_sent')
       "
+      v-if="data.status.status != 'analyzing'"
     />
   </div>
   <q-item-label
     lines="1"
+    :class="{ 'q-mt-sm': data.status.status == 'analyzing' }"
     class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
     >{{ data.mission.title }}</q-item-label
   >
