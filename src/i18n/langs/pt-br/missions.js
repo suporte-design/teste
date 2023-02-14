@@ -47,7 +47,7 @@ export default {
     exit_tooltip: "Sair da missão",
   },
 
-  go_to_mission: "Ir para a missão",
+  go_to_mission: "Logar e ir para a missão",
   exit_mission: "Deixar missão",
   exit_mission_confirm:
     "Essa ação fará com que todo o seu progresso na missão seja excluido permanentemente, Você está certo(a) que deseja continuar?",
