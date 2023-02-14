@@ -29,9 +29,9 @@
             v-if="tab == 'finished'"
             icon="switch_access_shortcut"
             :label="$t('missions.details')"
-            @click="getDetails(mission.mission.slug, mission.partner_id)"
             :class="$q.platform.is.mobile ? 'q-mt-sm' : ''"
             class="default-rounded text-white full-width q-mt-sm"
+            @click="getDetails(mission.mission.slug, mission.partner_id)"
           />
         </q-card-action>
       </div>
@@ -56,13 +56,7 @@
           class="text-justify"
           :class="$q.platform.is.desktop ? 'q-mt-sm' : ''"
         >
-          <div
-            v-if="
-              tab == 'notEnrolled'
-                ? mission.short_description.length
-                : mission.mission.short_description.length
-            "
-          >
+          <div v-if="hasDescription(tab)">
             <q-item-label
               lines="2"
               class="card-data"
@@ -165,12 +159,22 @@ export default {
         finishedModal.value = true;
       };
 
+    const hasDescription = (tab) => {
+      const description =
+        tab == "notEnrolled"
+          ? props.mission.short_description
+          : props.mission.mission.short_description;
+
+      return description ? true : false;
+    };
+
     return {
       finishedModal,
       getFinishedDetails,
       redirect,
       getImage,
       getDetails,
+      hasDescription,
     };
   },
 };
