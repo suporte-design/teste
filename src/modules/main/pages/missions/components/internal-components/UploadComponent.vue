@@ -267,9 +267,9 @@ export default {
       option_labels = ref(1),
       file = ref(null),
       payload = ref({
-        title: "",
-        hashtags: [],
-        description: "",
+        //title: "",
+        //hashtags: [],
+        //description: "",
         mission_todo_id: props.step.id,
         mission_id: props.step.mission_id,
       });
