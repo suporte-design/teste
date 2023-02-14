@@ -16,6 +16,11 @@
         :miniState="miniState"
         v-else-if="route.name == 'store' && partner.id != 7112 "
       />
+            <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'my-points.how-get' && partner.id != 7112 "
+      />
       <menu-item
         @click="showModalFunc()"
         :route="route"
@@ -68,7 +73,7 @@ export default {
         (r) => r.meta.sort,
         "asc"
       ),
-      customRoutes = ref(["courses", "forum", "exit","store"]),
+      customRoutes = ref(["courses", "forum", "exit","store","my-points.how-get"]),
       showModal = ref(false),
       showItem = ref(false),
       {
