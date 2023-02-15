@@ -1,5 +1,5 @@
 <template>
-  <div :class="$q.platform.is.desktop ? 'q-ml-lg q-mr-md' : ''">
+  <div :class="{ 'q-ml-lg q-mr-md': $q.platform.is.desktop }">
     <q-item-label
       lines="1"
       class="text-weight-bold text-uppercase q-mb-md text-justify q-mt-sm card-title"
@@ -56,9 +56,9 @@
   </div>
 
   <rewards-component
-    v-if="mission.rewards.length"
     v-model="rewardModal"
     :rewards="mission.rewards"
+    v-if="mission.rewards.length"
   />
 </template>
 

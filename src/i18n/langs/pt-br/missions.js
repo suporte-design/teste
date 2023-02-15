@@ -9,6 +9,7 @@ export default {
   next: "Próximo",
   back: "Voltar",
 
+  content_feedback: "Seu último envio possui um feedback!",
   no_content: "Não há missões disponíveis no momento",
   no_content_sent: "Aguardando conteúdo",
   show_more: "Continuar lendo",
@@ -48,9 +49,9 @@ export default {
   },
 
   go_to_mission: "Logar e ir para a missão",
-  exit_mission: "Deixar missão",
+  exit_mission: "Abandonar missão",
   exit_mission_confirm:
-    "Essa ação fará com que todo o seu progresso na missão seja excluido permanentemente, Você está certo(a) que deseja continuar?",
+    "Essa ação fará com que todo o seu progresso na missão seja excluído permanentemente<br/><br/>(a) Qualquer crédito ou prêmio que você eventualmente tenha direito serão cancelados (bonificações de vendas são mantidas)<br/>(b) Você não poderá se inscrever novamente nesta missão <br/>(c) Esta ação é irreversível <br/><br/>Você está certo(a) que deseja continuar?",
   show_finished_info:
     "Veja abaixo os seus conteúdos aprovados durante essa missão.",
 

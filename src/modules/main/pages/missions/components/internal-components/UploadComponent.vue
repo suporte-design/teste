@@ -28,6 +28,21 @@
             class="bg-grey-4 q-pa-md text-justify q-mb-lg"
           >
             <div
+              class="q-ma-sm q-mb-md bg-white q-pa-md default-rounded"
+              v-if="step.content.length"
+            >
+              <div
+                v-html="$t('missions.content_feedback')"
+                class="text-weight-bolder text-uppercase text-orange-8"
+              />
+              <q-separator />
+              <div class="q-mt-sm">
+                <q-icon name="flag" color="orange-8" style="font-size: 16pt" />
+                {{ step.content[0].content_feedbacks.observation }}
+              </div>
+            </div>
+
+            <div
               class="text-uppercase text-weight-bolder q-pl-md q-mb-sm"
               v-html="$t('missions.step', { value: step.sequence })"
             />
@@ -235,7 +250,11 @@
 </template>
 
 <script>
-import { generateformData, getTargetIcon } from "../../helpers/script_helpers";
+import {
+  generateformData,
+  getTargetIcon,
+  getOptionLabels,
+} from "../../helpers/script_helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
@@ -276,14 +295,13 @@ export default {
 
     const tabs = computed(() => {
       const allTabs = {
-        1: [/*"info", */ "link", "upload"],
-        2: [/*"info", */ "link"],
-        3: [/*"info", */ "upload"],
+        1: ["link", "upload"],
+        2: ["link"],
+        3: ["upload"],
       };
 
       // eslint-disable-next-line vue/no-side-effects-in-computed-properties
       tab_labels.value = allTabs[option_labels.value];
-
       // eslint-disable-next-line vue/no-side-effects-in-computed-properties
       tab.value = allTabs[option_labels.value][0];
 
@@ -341,12 +359,10 @@ export default {
         (i) => i.target == t("missions.targets.flip")
       );
 
-      option_labels.value =
-        upload_type.value && props.step.targets.length > 1
-          ? 1
-          : !upload_type.value && props.step.targets.length >= 1
-          ? 2
-          : 3;
+      option_labels.value = getOptionLabels(
+        upload_type.value,
+        props.step.targets
+      );
 
       content_posted.value = props.step.targets
         .filter((i) => i.target !== t("missions.targets.flip"))
