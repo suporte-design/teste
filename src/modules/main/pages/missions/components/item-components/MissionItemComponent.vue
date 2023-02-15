@@ -47,7 +47,7 @@
       >
         <q-item-label
           lines="1"
-          class="q-mb-md q-mt-sm text-weight-bold text-uppercase text-justify card-title"
+          class="q-mb-md q-mt-md text-weight-bold text-uppercase text-justify card-title"
           >{{ $t("missions.description") }}</q-item-label
         >
         <div class="text-justify">

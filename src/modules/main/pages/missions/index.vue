@@ -77,17 +77,20 @@ export default {
 
     onMounted(() => {
       in_request.value = true;
-      fetchMissionsServices().finally(() => {
-        in_request.value = false;
-      });
+      fetchMissionsServices().finally(() => (in_request.value = false));
+
+      if (localStorage.getItem("isSubscribed")) {
+        tab.value = "inProgress";
+        localStorage.removeItem("isSubscribed");
+      }
     });
 
     return {
       tab,
+      in_request,
       getMissions,
       getNotSubsMissions,
       getFinishedMissions,
-      in_request,
     };
   },
 };

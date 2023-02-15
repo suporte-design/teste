@@ -19,7 +19,7 @@
   </div>
   <q-item-label
     lines="1"
-    :class="{ 'q-mt-sm': data.status.status == 'analyzing' }"
+    :class="{ 'q-mt-md': data.status.status == 'analyzing' }"
     class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
     >{{ data.mission.title }}</q-item-label
   >

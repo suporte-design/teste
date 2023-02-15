@@ -34,7 +34,7 @@
         class="col-12 col-md-5"
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
-        <div class="row q-mb-md q-mt-sm">
+        <div class="row q-mb-md q-mt-md">
           <div class="col-md-3">
             <div
               class="card-title text-weight-bolder text-uppercase text-justify"

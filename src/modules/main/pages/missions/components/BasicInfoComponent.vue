@@ -2,7 +2,7 @@
   <div :class="{ 'q-ml-lg q-mr-md': $q.platform.is.desktop }">
     <q-item-label
       lines="1"
-      class="text-weight-bold text-uppercase q-mb-md text-justify q-mt-sm card-title"
+      class="text-weight-bold text-uppercase q-mb-md text-justify q-mt-md card-title"
       >{{ mission.title }}</q-item-label
     >
     <div class="row q-mb-md card-data">

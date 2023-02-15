@@ -178,6 +178,7 @@ export default {
             } else
               await fetchMissionsServices().then(() => {
                 notifySuccess(t("missions.register_success"));
+                localStorage.setItem("isSubscribed", true);
                 router.push({ name: "missions" });
               });
           })
