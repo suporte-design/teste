@@ -73,3 +73,15 @@ export const getTargetIcon = (target) => {
     ? `fab fa-google-${target.toLowerCase()}`
     : `fab fa-${target.toLowerCase()}`;
 };
+
+export const accountData = (acc) => [
+  acc.toLowerCase() == "pj" ? "pj_fantasia" : "nome",
+  "email_principal",
+  "fone",
+  "end_cep",
+  "end_rua",
+  "end_numero",
+  "end_bairro",
+  "end_cidade",
+  "end_uf",
+];

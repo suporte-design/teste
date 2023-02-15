@@ -2,12 +2,11 @@
   <div :class="$q.platform.is.desktop ? 'q-ml-lg q-mr-md' : ''">
     <q-item-label
       lines="1"
-      class="card-title q-mb-xs q-mt-md text-weight-bolder text-uppercase text-justify"
-      :class="$q.platform.is.desktop ? '' : 'q-mt-lg text-h6'"
+      class="text-weight-bold text-uppercase q-mb-md text-justify q-mt-sm card-title"
       >{{ mission.title }}</q-item-label
     >
     <div class="row q-mb-md card-data">
-      <div class="col-12 col-md-12 q-mt-md">
+      <div class="col-12 col-md-12">
         <q-icon name="monetization_on" class="label-color" />
         <span
           class="label-color"
@@ -32,7 +31,7 @@
           }}
         </span>
       </div>
-      <div class="col-12 col-md-6 q-mt-md" v-if="mission.level">
+      <div class="col-12 q-mt-md" v-if="mission.level">
         <span>
           <q-icon name="insights" />
           {{ $t(mission.level.level) }}

@@ -102,11 +102,12 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PartnerAccountComponent from "./PartnerAccountComponent.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { accountData } from "../../helpers/script_helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
+import { onMounted, ref, computed } from "vue";
 import { useRouter } from "vue-router";
-import { onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 const usePartner = createNamespacedHelpers("account"),
@@ -134,30 +135,17 @@ export default {
     const step = ref(1),
       router = useRouter(),
       { t } = useI18n(),
-      { getSubsQuestions } = useGetters(["getSubsQuestions"]),
-      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
-      data = ref([
-        getPartnerAccount.value.pf_pj.toLowerCase() == "pj"
-          ? "pj_fantasia"
-          : "nome",
-        "email_principal",
-        "fone",
-        "end_cep",
-        "end_rua",
-        "end_numero",
-        "end_bairro",
-        "end_cidade",
-        "end_uf",
-      ]),
       questions = ref([]),
       nullData = ref([]),
       completedData = ref([]),
-      in_request = ref(false),
       confirmValue = ref(""),
       terms = ref(false),
-      showTerm = ref(false);
+      showTerm = ref(false),
+      in_request = ref(false);
 
-    const {
+    const { getSubsQuestions } = useGetters(["getSubsQuestions"]),
+      { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
+      {
         fetchSubscribe,
         fetchSendAwnswers,
         fetchMissionsServices,
@@ -165,13 +153,16 @@ export default {
         "fetchSubscribe",
         "fetchSendAwnswers",
         "fetchMissionsServices",
-      ]),
-      getPartnerData = () => {
-        data.value.forEach((i) => {
-          if (!getPartnerAccount.value[i]) nullData.value.push(i);
-          if (getPartnerAccount.value[i]) completedData.value.push(i);
-        });
-      };
+      ]);
+
+    const data = computed(() => accountData(getPartnerAccount.value.pf_pj));
+
+    const getPartnerData = () => {
+      data.value.forEach((i) => {
+        if (!getPartnerAccount.value[i]) nullData.value.push(i);
+        if (getPartnerAccount.value[i]) completedData.value.push(i);
+      });
+    };
 
     const submit = async (slug) => {
         in_request.value = true;
@@ -201,8 +192,8 @@ export default {
         await fetchSendAwnswers(payload).then(() => submit(slug));
       },
       clearData = () => {
-        questions.value = [];
         step.value = 1;
+        questions.value = [];
         confirmValue.value = "";
       };
 
