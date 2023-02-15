@@ -1,12 +1,6 @@
 <template>
   <div v-if="mission_enrolled.length">
-    <div
-      class="row q-pt-lg"
-      :class="{
-        'justify-start': $q.platform.is.mobile,
-        'justify-start': !$q.platform.is.mobile,
-      }"
-    >
+    <div class="row q-pt-xs justify-start">
       <div
         :key="`xs-${mission.id}`"
         class="col-12 q-mt-md"

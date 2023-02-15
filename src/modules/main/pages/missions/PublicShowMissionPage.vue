@@ -110,4 +110,9 @@ export default {
   width: 85%;
   margin: auto;
 }
+@media only screen and (max-width: 1600px) {
+  .page-body {
+    width: 94%;
+  }
+}
 </style>

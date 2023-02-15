@@ -61,7 +61,7 @@ export const getBadgePaticipantColor = (status) => {
     Content_approved: "green-7",
     Content_received: "blue-7",
     Content_reproved: "red-9",
-    Content_to_be_improved: "orange",
+    Content_to_be_improved: "orange-9",
   };
   return badgeColors[status];
 };
@@ -72,4 +72,24 @@ export const getTargetIcon = (target) => {
     : target == t("missions.targets.social")
     ? `fab fa-google-${target.toLowerCase()}`
     : `fab fa-${target.toLowerCase()}`;
+};
+
+export const accountData = (acc) => [
+  acc.toLowerCase() == "pj" ? "pj_fantasia" : "nome",
+  "email_principal",
+  "fone",
+  "end_cep",
+  "end_rua",
+  "end_numero",
+  "end_bairro",
+  "end_cidade",
+  "end_uf",
+];
+
+export const getOptionLabels = (uploadType, targets) => {
+  return uploadType && targets.length > 1
+    ? 1
+    : !uploadType && targets.length >= 1
+    ? 2
+    : 3;
 };

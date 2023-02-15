@@ -28,8 +28,8 @@
 </template>
 
 <script>
+import MissionItemComponent from "./item-components/MissionItemComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import MissionItemComponent from "./MissionItemComponent";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
 

@@ -1,10 +1,9 @@
 <template>
   <div v-if="mission_not_enrolled.length">
     <div
-      class="row "
+      class="row q-pt-lg"
       :class="{
         'justify-start': $q.platform.is.mobile,
-        'q-pt-lg': $q.platform.is.desktop,
       }"
     >
       <div
@@ -23,8 +22,8 @@
 </template>
 
 <script>
+import MissionItemComponent from "./item-components/MissionItemComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import MissionItemComponent from "./MissionItemComponent";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
 
