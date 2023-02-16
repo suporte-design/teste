@@ -41,7 +41,7 @@ export default {
   cod: "COD: { value }",
 
   credit: " Créditos",
-  free: "Gratuito",
+  free: "Assista agora",
   no_subtitle: "Sem subtítulo",
   category: "Categoria",
 

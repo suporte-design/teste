@@ -35,7 +35,7 @@
                 }}</q-item-label>
               </q-item-section>
             </q-item>
-            <q-item clickable v-close-popup :to="{ name: 'my-points.how-get' }">
+            <q-item clickable v-close-popup :to="{ name: 'my-points.how-get' }" v-if="partner.id != 7112">
               <q-item-section avatar>
                 <q-icon size="1.5em" name="timeline" />
               </q-item-section>
@@ -99,8 +99,9 @@ export default {
   components: { Avatar },
 
   setup() {
-    const { totalPoints } = useGetters({
+    const { totalPoints,partner } = useGetters({
         totalPoints: "home/getRewardPoints",
+        partner: "partner/getPartner"
       }),
       { user } = useState(["user"]),
       firstName = computed(() =>
@@ -124,6 +125,7 @@ export default {
       signOut,
       totalPoints,
       totalPointsAction,
+      partner
     };
   },
 };
