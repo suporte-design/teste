@@ -12,7 +12,7 @@ if (hasLcmSet) {
 
 //const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
 
-const mode = "development";
+const mode = "production";
 const urls = {
   mode,
   development: {
@@ -33,7 +33,7 @@ const urls = {
     baseUrlOMS: "https://api.flip.net.br/oms",
     baseUrlCC: "https://api.flip.net.br/cc",
     baseUrlLearning: "https://api.flip.net.br/flip-learning",
-    baseUrlMissions: "",
+    baseUrlMissions: "https://api.flip.net.br/flip-missions",
   },
   local: {
     host: "http://localhost:8090/",
