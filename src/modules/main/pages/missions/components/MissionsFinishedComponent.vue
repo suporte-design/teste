@@ -1,7 +1,12 @@
 <template>
   <div v-if="missions_finished.length">
     <div
-      class="row q-pt-lg"
+      class="q-pa-md q-mt-md q-mb-md bg-primary default-rounded text-weight-bolder text-white text-uppercase text-center"
+    >
+      {{ $t("missions.congrats_finished") }} <q-icon name="mood" size="15pt" />
+    </div>
+    <div
+      class="row"
       :class="{
         'justify-start': $q.platform.is.mobile,
         'justify-start': !$q.platform.is.mobile,
@@ -23,8 +28,8 @@
 </template>
 
 <script>
+import MissionItemComponent from "./item-components/MissionItemComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import MissionItemComponent from "./MissionItemComponent";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
 

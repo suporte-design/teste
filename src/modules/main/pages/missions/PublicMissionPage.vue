@@ -167,6 +167,11 @@ export default {
   width: $publicContainer;
   margin: auto;
 }
+@media only screen and (max-width: 1600px) {
+  .page-body {
+    width: 94%;
+  }
+}
 .mobile {
   .page-body {
     width: $publicContainerMob;

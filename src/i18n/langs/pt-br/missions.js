@@ -9,6 +9,7 @@ export default {
   next: "Próximo",
   back: "Voltar",
 
+  content_feedback: "Seu último envio possui um feedback!",
   no_content: "Não há missões disponíveis no momento",
   no_content_sent: "Aguardando conteúdo",
   show_more: "Continuar lendo",
@@ -47,10 +48,10 @@ export default {
     exit_tooltip: "Sair da missão",
   },
 
-  go_to_mission: "Ir para a missão",
-  exit_mission: "Deixar missão",
+  go_to_mission: "Logar e ir para a missão",
+  exit_mission: "Abandonar missão",
   exit_mission_confirm:
-    "Essa ação fará com que todo o seu progresso na missão seja excluido permanentemente, Você está certo(a) que deseja continuar?",
+    "Essa ação fará com que todo o seu progresso na missão seja excluído permanentemente<br/><br/>(a) Qualquer crédito ou prêmio que você eventualmente tenha direito serão cancelados (bonificações de vendas são mantidas)<br/>(b) Você não poderá se inscrever novamente nesta missão <br/>(c) Esta ação é irreversível <br/><br/>Você está certo(a) que deseja continuar?",
   show_finished_info:
     "Veja abaixo os seus conteúdos aprovados durante essa missão.",
 
@@ -109,6 +110,7 @@ export default {
     file: "O arquivo é obrigatório",
     links: "Preencha todos os campos de links",
     success: "Conteúdo enviado com sucesso",
+    error: "Preencha todos os campos correntamente.",
   },
 
   select_file: "Selecione um arquivo",
@@ -135,8 +137,8 @@ export default {
   is_unsubscribed: "Você deixou essa missão",
   enroll_modal: "Inscrever-se",
   wanna_enroll: "Tenho interesse",
-  enroll_not_started: "Incrições não iniciadas",
-  enroll_ended: "Incrições encerradas",
+  enroll_not_started: "Inscrições não iniciadas",
+  enroll_ended: "Inscrições encerradas",
   enroll_limit: "Limite de inscrições atingido",
   enroll_no_limit: "Sem limite de inscrições",
 
@@ -147,7 +149,7 @@ export default {
   enroll_questions:
     "Para prosseguir com a inscrição, responda as perguntas abaixo. Essas informações serão usadas para avaliar se você está apto a participar dessa missão.",
   enroll_conditions:
-    "Após verificar se os dados estão corretos, digite <b>CONFIRMAR</b> no campo abaixo",
+    "Em uma missão poderão ser enviados materiais, produtos ou prêmios para seu endereço. Também poderão ser feitas comunicações por e-mail. Se os seus dados estiverem corretos, digite <b>CONFIRMAR</b>",
   confirm: "confirmar",
 
   my_data: "Meus dados",
@@ -185,4 +187,5 @@ export default {
 
   terms: "Li e aceito os <b>termos de uso</b>",
   terms_label: "Termos de uso",
+  congrats_finished: "Parabéns, você concluiu essas missões!",
 };

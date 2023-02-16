@@ -8,6 +8,8 @@ const getMessage = (message, translate) => (translate ? t(message) : message);
 export const notifySuccess = (message = "notify.success", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
+    html: true,
+    timeout: 8000,
     type: "positive",
     color: "light-blue-8",
     position: "top-right",
@@ -21,6 +23,7 @@ export const notifyInfo = (message, translate = true) => {
 export const notifyError = (message = "notify.error", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
+    html: true,
     position: "top-right",
     color: "red",
     icon: "fas fa-exclamation",

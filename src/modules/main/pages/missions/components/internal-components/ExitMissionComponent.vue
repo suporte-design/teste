@@ -13,7 +13,7 @@
         </q-card-section>
 
         <q-card-section class="q-pt-none text-justify">
-          {{ $t("missions.exit_mission_confirm") }}
+          <span v-html="$t('missions.exit_mission_confirm')" />
         </q-card-section>
 
         <q-card-actions align="right">
