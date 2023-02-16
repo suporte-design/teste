@@ -13,6 +13,7 @@ import { default as rescue_award } from "./pages/rescue-award/services";
 import { default as hierarchy } from "./pages/hierarchy/services";
 import { default as courses } from "./pages/courses/services";
 import { default as course } from "./pages/course/services";
+import { default as missions } from "./pages/missions/services";
 
 /**
  * By exposing all services used in the module,
@@ -35,4 +36,5 @@ export default {
   sales,
   courses,
   course,
+  missions,
 };

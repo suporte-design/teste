@@ -46,7 +46,6 @@
                 )
               }}
             </p>
-
             <p
               v-if="point.e_type === 'point'"
               class="text-green-10 text-weight-bold"

@@ -1,48 +1,53 @@
-import { default as login } from "./login";
-import { default as _404 } from "./404";
-import { default as forms } from "./forms";
 import { default as faq } from "./faq";
-import { default as components } from "./components";
+import { default as _404 } from "./404";
 import { default as menu } from "./menu";
-import { default as notify } from "./notify";
-import { default as commission } from "./commission";
 import { default as sales } from "./sales";
-import { default as account } from "./account";
-import { default as me_store } from "./me_store";
+import { default as forms } from "./forms";
+import { default as login } from "./login";
+import { default as notify } from "./notify";
+import { default as course } from "./course";
 import { default as global } from "./global";
 import { default as actions } from "./actions";
-import { default as dashboard } from "./dashboard";
+import { default as partner } from "./partner";
+import { default as account } from "./account";
+import { default as missions } from "./missions";
 import { default as products } from "./products";
+import { default as me_store } from "./me_store";
+import { default as dashboard } from "./dashboard";
+import { default as my_points } from "./my_points";
+import { default as commission } from "./commission";
+import { default as components } from "./components";
+import { default as image_links } from "./image_links";
 import { default as landing_page } from "./landing_page";
 import { default as notifications } from "./notifications";
-import { default as partner } from "./partner";
-import { default as my_points } from "./my_points";
 import { default as library_assets } from "./library_assets";
-import { default as course } from "./course";
-import {default as image_links} from "./image_links"
-import {default as card_store_menu} from "./card_store_menu";
+import { default as card_store_menu } from "./card_store_menu";
+import { default as validations } from "./validations";
+
 export default {
-  card_store_menu,
+  validations,
+  faq,
   _404,
+  menu,
+  sales,
+  forms,
   login,
+  notify,
+  course,
+  global,
+  actions,
   partner,
   account,
-  me_store,
-  components,
-  forms,
-  faq,
+  missions,
   products,
-  landing_page,
-  sales,
-  menu,
-  commission,
+  me_store,
   dashboard,
-  notify,
-  actions,
-  notifications,
-  global,
   my_points,
+  commission,
+  components,
+  image_links,
+  landing_page,
+  notifications,
   library_assets,
-  course,
-  image_links
+  card_store_menu,
 };

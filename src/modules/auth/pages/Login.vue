@@ -55,7 +55,7 @@
         {{ $t("login.forgetPassword") }}
       </q-item-label>
     </q-item>
-    <q-item :to="{ name: 'sign.up' }">
+    <q-item @click="redirectToSignUp()" clickable>
       <q-item-label>
         {{ $t("login.createAccount") }}
       </q-item-label>
@@ -67,8 +67,9 @@
 import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
+import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
+import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
-import { notifyError } from "@/shared/helpers/notify";
 import { useRouter, useRoute } from "vue-router";
 import { Field, Form } from "vee-validate";
 import { ref, onMounted } from "vue";
@@ -87,11 +88,12 @@ export default {
     const router = useRouter(),
       route = useRoute(),
       in_request = ref(false),
-      hasLoginRoute = ref(""),
-      schema = (() => {
-        const { emailLogin, password } = rules;
-        return yup.object({ email: emailLogin, password });
-      })();
+      hasLoginRoute = ref("");
+
+    const schema = (() => {
+      const { emailLogin, password } = rules;
+      return yup.object({ email: emailLogin, password });
+    })();
 
     const urlParams = new URLSearchParams(window.location.search),
       initialValues = { email: urlParams.get("email") };
@@ -103,36 +105,41 @@ export default {
         partner: "partner/getPartner",
       });
 
-    const onSubmit = (values, actions) => {
+    const onSubmit = ({ email, password }, actions) => {
       in_request.value = true;
       signInAction({
-        email: values.email,
-        senha: values.password,
+        email,
+        senha: password,
         slug: route.params.slug,
       })
         .then(() => {
+          deleteUtmParams();
           if (hasLoginRoute.value) {
             router.push({ path: hasLoginRoute.value });
             deleteLoginRoute();
           } else router.push({ name: "dashboard" });
         })
-        .catch(({ errors, message }) => {
+        .catch((error) => {
+          showFailMessages(error.errors);
           actions.setFieldValue("password", "");
-          const notify = (error) => {
-            notifyError(error, false);
-          };
-          if (errors) Object.values(errors).forEach(notify);
-          if (message) notify(message);
         })
-        .finally(() => {
-          in_request.value = false;
-          deleteLoginRoute();
-        });
+        .finally(() => (in_request.value = false));
+    };
+
+    const redirectToSignUp = () => {
+      const utmParams = getUtmParams(),
+        routeConf = {
+          name: "sign.up",
+        };
+
+      if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };
+      router.push(routeConf);
     };
 
     onMounted(() => {
       const loginRoute = getLoginRoute();
       if (loginRoute) hasLoginRoute.value = loginRoute;
+      if (!Object.keys(partner.value).length) router.push({ name: "404" });
     });
 
     return {
@@ -142,6 +149,7 @@ export default {
       in_request,
       initialValues,
       onSubmit,
+      redirectToSignUp,
     };
   },
 };

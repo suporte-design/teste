@@ -12,7 +12,7 @@ if (hasLcmSet) {
 
 //const mode = Cookies.get('lcm') === '1' ? 'local': (  process.env.NODE_ENV === 'development' ? 'development': 'production' )
 
-const mode = "production";
+const mode = "development";
 const urls = {
   mode,
   development: {
@@ -23,6 +23,7 @@ const urls = {
     baseUrlOMS: "https://homapi.flip.net.br/flip-oms",
     baseUrlCC: "https://homapi.flip.net.br/flip-cc",
     baseUrlLearning: "https://homapi.flip.net.br/flip-learning",
+    baseUrlMissions: "https://homapi.flip.net.br/missions",
   },
   production: {
     host: "https://api.flip.net.br",
@@ -32,6 +33,7 @@ const urls = {
     baseUrlOMS: "https://api.flip.net.br/oms",
     baseUrlCC: "https://api.flip.net.br/cc",
     baseUrlLearning: "https://api.flip.net.br/flip-learning",
+    baseUrlMissions: "",
   },
   local: {
     host: "http://localhost:8090/",
@@ -41,6 +43,7 @@ const urls = {
     baseUrlReward: "http://localhost:8068",
     baseUrlCC: "http://localhost:8110",
     baseUrlLearning: "http://localhost:8111",
+    baseUrlMissions: "http://localhost:8050",
   },
 };
 

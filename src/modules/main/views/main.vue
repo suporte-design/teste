@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md bg-system-back">
+  <div class="q-pa-md bg-grey-4">
     <q-layout view="lHh Lpr lff">
       <q-header bordered class="bg-white">
         <q-toolbar class="q-pr-lg row text-cs-black">

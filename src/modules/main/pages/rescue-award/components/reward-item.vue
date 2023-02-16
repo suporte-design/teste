@@ -1,22 +1,4 @@
 <template>
-  <q-dialog v-model="confirmationDialog">
-    <q-card width-container class="q-pa-lg">
-      <div class="row justify-center">
-        <img src="../assets/icons/present-icon.svg" alt="" style="width: 20%" />
-      </div>
-      <div class="row justify-center q-mt-sm">
-        <p>{{ $t("my_points.reward_gift.final_confirmation") }}</p>
-      </div>
-      <q-card-actions
-        class="row justify-center"
-        style="width: 100%; padding-top: 1rem"
-      >
-        <q-btn color="black" label="Confirmar" @click="onSubmit()" />
-        <q-btn label="Cancelar" v-close-popup />
-      </q-card-actions>
-    </q-card>
-  </q-dialog>
-
   <q-dialog v-model="dialog">
     <q-card class="width-container">
       <q-card-section class="row items-center q-pb-none">
@@ -259,7 +241,9 @@
             type="email"
             v-model="email"
             label="Email"
-            :rules="[(value) => emailValidation(value, userEmail, 'email')]"
+            :rules="[
+              (value) => emailMatchValidation(value, userEmail, 'email'),
+            ]"
             lazy-rules="ondemand"
           />
           <q-toggle
@@ -276,12 +260,12 @@
           <div align="right">
             <q-btn
               class="button-style"
-              label="Enviar"
+              :label="$t('global.send')"
               color="black"
               type="submit"
             />
             <q-btn
-              label="Cancelar"
+              :label="$t('global.cancel')"
               color="primary"
               flat
               class="q-ml-sm button-style"
@@ -309,18 +293,25 @@
       v-on:openDetails="openDetails"
     />
   </div>
+  <reward-confirmation-modal-component
+    v-model="confirmationDialog"
+    :image="'/present-icon.svg'"
+    :message="$t('my_points.reward_gift.final_confirmation')"
+    @submit="onSubmit()"
+  />
 </template>
 
 <script>
+import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import VCard from "../../../components/v-card";
-import helpers from "@/shared/helpers";
 import { ref } from "vue";
 
-const { useActions } = createNamespacedHelpers("rescue_award");
-const { useGetters } = createNamespacedHelpers("auth");
+const { useActions } = createNamespacedHelpers("rescue_award"),
+  { useGetters } = createNamespacedHelpers("auth");
 
 export default {
   name: "RewardItem",
@@ -342,11 +333,11 @@ export default {
 
   components: {
     VCard,
+    rewardConfirmationModalComponent,
   },
 
   setup(props) {
-    const { emailValidation } = helpers.stringManipulations,
-      itemSelected = ref(null),
+    const itemSelected = ref(null),
       isCompacted = ref({
         moreInformation: true,
         moreInformationAdditional: true,
@@ -358,8 +349,9 @@ export default {
       email = ref(""),
       confirmWrong = ref(false),
       confirmationWrong = ref(false),
-      confirm = ref(""),
-      { emailHidden, userEmail } = useGetters({
+      confirm = ref("");
+
+    const { emailHidden, userEmail } = useGetters({
         emailHidden: "userEmailHidden",
         userEmail: "userEmail",
       }),
@@ -457,7 +449,7 @@ export default {
       ableSendButtomVerify,
       onSubmit,
       confirmModal,
-      emailValidation,
+      emailMatchValidation,
       verifyIfExistsInfos,
     };
   },

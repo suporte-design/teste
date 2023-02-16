@@ -192,7 +192,7 @@
             unelevated
             color="dark"
             @click="confirm = true"
-            label="Quero me inscrever"
+            :label="$t('missions.enroll')"
             :class="{
               'q-mb-lg': !wrappedLayout,
               'q-mt-lg column reverse': wrappedLayout,
@@ -292,7 +292,7 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="Cancelar" color="dark" v-close-popup />
+          <q-btn flat   :label="$t('global.cancel')" color="dark" v-close-popup />
           <q-btn
             flat
             label="Confirmar"
