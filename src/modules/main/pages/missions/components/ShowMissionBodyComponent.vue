@@ -112,6 +112,29 @@
       </template>
 
       <div class="q-mt-lg">
+        <div class="text-h6 text-uppercase" v-html="$t('missions.level')" />
+        <div v-if="Object.keys(mission.level).length">
+          <div class="q-mt-sm">
+            <q-icon name="insights" class="icon" />
+            <span style="cursor:pointer"
+              ><b>{{ $t(mission.level.level) }}</b>
+              <q-tooltip>
+                {{ $t(mission.level.details) }}
+              </q-tooltip>
+            </span>
+          </div>
+        </div>
+        <div v-else>
+          <div class="q-mt-sm">
+            <span>
+              <q-icon name="info" class="icon" />
+              <span v-html="$t('missions.hasnt_level')" />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-mt-lg">
         <div
           class="text-h6 text-uppercase"
           v-html="$t('missions.requirements')"
