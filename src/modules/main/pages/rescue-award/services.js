@@ -147,4 +147,15 @@ export default {
     url: "/api/v1/giftty/prods/cad/departamentos",
     baseURL: baseUrlCC,
   }),
+
+    /**
+   * @api-version 1
+   *
+   * 
+   */
+    prePaidCardRescue: () => ({
+      method: "POST",
+      url: "/api/v1/giftty/prods/card",
+      baseURL: baseUrlCC,
+    }),
 };

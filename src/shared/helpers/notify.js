@@ -1,51 +1,52 @@
 import { Notify } from "quasar";
 import i18n from "@/i18n/wrappers/i18n";
+import { LogOutUnauthenticated } from "@/modules/auth/storage";
 const t = i18n.global.t;
 
-/**
- *
- * @param {String} message
- * @param {Boolean} translate
- * @returns {String}
- */
-const getMessage = (message, translate) => {
-  if (translate) {
-    return t(message);
-  }
+const getMessage = (message, translate) => (translate ? t(message) : message);
 
-  return message;
-};
-
-/**
- * @param message
- * @param translate
- */
 export const notifySuccess = (message = "notify.success", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
+    html: true,
+    timeout: 8000,
     type: "positive",
     color: "light-blue-8",
     position: "top-right",
   });
 };
 
-/**
- * @param message
- * @param translate
- */
 export const notifyInfo = (message, translate = true) => {
   Notify.create(getMessage(message, translate));
 };
 
-/**
- * @param message
- * @param translate
- */
 export const notifyError = (message = "notify.error", translate = true) => {
   Notify.create({
     message: getMessage(message, translate),
+    html: true,
     position: "top-right",
     color: "red",
     icon: "fas fa-exclamation",
+  });
+};
+
+/**
+ * notification to fail responses
+ */
+export const showNotifyFailToResponses = (errors) => {
+  const errorData = errors.response.data;
+  if (errorData.errors) {
+    const allErrors = errors.response.data.errors;
+    Object.values(allErrors).forEach((message) => {
+      notifyError(message, false);
+    });
+  } else notifyError(errorData.message, false);
+
+  LogOutUnauthenticated(errorData.message);
+};
+
+export const showFailMessages = (messages) => {
+  Object.values(messages).forEach((message) => {
+    notifyError(message, false);
   });
 };

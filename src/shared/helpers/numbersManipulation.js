@@ -1,26 +1,50 @@
 import i18n from "@/i18n/wrappers/i18n";
+import moment from "moment";
 
-const t = i18n.global.t
-/**
- * to money value format
- *
- * @param value
- * @returns {string}
- */
-export function toMoney(value){
-    return parseFloat(value)
-        .toFixed(2)
-        .replace('.', ',')
-        .replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
+const t = i18n.global.t;
 
+export const formatDate = (date) => moment(date).format("DD/MM/YY");
+
+export const formatFullDate = (date) => moment(date).format("DD/MM/YYYY");
+
+export const formatTimestamp = (date) =>
+  moment(date).format("YYYY-MM-DD HH:mm:ss");
+
+export function toMoney(value) {
+  return parseFloat(value)
+    .toFixed(2)
+    .replace(".", ",")
+    .replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
 }
 
-/**
- * to money value with local format
- *
- * @param value
- * @returns {string}
- */
-export function toMoneyLabel(value){
-    return `${t('global.moneyTypeLabel')} ${toMoney(value)}`
+export function toMoneyLabel(value) {
+  return `${t("global.moneyTypeLabel")} ${toMoney(value)}`;
 }
+
+export const validateRepeatedNumbers = (value) => {
+  let validateRepeatedNumbers = /^(?!(\d)\1{3})\d{4}$/;
+  return validateRepeatedNumbers.test(value);
+};
+
+export const calculateSum = (number, alternate) => {
+  let sum = 0;
+  for (let i = number.length - 1; i >= 0; i--) {
+    let n = parseInt(number.charAt(i), 10);
+    if (alternate) {
+      n *= 2;
+      if (n > 9) n = (n % 10) + 1;
+    }
+    sum += n;
+    alternate = !alternate;
+  }
+  return sum;
+};
+
+export const validateLuhn = (numberMasked) => {
+  let alternate = false;
+
+  const number = numberMasked.replace(/\s/g, ""),
+    sum = calculateSum(number, alternate);
+
+  return sum % 10 === 0;
+};

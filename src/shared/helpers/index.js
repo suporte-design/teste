@@ -1,13 +1,17 @@
-import * as urls from './urls'
-import * as stringManipulations from './stringManipulations'
-import * as numbersManipulation from './numbersManipulation'
-import * as notify from './notify'
-import * as networks from './notify'
+import * as urls from "./urls";
+import * as notify from "./notify";
+import * as networks from "./notify";
+import * as utmHelper from "./utmHelper";
+import * as validationHelper from "./validationHelper";
+import * as stringManipulations from "./stringManipulations";
+import * as numbersManipulation from "./numbersManipulation";
 
 export default {
-    urls: urls,
-    networks: networks,
-    numbersManipulation: numbersManipulation,
-    stringManipulations: stringManipulations,
-    notify: notify,
-}
+  urls,
+  notify,
+  networks,
+  utmHelper,
+  validationHelper,
+  numbersManipulation,
+  stringManipulations,
+};
