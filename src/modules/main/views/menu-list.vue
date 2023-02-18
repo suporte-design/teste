@@ -6,7 +6,7 @@
         :miniState="miniState"
         v-if="!getDefaultRoutes(route)"
       />
-            <menu-item
+      <menu-item
         :route="route"
         :miniState="miniState"
         v-else-if="route.name == 'courses' && getCoursesTotal > 0"
@@ -14,7 +14,12 @@
       <menu-item
         :route="route"
         :miniState="miniState"
-        v-else-if="route.name == 'store' && partner.id != 7112 "
+        v-else-if="route.name == 'store' && partner.id != 7112"
+      />
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'my-points.how-get' && partner.id != 7112"
       />
       <menu-item
         :route="route"
@@ -33,9 +38,7 @@
         :miniState="miniState"
         v-else-if="route.name == 'exit'"
       />
-
     </template>
-
   </q-list>
   <contact-component
     v-model="showModal"
@@ -67,9 +70,10 @@ export default {
   components: { ContactComponent, MenuItem },
 
   setup() {
-        const { partner } = partnerNamespace.useGetters({
-        partner: "getPartner",
-      });
+    const { partner } = partnerNamespace.useGetters({
+      partner: "getPartner",
+    });
+
     const routes = sortBy(
         useRouter()
           .getRoutes()
@@ -77,7 +81,14 @@ export default {
         (r) => r.meta.sort,
         "asc"
       ),
-      customRoutes = ref(["courses", "forum", "exit", "missions","store"]),
+      customRoutes = ref([
+        "courses",
+        "forum",
+        "exit",
+        "missions",
+        "store",
+        "my-points.how-get",
+      ]),
       showModal = ref(false),
       showItem = ref(false),
       {
@@ -109,6 +120,7 @@ export default {
           showItem.value = !showItem.value;
       });
     });
+
     return {
       partner,
       routes,
