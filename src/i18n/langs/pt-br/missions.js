@@ -121,6 +121,7 @@ export default {
   hasnt_briefing: "Não há briefing disponível para essa missão.",
   has_requirements: "Pré requisitos",
   hasnt_requirements: "Sem pré requisitos",
+  hasnt_level: "Missão não possui nível de dificuldade.",
   behaviors: "Comportamentos",
   hasnt_behaviors: "Sem comportamentos",
 
@@ -130,6 +131,7 @@ export default {
   not_description: "Nenhuma descrição disponível.",
   reward: "Premiações",
   requirements: "Requisitos",
+  level: "Nível da missão",
   requirement: " {value}",
 
   enroll: "Quero me inscrever",
