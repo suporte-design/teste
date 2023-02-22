@@ -113,7 +113,7 @@
 
       <div class="q-mt-lg">
         <div class="text-h6 text-uppercase" v-html="$t('missions.level')" />
-        <div v-if="Object.keys(mission.level).length">
+        <div v-if="mission.level && Object.keys(mission.level).length">
           <div class="q-mt-sm">
             <q-icon name="insights" class="icon" />
             <span style="cursor:pointer"
