@@ -93,55 +93,6 @@
               <q-separator />
 
               <q-tab-panels v-model="tab" animated>
-                <q-tab-panel name="info">
-                  <div class="q-mt-md">
-                    <q-input
-                      filled
-                      clearable
-                      class="q-mb-md"
-                      v-model="payload.title"
-                      :placeholder="$t('missions.info.title_ph')"
-                      :rules="[
-                        (val) =>
-                          val.length > 0 ||
-                          $t(`missions.required`, {
-                            value: $t('missions.info.title'),
-                          }),
-                      ]"
-                    />
-                    <q-input
-                      rows="5"
-                      counter
-                      filled
-                      clearable
-                      type="textarea"
-                      maxlength="255"
-                      class="q-mb-md"
-                      v-model="payload.description"
-                      :placeholder="$t('missions.info.description_ph')"
-                      :rules="[
-                        (val) =>
-                          val.length > 0 ||
-                          $t(`missions.required`, {
-                            value: $t('missions.info.description'),
-                          }),
-                      ]"
-                    />
-                    <q-select
-                      filled
-                      clearable
-                      use-input
-                      use-chips
-                      multiple
-                      hide-dropdown-icon
-                      input-debounce="0"
-                      new-value-mode="add"
-                      v-model="payload.hashtags"
-                      :label="$t('missions.info.hashtags_ph')"
-                    />
-                  </div>
-                </q-tab-panel>
-
                 <q-tab-panel name="link">
                   <div class="q-mt-md">
                     <q-input
@@ -286,9 +237,6 @@ export default {
       option_labels = ref(1),
       file = ref(null),
       payload = ref({
-        //title: "",
-        //hashtags: [],
-        //description: "",
         mission_todo_id: props.step.id,
         mission_id: props.step.mission_id,
       });

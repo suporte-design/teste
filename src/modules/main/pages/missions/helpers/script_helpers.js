@@ -68,7 +68,7 @@ export const getBadgePaticipantColor = (status) => {
 
 export const getTargetIcon = (target) => {
   return target == t("missions.targets.flip")
-    ? "fas fa-globe"
+    ? "fas fa-upload"
     : target == t("missions.targets.social")
     ? `fab fa-google-${target.toLowerCase()}`
     : `fab fa-${target.toLowerCase()}`;
