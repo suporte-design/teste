@@ -121,7 +121,7 @@
                   <div class="text-center q-pa-lg">
                     <q-img
                       src="/missions-icons/upload.png"
-                      style="width: 100px; cursor: pointer;"
+                      style="width: 100px;"
                     />
                   </div>
                   <div class="text-center ">
