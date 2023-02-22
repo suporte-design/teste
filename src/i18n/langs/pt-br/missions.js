@@ -101,7 +101,7 @@ export default {
   },
 
   targets: {
-    flip: "Flip.net",
+    flip: "Uploads",
     social: "Drive",
   },
 
