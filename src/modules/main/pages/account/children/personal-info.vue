@@ -149,7 +149,8 @@ export default {
 
     const fieldsDefinitions = {
       phone: "fone",
-      sex:"sexo",
+      celular: "celular",
+      sex: "sexo",
       ...(isJuridic ? juridic_type : physic_type),
     };
 
