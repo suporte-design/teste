@@ -31,7 +31,16 @@
     </q-linear-progress>
   </div>
 
-  <q-card-actions class="row q-mt-sm q-pb-none">
+  <q-card-actions class="row q-mt-sm q-pa-none">
+    <q-badge
+      rounded
+      color="red-7"
+      class="text-uppercase q-pa-sm"
+      :label="
+        showDeadlineBadge(data.partner_start_current_step, getCurrentStep())
+      "
+      v-if="getCurrentStep().when_date || getCurrentStep().when_integer"
+    />
     <q-space />
     <template v-for="(action, i) in actionsConfig()" :key="i">
       <q-btn
@@ -52,6 +61,7 @@
     :data="data.mission.steps"
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
+    :start_current_step="data.partner_start_current_step"
   />
   <exit-mission-component v-model="exitMission" :data="data" />
   <upload-component
@@ -59,13 +69,17 @@
     v-model="uploadLinks"
     :step="getCurrentStep()"
     @close="closeModal()"
+    :start_current_step="data.partner_start_current_step"
   />
 </template>
 
 <script>
+import {
+  showDeadlineBadge,
+  getBadgePaticipantColor,
+} from "../helpers/script_helpers";
 import ExitMissionComponent from "./internal-components/ExitMissionComponent.vue";
 import UploadComponent from "./internal-components/UploadComponent.vue";
-import { getBadgePaticipantColor } from "../helpers/script_helpers";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
 import { computed, ref } from "vue";
@@ -173,17 +187,18 @@ export default {
       stepsModal,
       uploadLinks,
       exitMission,
-      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
       showModal,
       uploadBtn,
       actionsConfig,
       getCurrentStep,
+      showDeadlineBadge,
       getBadgePaticipantColor,
       closeModal: async () => {
         emit("reload", false);
         uploadLinks.value = false;
         await fetchMissions().then(() => emit("reload", true));
       },
+      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
     };
   },
 };
