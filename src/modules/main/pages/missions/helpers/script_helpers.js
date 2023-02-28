@@ -1,5 +1,9 @@
+import {
+  formatDate,
+  formatFullDate,
+} from "@/shared/helpers/numbersManipulation";
 import i18n from "@/i18n/wrappers/i18n";
-import { formatDate } from "@/shared/helpers/numbersManipulation";
+import moment from "moment";
 
 const t = i18n.global.t;
 
@@ -66,12 +70,22 @@ export const getBadgePaticipantColor = (status) => {
   return badgeColors[status];
 };
 
+/*
 export const getTargetIcon = (target) => {
   return target == t("missions.targets.flip")
     ? "fas fa-upload"
     : target == t("missions.targets.social")
     ? `fab fa-google-${target.toLowerCase()}`
     : `fab fa-${target.toLowerCase()}`;
+};
+*/
+
+export const getTargetIcon = (target) => {
+  const targetIcons = {
+    [t("missions.targets.flip")]: "fas fa-upload",
+    [t("missions.targets.social")]: `fab fa-google-${target.toLowerCase()}`,
+  };
+  return targetIcons[target] || `fab fa-${target.toLowerCase()}`;
 };
 
 export const accountData = (acc) => [
@@ -92,4 +106,43 @@ export const getOptionLabels = (uploadType, targets) => {
     : !uploadType && targets.length >= 1
     ? 2
     : 3;
+};
+
+export const getMoment = (date) => moment(date, "DD/MM/YYYY"),
+  getDiffDays = (date, today) => getMoment(date).diff(getMoment(today), "days"),
+  getBadgeMessage = (diffDays) =>
+    diffDays < 0
+      ? t("missions.expired_period")
+      : diffDays > 0
+      ? t("missions.end_in", { value: diffDays })
+      : t("missions.end_today");
+
+export const showDeadlineBadge = (start_current_step, currentStep) => {
+  const today = moment().format("DD/MM/YYYY");
+
+  if (currentStep.when_date) {
+    const deadline = moment(currentStep.when_date).format("DD/MM/YYYY"),
+      diffDays = getDiffDays(deadline, today);
+
+    return getBadgeMessage(diffDays);
+  }
+  if (currentStep.when_integer) {
+    const deadline = moment(start_current_step).add(
+        currentStep.when_integer,
+        "days"
+      ),
+      diffDays = getDiffDays(deadline, today);
+
+    return getBadgeMessage(diffDays);
+  }
+};
+
+export const getFinishDate = (date, integer, start_current_step) => {
+  if (date) return t("missions.finish_date", { value: formatFullDate(date) });
+  if (integer) {
+    const deadline = moment(start_current_step).add(integer, "days");
+    return t("missions.finish_date", {
+      value: moment(deadline).format("DD/MM/YYYY"),
+    });
+  }
 };

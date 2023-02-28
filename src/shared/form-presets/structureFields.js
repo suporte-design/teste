@@ -3,7 +3,7 @@ import {
   brUFs,
   educationLevels,
   typesAsValues,
-  genderOption
+  genderOption,
 } from "@/shared/form-presets/data";
 
 /**
@@ -159,6 +159,14 @@ const data = {
     icon: "phone",
     maxlength: "15",
   },
+  celular: {
+    mask: "(##) #####-####",
+    type: "text",
+    name: "celular",
+    label: labels.cel,
+    icon: "smartphone",
+    maxlength: "15",
+  },
   phone_pix: {
     mask: "(##) #####-####",
     type: "text",
@@ -176,7 +184,7 @@ const data = {
     maxlength: "15",
   },
   sex: {
-    options:genderOption(),
+    options: genderOption(),
     icon: "fas fa-venus-mars",
     type: "select",
     name: "sex",
@@ -425,7 +433,7 @@ const data = {
  * @param names
  * @returns {*}
  */
-export default function (names) {
+export default function(names) {
   let object = {};
   names.map((name) => {
     if (data[name]) {

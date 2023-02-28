@@ -190,4 +190,10 @@ export default {
   terms: "Li e aceito os <b>termos de uso</b>",
   terms_label: "Termos de uso",
   congrats_finished: "Parabéns, você concluiu essas missões!",
+
+  // badge card
+  expired_period: "Período expirado",
+  end_today: "Finaliza hoje",
+  end_in: "Restam {value} dia(s)",
+  finish_date: "Data final para realizar o passo: {value}",
 };
