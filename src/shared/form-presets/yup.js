@@ -124,6 +124,44 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
   });
 });
 
+yup.addMethod(yup.string, "celular", function(errorMessage) {
+  let testPhoneInProgress = null;
+  let testable = {};
+
+  return this.test(`test-phone-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("phone", value);
+    if (result) {
+      if (Object.prototype.hasOwnProperty.call(testable, value)) {
+        return testable[value];
+      }
+      if (testPhoneInProgress) {
+        return testPhoneInProgress;
+      }
+
+      testPhoneInProgress = services.validations
+        .phone(null, {
+          partnerSlug: store.getters["partner/getPartnerSlug"],
+          phone: value,
+        })
+        .then(() => true)
+        .catch(({ errors }) =>
+          createError({
+            path,
+            message: errors ? errors.phone[0] : messages.phoneIncorrect,
+          })
+        )
+        .finally(() => (testPhoneInProgress = null));
+      testable[value] = testPhoneInProgress;
+
+      return testPhoneInProgress;
+    } else {
+      return createError({ path, message: messages.phoneIncorrect });
+    }
+  });
+});
+
 yup.addMethod(yup.string, "testPhone", function(errorMessage) {
   return this.test(`test-phone-format-check`, errorMessage, function(value) {
     if (!value) return true;
@@ -136,6 +174,20 @@ yup.addMethod(yup.string, "testPhone", function(errorMessage) {
     }
   });
 });
+
+yup.addMethod(yup.string, "testCel", function(errorMessage) {
+  return this.test(`test-phone-format-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("phone", value);
+    if (result) {
+      return true;
+    } else {
+      return createError({ path, message: messages.phoneIncorrect });
+    }
+  });
+});
+
 yup.addMethod(yup.string, "testCPF", function(errorMessage) {
   return this.test(`test-cpf-format-check`, errorMessage, function(value) {
     if (!value) return true;

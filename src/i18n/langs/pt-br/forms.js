@@ -41,7 +41,9 @@ export default {
     nome: "Nome do contato principal",
     document_cpf_contact: "CPF do contato principal",
     email_contact: "E-mail do contato",
-    phone: "Celular",
+    phone: "Telefone",
+    cel: "Celular",
+
     random_key: "Chave Aleatoria",
     pf_pis_pasep: "PIS/PASEP",
     sex: "Sexo",
