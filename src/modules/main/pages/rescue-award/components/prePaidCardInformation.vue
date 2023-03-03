@@ -60,7 +60,7 @@
       </div>
     </q-card>
   </div>
-  <div class="">
+  <div>
     <q-card
       flat
       bordered
@@ -127,6 +127,7 @@ export default defineComponent({
 <style scoped>
 .linkStyle {
   color: rgb(14, 129, 243);
+  text-decoration: none;
 }
 .textStyle {
   font-size: 12pt;

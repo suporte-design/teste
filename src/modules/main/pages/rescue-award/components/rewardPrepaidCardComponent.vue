@@ -33,20 +33,26 @@
             />
           </div>
           <div class="col-12 col-md-8">
-            <div class="column justify-start items-start">
-              <span
+            <div class="column justify-start">
+              <p
                 v-html="PrePaidCardInfo[i].produto_nome"
-                class="text-weight-bolder text-uppercase text-grey-8 prod-title"
+                class="text-weight-bolder text-uppercase text-grey-8 prod-title q-mb-none"
               />
-              <span
-                class="q-mb-lg text-weight-bolder"
+              <p
+                class="q-mb-lg text-weight-bolder q-mb-none"
                 v-html="PrePaidCardInfo[i].categoria_nome"
               />
-              <span
-                class=" text-weight-bolder text-uppercase text-grey-8"
+              <p
+                class=" text-weight-bolder text-uppercase text-grey-8 q-mb-none"
                 v-html="$t('my_points.reward_pre_paid_card.description')"
               />
               <div
+                v-if="PrePaidCardInfo[i].descricao.length < 200"
+                class="text-justify prod-description"
+                v-html="PrePaidCardInfo[i].descricao"
+              />
+              <div
+                v-else
                 class="text-justify prod-description"
                 v-html="
                   PrePaidCardInfo[i].descricao &&
@@ -55,7 +61,10 @@
                     : PrePaidCardInfo[i].descricao
                 "
               />
-              <div class="q-mb-sm">
+              <div
+                class="q-mb-sm"
+                v-if="PrePaidCardInfo[i].descricao.length > 200"
+              >
                 <span
                   v-if="isCompacted.moreInformation"
                   @click="
@@ -134,11 +143,12 @@
           <q-toggle
             v-model="wasRead"
             :label="$t('my_points.reward_gift.confirm_check')"
-          />
+          /><br />
           <p
             v-if="wasRead == false"
-            class="text-red-8 q-ml-lg"
-            v-htm="$t('my_points.reward_gift.alerts.alert_check')"
+            style="font-size: 9pt"
+            class="text-red-8 q-mt-sm q-ml-lg"
+            v-html="$t('my_points.reward_gift.alerts.alert_check')"
           />
           <div align="right">
             <q-btn
@@ -164,7 +174,7 @@
         class="bg-grey-4 justify-center q-ml-md q-mr-md q-mb-sm"
         style="border-radius: 10px"
       >
-        <div class="q-pa-sm">
+        <div>
           <div
             class="bg-white q-pa-md default-rounded q-mt-sm text-weight-bolder text-center"
           >
@@ -181,10 +191,10 @@
               "
             />
           </div>
-          <div class="q-mt-md">
+          <div class="q-mt-md q-mb-lg">
             <p
-              class="text-weight-bolder q-mx-lg"
-              style="text-align: center; font-size: 12pt"
+              class="text-weight-bolder"
+              style="text-align: center; font-size: 10pt"
               v-html="
                 $t('my_points.reward_pre_paid_card.disclaimer', {
                   value: toMoneyLabel(PrePaidCardInfo[1].preco_de),
@@ -193,8 +203,7 @@
               "
             />
           </div>
-
-          <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
+          <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-md">
             <div align="center">
               <q-input
                 dense
