@@ -373,7 +373,7 @@ export default {
       if (canRescueValue()) {
         let data = {
           partner_email: email.value,
-          amount: parseFloat(itemSelected.value.preco_de),
+          amount: parseFloat(itemSelected.value.preco_btdi),
           reward_option_id: props.data.option.reward_option_id,
           external_id: itemSelected.value.codigo,
           quantity: 1,
