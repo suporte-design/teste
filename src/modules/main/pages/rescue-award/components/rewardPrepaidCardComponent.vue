@@ -1,33 +1,30 @@
 <template>
   <div>
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular"
-      @click="openModal()"
-      :disable="disabled"
-      :loading="recuse_in_request"
       unelevated
       color="dark"
+      :disable="!canRescueValue()"
+      :loading="recuse_in_request"
       :label="$t('global.select')"
+      @click="openModal()"
+      class="q-ma-sm default-rounded text-weight-regular"
     />
   </div>
+
   <q-dialog v-model="dialog">
     <q-card class="width-container">
       <q-card-section class="row items-center q-pb-none">
         <q-space />
         <q-btn
-          icon="close"
-          class="text-red text-weight-bolder"
           flat
           round
           dense
           v-close-popup
+          icon="close"
+          class="text-red text-weight-bolder"
         />
       </q-card-section>
-      <q-card-section
-        class="margin"
-        v-for="(item, i) in PrePaidCardInfo"
-        :key="i"
-      >
+      <q-card-section v-for="(item, i) in PrePaidCardInfo" :key="i">
         <div class="row" v-if="i == group">
           <div class="col-12 col-md-4 image-align">
             <img
@@ -38,52 +35,45 @@
           <div class="col-12 col-md-8">
             <div class="column justify-start items-start">
               <span
-                class="q-mb-lg text-uppercase text-weight-bolder text-grey-8"
-              >
-                {{ option.title }}
-                {{ toMoneyLabel(PrePaidCardInfo[i].preco_de) }}
-              </span>
-              <span
+                v-html="PrePaidCardInfo[i].produto_nome"
                 class="text-weight-bolder text-uppercase text-grey-8 prod-title"
-              >
-                {{ PrePaidCardInfo[i].produto_nome }}
-              </span>
-              <span class="q-mb-lg text-weight-bolder">
-                {{ PrePaidCardInfo[i].categoria_nome }}</span
-              >
-              <span class=" text-weight-bolder text-uppercase text-grey-8">
-                {{ $t("my_points.reward_pre_paid_card.description") }}
-              </span>
-
-              <div class="text-justify prod-description">
-                {{
+              />
+              <span
+                class="q-mb-lg text-weight-bolder"
+                v-html="PrePaidCardInfo[i].categoria_nome"
+              />
+              <span
+                class=" text-weight-bolder text-uppercase text-grey-8"
+                v-html="$t('my_points.reward_pre_paid_card.description')"
+              />
+              <div
+                class="text-justify prod-description"
+                v-html="
                   PrePaidCardInfo[i].descricao &&
                   isCompacted.moreInformation === true
-                    ? PrePaidCardInfo[i].descricao.substr(0, 150) + "..."
+                    ? PrePaidCardInfo[i].descricao.substr(0, 150) + '...'
                     : PrePaidCardInfo[i].descricao
-                }}
-              </div>
+                "
+              />
               <div class="q-mb-sm">
                 <span
                   v-if="isCompacted.moreInformation"
                   @click="
                     isCompacted.moreInformation = !isCompacted.moreInformation
                   "
-                  class="text-blue-8 text-uppercase text-weight-bolder"
                   style="cursor: pointer"
-                >
-                  {{ $t("global.show_more") }}
-                </span>
+                  v-html="$t('global.show_more')"
+                  class="text-blue-8 text-uppercase text-weight-bolder"
+                />
                 <span
                   v-else
+                  style="cursor: pointer"
                   @click="
                     isCompacted.moreInformation = !isCompacted.moreInformation
                   "
                   class="text-blue-8 text-uppercase text-weight-bolder"
-                  style="cursor: pointer"
-                >
-                  {{ $t("global.show_less") }}
-                </span>
+                  v-html="$t('global.show_less')"
+                />
               </div>
             </div>
           </div>
@@ -92,58 +82,77 @@
       <q-card-section
         v-if="i == 0"
         class="
+          bg-red-2
           justify-center
           q-ml-md q-mr-md q-mb-sm
-          bg-red-2
           text-red-10 text-center
         "
       >
         <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
-        <span v-html="$t('my_points.reward_pre_paid_card.alert')"></span>
+        <span v-html="$t('my_points.reward_pre_paid_card.alert')" />
       </q-card-section>
       <div
-        class="row justify-center q-py-md text-weight-medium"
-        style="font-size:14
-        px"
+        class="row justify-center text-weight-medium"
+        style="margin-top: -5px; margin-bottom: 10px"
       >
         <q-option-group
+          inline
+          color="black"
           v-model="group"
           :options="options"
-          color="black"
-          inline
           v-if="PrePaidCardInfo.length == 2"
         />
       </div>
       <q-card-section
         v-if="group == 0"
-        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-2"
+        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-4"
         style="border-radius: 10px"
       >
+        <div
+          class="bg-white q-pa-md q-mb-md default-rounded q-mt-sm text-weight-bolder text-center"
+        >
+          <p
+            class="q-mb-none"
+            v-html="
+              $t('my_points.reward_pre_paid_card.calc_taxes1', {
+                value_1: toMoneyLabel(PrePaidCardInfo[0].preco_btdi),
+                value_2: toMoneyLabel(PrePaidCardInfo[0].preco_de),
+                value_3: toMoneyLabel(PrePaidCardInfo[0].frete),
+                value_4: toMoneyLabel(
+                  getTax(
+                    PrePaidCardInfo[0].preco_btdi,
+                    PrePaidCardInfo[0].preco_de,
+                    PrePaidCardInfo[0].frete
+                  )
+                ),
+              })
+            "
+          />
+        </div>
         <prePaidCardInformation />
-        <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
+        <q-form @submit.prevent="confirmModal()">
           <q-toggle
             v-model="wasRead"
             :label="$t('my_points.reward_gift.confirm_check')"
-          /><br />
+          />
           <p
             v-if="wasRead == false"
-            style="font-size: 9pt"
-            class="text-red-8 q-mt-sm q-ml-lg"
-          >
-            {{ $t("my_points.reward_gift.alerts.alert_check") }}
-          </p>
+            class="text-red-8 q-ml-lg"
+            v-htm="$t('my_points.reward_gift.alerts.alert_check')"
+          />
           <div align="right">
             <q-btn
-              class="button-style"
-              :label="$t('global.send')"
               color="black"
               type="submit"
+              :disable="!wasRead"
+              class="button-style"
+              :label="$t('global.send')"
             />
             <q-btn
-              :label="$t('global.cancel')"
-              color="primary"
               flat
+              color="primary"
               class="q-ml-sm button-style"
+              :label="$t('global.cancel')"
               @click="cardNumber = ''"
               v-close-popup
             />
@@ -152,57 +161,50 @@
       </q-card-section>
       <q-card-section
         v-if="group == 1"
-        class="bg-grey-2 justify-center q-ml-md q-mr-md q-mb-sm"
+        class="bg-grey-4 justify-center q-ml-md q-mr-md q-mb-sm"
         style="border-radius: 10px"
       >
-        <div class="q-pa-md">
-          <div class="bg-grey-12 q-pt-lg q-pb-sm default-rounded">
-            <div class="text-center">
-              <q-icon size="6em" name="credit_card" />
-            </div>
-            <div class="q-mt-md text-weight-bolder">
-              <p
-                style="
-                    text-align: center;
-                    font-size: 12pt;
-                    padding-left: 5px;
-                    padding-right: 5px;
-                  "
-              >
-                {{ toMoneyLabel(PrePaidCardInfo[1].preco_btdi) }} - ({{
-                  toMoneyLabel(
+        <div class="q-pa-sm">
+          <div
+            class="bg-white q-pa-md default-rounded q-mt-sm text-weight-bolder text-center"
+          >
+            <p
+              class="q-mb-none"
+              v-html="
+                $t('my_points.reward_pre_paid_card.calc_taxes2', {
+                  value_1: toMoneyLabel(PrePaidCardInfo[1].preco_btdi),
+                  value_2: toMoneyLabel(
                     PrePaidCardInfo[1].preco_btdi - PrePaidCardInfo[1].preco_de
-                  )
-                }}
-                {{ $t("my_points.reward_pre_paid_card.taxesAndFees") }}) =
-                {{ toMoneyLabel(PrePaidCardInfo[1].preco_de) }}
-              </p>
-            </div>
+                  ),
+                  value_3: toMoneyLabel(PrePaidCardInfo[1].preco_de),
+                })
+              "
+            />
           </div>
           <div class="q-mt-md">
             <p
               class="text-weight-bolder q-mx-lg"
               style="text-align: center; font-size: 12pt"
-            >
-              {{
-                $t("my_points.reward_pre_paid_card.disclaimer", {
+              v-html="
+                $t('my_points.reward_pre_paid_card.disclaimer', {
                   value: toMoneyLabel(PrePaidCardInfo[1].preco_de),
                   option: option.title,
                 })
-              }}
-            </p>
+              "
+            />
           </div>
 
           <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
             <div align="center">
               <q-input
+                dense
                 filled
                 type="text"
                 ref="ageRef"
                 v-model="cardNumber"
                 label="Número do cartão"
                 mask="#### #### #### ####"
-                style="max-width:350px; width:100%"
+                style="max-width: 350px;"
                 :rules="[(value) => checkPrePaidCardNumber(value)]"
                 lazy-rules="ondemand"
               />
@@ -215,21 +217,21 @@
               v-if="wasRead == false"
               style="font-size: 9pt"
               class="text-red-8 q-mt-sm q-ml-lg"
-            >
-              {{ $t("my_points.reward_gift.alerts.alert_check") }}
-            </p>
+              v-html="$t('my_points.reward_gift.alerts.alert_check')"
+            />
             <div align="right">
               <q-btn
-                class="button-style"
-                :label="$t('global.send')"
                 color="black"
                 type="submit"
+                :disable="!wasRead"
+                class="button-style"
+                :label="$t('global.send')"
               />
               <q-btn
-                :label="$t('global.cancel')"
-                color="primary"
                 flat
+                color="primary"
                 class="q-ml-sm button-style"
+                :label="$t('global.cancel')"
                 @click="cardNumber = ''"
                 v-close-popup
               />
@@ -280,6 +282,8 @@ export default {
   setup(props) {
     let PrePaidCardInfo = ref(null);
 
+    const { t } = useI18n();
+
     const { partner, getPrePaidCardInfo } = useGetters({
         partner: "account/getPartnerAccount",
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
@@ -294,7 +298,6 @@ export default {
         moreInformationAdditional: true,
         descriptionDetails: true,
       }),
-      { t } = useI18n(),
       options = [
         {
           label: t("my_points.reward_pre_paid_card.op0label"),
@@ -336,7 +339,7 @@ export default {
 
       let data = {
         partner_email: partner.email_principal,
-        amount: parseFloat(PrePaidCardInfo.value[group].preco_de),
+        amount: parseFloat(PrePaidCardInfo.value[group].preco_btdi),
         reward_option_id: props.data.option.reward_option_id,
         external_id: PrePaidCardInfo.value[group].codigo,
         quantity: 1,
@@ -352,6 +355,9 @@ export default {
             window.location.reload();
           });
     };
+
+    const getTax = (preco_btdi, preco_de, frete) =>
+      parseFloat(preco_btdi) - (parseFloat(preco_de) + parseFloat(frete));
 
     return {
       load,
@@ -370,6 +376,8 @@ export default {
       getImages,
       openModal,
       confirmModal,
+      canRescueValue,
+      getTax,
     };
   },
 };
@@ -384,7 +392,8 @@ export default {
   text-align: center;
 }
 .image-width {
-  width: 70%;
+  width: 60%;
+  margin-top: -20px;
 }
 .confirm-area {
   border: 1px solid black;
