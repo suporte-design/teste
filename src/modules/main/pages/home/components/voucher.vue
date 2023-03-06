@@ -32,7 +32,7 @@
     </page-title>
     <div class="row text-center justify-center q-ma-lg">
       <p class="full-width q-ma-md">{{ voucher.description }}</p>
-      <voucher-icon :value="voucher.discount" />
+      <voucher-icon :value="voucher.discount" :type="voucher.type_discount" />
       <p class="q-ma-lg full-width">{{ voucher.number }}</p>
     </div>
     <bar-share
