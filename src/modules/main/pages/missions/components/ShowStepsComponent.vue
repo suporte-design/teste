@@ -15,12 +15,13 @@
         <q-separator class="q-mr-md q-ml-md" />
 
         <q-card-section class="q-pt-none q-mt-md bg-grey-2 q-ma-md q-pa-md">
-          <div class="q-pa-sm">
+          <div class="q-pa-sm text-justify ">
             <span
               ><q-icon name="info" size="20px" class="q-mr-sm" />
               {{ $t("missions.progress_message") }}</span
             >
           </div>
+
           <q-linear-progress size="30px" :value="progress" color="green">
             <div class="absolute-full flex flex-center">
               <q-badge
@@ -49,6 +50,22 @@
                   class="q-pa-md bg-grey-4 text-justify q-mr-md q-ml-md"
                   style="border-radius: 5px"
                 >
+                  <div class="row q-ma-sm">
+                    <q-space />
+                    <q-badge
+                      rounded
+                      color="primary"
+                      class="text-uppercase q-pa-sm"
+                      :label="
+                        getFinishDate(
+                          d.when_date,
+                          d.when_integer,
+                          start_current_step
+                        )
+                      "
+                      v-if="d.when_date || d.when_integer"
+                    />
+                  </div>
                   <div
                     class="q-ma-sm bg-white q-pa-md default-rounded full-height"
                   >
@@ -56,12 +73,12 @@
                   </div>
                   <div class="row q-mb-md" style="margin-top: -20px;">
                     <div
-                      class="col-md-4 q-mt-md"
+                      class="col-12 col-md-4 q-mt-md"
                       v-for="(t, i) in d.targets"
                       :key="i"
                     >
                       <div
-                        class="q-ma-sm  bg-white q-pa-md default-rounded full-height"
+                        class="q-ma-sm bg-white q-pa-md default-rounded full-height"
                       >
                         <span class="text-weight-bold"
                           ><q-icon :name="getTargetIcon(t.target)" />
@@ -105,8 +122,8 @@
 </template>
 
 <script>
+import { getTargetIcon, getFinishDate } from "../helpers/script_helpers";
 import UploadedContentComponent from "./UploadedContentComponent.vue";
-import { useI18n } from "vue-i18n";
 
 export default {
   name: "ShowStepsComponent",
@@ -132,11 +149,13 @@ export default {
       type: Number,
       required: true,
     },
+    start_current_step: {
+      type: Number,
+      required: true,
+    },
   },
 
   setup() {
-    const { t } = useI18n();
-
     const getIcon = (id, current) => {
       if (!current) return "more_horiz";
       return id < current
@@ -146,15 +165,7 @@ export default {
         : "more_horiz";
     };
 
-    const getTargetIcon = (target) => {
-      const targetIcons = {
-        [t("missions.targets.flip")]: "fas fa-globe",
-        [t("missions.targets.social")]: `fab fa-google-${target.toLowerCase()}`,
-      };
-      return targetIcons[target] || `fab fa-${target.toLowerCase()}`;
-    };
-
-    return { getIcon, getTargetIcon };
+    return { getIcon, getTargetIcon, getFinishDate };
   },
 };
 </script>

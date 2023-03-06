@@ -61,8 +61,15 @@ export default {
     .phone()
     .required()
     .label(labels.phone),
-
-  sex: yup.object().label(labels.sex).nullable(),
+  celular: yup
+    .string()
+    .phone()
+    .nullable()
+    .label(labels.cel),
+  sex: yup
+    .object()
+    .label(labels.sex)
+    .nullable(),
   race: yup.string().label(labels.race),
   birthdate: yup
     .string()

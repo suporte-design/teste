@@ -42,17 +42,33 @@
               </div>
             </div>
 
-            <div
-              class="text-uppercase text-weight-bolder q-pl-md q-mb-sm"
-              v-html="$t('missions.step', { value: step.sequence })"
-            />
+            <div class="row">
+              <div
+                class="text-uppercase text-weight-bolder q-pl-md q-mb-sm"
+                v-html="$t('missions.step', { value: step.sequence })"
+              />
+              <q-space />
+              <q-badge
+                rounded
+                color="primary"
+                class="text-uppercase q-pa-sm"
+                :label="
+                  getFinishDate(
+                    step.when_date,
+                    step.when_integer,
+                    start_current_step
+                  )
+                "
+                v-if="step.when_date || step.when_integer"
+              />
+            </div>
             <div class="q-ma-sm bg-white q-pa-md default-rounded full-height">
               <span v-html="step.todo" />
             </div>
 
             <div class="row q-mb-md " style="margin-top: -20px;">
               <div
-                class="col-md-4 q-mt-md"
+                class="col-12 col-md-4 q-mt-md"
                 v-for="(t, i) in step.targets"
                 :key="i"
               >
@@ -205,7 +221,9 @@ import {
   generateformData,
   getTargetIcon,
   getOptionLabels,
+  getFinishDate,
 } from "../../helpers/script_helpers";
+
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
@@ -219,6 +237,10 @@ export default {
   props: {
     step: {
       type: Object,
+      required: true,
+    },
+    start_current_step: {
+      type: Number,
       required: true,
     },
   },
@@ -339,6 +361,7 @@ export default {
       submit,
       clearData,
       getTargetIcon,
+      getFinishDate,
       getBack: (value) => {
         const index = tab_labels.value.indexOf(value);
         if (index > 0) tab.value = tab_labels.value[index - 1];
