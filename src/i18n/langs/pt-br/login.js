@@ -22,7 +22,7 @@ export default {
       orientation_first:
         "Agora, digite e confirme a sua nova senha, Mas lembre-se de memorizar ou salvá-la em um lugar seguro onde apenas você tenha acesso.",
       orientation_second:
-        "Você será direcionado(a) para a tela de login, onde será necessário digitá-la novamente.",
+        "Memorize a senha digitada abaixo, na próxima tela de login, digite seu e-mail no campo usuário e senha digitada abaixo no campo senha.",
     },
     submit: "Enviar",
     title: "Recuperação de senha",

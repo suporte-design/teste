@@ -33,8 +33,12 @@ export default {
     title: "Resgatar Meus Créditos",
   },
   reward_pre_paid_card: {
-    edit:"Editar",
+    edit: "Editar",
     taxesAndFees: "Taxas/Impostos",
+    calc_taxes1:
+      "{value_1} = {value_2} (Valor creditado no cartão)  + {value_3} (Frete + Plástico) + {value_4} (Impostos e Taxa)",
+    calc_taxes2:
+      "{value_1} (Valor para recarga) - {value_2} (Impostos e Taxas) = {value_3}",
     description: "Descrição",
     disclaimer:
       "Você está prestes a recarregar {value} em seu {option}, confirme o número do seu cartão, para prosseguir com esta ação",
@@ -46,25 +50,25 @@ export default {
     op1label: "Recarregar cartão pré-pago",
 
     pf: {
-      name: "Nome",
-      cpf: "CPF",
-      gender: "Sexo",
-      phone: "Celular",
-      email: "E-mail",
+      name: "<b>Nome:</b> {value}",
+      cpf: "<b>CPF:</b> {value}",
+      gender: "<b>Sexo:</b> {value}",
+      celular: "<b>Celular:</b> {value}",
+      email: "<b>E-mail:</b> {value}",
     },
     pj: {
-      social: "Razão Social",
-      cnpj: "CNPJ",
-      email: "E-mail",
-      phone: "Celular",
+      social: "<b>Razão Social:</b> {value}",
+      cnpj: "<b>CNPJ:</b> {value}",
+      email: "<b>E-mail:</b> {value}",
+      celular: "<b>Celular:</b> {value}",
     },
     address: {
-      cep: "CEP",
-      street: "Rua",
-      number: "Número",
-      district: "Bairro",
-      complement: "Complemento",
-      stateAndcity: "Cidade/Estado",
+      cep: "<b>CEP:</b> {value}",
+      street: "<b>Rua:</b> {value}",
+      number: "<b>Número:</b> {value}",
+      district: "<b>Bairro:</b> {value}",
+      complement: "<b>Complemento:</b> {value}",
+      stateAndcity: "<b>Cidade/Estado:</b> {value}",
     },
   },
   reward_gift: {

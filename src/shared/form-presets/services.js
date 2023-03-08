@@ -61,4 +61,9 @@ export default {
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/phone/{phone}",
   }),
+
+  cel: () => ({
+    method: "GET",
+    url: "api/v1/validate/{partnerSlug}/phone/{phone}",
+  }),
 };
