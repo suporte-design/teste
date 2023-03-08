@@ -10,11 +10,15 @@
       height="100%"
     />
     <div class="border-voucher width-fit-content-flex"></div>
-    <div class="content">{{ value || "0" }} %</div>
+    <div class="content">
+      {{ getLabel(value, type) }}
+    </div>
   </div>
 </template>
 
 <script>
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+
 export default {
   name: "VoucherIcon",
 
@@ -22,9 +26,25 @@ export default {
     value: {
       default: "0",
     },
+
+    type: {
+      default: "percent",
+    },
+
     skeleton: {
       type: Boolean,
     },
+  },
+
+  setup() {
+    const getLabel = (value, type) => {
+      if (type == "percent") return `${value} %`;
+      else if (type == "money") return toMoneyLabel(value);
+    };
+
+    return {
+      getLabel,
+    };
   },
 };
 </script>
