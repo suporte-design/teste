@@ -112,7 +112,7 @@ export default {
 
     const onErrorImage = () => {
         if (imageSt === 1) {
-          prodImage.value = props.product.origin_link;
+          prodImage.value = props.product.full_url;
           imageSt++;
         } else prodImage.value = ImgNotFound;
       },
