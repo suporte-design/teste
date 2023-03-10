@@ -74,7 +74,6 @@ export default {
       router = useRouter(),
       slug = ref(route.params.slugCompany),
       tab = ref("notEnrolled"),
-      paramDefault = ref("all"),
       q = useQuasar();
 
     const {
@@ -107,7 +106,7 @@ export default {
 
     const filter = (value, tab) => {
       const routeParams =
-        slug.value == paramDefault.value
+        route.name == "public.missions"
           ? { page: value }
           : { slug: slug.value, page: value };
 
@@ -116,7 +115,7 @@ export default {
     };
 
     onMounted(async () => {
-      if (slug.value != paramDefault.value) {
+      if (route.name == "public.missions.company") {
         await fetchPartnerBySlugAction({ slug: slug.value }).catch(() =>
           router.push({ name: "404" })
         );
@@ -137,10 +136,10 @@ export default {
         });
 
       fetchPublicMissions(
-        slug.value == paramDefault.value ? {} : { slug: slug.value }
+        route.name == "public.missions" ? {} : { slug: slug.value }
       );
       fetchPublicFinished(
-        slug.value == paramDefault.value ? {} : { slug: slug.value }
+        route.name == "public.missions" ? {} : { slug: slug.value }
       );
     });
 
