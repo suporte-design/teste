@@ -32,11 +32,12 @@ export default {
     .label(labels.document_cpf),
   document_cpf_pix: yup
     .string()
-    .testCPF()
+    .testCPFPix()
     .label(labels.document_cpf),
   phone_pix: yup
     .string()
-    .testPhone()
+    .required()
+    .testPhonePix()
     .label(labels.phone),
   document_pj: yup
     .string()
@@ -48,7 +49,7 @@ export default {
     .label(labels.document_pj),
   document_pj_pix: yup
     .string()
-    .cnpj()
+    .testCNPJPix()
     .label(labels.document_pj),
   document_ie: yup.string().label(labels.document_ie),
   store_name: yup
@@ -168,6 +169,7 @@ export default {
     .string()
     .required()
     .email()
+    .testEmailPix()
     .label(labels.email),
   emailLogin: yup
     .string()
@@ -195,6 +197,7 @@ export default {
     .label(labels.code),
   random_key: yup
     .string()
+    .testRadomKey()
     .required()
     .label(labels.random_key),
   passwordConfirmation: yup

@@ -4,6 +4,9 @@ import messages from "./custom-messages-test";
 import { useValidationsBR } from "validations-br";
 import moment from "moment";
 import store from "@/store";
+import i18n from "@/i18n/wrappers/i18n";
+
+const t = i18n.global.t;
 
 yup.addMethod(yup.string, "checkPassword", function(errorMessage) {
   let testPasswordInProgress = null;
@@ -193,13 +196,11 @@ yup.addMethod(yup.string, "testCPF", function(errorMessage) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cpf", value);
-    if (result) {
-      return true;
-    } else {
-      return createError({ path, message: messages.cpfIncorrect });
-    }
+    if (result) return true;
+    else return createError({ path, message: messages.cpfIncorrect });
   });
 });
+
 yup.addMethod(yup.string, "testCNPJ", function(errorMessage) {
   return this.test(`test-cnpj-format-check`, errorMessage, function(value) {
     if (!value) return true;
@@ -300,6 +301,7 @@ yup.addMethod(yup.string, "minAge", function(errorMessage) {
     );
   });
 });
+
 yup.addMethod(yup.string, "maxAge", function(errorMessage) {
   return this.test(`test-age-check`, errorMessage, function(value) {
     if (!value) return true;
@@ -311,5 +313,131 @@ yup.addMethod(yup.string, "maxAge", function(errorMessage) {
     );
   });
 });
+
+/**
+ * VALIDAÇÕES PARA PIX
+ */
+yup.addMethod(yup.string, "testCNPJPix", function(errorMessage) {
+  let testInProgress = null;
+
+  return this.test(`test-cnpj-format-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("cnpj", value);
+
+    if (result) {
+      testInProgress = testInProgress = testInProgress = fetchValidationField(
+        value,
+        path,
+        createError
+      );
+
+      return testInProgress;
+    } else return createError({ path, message: messages.cnpjIncorrect });
+  });
+});
+
+yup.addMethod(yup.string, "testCPFPix", function(errorMessage) {
+  let testInProgress = null;
+
+  return this.test(`test-cpf-format-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("cpf", value);
+
+    if (result) {
+      testInProgress = testInProgress = testInProgress = fetchValidationField(
+        value,
+        path,
+        createError
+      );
+
+      return testInProgress;
+    } else return createError({ path, message: messages.cpfIncorrect });
+  });
+});
+
+yup.addMethod(yup.string, "testPhonePix", function(errorMessage) {
+  let testInProgress = null;
+
+  return this.test(`test-phone-format-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("phone", value);
+
+    if (result) {
+      testInProgress = testInProgress = fetchValidationField(
+        value,
+        path,
+        createError,
+        "testPhonePix"
+      );
+
+      return testInProgress;
+    }
+  });
+});
+
+yup.addMethod(yup.string, "testEmailPix", function(errorMessage) {
+  let testInProgress = null;
+
+  return this.test(`test-email-pix-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+    let result = useValidationsBR("email", value);
+
+    if (result) {
+      testInProgress = testInProgress = fetchValidationField(
+        value,
+        path,
+        createError
+      );
+
+      return testInProgress;
+    }
+    else return createError({ path, message: messages.emailIncorrect });
+  });
+});
+
+yup.addMethod(yup.string, "testRadomKey", function(errorMessage) {
+  let testInProgress = null;
+
+  return this.test(`test-radom-key-check`, errorMessage, function(value) {
+    if (!value) return true;
+    const { path, createError } = this;
+
+    testInProgress = fetchValidationField(value, path, createError);
+
+    return testInProgress;
+  });
+});
+
+/**
+ * @param value
+ * @param path
+ * @param createError
+ * @param type
+ * @returns
+ */
+export const fetchValidationField = (value, path, createError, type) =>
+  services.account
+    .validatePIX({
+      key:
+        type == "testPhonePix" ? `+55${value.replace(/[^0-9]/g, "")}` : value,
+      taxId: localStorage.getItem("partnerCPFOrCNPJ").replace(/[^0-9]/g, ""),
+    })
+    .then((data) => {
+      if (data.status) return true;
+      else
+        return createError({
+          path,
+          message: t("validations.key_pix_dont_match", {
+            value: localStorage.getItem("partnerCPFOrCNPJ"),
+          }),
+        });
+    })
+    .catch(() =>
+      createError({ path, message: t("validations.error_key_pix") })
+    );
 
 export default yup;
