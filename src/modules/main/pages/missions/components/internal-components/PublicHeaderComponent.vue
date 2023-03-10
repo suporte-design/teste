@@ -9,7 +9,7 @@
     >
       <div
         :class="
-          $route.params.slugCompany == 'all'
+          $route.name == 'public.missions'
             ? ''
             : $q.platform.is.mobile
             ? 'col-12 text-center'
@@ -17,12 +17,10 @@
         "
       >
         <q-img
-          :src="
-            $route.params.slugCompany != 'all' ? logo : '/flip/flip-icon.png'
-          "
-          :width="$route.params.slugCompany != 'all' ? '105px' : '85px'"
+          :src="$route.name != 'public.missions' ? logo : '/flip/flip-icon.png'"
+          :width="$route.name != 'public.missions' ? '105px' : '85px'"
           :class="
-            $route.params.slugCompany != 'all'
+            $route.name != 'public.missions'
               ? $q.platform.is.mobile
                 ? 'q-mt-lg '
                 : 'q-mt-sm'
@@ -30,16 +28,16 @@
           "
         />
       </div>
-
       <template v-if="$q.platform.is.mobile">
         <div>
           <q-btn
-            v-if="$route.params.slugCompany == 'all'"
+            v-if="$route.name == 'public.missions'"
             unelevated
             color="dark"
             icon="language"
             class="default-rounded q-ml-xl q-mt-lg"
             :label="$t('missions.return_site')"
+            @click="redirect()"
           />
         </div>
         <q-tabs
@@ -49,7 +47,6 @@
           v-model="tab"
           narrow-indicator
           class="q-mt-md"
-          v-if="$route.name == 'public.missions'"
           @update:model-value="onTabChange"
         >
           <q-tab
@@ -70,7 +67,6 @@
             align="left"
             v-model="tab"
             narrow-indicator
-            v-if="$route.name == 'public.missions'"
             @update:model-value="onTabChange"
           >
             <q-tab
@@ -88,8 +84,9 @@
             color="dark"
             icon="language"
             class="default-rounded"
-            v-if="$route.params.slugCompany == 'all'"
+            v-if="$route.name == 'public.missions'"
             :label="$t('missions.return_site')"
+            @click="redirect()"
           />
         </div>
       </template>
@@ -115,10 +112,13 @@ export default {
   setup(props, { emit }) {
     const tab = ref("notEnrolled");
 
+    const redirect = () => window.open("https://flip.net.br/", "_blank");
+
     watch(tab, (current) => emit("tabChange", current));
 
     return {
       tab,
+      redirect,
     };
   },
 };
