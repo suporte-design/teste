@@ -297,7 +297,7 @@ yup.addMethod(yup.string, "minAge", function(errorMessage) {
 
     return (
       moment().diff(moment(value), "years") >= 18 ||
-      createError({ path, message: messages.minAge })
+      createError({ path, message: "teste" })
     );
   });
 });
@@ -394,8 +394,7 @@ yup.addMethod(yup.string, "testEmailPix", function(errorMessage) {
       );
 
       return testInProgress;
-    }
-    else return createError({ path, message: messages.emailIncorrect });
+    } else return createError({ path, message: messages.emailIncorrect });
   });
 });
 

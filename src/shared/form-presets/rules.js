@@ -76,6 +76,7 @@ export default {
     .string()
     .maxAge()
     .minAge()
+    .nullable()
     .label(labels.birthdate),
   office: yup.string().label(labels.office),
   parent_name: yup.string().label(labels.parent_name),
