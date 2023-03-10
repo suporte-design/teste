@@ -143,6 +143,15 @@ export const fetchUserAction = ({ dispatch }) => {
         dispatch("notifications/fetchNotificationsAction", null, {
           root: true,
         });
+
+        const partnerCPFOrCNPJ =
+          response.partner.pf_pj == "PF"
+            ? response.partner.pf_cpf
+            : response.partner.pj_cnpj;
+
+        // Use this to set the partner CPF or CNPJ in the local storage
+        localStorage.setItem("partnerCPFOrCNPJ", partnerCPFOrCNPJ);
+
         resolve();
       })
       .catch((error) => {

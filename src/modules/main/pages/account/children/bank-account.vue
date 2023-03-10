@@ -11,15 +11,12 @@
           name="bank"
           icon="account_balance"
           label="Banco"
-          v-if="['CC', 'ALL'].includes(getExternalKey(me_store_params))"
+          v-if="!in_request || verifyBankTypes(['CC', 'ALL'])"
         />
-        <q-tab
-          name="pix"
-          v-if="['PIX', 'ALL'].includes(getExternalKey(me_store_params))"
-        >
+        <q-tab name="pix" v-if="!in_request || verifyBankTypes(['PIX', 'ALL'])">
           <template v-slot:default>
             <svg
-              width="1.8em"
+              width="1.5em"
               fill="#777777"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 512 512"
@@ -42,27 +39,26 @@
       </q-tabs>
     </div>
 
-    <q-tab-panels
-      v-model="tab"
-      animated
-      swipeable
-      vertical
-      transition-prev="jump-up"
-      transition-next="jump-up"
-    >
-      <q-tab-panel
-        name="bank"
-        v-if="['CC', 'ALL'].includes(getExternalKey(me_store_params))"
+    <div class="" v-if="in_request">
+      <q-tab-panels
+        animated
+        vertical
+        swipeable
+        v-model="tab"
+        transition-prev="jump-up"
+        transition-next="jump-up"
       >
-        <bank-account-type-bank />
-      </q-tab-panel>
-      <q-tab-panel
-        name="pix"
-        v-if="['PIX', 'ALL'].includes(getExternalKey(me_store_params))"
-      >
-        <bank-account-type-pix />
-      </q-tab-panel>
-    </q-tab-panels>
+        <q-tab-panel name="bank" v-if="verifyBankTypes(['CC', 'ALL'])">
+          <bank-account-type-bank />
+        </q-tab-panel>
+        <q-tab-panel name="pix" v-if="verifyBankTypes(['PIX', 'ALL'])">
+          <bank-account-type-pix />
+        </q-tab-panel>
+      </q-tab-panels>
+    </div>
+    <div class="text-center margin-spinner" v-else>
+      <q-spinner size="15em" :thickness="8" color="grey-6" />
+    </div>
   </q-intersection>
 </template>
 
@@ -76,34 +72,46 @@ import { ref, onMounted } from "vue";
 export default {
   name: "BankAccount",
 
-  components: { BankAccountTypePix, BankAccountTypeBank, PageTitle },
+  components: {
+    BankAccountTypePix,
+    BankAccountTypeBank,
+    PageTitle,
+  },
 
   setup() {
+    const in_request = ref(true);
+
     const { fetchParametersByKeys } = useActions({
         fetchParametersByKeys: "me_store/fetchParametersByKeys",
       }),
-      { me_store_params } = useGetters({
+      { me_store_params, partner } = useGetters({
         me_store_params: "me_store/getMeStoreParams",
+        partner: "account/getPartnerAccount",
       }),
-      tab = ref("bank");
+      tab = ref("not-set");
 
     const getExternalKey = (obj) => {
-      if (obj.payment_method) return obj.payment_method.value;
-    };
+        if (obj.payment_method) return obj.payment_method.value;
+      },
+      verifyBankTypes = (types) =>
+        types.includes(getExternalKey(me_store_params.value));
 
     onMounted(async () => {
-      await fetchParametersByKeys({
+      in_request.value = false;
+      fetchParametersByKeys({
         keys: ["payment_method"],
-      });
+      }).finally(() => (in_request.value = true));
 
-      tab.value =
-        getExternalKey(me_store_params.value) == "CC" ? "bank" : "pix";
+      tab.value = partner.value.bank_account ? "bank" : "pix";
     });
 
     return {
       tab,
+      partner,
+      in_request,
       me_store_params,
       getExternalKey,
+      verifyBankTypes,
     };
   },
 };
@@ -122,5 +130,9 @@ export default {
     color: transparent;
     background: transparent;
   }
+}
+
+.margin-spinner {
+  margin-top: 100px;
 }
 </style>

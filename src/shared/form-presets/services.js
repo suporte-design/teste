@@ -6,9 +6,7 @@
 export default {
   /**
    * api to validation store slug
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   slug: () => ({
@@ -18,9 +16,7 @@ export default {
 
   /**
    * api to validation cpf
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   cpf: () => ({
@@ -30,9 +26,7 @@ export default {
 
   /**
    * api to validation cnpj
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   cnpj: () => ({
@@ -42,9 +36,7 @@ export default {
 
   /**
    * api to validation email
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   email: () => ({
@@ -54,7 +46,6 @@ export default {
 
   /**
    * api to validation phone number
-   *
    * @return {{method: string, url: string}}
    */
   phone: () => ({

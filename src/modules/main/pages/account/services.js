@@ -1,3 +1,4 @@
+import { baseUrlCC } from "@/shared/http/api";
 
 /**
  * @sales-services
@@ -13,6 +14,12 @@ export default {
   validatePassword: () => ({
     method: "POST",
     url: "api/v1/user/validate-password",
+  }),
+
+  validatePIX: () => ({
+    method: "POST",
+    url: "/api/v1/starkbank/validatePix",
+    baseURL: baseUrlCC,
   }),
 
   /**
@@ -55,7 +62,6 @@ export default {
    */
   disable: () => ({ method: "DELETE", url: "api/v1/user/disable" }),
 
-  userDocs : () =>({method:"GET",url:"api/v1/partner-doc/list"}),
-  uploadDocs: ()=>({method:"POST",url:"api/v1/partner-doc/partner-doc"})
-}
-
+  userDocs: () => ({ method: "GET", url: "api/v1/partner-doc/list" }),
+  uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc/partner-doc" }),
+};
