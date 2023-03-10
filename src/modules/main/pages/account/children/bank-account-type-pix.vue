@@ -2,12 +2,7 @@
   <Form
     ref="form_ref"
     class="q-gutter-md q-mt-lg"
-    :initial-values="
-      Object.assign(
-        {},
-        initialValues
-      ) /*Assign object to do not reactive dom object*/
-    "
+    :initial-values="Object.assign({}, initialValues)"
     :validation-schema="schema"
     @submit="onSubmit"
   >
@@ -80,12 +75,14 @@ import {
   build,
   getMappedFields,
 } from "@/shared/form-presets";
-
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { notifySuccess } from "@/shared/helpers/notify";
 import { ref, reactive, nextTick, onMounted } from "vue";
 import { useActions } from "vuex-composition-helpers";
+import { getFieldsDefinitionsPix } from "./setup";
 import { Field, Form } from "vee-validate";
+
+import { getPartnerTypes } from "./setup";
 
 const { useGetters } = createNamespacedHelpers("account");
 
@@ -102,55 +99,20 @@ export default {
       schema = ref(false),
       form_in_request = ref(true),
       form_ref = ref(),
-      pix_cpf_cnpj = ref(null),
-      { pix_account, partner } = useGetters({
+      pix_cpf_cnpj = ref(null);
+
+    const { pix_account, partner } = useGetters({
         pix_account: "getPartnerPixAccount",
         partner: "getPartnerAccount",
       }),
-      { updateUserPartnerPix, fetchUserAction } = useActions({
+      { updateUserPartnerPix } = useActions({
         updateUserPartnerPix: "account/updateUserPartnerPix",
-        fetchUserAction: "auth/fetchUserAction",
       });
 
-    const pix_types = [
-      {
-        label: "E-mail",
-        value: "email",
-        name: "email_pix",
-      },
-      {
-        label: "CPF",
-        value: "cpf",
-        name: "document_cpf_pix",
-      },
-      {
-        label: "CNPJ",
-        value: "cnpj",
-        name: "document_pj_pix",
-      },
-      {
-        label: "Número do Celular",
-        value: "phone",
-        name: "phone_pix",
-      },
-      {
-        label: "Chave Aleatoria",
-        value: "random",
-        name: "random_key",
-      },
-    ].filter((el) => {
-      let type = partner.value.pf == "PF" ? "cpf" : "cnpj";
-      return el.value !== type;
-    });
+    const pix_types = getPartnerTypes(partner.value.pf_pj);
 
     const pix_selected = ref(pix_types[0]),
-      fieldsDefinitions = {
-        email_pix: "email",
-        document_cpf_pix: "cpf",
-        document_pj_pix: "cnpj",
-        phone_pix: "phone",
-        random_key: "random",
-      },
+      fieldsDefinitions = getFieldsDefinitionsPix(),
       structureForm = reactive(getStructure(Object.keys(fieldsDefinitions))),
       buildSchema = (selected) => {
         schema.value = build(getMappedFields([selected.name]));
@@ -158,50 +120,40 @@ export default {
       };
 
     let initialValues = {};
-    if (pix_account.value && pix_account.value.type) {
+    if (pix_account.value && pix_account.value.type)
       pix_types.forEach((type) => {
         if (type.value === pix_account.value.type) {
           pix_selected.value = type;
           initialValues[type.name] = pix_account.value.content;
         }
       });
-    }
+
     buildSchema(pix_selected.value);
+
     const onSubmit = (values) => {
-      let resource = {
-        type: pix_selected.value.value,
-        content:
-          pix_selected.value.value == "phone"
-            ? values[pix_selected.value.name].replace(/[^0-9]/g, "")
-            : pix_selected.value.value == "cpf" ||
-              pix_selected.value.value == "cnpj"
-            ? pix_cpf_cnpj.value
-            : values[pix_selected.value.name],
-      };
+      const { value, name } = pix_selected.value,
+        isPhone = value === "phone",
+        isCpfOrCnpj = value === "cpf" || value === "cnpj";
+
+      const content = isPhone
+        ? values[name].replace(/[^0-9]/g, "")
+        : isCpfOrCnpj
+        ? pix_cpf_cnpj.value
+        : values[name];
+
       in_request.value = true;
-      updateUserPartnerPix(Object.assign({}, resource))
+      updateUserPartnerPix({ type: value, content })
         .then(() => {
-          initialValues = resource;
+          initialValues = { type: value, content };
           notifySuccess("actions.bank_account_changed_success");
-        })
-        .catch(({ errors }) => {
-          notifyError("actions.bank_account_on_changed_error");
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
         })
         .finally(() => (in_request.value = false));
     };
 
-    const verifyPix = (type) =>
-      type.includes("cpf") || type.includes("pj") ? true : false;
+    const verifyPix = (type) => type.includes("cpf") || type.includes("pj");
 
     onMounted(() => {
-      fetchUserAction();
-      pix_cpf_cnpj.value =
-        partner.value.pf_pj == "PF"
-          ? partner.value.pf_cpf
-          : partner.value.pj_cnpj;
+      pix_cpf_cnpj.value = localStorage.getItem("partnerCPFOrCNPJ");
     });
 
     return {

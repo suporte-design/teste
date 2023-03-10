@@ -140,8 +140,7 @@ export default {
   components: { UploadPhoto, Avatar },
 
   setup() {
-    const { fetchParametersByKeys, fetchUserDocs } = useActions({
-        fetchParametersByKeys: "me_store/fetchParametersByKeys",
+    const { fetchUserDocs } = useActions({
         fetchUserDocs: "account/fetchUserDocs",
       }),
       { me_store_params, getUserDocuments, slugReadyOnly } = useGetters({
@@ -154,12 +153,7 @@ export default {
       if (obj.payment_method) return obj.payment_method.value;
     };
 
-    onMounted(() => {
-      fetchParametersByKeys({
-        keys: ["payment_method"],
-      });
-      fetchUserDocs();
-    });
+    onMounted(() => fetchUserDocs());
 
     return {
       slugReadyOnly,

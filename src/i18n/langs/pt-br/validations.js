@@ -6,4 +6,8 @@ export default {
     required_field: "O campo {field} é obrigatório",
     unmatched_field: "O campo {field} não corresponde",
   },
+  invalid_key_pix: "A chave PIX é inválida",
+  error_key_pix: "Erro ao validar a chave PIX",
+  key_pix_dont_match:
+    "A chave pix indicada não pertence ao CPF/CNPJ informado {value}",
 };

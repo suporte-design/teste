@@ -19,9 +19,7 @@ export function buildInitialValues(presets, formSchema, data) {
       if (formSchema[field].type === "select") {
         formSchema[field].options.forEach((op) => {
           let v = typeof op == "string" ? op : op.value.toString();
-          if (v == result[field]) {
-            result[field] = op;
-          }
+          if (v == result[field]) result[field] = op;
         });
       }
     }

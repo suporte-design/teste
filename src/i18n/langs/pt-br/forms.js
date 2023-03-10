@@ -18,6 +18,7 @@ export default {
       emailAlreadyExists: "Esse e-mail é inválido ou já foi cadastrado",
       cpfIncorrect: "O CPF não é valido",
       cnpjIncorrect: "O CNPJ não é valido",
+      emailIncorrect: "O e-mail informado não é valido",
       minAge: "Desculpe mas a idade minima é de 18 anos",
       maxAge: "Desculpe mas a idade maxima é de 100 anos",
     },
