@@ -15,10 +15,8 @@ export const getUserAccount = (state, getters, rootState) =>
  * @param rootState
  * @returns {{}}
  */
-export const getPartnerAccount = (state, getters, rootState) => {
-  console.log(rootState.auth.user.partner);
-  return rootState.auth.user.partner || {};
-};
+export const getPartnerAccount = (state, getters, rootState) =>
+  rootState.auth.user.partner || {};
 
 /**
  *

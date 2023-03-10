@@ -20,6 +20,14 @@ export default [
   },
   {
     path: "/public/missions/:slugCompany",
+    name: "public.missions.company",
+    component: () => import("./pages/missions/PublicMissionPage"),
+    meta: {
+      noAuth: true,
+    },
+  },
+  {
+    path: "/public/missions",
     name: "public.missions",
     component: () => import("./pages/missions/PublicMissionPage"),
     meta: {
