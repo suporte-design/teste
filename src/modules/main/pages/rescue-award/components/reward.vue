@@ -60,17 +60,17 @@
       <reward-confirmation-modal
         v-if="!option.hasChildren && title !== 'Gift Card' && type !== '6'"
         :option="option"
-        :recuse_in_request="in_request_modal"
+        :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
         :data="{ amount: amount, min_value: min_value, point: point }"
       />
       <rewardPrepaidCardComponent
-        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6' "
+        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6'"
         :option="option"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
-        :recuse_in_request="in_request_modal"
+        :recuse_in_request="in_request"
         :data="{
           amount: amount,
           option: option,
@@ -143,9 +143,8 @@ export default {
   },
 
   setup(props) {
-    const { in_request, in_request_modal } = useGetters({
+    const { in_request } = useGetters({
       in_request: "tradeInRequest",
-      in_request_modal: "tradeInRequest",
     });
 
     const getImgByType = () => {
@@ -165,7 +164,6 @@ export default {
     return {
       toMoneyLabel,
       in_request,
-      in_request_modal,
       docPend,
       getImgByType,
       canRescueValue,

@@ -1,6 +1,7 @@
 import services from "@/shared/http";
 import { notifyError } from "../../../../../shared/helpers/notify";
 import * as types from "./mutation-types";
+import { showNotifyFailToResponses } from "@/shared/helpers/notify";
 
 /**
  * set reward info action
@@ -143,7 +144,10 @@ export const fetchReward = ({ dispatch }) => {
         await dispatch("fetchLastRewardsOpened");
         resolve();
       })
-      .catch((error) => reject(error))
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      })
       .finally(() => dispatch("setInRequest", false));
   });
 };
@@ -163,7 +167,10 @@ export const fetchRewardsClosed = ({ dispatch }) => {
         dispatch("setClosedRewards", resources);
         resolve();
       })
-      .catch((error) => reject(error))
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      })
       .finally(() => dispatch("setInRequest", false));
   });
 };
@@ -181,7 +188,10 @@ export const fetchRewardsStatuses = ({ dispatch }) => {
       .then(async (resources) => {
         await dispatch("setRewardsStatuses", resources);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -198,7 +208,10 @@ export const fetchAllRewards = ({ dispatch }) => {
       .then(async (resources) => {
         await dispatch("setAllRewards", resources);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -215,7 +228,10 @@ export const fetchFilterRewards = ({ dispatch }, payload) => {
       .then((resources) => {
         dispatch("setAllRewards", resources);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -236,7 +252,10 @@ export const fetchFilterRewardsPaginate = ({ dispatch }, payload) => {
       .then((resources) => {
         dispatch("setAllRewards", resources);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -254,7 +273,10 @@ export const fetchRewardsOpened = ({ dispatch }) => {
         dispatch("setOpenedRewards", resources);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -274,7 +296,10 @@ export const fetchLastRewardsOpened = ({ dispatch }) => {
         dispatch("setLastOpenedRewards", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -293,9 +318,12 @@ export const rescueReward = ({ dispatch }, payload) => {
       .then(() => {
         resolve();
         dispatch("fetchReward");
-        dispatch("setTradeInRequest", false);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        showNotifyFailToResponses(error);
+      })
+      .finally(() => dispatch("setTradeInRequest", false));
   });
 };
 
@@ -316,7 +344,10 @@ export const fetchRewardOptionItems = (context, payload) => {
       .then((response) => {
         resolve(response);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -368,7 +399,8 @@ export const fetchGiftCardSuppliers = ({ dispatch }) => {
         resolve();
       })
       .catch((error) => {
-        return reject(error);
+        showNotifyFailToResponses(error);
+        reject(error);
       })
       .finally(() => dispatch("setGiftCardSuppliers", false));
   });
@@ -389,7 +421,10 @@ export const fetchGiftCardCategories = ({ dispatch }) => {
         dispatch("setGiftCardCategories", resources);
         resolve();
       })
-      .catch((error) => reject(error))
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      })
       .finally(() => dispatch("setGiftCardCategories", false));
   });
 };
@@ -409,7 +444,10 @@ export const fetchGiftCardDepartments = ({ dispatch }) => {
         dispatch("setGiftCardDepartments", resources);
         resolve();
       })
-      .catch((error) => reject(error))
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      })
       .finally(() => dispatch("setGiftCardDepartments", false));
   });
 };
@@ -426,10 +464,11 @@ export const prePaidCardRescue = ({ dispatch }, payload) => {
     services.rescue_award
       .prePaidCardRescue(payload)
       .then((response) => {
-        dispatch("setPrePaidCardInfo",response);
+        dispatch("setPrePaidCardInfo", response);
         resolve();
       })
       .catch((error) => {
+        showNotifyFailToResponses(error);
         reject(error);
       });
   });
