@@ -79,7 +79,6 @@
   <div v-else>
     <account-type-bank-skeleton />
   </div>
-  awdawdawdawdawd
 </template>
 
 <script>
