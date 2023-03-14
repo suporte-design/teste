@@ -144,6 +144,10 @@ export default {
     .string()
     .label(labels.instagram)
     .nullable(),
+  instagram_req: yup
+    .string()
+    .label(labels.instagram_req)
+    .nullable(),
   youtube: yup
     .string()
     .label(labels.youtube)

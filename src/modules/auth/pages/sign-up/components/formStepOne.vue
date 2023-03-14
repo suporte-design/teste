@@ -72,29 +72,36 @@
     />
   </Form>
 </template>
+
 <script>
-import { ref, nextTick } from "vue";
-import { Field, Form } from "vee-validate";
 import {
   labels,
-  getStructure,
   build,
+  getStructure,
   getMappedFields,
 } from "@/shared/form-presets";
+import { ref, nextTick, onMounted } from "vue";
+import { signUpStepOneConfig } from "./setup";
+// import { baseURL } from "@/shared/http/api";
+import { Field, Form } from "vee-validate";
 import { useRoute } from "vue-router";
+//import { axios } from "axios";
 
 export default {
   emits: ["finished", "changedPersonType"],
+
   components: {
     Field,
     Form,
   },
+
   props: {
     typePerson: {
       type: Array,
       required: true,
     },
   },
+
   setup(props, root) {
     const formInReset = ref(false),
       in_request = ref(false),
@@ -104,17 +111,7 @@ export default {
       route = useRoute();
 
     const buildFormSetup = (type) => {
-      const fieldsDefinitions =
-        type === "pf"
-          ? ["complete_name", "document_cpf", "instagram", "phone"]
-          : [
-              "fantasy_name",
-              "name_default_contact",
-              "document_pj",
-              "document_cpf_contact",
-              "instagram",
-              "phone",
-            ];
+      const fieldsDefinitions = signUpStepOneConfig(type);
 
       structureForm.value = getStructure(fieldsDefinitions);
       if (type === "pj")
@@ -123,10 +120,7 @@ export default {
       else structureForm.value.complete_name.label = labels.complete_name;
 
       schema.value = build(getMappedFields(fieldsDefinitions));
-
-      nextTick(() => {
-        formInReset.value = false;
-      });
+      nextTick(() => (formInReset.value = false));
     };
 
     buildFormSetup(personType.value);
@@ -147,6 +141,17 @@ export default {
       phone: "",
     });
 
+    /*
+    const verifySocialLogin = () => {
+      axios.get(
+          `${baseURL}/api/v1/parameters/p/${route.params.slug}/login_with_social_networks`
+        )
+        .then((res) => {
+          console.log(res.data);
+        });
+    };
+    */
+
     const keepValue = (name, event) => {
         const newInitialValues = Object.assign({}, initialValues.value);
         newInitialValues[name] = event.target.value;
@@ -161,6 +166,10 @@ export default {
         };
         root.emit("finished", data);
       };
+
+    onMounted(() => {
+      // verifySocialLogin("social_networks");
+    });
 
     return {
       schema,
