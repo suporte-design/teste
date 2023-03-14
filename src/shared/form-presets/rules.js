@@ -142,12 +142,12 @@ export default {
     .nullable(),
   instagram: yup
     .string()
-    .label(labels.instagram)
-    .nullable(),
+    .nullable()
+    .label(labels.instagram),
   instagram_req: yup
     .string()
-    .label(labels.instagram_req)
-    .nullable(),
+    .required()
+    .label(labels.instagram_req),
   youtube: yup
     .string()
     .label(labels.youtube)
@@ -169,7 +169,6 @@ export default {
     .url()
     .label(labels.site)
     .nullable(),
-
   email_pix: yup
     .string()
     .required()

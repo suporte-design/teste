@@ -1,21 +1,20 @@
 import * as yup from "yup";
-import {rules} from "@/shared/form-presets";
+import { rules } from "@/shared/form-presets";
 
 /**
  *
  * @param { Array } names
  * @returns {*}
  */
-export function getMappedFields( names ){
+export function getMappedFields(names) {
+  let object = {};
+  names.map((name) => {
+    if (rules[name]) {
+      object[name] = rules[name];
+    }
+  });
 
-    let object = {}
-    names.map( (name) => {
-        if(rules[name]){
-            object[name] = rules[name]
-        }
-    })
-
-    return object
+  return object;
 }
 
 /**
@@ -24,20 +23,18 @@ export function getMappedFields( names ){
  * @param fields
  * @returns {*}
  */
-export function build( fields ){
-    return yup.object( fields )
+export function build(fields) {
+  return yup.object(fields);
 }
 
-export function formChanged( initialValues, values ){
-    let result = false
+export function formChanged(initialValues, values) {
+  let result = false;
 
-    Object.keys(initialValues).forEach( name => {
-        let initialValue = initialValues[name] || undefined,
-            newValue = values[name] || undefined
+  Object.keys(initialValues).forEach((name) => {
+    let initialValue = initialValues[name] || undefined,
+      newValue = values[name] || undefined;
 
-        if(initialValue !== newValue){
-            result = true
-        }
-    })
-    return result
+    if (initialValue !== newValue) result = true;
+  });
+  return result;
 }
