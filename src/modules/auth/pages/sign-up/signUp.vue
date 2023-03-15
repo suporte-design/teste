@@ -108,9 +108,7 @@ export default {
           inRequest.value = false;
           unsuccessfully_register.value = true;
         })
-        .finally(() => {
-          bar.value.stop();
-        });
+        .finally(() => bar.value.stop());
     };
 
     return {
