@@ -30,4 +30,8 @@ export default {
   [types.SET_PERIOD](state, { created_at_begin, created_at_end }) {
     state.period = { created_at_begin, created_at_end };
   },
+
+  [types.SET_ORDER_CYCLE](state, payload) {
+    state.order_cycle = payload;
+  },
 };

@@ -34,6 +34,10 @@ export const setInRequest = ({ commit }, in_request) => {
   commit(types.SET_IN_REQUEST, in_request);
 };
 
+export const setShowCycle = ({ commit }, payload) => {
+  commit(types.SET_ORDER_CYCLE, payload);
+};
+
 /**
  * action to fetch question
  *
@@ -73,5 +77,17 @@ export const fetchOrdersAction = (
       })
       .catch((error) => reject(error))
       .finally(() => dispatch("setInRequest", false));
+  });
+};
+
+export const fetchParametersByKeys = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.me_store
+      .params(payload)
+      .then((res) => {
+        dispatch("setShowCycle", res);
+        resolve();
+      })
+      .catch((error) => reject(error));
   });
 };
