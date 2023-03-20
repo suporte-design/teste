@@ -28,3 +28,9 @@ export const getInRequest = ({ in_request }) => in_request;
  * @returns {boolean}
  */
 export const getHasPeriod = ({ period }) => !!period;
+
+/**
+ * @param order_cycle
+ */
+export const getOrderCycle = ({ order_cycle }) =>
+  "show_order_cycle" in order_cycle ? order_cycle.show_order_cycle.value : [];

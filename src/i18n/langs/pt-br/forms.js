@@ -72,6 +72,7 @@ export default {
     facebook: "Facebook",
     whatsapp: "Whatsapp",
     instagram: "Instagram (opcional)",
+    instagram_req: "Instagram",
     youtube: "Youtube",
     linkedin: "Linkedin",
     tiktok: "Tiktok",

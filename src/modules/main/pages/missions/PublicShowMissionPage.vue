@@ -73,22 +73,19 @@ export default {
       route = useRoute();
 
     const getPublicReturn = () => {
-      const slug = LocalStorage.getItem("returnPublic");
-      router.push({
-        name: "public.missions",
-        params: { slugCompany: slug ? slug : "all" },
-      });
+      const slug = LocalStorage.getItem("returnPublic"),
+        returnconf = {
+          name: `public.missions${slug != "undefined" ? ".company" : ""}`,
+        };
+
+      if (slug != "undefined") returnconf.params = { slugCompany: slug };
+      router.push(returnconf);
     };
 
     onBeforeMount(async () => {
       $q.loading.show();
       await fetchShowPublic({ slug: route.params.slug })
-        .catch(() => {
-          router.push({
-            name: "public.missions",
-            params: { slugCompany: "all" },
-          });
-        })
+        .catch(() => router.push({ name: "404" }))
         .finally(() => $q.loading.hide());
     });
 

@@ -4,6 +4,16 @@
     title="sales.title"
     video_url="https://www.youtube.com/embed/KiF4pyDHciQ"
   />
+  <div
+    class="q-pa-xs default-rounded q-mt-lg bg-yellow"
+    v-if="order_cycle.length"
+  >
+    <ul>
+      <li v-for="(status, i) in order_cycle" :key="i">
+        <span v-html="status.status" /> {{ status.description }}
+      </li>
+    </ul>
+  </div>
   <period :disabled="in_request" />
   <div class="q-pa-md flex flex-center">
     <pagination
@@ -12,8 +22,9 @@
       :repository="fetchOrdersAction"
     />
   </div>
+
   <div class="column" v-if="!in_request">
-    <no-sales v-if="sales.length === 0"></no-sales>
+    <no-sales v-if="sales.length === 0" />
     <sale-item
       class="q-mb-sm"
       v-for="sale in sales"
@@ -45,6 +56,7 @@ import Pagination from "@/modules/main/components/pagination";
 import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
 import period from "./components/period";
+import { onMounted } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
@@ -59,19 +71,27 @@ export default {
   },
 
   setup() {
-    const { in_request, sales, pagination } = useGetters({
+    const { in_request, sales, pagination, order_cycle } = useGetters({
         in_request: "getInRequest",
         sales: "getOrders",
         pagination: "getPaginationResource",
+        order_cycle: "getOrderCycle",
       }),
-      { fetchOrdersAction } = useActions(["fetchOrdersAction"]);
+      { fetchOrdersAction, fetchParametersByKeys } = useActions([
+        "fetchOrdersAction",
+        "fetchParametersByKeys",
+      ]);
 
-    fetchOrdersAction();
+    onMounted(() => {
+      fetchOrdersAction();
+      fetchParametersByKeys({ keys: ["show_order_cycle"] });
+    });
 
     return {
-      in_request,
       sales,
       pagination,
+      in_request,
+      order_cycle,
       fetchOrdersAction,
     };
   },
