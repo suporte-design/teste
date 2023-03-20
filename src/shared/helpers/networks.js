@@ -7,9 +7,8 @@ import { Platform } from "quasar";
 function http_build_query(obj) {
   let parts = [];
   for (let i in obj) {
-    if (Object.prototype.hasOwnProperty.call(obj, i)) {
+    if (Object.prototype.hasOwnProperty.call(obj, i))
       parts.push(encodeURIComponent(i) + "=" + encodeURIComponent(obj[i]));
-    }
   }
   return parts.join("&");
 }
@@ -20,11 +19,8 @@ function http_build_query(obj) {
  */
 export function getWhatsAppUrl(params) {
   let _url = "";
-  if (Platform.is.mobile) {
-    _url = "https://api.whatsapp.com/send?";
-  } else {
-    _url = "https://web.whatsapp.com/send?";
-  }
+  if (Platform.is.mobile) _url = "https://api.whatsapp.com/send?";
+  else _url = "https://web.whatsapp.com/send?";
 
   _url += http_build_query(params);
 
@@ -32,7 +28,7 @@ export function getWhatsAppUrl(params) {
 }
 
 function stripslashes(str) {
-  return (str + "").replace(/\\(.?)/g, function (s, n1) {
+  return (str + "").replace(/\\(.?)/g, function(s, n1) {
     switch (n1) {
       case "\\":
         return "\\";
@@ -121,29 +117,27 @@ export function callToLinkedin(params, _new_tab = true) {
  */
 export function callToEmail(email, params, _new_tab = true) {
   let _url = "mailto:" + email + "?";
-
   _url += http_build_query(params);
 
   window.open(_url, _new_tab ? "_blank" : null);
 }
+
 export function customerServiceInstagram(text, _new_tab = true) {
   let _url = text;
-
   window.open(_url, _new_tab ? "_blank" : null);
 }
+
 export function customerServiceEmail(email, _new_tab = true) {
   let _url = email;
-
   window.open(_url, _new_tab ? "_blank" : null);
 }
+
 export function customerServiceWhatsapp(number, _new_tab = true) {
   let _url = "https://wa.me/" + number;
-
   window.open(_url, _new_tab ? "_blank" : null);
 }
 
 export function customerServiceChat(_new_tab = true) {
   let _url = "https://jivo.chat/kd2fPQC0eU";
-
   window.open(_url, _new_tab ? "_blank" : null);
 }
