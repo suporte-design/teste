@@ -370,6 +370,14 @@ const data = {
     label: labels.instagram,
     maxlength: null,
   },
+  instagram_req: {
+    prefix: "instagram.com/",
+    icon: "fab fa-instagram",
+    type: "text",
+    name: "instagram_req",
+    label: labels.instagram_req,
+    maxlength: "30",
+  },
   whatsapp: {
     prefix: "+55",
     mask: "(##) #####-####",
