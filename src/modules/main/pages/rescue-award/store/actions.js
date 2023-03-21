@@ -1,7 +1,9 @@
 import services from "@/shared/http";
-import { notifyError } from "../../../../../shared/helpers/notify";
 import * as types from "./mutation-types";
-import { showNotifyFailToResponses } from "@/shared/helpers/notify";
+import {
+  showNotifyFailToResponses,
+  notifyError,
+} from "@/shared/helpers/notify";
 
 /**
  * set reward info action

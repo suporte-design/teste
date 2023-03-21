@@ -52,9 +52,11 @@ export default {
 
     return {
       dialog,
+
       open() {
         dialog.value = true;
       },
+
       thumbStyle: {
         right: "0",
         borderRadius: "0",
@@ -62,6 +64,7 @@ export default {
         width: "0",
         opacity: 0.75,
       },
+
       barStyle: {
         right: "0",
         borderRadius: "0",

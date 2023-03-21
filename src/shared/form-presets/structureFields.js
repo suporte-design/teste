@@ -252,14 +252,14 @@ const data = {
   },
   type_as: {
     options: typesAsValues(),
-    icon: "quote",
+    icon: "format_quote",
     type: "select",
     name: "type_as",
     label: labels.type_as,
     maxlength: null,
   },
   zip_code: {
-    icon: "quote",
+    icon: "location_on",
     mask: "#####-###",
     type: "text",
     name: "zip_code",
@@ -267,7 +267,7 @@ const data = {
     maxlength: null,
   },
   number: {
-    icon: "quote",
+    icon: "location_on",
     type: "text",
     name: "number",
     label: labels.number,
@@ -275,7 +275,7 @@ const data = {
   },
   address: {
     readonly: false,
-    icon: "quote",
+    icon: "location_on",
     type: "text",
     name: "address",
     label: labels.address,
@@ -283,7 +283,7 @@ const data = {
   },
   district: {
     readonly: false,
-    icon: "quote",
+    icon: "location_on",
     type: "text",
     name: "district",
     label: labels.district,
@@ -291,7 +291,7 @@ const data = {
   },
   city: {
     readonly: false,
-    icon: "quote",
+    icon: "location_on",
     type: "text",
     name: "city",
     label: labels.city,
@@ -299,14 +299,14 @@ const data = {
   },
   state: {
     options: brUFs().map((uf) => uf.label),
-    icon: "quote",
+    icon: "location_on",
     type: "select",
     name: "state",
     label: labels.state,
     maxlength: null,
   },
   complement: {
-    icon: "quote",
+    icon: "location_on",
     type: "text",
     name: "complement",
     label: labels.complement,
