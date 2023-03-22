@@ -1,6 +1,5 @@
 <template>
   <template v-for="(item, i) in numOfElements" :key="i">
-    <q-item-label header class="text-weight-medium">Ações</q-item-label>
     <q-separator spaced inset="item" />
     <q-item>
       <q-item-section avatar>
@@ -34,15 +33,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-.list {
-  width: 470px;
-}
-
-@media screen and (max-width: 856px) {
-  .list {
-    width: 100%;
-  }
-}
-</style>

@@ -1,6 +1,6 @@
 <template>
-  <div v-if="$q.platform.is.desktop" class="row wrap-reverse">
-    <profile-info :class="{ 'q-mr-lg': $q.platform.is.desktop }" />
+  <div v-if="$q.screen.width >= 1000" class="row wrap-reverse">
+    <profile-info :class="{ 'q-mr-lg': $q.screen.width >= 1000 }" />
 
     <div class="column no-wrap width-fit-content-flex">
       <router-view></router-view>
@@ -10,19 +10,19 @@
     <div class="q-mb-lg">
       <q-btn
         @click="open"
-        :label="$t('account.more_info')"
-        class="full-width"
-        color="grey-4"
-        text-color="dark"
         unelevated
+        color="grey-4"
+        class="full-width"
+        text-color="dark"
         icon="expand_more"
+        :label="$t('account.more_info')"
       />
     </div>
     <q-scroll-area
       :thumb-style="thumbStyle"
       :bar-style="barStyle"
       class="full-width"
-      style="height: 68vh"
+      style="height: 90vh"
     >
       <div class="column no-wrap width-fit-content-flex">
         <router-view></router-view>
@@ -31,8 +31,8 @@
 
     <q-dialog v-model="dialog" position="bottom">
       <profile-info
-        style="max-height: 70vh"
-        :class="{ 'q-mr-lg': $q.platform.is.desktop }"
+        style="max-height: 75vh"
+        :class="{ 'q-mr-lg': $q.screen.width >= 1000 }"
       />
     </q-dialog>
   </div>
@@ -58,32 +58,21 @@ export default {
       },
 
       thumbStyle: {
+        width: "0",
         right: "0",
+        opacity: 0.75,
         borderRadius: "0",
         backgroundColor: "#027be3",
-        width: "0",
-        opacity: 0.75,
       },
 
       barStyle: {
         right: "0",
-        borderRadius: "0",
-        backgroundColor: "#027be3",
         width: "0",
         opacity: 0.2,
+        borderRadius: "0",
+        backgroundColor: "#027be3",
       },
     };
   },
 };
 </script>
-
-<style lang="scss" scoped>
-.mobile {
-  .form-inputs-content {
-    height: 100%;
-    max-height: 46vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-}
-</style>

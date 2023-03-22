@@ -225,7 +225,7 @@ export default {
 
 @media screen and (max-width: 700px) {
   .form {
-    width: 95%;
+    width: 100%;
   }
 }
 </style>
