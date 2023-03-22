@@ -72,7 +72,6 @@
               v-close-popup
             />
           </div>
-          {{ option.reward_option_id }}
         </q-card-section>
       </q-card>
     </q-dialog>
