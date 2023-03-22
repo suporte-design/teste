@@ -72,6 +72,7 @@
               v-close-popup
             />
           </div>
+          {{ option.reward_option_id }}
         </q-card-section>
       </q-card>
     </q-dialog>
@@ -114,7 +115,7 @@ export default {
         if (canRescueValue()) {
           let data = {
             amount: props.data.point,
-            reward_option_type: 2, // 2 type of money reward
+            reward_option_id: props.option.reward_option_id,
             external_id: null,
             quantity: 1,
           };
