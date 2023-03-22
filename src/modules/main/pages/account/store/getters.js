@@ -93,6 +93,8 @@ export const getImageUploadConf = (state, getters, rootState) => {
   };
 };
 
-export const getUserDocuments = (state) => {
-  return state.documents || ["teste"];
-};
+export const getUserDocuments = (state) => state.documents;
+
+export const getDocTypes = (state) => state.doc_types;
+
+export const getParams = (state) => state.params;

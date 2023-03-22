@@ -1,4 +1,6 @@
 <template>
+  <page-title class="q-mb-lg" :title="$t('Desativar conta')" />
+
   <q-intersection
     class="full-height full-height-intersection"
     transition="slide-up"
@@ -15,17 +17,13 @@
         skip-hijack
       />
       <q-card-section>
-        <div class="text-h6 text-negative">
-          Desativar conta
-          <q-icon color="negative" name="sentiment_dissatisfied"></q-icon>
-        </div>
         <q-item-label class="q-mt-lg text-weight-medium"
           >Lamentamos profundamente que tenha que ir embora, vamos trabalhar
           mais para que no futuro você possa vir escolher ficar com a
           gente!</q-item-label
         >
         <div class="default-rounded q-mt-lg q-pa-sm">
-          <p class="text-weight-medium text-uppercase text-grey-8 text-h5">
+          <p class="text-weight-medium text-uppercase text-red text-h5">
             Algumas considerações
           </p>
         </div>
@@ -66,7 +64,7 @@
           @submit="onSubmit"
         >
           <q-card-section class="row items-center">
-            <div class="col-12 col-md-10">
+            <div class="col-12">
               <Field
                 v-for="(structure, key) in structureForm"
                 :key="key"
@@ -76,7 +74,6 @@
                 <q-input
                   class="q-mr-sm width-fit-content-flex"
                   filled
-                  dense
                   bottom-slots
                   clearable
                   :stack-label="structure[' stack-label']"
@@ -96,18 +93,16 @@
               </Field>
             </div>
 
-            <div class="col-12 col-md-2">
-              <q-card-section class="row q-mt-none q-pt-none">
-                <q-btn
-                  color="white"
-                  outline
-                  class="full-width bg-black"
-                  type="submit"
-                  :label="$t('login.recover.submit')"
-                  :loading="in_request"
-                  :disable="in_request"
-                />
-              </q-card-section>
+            <div class="col-12">
+              <q-btn
+                outline
+                color="white"
+                type="submit"
+                class="full-width bg-black"
+                :label="$t('login.recover.submit')"
+                :loading="in_request"
+                :disable="in_request"
+              />
             </div>
           </q-card-section>
         </Form>
@@ -123,6 +118,7 @@ import {
   build,
   getMappedFields,
 } from "@/shared/form-presets";
+import PageTitle from "@/modules/main/components/page-title";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import { Field, Form } from "vee-validate";
@@ -136,6 +132,7 @@ export default {
   components: {
     Field,
     Form,
+    PageTitle,
   },
 
   setup() {

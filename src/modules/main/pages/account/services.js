@@ -1,4 +1,4 @@
-import { baseUrlCC } from "@/shared/http/api";
+import { baseUrlCC, baseUrlAdmin } from "@/shared/http/api";
 
 /**
  * @sales-services
@@ -63,5 +63,19 @@ export default {
   disable: () => ({ method: "DELETE", url: "api/v1/user/disable" }),
 
   userDocs: () => ({ method: "GET", url: "api/v1/partner-doc/list" }),
-  uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc/partner-doc" }),
+
+  docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type/list" }),
+
+  uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc" }),
+
+  /**
+   * route used to destroy a ecomm photo
+   *
+   * @return {{method: string, url: string}}
+   */
+  params: () => ({
+    method: "GET",
+    url: "api/v1/parameters/byKeys",
+    baseURL: baseUrlAdmin,
+  }),
 };

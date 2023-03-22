@@ -69,13 +69,13 @@
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
-          color="grey"
           outline
-          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
+          color="grey"
           type="submit"
-          :label="$t('global.save')"
           :loading="in_request"
           :disable="in_request"
+          :label="$t('global.save')"
+          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
         />
       </q-card-section>
     </Form>
