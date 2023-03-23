@@ -10,14 +10,21 @@
           <q-item-label header class="text-weight-medium">Ações</q-item-label>
           <template
             v-for="(item, i) in getPersonalInfosMenus(
+              routeType,
               getExternalKey(params) != 'NONE',
               !slugReadyOnly,
               verifyDocMenu(params)
             )"
             :key="i"
           >
-            <q-separator spaced inset="item" v-if="item.condition()" />
-            <q-item clickable :to="item.redirect" v-if="item.condition()">
+            <q-separator inset="item" v-if="item.condition()" />
+            <q-item
+              clickable
+              v-ripple
+              :class="{ 'bg-blue-1': item.redirect.name === $route.name }"
+              :to="item.redirect"
+              v-if="item.condition()"
+            >
               <q-item-section avatar>
                 <q-icon color="indigo-9" :name="item.icon" />
               </q-item-section>
@@ -55,6 +62,7 @@ import { useGetters, useActions } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
 import { getPersonalInfosMenus } from "./setup";
 import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 export default {
   name: "ProfileInfo",
@@ -62,7 +70,9 @@ export default {
   components: { UploadPhoto, Avatar, listSkeleton },
 
   setup() {
-    const in_request = ref(false);
+    const route = useRoute(),
+      routeType = ref(route.path.split("/")[1]),
+      in_request = ref(false);
 
     const { params, slugReadyOnly } = useGetters({
         params: "account/getParams",
@@ -88,9 +98,10 @@ export default {
     });
 
     return {
+      params,
+      routeType,
       in_request,
       slugReadyOnly,
-      params,
       getExternalKey,
       verifyDocMenu,
       getPersonalInfosMenus,

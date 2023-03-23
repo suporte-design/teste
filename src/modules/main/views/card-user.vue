@@ -35,7 +35,12 @@
                 }}</q-item-label>
               </q-item-section>
             </q-item>
-            <q-item clickable v-close-popup :to="{ name: 'my-points.how-get' }" v-if="partner.id != 7112">
+            <q-item
+              clickable
+              v-close-popup
+              :to="{ name: 'my-points.how-get' }"
+              v-if="partner.id != 7112"
+            >
               <q-item-section avatar>
                 <q-icon size="1.5em" name="timeline" />
               </q-item-section>
@@ -99,9 +104,9 @@ export default {
   components: { Avatar },
 
   setup() {
-    const { totalPoints,partner } = useGetters({
+    const { totalPoints, partner } = useGetters({
         totalPoints: "home/getRewardPoints",
-        partner: "partner/getPartner"
+        partner: "partner/getPartner",
       }),
       { user } = useState(["user"]),
       firstName = computed(() =>
@@ -110,22 +115,19 @@ export default {
       { signOutAction, totalPointsAction } = useActions({
         signOutAction: "auth/signOutAction",
         totalPointsAction: "home/fetchRewardBalance",
-      }),
-      signOut = () => {
-        signOutAction().finally(() => location.reload());
-      };
+      });
 
-    onMounted(() => {
-      totalPointsAction();
-    });
+    const signOut = () => signOutAction().finally(() => location.reload());
+
+    onMounted(() => totalPointsAction());
 
     return {
       user,
+      partner,
       firstName,
-      signOut,
       totalPoints,
       totalPointsAction,
-      partner
+      signOut,
     };
   },
 };

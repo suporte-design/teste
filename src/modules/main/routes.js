@@ -5,7 +5,7 @@ import { default as notificationsRoutes } from "./pages/notifications/routes";
 import { default as homeRoutes } from "./pages/home/routes";
 import { default as salesRoutes } from "./pages/sales/routes";
 import { default as productsRoutes } from "./pages/products/routes";
-import { default as accountPages, childRoutes } from "./pages/account/routes";
+import { accountRoutes, pendingRoutes } from "./pages/account/routes";
 import { default as hierarchyRoutes } from "./pages/hierarchy/routes";
 import { default as commissionRoutes } from "./pages/commission/routes";
 import { default as rescueAwardRoutes } from "./pages/rescue-award/routes";
@@ -26,11 +26,11 @@ export default [
   {
     path: "/",
     redirect: { name: "dashboard" },
-    component: () => import("./views/main"),
+    component: () => import("./layouts/MainLayout"),
     children: [
       ...meStoreRoutes,
       ...productsRoutes,
-      ...accountPages,
+      ...accountRoutes,
       ...hierarchyRoutes,
       ...commissionRoutes,
       ...notificationsRoutes,
@@ -42,7 +42,6 @@ export default [
       ...coursesRoutes,
       ...salesRoutes,
       ...faqRoutes,
-
       {
         path: "/mag",
         name: "mag",
@@ -59,14 +58,8 @@ export default [
     ],
   },
   {
-    path: "/pending/docs",
-    name: "pending-docs",
-    redirect: { name: "account.personal-info" },
-    component: () => import("./pages/account/EditPendingComponent"),
-    meta: {
-      visible: false,
-      noAuth: false,
-    },
-    children: childRoutes(),
+    path: "/",
+    component: () => import("./layouts/BlockLayout"),
+    children: [...pendingRoutes],
   },
 ];
