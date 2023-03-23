@@ -37,4 +37,12 @@ export default {
     message: "O tamanho máximo do arquivo é de {value}MB",
     success: "Documento enviado com sucesso!",
   },
+  pending_docs_message:
+    "Olá, Seja bem-vindo(a)! Para prosseguir, será necessário enviar seus documentos para que possamos validar seu cadastro.",
+
+  analyzing_data: "Dados em análise",
+  update_data: "Atualizar dados",
+  little_time: "Falta pouco!",
+  data_analyzing:
+    "Agora seus dados estão em análise, fique atento ao seu e-mail, pois te notificaremos assim que forem validados.",
 };

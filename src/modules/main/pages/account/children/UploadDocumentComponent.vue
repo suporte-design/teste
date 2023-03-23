@@ -9,7 +9,15 @@
             v-html="$t('account.my_docs.modal_title')"
           />
           <q-space />
-          <q-btn flat round dense icon="close" color="red" v-close-popup />
+          <q-btn
+            flat
+            round
+            dense
+            icon="close"
+            color="red"
+            @click="clearData()"
+            v-close-popup
+          />
         </q-card-section>
         <q-separator class="q-mr-md q-ml-md" />
 
@@ -85,6 +93,7 @@
               unelevated
               color="dark"
               v-close-popup
+              @click="clearData()"
               :label="$t('global.cancel')"
               class="default-rounded text-weight-regular"
             />
@@ -124,8 +133,9 @@ export default {
         docTypes: "account/getDocTypes",
         userId: "auth/userPartnerId",
       }),
-      { fetchUploadDoc } = useActions({
+      { fetchUploadDoc, fetchUserAction } = useActions({
         fetchUploadDoc: "account/fetchUploadDoc",
+        fetchUserAction: "auth/fetchUserAction",
       });
 
     const formatOptions = (options) =>
@@ -166,7 +176,7 @@ export default {
         if (!file.value) return;
 
         const formData = new FormData();
-        formData.set("valid", 1);
+        formData.set("valid", 0);
         formData.set("file", file.value);
         formData.set("partner_id", userId.value);
         formData.set("slug_doc", option.value.slug);
@@ -176,6 +186,7 @@ export default {
         fetchUploadDoc(formData)
           .then(() => {
             notifySuccess(t("account.my_docs.success"));
+            fetchUserAction();
             clearData();
           })
           .finally(() => (in_request.value = false));
@@ -209,6 +220,7 @@ export default {
       docTypes,
       in_request,
       submit,
+      clearData,
       formatMessage,
       formatOptions,
       validExtensions,
@@ -225,7 +237,7 @@ export default {
 
 @media screen and (max-width: 700px) {
   .form {
-    width: 95%;
+    width: 100%;
   }
 }
 </style>
