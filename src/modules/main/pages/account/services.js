@@ -30,7 +30,7 @@ export default {
 
   userDocs: () => ({ method: "GET", url: "api/v1/partner-doc/list" }),
 
-  docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type/list" }),
+  docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type" }),
 
   uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc" }),
 
