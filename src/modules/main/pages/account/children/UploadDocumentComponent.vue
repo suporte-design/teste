@@ -118,9 +118,15 @@ export default {
       type: Number,
       default: 0,
     },
+    documents: {
+      type: Array,
+      default: () => [],
+    },
   },
 
-  setup() {
+  emits: ["uploaded"],
+
+  setup(props, { emit }) {
     const { t } = useI18n();
 
     const option = ref({ value: "", label: t("account.my_docs.select") }),
@@ -139,13 +145,16 @@ export default {
       });
 
     const formatOptions = (options) =>
-      options.map((option) => {
-        return {
+      options
+        .map((option) => ({
           value: option.id,
           label: option.description,
           slug: option.slug,
-        };
-      });
+        }))
+        .filter(
+          (option) =>
+            !props.documents.some((doc) => doc.slug_doc === option.slug)
+        );
 
     const validExtensions = (validationStr) => {
       if (validationStr) {
@@ -184,18 +193,21 @@ export default {
 
         in_request.value = true;
         fetchUploadDoc(formData)
-          .then(() => {
+          .then(async () => {
             notifySuccess(t("account.my_docs.success"));
-            fetchUserAction();
+            await fetchUserAction();
             clearData();
           })
           .finally(() => (in_request.value = false));
       },
       clearData = () => {
+        const currentStep = localStorage.getItem("hasPendDoc");
+        if (currentStep == 2) window.location.reload(); // if has_pending_docs is 2, go to analyzing page
         option.value = { value: "", label: t("account.my_docs.select") };
         file.value = null;
         mimes.value = "";
         message.value = "";
+        emit("uploaded");
       };
 
     watch(

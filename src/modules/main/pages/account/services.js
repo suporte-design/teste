@@ -28,7 +28,11 @@ export default {
 
   disable: () => ({ method: "DELETE", url: "api/v1/user/disable" }),
 
-  userDocs: () => ({ method: "GET", url: "api/v1/partner-doc/list" }),
+  userDocs: () => ({
+    method: "GET",
+    url: "api/v1/partner-doc/list",
+    noPersist: true,
+  }),
 
   docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type" }),
 
