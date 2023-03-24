@@ -64,7 +64,9 @@
   </q-intersection>
   <upload-document-component
     v-model="showModal"
+    :documents="getUserDocuments"
     :numOfPartnerDocs="getUserDocuments.length"
+    @uploaded="closeModal()"
   />
 </template>
 
@@ -107,6 +109,7 @@ export default {
       getUserDocuments,
       formatFullDate,
       isOdd,
+      closeModal: () => (showModal.value = false),
     };
   },
 };

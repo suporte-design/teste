@@ -72,6 +72,7 @@ export default {
 
   setup() {
     const { t } = useI18n();
+    const step = ref(localStorage.getItem("hasPendDoc"));
 
     const stepsConfig = (step) => {
       return [
@@ -92,7 +93,10 @@ export default {
       ];
     };
 
-    return { stepsConfig, step: ref(localStorage.getItem("hasPendDoc")) };
+    return {
+      step,
+      stepsConfig,
+    };
   },
 };
 </script>

@@ -47,6 +47,8 @@ export default {
 
   components: { ProfileInfo },
 
+  emits: ["changeTab"],
+
   setup() {
     const dialog = ref(false);
 
