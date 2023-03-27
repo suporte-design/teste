@@ -130,8 +130,10 @@ export default {
     };
 
     const redirectToSignUp = () => {
-      if (hasOtherSignUp.value !== "application")
+      if (hasOtherSignUp.value !== "application") {
         window.open(hasOtherSignUp.value, "_blank");
+        return;
+      }
 
       const utmParams = getUtmParams(),
         routeConf = {
