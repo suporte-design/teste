@@ -63,7 +63,7 @@
 </template>
 
 <script>
-import { useGetters, useActions } from "vuex-composition-helpers";
+import { useGetters } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import BankAccountTypeBank from "./bank-account-type-bank";
 import BankAccountTypePix from "./bank-account-type-pix";
@@ -81,11 +81,8 @@ export default {
   setup() {
     const in_request = ref(true);
 
-    const { fetchParametersByKeys } = useActions({
-        fetchParametersByKeys: "me_store/fetchParametersByKeys",
-      }),
-      { me_store_params, partner } = useGetters({
-        me_store_params: "me_store/getMeStoreParams",
+    const { me_store_params, partner } = useGetters({
+        me_store_params: "account/getParams",
         partner: "account/getPartnerAccount",
       }),
       tab = ref("not-set");
@@ -97,11 +94,6 @@ export default {
         types.includes(getExternalKey(me_store_params.value));
 
     onMounted(async () => {
-      in_request.value = false;
-      fetchParametersByKeys({
-        keys: ["payment_method"],
-      }).finally(() => (in_request.value = true));
-
       tab.value = partner.value.bank_account ? "bank" : "pix";
     });
 
@@ -109,7 +101,6 @@ export default {
       tab,
       partner,
       in_request,
-      me_store_params,
       getExternalKey,
       verifyBankTypes,
     };

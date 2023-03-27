@@ -152,6 +152,13 @@ export const fetchUserAction = ({ dispatch }) => {
         // Use this to set the partner CPF or CNPJ in the local storage
         localStorage.setItem("partnerCPFOrCNPJ", partnerCPFOrCNPJ);
 
+        const pathName = window.location.pathname;
+        if (response.partner.has_pend == 1 || response.partner.has_pend == 2) {
+          localStorage.setItem("hasPendDoc", response.partner.has_pend);
+          if (!pathName.includes("/pending/docs"))
+            window.location.href = "/pending/docs";
+        } else localStorage.removeItem("hasPendDoc");
+
         resolve();
       })
       .catch((error) => {

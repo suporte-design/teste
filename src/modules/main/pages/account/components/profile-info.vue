@@ -1,166 +1,123 @@
-cc<template>
+<template>
   <div class="default-shadow default-rounded bg-white">
     <div class="column items-center q-pa-sm">
-      <avatar class="q-mb-sm" size="100px" />
-      <upload-photo />
-      <q-list bordered>
-        <q-item-label header class="text-weight-medium">Ações</q-item-label>
-        <q-item clickable :to="{ name: 'account.change-email' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="email" />
-          </q-item-section>
-          <q-item-section>Alterar E-mail</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Conta&Segurança</q-item-label>
-          </q-item-section>
-        </q-item>
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.change-password' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="lock" />
-          </q-item-section>
-          <q-item-section>Alterar Senha</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Conta&Segurança</q-item-label>
-          </q-item-section>
-        </q-item>
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.personal-info' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="face" />
-          </q-item-section>
-          <q-item-section>Meus Dados</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Informações pessoais</q-item-label>
-          </q-item-section>
-        </q-item>
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.address' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="streetview" />
-          </q-item-section>
-          <q-item-section>Endereço</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Informações pessoais</q-item-label>
-          </q-item-section>
-        </q-item>
-        <div v-if="getExternalKey(me_store_params) != 'NONE'">
-          <q-separator spaced inset="item" />
-          <q-item clickable :to="{ name: 'account.bank-account' }">
-            <q-item-section avatar>
-              <q-icon color="indigo-9" name="account_balance" />
-            </q-item-section>
-            <q-item-section>Dados Bancários</q-item-section>
-            <q-item-section side>
-              <q-item-label caption>Contas&Pagamentos</q-item-label>
-            </q-item-section>
-          </q-item>
-        </div>
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.social-account' }">
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="share" />
-          </q-item-section>
-          <q-item-section>Redes Sociais</q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Compartilhados</q-item-label>
-          </q-item-section>
-        </q-item>
-        <q-separator spaced inset="item" />
-        <q-item
-          v-if="!slugReadyOnly"
-          clickable
-          :to="{ name: 'account.change-space' }"
-        >
-          <q-item-section avatar>
-            <q-icon color="indigo-9" name="store" />
-          </q-item-section>
-          <q-item-section>
-            <q-item-label>Meu Espaço</q-item-label>
-            <q-item-label caption lines="2">
-              Altere o nome de seu espaço
-            </q-item-label>
-          </q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Loja</q-item-label>
-          </q-item-section>
-        </q-item>
-        <div v-if="getUserDocuments.length">
-          <q-separator spaced inset="item" />
-
-          <q-item clickable :to="{ name: 'account.my-documents' }">
-            <q-item-section avatar>
-              <q-icon color="indigo-9" name="description" />
-            </q-item-section>
-            <q-item-section>
-              <q-item-label>Meus Docs</q-item-label>
-              <q-item-label caption lines="2">
-                Visualize seus documentos
-              </q-item-label>
-            </q-item-section>
-            <q-item-section side>
-              <q-item-label caption>Documentos</q-item-label>
-            </q-item-section>
-          </q-item>
-        </div>
-        <q-separator spaced inset="item" />
-        <q-item clickable :to="{ name: 'account.disable-account' }">
-          <q-item-section avatar>
-            <q-icon color="red" name="public_off" />
-          </q-item-section>
-          <q-item-section>
-            <q-item-label class="text-negative">Desativar Conta</q-item-label>
-            <q-item-label
-              class="text-justify"
-              caption
-              :style="{ 'max-width': '200px' }"
+      <div class="q-mt-lg column items-center">
+        <avatar class="q-mb-sm" size="150px" />
+        <upload-photo />
+      </div>
+      <div>
+        <q-list bordered class="list" v-if="!in_request">
+          <q-item-label header class="text-weight-medium">Ações</q-item-label>
+          <template
+            v-for="(item, i) in getPersonalInfosMenus(
+              routeType,
+              getExternalKey(params) != 'NONE',
+              !slugReadyOnly,
+              verifyDocMenu(params)
+            )"
+            :key="i"
+          >
+            <q-separator inset="item" v-if="item.condition()" />
+            <q-item
+              clickable
+              v-ripple
+              :class="{ 'bg-blue-1': item.redirect.name === $route.name }"
+              :to="item.redirect"
+              v-if="item.condition()"
             >
-              Novas vendas na sua loja não irão mais gerar bonicações e você não
-              será mais pago por elas
-            </q-item-label>
-          </q-item-section>
-          <q-item-section side>
-            <q-item-label caption>Conta&Segurança</q-item-label>
-          </q-item-section>
-        </q-item>
-      </q-list>
+              <q-item-section avatar>
+                <q-icon color="indigo-9" :name="item.icon" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label :class="item.titleColor">{{
+                  item.title
+                }}</q-item-label>
+                <q-item-label
+                  caption
+                  class="text-justify"
+                  v-if="item.desc.length"
+                  style="max-width: 200px"
+                >
+                  {{ item.desc }}
+                </q-item-label>
+              </q-item-section>
+              <q-item-section side>
+                <q-item-label caption>{{ item.caption }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </template>
+        </q-list>
+        <q-list bordered class="list" v-else>
+          <list-skeleton />
+        </q-list>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import listSkeleton from "./skeletons/listSkeleton.vue";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { onMounted } from "vue";
+import { getPersonalInfosMenus } from "./setup";
+import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 export default {
   name: "ProfileInfo",
 
-  components: { UploadPhoto, Avatar },
+  components: { UploadPhoto, Avatar, listSkeleton },
 
   setup() {
-    const { fetchUserDocs } = useActions({
-        fetchUserDocs: "account/fetchUserDocs",
-      }),
-      { me_store_params, getUserDocuments, slugReadyOnly } = useGetters({
-        me_store_params: "me_store/getMeStoreParams",
-        getUserDocuments: "account/getUserDocuments",
+    const route = useRoute(),
+      routeType = ref(route.path.split("/")[1]),
+      in_request = ref(false);
+
+    const { params, slugReadyOnly } = useGetters({
+        params: "account/getParams",
         slugReadyOnly: "partner/getSlugIsReadyOnly",
+      }),
+      { fetchParametersByKeys } = useActions({
+        fetchParametersByKeys: "account/fetchParametersByKeys",
       });
 
     const getExternalKey = (obj) => {
-      if (obj.payment_method) return obj.payment_method.value;
-    };
+        if (obj.payment_method) return obj.payment_method.value;
+      },
+      verifyDocMenu = (obj) => {
+        if (obj.allow_child_doc_upload)
+          return obj.allow_child_doc_upload.value ? true : false;
+      };
 
-    onMounted(() => fetchUserDocs());
+    onMounted(async () => {
+      in_request.value = true;
+      await fetchParametersByKeys({
+        keys: ["payment_method", "allow_child_doc_upload"],
+      }).finally(() => (in_request.value = false));
+    });
 
     return {
+      params,
+      routeType,
+      in_request,
       slugReadyOnly,
       getExternalKey,
-      me_store_params,
-      getUserDocuments,
+      verifyDocMenu,
+      getPersonalInfosMenus,
     };
   },
 };
 </script>
+
+<style scoped>
+.list {
+  width: 470px;
+}
+
+@media screen and (max-width: 856px) {
+  .list {
+    width: 100%;
+  }
+}
+</style>

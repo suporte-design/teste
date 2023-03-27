@@ -2,10 +2,8 @@
   <div class="q-ml-lg footer q-mr-lg">
     <q-item>
       <q-item-section>
-        <q-item-label
-          class="text-grey-8"
-          v-html="$t('global.footer.version', { value: '2.0.1' })"
-        >
+        <q-item-label class="text-grey-8">
+          {{ $t("global.footer.version", { value: "2.0.1" }) }}
         </q-item-label>
       </q-item-section>
 
@@ -29,6 +27,6 @@ export default {
 
 <style scoped>
 .footer {
-  margin-top: 150px;
+  margin-top: 50px;
 }
 </style>

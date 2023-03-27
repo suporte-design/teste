@@ -32,31 +32,35 @@
               v-slot="{ errorMessage, value, field }"
             >
               <q-input
-                type="password"
-                :dense="$q.platform.is.mobile"
                 filled
+                type="password"
                 :debounce="900"
                 autocomplete="on"
+                :dense="$q.platform.is.mobile"
                 :label="labels.currentPassword"
                 :model-value="value"
                 v-bind="field"
                 :error-message="errorMessage"
                 :error="!!errorMessage"
-              />
+              >
+                <template v-slot:before><q-icon :name="'lock'"/></template>
+              </q-input>
             </Field>
 
             <Field name="password" v-slot="{ errorMessage, value, field }">
               <q-input
-                :dense="$q.platform.is.mobile"
-                type="password"
                 filled
+                type="password"
                 autocomplete="off"
+                :dense="$q.platform.is.mobile"
                 :label="labels.newPassword"
                 :model-value="value"
                 v-bind="field"
                 :error-message="errorMessage"
                 :error="!!errorMessage"
-              />
+              >
+                <template v-slot:before><q-icon :name="'password'"/></template>
+              </q-input>
             </Field>
 
             <Field
@@ -73,18 +77,20 @@
                 v-bind="field"
                 :error-message="errorMessage"
                 :error="!!errorMessage"
-              />
+              >
+                <template v-slot:before><q-icon :name="'password'"/></template>
+              </q-input>
             </Field>
           </q-card-section>
           <q-card-section class="row q-mt-none q-pt-none">
             <q-btn
-              color="grey"
               outline
-              class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
+              color="grey"
               type="submit"
-              :label="$t('login.recover.submit')"
               :loading="in_request"
               :disable="in_request"
+              :label="$t('login.recover.submit')"
+              class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
             />
           </q-card-section>
         </Form>
@@ -119,7 +125,6 @@ export default {
 
     /**
      * definitions for form schema
-     * @returns {*}
      */
     const schema = (() => {
       const { password, passwordConfirmation, passwordValidation } = rules;
@@ -145,9 +150,7 @@ export default {
       barRef.start();
       setTimeout(() => {
         const barRef = bar.value;
-        if (barRef) {
-          barRef.stop();
-        }
+        if (barRef) barRef.stop();
       }, Math.random() * 3000 + 1000);
       in_request.value = true;
 
@@ -180,21 +183,18 @@ export default {
           if (errors) Object.values(errors).forEach(notify);
           if (message) notify(message);
         })
-        .finally(() => {
-          in_request.value = false;
-        });
+        .finally(() => (in_request.value = false));
     };
 
     return {
-      partner,
-      in_request,
+      bar,
       labels,
       schema,
+      partner,
+      in_request,
       initialValues,
-      bar,
       onSubmit,
     };
   },
 };
 </script>
-<style></style>

@@ -6,8 +6,10 @@
     <div class="safe-skeleton" v-if="in_request">
       <q-skeleton width="100%" height="100%" />
     </div>
-    <div class="column items-center margin-0-auto q-pt-lg min-width-x">
-      <avatar class="avatar-border q-mb-sm bg-white" size="100px" />
+    <div
+      class="column col-12 col-md-3 items-center margin-0-auto q-pt-lg min-width-x"
+    >
+      <avatar class="avatar-border q-mb-sm bg-white" size="150px" />
       <upload-photo />
       <div
         v-if="
