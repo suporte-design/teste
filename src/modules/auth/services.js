@@ -59,7 +59,11 @@ export default {
    *
    * @returns {{method: string, url: string}}
    */
-  me: () => ({ method: "GET", url: "api/v1/user/me" }),
+  me: () => ({
+    method: "GET",
+    url: "api/v1/user/me",
+    noPersist: true,
+  }),
 
   /**
    * get sign-up description layout

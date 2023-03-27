@@ -20,12 +20,27 @@ export default {
     children: {
       address: "Endereço",
       "bank-account": "Conta Bancaria",
-      "change-password": "Alterar senha",
-      "change-email": "Alterar e-mail",
+      "change-password": "Alterar Senha",
+      "change-email": "Alterar E-mail",
       "personal-info": "Meus Dados",
-      "change-space": "Altera nome do espaço",
-      "social-account": "Social",
+      "change-space": "Meu Espaço",
+      "social-account": "Redes Sociais",
       "disable-account": "Desativar Conta",
+      "my-documents": "Meus Documentos",
+    },
+    labels: {
+      acc_and_security: "Conta&Segurança",
+      personal_info: "Informações Pessoais",
+      payments: "Contas&Pagamentos",
+      shared: "Compartilhados",
+      store: "Loja",
+      documents: "Documentos",
+    },
+    descriptions: {
+      change_my_space: "Altere o nome de seu espaço",
+      my_docs: "Gerencie seus documentos",
+      disable_account:
+        "Novas vendas na sua loja não irão mais gerar bonicações e você não será mais pago por elas",
     },
   },
 };
