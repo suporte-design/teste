@@ -3,12 +3,13 @@ import i18n from "@/i18n/wrappers/i18n";
 const t = i18n.global.t;
 
 export const getPersonalInfosMenus = (
+  routeType,
   backAccCondition,
   slugReadOnly,
   docMenu
 ) => [
   {
-    redirect: { name: "account.change-email" },
+    redirect: { name: `${routeType}.change-email` },
     icon: "email",
     title: t("menu.account.children.change-email"),
     desc: "",
@@ -17,7 +18,7 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
-    redirect: { name: "account.change-password" },
+    redirect: { name: `${routeType}.change-password` },
     icon: "lock",
     title: t("menu.account.children.change-password"),
     desc: "",
@@ -26,7 +27,7 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
-    redirect: { name: "account.personal-info" },
+    redirect: { name: `${routeType}.personal-info` },
     icon: "face",
     title: t("menu.account.children.personal-info"),
     desc: "",
@@ -35,7 +36,7 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
-    redirect: { name: "account.address" },
+    redirect: { name: `${routeType}.address` },
     icon: "streetview",
     title: t("menu.account.children.address"),
     desc: "",
@@ -44,7 +45,7 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
-    redirect: { name: "account.bank-account" },
+    redirect: { name: `${routeType}.bank-account` },
     icon: "account_balance",
     title: t("menu.account.children.bank-account"),
     desc: "",
@@ -53,7 +54,7 @@ export const getPersonalInfosMenus = (
     condition: () => backAccCondition,
   },
   {
-    redirect: { name: "account.social-account" },
+    redirect: { name: `${routeType}.social-account` },
     icon: "share",
     title: t("menu.account.children.social-account"),
     desc: "",
@@ -62,7 +63,7 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
-    redirect: { name: "account.change-space" },
+    redirect: { name: `${routeType}.change-space` },
     icon: "store",
     title: t("menu.account.children.change-space"),
     desc: t("menu.account.descriptions.change_my_space"),
@@ -71,7 +72,7 @@ export const getPersonalInfosMenus = (
     condition: () => slugReadOnly,
   },
   {
-    redirect: { name: "account.my-documents" },
+    redirect: { name: `${routeType}.my-documents` },
     icon: "description",
     title: t("menu.account.children.my-documents"),
     desc: t("menu.account.descriptions.my_docs"),
@@ -80,7 +81,7 @@ export const getPersonalInfosMenus = (
     condition: () => docMenu,
   },
   {
-    redirect: { name: "account.disable-account" },
+    redirect: { name: `${routeType}.disable-account` },
     icon: "public_off",
     title: t("menu.account.children.disable-account"),
     desc: t("menu.account.descriptions.disable_account"),

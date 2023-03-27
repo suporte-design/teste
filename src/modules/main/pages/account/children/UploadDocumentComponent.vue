@@ -9,7 +9,15 @@
             v-html="$t('account.my_docs.modal_title')"
           />
           <q-space />
-          <q-btn flat round dense icon="close" color="red" v-close-popup />
+          <q-btn
+            flat
+            round
+            dense
+            icon="close"
+            color="red"
+            @click="clearData()"
+            v-close-popup
+          />
         </q-card-section>
         <q-separator class="q-mr-md q-ml-md" />
 
@@ -85,6 +93,7 @@
               unelevated
               color="dark"
               v-close-popup
+              @click="clearData()"
               :label="$t('global.cancel')"
               class="default-rounded text-weight-regular"
             />
@@ -109,9 +118,15 @@ export default {
       type: Number,
       default: 0,
     },
+    documents: {
+      type: Array,
+      default: () => [],
+    },
   },
 
-  setup() {
+  emits: ["uploaded"],
+
+  setup(props, { emit }) {
     const { t } = useI18n();
 
     const option = ref({ value: "", label: t("account.my_docs.select") }),
@@ -124,18 +139,22 @@ export default {
         docTypes: "account/getDocTypes",
         userId: "auth/userPartnerId",
       }),
-      { fetchUploadDoc } = useActions({
+      { fetchUploadDoc, fetchUserAction } = useActions({
         fetchUploadDoc: "account/fetchUploadDoc",
+        fetchUserAction: "auth/fetchUserAction",
       });
 
     const formatOptions = (options) =>
-      options.map((option) => {
-        return {
+      options
+        .map((option) => ({
           value: option.id,
           label: option.description,
           slug: option.slug,
-        };
-      });
+        }))
+        .filter(
+          (option) =>
+            !props.documents.some((doc) => doc.slug_doc === option.slug)
+        );
 
     const validExtensions = (validationStr) => {
       if (validationStr) {
@@ -166,7 +185,7 @@ export default {
         if (!file.value) return;
 
         const formData = new FormData();
-        formData.set("valid", 1);
+        formData.set("valid", 0);
         formData.set("file", file.value);
         formData.set("partner_id", userId.value);
         formData.set("slug_doc", option.value.slug);
@@ -174,17 +193,21 @@ export default {
 
         in_request.value = true;
         fetchUploadDoc(formData)
-          .then(() => {
+          .then(async () => {
             notifySuccess(t("account.my_docs.success"));
+            await fetchUserAction();
             clearData();
           })
           .finally(() => (in_request.value = false));
       },
       clearData = () => {
+        const currentStep = localStorage.getItem("hasPendDoc");
+        if (currentStep == 2) window.location.reload(); // if has_pending_docs is 2, go to analyzing page
         option.value = { value: "", label: t("account.my_docs.select") };
         file.value = null;
         mimes.value = "";
         message.value = "";
+        emit("uploaded");
       };
 
     watch(
@@ -209,6 +232,7 @@ export default {
       docTypes,
       in_request,
       submit,
+      clearData,
       formatMessage,
       formatOptions,
       validExtensions,
@@ -225,7 +249,7 @@ export default {
 
 @media screen and (max-width: 700px) {
   .form {
-    width: 95%;
+    width: 100%;
   }
 }
 </style>

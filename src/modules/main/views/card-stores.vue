@@ -6,7 +6,7 @@
         class="text-capitalize text-weight-regular row no-wrap"
         :style="$q.platform.is.mobile ? 'font-size: 0.9em' : ''"
       >
-        {{ $t("global.my_store") }} 
+        {{ $t("global.my_store") }}
       </span>
       <q-icon name="expand_more" />
     </div>
@@ -16,7 +16,7 @@
         :link_store="getLink(links[0])"
         :me_store_params="me_store_params"
       />
-      
+
       <q-tabs
         v-else-if="links.length > 1"
         v-model="tab"
@@ -102,8 +102,6 @@ export default {
         keys: ["whatsapp_group", "telegram_group"],
       });
     });
-
-    
 
     return {
       me_store_params,
