@@ -43,10 +43,16 @@ const data = {
     icon: "format_quote",
     maxlength: "100",
   },
+  fantasy_name_no_required: {
+    name: "fantasy_name",
+    label: labels.fantasy_name,
+    icon: "format_quote",
+    maxlength: "100",
+  },
   social_name: {
     name: "social_name",
     label: labels.social_name,
-    icon: "format_quote",
+    icon: "person",
     maxlength: "100",
   },
   store_name: {

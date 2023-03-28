@@ -13,14 +13,15 @@
               routeType,
               getExternalKey(params) != 'NONE',
               !slugReadyOnly,
-              verifyDocMenu(params)
+              verifyDocMenu(params),
+              partner.pf_pj == 'PF'
             )"
             :key="i"
           >
             <q-separator inset="item" v-if="item.condition()" />
             <q-item
-              clickable
               v-ripple
+              clickable
               :class="{ 'bg-blue-1': item.redirect.name === $route.name }"
               :to="item.redirect"
               v-if="item.condition()"
@@ -74,9 +75,10 @@ export default {
       routeType = ref(route.path.split("/")[1]),
       in_request = ref(false);
 
-    const { params, slugReadyOnly } = useGetters({
+    const { params, slugReadyOnly, partner } = useGetters({
         params: "account/getParams",
         slugReadyOnly: "partner/getSlugIsReadyOnly",
+        partner: "account/getPartnerAccount",
       }),
       { fetchParametersByKeys } = useActions({
         fetchParametersByKeys: "account/fetchParametersByKeys",
@@ -86,8 +88,7 @@ export default {
         if (obj.payment_method) return obj.payment_method.value;
       },
       verifyDocMenu = (obj) => {
-        if (obj.allow_child_doc_upload)
-          return obj.allow_child_doc_upload.value ? true : false;
+        if (obj.allow_child_doc_upload) return obj.allow_child_doc_upload.value;
       };
 
     onMounted(async () => {
@@ -99,6 +100,7 @@ export default {
 
     return {
       params,
+      partner,
       routeType,
       in_request,
       slugReadyOnly,

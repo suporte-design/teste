@@ -12,6 +12,7 @@ export const childRoutes = (routeName) => {
     "social-account",
     "my-documents",
     "change-space",
+    "company-data",
   ];
 
   const routes = paths.map((path) => {

@@ -6,7 +6,8 @@ export const getPersonalInfosMenus = (
   routeType,
   backAccCondition,
   slugReadOnly,
-  docMenu
+  docMenu,
+  partnerPF
 ) => [
   {
     redirect: { name: `${routeType}.change-email` },
@@ -34,6 +35,24 @@ export const getPersonalInfosMenus = (
     caption: t("menu.account.labels.personal_info"),
     titleColor: "text-black",
     condition: () => true,
+  },
+  {
+    redirect: { name: `${routeType}.my-documents` },
+    icon: "description",
+    title: t("menu.account.children.my-documents"),
+    desc: t("menu.account.descriptions.my_docs"),
+    caption: t("menu.account.labels.documents"),
+    titleColor: "text-black",
+    condition: () => docMenu,
+  },
+  {
+    redirect: { name: `${routeType}.company-data` },
+    icon: "domain",
+    title: t("menu.account.children.company-data"),
+    desc: t("menu.account.descriptions.company-data"),
+    caption: t("menu.account.labels.personal_info"),
+    titleColor: "text-black",
+    condition: () => partnerPF,
   },
   {
     redirect: { name: `${routeType}.address` },
@@ -70,15 +89,6 @@ export const getPersonalInfosMenus = (
     caption: t("menu.account.labels.store"),
     titleColor: "text-black",
     condition: () => slugReadOnly,
-  },
-  {
-    redirect: { name: `${routeType}.my-documents` },
-    icon: "description",
-    title: t("menu.account.children.my-documents"),
-    desc: t("menu.account.descriptions.my_docs"),
-    caption: t("menu.account.labels.documents"),
-    titleColor: "text-black",
-    condition: () => docMenu,
   },
   {
     redirect: { name: `${routeType}.disable-account` },
