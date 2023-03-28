@@ -2,12 +2,13 @@ import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
 
-export const getPersonalInfosMenus = (
+export const getPersonalInfosMenus = ({
+  isPF,
   routeType,
-  backAccCondition,
-  slugReadOnly,
-  docMenu
-) => [
+  canVerifyDocs,
+  hasExternalKey,
+  isSlugReadOnly,
+}) => [
   {
     redirect: { name: `${routeType}.change-email` },
     icon: "email",
@@ -36,6 +37,24 @@ export const getPersonalInfosMenus = (
     condition: () => true,
   },
   {
+    redirect: { name: `${routeType}.my-documents` },
+    icon: "description",
+    title: t("menu.account.children.my-documents"),
+    desc: t("menu.account.descriptions.my_docs"),
+    caption: t("menu.account.labels.documents"),
+    titleColor: "text-black",
+    condition: () => canVerifyDocs,
+  },
+  {
+    redirect: { name: `${routeType}.company-data` },
+    icon: "domain",
+    title: t("menu.account.children.company-data"),
+    desc: t("menu.account.descriptions.company-data"),
+    caption: t("menu.account.labels.personal_info"),
+    titleColor: "text-black",
+    condition: () => isPF,
+  },
+  {
     redirect: { name: `${routeType}.address` },
     icon: "streetview",
     title: t("menu.account.children.address"),
@@ -51,7 +70,7 @@ export const getPersonalInfosMenus = (
     desc: "",
     caption: t("menu.account.labels.payments"),
     titleColor: "text-black",
-    condition: () => backAccCondition,
+    condition: () => hasExternalKey,
   },
   {
     redirect: { name: `${routeType}.social-account` },
@@ -69,16 +88,7 @@ export const getPersonalInfosMenus = (
     desc: t("menu.account.descriptions.change_my_space"),
     caption: t("menu.account.labels.store"),
     titleColor: "text-black",
-    condition: () => slugReadOnly,
-  },
-  {
-    redirect: { name: `${routeType}.my-documents` },
-    icon: "description",
-    title: t("menu.account.children.my-documents"),
-    desc: t("menu.account.descriptions.my_docs"),
-    caption: t("menu.account.labels.documents"),
-    titleColor: "text-black",
-    condition: () => docMenu,
+    condition: () => isSlugReadOnly,
   },
   {
     redirect: { name: `${routeType}.disable-account` },

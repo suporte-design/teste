@@ -9,18 +9,13 @@
         <q-list bordered class="list" v-if="!in_request">
           <q-item-label header class="text-weight-medium">Ações</q-item-label>
           <template
-            v-for="(item, i) in getPersonalInfosMenus(
-              routeType,
-              getExternalKey(params) != 'NONE',
-              !slugReadyOnly,
-              verifyDocMenu(params)
-            )"
+            v-for="(item, i) in getPersonalInfosMenus(conditions)"
             :key="i"
           >
             <q-separator inset="item" v-if="item.condition()" />
             <q-item
-              clickable
               v-ripple
+              clickable
               :class="{ 'bg-blue-1': item.redirect.name === $route.name }"
               :to="item.redirect"
               v-if="item.condition()"
@@ -56,9 +51,9 @@
 </template>
 
 <script>
-import listSkeleton from "./skeletons/listSkeleton.vue";
 import UploadPhoto from "@/modules/main/pages/account/components/uploadPhoto";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import listSkeleton from "./skeletons/listSkeleton.vue";
 import Avatar from "@/modules/main/components/avatar";
 import { getPersonalInfosMenus } from "./setup";
 import { onMounted, ref } from "vue";
@@ -72,38 +67,42 @@ export default {
   setup() {
     const route = useRoute(),
       routeType = ref(route.path.split("/")[1]),
-      in_request = ref(false);
+      in_request = ref(false),
+      conditions = ref({});
 
-    const { params, slugReadyOnly } = useGetters({
+    const { params, slugReadyOnly, partner } = useGetters({
         params: "account/getParams",
         slugReadyOnly: "partner/getSlugIsReadyOnly",
+        partner: "account/getPartnerAccount",
       }),
       { fetchParametersByKeys } = useActions({
         fetchParametersByKeys: "account/fetchParametersByKeys",
       });
 
-    const getExternalKey = (obj) => {
-        if (obj.payment_method) return obj.payment_method.value;
-      },
+    const getExternalKey = (obj) => obj?.payment_method?.value,
       verifyDocMenu = (obj) => {
-        if (obj.allow_child_doc_upload)
-          return obj.allow_child_doc_upload.value ? true : false;
+        if (obj.allow_child_doc_upload) return obj.allow_child_doc_upload.value;
       };
 
     onMounted(async () => {
       in_request.value = true;
       await fetchParametersByKeys({
         keys: ["payment_method", "allow_child_doc_upload"],
-      }).finally(() => (in_request.value = false));
+      }).finally(() => {
+        conditions.value = {
+          routeType: routeType.value,
+          hasExternalKey: getExternalKey(params.value) != "NONE",
+          isSlugReadOnly: !slugReadyOnly.value,
+          canVerifyDocs: verifyDocMenu(params.value),
+          isPF: partner.value?.pf_pj === "PF",
+        };
+        in_request.value = false;
+      });
     });
 
     return {
-      params,
-      routeType,
+      conditions,
       in_request,
-      slugReadyOnly,
-      getExternalKey,
-      verifyDocMenu,
       getPersonalInfosMenus,
     };
   },

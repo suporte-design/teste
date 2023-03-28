@@ -37,6 +37,10 @@ export default {
     message: "O tamanho máximo do arquivo é de {value}MB",
     success: "Documento enviado com sucesso!",
   },
+  company_data: {
+    title: "Dados da Empresa",
+    disclaimer: `Informações da empresa onde você trabalha. Essas informações serão utilizadas para fins de validação de seu cadastro.`,
+  },
   pending_docs_message:
     "Olá, Seja bem-vindo(a)! Para prosseguir, será necessário enviar seus documentos para que possamos validar seu cadastro.",
 
