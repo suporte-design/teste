@@ -2,13 +2,13 @@ import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
 
-export const getPersonalInfosMenus = (
+export const getPersonalInfosMenus = ({
+  isPF,
   routeType,
-  backAccCondition,
-  slugReadOnly,
-  docMenu,
-  partnerPF
-) => [
+  canVerifyDocs,
+  hasExternalKey,
+  isSlugReadOnly,
+}) => [
   {
     redirect: { name: `${routeType}.change-email` },
     icon: "email",
@@ -43,7 +43,7 @@ export const getPersonalInfosMenus = (
     desc: t("menu.account.descriptions.my_docs"),
     caption: t("menu.account.labels.documents"),
     titleColor: "text-black",
-    condition: () => docMenu,
+    condition: () => canVerifyDocs,
   },
   {
     redirect: { name: `${routeType}.company-data` },
@@ -52,7 +52,7 @@ export const getPersonalInfosMenus = (
     desc: t("menu.account.descriptions.company-data"),
     caption: t("menu.account.labels.personal_info"),
     titleColor: "text-black",
-    condition: () => partnerPF,
+    condition: () => isPF,
   },
   {
     redirect: { name: `${routeType}.address` },
@@ -70,7 +70,7 @@ export const getPersonalInfosMenus = (
     desc: "",
     caption: t("menu.account.labels.payments"),
     titleColor: "text-black",
-    condition: () => backAccCondition,
+    condition: () => hasExternalKey,
   },
   {
     redirect: { name: `${routeType}.social-account` },
@@ -88,7 +88,7 @@ export const getPersonalInfosMenus = (
     desc: t("menu.account.descriptions.change_my_space"),
     caption: t("menu.account.labels.store"),
     titleColor: "text-black",
-    condition: () => slugReadOnly,
+    condition: () => isSlugReadOnly,
   },
   {
     redirect: { name: `${routeType}.disable-account` },
