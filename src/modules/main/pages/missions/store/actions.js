@@ -241,7 +241,6 @@ export const fetchShowPublic = ({ dispatch }, payload) => {
 };
 
 export const fetchPublicHeader = ({ dispatch }, payload) => {
-  console.log("payload", payload);
   return new Promise((resolve, reject) => {
     services.missions
       .showPublicHeader(payload)

@@ -8,11 +8,7 @@
       {{ firstName }}
       <q-icon name="expand_more"></q-icon>
     </div>
-    <q-menu
-      class="q-mt-lg full-width default-rounded"
-      max-width="300px"
-      :offset="[5, 10]"
-    >
+    <q-menu class="q-mt-lg full-width" max-width="300px" :offset="[5, 10]">
       <div class="row no-wrap q-pa-md">
         <div class="column">
           <q-list>
@@ -21,19 +17,19 @@
               v-close-popup
               :to="{ name: 'account.personal-info' }"
             >
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="account_circle" />
-              </q-item-section>
-              <q-item-section>
-                <span class="text-weight-light relative-position">{{
+              <q-item-section avatar
+                ><q-icon size="1.5em" name="account_circle"
+              /></q-item-section>
+              <q-item-section
+                ><span class="text-weight-light relative-position">{{
                   $t("dashboard.card_user.my_account")
-                }}</span>
-              </q-item-section>
-              <q-item-section side>
-                <q-item-label class="bg-grey-2 q-pa-sm" caption>{{
+                }}</span></q-item-section
+              >
+              <q-item-section side v-if="partner.id != 7112"
+                ><q-item-label class="bg-grey-2 q-pa-sm" caption>{{
                   $t("dashboard.card_user.id", { id: user.parceiro })
-                }}</q-item-label>
-              </q-item-section>
+                }}</q-item-label></q-item-section
+              >
             </q-item>
             <q-item
               clickable
@@ -41,24 +37,22 @@
               :to="{ name: 'my-points.how-get' }"
               v-if="partner.id != 7112"
             >
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="timeline" />
-              </q-item-section>
-              <q-item-section>
-                <span class="text-weight-light relative-position">{{
+              <q-item-section avatar
+                ><q-icon size="1.5em" name="timeline"
+              /></q-item-section>
+              <q-item-section
+                ><span class="text-weight-light relative-position">{{
                   $t("dashboard.card_user.how_to_earn")
-                }}</span>
-              </q-item-section>
+                }}</span></q-item-section
+              >
             </q-item>
-
             <q-separator />
-
             <q-item class="text-weight-bolder">
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="monetization_on" />
-              </q-item-section>
-              <q-item-section>
-                <q-item-label class="text-no-wrap q-pr-md"
+              <q-item-section avatar
+                ><q-icon size="1.5em" name="monetization_on"
+              /></q-item-section>
+              <q-item-section
+                ><q-item-label class="text-no-wrap q-pr-md"
                   ><span
                     class="relative-position"
                     v-html="
@@ -66,17 +60,14 @@
                         value: totalPoints,
                       })
                     "
-                  >
-                  </span
-                ></q-item-label>
-              </q-item-section>
+                  ></span></q-item-label
+              ></q-item-section>
             </q-item>
             <q-separator />
-
             <q-item clickable v-close-popup @click="signOut">
-              <q-item-section avatar>
-                <q-icon size="1.5em" name="logout" />
-              </q-item-section>
+              <q-item-section avatar
+                ><q-icon size="1.5em" name="logout"
+              /></q-item-section>
               <q-item-section
                 ><span class="text-weight-light">{{
                   $t("dashboard.card_user.exit")

@@ -5,7 +5,7 @@
       v-for="(v, n) in widgets"
       :key="`none-${n}`"
     >
-      <span class="widget-separator"></span>
+      <span class="widget-separator" />
       <widget
         :skeleton="v.on_request"
         :details="v.details"
@@ -22,12 +22,16 @@
     </div>
   </div>
 </template>
+
 <script>
 import Widget from "@/modules/main/pages/home/components/widget";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+
 const { useGetters } = createNamespacedHelpers("home");
+
 export default {
   components: { Widget },
+
   setup() {
     const { widgets } = useGetters({
       widgets: "getWidgets",
@@ -57,10 +61,12 @@ export default {
   }
 }
 
-.mobile {
-  .wc {
-    max-width: 300px;
-    width: 50%;
+@media screen and (max-width: 800px) {
+  .widget-containers {
+    .wc {
+      max-width: 300px;
+      width: 50%;
+    }
   }
 }
 </style>

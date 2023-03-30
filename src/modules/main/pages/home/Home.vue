@@ -1,7 +1,11 @@
 <template>
   <div v-if="initialized">
     <dash-title class="q-mb-lg" />
+
+    <pending-docs />
+
     <carouselComponent />
+
     <date-range-picker
       v-show="dashboard_mode === 'commission'"
       name="range_date"
@@ -41,6 +45,7 @@
         </div>
       </div>
     </div>
+
     <div v-else>
       <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
         <div class="col-8">
@@ -61,8 +66,10 @@
         </div>
       </div>
     </div>
+
     <show-up />
     <checklist-banner />
+
     <div class="row dash-grid q-col-gutter-sm">
       <div class="col-8">
         <checklists />
@@ -75,24 +82,27 @@
 </template>
 
 <script>
-import carouselComponent from "@/modules/main/pages/home/components/carouselComponent";
-import visitorsBoxComponent from "@/modules/main/pages/home/components/visitorsBoxComponent";
-import WidgetsContainer from "@/modules/main/pages/home/components/widgetsContainer";
-import DashTitle from "@/modules/main/pages/home/components/dashTitle";
 import DateRangePicker from "@/modules/main/components/dateRangePicker";
-import Products from "@/modules/main/pages/home/components/products";
-import ShareNow from "@/modules/main/pages/home/components/shareNow";
-import MyStore from "@/modules/main/pages/home/components/myStore";
-import Voucher from "@/modules/main/pages/home/components/voucher";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Invite from "@/modules/main/pages/home/components/invite";
-import ShowUp from "@/modules/main/pages/home/components/showUp";
-import LastPointsReleased from "./components/lastPointsReleased";
-import Graph from "@/modules/main/pages/home/components/graph";
 import ChecklistBanner from "../../components/checklistBanner";
 import Checklists from "../../components/checklists";
+
+import visitorsBoxComponent from "./components/visitorsBoxComponent";
+import LastPointsReleased from "./components/lastPointsReleased";
+import carouselComponent from "./components/carouselComponent";
+import WidgetsContainer from "./components/widgetsContainer";
+import PendingDocs from "./components/pending-docs";
+import DashTitle from "./components/dashTitle";
+import Products from "./components/products";
+import ShareNow from "./components/shareNow";
+import MyStore from "./components/myStore";
+import Voucher from "./components/voucher";
+import Invite from "./components/invite";
+import ShowUp from "./components/showUp";
+import Graph from "./components/graph";
+
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { onMounted, ref } from "vue";
 import moment from "moment";
-import { ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
@@ -100,45 +110,47 @@ export default {
   name: "Home",
 
   components: {
-    carouselComponent,
-    LastPointsReleased,
     Checklists,
-    ChecklistBanner,
-    DateRangePicker,
     ShowUp,
-    ShareNow,
     Graph,
     Invite,
     Products,
     Voucher,
     MyStore,
-    WidgetsContainer,
+    ShareNow,
     DashTitle,
+    PendingDocs,
+    ChecklistBanner,
+    DateRangePicker,
+    WidgetsContainer,
+    carouselComponent,
+    LastPointsReleased,
     visitorsBoxComponent,
   },
 
   setup() {
-    const initial_date = {
+    const initialized = ref(false),
+      initial_date = {
         start: moment().subtract(1, "days"),
         end: moment().endOf("day"),
-      },
-      { hasSpread, dashboard_mode } = useGetters({
+      };
+
+    const { hasSpread, dashboard_mode } = useGetters({
         hasSpread: "hasSpread",
         dashboard_mode: "getDashboardMode",
       }),
-      initialized = ref(false),
       { fetchSpread, fetchRewardLayout } = useActions([
         "fetchSpread",
         "fetchRewardLayout",
       ]);
-    fetchSpread();
-    fetchRewardLayout().finally(() => {
-      initialized.value = true;
-    });
+
     const { changeDateRange } = useActions(["changeDateRange"]),
-      picked = ({ value }) => {
-        changeDateRange(value);
-      };
+      picked = ({ value }) => changeDateRange(value);
+
+    onMounted(async () => {
+      fetchSpread();
+      fetchRewardLayout().finally(() => (initialized.value = true));
+    });
 
     return {
       initialized,
