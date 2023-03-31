@@ -55,45 +55,47 @@
 </template>
 
 <script>
-import CoursesNotEnrolled from "@/modules/main/pages/courses/components/CoursesNotEnrolled";
-import CoursesInProgress from "@/modules/main/pages/courses/components/CoursesInProgress";
-import CoursesFinished from "@/modules/main/pages/courses/components/CoursesFinished";
-import FilterCategory from "@/modules/main/pages/courses/components/FilterCategory";
-import SearchFilter from "@/modules/main/pages/courses/components/SearchFilter";
-import PriceFilter from "@/modules/main/pages/courses/components/PriceFilter";
-import Badges from "@/modules/main/pages/courses/components/badges";
+import CoursesNotEnrolled from "./components/CoursesNotEnrolled";
+import CoursesInProgress from "./components/CoursesInProgress";
+import CoursesFinished from "./components/CoursesFinished";
+import FilterCategory from "./components/FilterCategory";
+import SearchFilter from "./components/SearchFilter";
+import PriceFilter from "./components/PriceFilter";
+import Badges from "./components/badges";
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const { useActions } = createNamespacedHelpers("courses");
 
 export default {
   components: {
+    Badges,
+    PriceFilter,
+    SearchFilter,
+    FilterCategory,
     CoursesFinished,
     CoursesInProgress,
     CoursesNotEnrolled,
-    SearchFilter,
-    PriceFilter,
-    Badges,
-    FilterCategory,
   },
 
   setup() {
     const route = useRoute(),
-      { fetchCategoriesAction, resetAllFilterAction } = useActions([
-        "fetchCategoriesAction",
-        "resetAllFilterAction",
-      ]);
+      tab = ref(route.query.tab || "notEnrolled"),
+      expandFilters = ref(false);
 
-    fetchCategoriesAction();
+    const { fetchCategoriesAction, resetAllFilterAction } = useActions([
+      "fetchCategoriesAction",
+      "resetAllFilterAction",
+    ]);
 
-    const tab = ref(route.query.tab || "notEnrolled"),
-      expandFilters = ref(false),
-      onTabChange = (tab) => {
-        expandFilters.value = false;
-        resetAllFilterAction(tab);
-      };
+    const onTabChange = (tab) => {
+      expandFilters.value = false;
+      resetAllFilterAction(tab);
+    };
+
+    onMounted(() => fetchCategoriesAction());
 
     return {
       tab,
