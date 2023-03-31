@@ -21,7 +21,11 @@
         v-html="$t('dashboard.click_to_Show')"
     /></span>
   </div>
-  <docs-pend-component v-model="showModal" :docs_pend="docs" />
+  <docs-pend-component
+    v-model="showModal"
+    :docs_pend="docs"
+    :label="'dashboard.pending_docs_message'"
+  />
 </template>
 
 <script>

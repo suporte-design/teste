@@ -15,7 +15,7 @@
         <q-card-section class="q-pt-none q-pb-none">
           <p
             class="text-justify"
-            v-html="$t('my_points.award.doc_pend_rescue_message')"
+            v-html="$t(label)"
           />
         </q-card-section>
 
@@ -56,6 +56,10 @@ export default {
   props: {
     docs_pend: {
       type: Array,
+      required: true,
+    },
+    label: {
+      type: String,
       required: true,
     },
   },

@@ -6,7 +6,7 @@
       class="text-weight-medium text-capitalize q-ml-sm"
     >
       {{ firstName }}
-      <q-icon name="expand_more"></q-icon>
+      <q-icon name="expand_more" />
     </div>
     <q-menu class="q-mt-lg full-width" max-width="300px" :offset="[5, 10]">
       <div class="row no-wrap q-pa-md">
@@ -100,13 +100,14 @@ export default {
         partner: "partner/getPartner",
       }),
       { user } = useState(["user"]),
-      firstName = computed(() =>
-        user.value ? user.value.nome.split(" ")[0] : "----"
-      ),
       { signOutAction, totalPointsAction } = useActions({
         signOutAction: "auth/signOutAction",
         totalPointsAction: "home/fetchRewardBalance",
       });
+
+    const firstName = computed(() =>
+      user.value ? user.value.nome.split(" ")[0] : "----"
+    );
 
     const signOut = () => signOutAction().finally(() => location.reload());
 
