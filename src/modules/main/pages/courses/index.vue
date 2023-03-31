@@ -9,16 +9,20 @@
         }"
       >
         <q-tabs
-          no-caps
-          narrow-indicator
-          v-model="tab"
-          align="left"
           dense
+          no-caps
+          align="left"
+          v-model="tab"
+          narrow-indicator
           @update:model-value="onTabChange"
         >
-          <q-tab :ripple="false" name="notEnrolled" label="Inicio" />
-          <q-tab :ripple="false" name="inProgress" label="Meus Cursos" />
-          <q-tab :ripple="false" name="finished" label="Cursos Finalizados" />
+          <q-tab
+            :key="i"
+            :ripple="false"
+            :name="tab.name"
+            :label="tab.label"
+            v-for="(tab, i) in coursesTabs()"
+          />
         </q-tabs>
         <search-filter
           v-if="tab === 'notEnrolled'"
@@ -26,12 +30,12 @@
         />
       </div>
       <q-expansion-item
-        v-if="tab === 'notEnrolled'"
-        v-model="expandFilters"
-        class="q-mt-sm"
         dense
+        class="q-mt-sm"
         icon="filter_alt"
         label="Mais filtros"
+        v-model="expandFilters"
+        v-if="tab === 'notEnrolled'"
       >
         <div class="row q-pa-sm">
           <filter-category class="q-mr-sm" />
@@ -41,14 +45,13 @@
     </div>
     <badges />
     <q-tab-panels class="bg-transparent" v-model="tab" animated>
-      <q-tab-panel class="no-scroll no-padding" name="notEnrolled">
-        <courses-not-enrolled />
-      </q-tab-panel>
-      <q-tab-panel class="no-scroll no-padding" name="inProgress">
-        <courses-in-progress />
-      </q-tab-panel>
-      <q-tab-panel class="no-scroll no-padding" name="finished">
-        <courses-finished />
+      <q-tab-panel
+        :key="i"
+        :name="tab.name"
+        class="no-scroll no-padding"
+        v-for="(tab, i) in coursesTabs()"
+      >
+        <component :is="tab.component" />
       </q-tab-panel>
     </q-tab-panels>
   </div>
@@ -62,6 +65,7 @@ import FilterCategory from "./components/FilterCategory";
 import SearchFilter from "./components/SearchFilter";
 import PriceFilter from "./components/PriceFilter";
 import Badges from "./components/badges";
+import { coursesTabs } from "./setup";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
@@ -99,6 +103,7 @@ export default {
 
     return {
       tab,
+      coursesTabs,
       expandFilters,
       onTabChange,
     };

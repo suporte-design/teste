@@ -1,27 +1,24 @@
 <template>
   <div class="row items-center">
     <q-input
-      style="min-width: 200px"
-      rounded
       dense
       outlined
       ref="inputRef"
-      class="input-price"
       debounce="1000"
       v-model="value"
       prefix="Valor até: "
-      :error-message="errorMessage"
+      class="input-price"
       :error="!!errorMessage"
-      @update:model-value="setFilterValue"
+      style="min-width: 200px"
+      :error-message="errorMessage"
       @keyup="() => (shape = false)"
+      @update:model-value="setFilterValue"
     />
     <q-checkbox
-      @update:model-value="onShapeChange"
-      class="q-mb-lg q-ml-lg"
       right-label
       v-model="shape"
-      color="black"
-      dense
+      class="q-mb-lg q-ml-lg"
+      @update:model-value="onShapeChange"
       :label="$t('course.only_free_courses')"
     />
   </div>

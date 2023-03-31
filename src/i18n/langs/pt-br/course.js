@@ -1,4 +1,10 @@
 export default {
+  tabs: {
+    notEnrolled: "Inicio",
+    inProgress: "Meus Cursos",
+    finished: "Finalizados",
+  },
+
   finish_buttom: "Marcar como concluído",
   view_certificate: "Ver certificado",
 

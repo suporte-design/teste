@@ -1,14 +1,13 @@
 <template>
   <q-select
-    class="input-category"
-    style="min-width: 200px"
-    rounded
     dense
     outlined
     multiple
-    option-label="category"
     v-model="model"
     :options="options"
+    option-label="category"
+    class="input-category"
+    style="min-width: 200px"
     @update:model-value="setFilterValue"
     :label="$t('course.category')"
   />
@@ -42,9 +41,8 @@ export default {
       nextTick(() => {
         if (filter.value.categories && model.value) {
           model.value.forEach((category, index) => {
-            if (filter.value.categories.indexOf(category.id) === -1) {
+            if (filter.value.categories.indexOf(category.id) === -1)
               model.value.splice(index, 1);
-            }
           });
         } else model.value = null;
       });
