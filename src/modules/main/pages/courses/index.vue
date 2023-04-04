@@ -1,11 +1,11 @@
 <template>
   <div class="content-courses">
-    <div class=" q-pa-sm bg-white default-card-border default-rounded">
+    <div class="q-pa-sm bg-white default-card-border default-rounded">
       <div
         class="row"
         :class="{
-          'no-wrap justify-between': $q.platform.is.desktop,
-          'justify-center': $q.platform.is.mobile,
+          'no-wrap justify-between': $q.screen.width > 800,
+          'justify-center': $q.screen.width <= 800,
         }"
       >
         <q-tabs
@@ -26,20 +26,36 @@
         </q-tabs>
         <search-filter
           v-if="tab === 'notEnrolled'"
-          :class="{ 'q-mt-lg q-mb-lg full-width': $q.platform.is.mobile }"
+          :class="{
+            'q-mt-lg full-width q-pr-sm q-pl-sm': $q.screen.width <= 800,
+          }"
         />
       </div>
       <q-expansion-item
         dense
-        class="q-mt-sm"
         icon="filter_alt"
         label="Mais filtros"
         v-model="expandFilters"
         v-if="tab === 'notEnrolled'"
+        class="q-mt-sm q-pb-none q-pt-md"
+        :class="{
+          'q-pa-xs': $q.screen.width <= 800,
+          'q-pr-sm q-pl-sm': $q.screen.width > 800,
+        }"
       >
-        <div class="row q-pa-sm">
-          <filter-category class="q-mr-sm" />
-          <price-filter class="q-mr-sm" />
+        <div class="row q-mt-md">
+          <filter-category
+            :class="{
+              'q-mt-sm': $q.screen.width <= 800,
+              'q-mr-sm': $q.screen.width > 800,
+            }"
+          />
+          <price-filter
+            :class="{
+              'q-mt-sm': $q.screen.width <= 800,
+              'q-mr-sm': $q.screen.width > 800,
+            }"
+          />
         </div>
       </q-expansion-item>
     </div>
@@ -65,10 +81,10 @@ import FilterCategory from "./components/FilterCategory";
 import SearchFilter from "./components/SearchFilter";
 import PriceFilter from "./components/PriceFilter";
 import Badges from "./components/badges";
-import { coursesTabs } from "./setup";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
+import { coursesTabs } from "./setup";
 import { ref, onMounted } from "vue";
 
 const { useActions } = createNamespacedHelpers("courses");
@@ -83,6 +99,7 @@ export default {
     CoursesInProgress,
     CoursesNotEnrolled,
   },
+
 
   setup() {
     const route = useRoute(),
@@ -103,8 +120,8 @@ export default {
 
     return {
       tab,
-      coursesTabs,
       expandFilters,
+      coursesTabs,
       onTabChange,
     };
   },
@@ -112,7 +129,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.mobile {
+@media screen and (max-width: 800px) {
   .content-courses {
     margin: 0 -15px;
   }

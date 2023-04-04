@@ -7,7 +7,6 @@
     :options="options"
     option-label="category"
     class="input-category"
-    style="min-width: 200px"
     @update:model-value="setFilterValue"
     :label="$t('course.category')"
   />
@@ -23,13 +22,14 @@ export default {
   name: "FilterCategory",
 
   setup() {
+    const model = ref(null);
+
     const { options, filter, badges_cleaned } = useGetters({
         options: "getCategories",
         filter: "getFilter",
         badges_cleaned: "getBadgeChanges",
       }),
-      { setFilterCategoriesAction } = useActions(["setFilterCategoriesAction"]),
-      model = ref(null);
+      { setFilterCategoriesAction } = useActions(["setFilterCategoriesAction"]);
 
     const setFilterValue = (categories) => {
       setFilterCategoriesAction(
@@ -58,10 +58,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.mobile {
+.input-category {
+  width: 250px;
+}
+
+@media screen and (max-width: 920px) {
   .input-category {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
   }
 }
 </style>

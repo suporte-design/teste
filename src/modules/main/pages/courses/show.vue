@@ -1,26 +1,15 @@
 <template>
-  <div class="q-pa-md q-gutter-sm">
-    <q-breadcrumbs>
-      <q-breadcrumbs-el icon="home" to="/" />
-      <q-breadcrumbs-el
-        label="Cursos"
-        icon="collections_bookmark"
-        :to="{ name: 'courses' }"
-      />
-    </q-breadcrumbs>
-  </div>
   <div class="course-desc-content" v-if="course">
     <div
       class="row wrap-reverse default-card-border default-rounded bg-white q-pa-lg"
     >
-      <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+      <div class="col-12 col-md-8">
         <h5 class="text-weight-bold text-blue-grey-9 q-mb-md">
           {{ course.name }}
         </h5>
-        <q-rating size="sm" color="orange-11" readonly model-value="5" />
         <p
-          class="text-blue-grey-9 q-mb-md q-mt-lg"
-          v-html="course.subtitle"
+          class="text-blue-grey-9 q-mb-md q-mt-lg text-justify"
+          v-html="course.description"
         ></p>
         <div class="row q-mb-md">
           <q-btn
@@ -33,21 +22,19 @@
           />
         </div>
       </div>
-      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 self-center">
-        <q-img
-          class="default-rounded"
-          :src="imageThumb"
-          @error="imageFetchFailed = true"
-          :ratio="16 / 9"
-        />
+      <div
+        class="col-12 col-md-4 self-center"
+        :class="$q.screen.width >= 800 ? 'q-pl-lg' : ''"
+      >
+        <q-img class="default-rounded" :src="ImgNotFound" :ratio="16 / 9" />
       </div>
     </div>
     <div class="row q-mt-lg wrap-reverse">
       <div
         :class="{
-          'q-mt-lg': wrappedLayout,
-          'col-12': wrappedLayout,
-          'col-8': !wrappedLayout,
+          'q-mt-lg': $q.screen.width < 800,
+          'col-12': $q.screen.width < 800,
+          'col-8': $q.screen.width >= 800,
         }"
       >
         <div
@@ -78,7 +65,7 @@
             Descritivo do curso
           </p>
           <content-control>
-            <div v-html="course.summary"></div>
+            <div v-html="course.summary" />
           </content-control>
         </div>
         <div
@@ -179,12 +166,17 @@
           </div>
         </div>
       </div>
-      <div :class="{ 'col-12': wrappedLayout, 'col-4': !wrappedLayout }">
+      <div
+        :class="{
+          'col-12': $q.screen.width < 800,
+          'col-4': $q.screen.width >= 800,
+        }"
+      >
         <div
           class="default-card-border full-height default-rounded bg-white q-pa-lg"
           :class="{
-            'q-ml-lg': !wrappedLayout,
-            'column reverse': wrappedLayout,
+            'q-ml-lg': $q.screen.width >= 800,
+            'column reverse': $q.screen.width < 800,
           }"
         >
           <q-btn
@@ -194,8 +186,8 @@
             @click="confirm = true"
             :label="$t('missions.enroll')"
             :class="{
-              'q-mb-lg': !wrappedLayout,
-              'q-mt-lg column reverse': wrappedLayout,
+              'q-mb-lg': $q.screen.width >= 800,
+              'q-mt-lg column reverse': $q.screen.width < 800,
             }"
           />
           <div class="column">
@@ -292,7 +284,7 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat   :label="$t('global.cancel')" color="dark" v-close-popup />
+          <q-btn flat :label="$t('global.cancel')" color="dark" v-close-popup />
           <q-btn
             flat
             label="Confirmar"
@@ -304,6 +296,7 @@
       </q-card>
     </q-dialog>
   </div>
+  {{ imageThumb }}
 </template>
 
 <script>
@@ -313,9 +306,8 @@ import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { isJson } from "@/shared/helpers/stringManipulations";
 import { useRoute, useRouter } from "vue-router";
+import { computed, onMounted, ref } from "vue";
 import { filter, isArray } from "lodash";
-import { computed, ref } from "vue";
-import { Platform } from "quasar";
 
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers("assents");
@@ -326,10 +318,7 @@ export default {
   components: { CourseItem, ContentControl },
 
   setup() {
-    const wrappedLayout = ref(
-        Platform.is.mobile || document.body.getBoundingClientRect().width < 800
-      ),
-      route = useRoute(),
+    const route = useRoute(),
       router = useRouter();
 
     const { fetchCourseBySlug, actionToEnrollCourse } = useActions([
@@ -348,33 +337,25 @@ export default {
         return ImgNotFound;
       } else if (isJson(course.value.images_videos)) {
         return JSON.parse(course.value.images_videos).capa_medium;
-      } else {
-        return course.value.images_videos;
-      }
+      } else return course.value.images_videos;
     });
 
     const what_will_learn = computed(() => {
-      if (course.value === null) {
-        return [];
-      } else if (isJson(course.value.what_will_learn)) {
+      if (course.value === null) return [];
+      else if (isJson(course.value.what_will_learn)) {
         return JSON.parse(course.value.what_will_learn);
       } else if (isArray(course.value.what_will_learn)) {
         return course.value.what_will_learn;
-      } else {
-        return course.value.what_will_learn;
-      }
+      } else return course.value.what_will_learn;
     });
 
     const requisites = computed(() => {
-      if (course.value === null) {
-        return [];
-      } else if (isJson(course.value.skills_required)) {
+      if (course.value === null) return [];
+      else if (isJson(course.value.skills_required)) {
         return JSON.parse(course.value.skills_required);
       } else if (isArray(course.value.skills_required)) {
         return course.value.skills_required;
-      } else {
-        return course.value.skills_required;
-      }
+      } else return course.value.skills_required;
     });
 
     const contentCourse = computed(() => {
@@ -409,15 +390,9 @@ export default {
       fetchCourseBySlug({
         slug: route.params.slug,
       })
-        .then((c) => {
-          course.value = c;
-        })
-        .finally(() => {
-          in_request.value = false;
-        });
+        .then((c) => (course.value = c))
+        .finally(() => (in_request.value = false));
     };
-
-    fetchCourse();
 
     const enrollCourse = () => {
       actionToEnrollCourse({ id: course.value.id })
@@ -427,23 +402,22 @@ export default {
         })
         .catch(({ errors }) => {
           notifyError();
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
+          if (errors) Object.values(errors).forEach(notifyError);
         });
     };
+
+    onMounted(() => fetchCourse());
 
     return {
       expand_description: ref(false),
       course,
-      wrappedLayout,
       confirm,
       what_will_learn,
       requisites,
       contentCourse,
-      enrollCourse,
       ImgNotFound,
       imageThumb,
+      enrollCourse,
     };
   },
 };

@@ -5,6 +5,11 @@ export default {
     finished: "Finalizados",
   },
 
+  card: {
+    win: "Ganhe {value} créditos",
+    code: "Cod: <b>{value}</b>",
+  },
+
   finish_buttom: "Marcar como concluído",
   view_certificate: "Ver certificado",
 

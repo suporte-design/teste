@@ -19,3 +19,38 @@ export const coursesTabs = () => [
     component: "CoursesFinished",
   },
 ];
+
+export const getActionsConf = (tab, course, pointToEnroll) => [
+  {
+    label:
+      pointToEnroll.value > 0
+        ? pointToEnroll.value + t("course.credit")
+        : t("course.free"),
+    redirect: {
+      name: "courses.desc",
+      params: { slug: course.slug },
+    },
+    condition: tab == "notEnrolled",
+    showProgress: false,
+  },
+  {
+    label: t("course.continue"),
+    redirect: {
+      name: "course",
+      params: { id: course.enroll_id },
+    },
+    condition: tab == "progress",
+    showProgress: true,
+    progress: course.progress,
+  },
+  {
+    label: t("course.get_certificate"),
+    redirect: {
+      name: "course.certificate",
+      params: { slug: course.enroll_slug },
+    },
+    condition: tab == "finish",
+    showProgress: true,
+    progress: 1,
+  },
+];

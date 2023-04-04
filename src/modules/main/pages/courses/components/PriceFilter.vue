@@ -1,23 +1,25 @@
 <template>
-  <div class="row items-center">
-    <q-input
-      dense
-      outlined
-      ref="inputRef"
-      debounce="1000"
-      v-model="value"
-      prefix="Valor até: "
-      class="input-price"
-      :error="!!errorMessage"
-      style="min-width: 200px"
-      :error-message="errorMessage"
-      @keyup="() => (shape = false)"
-      @update:model-value="setFilterValue"
-    />
+  <q-input
+    dense
+    outlined
+    ref="inputRef"
+    debounce="1000"
+    v-model="value"
+    prefix="Valor até: "
+    class="input-price"
+    :error="!!errorMessage"
+    :error-message="errorMessage"
+    @keyup="() => (shape = false)"
+    @update:model-value="setFilterValue"
+  />
+  <div class="">
     <q-checkbox
       right-label
       v-model="shape"
-      class="q-mb-lg q-ml-lg"
+      class="q-mb-md"
+      :class="{
+        'q-ml-lg': $q.screen.width >= 920,
+      }"
       @update:model-value="onShapeChange"
       :label="$t('course.only_free_courses')"
     />
@@ -85,7 +87,7 @@ export default {
 </script>
 
 <style lang="scss">
-.mobile {
+@media screen and (max-width: 920px) {
   .input-price {
     width: 100%;
   }

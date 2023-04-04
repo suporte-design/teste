@@ -52,15 +52,15 @@
         >
         <div class="text-justify">
           <div v-if="hasDescription(tab)">
-            <q-item-label
-              lines="3"
-              class="card-data"
-              v-html="
-                tab == 'notEnrolled'
-                  ? mission.short_description
-                  : mission.mission.short_description
-              "
-            />
+            <q-item-label lines="3" class="card-data">
+              <span
+                v-html="
+                  tab == 'notEnrolled'
+                    ? mission.short_description
+                    : mission.mission.short_description
+                "
+              />
+            </q-item-label>
             <a
               href="#"
               target="_blank"
