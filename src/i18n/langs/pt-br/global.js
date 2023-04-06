@@ -30,6 +30,7 @@ export default {
   end_numero: "Número",
   pf_nascimento: "Data de Nascimento",
   period: "Periodo",
+  show: "Visualizar",
   moneyIcon: "R$",
   order: "Pedido",
   send: "Enviar",

@@ -15,12 +15,11 @@
             dense
             icon="close"
             color="red"
-            @click="clearData()"
             v-close-popup
+            @click="clearData()"
           />
         </q-card-section>
         <q-separator class="q-mr-md q-ml-md" />
-
         <q-form @submit="submit()" greedy>
           <q-card-section class="q-pt-none q-mt-md">
             <div class="bg-yellow-5 default-rounded q-pa-sm">
@@ -40,19 +39,16 @@
                   v-model="option"
                   option-label="label"
                   option-value="value"
-                  :options="formatOptions(docTypes)"
+                  :options="docsList"
                 />
               </div>
-
               <div class="q-mt-md">
                 <q-file
                   filled
                   color="teal"
                   v-model="file"
                   :accept="mimes"
-                  :max-file-size="2000000"
                   :disable="!option.value"
-                  @rejected="rejected()"
                   :label="$t('account.my_docs.select_file')"
                 >
                   <template v-slot:prepend>
@@ -60,7 +56,6 @@
                   </template>
                 </q-file>
               </div>
-
               <div
                 class="q-mt-md q-pa-md default-rounded bg-grey-3"
                 v-if="
@@ -122,6 +117,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    docsList: {
+      type: Array,
+      default: () => [],
+    },
   },
 
   emits: ["uploaded"],
@@ -143,18 +142,6 @@ export default {
         fetchUploadDoc: "account/fetchUploadDoc",
         fetchUserAction: "auth/fetchUserAction",
       });
-
-    const formatOptions = (options) =>
-      options
-        .map((option) => ({
-          value: option.id,
-          label: option.description,
-          slug: option.slug,
-        }))
-        .filter(
-          (option) =>
-            !props.documents.some((doc) => doc.slug_doc === option.slug)
-        );
 
     const validExtensions = (validationStr) => {
       if (validationStr) {
@@ -234,7 +221,6 @@ export default {
       submit,
       clearData,
       formatMessage,
-      formatOptions,
       validExtensions,
       rejected: () => notifyError(formatMessage(message.value.validation[1])),
     };

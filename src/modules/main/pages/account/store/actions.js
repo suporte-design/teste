@@ -1,6 +1,7 @@
 import services from "@/shared/http";
 import * as auth_types from "@/modules/auth/store/mutation-types.js";
 import * as types from "./mutation-types";
+import { notifyError } from "@/shared/helpers/notify";
 
 const SET_USER = "auth/" + auth_types.SET_USER;
 
@@ -280,6 +281,9 @@ export const fetchUploadDoc = ({ dispatch }, payload) => {
         dispatch("fetchUserDocs");
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch(({ errors }) => {
+        notifyError(errors.file[0]);
+        reject(errors);
+      });
   });
 };

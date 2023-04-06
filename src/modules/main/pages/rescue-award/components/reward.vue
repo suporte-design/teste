@@ -48,6 +48,8 @@
           option: option,
           amount: amount,
           min_value: min_value,
+          doc_pend: doc_pend.unfilled == 1,
+          can_rescue: canRescueValue() == false,
         }"
       />
       <reward-items2
