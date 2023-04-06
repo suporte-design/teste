@@ -74,6 +74,8 @@ import { useRouter, useRoute } from "vue-router";
 import { Field, Form } from "vee-validate";
 import { ref, onMounted } from "vue";
 import * as yup from "yup";
+import { baseURL } from "@/shared/http/api";
+import axios from "axios";
 
 export default {
   name: "Login",
@@ -88,7 +90,8 @@ export default {
     const router = useRouter(),
       route = useRoute(),
       in_request = ref(false),
-      hasLoginRoute = ref("");
+      hasLoginRoute = ref(""),
+      hasOtherSignUp = ref("application");
 
     const schema = (() => {
       const { emailLogin, password } = rules;
@@ -127,6 +130,11 @@ export default {
     };
 
     const redirectToSignUp = () => {
+      if (hasOtherSignUp.value !== "application") {
+        window.open(hasOtherSignUp.value, "_blank");
+        return;
+      }
+
       const utmParams = getUtmParams(),
         routeConf = {
           name: "sign.up",
@@ -135,6 +143,15 @@ export default {
       if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };
       router.push(routeConf);
     };
+
+    const fetchParam = (param) =>
+      axios.get(`${baseURL}/api/v1/parameters/p/${route.params.slug}/${param}`);
+
+    onMounted(() => {
+      fetchParam("refirect_signup").then(
+        (res) => (hasOtherSignUp.value = res.data.value)
+      );
+    });
 
     onMounted(() => {
       const loginRoute = getLoginRoute();
