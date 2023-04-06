@@ -3,11 +3,10 @@
     <q-btn
       class="q-ma-sm default-rounded text-weight-regular"
       @click="bar = true"
-      :disable="disabled"
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('global.show')"
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">
@@ -29,7 +28,27 @@
           </q-btn>
         </q-bar>
         <q-card-section>
-          <reward-card-information :data="data.point.toFixed(2)" />
+          <reward-card-information
+            :data="data.point.toFixed(2)"
+            v-if="!disabled"
+          />
+          <div
+            class="bg-red-4 q-ma-xs default-rounded q-pa-xs text-white"
+            v-if="disabled"
+          >
+            <ul>
+              <li v-if="data.can_rescue">
+                {{
+                  $t("my_points.award.min_rescue_internal", {
+                    value: toMoneyLabel(data.min_value),
+                  })
+                }}
+              </li>
+              <li v-if="data.doc_pend">
+                {{ $t("my_points.award.doc_pend_rescue_internal") }}
+              </li>
+            </ul>
+          </div>
 
           <div class="row q-mt-md">
             <div class="col-12 col-md-8">
@@ -100,14 +119,14 @@
             </div>
           </div>
           <hr />
-          <div class="">
+          <div>
             <q-scroll-area
               :thumb-style="{ width: '5px' }"
               :content-style="{ width: '5px' }"
               :content-active-style="{ color: 'black' }"
               style="height: 72vh"
             >
-              <div class="row" v-if="giftCards != null">
+              <div class="row q-pb-lg" v-if="giftCards.data.length">
                 <reward-item
                   v-for="item in giftCards.data"
                   :item="item"
@@ -116,6 +135,11 @@
                   :data="data"
                 />
               </div>
+              <div
+                v-else
+                class="bg-grey-2 text-center q-pa-xl"
+                v-html="$t('my_points.no_gift')"
+              />
             </q-scroll-area>
           </div>
         </q-card-section>
@@ -201,7 +225,7 @@ export default {
       });
 
     onBeforeMount(async () => {
-      await fetchGiftCards({ preco_ate: valueWithTax.value });
+      await fetchGiftCards(/*{ preco_ate: valueWithTax.value }*/);
       giftCards.value = getGiftCards.value;
       await fetchGiftCardSuppliers();
       giftCardSuppliers.value = getGiftCardSuppliers.value;

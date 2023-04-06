@@ -13,7 +13,10 @@
           v-if="step == 1"
         >
           <q-icon name="person" size="20px" class="q-pa-sm q-pr-sm" />
-          <span v-html="$t('account.pending_docs_message')" />
+          <span
+            v-html="$t('account.pending_docs_message')"
+            style="font-size: 11pt;"
+          />
         </div>
         <q-stepper
           flat
