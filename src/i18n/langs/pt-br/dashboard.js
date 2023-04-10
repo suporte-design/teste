@@ -10,7 +10,7 @@ export default {
   title: "Dashboard",
   visitors: "Visitantes",
   voucher_title: "Voucher",
-  invite_title: "Você tem {value} convites",
+  invite_title: "Você tem { value } convites",
   invite_help: "Últimos 5 lançamentos realizados",
   last_points_released: "Últimos lançamentos",
   order_quantity: "Pedidos",

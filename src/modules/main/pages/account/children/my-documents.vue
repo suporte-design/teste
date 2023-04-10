@@ -5,9 +5,21 @@
     transition="slide-down"
   >
     <div
-      class="q-pa-lg bg-grey-3 q-mb-md text-weight-medium text-justify"
+      class="q-pa-lg bg-grey-3 text-weight-medium text-justify"
       v-html="$t('account.my_docs.disclaimer')"
     />
+
+    <div
+      class="q-pa-xs text-white bg-red-3 q-mb-md text-weight-medium text-justify"
+    >
+      <ul>
+        <li
+          v-for="(doc, i) in formatOptions(docTypes)"
+          :key="i"
+          v-html="doc.label"
+        />
+      </ul>
+    </div>
 
     <div class="row q-mb-xs">
       <q-space />
@@ -28,7 +40,7 @@
           <q-card
             flat
             class="q-pr-md q-pl-md"
-            :class="isOdd(i + 1) ? 'bg-grey-2' : ''"
+            :class="{ 'bg-grey-2': isOdd(i + 1) }"
           >
             <div class="row no-wrap full-width items-center  q-pa-sm">
               <div>
@@ -65,14 +77,15 @@
   <upload-document-component
     v-model="showModal"
     :documents="getUserDocuments"
+    :docsList="formatOptions(docTypes)"
     :numOfPartnerDocs="getUserDocuments.length"
     @uploaded="closeModal()"
   />
 </template>
 
 <script>
-import UploadDocumentComponent from "./UploadDocumentComponent.vue";
 import { formatFullDate } from "@/shared/helpers/numbersManipulation";
+import UploadDocumentComponent from "./UploadDocumentComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import { onMounted, ref } from "vue";
@@ -92,11 +105,25 @@ export default {
         fetchUserDocs: "account/fetchUserDocs",
         fetchDocsTypes: "account/fetchDocsTypes",
       }),
-      { getUserDocuments } = useGetters({
+      { getUserDocuments, docTypes } = useGetters({
         getUserDocuments: "account/getUserDocuments",
+        docTypes: "account/getDocTypes",
       });
 
-    const isOdd = (num) => num % 2;
+    const isOdd = (num) => num % 2,
+      formatOptions = (options) =>
+        options
+          .map((option) => ({
+            value: option.id,
+            label: option.description,
+            slug: option.slug,
+          }))
+          .filter(
+            (option) =>
+              !getUserDocuments.value.some(
+                (doc) => doc.slug_doc === option.slug
+              )
+          );
 
     onMounted(() => {
       fetchUserDocs();
@@ -104,11 +131,13 @@ export default {
     });
 
     return {
+      docTypes,
       showModal,
       fetchUserDocs,
-      getUserDocuments,
       formatFullDate,
+      getUserDocuments,
       isOdd,
+      formatOptions,
       closeModal: () => (showModal.value = false),
     };
   },
