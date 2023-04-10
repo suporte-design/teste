@@ -1,22 +1,24 @@
 <template>
-  <page-title class="q-mb-lg" :title="$t('account.documents')"></page-title>
+  <page-title class="q-mb-lg" :title="$t('account.documents')" />
   <q-intersection
     class="full-height default-shadow default-rounded bg-white full-height-intersection"
     transition="slide-down"
   >
     <div
-      class="q-pa-lg bg-grey-3 text-weight-medium text-justify"
+      v-if="formatOptions(docTypes).length"
       v-html="$t('account.my_docs.disclaimer')"
+      class="q-pa-lg bg-grey-3 text-weight-medium text-justify"
     />
 
     <div
+      v-if="formatOptions(docTypes).length"
       class="q-pa-xs text-white bg-red-3 q-mb-md text-weight-medium text-justify"
     >
       <ul>
         <li
-          v-for="(doc, i) in formatOptions(docTypes)"
           :key="i"
           v-html="doc.label"
+          v-for="(doc, i) in formatOptions(docTypes)"
         />
       </ul>
     </div>
@@ -26,9 +28,10 @@
       <q-btn
         round
         icon="add"
-        class="q-mr-md"
         color="black"
+        class="q-mr-md"
         @click="() => (showModal = true)"
+        :class="{ 'q-mt-md': !formatOptions(docTypes).length > 0 }"
       />
     </div>
 
