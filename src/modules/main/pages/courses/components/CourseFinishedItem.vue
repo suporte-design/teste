@@ -6,13 +6,13 @@
       class="text-center text-weight-bold"
       :to="{ name: 'course', params: { id: course.enroll_id } }"
       >{{ course.name }}</q-item
-    >
+    ><router-link :to="{ name: 'course', params: { id: course.enroll_id } }">
     <q-img
       :src="imageThumb"
       position="cover"
       :style="{ maxHeight: '150px', height: '100%' }"
       @error="imageFetchFailed = true"
-    />
+    /></router-link>
     <q-linear-progress size="xl" :value="100" color="green" rounded />
     <div class="code">
       {{ $t("course.cod", { value: course.slug }) }}
