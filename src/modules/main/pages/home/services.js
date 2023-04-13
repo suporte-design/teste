@@ -99,4 +99,9 @@ export default {
     data: data,
     baseURL: baseUrlOMS,
   }),
+
+  getDocsPendingDash: () => ({
+    method: "GET",
+    url: "/api/v1/partner/data-check",
+  }),
 };
