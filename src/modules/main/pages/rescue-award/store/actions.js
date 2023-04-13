@@ -136,11 +136,13 @@ export const setTradeInRequest = ({ commit }, in_request) => {
  * @returns {*}
  */
 export const fetchReward = ({ dispatch }) => {
+
   return new Promise((resolve, reject) => {
     dispatch("setInRequest", true);
     services.rescue_award
       .getRewardInfo()
       .then(async (resources) => {
+
         dispatch("setRewardInfo", resources);
         await dispatch("fetchRewardsOpened");
         await dispatch("fetchLastRewardsOpened");

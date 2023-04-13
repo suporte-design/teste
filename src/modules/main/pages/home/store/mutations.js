@@ -154,7 +154,12 @@ export default {
     state.visitors_data = data;
   },
 
-  [types.SET_BANNER](state,data){
-    state.banner = data
-  }
+  [types.SET_BANNER](state, data) {
+    state.banner = data;
+  },
+
+  [types.SET_DOC_PENDING_DASH](state, data) {
+    console.log(data);
+    state.doc_pending_dash = data;
+  },
 };

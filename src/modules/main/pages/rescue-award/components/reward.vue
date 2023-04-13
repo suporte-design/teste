@@ -19,14 +19,14 @@
       {{ $t("my_points.award.doc_pend_rescue_value") }}
       <q-icon
         name="warning"
-        style="font-size: 20pt; cursor: pointer"
         tooltip="Clique"
+        style="font-size: 20pt; cursor: pointer"
         @click="showDocPendModal()"
       >
         <q-tooltip anchor="bottom middle" self="top middle">
           {{ $t("my_points.award.doc_pend_rescue_alert") }}
-        </q-tooltip></q-icon
-      >
+        </q-tooltip>
+      </q-icon>
     </p>
     <p
       v-if="canRescueValue() === false"
@@ -80,7 +80,11 @@
       />
     </div>
   </div>
-  <docs-pend-component v-model="docPend" :docs_pend="doc_pend.pend" />
+  <docs-pend-component
+    v-model="docPend"
+    :docs_pend="doc_pend.pend"
+    :label="'my_points.award.doc_pend_rescue_message'"
+  />
 </template>
 
 <script>

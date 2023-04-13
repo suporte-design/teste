@@ -2,14 +2,13 @@ import services from "@/shared/http";
 import * as types from "./mutation-types";
 import moment from "moment";
 
-
 /**
  * set assets action
  *
  * @param commit
  * @param payload
  */
- export const setBanner = ({ commit }, payload) => {
+export const setBanner = ({ commit }, payload) => {
   commit(types.SET_BANNER, payload);
 };
 
@@ -144,6 +143,15 @@ export const setVisitorsData = ({ commit }, payload) => {
 };
 
 /**
+ * @param commit
+ * @param payload
+ */
+export const setDocsPending = ({ commit }, payload) => {
+  console.log("setDocsPending", payload);
+  commit(types.SET_DOC_PENDING_DASH, payload);
+};
+
+/**
  * fetch show up
  *
  * @param dispatch
@@ -257,7 +265,9 @@ export const fetchGraphVisitor = ({ dispatch }) => {
     services.home
       .visitorsGraph({
         range: {
-          begin: moment().subtract(14, "days").format("YYYY-MM-DD"),
+          begin: moment()
+            .subtract(14, "days")
+            .format("YYYY-MM-DD"),
           end: moment().format("YYYY-MM-DD"),
         },
       })
@@ -477,8 +487,20 @@ export const fetchBanner = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.me_store
       .getAssetsByPartnerStore(payload)
-      .then(({data}) => {
+      .then(({ data }) => {
         dispatch("setBanner", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchDocsPendingDash = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getDocsPendingDash()
+      .then((data) => {
+        dispatch("setDocsPending", data);
         resolve();
       })
       .catch((error) => reject(error));
