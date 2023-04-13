@@ -2,32 +2,25 @@
   <div class="q-pa-md q-gutter-sm">
     <q-dialog v-model="seamless" seamless position="bottom">
       <q-card style="width: 700px; max-width: 80vw;">
-        <q-bar class="bg-blue-11 text-white">
+        <q-bar class="bg-black text-white">
           <q-space />
           <q-btn dense flat icon="close" v-close-popup>
-            <q-tooltip class="bg-white text-primary">{{
+            <q-tooltip class="bg-black text-white">{{
               $t("global.close")
             }}</q-tooltip>
           </q-btn>
         </q-bar>
-        <q-card-section
-          class="show-up-content"
-          v-if="show_up"
-          v-html="show_up.content"
-        />
+        <q-card-section class="show-up-content" v-if="show_up">
+          <span v-html="show_up.content" />
+        </q-card-section>
         <q-card-actions align="right">
+          <q-btn flat :label="$t('global.close')" color="black" v-close-popup />
           <q-btn
             flat
-            :label="$t('global.close')"
-            color="blue-11"
+            color="red-7"
             v-close-popup
-          />
-          <q-btn
             @click="watched"
-            flat
             :label="$t('global.no_show_me_again')"
-            color="pink-7"
-            v-close-popup
           />
         </q-card-actions>
       </q-card>
@@ -43,6 +36,8 @@ import { ref } from "vue";
 const { useActions, useGetters } = createNamespacedHelpers("home");
 
 export default {
+  name: "showUp",
+
   setup() {
     const { fetchShowUp, showUpWatched } = useActions([
       "fetchShowUp",
@@ -55,22 +50,14 @@ export default {
       });
 
     fetchShowUp().then(() => {
-      if (show_up.value && is_watched.value === false) {
-        seamless.value = true;
-      } else {
-        seamless.value = false;
-      }
+      if (show_up.value && is_watched.value === false) seamless.value = true;
+      else seamless.value = false;
     });
 
-    const watched = () => {
+    const watched = () =>
       showUpWatched()
-        .then(() => {
-          notifyInfo("notify.success");
-        })
-        .catch(() => {
-          notifyError("notify.unprocessed_error_on_created");
-        });
-    };
+        .then(() => notifyInfo("notify.success"))
+        .catch(() => notifyError("notify.unprocessed_error_on_created"));
 
     return {
       seamless,

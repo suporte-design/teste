@@ -345,5 +345,49 @@ export const getPartnerId = (state, getters, rootState, rootGetter) =>
 
 export const getRewardPoints = ({ reward_points_balance }) =>
   reward_points_balance || 0;
-  
+
 export const getBanner = (state) => state.banner || {};
+
+export const getDocsPendingDash = (state) => {
+  if (Object.keys(state.doc_pending_dash).length) {
+    const totalDone =
+      state.doc_pending_dash.total - state.doc_pending_dash.totalPending;
+
+    const percent =
+      state.doc_pending_dash.totalPending > 0
+        ? (totalDone * 100) / state.doc_pending_dash.total
+        : 100;
+
+    const documents = transformObjectToArray(
+      state.doc_pending_dash.categoryPending
+    );
+
+    const data = {
+      percent: percent.toFixed(0),
+      docs: documents.map((doc) => ({ description: doc })),
+    };
+
+    return data;
+  }
+
+  return {
+    percent: 0,
+    docs: [],
+  };
+};
+
+/**
+ * receive objects like { key1: "v1, v2", key2: "v3, v4" } and return an array like [v1, v2, v3, v4]
+ */
+function transformObjectToArray(obj) {
+  const keys = Object.keys(obj),
+    valuesToExtract = keys.map((key) => obj[key]);
+
+  const newArray = valuesToExtract
+    .join(", ")
+    .split(", ")
+    .filter((value) => value.trim())
+    .map((value) => value.trim());
+
+  return newArray;
+}
