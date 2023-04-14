@@ -54,9 +54,6 @@ import MenuItem from "./menu-item.vue";
 import { useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 import { sortBy } from "lodash";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-
-const partnerNamespace = createNamespacedHelpers("partner");
 
 export default {
   name: "menu-list",
@@ -70,10 +67,6 @@ export default {
   components: { ContactComponent, MenuItem },
 
   setup() {
-    const { partner } = partnerNamespace.useGetters({
-      partner: "getPartner",
-    });
-
     const routes = sortBy(
         useRouter()
           .getRoutes()
@@ -90,31 +83,41 @@ export default {
         "my-points.how-get",
       ]),
       showModal = ref(false),
-      showItem = ref(false),
-      {
+      showItem = ref(false);
+
+    const {
         signOutAction,
         fetchCustomerServiceAction,
         fetchAllCourses,
-        fetchParametersByKeys,
+        fetchMissionMenu,
       } = useActions({
         signOutAction: "auth/signOutAction",
         fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
         fetchAllCourses: "courses/fetchAllCourses",
-        fetchParametersByKeys: "views/fetchParametersByKeys",
+        fetchMissionMenu: "views/fetchMissionMenu",
       }),
-      { getCustomerService, getCoursesTotal, getMenuParam } = useGetters({
+      {
+        getCustomerService,
+        getCoursesTotal,
+        getMenuParam,
+        partner,
+      } = useGetters({
         getCustomerService: "partner/getCustomerService",
         getCoursesTotal: "courses/getCoursesTotal",
         getMenuParam: "views/getMenuParam",
-      }),
-      signOut = () => signOutAction().finally(() => location.reload()),
+        partner: "partner/getPartner",
+      });
+
+    const signOut = () => signOutAction().finally(() => location.reload()),
       getDefaultRoutes = (route) => customRoutes.value.includes(route.name);
 
     onMounted(() => {
       fetchAllCourses();
-      fetchParametersByKeys({
+
+      fetchMissionMenu({
         keys: ["mission_menu"],
       });
+
       fetchCustomerServiceAction().then(() => {
         if (Object.keys(getCustomerService.value).length)
           showItem.value = !showItem.value;
