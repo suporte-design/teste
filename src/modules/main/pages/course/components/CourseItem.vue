@@ -1,41 +1,44 @@
 <template>
   <div class="course-certificate">
-    <q-img
-      class="default-card-border default-shadow"
-      :src="imageThumb"
-      position="cover"
-      :style="{ maxHeight: '200px', height: '100%' }"
-      @error="imageFetchFailed = true"
+    <div class="q-mt-xs q-mb-md">
+      <h6 class="q-ma-none full-width text-weight-light" v-html="'Curso:'" />
+      <p
+        v-html="course.courseName"
+        class="text-weight-bold text-left full-width self-center text-justify q-mt-none q-mb-none q-ml-sm"
+      />
+    </div>
+
+    <div class="q-mb-md">
+      <h6
+        class="q-ma-none q-mb-sm text-weight-light"
+        v-html="'Destinatário do certificado:'"
+      />
+      <div class="row no-wrap">
+        <q-avatar>
+          <img :src="course.photo_url" />
+        </q-avatar>
+
+        <div class="q-ml-sm">
+          <p
+            class="text-weight-bold self-center q-mt-none q-mb-none"
+            :style="{ fontSize: '1.3em' }"
+            v-html="course.nome"
+          />
+          <div
+            class="text-weight-bold text-grey-8"
+            v-html="$t('course.finished_at', { value: course.finished_at })"
+          />
+        </div>
+      </div>
+    </div>
+
+    <q-btn
+      color="dark"
+      icon="download"
+      class="full-width"
+      :label="$t('course.download_certificate')"
+      @click="download"
     />
-    <p
-      class="text-weight-medium text-left full-width self-center q-mt-none q-mb-none q-ml-sm"
-      :style="{ fontSize: '1.2em' }"
-    >
-      {{ course.courseName }}
-    </p>
-    <div class="q-gutter-y-md q-mt-sm column">
-      <q-rating
-        model-value="5"
-        readonly
-        size="1em"
-        color="#edac2a"
-        icon="star_border"
-        icon-selected="star"
-      />
-    </div>
-    <div class="code text-weight-bold text-grey-8">
-      Finalizado em: {{ course.finished_at }}
-    </div>
-    <div>
-      <q-btn
-        class="q-mt-lg"
-        icon="download"
-        outline
-        color="dark"
-        label="Baixar"
-        @click="download"
-      />
-    </div>
   </div>
 </template>
 

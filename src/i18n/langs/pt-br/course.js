@@ -28,6 +28,10 @@ export default {
 
   no_answers_to_question: "Sem respostas cadastradas para a pergunta.",
 
+  download_certificate: "Baixar Certificado",
+
+  finished_at: "Concluído em: { value }",
+
   quiz: {
     congratulations: "Parabéns!! Você passou.",
     message_1:
@@ -55,6 +59,7 @@ export default {
   free: "Assista agora",
   no_subtitle: "Sem subtítulo",
   category: "Categoria",
+  certificate: "Certificado",
 
   only_free_courses: "Apenas cursos gratuitos",
 
