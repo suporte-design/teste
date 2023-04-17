@@ -160,6 +160,7 @@ export default {
   register_success: "Inscrição realizada com sucesso!",
 
   nome: "Nome",
+  fone: "Telefone",
   email_principal: "E-mail",
   celular: "Celular",
   end_cep: "CEP",
