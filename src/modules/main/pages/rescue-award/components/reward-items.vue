@@ -225,7 +225,7 @@ export default {
       });
 
     onBeforeMount(async () => {
-      await fetchGiftCards(/*{ preco_ate: valueWithTax.value }*/);
+      await fetchGiftCards({ preco_ate: valueWithTax.value });
       giftCards.value = getGiftCards.value;
       await fetchGiftCardSuppliers();
       giftCardSuppliers.value = getGiftCardSuppliers.value;
