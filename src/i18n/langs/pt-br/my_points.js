@@ -43,7 +43,7 @@ export default {
     disclaimer:
       "Você está prestes a recarregar {value} em seu {option}, confirme o número do seu cartão, para prosseguir com esta ação",
     disclaimer2:
-      "O cartão será enviado para o endereço acima. O envio para endereço errado gerará duas cobranças de frete. Favor confirmar antes de seguir.",
+      "O cartão será enviado para o endereço cadastrado. O envio para endereço errado gerará duas cobranças de frete. Favor confirmar antes de seguir.",
     alert:
       "Para realizar a solicação do CARTÃO MASTERCARD, leia antes a  <strong>'DESCRIÇÃO'</strong>.",
     op0label: "Receber um novo cartão pré-pago",

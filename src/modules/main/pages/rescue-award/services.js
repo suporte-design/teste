@@ -148,14 +148,21 @@ export default {
     baseURL: baseUrlCC,
   }),
 
-    /**
+  /**
    * @api-version 1
-   *
-   * 
    */
-    prePaidCardRescue: () => ({
-      method: "POST",
-      url: "/api/v1/giftty/prods/card",
-      baseURL: baseUrlCC,
-    }),
+  prePaidCardRescue: () => ({
+    method: "POST",
+    url: "/api/v1/giftty/prods/card",
+    baseURL: baseUrlCC,
+  }),
+
+  /**
+   * @api-version 1
+   */
+  canRescuePrePaidCard: () => ({
+    method: "GET",
+    url: "/api/v1/giftty/orders/card-elegible/{id}",
+    baseURL: baseUrlCC,
+  }),
 };
