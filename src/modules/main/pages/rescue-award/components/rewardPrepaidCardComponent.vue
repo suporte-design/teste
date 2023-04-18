@@ -114,11 +114,11 @@
       </div>
       <q-card-section
         v-if="group == 0"
-        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-4"
+        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-3"
         style="border-radius: 10px"
       >
         <div
-          class="bg-white q-pa-md q-mb-md default-rounded q-mt-sm text-weight-bolder text-center"
+          class="bg-white q-pa-md q-mb-md q-mt-sm text-weight-bolder text-center"
         >
           <p
             class="q-mb-none"
@@ -138,7 +138,7 @@
             "
           />
         </div>
-        <prePaidCardInformation />
+        <prePaidCardInformation :elegible_data="getPrePaidCardElegible" />
         <q-form @submit.prevent="confirmModal()">
           <q-toggle
             v-model="wasRead"
@@ -154,7 +154,7 @@
             <q-btn
               color="black"
               type="submit"
-              :disable="!wasRead"
+              :disable="!wasRead || !getPrePaidCardElegible.elegible"
               class="button-style"
               :label="$t('global.send')"
             />
@@ -171,8 +171,7 @@
       </q-card-section>
       <q-card-section
         v-if="group == 1"
-        class="bg-grey-4 justify-center q-ml-md q-mr-md q-mb-sm"
-        style="border-radius: 10px"
+        class="bg-grey-3 justify-center q-ml-md q-mr-md q-mb-sm"
       >
         <div>
           <div
@@ -266,7 +265,7 @@ import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import prePaidCardInformation from "./prePaidCardInformation.vue";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { useI18n } from "vue-i18n";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 export default {
   name: "rewardPrepaidCardComponent",
@@ -289,20 +288,33 @@ export default {
   },
 
   setup(props) {
+    const { t } = useI18n();
     let PrePaidCardInfo = ref(null);
 
-    const { t } = useI18n();
-
-    const { partner, getPrePaidCardInfo } = useGetters({
+    const {
+        partner,
+        user,
+        getPrePaidCardElegible,
+        getPrePaidCardInfo,
+      } = useGetters({
         partner: "account/getPartnerAccount",
+        user: "account/getUserAccount",
+        getPrePaidCardElegible: "rescue_award/getPrePaidCardElegible",
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
       }),
-      { rescueReward, fetchReward, prePaidCardRescue } = useActions({
+      {
+        rescueReward,
+        fetchReward,
+        prePaidCardRescue,
+        fetchCanRescuePaidCard,
+      } = useActions({
         rescueReward: "rescue_award/rescueReward",
         fetchReward: "rescue_award/fetchReward",
         prePaidCardRescue: "rescue_award/prePaidCardRescue",
-      }),
-      isCompacted = ref({
+        fetchCanRescuePaidCard: "rescue_award/fetchCanRescuePaidCard",
+      });
+
+    const isCompacted = ref({
         moreInformation: true,
         moreInformationAdditional: true,
         descriptionDetails: true,
@@ -368,6 +380,8 @@ export default {
     const getTax = (preco_btdi, preco_de, frete) =>
       parseFloat(preco_btdi) - (parseFloat(preco_de) + parseFloat(frete));
 
+    onMounted(() => fetchCanRescuePaidCard({ id: user.value.partner.id }));
+
     return {
       load,
       group,
@@ -381,6 +395,7 @@ export default {
       PrePaidCardInfo,
       confirmationDialog,
       checkPrePaidCardNumber,
+      getPrePaidCardElegible,
       onSubmit,
       getImages,
       openModal,

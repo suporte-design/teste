@@ -1,6 +1,10 @@
 <template>
   <div class="row">
-    <q-card flat class="col-12 q-pa-md q-mb-sm">
+    <div class="col-12 q-pa-md bg-yellow-4 text-justify">
+      <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
+      <span v-html="$t('my_points.reward_pre_paid_card.disclaimer2')" />
+    </div>
+    <q-card flat class="col-12 q-pa-md">
       <div align="right" class="text-blue-7  q-pr-md">
         <router-link class="linkStyle" :to="{ name: 'account.personal-info' }">
           <q-icon name="edit" /> {{ $t("my_points.reward_pre_paid_card.edit") }}
@@ -60,15 +64,12 @@
       </div>
     </q-card>
   </div>
-  <div>
-    <q-card
-      flat
-      bordered
-      class="q-pa-md q-mb-md  bg-yellow-4 text-justify  row no-wrap"
-    >
-      <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
-      <div v-html="$t('my_points.reward_pre_paid_card.disclaimer2')" />
-    </q-card>
+  <div
+  v-if="!elegible_data.elegible"
+    class="q-mt-md q-pa-md q-mb-md bg-red-4 text-white text-justify row no-wrap"
+  >
+    <q-icon name="info" style="font-size: 16pt" class="q-pr-sm" />
+    <div v-html="elegible_data.message" />
   </div>
 </template>
 
@@ -80,7 +81,7 @@ export default defineComponent({
   name: "prePaidCardInformation",
 
   props: {
-    partnerDataPf: {
+    elegible_data: {
       type: Object,
       required: true,
     },
