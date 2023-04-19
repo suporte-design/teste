@@ -136,13 +136,11 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.control-period {
+.desktop-width {
   width: 300px;
 }
-.mobile {
-  .control-period {
-    width: 100%;
-  }
+.mobile-width {
+  width: 100%;
 }
 .control-period .q-field--standard .q-field__control:before {
   border-bottom: none;
