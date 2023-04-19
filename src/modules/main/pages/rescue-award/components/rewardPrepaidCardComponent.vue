@@ -291,14 +291,8 @@ export default {
     const { t } = useI18n();
     let PrePaidCardInfo = ref(null);
 
-    const {
-        partner,
-        user,
-        getPrePaidCardElegible,
-        getPrePaidCardInfo,
-      } = useGetters({
+    const { partner, getPrePaidCardElegible, getPrePaidCardInfo } = useGetters({
         partner: "account/getPartnerAccount",
-        user: "account/getUserAccount",
         getPrePaidCardElegible: "rescue_award/getPrePaidCardElegible",
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
       }),
@@ -380,7 +374,7 @@ export default {
     const getTax = (preco_btdi, preco_de, frete) =>
       parseFloat(preco_btdi) - (parseFloat(preco_de) + parseFloat(frete));
 
-    onMounted(() => fetchCanRescuePaidCard({ id: user.value.partner.id }));
+    onMounted(() => fetchCanRescuePaidCard());
 
     return {
       load,
