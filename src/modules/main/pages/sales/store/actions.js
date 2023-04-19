@@ -1,6 +1,6 @@
 import services from "@/shared/http";
 import * as types from "./mutation-types";
-import moment from "moment";
+import { formatPeriod } from "@/shared/helpers/numbersManipulation";
 
 /**
  * set questions action
@@ -12,17 +12,8 @@ export const setOrderData = ({ commit }, payload) => {
   commit(types.SET_ORDERS, payload);
 };
 
-export const setPeriodValue = ({ commit }, { period }) => {
-  const startDate = moment();
-  const dataFormatType = "YYYY-MM-DD";
-
-  const created_at_end = startDate.format(dataFormatType);
-  const created_at_begin = startDate
-    .subtract(period, "days")
-    .format(dataFormatType);
-
-  commit(types.SET_PERIOD, { created_at_end, created_at_begin });
-};
+export const setPeriodValue = ({ commit }, { period }) =>
+  commit(types.SET_PERIOD, formatPeriod(period));
 
 /**
  * set questions action
