@@ -43,8 +43,14 @@ export const setLoginRoute = (routeName) => {
     Cookies.set("route-to-redirect", routeData.shift(), {
       expires: 7,
     });
+    alert("Douglas");
     setCurrentTab(routeData.pop());
-  } else Cookies.set("route-to-redirect", routeName, { expires: 7 });
+  } else {
+    const routeData = routeName.split("#");
+
+    Cookies.set("route-param-search", routeData.pop(), { expires: 7 });
+    Cookies.set("route-to-redirect", routeName, { expires: 7 });
+  }
 };
 
 /**
