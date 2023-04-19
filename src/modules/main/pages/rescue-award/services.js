@@ -162,7 +162,7 @@ export default {
    */
   canRescuePrePaidCard: () => ({
     method: "GET",
-    url: "/api/v1/giftty/orders/card-elegible/{id}",
-    baseURL: baseUrlCC,
+    url: "/api/v1/rewards/accesso-card-elegible",
+    baseURL: baseUrlReward,
   }),
 };

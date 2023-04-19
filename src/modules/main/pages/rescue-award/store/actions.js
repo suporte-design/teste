@@ -491,10 +491,10 @@ export const prePaidCardRescue = ({ dispatch }, payload) => {
  * @param payload
  * @returns {*}
  */
-export const fetchCanRescuePaidCard = ({ dispatch }, payload) => {
+export const fetchCanRescuePaidCard = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.rescue_award
-      .canRescuePrePaidCard(null, payload)
+      .canRescuePrePaidCard()
       .then((response) => {
         dispatch("setCanRescuePrePaidCard", response);
         console.log(response);
