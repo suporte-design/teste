@@ -69,7 +69,9 @@ export const getAllRewards = ({ all_rewards }) => all_rewards.data || [];
  * @param {*} all_rewards
  * @returns
  */
-export const getRewardsTotalPages = ({ all_rewards }) => all_rewards.meta;
+export const getRewardsTotalPages = ({ all_rewards }) => {
+  return all_rewards || 1;
+};
 
 /**
  * @param {*} reward_info
