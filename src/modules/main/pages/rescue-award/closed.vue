@@ -23,9 +23,10 @@
       :key="reward.id"
       :reward="reward"
     />
+
     <award-pagination
       v-if="all_rewards.length != 0"
-      :total_page="total_page"
+      :total_page="total_page || 1"
       :selected="selected"
     />
   </div>

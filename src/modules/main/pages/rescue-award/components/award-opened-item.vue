@@ -14,6 +14,7 @@
           <q-img width="5em" :src="getImgByType(reward.reward_option_id)" />
         </div>
       </div>
+
       <div
         class="
           reward-item-info
@@ -69,14 +70,14 @@ export default {
     const created_date = moment(get(props.reward, "created_at")).format("LL");
 
     const getImgByType = (option_id) => {
-      switch (option_id) {
-        case 1:
-          return "/icons-cards/voucher.png";
-        case 2:
-          return "/icons-cards/money.png";
-        case 3:
-          return "/icons-cards/giftcard.png";
-      }
+      const icons = {
+        1: "voucher",
+        2: "money",
+        3: "giftcard",
+        5: "course",
+        6: "mastercard",
+      };
+      return `/icons-cards/${icons[option_id]}.png`;
     };
 
     return {
