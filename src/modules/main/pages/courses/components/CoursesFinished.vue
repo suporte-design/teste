@@ -1,44 +1,31 @@
 <template>
-  <div
-    class="row q-pt-lg q-col-gutter-xs courses-wrapper"
-    :class="{
-      'justify-center': $q.platform.is.mobile,
-      'justify-start': !$q.platform.is.mobile,
-    }"
-  >
+  <div v-if="courses.length > 0" class="row q-pt-lg">
     <div
-      class="course-display"
       v-for="course in courses"
       :key="`xs-${course.id}`"
+      class="col-12 col-md-3"
     >
-      <course-finished-item
+      <course-item
         :course="course"
+        :tab="'finish'"
         :key="`courses-item-${course.id}`"
       />
     </div>
-    <no-content v-if="courses.length === 0 && !in_request" />
   </div>
-  <div class="q-pa-lg flex flex-center">
-    <pagination
-      :disabled="in_request"
-      :resource="pagination"
-      :repository="fetchCoursesFinishedAction"
-    />
-  </div>
+  <no-content v-else class="q-mt-lg" />
 </template>
 
 <script>
-import CourseFinishedItem from "@/modules/main/pages/courses/components/CourseFinishedItem";
+import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
 import NoContent from "@/modules/main/pages/courses/components/no-content";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Pagination from "@/modules/main/components/pagination";
 
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {
   name: "CoursesFinished",
 
-  components: { NoContent, CourseFinishedItem, Pagination },
+  components: { NoContent, CourseItem },
 
   setup() {
     const { fetchCoursesFinishedAction } = useActions([

@@ -245,9 +245,7 @@ export default {
         })
         .catch((reason) => {
           notifyError();
-          if (reason.errors) {
-            Object.values(reason.errors).forEach(notifyError);
-          }
+          if (reason.errors) Object.values(reason.errors).forEach(notifyError);
         })
         .finally(() => (inRequest.value = false));
     };
@@ -273,19 +271,13 @@ export default {
               setOpenedCourseSchoolClass(getClassFromSaveAction(data)),
             ]).then(() => {
               nextCourseAction()
-                .then(() => {
-                  notifySuccess();
-                })
-                .catch(() => {
-                  notifyError();
-                });
+                .then(() => notifySuccess())
+                .catch(() => notifyError());
             });
           })
           .catch(({ errors }) => {
             notifyError();
-            if (errors) {
-              Object.values(errors).forEach(notifyError);
-            }
+            if (errors) Object.values(errors).forEach(notifyError);
           })
           .finally(() => (inRequest.value = false));
       };
@@ -330,7 +322,6 @@ export default {
 <style lang="scss">
 .quiz-play {
   width: 100%;
-  margin: 0 10px;
   background: white;
   max-height: 76vh;
   overflow: auto;

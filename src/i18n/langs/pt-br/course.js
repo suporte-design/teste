@@ -1,4 +1,15 @@
 export default {
+  tabs: {
+    notEnrolled: "Inicio",
+    inProgress: "Meus Cursos",
+    finished: "Finalizados",
+  },
+
+  card: {
+    win: "Ganhe {value} créditos",
+    code: "Cod: <b>{value}</b>",
+  },
+
   finish_buttom: "Marcar como concluído",
   view_certificate: "Ver certificado",
 
@@ -16,6 +27,10 @@ export default {
   no_class_selected: "Nenhuma aula selecionada.",
 
   no_answers_to_question: "Sem respostas cadastradas para a pergunta.",
+
+  download_certificate: "Baixar Certificado",
+
+  finished_at: "Concluído em: { value }",
 
   quiz: {
     congratulations: "Parabéns!! Você passou.",
@@ -44,6 +59,7 @@ export default {
   free: "Assista agora",
   no_subtitle: "Sem subtítulo",
   category: "Categoria",
+  certificate: "Certificado",
 
   only_free_courses: "Apenas cursos gratuitos",
 
