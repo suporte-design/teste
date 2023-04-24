@@ -15,7 +15,7 @@
           >
         </q-card-section>
         <div
-          v-if="parseFloat(data.amount) < parseFloat(item.preco_de)"
+          v-if="parseFloat(data.amount) < parseFloat(data.min_value)"
           class="row justify-center"
           style="width: 100%"
         >
@@ -26,6 +26,7 @@
             disabled="true"
           />
         </div>
+
         <div v-else class="row justify-center" style="width: 100%">
           <q-btn
             color="black"

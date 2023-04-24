@@ -11,12 +11,12 @@
     >
       <div
         class="
-          reward-item-info
-          q-ma-lg
-          width-100
           row
           flex-center
           justify-between
+          reward-item-info
+          q-ma-lg
+          width-100
         "
       >
         <div class="order-details-item">
@@ -50,7 +50,7 @@
           </div>
         </div>
       </div>
-      <div class="control row" v-if="reward.option.id != 5">
+      <div class="control row" v-if="showMoreData(reward.option.id)">
         <button class="button-chevron">
           <i
             class="fa"
@@ -91,13 +91,20 @@ export default {
   },
 
   setup(props) {
-    const show_products = ref(false);
-    const created_date = moment(get(props.reward, "created_at")).format("LL");
+    const show_products = ref(false),
+      created_date = moment(get(props.reward, "created_at")).format("LL");
+
+    const showMoreData = (option_id) => {
+      const dontShow = [5, 6];
+
+      return !dontShow.includes(option_id);
+    };
 
     return {
       show_products,
       created_date,
       toMoneyLabel: toMoneyLabel,
+      showMoreData,
     };
   },
 };
