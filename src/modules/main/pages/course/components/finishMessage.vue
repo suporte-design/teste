@@ -15,14 +15,14 @@
       <q-card-actions align="right">
         <q-btn
           flat
-          :label="$t('course.finish_message.my_courses')"
           color="dark"
+          :label="$t('course.finish_message.my_courses')"
           :to="{ name: 'courses', query: { tab: 'finished' } }"
           v-close-popup
         />
         <q-btn
-          :label="$t('course.view_certificate')"
           color="dark"
+          :label="$t('course.view_certificate')"
           :to="{ name: 'course.certificate', params: { slug: course.slug } }"
           v-close-popup
         />

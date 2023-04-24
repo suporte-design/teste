@@ -1,9 +1,9 @@
 <template>
   <div class="row justify-center">
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular"
       unelevated
       color="dark"
+      class="q-ma-md text-weight-regular"
       :label="$t('course.finish_buttom')"
       @click="onButtonClick"
     />
@@ -25,12 +25,8 @@ export default {
     return {
       onButtonClick() {
         finishClassAction()
-          .then(() => {
-            notifySuccess();
-          })
-          .catch(() => {
-            notifyError();
-          });
+          .then(() => notifySuccess())
+          .catch(() => notifyError());
       },
     };
   },

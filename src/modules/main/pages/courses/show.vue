@@ -4,20 +4,21 @@
       class="row wrap-reverse default-card-border default-rounded bg-white q-pa-lg"
     >
       <div class="col-12 col-md-8">
-        <h5 class="text-weight-bold text-blue-grey-9 q-mb-md">
-          {{ course.name }}
-        </h5>
+        <h5
+          class="text-weight-bold text-uppercase text-blue-grey-9 q-mb-md"
+          v-html="course.name"
+        />
+
         <p
           class="text-blue-grey-9 q-mb-md q-mt-lg text-justify"
           v-html="course.description"
-        ></p>
+        />
         <div class="row q-mb-md">
           <q-btn
             unelevated
             rounded
             class="q-mr-sm"
             color="orange-3"
-            size=".8em"
             :label="course.category.category"
           />
         </div>
@@ -41,9 +42,11 @@
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="what_will_learn.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            O que você vai aprender
-          </p>
+          <div
+            class="text-h6 text-uppercase"
+            v-html="$t('O que você vai aprender')"
+          />
+
           <content-control>
             <div class="row">
               <div
@@ -72,9 +75,10 @@
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="requisites.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            Pré-requisitos
-          </p>
+          <div
+            class="text-h6 text-uppercase"
+            v-html="$t('   Pré-requisitos')"
+          />
           <content-control>
             <div class="row">
               <div
@@ -114,47 +118,31 @@
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="course.creators.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            Autores deste curso
-          </p>
+          <div
+            class="text-h6 text-uppercase q-mb-md"
+            v-html="$t('Autores deste curso')"
+          />
           <div
             class="row"
             v-for="creator in course.creators"
             :key="`creator-${creator.id}`"
           >
-            <div class="row col-12">
-              <div class="col-md-2 col-xs-12">
-                <q-img
-                  :src="creator.image"
-                  style="height: 140px; max-width: 150px"
-                >
-                  <template v-slot:error>
-                    <q-img
-                      :src="ImgNotFound"
-                      style="height: 140px; max-width: 150px"
-                    />
-                  </template>
-                </q-img>
-              </div>
-              <q-separator
-                color="blue-grey-4"
-                inset
-                vertical
-                class="q-ml-lg q-mr-lg"
-              />
-              <div class="col-md-8 col-xs-12">
-                <p class="text-weight-bold text-blue-grey-8">
-                  {{ creator.presentation_name }}
-                </p>
-                <p class="q-mt-lg text-blue-grey-8" v-html="creator.bio" />
-              </div>
-            </div>
-            <q-separator
-              color="blue-grey-1"
-              inset
-              class="q-mt-lg q-mb-lg full-width"
-            />
+            <q-card flat class="bg-grey-2 q-mb-sm full-width default-rounded">
+              <q-item :clickable="false">
+                <q-item-section avatar>
+                  <q-avatar>
+                    <img :src="creator.image" />
+                  </q-avatar>
+                </q-item-section>
+
+                <q-item-section>
+                  <q-item-label>{{ creator.presentation_name }}</q-item-label>
+                  <q-item-label caption>{{ creator.bio }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </q-card>
           </div>
+          <!--
           <div class="column text-left">
             <p class="text-weight-bold text-blue-grey-8">
               Conquiste seus sonhos aqui
@@ -164,7 +152,7 @@
               Obtenha habilidades sob demanda para impressionar qualquer pessoa
             </p>
           </div>
-        </div>
+        --></div>
       </div>
       <div
         :class="{
@@ -176,42 +164,44 @@
           class="default-card-border full-height default-rounded bg-white q-pa-lg"
           :class="{
             'q-ml-lg': $q.screen.width >= 800,
-            'column reverse': $q.screen.width < 800,
+            column: $q.screen.width < 800,
           }"
         >
           <q-btn
-            class="default-rounded text-weight-regular full-width"
             unelevated
             color="dark"
             @click="confirm = true"
             :label="$t('missions.enroll')"
-            :class="{
-              'q-mb-lg': $q.screen.width >= 800,
-              'q-mt-lg column reverse': $q.screen.width < 800,
-            }"
+            class="default-rounded text-weight-bolder full-width q-pa-md"
+            style="font-size: 14pt;"
           />
-          <div class="column">
+          <div class="column q-mt-md">
             <div
-              class="points-to-win full-width row no-wrap text-red"
               v-if="course.points_if_complete"
+              class="text-red-8 text-center"
+              :class="{
+                'q-mt-md': $q.screen.width <= 800,
+              }"
             >
-              <q-icon
-                name="monetization_on"
-                size="1.5em"
-                class="q-pr-lg self-center"
-              />
-              <span class="text-weight-light"
-                >Ganhe até
-                <b
-                  >{{ parseFloat(course.points_if_complete) }} créditos +
-                  variável</b
-                >
+              <span style="font-size: 12pt;">
+                <q-icon name="monetization_on" class="label-color" />
+                <span class="text-weight-light"
+                  >Ganhe até
+                  <b
+                    >{{ parseFloat(course.points_if_complete) }} créditos +
+                    variável</b
+                  >
+                </span>
                 ao completar o curso</span
               >
             </div>
-            <p class="text-weight-bold q-mt-lg">
-              Este treinamento inclui:
-            </p>
+
+            <p class="text-weight-bold q-mt-lg text-uppercase"></p>
+            <div
+              class="text-h6 text-uppercase"
+              v-html="$t('Este treinamento inclui:')"
+            />
+
             <div
               class="row no-wrap text-grey-7 q-mt-md"
               v-show="contentCourse.video"
@@ -264,8 +254,8 @@
           <q-avatar icon="school" color="dark" text-color="white" />
           <span class="q-ml-sm">Você está liberando esse curso</span>
           <div class="column">
-            <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">
-              {{ course.name }}
+            <p class="q-mt-lg text-weight-bold text-blue-grey-9 text-uppercase">
+              Curso: {{ course.name }}
             </p>
             <p
               class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md"
@@ -286,7 +276,6 @@
         <q-card-actions align="right">
           <q-btn flat :label="$t('global.cancel')" color="dark" v-close-popup />
           <q-btn
-            flat
             label="Confirmar"
             color="dark"
             @click="enrollCourse"
@@ -296,7 +285,6 @@
       </q-card>
     </q-dialog>
   </div>
-  {{ imageThumb }}
 </template>
 
 <script>
