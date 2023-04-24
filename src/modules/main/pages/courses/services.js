@@ -12,9 +12,7 @@ export default {
 
   /**
    * enrolled index
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   notEnrolled: () => ({
@@ -25,9 +23,7 @@ export default {
 
   /**
    * enrolled index
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   inProgress: () => ({
@@ -38,9 +34,7 @@ export default {
 
   /**
    * enrolled index
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   finished: () => ({
@@ -51,9 +45,7 @@ export default {
 
   /**
    * categories
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   categories: () => ({
@@ -64,9 +56,7 @@ export default {
 
   /**
    * categories
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   courses_show: () => ({
@@ -77,9 +67,7 @@ export default {
 
   /**
    * categories
-   *
    * @api-version 1
-   *
    * @returns {{method: string, url: string}}
    */
   enroll: () => ({

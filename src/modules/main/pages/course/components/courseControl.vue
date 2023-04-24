@@ -7,12 +7,12 @@
   >
     <div class="c-sections" style="max-width: 400px">
       <q-expansion-item
-        v-for="section in builtSections()"
-        :key="`section-key${section.id}`"
         dense
-        :default-opened="section.defaultOpened"
         group="course_sections"
         :label="section.description"
+        :key="`section-key${section.id}`"
+        v-for="section in builtSections()"
+        :default-opened="section.defaultOpened"
       >
         <course-control-item
           v-for="content in section.contents"
@@ -63,9 +63,7 @@ export default {
         item.contents.forEach((content) => {
           if (school_class !== null) return;
           if (content.schoolclass && content.schoolclass.state) {
-            if (content.schoolclass.state.status < 100) {
-              school_class = content;
-            }
+            if (content.schoolclass.state.status < 100) school_class = content;
           } else if (
             !content.schoolclass ||
             content.schoolclass.finished_at === null
@@ -109,13 +107,13 @@ export default {
 <style lang="scss">
 .c-sections {
   background: #f7f7f794;
-  border-radius: 6px;
   .q-item {
     box-shadow: 1px 1px 4px 1px #c7c7c7;
     margin-bottom: 5px;
     padding: 10px;
   }
   .c-section-content {
+    margin-right: 10px;
     padding: 15px 10px;
     border-bottom: 1px solid #bcbcbc;
   }

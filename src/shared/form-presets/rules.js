@@ -42,6 +42,7 @@ export default {
   document_pj: yup
     .string()
     .cnpj()
+    .required()
     .label(labels.document_pj),
   document_pj_no_required: yup
     .string()

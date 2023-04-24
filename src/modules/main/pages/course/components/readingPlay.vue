@@ -32,7 +32,6 @@ export default {
 <style lang="scss">
 .reading-play {
   width: 100%;
-  margin: 0 10px;
   .content {
     .title {
       font-size: 1.5em;

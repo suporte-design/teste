@@ -3,11 +3,11 @@
     <div class="input-holder">
       <label>
         <input
-          @keyup="onDebouncedChanged"
-          v-model="searchValue"
           type="text"
           class="search-input"
+          v-model="searchValue"
           :placeholder="placeholder"
+          @keyup="onDebouncedChanged"
         />
       </label>
       <button
