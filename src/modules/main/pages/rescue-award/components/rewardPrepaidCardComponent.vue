@@ -112,6 +112,7 @@
           v-if="PrePaidCardInfo.length == 2"
         />
       </div>
+
       <q-card-section
         v-if="group == 0"
         class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-3"
@@ -125,12 +126,12 @@
             v-html="
               $t('my_points.reward_pre_paid_card.calc_taxes1', {
                 value_1: toMoneyLabel(PrePaidCardInfo[0].preco_btdi),
-                value_2: toMoneyLabel(PrePaidCardInfo[0].preco_de),
+                value_2: toMoneyLabel(PrePaidCardInfo[0].preco),
                 value_3: toMoneyLabel(PrePaidCardInfo[0].frete),
                 value_4: toMoneyLabel(
                   getTax(
                     PrePaidCardInfo[0].preco_btdi,
-                    PrePaidCardInfo[0].preco_de,
+                    PrePaidCardInfo[0].preco,
                     PrePaidCardInfo[0].frete
                   )
                 ),
@@ -183,9 +184,9 @@
                 $t('my_points.reward_pre_paid_card.calc_taxes2', {
                   value_1: toMoneyLabel(PrePaidCardInfo[1].preco_btdi),
                   value_2: toMoneyLabel(
-                    PrePaidCardInfo[1].preco_btdi - PrePaidCardInfo[1].preco_de
+                    PrePaidCardInfo[1].preco_btdi - PrePaidCardInfo[1].preco
                   ),
-                  value_3: toMoneyLabel(PrePaidCardInfo[1].preco_de),
+                  value_3: toMoneyLabel(PrePaidCardInfo[1].preco),
                 })
               "
             />
@@ -196,7 +197,7 @@
               style="text-align: center; font-size: 10pt"
               v-html="
                 $t('my_points.reward_pre_paid_card.disclaimer', {
-                  value: toMoneyLabel(PrePaidCardInfo[1].preco_de),
+                  value: toMoneyLabel(PrePaidCardInfo[1].preco),
                   option: option.title,
                 })
               "
@@ -354,6 +355,7 @@ export default {
 
       let data = {
         partner_email: partner.email_principal,
+        finantial_value: parseFloat(PrePaidCardInfo.value[group].preco),
         amount: parseFloat(PrePaidCardInfo.value[group].preco_btdi),
         reward_option_id: props.data.option.reward_option_id,
         external_id: PrePaidCardInfo.value[group].codigo,
@@ -363,16 +365,17 @@ export default {
 
       if (canRescueValue())
         rescueReward(data)
-          .then(() => fetchReward())
-          .catch(() => notifyError())
-          .finally(() => {
-            notifySuccess();
-            window.location.reload();
-          });
+          .then(() =>
+            fetchReward().then(() => {
+              notifySuccess();
+              window.location.reload();
+            })
+          )
+          .catch(() => notifyError());
     };
 
-    const getTax = (preco_btdi, preco_de, frete) =>
-      parseFloat(preco_btdi) - (parseFloat(preco_de) + parseFloat(frete));
+    const getTax = (preco_btdi, preco, frete) =>
+      parseFloat(preco_btdi) - (parseFloat(preco) + parseFloat(frete));
 
     onMounted(() => fetchCanRescuePaidCard());
 
