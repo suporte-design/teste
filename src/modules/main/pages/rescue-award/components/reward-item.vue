@@ -24,7 +24,7 @@
               >
                 {{
                   $t("my_points.reward_gift.gift_value", {
-                    value: toMoneyLabel(itemSelected.preco_de),
+                    value: toMoneyLabel(itemSelected.preco),
                   })
                 }}
               </span>
@@ -278,7 +278,7 @@
     </q-card>
   </q-dialog>
 
-  <div class="col-12 col-md-3 q-mt-sm" v-if="item.preco_de != 0">
+  <div class="col-12 col-md-3 q-mt-sm" v-if="item.preco != 0">
     <v-card
       :title="item.fornecedor_nome"
       :img="getImages(item.imagens)"
@@ -286,7 +286,7 @@
       :category="item.categoria_nome"
       :titleButton="$t('global.select')"
       @click="returnButtonEnable()"
-      :value="toMoneyLabel(parseInt(item.preco_de))"
+      :value="toMoneyLabel(parseInt(item.preco))"
       :item="item"
       :data="data"
       v-on:openModal="openModal"
@@ -373,6 +373,7 @@ export default {
       if (canRescueValue()) {
         let data = {
           partner_email: email.value,
+          finantial_value: parseFloat(itemSelected.value.preco),
           amount: parseFloat(itemSelected.value.preco_btdi),
           reward_option_id: props.data.option.reward_option_id,
           external_id: itemSelected.value.codigo,
@@ -380,13 +381,13 @@ export default {
         };
         rescueReward(data)
           .then(() => {
-            fetchReward();
+            fetchReward().then(() => {
+              notifySuccess();
+              window.location.reload();
+            });
           })
           .catch(() => notifyError())
-          .finally(() => {
-            notifySuccess();
-            window.location.reload();
-          });
+
       }
     };
 
