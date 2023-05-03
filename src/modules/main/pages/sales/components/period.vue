@@ -15,10 +15,9 @@
       :options="options"
       :disable="disabled"
       :label="$t('global.period')"
-      @update:model-value="periodChanged"
     />
   </div>
-  <div class="q-mt-md">
+  <div class="q-mt-md" v-if="periodData">
     <q-badge align="top" color="grey-7" class="q-pa-md">{{
       getLabel(periodData)
     }}</q-badge>
@@ -29,6 +28,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { formatPeriod, formatDate } from "@/shared/helpers/numbersManipulation";
 import { ref, reactive, watch, onMounted } from "vue";
+import { parseDateRange } from "../setup";
 import { useI18n } from "vue-i18n";
 import Cookies from "js-cookie";
 
@@ -79,49 +79,43 @@ export default {
       };
 
     const getLabel = (period) => {
-      if (period)
-        return period.created_at_end == period.created_at_begin
+      if (period) {
+        const hoje = new Date();
+        const ano = hoje
+          .getFullYear()
+          .toString()
+          .slice(-2);
+        const mes = `${hoje.getMonth() + 1}`.padStart(2, "0");
+        const dia = `${hoje.getDate()}`.padStart(2, "0");
+        const dataFormatada = `${ano}-${mes}-${dia}`;
+
+        const equalDates = period.created_at_end == period.created_at_begin;
+
+        return equalDates && period.created_at_end == dataFormatada
           ? t("sales.today")
+          : equalDates && period.created_at_end != dataFormatada
+          ? `Data: ${formatDate(period.created_at_begin)}`
           : `De ${formatDate(period.created_at_begin)} até ${formatDate(
               period.created_at_end
             )}`;
-    };
-
-    const parseDateRange = (dateRange) => {
-      console.log(typeof dateRange);
-      if (dateRange) {
-        const [begin, end] = dateRange
-          .split("&")
-          .map((param) => param.split("=")[1]);
-
-        const diffInMs = new Date(end) - new Date(begin),
-          diffInDays = diffInMs / (1000 * 60 * 60 * 24);
-
-        return {
-          params: { created_at_begin: begin, created_at_end: end },
-          days: Math.floor(diffInDays),
-        };
       }
     };
 
-    watch(
-      model,
-      (newValue) => (periodData.value = formatPeriod(newValue.value))
-    );
+    watch(model, (newValue) => {
+      if (newValue != null) {
+        periodData.value = formatPeriod(newValue.value);
+        periodChanged(newValue);
+      }
+    });
 
     onMounted(() => {
       const searchParams = Cookies.get("route-param-search");
-      if (searchParams) {
+      if (!searchParams) periodData.value = formatPeriod(7);
+      else {
+        model.value = null;
         const data = parseDateRange(searchParams);
-
-        model.value = {
-          label: t("sales.lasted_n_days", { n: data.days }),
-          value: data.days,
-        };
-
         periodData.value = data.params;
-        Cookies.remove("route-param-search");
-      } else periodData.value = formatPeriod(model.value.value);
+      }
     });
 
     return {
