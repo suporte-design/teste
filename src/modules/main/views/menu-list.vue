@@ -21,6 +21,11 @@
         :miniState="miniState"
         v-else-if="route.name == 'my-points.how-get' && partner.id != 7112"
       />
+            <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'commission' && partner.id != 69569"
+      /> 
       <menu-item
         :route="route"
         :miniState="miniState"
@@ -32,6 +37,7 @@
         :miniState="miniState"
         v-else-if="route.name == 'forum' && showItem"
       />
+      
       <menu-item
         @click="signOut()"
         :route="route"
@@ -81,6 +87,7 @@ export default {
         "missions",
         "store",
         "my-points.how-get",
+        "commission"
       ]),
       showModal = ref(false),
       showItem = ref(false);
