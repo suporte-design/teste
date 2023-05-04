@@ -14,6 +14,11 @@
       </li>
     </ul>
   </div>
+  <div
+    class="bg-yellow default-rounded q-pa-md"
+    v-html="$t('sales.period_alert')"
+  />
+
   <period :disabled="in_request" />
   <div class="q-pa-md flex flex-center">
     <pagination
@@ -79,24 +84,18 @@ export default {
         pagination: "getPaginationResource",
         order_cycle: "getOrderCycle",
       }),
-      {
-        fetchOrdersAction,
-        fetchParametersByKeys,
-        setPeriodValue,
-      } = useActions([
+      { fetchOrdersAction, fetchParametersByKeys } = useActions([
         "fetchOrdersAction",
         "fetchParametersByKeys",
-        "setPeriodValue",
       ]);
 
     onMounted(() => {
       const searchParams = Cookies.get("route-param-search");
       if (searchParams) {
         const data = parseDateRange(searchParams);
-        setPeriodValue({ period: data.params }).then(() => fetchOrdersAction());
+        fetchOrdersAction(data.params);
         Cookies.remove("route-param-search");
       } else fetchOrdersAction();
-
       fetchParametersByKeys({ keys: ["show_order_cycle"] });
     });
 
