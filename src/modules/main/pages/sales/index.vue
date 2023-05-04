@@ -56,7 +56,9 @@ import Pagination from "@/modules/main/components/pagination";
 import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
 import period from "./components/period";
+import { parseDateRange } from "./setup";
 import { onMounted } from "vue";
+import Cookies from "js-cookie";
 
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
@@ -77,13 +79,24 @@ export default {
         pagination: "getPaginationResource",
         order_cycle: "getOrderCycle",
       }),
-      { fetchOrdersAction, fetchParametersByKeys } = useActions([
+      {
+        fetchOrdersAction,
+        fetchParametersByKeys,
+        setPeriodValue,
+      } = useActions([
         "fetchOrdersAction",
         "fetchParametersByKeys",
+        "setPeriodValue",
       ]);
 
     onMounted(() => {
-      fetchOrdersAction();
+      const searchParams = Cookies.get("route-param-search");
+      if (searchParams) {
+        const data = parseDateRange(searchParams);
+        setPeriodValue({ period: data.params }).then(() => fetchOrdersAction());
+        Cookies.remove("route-param-search");
+      } else fetchOrdersAction();
+
       fetchParametersByKeys({ keys: ["show_order_cycle"] });
     });
 
