@@ -14,10 +14,11 @@
       </li>
     </ul>
   </div>
-  <div class="bg-yellow default-rounded q-pa-md">
-    O filtro por período é baseado na data de criação ou atualização do status
-    dos pedidos.
-  </div>
+  <div
+    class="bg-yellow default-rounded q-pa-md"
+    v-html="$t('sales.period_alert')"
+  />
+
   <period :disabled="in_request" />
   <div class="q-pa-md flex flex-center">
     <pagination
