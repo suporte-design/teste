@@ -12,8 +12,9 @@ export const setOrderData = ({ commit }, payload) => {
   commit(types.SET_ORDERS, payload);
 };
 
-export const setPeriodValue = ({ commit }, { period }) =>
+export const setPeriodValue = ({ commit }, { period }) => {
   commit(types.SET_PERIOD, formatPeriod(period));
+};
 
 /**
  * set questions action
@@ -31,34 +32,30 @@ export const setShowCycle = ({ commit }, payload) => {
 
 /**
  * action to fetch question
- *
- * @param dispatch
- * @param getters
- * @param rootGetters
- * @param state
- * @param payload
- * @returns {*}
  */
 export const fetchOrdersAction = (
   { dispatch, getters, state, rootGetters },
   payload
 ) => {
   return new Promise((resolve, reject) => {
-    if (!getters.getHasPeriod) {
-      dispatch("setPeriodValue", { period: 7 });
-    }
-
+    if (!getters.getHasPeriod) dispatch("setPeriodValue", { period: 7 });
     dispatch("setInRequest", true);
 
-    let params = Object.assign(
-      {
-        ...state.period,
-        partner_id: rootGetters["auth/userPartnerId"],
-        orderby: "created_at|desc",
-        include_cancelled: true,
-      },
-      payload
-    );
+    const commonPayload = {
+      partner_id: rootGetters["auth/userPartnerId"],
+      orderby: "created_at|desc",
+      include_cancelled: true,
+    };
+
+    let params = payload
+      ? {
+          ...payload,
+          ...commonPayload,
+        }
+      : {
+          ...state.period,
+          ...commonPayload,
+        };
 
     services.sales
       .orders(params)
