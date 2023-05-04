@@ -61,11 +61,9 @@ export default {
     const in_request = ref(true),
       products = computed({
         get: () => {
-          if (favorite_products.value.length) {
+          if (favorite_products.value.length)
             return take(favorite_products.value, 4);
-          } else {
-            return take(store_products.value, 4);
-          }
+          else return take(store_products.value, 4);
         },
       });
 

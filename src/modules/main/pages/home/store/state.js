@@ -24,6 +24,6 @@ export default {
   reward_ranking: null,
   reward_points_range: null,
   visitors_data: null,
-  banner: []
-
+  banner: [],
+  doc_pending_dash: {},
 };
