@@ -1,60 +1,77 @@
 <template>
-  <div
-    class="course default-shadow default-card-border bg-white q-pa-lg default-rounded "
-  >
-    <div class="title">{{ course.name }}</div>
-    <div class="win-points q-mb-sm" v-if="course.points_if_complete">
-      <q-icon size="1.5em" name="monetization_on" />
-      <span>
-        Ganhe
-        <strong>{{ parseFloat(course.points_if_complete) }} créditos</strong>
-      </span>
-    </div>
-    <q-img
-      :src="imageThumb"
-      position="cover"
-      :style="{ maxHeight: '120px', height: '100%' }"
-      @error="imageFetchFailed = true"
-    />
-    <div class="q-gutter-y-md column">
-      <q-rating
-        model-value="5"
-        readonly
-        size="1em"
-        color="#edac2a"
-        icon="star_border"
-        icon-selected="star"
+  <div class="default-shadow bg-white q-pa-md q-ma-sm default-rounded">
+    <q-img :src="imageThumb" @error="imageFetchFailed = true" :ratio="16 / 9" />
+    <div class="row" v-if="tab != 'finish'">
+      <q-space />
+      <q-badge
+        rounded
+        color="green"
+        class="text-uppercase card-badge"
+        :label="
+          $t('course.card.win', {
+            value: parseFloat(course.points_if_complete),
+          })
+        "
       />
     </div>
-    <div class="code">COD: {{ course.slug }}</div>
-    <q-btn
-      class="q-ma-sm default-rounded text-weight-regular full-width"
-      unelevated
-      color="dark"
-      :to="{ name: 'courses.desc', params: { slug: course.slug } }"
-      :label="
-        pointToEnroll > 0
-          ? pointToEnroll + $t('course.credit')
-          : $t('course.free')
+    <div
+      class="text-weight-bolder text-uppercase"
+      :class="{ 'q-mt-md': tab == 'finish' }"
+      v-html="course.name"
+    />
+    <div
+      style="font-size:8pt;"
+      class="subtitle text-capitalize text-grey-8"
+      v-html="
+        $t('course.card.code', {
+          value: course.slug,
+        })
       "
     />
+    <template
+      v-for="(action, i) in getActionsConf(tab, course, pointToEnroll)"
+      :key="i"
+    >
+      <div v-if="action.condition">
+        <q-linear-progress
+          size="25px"
+          class="q-mt-xs"
+          color="green"
+          v-if="action.showProgress"
+          :value="action.progress"
+        />
+        <q-btn
+          :to="action.redirect"
+          :label="action.label"
+          color="dark"
+          class="q-ma-sm default-rounded text-weight-regular full-width"
+        /></div
+    ></template>
   </div>
 </template>
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { isJson } from "@/shared/helpers/stringManipulations";
+import { getActionsConf } from "../setup";
 import { ref, computed } from "vue";
 
 const UseAssents = createNamespacedHelpers("assents");
 
 export default {
+  name: "CourseItem",
+
   props: {
     course: {
       type: Object,
       required: true,
     },
+    tab: {
+      type: String,
+      default: "notEnrolled",
+    },
   },
+
   setup(props) {
     const pointToEnroll = ref(parseFloat(props.course.points_to_enroll)),
       imageFetchFailed = ref(false),
@@ -71,45 +88,17 @@ export default {
       pointToEnroll,
       imageThumb,
       imageFetchFailed,
+      getActionsConf,
     };
   },
 };
 </script>
 
 <style lang="scss">
-.course {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  .q-rating__icon {
-    text-shadow: none !important;
-  }
-  .title {
-    text-align: center;
-  }
-  .win-points {
-    color: #027be3;
-    text-align: center;
-    i {
-      margin-right: 10px;
-    }
-  }
-  .img-content {
-    width: 100%;
-    overflow: hidden;
-  }
-  .description {
-    margin-top: 10px;
-    margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 400;
-    text-align: justify;
-  }
-  .code {
-    margin-top: 10px;
-    font-size: 10px;
-  }
+.card-badge {
+  top: 0;
+  right: 1px;
+  padding: 15px;
+  transform: translateY(-50%);
 }
 </style>

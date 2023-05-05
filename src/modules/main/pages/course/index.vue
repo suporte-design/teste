@@ -1,13 +1,26 @@
 <template>
   <div class="content-custom-course" v-if="course">
-    <div class="row q-mb-sm">
-      <q-btn
-        flat
-        color="blue-11"
-        label="Meus Cursos"
-        icon="reply"
-        :to="{ name: 'courses', query: { tab: 'inProgress' } }"
-      />
+    <div
+      class="q-pa-sm full-width bg-white default-rounded q-mb-lg"
+      :class="{
+        'q-mt-md': $q.screen.width <= 800,
+      }"
+    >
+      <div
+        class="row"
+        :class="{
+          'justify-center': $q.screen.width <= 800,
+          'no-wrap justify-between': $q.screen.width > 800,
+        }"
+      >
+        <q-btn
+          flat
+          icon="reply"
+          color="black-11"
+          label="Meus Cursos"
+          :to="{ name: 'courses', query: { tab: 'inProgress' } }"
+        />
+      </div>
     </div>
     <div class="row course-row">
       <course-control
@@ -42,9 +55,7 @@ export default {
     const initCourse = () => {
       fetchCourseItems({
         enroll_id: route.params.id,
-      }).then((data) => {
-        course.value = data;
-      });
+      }).then((data) => (course.value = data));
     };
 
     initCourse();
@@ -76,7 +87,7 @@ export default {
       }
     }
     .course-control {
-      margin-right: 10px !important;
+      margin-top: 20px;
       width: 100% !important;
       max-width: unset !important;
       .c-sections {

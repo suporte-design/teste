@@ -4,31 +4,31 @@
     @click="onCourseClick"
   >
     <div class="check self-baseline q-mr-sm">
-      <q-checkbox dense color="black" :model-value="finished" disable />
+      <q-checkbox dense color="green" :model-value="finished" disable />
     </div>
     <div class="column full-width">
       <p>{{ content.title }}</p>
       <div class="row justify-between">
         <span class="self-center">
-          <q-icon :name="iconName" size="1.5em" />
+          <q-icon :name="iconName" size="1.5em" class="q-mr-sm" />
           <strong>{{ content.duration }} min</strong>
         </span>
         <q-btn-dropdown
-          v-if="content.attachments && content.attachments.length > 0"
-          icon="download"
+          flat
           outline
           unelevated
+          icon="download"
           class="no-padding no-margin"
-          flat
+          v-if="content.attachments && content.attachments.length > 0"
         >
           <q-list>
             <q-item
               clickable
               v-close-popup
-              v-for="(att, attIndex) in content.attachments"
+              :href="att.url"
               @click.prevent="onAttClick(att)"
               :key="`attachments-key${attIndex}`"
-              :href="att.url"
+              v-for="(att, attIndex) in content.attachments"
             >
               <q-item-section>
                 <q-item-label>{{ att.name }}</q-item-label>

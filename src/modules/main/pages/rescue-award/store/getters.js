@@ -1,6 +1,5 @@
 // Export all getters from state
 
-
 /**
  *
  * @param {*} reward_info
@@ -31,12 +30,10 @@ export const getConversionWidget = ({ reward_info }) => {
   if (reward_info && reward_info.default_conversion_string) {
     return reward_info.default_conversion_string;
   }
-
   return "---";
 };
 
 /**
- *
  * @param {*} reward_info
  * @returns
  */
@@ -69,28 +66,26 @@ export const tradeInRequest = ({ trade_on_request }) => trade_on_request;
 export const getAllRewards = ({ all_rewards }) => all_rewards.data || [];
 
 /**
- *
  * @param {*} all_rewards
  * @returns
  */
-export const getRewardsTotalPages = ({ all_rewards }) => all_rewards.meta;
+export const getRewardsTotalPages = ({ all_rewards }) => {
+  return all_rewards || 1;
+};
 
 /**
- *
  * @param {*} reward_info
  * @returns
  */
 export const getRewardOptions = ({ reward_info }) => reward_info.options || [];
 
 /**
- *
  * @param {*} rewards_closed
  * @returns
  */
 export const getRewardClosed = ({ rewards_closed }) => rewards_closed || [];
 
 /**
- *
  * @param {*} rewards_statuses
  * @returns
  */
@@ -111,7 +106,6 @@ export const getRewardsStatuses = ({ rewards_statuses }) => {
 };
 
 /**
- *
  * @param {*} rewards_opened
  * @returns
  */
@@ -126,14 +120,12 @@ export const getLastRewardOpened = ({ last_rewards_opened }) =>
   last_rewards_opened || [];
 
 /**
- *
  * @param {*} gift_cards
  * @returns
  */
 export const getGiftCards = ({ gift_cards }) => gift_cards || [];
 
 /**
- *
  * @param {*} gift_card_suppliers
  * @returns
  */
@@ -141,7 +133,6 @@ export const getGiftCardSuppliers = ({ gift_card_suppliers }) =>
   gift_card_suppliers || [];
 
 /**
- *
  * @param {*} gift_card_categories
  * @returns
  */
@@ -149,17 +140,22 @@ export const getGiftCardCategories = ({ gift_card_categories }) =>
   gift_card_categories || [];
 
 /**
- *
  * @param {*} gift_card_departments
  * @returns
  */
 export const getGiftCardDepartments = ({ gift_card_departments }) =>
   gift_card_departments || [];
 
-  /**
- *
+/**
  * @param {*} pre_paid_card_info
  * @returns
  */
 export const getPrePaidCardInfo = ({ pre_paid_card_info }) =>
   pre_paid_card_info || {};
+
+/**
+ * @param {*} pre_paid_card_info
+ * @returns
+ */
+export const getPrePaidCardElegible = ({ reward_elegible }) =>
+  reward_elegible || {};

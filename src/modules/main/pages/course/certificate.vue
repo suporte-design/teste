@@ -1,4 +1,10 @@
 <template>
+  <page-title
+    class="q-mb-lg"
+    title-class
+    :skeleton="false"
+    :title="$t('course.certificate')"
+  />
   <div class="row" v-if="certificate">
     <div class="col-xs-12 col-sm-8">
       <div class="default-card-border overflow-hidden">
@@ -10,39 +16,46 @@
     </div>
     <div class="col-xs-12 col-sm-4">
       <div
-        class="q-mt-none self-baseline default-rounded"
+        class="q-mt-none self-baseline default-rounded bg-white q-pa-md "
         :class="{
-          'q-mt-lg': $q.platform.is.mobile,
-          'q-ml-lg': !$q.platform.is.mobile,
+          'q-mt-lg': $q.screen.width <= 800,
+          'q-ml-lg': $q.screen.width > 800,
         }"
       >
-        <h6 class="q-ma-none full-width">Destinatário do certificado:</h6>
-        <div class="row q-mt-lg no-wrap">
-          <q-avatar>
-            <img :src="certificate.Data.photo_url" />
-          </q-avatar>
-          <p
-            class="text-weight-medium self-center q-mt-none q-mb-none q-ml-sm"
-            :style="{ fontSize: '1.3em' }"
-          >
-            {{ certificate.Data.nome }}
-          </p>
-        </div>
-        <div class="row q-mt-lg no-wrap">
-          <h6 class="q-ma-none full-width">Sobre o curso:</h6>
-        </div>
         <course-item
-          class="q-mt-lg c-course-item"
+          class="c-course-item"
           :course="certificate.Data"
           :pdf="certificate.certificate_Url.pdf"
         />
       </div>
     </div>
   </div>
+
+  <div class="row" v-else>
+    <div class="col-xs-12 col-sm-8">
+      <div class="default-card-border overflow-hidden text-center">
+        <q-skeleton height="600px" square />
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4">
+      <div
+        class="q-mt-none self-baseline default-rounded bg-white q-pa-md "
+        :class="{
+          'q-mt-lg': $q.screen.width <= 800,
+          'q-ml-lg': $q.screen.width > 800,
+        }"
+      >
+        <course-item-skeleton />
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
+import CourseItemSkeleton from "@/modules/main/pages/course/components/CourseItemSkeleton";
 import CourseItem from "@/modules/main/pages/course/components/CourseItem";
+import PageTitle from "../../components/page-title";
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { ref } from "vue";
@@ -52,7 +65,7 @@ const { useActions } = createNamespacedHelpers("course");
 export default {
   name: "certificate",
 
-  components: { CourseItem },
+  components: { PageTitle, CourseItem, CourseItemSkeleton },
 
   setup() {
     const route = useRoute(),
@@ -62,9 +75,7 @@ export default {
     const initCourse = () => {
       fetchCertificate({
         slug: route.params.slug,
-      }).then((data) => {
-        certificate.value = data;
-      });
+      }).then((data) => (certificate.value = data));
     };
 
     initCourse();

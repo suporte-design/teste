@@ -54,20 +54,26 @@
       </q-knob>
     </div>
     <bar-share
-      :title="message"
-      :link="signUpRoute.url"
-      class="full-width"
       color="#79899d"
+      class="full-width"
+      :title="message"
+      :link="signUpRouteOptional ? signUpRouteOptional : signUpRoute.url"
     />
   </div>
 </template>
 
 <script>
-import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
+import {
+  createNamespacedHelpers,
+  useGetters,
+  useActions,
+} from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import BarShare from "@/modules/main/components/barShare";
+import { baseURL } from "@/shared/http/api";
 import { useRouter } from "vue-router";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import axios from "axios";
 
 const namespacedHelpers = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
@@ -76,7 +82,8 @@ export default {
   components: { BarShare, PageTitle },
 
   setup() {
-    const in_request = ref(true);
+    const in_request = ref(true),
+      signUpRouteOptional = ref("");
 
     const valueBase = ref(0),
       maxValue = ref(0),
@@ -93,17 +100,25 @@ export default {
         bonusInviteHelp: "getPartnerBonusInviteHelp",
       });
 
-    const { fetchInvites } = namespacedHelpers.useActions(["fetchInvites"]),
-      router = useRouter(),
-      signUpRoute = router.resolve({
-        name: "sign.up",
-        params: {
-          slug: partner_slug.value,
-        },
-        query: {
-          indicated_by: user_slug.value,
-        },
-      });
+    const fetchParam = (param) =>
+      axios.get(
+        `${baseURL}/api/v1/parameters/p/${partner_slug.value}/${param}`
+      );
+
+    const { fetchInvites } = useActions({
+        fetchInvites: "home/fetchInvites",
+      }),
+      router = useRouter();
+
+    const signUpRoute = router.resolve({
+      name: "sign.up",
+      params: {
+        slug: partner_slug.value,
+      },
+      query: {
+        indicated_by: user_slug.value,
+      },
+    });
 
     signUpRoute.url = window.location.origin + signUpRoute.href;
 
@@ -116,12 +131,21 @@ export default {
           percent.value = ((valueBase.value / maxValue.value) * 100).toFixed(2);
         }
       })
-      .finally(() => {
-        in_request.value = false;
-      });
+      .finally(() => (in_request.value = false));
+
+    onMounted(() => {
+      fetchParam("refirect_signup").then(
+        (res) =>
+          (signUpRouteOptional.value =
+            res.data.value == "application"
+              ? ""
+              : res.data.value + `?indicated_by=${user_slug.value}`)
+      );
+    });
 
     return {
       signUpRoute,
+      signUpRouteOptional,
       in_request,
       maxValue,
       valueBase,

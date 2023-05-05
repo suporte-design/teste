@@ -160,6 +160,7 @@ export default {
   register_success: "Inscrição realizada com sucesso!",
 
   nome: "Nome",
+  fone: "Telefone",
   email_principal: "E-mail",
   celular: "Celular",
   end_cep: "CEP",
@@ -174,7 +175,7 @@ export default {
     nome: " <b>Nome:</b> {value}",
     pj_fantasia: " <b>Nome fantasia:</b> {value}",
     email_principal: " <b>E-mail:</b> {value}",
-    fone: " <b>Celular:</b> {value}",
+    celular: " <b>Celular:</b> {value}",
     end_cep: " <b>CEP:</b> {value}",
     end_rua: " <b>Rua:</b> {value}",
     end_numero: " <b>Número:</b> {value}",

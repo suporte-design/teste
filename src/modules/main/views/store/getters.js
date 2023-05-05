@@ -5,7 +5,17 @@
 /**
  * @param menu_param
  */
-export const getMenuParam = ({ menu_param }) => {
-  if (Object.keys(menu_param).length) return menu_param.mission_menu.value;
-  else return 0;
+export const getMenuParam = ({ menu_param }) => menu_param;
+
+/**
+ * @param links
+ */
+export const getCardLink = ({ links }) => {
+  const linksValues = Object.values(links);
+
+  return linksValues.map((link) => ({
+    value: link.value,
+    description: link.func,
+    icon: link.var,
+  }));
 };

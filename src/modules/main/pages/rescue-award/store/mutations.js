@@ -88,7 +88,12 @@ export default {
   [types.SET_GIFT_CARD_DEPARTMENTS](state, gift_card_departments) {
     state.gift_card_departments = gift_card_departments;
   },
-  [types.SET_PRE_PAID_CARD_INFO](state,pre_paid_card_info ){
-    state.pre_paid_card_info = pre_paid_card_info
-  }
+
+  [types.SET_PRE_PAID_CARD_INFO](state, pre_paid_card_info) {
+    state.pre_paid_card_info = pre_paid_card_info;
+  },
+
+  [types.SET_REWARD_ELEGIBLE](state, reward_elegible) {
+    state.reward_elegible = reward_elegible;
+  },
 };

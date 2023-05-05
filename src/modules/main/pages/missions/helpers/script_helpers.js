@@ -91,7 +91,7 @@ export const getTargetIcon = (target) => {
 export const accountData = (acc) => [
   acc.toLowerCase() == "pj" ? "pj_fantasia" : "nome",
   "email_principal",
-  "fone",
+  "celular",
   "end_cep",
   "end_rua",
   "end_numero",

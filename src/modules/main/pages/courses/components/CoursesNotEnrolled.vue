@@ -1,20 +1,19 @@
 <template>
-  <div
-    class="row q-pt-lg q-col-gutter-xs courses-wrapper"
-    :class="{
-      'justify-start': $q.platform.is.mobile,
-      'justify-start': !$q.platform.is.mobile,
-    }"
-  >
+  <div v-if="courses.length > 0" class="row q-pt-lg">
     <div
-      class="course-display"
       v-for="course in courses"
       :key="`xs-${course.id}`"
+      class="col-12 col-md-3"
     >
-      <course-item :course="course" :key="`courses-item-${course.id}`" />
+      <course-item
+        :course="course"
+        :tab="'notEnrolled'"
+        :key="`courses-item-${course.id}`"
+      />
     </div>
-    <no-content v-if="courses.length === 0 && !in_request" />
   </div>
+  <no-content v-else class="q-mt-lg" />
+
   <div class="q-pa-lg flex flex-center">
     <pagination
       :disabled="in_request"
@@ -27,8 +26,10 @@
 <script>
 import CourseItem from "@/modules/main/pages/courses/components/CourseItem";
 import NoContent from "@/modules/main/pages/courses/components/no-content";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Pagination from "@/modules/main/components/pagination";
+
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { onMounted } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
@@ -45,7 +46,7 @@ export default {
         pagination: "getPaginationResource",
       });
 
-    fetchCoursesAction();
+    onMounted(() => fetchCoursesAction());
 
     return {
       courses,

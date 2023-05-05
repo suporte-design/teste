@@ -130,6 +130,14 @@ export const setTradeInRequest = ({ commit }, in_request) => {
 };
 
 /**
+ * @param commit
+ * @param in_request
+ */
+export const setCanRescuePrePaidCard = ({ commit }, response) => {
+  commit(types.SET_REWARD_ELEGIBLE, response);
+};
+
+/**
  * action to fetch reward
  *
  * @param dispatch
@@ -469,6 +477,29 @@ export const prePaidCardRescue = ({ dispatch }, payload) => {
       .prePaidCardRescue(payload)
       .then((response) => {
         dispatch("setPrePaidCardInfo", response);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+/**
+ * action to fetch reward
+ *
+ * @param dispatch
+ * @param payload
+ * @returns {*}
+ */
+export const fetchCanRescuePaidCard = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.rescue_award
+      .canRescuePrePaidCard()
+      .then((response) => {
+        dispatch("setCanRescuePrePaidCard", response);
+        console.log(response);
         resolve();
       })
       .catch((error) => {

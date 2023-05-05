@@ -5,6 +5,10 @@ import * as types from "./mutation-types";
  */
 export default {
   [types.SET_PARAM](state, payload) {
-    state.menu_param = payload;
+    state.links = payload;
+  },
+
+  [types.SET_MISSION_MENU](state, payload) {
+    state.menu_param = payload.mission_menu.value;
   },
 };

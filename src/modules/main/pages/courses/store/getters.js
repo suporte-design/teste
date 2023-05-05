@@ -8,9 +8,7 @@
  * @returns {*[]|*}
  */
 export const getCoursesTotal = ({ courses_list }) => {
-  const courses = courses_list.filter(
-    (course) => (course.status == "Published")
-  );
+  const courses = courses_list.filter((course) => course.status == "Published");
   return courses.length;
 };
 
@@ -107,7 +105,7 @@ export const inFilterBadges = ({ filter }, getters) => {
   if (filter.value) {
     badges.push({
       type: "value",
-      label: "Valor até R$ " + filter.value,
+      label: `Valor até ${filter.value} créditos`,
       value: filter.value,
     });
   } else if (filter.value === 0) {

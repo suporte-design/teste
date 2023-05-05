@@ -15,8 +15,8 @@
             <div
               class="text-center text-weight-thin"
               :class="{
-                'text-h4': $q.platform.is.desktop,
-                'text-h5': $q.platform.is.mobile,
+                'text-h4': $q.screen.width > 800,
+                'text-h5': $q.screen.width <= 800,
               }"
             >
               {{ $t("course.no_courses") }}
@@ -27,3 +27,9 @@
     </div>
   </div>
 </template>
+
+<script>
+export default {
+  name: "no-content",
+};
+</script>

@@ -14,6 +14,11 @@
       </li>
     </ul>
   </div>
+  <div
+    class="bg-yellow default-rounded q-pa-md"
+    v-html="$t('sales.period_alert')"
+  />
+
   <period :disabled="in_request" />
   <div class="q-pa-md flex flex-center">
     <pagination
@@ -56,7 +61,9 @@ import Pagination from "@/modules/main/components/pagination";
 import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
 import period from "./components/period";
+import { parseDateRange } from "./setup";
 import { onMounted } from "vue";
+import Cookies from "js-cookie";
 
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
@@ -83,7 +90,12 @@ export default {
       ]);
 
     onMounted(() => {
-      fetchOrdersAction();
+      const searchParams = Cookies.get("route-param-search");
+      if (searchParams) {
+        const data = parseDateRange(searchParams);
+        fetchOrdersAction(data.params);
+        Cookies.remove("route-param-search");
+      } else fetchOrdersAction();
       fetchParametersByKeys({ keys: ["show_order_cycle"] });
     });
 
