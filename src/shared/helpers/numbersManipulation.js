@@ -7,6 +7,18 @@ export const formatDate = (date) => moment(date).format("DD/MM/YY");
 
 export const formatFullDate = (date) => moment(date).format("DD/MM/YYYY");
 
+export const formatPeriod = (period) => {
+  const startDate = moment(),
+    dataFormatType = "YYYY-MM-DD";
+
+  const created_at_end = startDate.format(dataFormatType),
+    created_at_begin = startDate
+      .subtract(period, "days")
+      .format(dataFormatType);
+
+  return { created_at_end, created_at_begin };
+};
+
 export const formatTimestamp = (date) =>
   moment(date).format("YYYY-MM-DD HH:mm:ss");
 

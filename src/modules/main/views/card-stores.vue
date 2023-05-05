@@ -14,18 +14,18 @@
       <card-store
         v-if="links.length === 1"
         :link_store="getLink(links[0])"
-        :me_store_params="me_store_params"
+        :me_store_params="menu_params"
       />
 
       <q-tabs
-        v-else-if="links.length > 1"
-        v-model="tab"
         dense
-        class="text-grey q-mt-sm"
-        active-color="dark"
-        indicator-color="grey-6"
         align="center"
         narrow-indicator
+        active-color="dark"
+        indicator-color="grey-6"
+        class="text-grey q-mt-sm"
+        v-model="tab"
+        v-else-if="links.length > 1"
       >
         <q-tab
           class="text-capitalize"
@@ -47,10 +47,10 @@
         <q-linear-progress color="grey" indeterminate />
       </div>
       <q-tab-panels
+        animated
+        v-model="tab"
         v-if="links.length > 1"
         class="bg-transparent"
-        v-model="tab"
-        animated
       >
         <q-tab-panel
           v-for="(link, key) in links"
@@ -66,12 +66,9 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
 import { ref, onMounted } from "vue";
-
-const meStoreNamespaced = createNamespacedHelpers("me_store");
-const { useGetters } = createNamespacedHelpers("partner");
 
 export default {
   name: "card-stores",
@@ -79,16 +76,15 @@ export default {
   components: { CardStore },
 
   setup() {
-    const { links } = useGetters({
-        links: "getStoreLinks",
+    const { links, menu_params } = useGetters({
+        links: "partner/getStoreLinks",
+        menu_params: "views/getCardLink",
       }),
-      { fetchParametersByKeys } = meStoreNamespaced.useActions([
-        "fetchParametersByKeys",
-      ]),
-      { me_store_params } = meStoreNamespaced.useGetters({
-        me_store_params: "getMeStoreParams",
-      }),
-      getName = (link) => {
+      { fetchParametersByKeys } = useActions({
+        fetchParametersByKeys: "views/fetchParametersByKeys",
+      });
+
+    const getName = (link) => {
         if (typeof link === "string") {
           const url = new URL(link),
             host = url.host.replace("www.", "");
@@ -104,11 +100,11 @@ export default {
     });
 
     return {
-      me_store_params,
       links,
+      tab: ref("store_0"),
+      menu_params,
       getName,
       getLink,
-      tab: ref("store_0"),
     };
   },
 };

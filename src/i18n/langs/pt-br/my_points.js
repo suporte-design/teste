@@ -43,7 +43,7 @@ export default {
     disclaimer:
       "Você está prestes a recarregar {value} em seu {option}, confirme o número do seu cartão, para prosseguir com esta ação",
     disclaimer2:
-      "O cartão será enviado para o endereço acima. O envio para endereço errado gerará duas cobranças de frete. Favor confirmar antes de seguir.",
+      "O cartão será enviado para o endereço cadastrado. O envio para endereço errado gerará duas cobranças de frete. Favor confirmar antes de seguir.",
     alert:
       "Para realizar a solicação do CARTÃO MASTERCARD, leia antes a  <strong>'DESCRIÇÃO'</strong>.",
     op0label: "Receber um novo cartão pré-pago",
@@ -131,7 +131,12 @@ export default {
     voucher_title: "Voucher",
     gift_card_title: "Giftcard",
     min_rescue_value: "Valor mínimo para retirar:",
+    min_rescue_internal:
+      "Você ainda não tem o saldo mínimo ({value}) para fazer o resgate;",
     doc_pend_rescue_value: "Seu cadastro está incompleto!",
+    doc_pend_rescue_internal:
+      "Seu cadastro está incompleto! Complete para que seja possível realizar resgates;",
+
     doc_pend_rescue_btn: "Visualizar",
     doc_pend_rescue_access: "Ir para Meus Dados",
     doc_pend_rescue_alert: "Clique para visualizar",
@@ -198,4 +203,5 @@ export default {
     in_analysis: "em análise",
     total: "Total de",
   },
+  no_gift: "Não há giftcards disponíveis.",
 };

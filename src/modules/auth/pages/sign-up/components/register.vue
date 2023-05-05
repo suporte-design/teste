@@ -110,7 +110,7 @@ export default {
           ...(formData.type_as ? { partner_type: formData.type_as } : {}),
           ...(formData.type_person === "pf"
             ? {
-                pf_cpf: formData.document_cpf,
+                pf_cpf: removeCharsCpf(formData.document_cpf),
                 nome: formData.complete_name,
               }
             : {
@@ -118,7 +118,7 @@ export default {
                 pj_fantasia: formData.fantasy_name,
                 pj_cnpj: formData.document_pj,
                 //pj_cpf_contato: formData.document_cpf_contact,
-                pf_cpf: formData.document_cpf_contact,
+                pf_cpf: removeCharsCpf(formData.document_cpf_contact),
               }),
           ...(route.query.indicated_by
             ? { slug_indicated_by: route.query.indicated_by }
@@ -152,6 +152,10 @@ export default {
           });
         });
       };
+
+    function removeCharsCpf(cpf) {
+      return cpf.replace(/[^\d]/g, "");
+    }
 
     changedPersonType("pf");
 

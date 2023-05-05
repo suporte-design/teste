@@ -1,23 +1,23 @@
 <template>
-  <div class="row q-mt-lg" v-if="badges.length">
+  <div class="row q-mt-md" v-if="badges.length">
     <q-badge
       v-for="(badge, key) in badges"
-      class="bg-white q-mr-sm default-card-border"
+      class="bg-white q-mr-sm q-pa-xs default-rounded"
       rounded
       :key="key"
     >
       <div class="row q-pr-sm q-pl-sm items-center justify-between">
         <span class="text-black">{{ badge.label }}</span>
         <q-btn
-          @click="remove(badge)"
           flat
+          dense
+          outline
+          unelevated
+          size="1em"
           color="red"
           icon="close"
-          unelevated
-          outline
-          dense
-          size="1em"
           :ripple="false"
+          @click="remove(badge)"
         />
       </div>
     </q-badge>
@@ -31,16 +31,17 @@ import { ref } from "vue";
 const { useGetters, useActions } = createNamespacedHelpers("courses");
 
 export default {
+  name: "badges",
+
   setup() {
+    const model = ref(null);
+
     const { badges } = useGetters({
         badges: "inFilterBadges",
       }),
-      { clearBadgeAction } = useActions(["clearBadgeAction"]),
-      model = ref(null);
+      { clearBadgeAction } = useActions(["clearBadgeAction"]);
 
-    const remove = (badge) => {
-      clearBadgeAction(badge);
-    };
+    const remove = (badge) => clearBadgeAction(badge);
 
     return {
       model,

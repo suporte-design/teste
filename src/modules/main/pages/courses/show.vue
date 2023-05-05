@@ -1,62 +1,52 @@
 <template>
-  <div class="q-pa-md q-gutter-sm">
-    <q-breadcrumbs>
-      <q-breadcrumbs-el icon="home" to="/" />
-      <q-breadcrumbs-el
-        label="Cursos"
-        icon="collections_bookmark"
-        :to="{ name: 'courses' }"
-      />
-    </q-breadcrumbs>
-  </div>
   <div class="course-desc-content" v-if="course">
     <div
       class="row wrap-reverse default-card-border default-rounded bg-white q-pa-lg"
     >
-      <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
-        <h5 class="text-weight-bold text-blue-grey-9 q-mb-md">
-          {{ course.name }}
-        </h5>
-        <q-rating size="sm" color="orange-11" readonly model-value="5" />
+      <div class="col-12 col-md-8">
+        <h5
+          class="text-weight-bold text-uppercase text-blue-grey-9 q-mb-md"
+          v-html="course.name"
+        />
+
         <p
-          class="text-blue-grey-9 q-mb-md q-mt-lg"
-          v-html="course.subtitle"
-        ></p>
+          class="text-blue-grey-9 q-mb-md q-mt-lg text-justify"
+          v-html="course.description"
+        />
         <div class="row q-mb-md">
           <q-btn
             unelevated
             rounded
             class="q-mr-sm"
             color="orange-3"
-            size=".8em"
             :label="course.category.category"
           />
         </div>
       </div>
-      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 self-center">
-        <q-img
-          class="default-rounded"
-          :src="imageThumb"
-          @error="imageFetchFailed = true"
-          :ratio="16 / 9"
-        />
+      <div
+        class="col-12 col-md-4 self-center"
+        :class="$q.screen.width >= 800 ? 'q-pl-lg' : ''"
+      >
+        <q-img class="default-rounded" :src="ImgNotFound" :ratio="16 / 9" />
       </div>
     </div>
     <div class="row q-mt-lg wrap-reverse">
       <div
         :class="{
-          'q-mt-lg': wrappedLayout,
-          'col-12': wrappedLayout,
-          'col-8': !wrappedLayout,
+          'q-mt-lg': $q.screen.width < 800,
+          'col-12': $q.screen.width < 800,
+          'col-8': $q.screen.width >= 800,
         }"
       >
         <div
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="what_will_learn.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            O que você vai aprender
-          </p>
+          <div
+            class="text-h6 text-uppercase"
+            v-html="$t('O que você vai aprender')"
+          />
+
           <content-control>
             <div class="row">
               <div
@@ -78,16 +68,17 @@
             Descritivo do curso
           </p>
           <content-control>
-            <div v-html="course.summary"></div>
+            <div v-html="course.summary" />
           </content-control>
         </div>
         <div
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="requisites.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            Pré-requisitos
-          </p>
+          <div
+            class="text-h6 text-uppercase"
+            v-html="$t('   Pré-requisitos')"
+          />
           <content-control>
             <div class="row">
               <div
@@ -127,47 +118,31 @@
           class="default-card-border default-rounded bg-white q-pa-lg q-mb-md"
           v-if="course.creators.length"
         >
-          <p class="text-weight-bold text-uppercase text-blue-grey-9">
-            Autores deste curso
-          </p>
+          <div
+            class="text-h6 text-uppercase q-mb-md"
+            v-html="$t('Autores deste curso')"
+          />
           <div
             class="row"
             v-for="creator in course.creators"
             :key="`creator-${creator.id}`"
           >
-            <div class="row col-12">
-              <div class="col-md-2 col-xs-12">
-                <q-img
-                  :src="creator.image"
-                  style="height: 140px; max-width: 150px"
-                >
-                  <template v-slot:error>
-                    <q-img
-                      :src="ImgNotFound"
-                      style="height: 140px; max-width: 150px"
-                    />
-                  </template>
-                </q-img>
-              </div>
-              <q-separator
-                color="blue-grey-4"
-                inset
-                vertical
-                class="q-ml-lg q-mr-lg"
-              />
-              <div class="col-md-8 col-xs-12">
-                <p class="text-weight-bold text-blue-grey-8">
-                  {{ creator.presentation_name }}
-                </p>
-                <p class="q-mt-lg text-blue-grey-8" v-html="creator.bio" />
-              </div>
-            </div>
-            <q-separator
-              color="blue-grey-1"
-              inset
-              class="q-mt-lg q-mb-lg full-width"
-            />
+            <q-card flat class="bg-grey-2 q-mb-sm full-width default-rounded">
+              <q-item :clickable="false">
+                <q-item-section avatar>
+                  <q-avatar>
+                    <img :src="creator.image" />
+                  </q-avatar>
+                </q-item-section>
+
+                <q-item-section>
+                  <q-item-label>{{ creator.presentation_name }}</q-item-label>
+                  <q-item-label caption>{{ creator.bio }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </q-card>
           </div>
+          <!--
           <div class="column text-left">
             <p class="text-weight-bold text-blue-grey-8">
               Conquiste seus sonhos aqui
@@ -177,49 +152,56 @@
               Obtenha habilidades sob demanda para impressionar qualquer pessoa
             </p>
           </div>
-        </div>
+        --></div>
       </div>
-      <div :class="{ 'col-12': wrappedLayout, 'col-4': !wrappedLayout }">
+      <div
+        :class="{
+          'col-12': $q.screen.width < 800,
+          'col-4': $q.screen.width >= 800,
+        }"
+      >
         <div
           class="default-card-border full-height default-rounded bg-white q-pa-lg"
           :class="{
-            'q-ml-lg': !wrappedLayout,
-            'column reverse': wrappedLayout,
+            'q-ml-lg': $q.screen.width >= 800,
+            column: $q.screen.width < 800,
           }"
         >
           <q-btn
-            class="default-rounded text-weight-regular full-width"
             unelevated
             color="dark"
             @click="confirm = true"
             :label="$t('missions.enroll')"
-            :class="{
-              'q-mb-lg': !wrappedLayout,
-              'q-mt-lg column reverse': wrappedLayout,
-            }"
+            class="default-rounded text-weight-bolder full-width q-pa-md"
+            style="font-size: 14pt;"
           />
-          <div class="column">
+          <div class="column q-mt-md">
             <div
-              class="points-to-win full-width row no-wrap text-red"
               v-if="course.points_if_complete"
+              class="text-red-8 text-center"
+              :class="{
+                'q-mt-md': $q.screen.width <= 800,
+              }"
             >
-              <q-icon
-                name="monetization_on"
-                size="1.5em"
-                class="q-pr-lg self-center"
-              />
-              <span class="text-weight-light"
-                >Ganhe até
-                <b
-                  >{{ parseFloat(course.points_if_complete) }} créditos +
-                  variável</b
-                >
+              <span style="font-size: 12pt;">
+                <q-icon name="monetization_on" class="label-color" />
+                <span class="text-weight-light"
+                  >Ganhe até
+                  <b
+                    >{{ parseFloat(course.points_if_complete) }} créditos +
+                    variável</b
+                  >
+                </span>
                 ao completar o curso</span
               >
             </div>
-            <p class="text-weight-bold q-mt-lg">
-              Este treinamento inclui:
-            </p>
+
+            <p class="text-weight-bold q-mt-lg text-uppercase"></p>
+            <div
+              class="text-h6 text-uppercase"
+              v-html="$t('Este treinamento inclui:')"
+            />
+
             <div
               class="row no-wrap text-grey-7 q-mt-md"
               v-show="contentCourse.video"
@@ -272,8 +254,8 @@
           <q-avatar icon="school" color="dark" text-color="white" />
           <span class="q-ml-sm">Você está liberando esse curso</span>
           <div class="column">
-            <p class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md">
-              {{ course.name }}
+            <p class="q-mt-lg text-weight-bold text-blue-grey-9 text-uppercase">
+              Curso: {{ course.name }}
             </p>
             <p
               class="q-mt-lg text-weight-bold text-blue-grey-9 q-mb-md"
@@ -292,9 +274,8 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat   :label="$t('global.cancel')" color="dark" v-close-popup />
+          <q-btn flat :label="$t('global.cancel')" color="dark" v-close-popup />
           <q-btn
-            flat
             label="Confirmar"
             color="dark"
             @click="enrollCourse"
@@ -313,9 +294,8 @@ import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { isJson } from "@/shared/helpers/stringManipulations";
 import { useRoute, useRouter } from "vue-router";
+import { computed, onMounted, ref } from "vue";
 import { filter, isArray } from "lodash";
-import { computed, ref } from "vue";
-import { Platform } from "quasar";
 
 const { useActions } = createNamespacedHelpers("courses");
 const UseAssents = createNamespacedHelpers("assents");
@@ -326,10 +306,7 @@ export default {
   components: { CourseItem, ContentControl },
 
   setup() {
-    const wrappedLayout = ref(
-        Platform.is.mobile || document.body.getBoundingClientRect().width < 800
-      ),
-      route = useRoute(),
+    const route = useRoute(),
       router = useRouter();
 
     const { fetchCourseBySlug, actionToEnrollCourse } = useActions([
@@ -348,33 +325,25 @@ export default {
         return ImgNotFound;
       } else if (isJson(course.value.images_videos)) {
         return JSON.parse(course.value.images_videos).capa_medium;
-      } else {
-        return course.value.images_videos;
-      }
+      } else return course.value.images_videos;
     });
 
     const what_will_learn = computed(() => {
-      if (course.value === null) {
-        return [];
-      } else if (isJson(course.value.what_will_learn)) {
+      if (course.value === null) return [];
+      else if (isJson(course.value.what_will_learn)) {
         return JSON.parse(course.value.what_will_learn);
       } else if (isArray(course.value.what_will_learn)) {
         return course.value.what_will_learn;
-      } else {
-        return course.value.what_will_learn;
-      }
+      } else return course.value.what_will_learn;
     });
 
     const requisites = computed(() => {
-      if (course.value === null) {
-        return [];
-      } else if (isJson(course.value.skills_required)) {
+      if (course.value === null) return [];
+      else if (isJson(course.value.skills_required)) {
         return JSON.parse(course.value.skills_required);
       } else if (isArray(course.value.skills_required)) {
         return course.value.skills_required;
-      } else {
-        return course.value.skills_required;
-      }
+      } else return course.value.skills_required;
     });
 
     const contentCourse = computed(() => {
@@ -409,15 +378,9 @@ export default {
       fetchCourseBySlug({
         slug: route.params.slug,
       })
-        .then((c) => {
-          course.value = c;
-        })
-        .finally(() => {
-          in_request.value = false;
-        });
+        .then((c) => (course.value = c))
+        .finally(() => (in_request.value = false));
     };
-
-    fetchCourse();
 
     const enrollCourse = () => {
       actionToEnrollCourse({ id: course.value.id })
@@ -427,23 +390,22 @@ export default {
         })
         .catch(({ errors }) => {
           notifyError();
-          if (errors) {
-            Object.values(errors).forEach(notifyError);
-          }
+          if (errors) Object.values(errors).forEach(notifyError);
         });
     };
+
+    onMounted(() => fetchCourse());
 
     return {
       expand_description: ref(false),
       course,
-      wrappedLayout,
       confirm,
       what_will_learn,
       requisites,
       contentCourse,
-      enrollCourse,
       ImgNotFound,
       imageThumb,
+      enrollCourse,
     };
   },
 };
