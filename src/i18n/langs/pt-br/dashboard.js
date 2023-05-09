@@ -6,7 +6,12 @@ export default {
     my_points: "Meus Créditos: <strong>{value}</strong>",
     exit: "Sair",
   },
-
+  greeting: "<b>{time}</b>, {name}",
+  pending_docs:
+    "Seu perfil está incompleto! É de extrema importância que complete seu cadastro para que você possa realizar futuros resgates.",
+  pending_docs_message:
+    "Complete seu cadastro para que você possa realizar futuros resgates!",
+  click_to_Show: "Clique para visualizar",
   title: "Dashboard",
   visitors: "Visitantes",
   voucher_title: "Voucher",

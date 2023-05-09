@@ -140,7 +140,7 @@ export default {
         document_ie: "pj_ie",
         nome: "pj_nome_contato",
         email_contact: "pj_email_contato",
-        document_cpf_contact: "pj_cpf_contato",
+        document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
       };
 
     let isJuridic =
@@ -179,6 +179,9 @@ export default {
 
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
+
+        if ("pf_cpf" in payload)
+          payload.pf_cpf = payload.pf_cpf.replace(/\D/g, "");
 
         updateUserPartnerAction(payload)
           .then(() => {
