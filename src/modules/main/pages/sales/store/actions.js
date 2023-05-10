@@ -47,14 +47,16 @@ export const fetchOrdersAction = (
       include_cancelled: true,
     };
 
-    let params = payload
+    let params = payload.payload
       ? {
           ...payload,
           ...commonPayload,
+          page: payload.page,
         }
       : {
           ...state.period,
           ...commonPayload,
+          page: payload.page,
         };
 
     services.sales
