@@ -37,13 +37,7 @@
       :key="`sale-skeleton-${sale}`"
     />
   </div>
-  <div class="q-pa-lg flex flex-center">
-    <pagination
-      :disabled="in_request"
-      :resource="pagination"
-      :repository="fetchOrdersAction"
-    />
-  </div>
+
   <div class="q-pa-lg flex flex-center">
     <q-pagination
       color="black"
@@ -60,24 +54,22 @@
 import SaleItemSkeleton from "@/modules/main/pages/sales/components/sale-item-skeleton";
 import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Pagination from "@/modules/main/components/pagination";
 import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
+import { onMounted, ref, watch } from "vue";
 import period from "./components/period";
 import { parseDateRange } from "./setup";
-import { onMounted, ref, watch } from "vue";
 import Cookies from "js-cookie";
 
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
 export default {
   components: {
-    NoSales,
-    SaleItemSkeleton,
-    Pagination,
     period,
-    pageTitle,
+    NoSales,
     saleItem,
+    pageTitle,
+    SaleItemSkeleton,
   },
 
   setup() {
