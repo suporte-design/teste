@@ -107,8 +107,8 @@ export default {
     const filter = (value, tab) => {
       const routeParams =
         route.name == "public.missions"
-          ? { page: value }
-          : { slug: slug.value, page: value };
+          ? { page: value, vigente: true }
+          : { slug: slug.value, page: value, vigente: true };
 
       if (tab === "notEnrolled") fetchPublicMissions(routeParams);
       else fetchPublicFinished(routeParams);
@@ -136,7 +136,9 @@ export default {
         });
 
       fetchPublicMissions(
-        route.name == "public.missions" ? {} : { slug: slug.value }
+        route.name == "public.missions"
+          ? {}
+          : { slug: slug.value, vigente: true }
       );
       fetchPublicFinished(
         route.name == "public.missions" ? {} : { slug: slug.value }

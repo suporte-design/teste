@@ -54,7 +54,7 @@ export const setPublicHeader = ({ commit }, payload) => {
 };
 
 export const fetchMissionsServices = ({ dispatch }) => {
-  dispatch("fetchMissions");
+  dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
   dispatch("fetchFinishedMissions", {
     status: ["mission_finished", "mission_paid"],
