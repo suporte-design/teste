@@ -20,13 +20,6 @@
   />
 
   <period :disabled="in_request" />
-  <div class="q-pa-md flex flex-center">
-    <pagination
-      :disabled="in_request"
-      :resource="pagination"
-      :repository="fetchOrdersAction"
-    />
-  </div>
 
   <div class="column" v-if="!in_request">
     <no-sales v-if="sales.length === 0" />
@@ -44,11 +37,15 @@
       :key="`sale-skeleton-${sale}`"
     />
   </div>
+
   <div class="q-pa-lg flex flex-center">
-    <pagination
-      :disabled="in_request"
-      :resource="pagination"
-      :repository="fetchOrdersAction"
+    <q-pagination
+      color="black"
+      :max-pages="5"
+      direction-links
+      boundary-numbers
+      v-model="current"
+      :max="pagination.last_page"
     />
   </div>
 </template>
@@ -57,27 +54,27 @@
 import SaleItemSkeleton from "@/modules/main/pages/sales/components/sale-item-skeleton";
 import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import Pagination from "@/modules/main/components/pagination";
 import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
+import { onMounted, ref, watch } from "vue";
 import period from "./components/period";
 import { parseDateRange } from "./setup";
-import { onMounted } from "vue";
 import Cookies from "js-cookie";
 
 const { useGetters, useActions } = createNamespacedHelpers("sales");
 
 export default {
   components: {
-    NoSales,
-    SaleItemSkeleton,
-    Pagination,
     period,
-    pageTitle,
+    NoSales,
     saleItem,
+    pageTitle,
+    SaleItemSkeleton,
   },
 
   setup() {
+    const current = ref(1);
+
     const { in_request, sales, pagination, order_cycle } = useGetters({
         in_request: "getInRequest",
         sales: "getOrders",
@@ -93,14 +90,17 @@ export default {
       const searchParams = Cookies.get("route-param-search");
       if (searchParams) {
         const data = parseDateRange(searchParams);
-        fetchOrdersAction(data.params);
+        fetchOrdersAction({ page: current.value, payload: data.params });
         Cookies.remove("route-param-search");
-      } else fetchOrdersAction();
+      } else fetchOrdersAction({ page: current.value });
       fetchParametersByKeys({ keys: ["show_order_cycle"] });
     });
 
+    watch(current, (value) => fetchOrdersAction({ page: value }));
+
     return {
       sales,
+      current,
       pagination,
       in_request,
       order_cycle,

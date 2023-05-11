@@ -17,7 +17,7 @@
       :label="$t('global.period')"
     />
   </div>
-  <div class="q-mt-md" v-if="periodData">
+  <div class="q-mt-md q-mb-md" v-if="periodData">
     <q-badge align="top" color="grey-7" class="q-pa-md">{{
       getLabel(periodData)
     }}</q-badge>
@@ -74,7 +74,7 @@ export default {
       ]),
       periodChanged = (inputValue) => {
         setPeriodValue({ period: inputValue.value }).then(() =>
-          fetchOrdersAction()
+          fetchOrdersAction({ page: 1 })
         );
       };
 
