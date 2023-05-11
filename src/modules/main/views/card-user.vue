@@ -25,7 +25,7 @@
                   $t("dashboard.card_user.my_account")
                 }}</span></q-item-section
               >
-              <q-item-section side v-if="partner.id != 7112"
+              <q-item-section side
                 ><q-item-label class="bg-grey-2 q-pa-sm" caption>{{
                   $t("dashboard.card_user.id", { id: user.parceiro })
                 }}</q-item-label></q-item-section
