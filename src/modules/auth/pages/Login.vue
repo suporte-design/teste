@@ -55,7 +55,11 @@
         {{ $t("login.forgetPassword") }}
       </q-item-label>
     </q-item>
-    <q-item @click="redirectToSignUp()" clickable>
+    <q-item
+      @click="redirectToSignUp()"
+      clickable
+      v-if="hasOtherSignUp != 'not_avaible'"
+    >
       <q-item-label>
         {{ $t("login.createAccount") }}
       </q-item-label>
@@ -164,6 +168,7 @@ export default {
       schema,
       partner,
       in_request,
+      hasOtherSignUp,
       initialValues,
       onSubmit,
       redirectToSignUp,
