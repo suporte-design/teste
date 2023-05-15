@@ -147,7 +147,6 @@ export const setVisitorsData = ({ commit }, payload) => {
  * @param payload
  */
 export const setDocsPending = ({ commit }, payload) => {
-  console.log("setDocsPending", payload);
   commit(types.SET_DOC_PENDING_DASH, payload);
 };
 

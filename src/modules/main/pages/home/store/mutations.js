@@ -159,7 +159,6 @@ export default {
   },
 
   [types.SET_DOC_PENDING_DASH](state, data) {
-    console.log(data);
     state.doc_pending_dash = data;
   },
 };
