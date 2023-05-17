@@ -151,6 +151,22 @@ export const setDocsPending = ({ commit }, payload) => {
 };
 
 /**
+ * @param commit
+ * @param payload
+ */
+export const setCompaniesList = ({ commit }, payload) => {
+  commit(types.SET_COMPANIES_LIST, payload);
+};
+
+/**
+ * @param commit
+ * @param payload
+ */
+export const setCompaniesRegisteredList = ({ commit }, payload) => {
+  commit(types.SET_COMPANIES_REGISTERED_LIST, payload);
+};
+
+/**
  * fetch show up
  *
  * @param dispatch
@@ -500,6 +516,30 @@ export const fetchDocsPendingDash = ({ dispatch }) => {
       .getDocsPendingDash()
       .then((data) => {
         dispatch("setDocsPending", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCompaniesList = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getCompaniesList()
+      .then((data) => {
+        dispatch("setCompaniesList", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCompaniesRegisteredList = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getCompaniesRegisteredList()
+      .then((data) => {
+        dispatch("setCompaniesRegisteredList", data);
         resolve();
       })
       .catch((error) => reject(error));

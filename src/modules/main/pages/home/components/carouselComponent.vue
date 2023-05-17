@@ -18,6 +18,7 @@
       />
     </q-carousel>
   </div>
+  {{ getBanner }}
 </template>
 
 <script>

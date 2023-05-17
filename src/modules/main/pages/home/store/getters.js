@@ -391,3 +391,8 @@ function transformObjectToArray(obj) {
 
   return newArray;
 }
+
+export const getCompaniesList = (state) => state.companies_list || [];
+
+export const getCompaniesRegisteredList = (state) =>
+  state.companies_registered_list || [];

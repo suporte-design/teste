@@ -1,20 +1,35 @@
 <template>
-  <q-card flat class=" full-height">
-    <q-card-section class="text-center ">
+  <q-card flat class="default-rounded">
+    <q-card-section class="text-center">
       <q-badge outline rounded color="green" class="q-pa-sm">
         {{ "Aprovado" }}
       </q-badge>
     </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.image" />
+      <img :src="data.logo_foto_link" />
       <q-item-label lines="3" class="text-justify">{{
-        data.description
+        "data.description"
       }}</q-item-label>
     </div>
-    <q-card-section class="row">
-      <q-space />
-      <q-btn dense flat icon="open_in_new" color="black" />
-    </q-card-section>
+
+    <q-card-actions align="right">
+      <q-btn dense flat icon="delete" color="red">
+        <q-tooltip>
+          {{ $t("dashboard.flip.cards.exit") }}
+        </q-tooltip>
+      </q-btn>
+      <q-btn
+        dense
+        flat
+        color="black"
+        icon="open_in_new"
+        @click="redirect(data.slug)"
+      >
+        <q-tooltip>
+          {{ $t("dashboard.flip.cards.access") }}
+        </q-tooltip>
+      </q-btn>
+    </q-card-actions>
   </q-card>
 </template>
 
@@ -32,7 +47,9 @@ export default defineComponent({
   },
 
   setup() {
-    return {};
+    const redirect = (slug) => window.open(`/${slug}/login`, "_blank");
+
+    return { redirect };
   },
 });
 </script>

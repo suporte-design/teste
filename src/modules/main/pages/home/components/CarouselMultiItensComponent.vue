@@ -18,14 +18,20 @@
         v-for="(group, i) in formatData(data, groupSize)"
       >
         <div
-          class="row fit justify-start items-center  q-gutter-xs q-col-gutter-lg no-wrap"
+          class="row fit justify-start items-center  q-gutter-xs  no-wrap"
+          :class="$q.screen.width > 900 ? 'q-col-gutter-lg' : 'q-col-gutter-sm'"
         >
           <div
             :key="y"
-            class="col-12 col-md-3"
+            class="col-12 full-height"
+            :class="groupGrid"
             v-for="(item, y) in group.items"
           >
-            <component :is="itemName" :data="item" />
+            <component
+              :is="itemName"
+              :data="item"
+              :class="{ 'full-height': isFullHeight }"
+            />
           </div>
         </div>
       </q-carousel-slide>
@@ -36,6 +42,7 @@
 <script>
 import CardFlipPartnerActive from "./CardFlipPartnerActive.vue";
 import CardFlipPartnerSubscribe from "./CardFlipPartnerSubscribe.vue";
+import CardFlipPartnerMission from "./CardFlipPartnerMission.vue";
 import { defineComponent, ref } from "vue";
 
 export default defineComponent({
@@ -46,6 +53,8 @@ export default defineComponent({
     CardFlipPartnerActive,
     // eslint-disable-next-line vue/no-unused-components
     CardFlipPartnerSubscribe,
+    // eslint-disable-next-line vue/no-unused-components
+    CardFlipPartnerMission,
   },
 
   props: {
@@ -60,6 +69,14 @@ export default defineComponent({
     groupSize: {
       type: Number,
       default: 4,
+    },
+    groupGrid: {
+      type: String,
+      default: "col-md-3",
+    },
+    isFullHeight: {
+      type: Boolean,
+      default: true,
     },
   },
 

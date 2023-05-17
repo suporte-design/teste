@@ -101,7 +101,7 @@ export default {
   publicMissions: () => ({
     method: "GET",
     url: "/api/v1/missions/public?",
-    baseURL: baseUrlMissions,
+    baseURL: "https://api.flip.net.br/flip-missions", //baseUrlMissions,
   }),
 
   /**
@@ -121,7 +121,7 @@ export default {
   showPublicMission: () => ({
     method: "GET",
     url: "/api/v1/missions/public/{slug}",
-    baseURL: baseUrlMissions,
+    baseURL: "https://api.flip.net.br/flip-missions", //baseUrlMissions,
   }),
 
   /**
@@ -131,7 +131,7 @@ export default {
   showPublicHeader: () => ({
     method: "GET",
     url: "/api/v1/assets/public/list-by-company",
-    baseURL: baseURL,
+    baseURL: "https://api.flip.net.br/new-flip", //baseURL,
   }),
 
   /**

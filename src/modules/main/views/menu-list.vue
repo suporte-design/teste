@@ -6,11 +6,7 @@
         :miniState="miniState"
         v-if="!getDefaultRoutes(route)"
       />
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'courses' && getCoursesTotal > 0"
-      />
+
       <menu-item
         :route="route"
         :miniState="miniState"
@@ -21,11 +17,17 @@
         :miniState="miniState"
         v-else-if="route.name == 'my-points.how-get' && partner.id != 7112"
       />
-            <menu-item
+      <menu-item
         :route="route"
         :miniState="miniState"
         v-else-if="route.name == 'commission' && partner.id != 69569"
-      /> 
+      />
+
+      <menu-item
+        :route="route"
+        :miniState="miniState"
+        v-else-if="route.name == 'courses' && getCoursesTotal > 0"
+      />
       <menu-item
         :route="route"
         :miniState="miniState"
@@ -37,7 +39,7 @@
         :miniState="miniState"
         v-else-if="route.name == 'forum' && showItem"
       />
-      
+
       <menu-item
         @click="signOut()"
         :route="route"
@@ -58,10 +60,10 @@ import { useActions, useGetters } from "vuex-composition-helpers";
 import ContactComponent from "./contact-component.vue";
 import MenuItem from "./menu-item.vue";
 import { useRouter } from "vue-router";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, defineComponent } from "vue";
 import { sortBy } from "lodash";
 
-export default {
+export default defineComponent({
   name: "menu-list",
 
   props: {
@@ -87,7 +89,7 @@ export default {
         "missions",
         "store",
         "my-points.how-get",
-        "commission"
+        "commission",
       ]),
       showModal = ref(false),
       showItem = ref(false);
@@ -146,5 +148,5 @@ export default {
       },
     };
   },
-};
+});
 </script>
