@@ -15,7 +15,9 @@
           >
         </q-card-section>
         <div
-          v-if="parseFloat(data.amount) < parseFloat(data.min_value)"
+          v-if="
+            parseFloat(data.amount) < parseFloat(data.min_value) || disabled
+          "
           class="row justify-center"
           style="width: 100%"
         >
@@ -30,6 +32,7 @@
         <div v-else class="row justify-center" style="width: 100%">
           <q-btn
             color="black"
+            :disabled="disabled"
             class="button-select"
             :label="`${titleButton}`"
             @click="$emit('openModal', item)"
@@ -78,6 +81,10 @@ export default {
     category: {
       type: String,
       required: true,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
     },
   },
 

@@ -289,6 +289,7 @@
       :value="toMoneyLabel(parseInt(item.preco))"
       :item="item"
       :data="data"
+      :disabled="disabled"
       v-on:openModal="openModal"
       v-on:openDetails="openDetails"
     />
@@ -327,6 +328,10 @@ export default {
     },
     data: {
       type: Object,
+      required: true,
+    },
+    disabled: {
+      type: Boolean,
       required: true,
     },
   },
@@ -386,8 +391,7 @@ export default {
               window.location.reload();
             });
           })
-          .catch(() => notifyError())
-
+          .catch(() => notifyError());
       }
     };
 

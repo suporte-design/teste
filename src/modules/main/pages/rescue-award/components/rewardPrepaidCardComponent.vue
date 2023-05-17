@@ -155,7 +155,11 @@
             <q-btn
               color="black"
               type="submit"
-              :disable="!wasRead || !getPrePaidCardElegible.elegible"
+              :disable="
+                !wasRead ||
+                  !getPrePaidCardElegible.elegible ||
+                  doc_pend.unfilled == 1
+              "
               class="button-style"
               :label="$t('global.send')"
             />
@@ -284,6 +288,10 @@ export default {
     },
     recuse_in_request: {
       type: Boolean,
+      required: true,
+    },
+    doc_pend: {
+      type: Object,
       required: true,
     },
   },
