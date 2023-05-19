@@ -7,6 +7,7 @@
     >
       <span class="widget-separator" />
       <widget
+        :button_title="v.button_title"
         :skeleton="v.on_request"
         :details="v.details"
         :type="v.type"
@@ -18,6 +19,8 @@
         :icon="v.icon"
         :sub_label="v.sub_label || null"
         :tooltip_message="v.tooltip_message"
+        :button_icon="v.button_icon"
+
       />
     </div>
   </div>

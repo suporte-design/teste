@@ -32,12 +32,8 @@
           <div class="row">
             <div class="col-md-6">
               {{ title }}
-              <div class="title-more-info" v-if="link">
-                <a :href="link" class="text-capitalize text-ds-grey">{{
-                  $t("dashboard.more_info")
-                }}</a>
-              </div>
-              <div v-else><br /></div>
+
+              <div><br /></div>
             </div>
             <div class="col">
               <q-btn
@@ -103,6 +99,22 @@
             <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
           </div>
         </div>
+        <div class="row justify-center">
+          <q-btn
+            v-if="showRescueButton(button_title, value) && button_title"
+            :href="link"
+            color="ds-grey"
+            outline
+            size="sm"
+            ><q-icon :name="button_icon" class="q-px-sm"></q-icon
+            >{{ $t(button_title) }}
+          </q-btn>
+          <span
+            v-if="!showRescueButton(button_title, value)"
+            class="text-center text-ds-grey"
+            > {{ $t("dashboard.reward_no_points_message") }}
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -164,6 +176,14 @@ export default {
     icon: {
       type: String,
     },
+    button_title: {
+      required: false,
+      type: String,
+    },
+    button_icon: {
+      required: false,
+      type: String,
+    },
   },
 
   setup() {
@@ -188,6 +208,13 @@ export default {
           return `-100+ `;
         } else {
           return value;
+        }
+      },
+      showRescueButton(buttonTitle, value) {
+        if (buttonTitle == "dashboard.reward_rescue_button" && value <= 0) {
+          return false;
+        } else {
+          return true;
         }
       },
       colorFeeling: {
