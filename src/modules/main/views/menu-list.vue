@@ -1,51 +1,41 @@
 <template>
   <q-list padding class="fat">
-    <template v-for="(route, key) in routes" :key="key">
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-if="!getDefaultRoutes(route)"
-      />
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'courses' && getCoursesTotal > 0"
-      />
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'store' && partner.id != 7112"
-      />
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'my-points.how-get' && partner.id != 7112"
-      />
-            <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'commission' && partner.id != 69569"
-      /> 
-      <menu-item
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'missions' && getMenuParam"
-      />
-      <menu-item
-        @click="showModalFunc()"
-        :route="route"
-        :miniState="miniState"
-        v-else-if="route.name == 'forum' && showItem"
-      />
-      
+    <template v-if="hasRoutes">
+      <template v-for="(route, key) in filterRoutes(routes)" :key="key">
+        <menu-item
+          :route="route"
+          :miniState="miniState"
+          v-if="route.name != 'forum' || route.name != 'exit'"
+        />
+        <menu-item
+          @click="showModalFunc()"
+          :route="route"
+          :miniState="miniState"
+          v-else-if="route.name == 'forum' && showItem"
+        />
+      </template>
       <menu-item
         @click="signOut()"
-        :route="route"
+        :route="{
+          meta: {
+            sort: 11,
+            isRouteExit: true,
+            visible: true,
+            label: 'dashboard.card_user.exit',
+            icon: 'logout',
+          },
+        }"
         :miniState="miniState"
-        v-else-if="route.name == 'exit'"
+      />
+    </template>
+    <template v-else>
+      <menu-item-skeleton
+        v-for="(e, i) in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+        :key="i"
       />
     </template>
   </q-list>
+
   <contact-component
     v-model="showModal"
     @closeThisModal="showModalFunc()"
@@ -55,13 +45,15 @@
 
 <script>
 import { useActions, useGetters } from "vuex-composition-helpers";
+import MenuItemSkeleton from "./skeleton/menu-item-skeleton.vue";
 import ContactComponent from "./contact-component.vue";
 import MenuItem from "./menu-item.vue";
 import { useRouter } from "vue-router";
-import { ref, onMounted } from "vue";
 import { sortBy } from "lodash";
 
-export default {
+import { ref, onMounted, defineComponent } from "vue";
+
+export default defineComponent({
   name: "menu-list",
 
   props: {
@@ -70,26 +62,13 @@ export default {
     },
   },
 
-  components: { ContactComponent, MenuItem },
+  components: { ContactComponent, MenuItem, MenuItemSkeleton },
 
   setup() {
-    const routes = sortBy(
-        useRouter()
-          .getRoutes()
-          .filter((r) => r.meta.visible),
-        (r) => r.meta.sort,
-        "asc"
-      ),
-      customRoutes = ref([
-        "courses",
-        "forum",
-        "exit",
-        "missions",
-        "store",
-        "my-points.how-get",
-        "commission"
-      ]),
-      showModal = ref(false),
+    const menuRoutes = ref([]),
+      hasRoutes = ref(false);
+
+    const showModal = ref(false),
       showItem = ref(false);
 
     const {
@@ -97,34 +76,43 @@ export default {
         fetchCustomerServiceAction,
         fetchAllCourses,
         fetchMissionMenu,
+        fetchAlcadas,
       } = useActions({
         signOutAction: "auth/signOutAction",
         fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
         fetchAllCourses: "courses/fetchAllCourses",
         fetchMissionMenu: "views/fetchMissionMenu",
+        fetchAlcadas: "views/fetchAlcadas",
       }),
       {
         getCustomerService,
         getCoursesTotal,
         getMenuParam,
         partner,
+        menus,
       } = useGetters({
         getCustomerService: "partner/getCustomerService",
         getCoursesTotal: "courses/getCoursesTotal",
         getMenuParam: "views/getMenuParam",
         partner: "partner/getPartner",
+        menus: "views/getAlcadas",
       });
 
-    const signOut = () => signOutAction().finally(() => location.reload()),
-      getDefaultRoutes = (route) => customRoutes.value.includes(route.name);
+    let routes = sortBy(
+      useRouter()
+        .getRoutes()
+        .filter((r) => r.meta.visible),
+      (r) => r.meta.sort,
+      "asc"
+    );
+
+    const filterRoutes = (routes) =>
+      routes.filter((r) => menus.value.includes(r.name));
 
     onMounted(() => {
+      fetchAlcadas().then(() => (hasRoutes.value = true));
       fetchAllCourses();
-
-      fetchMissionMenu({
-        keys: ["mission_menu"],
-      });
-
+      fetchMissionMenu({ keys: ["mission_menu"] });
       fetchCustomerServiceAction().then(() => {
         if (Object.keys(getCustomerService.value).length)
           showItem.value = !showItem.value;
@@ -132,19 +120,20 @@ export default {
     });
 
     return {
+      menus,
       partner,
       routes,
+      menuRoutes,
+      hasRoutes,
       showItem,
       showModal,
       getMenuParam,
       getCoursesTotal,
       getCustomerService,
-      signOut,
-      getDefaultRoutes,
-      showModalFunc: () => {
-        showModal.value = !showModal.value;
-      },
+      filterRoutes,
+      showModalFunc: () => (showModal.value = !showModal.value),
+      signOut: () => signOutAction().finally(() => location.reload()),
     };
   },
-};
+});
 </script>

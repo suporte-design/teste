@@ -159,7 +159,18 @@ export default {
   },
 
   [types.SET_DOC_PENDING_DASH](state, data) {
-    console.log(data);
     state.doc_pending_dash = data;
+  },
+
+  [types.SET_COMPANIES_LIST](state, data) {
+    state.companies_list = data;
+  },
+
+  [types.SET_COMPANIES_REGISTERED_LIST](state, data) {
+    state.companies_registered_list = data;
+  },
+
+  [types.SET_FLIP_THUMB](state, data) {
+    state.flip_thumb = data;
   },
 };

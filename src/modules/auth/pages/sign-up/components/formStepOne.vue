@@ -173,6 +173,7 @@ export default {
         type_person: personType.value,
         facebook_id: route.query.id || null,
       };
+      console.log(data);
       emit("finished", data);
     };
 

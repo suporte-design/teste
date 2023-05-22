@@ -66,7 +66,6 @@
 </template>
 
 <script>
-3;
 import docsPendComponent from "../../rescue-award/components/docsPendComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { onMounted, ref } from "vue";

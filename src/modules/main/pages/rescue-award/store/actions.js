@@ -144,13 +144,11 @@ export const setCanRescuePrePaidCard = ({ commit }, response) => {
  * @returns {*}
  */
 export const fetchReward = ({ dispatch }) => {
-
   return new Promise((resolve, reject) => {
     dispatch("setInRequest", true);
     services.rescue_award
       .getRewardInfo()
       .then(async (resources) => {
-
         dispatch("setRewardInfo", resources);
         await dispatch("fetchRewardsOpened");
         await dispatch("fetchLastRewardsOpened");
@@ -499,7 +497,6 @@ export const fetchCanRescuePaidCard = ({ dispatch }) => {
       .canRescuePrePaidCard()
       .then((response) => {
         dispatch("setCanRescuePrePaidCard", response);
-        console.log(response);
         resolve();
       })
       .catch((error) => {

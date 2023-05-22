@@ -104,4 +104,24 @@ export default {
     method: "GET",
     url: "/api/v1/partner/data-check",
   }),
+
+  getCompaniesList: () => ({
+    method: "GET",
+    url: "/api/v1/partner/list-parent-to-select",
+  }),
+
+  getCompaniesRegisteredList: () => ({
+    method: "GET",
+    url: "/api/v1/partner/list-parent-registered",
+  }),
+
+  getAlcadas: () => ({
+    method: "GET",
+    url: "/api/v1/alcadas",
+  }),
+
+  subscribePartner: () => ({
+    method: "POST",
+    url: "api/v1/partner/copy-partner",
+  }),
 };
