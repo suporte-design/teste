@@ -119,7 +119,10 @@ export const rewardWidgets = (state) => {
       icon: "available.png",
       value: state.reward_points_received || 0,
       type: "number",
+      link: "my-points/awards/all",
       tooltip_message: "dashboard.tooltip_message.reward_points_received",
+      button_title: "dashboard.reward_extract_button",
+      button_icon: "receipt_long",
     },
     {
       ...conf,
@@ -127,8 +130,9 @@ export const rewardWidgets = (state) => {
       icon: "rescued.png",
       value: state.reward_points_rescue || 0,
       type: "number",
-      link: "my-points/awards/all",
       tooltip_message: "dashboard.tooltip_message.reward_points_rescue",
+      button_title: "",
+      button_icon: "",
     },
     {
       ...conf,
@@ -138,6 +142,8 @@ export const rewardWidgets = (state) => {
       type: "number",
       sub_label: "(nos próximos 3 meses)",
       tooltip_message: "dashboard.tooltip_message.reward_points_expired",
+      button_title: "",
+      button_icon: "",
     },
     {
       ...conf,
@@ -147,6 +153,8 @@ export const rewardWidgets = (state) => {
       type: "number",
       link: "my-points/award",
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
+      button_title: "dashboard.reward_rescue_button",
+      button_icon: "payments",
     },
   ];
 
