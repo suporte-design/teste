@@ -1,6 +1,5 @@
 <template>
   <div v-if="initialized">
-    <dash-title class="q-mb-lg" />
 
     <pending-docs />
 
@@ -91,7 +90,6 @@ import LastPointsReleased from "./components/lastPointsReleased";
 import carouselComponent from "./components/carouselComponent";
 import WidgetsContainer from "./components/widgetsContainer";
 import PendingDocs from "./components/pending-docs";
-import DashTitle from "./components/dashTitle";
 import Products from "./components/products";
 import ShareNow from "./components/shareNow";
 import MyStore from "./components/myStore";
@@ -118,7 +116,6 @@ export default {
     Voucher,
     MyStore,
     ShareNow,
-    DashTitle,
     PendingDocs,
     ChecklistBanner,
     DateRangePicker,
