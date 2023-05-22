@@ -248,7 +248,10 @@ export const fetchPublicHeader = ({ dispatch }, payload) => {
         dispatch("setPublicHeader", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        dispatch("setPublicHeader", []);
+        reject(error);
+      });
   });
 };
 

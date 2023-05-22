@@ -1,0 +1,90 @@
+<template>
+  <q-card flat class="default-rounded">
+    <q-card-section class="row">
+      <q-space />
+      <q-btn dense flat icon="add" color="black" @click="modal = true">
+        <q-tooltip>
+          {{ $t("dashboard.flip.cards.subscribe") }}
+        </q-tooltip>
+      </q-btn>
+    </q-card-section>
+    <div class="q-pr-md q-pl-md text-center">
+      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 6em;" />
+      <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">{{
+        data.biography
+          ? data.biography
+          : $t("dashboard.flip.cards.no_biography", { company: data.nome })
+      }}</q-item-label>
+    </div>
+
+    <!-- Modal -->
+    <q-dialog v-if="modal" v-model="modal" persistent>
+      <q-card>
+        <q-bar class="bg-black">
+          <q-space />
+          <q-btn dense flat color="white" icon="close" v-close-popup>
+            <q-tooltip>{{ $t("global.close") }}</q-tooltip>
+          </q-btn>
+        </q-bar>
+        <q-card-section>
+          <div class="q-pr-md q-pl-md text-center">
+            <img :src="data.logo_foto_link" />
+          </div>
+          <div
+            class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
+            v-html="$t('dashboard.flip.subscribe_msg', { name: data.nome })"
+          />
+        </q-card-section>
+        <q-card-actions align="right">
+          <q-btn
+            flat
+            color="black"
+            v-close-popup
+            :label="$t('global.cancel')"
+          />
+          <q-btn
+            color="black"
+            :label="$t('global.confirm')"
+            @click="subscribePartner(data.slug)"
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
+  </q-card>
+</template>
+
+<script>
+import { useGetters, useActions } from "vuex-composition-helpers";
+import { notifySuccess } from "@/shared/helpers/notify";
+import { defineComponent, ref } from "vue";
+
+export default defineComponent({
+  name: "CardFlipPartnerSubscribe",
+
+  props: {
+    data: {
+      type: Object,
+      required: true,
+    },
+  },
+
+  setup() {
+    const modal = ref(false);
+
+    const { partner } = useGetters({
+        partner: "partner/getPartner",
+      }),
+      { subscribe } = useActions({
+        subscribe: "home/fetchSubscribePartner",
+      });
+
+    const subscribePartner = (slug_parent) =>
+      subscribe({ slug_parent }).then(() => {
+        notifySuccess("Inscrição realizada com sucesso!");
+        modal.value = false;
+      });
+
+    return { modal, partner, subscribePartner };
+  },
+});
+</script>

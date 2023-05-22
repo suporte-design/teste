@@ -19,3 +19,8 @@ export const getCardLink = ({ links }) => {
     icon: link.var,
   }));
 };
+
+/**
+ * @param alcadas
+ */
+export const getAlcadas = ({ alcadas }) => alcadas;

@@ -4,4 +4,5 @@
 export default {
   menu_param: {},
   links: [],
+  alcadas: [],
 };
