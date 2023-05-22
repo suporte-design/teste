@@ -74,12 +74,20 @@ export default defineComponent({
     const { partner } = useGetters({
         partner: "partner/getPartner",
       }),
-      { subscribe } = useActions({
+      {
+        subscribe,
+        fetchCompaniesList,
+        fetchCompaniesRegisteredList,
+      } = useActions({
         subscribe: "home/fetchSubscribePartner",
+        fetchCompaniesList: "home/fetchCompaniesList",
+        fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
       });
 
     const subscribePartner = (slug_parent) =>
       subscribe({ slug_parent }).then(() => {
+        fetchCompaniesList();
+        fetchCompaniesRegisteredList();
         notifySuccess("Inscrição realizada com sucesso!");
         modal.value = false;
       });
