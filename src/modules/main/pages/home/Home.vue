@@ -1,21 +1,18 @@
 <template>
-  <div v-if="partner.slug !== 'flipnet'">
-    <default-dashboard />
-  </div>
-  <div v-else>
-    <flip-partner-dashboard />
-  </div>
+  <default-dashboard v-if="partner.slug !== 'flipnet'" />
+  <flip-partner-dashboard v-else />
 </template>
 
 <script>
 import DefaultDashboard from "./dashboardTypes/DefaultDashboard";
 import FlipPartnerDashboard from "./dashboardTypes/FlipPartnerDashboard";
+import { defineComponent } from "vue";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-export default {
+export default defineComponent({
   name: "Home",
 
   components: {
@@ -32,7 +29,7 @@ export default {
       partner,
     };
   },
-};
+});
 </script>
 
 <style lang="scss">

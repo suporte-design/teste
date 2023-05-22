@@ -167,6 +167,14 @@ export const setCompaniesRegisteredList = ({ commit }, payload) => {
 };
 
 /**
+ * @param commit
+ * @param payload
+ */
+export const setFlipThumb = ({ commit }, payload) => {
+  commit(types.SET_FLIP_THUMB, payload);
+};
+
+/**
  * fetch show up
  *
  * @param dispatch
@@ -510,6 +518,18 @@ export const fetchBanner = ({ dispatch }, payload) => {
   });
 };
 
+export const fetchFlipThumb = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showPublicHeader(payload)
+      .then(({ data }) => {
+        dispatch("setFlipThumb", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 export const fetchDocsPendingDash = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -542,6 +562,16 @@ export const fetchCompaniesRegisteredList = ({ dispatch }) => {
         dispatch("setCompaniesRegisteredList", data);
         resolve();
       })
+      .catch((error) => reject(error));
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchSubscribePartner = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .subscribePartner(payload)
+      .then(() => resolve())
       .catch((error) => reject(error));
   });
 };

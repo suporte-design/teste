@@ -114,4 +114,14 @@ export default {
     method: "GET",
     url: "/api/v1/partner/list-parent-registered",
   }),
+
+  getAlcadas: () => ({
+    method: "GET",
+    url: "/api/v1/alcadas",
+  }),
+
+  subscribePartner: () => ({
+    method: "POST",
+    url: "api/v1/partner/copy-partner",
+  }),
 };

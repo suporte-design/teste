@@ -9,7 +9,7 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
           "complete_name",
           "document_cpf",
           isSNRequired == "0" ? "instagram" : "instagram_req",
-          "phone",
+          "celular",
         ]
       : [
           "fantasy_name",
@@ -17,7 +17,7 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
           "document_pj",
           "document_cpf_contact",
           isSNRequired == "0" ? "instagram" : "instagram_req",
-          "phone",
+          "calular",
         ];
 
   return conf;
@@ -28,7 +28,7 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
  * @param {*} route
  */
 export const getInitialValues = (route) => ({
-  phone: "",
+  celular: "",
   instagram: "",
   document_pj: "",
   fantasy_name: "",

@@ -28,4 +28,5 @@ export default {
   doc_pending_dash: {},
   companies_list: [],
   companies_registered_list: [],
+  flip_thumb: [],
 };

@@ -2,13 +2,15 @@
   <q-card flat class="default-rounded">
     <q-card-section class="text-center">
       <q-badge outline rounded color="green" class="q-pa-sm">
-        {{ "Aprovado" }}
+        {{ data.partners[0].approved ? "Aprovado" : "Em análise" }}
       </q-badge>
     </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" />
-      <q-item-label lines="3" class="text-justify">{{
-        "data.description"
+      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 6em;" />
+      <q-item-label lines="3" class="text-justify q-mt-lg q-mb-lg">{{
+        data.biography
+          ? data.biography
+          : $t("dashboard.flip.cards.no_biography", { company: data.nome })
       }}</q-item-label>
     </div>
 

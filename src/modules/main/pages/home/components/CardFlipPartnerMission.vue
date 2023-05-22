@@ -18,7 +18,12 @@
         >
       </q-badge>
       <q-space />
-      <q-btn label="detalhes" color="black" @click="redirect(data.slug)" />
+      <q-btn
+        dense
+        label="detalhes"
+        color="black"
+        @click="redirect(data.slug)"
+      />
     </q-card-section>
   </q-card>
 </template>

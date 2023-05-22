@@ -9,9 +9,11 @@
       </q-btn>
     </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" />
-      <q-item-label lines="3" class="text-justify">{{
-        "data.description"
+      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 6em;" />
+      <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">{{
+        data.biography
+          ? data.biography
+          : $t("dashboard.flip.cards.no_biography", { company: data.nome })
       }}</q-item-label>
     </div>
 
@@ -40,7 +42,11 @@
             v-close-popup
             :label="$t('global.cancel')"
           />
-          <q-btn color="black" :label="$t('global.confirm')" />
+          <q-btn
+            color="black"
+            :label="$t('global.confirm')"
+            @click="subscribePartner(data.slug)"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -48,7 +54,8 @@
 </template>
 
 <script>
-import { useGetters } from "vuex-composition-helpers";
+import { useGetters, useActions } from "vuex-composition-helpers";
+import { notifySuccess } from "@/shared/helpers/notify";
 import { defineComponent, ref } from "vue";
 
 export default defineComponent({
@@ -65,10 +72,19 @@ export default defineComponent({
     const modal = ref(false);
 
     const { partner } = useGetters({
-      partner: "partner/getPartner",
-    });
+        partner: "partner/getPartner",
+      }),
+      { subscribe } = useActions({
+        subscribe: "home/fetchSubscribePartner",
+      });
 
-    return { modal, partner };
+    const subscribePartner = (slug_parent) =>
+      subscribe({ slug_parent }).then(() => {
+        notifySuccess("Inscrição realizada com sucesso!");
+        modal.value = false;
+      });
+
+    return { modal, partner, subscribePartner };
   },
 });
 </script>

@@ -169,4 +169,8 @@ export default {
   [types.SET_COMPANIES_REGISTERED_LIST](state, data) {
     state.companies_registered_list = data;
   },
+
+  [types.SET_FLIP_THUMB](state, data) {
+    state.flip_thumb = data;
+  },
 };
