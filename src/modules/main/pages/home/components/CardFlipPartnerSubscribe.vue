@@ -44,6 +44,7 @@
           />
           <q-btn
             color="black"
+            :loading="in_request"
             :label="$t('global.confirm')"
             @click="subscribePartner(data.slug)"
           />
@@ -69,7 +70,8 @@ export default defineComponent({
   },
 
   setup() {
-    const modal = ref(false);
+    const modal = ref(false),
+      in_request = ref(false);
 
     const { partner } = useGetters({
         partner: "partner/getPartner",
@@ -84,15 +86,18 @@ export default defineComponent({
         fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
       });
 
-    const subscribePartner = (slug_parent) =>
+    const subscribePartner = (slug_parent) => {
+      in_request.value = true;
       subscribe({ slug_parent }).then(() => {
         fetchCompaniesList();
         fetchCompaniesRegisteredList();
         notifySuccess("Inscrição realizada com sucesso!");
         modal.value = false;
+        in_request.value = false;
       });
+    };
 
-    return { modal, partner, subscribePartner };
+    return { modal, partner, in_request, subscribePartner };
   },
 });
 </script>
