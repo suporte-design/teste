@@ -90,7 +90,7 @@
       :closure-id="closure.id"
     />
     <q-separator inset="pdfLinkInstructions"/>
-    <div v-if="checkPdfLink(pdfLink)" id="pdfLinkInstructions" class="q-pa-md"><a :href="checkPdfLink(pdfLink)" :download="$t('commission.nf_instructions_file_name')" target="_blank" >{{$t("commission.nf_instructions")}}</a></div>
+    <div v-if="checkPdfLink(pdfLink) && summary.require_doc && verifyRequireDoc(summary.require_doc)" id="pdfLinkInstructions" class="q-pa-md"><a :href="checkPdfLink(pdfLink)" :download="$t('commission.nf_instructions_file_name')" target="_blank" >{{$t("commission.nf_instructions")}}</a></div>
     <q-separator inset="instructions" />
     <div
       id="instructions"

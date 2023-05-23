@@ -144,7 +144,7 @@ export const fetchDocsUnfilled = ({ dispatch, rootGetters }) => {
 
 export const fetchParametersByKeys = ({ dispatch }, payload) => {
     return new Promise((resolve, reject) => {
-      services.commission
+      services.me_store
         .params(payload)
         .then((res) => {
           dispatch("setPdfLink", res);
