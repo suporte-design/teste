@@ -43,9 +43,10 @@ export default {
       "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
     reward_points_expired: "Créditos que vão expirar nos próximos meses.",
   },
-  reward_extract_button:"Ver Extrato",
-  reward_rescue_button:"Resgatar Créditos",
-  reward_no_points_message:"Você não possui créditos disponíveis para resgate.",
+  reward_extract_button: "Ver Extrato",
+  reward_rescue_button: "Resgatar Créditos",
+  reward_no_points_message:
+    "Você não possui créditos disponíveis para resgate.",
   reward_points_received: "Créditos Recebidos",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired: "Créditos a expirar",
@@ -65,6 +66,9 @@ export default {
 
     subscribe_msg:
       'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Programas que estou participando"</b>.',
+
+    subscribe_msg_confirm:
+      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Programas que estou participando</b>",
 
     cards: {
       exit: "Sair do programa",
