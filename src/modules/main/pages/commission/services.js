@@ -40,4 +40,10 @@ export default {
     url: "api/v3/partners/unfilled",
     baseURL: baseUrlCC,
   }),
+
+    /**
+   * @returns {{method: string, url: string}}
+   */
+    params: () => ({ method: "GET", url: "api/v1/parameters/byKeys" }),
 };
+

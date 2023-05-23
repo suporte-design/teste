@@ -52,5 +52,8 @@ export default {
      */
     [types.SET_HISTORY_IN_REQUEST] (state, inRequest){
         state.historyInRequest = inRequest
-    }
+    },
+    [types.SET_PDF_LINK] (state, payload) {
+        state.pdfLink = payload
+    },
 }
