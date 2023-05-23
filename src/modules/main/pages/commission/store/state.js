@@ -9,5 +9,5 @@ export default {
     closedInRequest: false,
     history: {},
     historyInRequest: false,
-
+    pdfLink:"",
 }

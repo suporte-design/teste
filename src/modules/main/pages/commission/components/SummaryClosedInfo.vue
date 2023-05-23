@@ -89,6 +89,8 @@
       v-if="summary.require_doc && verifyRequireDoc(summary.require_doc)"
       :closure-id="closure.id"
     />
+    <q-separator inset="pdfLinkInstructions"/>
+    <div v-if="checkPdfLink(pdfLink) && summary.require_doc && verifyRequireDoc(summary.require_doc)" id="pdfLinkInstructions" class="q-pa-md"><a :href="checkPdfLink(pdfLink)" :download="$t('commission.nf_instructions_file_name')" target="_blank" >{{$t("commission.nf_instructions")}}</a></div>
     <q-separator inset="instructions" />
     <div
       id="instructions"
@@ -102,6 +104,10 @@
 import { toMoneyLabel, toMoney } from "@/shared/helpers/numbersManipulation";
 import UploadDoc from "@/modules/main/pages/commission/components/uploadDoc";
 import moment from "moment";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { onMounted } from 'vue';
+
+const { useActions, useGetters } = createNamespacedHelpers("commission");
 
 export default {
   name: "SummaryClosedInfo",
@@ -134,6 +140,21 @@ export default {
         return require_doc.require_doc ? true : false;
       };
 
+    const { pdfLink} = useGetters({
+        pdfLink: "getPdfLink",
+      }),
+      { fetchParametersByKeys } = useActions(["fetchParametersByKeys"]);
+
+
+onMounted( async () => {
+    await fetchParametersByKeys({ keys: ["document_pdf_instructions"] });
+    });
+
+    const checkPdfLink = (pdf) => {
+      if (pdf.document_pdf_instructions) {
+        return pdf.document_pdf_instructions.value;
+      } 
+    };
     return {
       verifyRequireDoc,
       taxValue,
@@ -141,6 +162,8 @@ export default {
       toMoney: toMoney,
       moment: moment,
       otherTax: otherTax,
+      pdfLink,
+      checkPdfLink
     };
   },
 };

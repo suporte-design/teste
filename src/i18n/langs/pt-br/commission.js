@@ -27,4 +27,6 @@ export default {
   upload_nf_fail: "Falha ao enviar a nota fiscal",
   max_file_size:
     "Falha! Arquivo selecionado não é suportado. Selecione um arquivo até 700kb",
+    nf_instructions_file_name:"Instuções NF",
+    nf_instructions:"Instruções para submissão da NF"
 };
