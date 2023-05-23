@@ -17,7 +17,7 @@
               class="q-mb-none"
               v-html="
                 $t(`my_points.reward_pre_paid_card.pf.${i}`, {
-                  value: item,
+                  value: item || '--',
                 })
               "
             />
@@ -29,7 +29,7 @@
               class="q-mb-none"
               v-html="
                 $t(`my_points.reward_pre_paid_card.address.${i}`, {
-                  value: item,
+                  value: item || '--',
                 })
               "
             />
@@ -43,7 +43,7 @@
               class="q-mb-none"
               v-html="
                 $t(`my_points.reward_pre_paid_card.pf.${i}`, {
-                  value: item,
+                  value: item || '--',
                 })
               "
             />
@@ -55,7 +55,7 @@
               class="q-mb-none"
               v-html="
                 $t(`my_points.reward_pre_paid_card.address.${i}`, {
-                  value: item,
+                  value: item || '--',
                 })
               "
             />
@@ -65,7 +65,7 @@
     </q-card>
   </div>
   <div
-  v-if="!elegible_data.elegible"
+    v-if="!elegible_data.elegible"
     class="q-mt-md q-pa-md q-mb-md bg-red-4 text-white text-justify row no-wrap"
   >
     <q-icon name="info" style="font-size: 16pt" class="q-pr-sm" />
@@ -113,7 +113,10 @@ export default defineComponent({
       number: partner.value.end_numero,
       district: partner.value.end_bairro,
       complement: partner.value.end_complemento,
-      stateAndcity: partner.value.end_cidade + " - " + partner.value.end_uf,
+      stateAndcity:
+        partner.value.end_cidade == null || partner.value.end_uf == null
+          ? "--"
+          : partner.value.end_cidade + " - " + partner.value.end_uf,
     };
 
     return {
