@@ -7,8 +7,8 @@ import * as types from './mutation-types'
  * @param commit
  * @param payload
  */
-export const setUnfilledDoc = ({ commit }, payload) => {
-    commit(types.SET_UNFILLED_DOC, payload)
+export const setPdfLink = ({ commit }, payload) => {
+    commit(types.SET_PDF_LINK, payload)
 }
 
 /**
@@ -62,6 +62,11 @@ export const setOpenedInRequestAction = ({ commit }, in_request) => {
 export const setClosedInRequestAction = ({ commit }, in_request) => {
     commit(types.SET_CLOSED_IN_REQUEST, in_request)
 }
+
+export const setUnfilledDoc = ({ commit }, payload) => {
+    commit(types.SET_UNFILLED_DOC, payload)
+}
+
 
 /**
  * action to fetch commission opened
@@ -136,4 +141,16 @@ export const fetchDocsUnfilled = ({ dispatch, rootGetters }) => {
         }).catch( (error) => reject(error) )
     })
 }
+
+export const fetchParametersByKeys = ({ dispatch }, payload) => {
+    return new Promise((resolve, reject) => {
+      services.me_store
+        .params(payload)
+        .then((res) => {
+          dispatch("setPdfLink", res);
+          resolve();
+        })
+        .catch((error) => reject(error));
+    });
+  };
 
