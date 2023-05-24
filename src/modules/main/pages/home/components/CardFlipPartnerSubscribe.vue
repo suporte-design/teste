@@ -9,7 +9,7 @@
       </q-btn>
     </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 6em;" />
+      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 4.5em;" />
       <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">{{
         data.biography
           ? data.biography
