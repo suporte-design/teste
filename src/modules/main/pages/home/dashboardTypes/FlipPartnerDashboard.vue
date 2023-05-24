@@ -49,7 +49,7 @@
       />
       <div
         v-else
-        class="full-width q-pa-xl q-ma-md full-height text-center bg-white no_data_side"
+        class="full-width q-mb-lg text-center bg-white no_data_side"
         v-html="$t('dashboard.flip.not_participate')"
       />
     </div>
@@ -82,7 +82,7 @@
       />
       <div
         v-else
-        class="full-width q-pa-xl q-ma-md full-height text-center bg-white no_data_side"
+        class="full-width q-mb-lg text-center bg-white no_data_side"
         v-html="$t('dashboard.flip.no_opportunities')"
       />
     </div>
@@ -139,20 +139,8 @@
           <carousel-multi-itens-component
             :data="getPublicMissionsFlipDash"
             :isFullHeight="false"
-            :group-size="
-              $q.screen.width > 1200
-                ? 4
-                : $q.screen.width < 1200 && $q.screen.width > 900
-                ? 3
-                : 1
-            "
-            :group-grid="
-              $q.screen.width > 1200
-                ? 'col-md-3'
-                : $q.screen.width < 1200 && $q.screen.width > 900
-                ? 'col-md-4'
-                : 'col-md-12'
-            "
+            :group-size="$q.screen.width > 900 ? 3 : 1"
+            :group-grid="$q.screen.width > 900 ? 'col-md-4' : 'col-md-12'"
             :item-name="'CardFlipPartnerMission'"
           />
         </div>
@@ -308,7 +296,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 280px !important;
+  height: 210px !important;
 }
 
 @media screen and (max-width: 900px) {
@@ -318,8 +306,9 @@ export default defineComponent({
     }
   }
   .no_data_side {
-    height: 300px !important;
-    font-size: 15pt !important;
+    height: 280px !important;
+    font-size: 12pt !important;
+    padding: 0 20px;
   }
 }
 </style>
