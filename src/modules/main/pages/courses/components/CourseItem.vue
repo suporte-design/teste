@@ -14,11 +14,14 @@
         "
       />
     </div>
-    <div
+
+    <q-item-label
+      lines="1"
       class="text-weight-bolder text-uppercase"
       :class="{ 'q-mt-md': tab == 'finish' }"
-      v-html="course.name"
-    />
+      >{{ course.name }}</q-item-label
+    >
+
     <div
       style="font-size:8pt;"
       class="subtitle text-capitalize text-grey-8"

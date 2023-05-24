@@ -15,7 +15,9 @@
         </div>
         <q-card-section class="row">
           <q-space />
+          <!--
           <q-btn dense flat icon="delete" color="red" />
+          -->
           <q-btn dense flat color="black" icon="open_in_new" />
         </q-card-section>
       </q-card>
