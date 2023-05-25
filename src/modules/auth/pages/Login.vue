@@ -65,23 +65,42 @@
       </q-item-label>
     </q-item>
   </q-card-section>
+
+  <q-dialog v-model="disapprovedModal">
+    <q-card>
+      <q-card-section
+        class="q-pt-none q-ma-md q-pa-md default-rounded bg-grey-4"
+      >
+        <q-card-section align="center " class="q-pa-none">
+          <q-spinner-comment color="grey-8" size="5em" />
+        </q-card-section>
+        <div class="q-mt-md q-mb-sm">
+          {{ disapprovedMsg }}
+        </div>
+      </q-card-section>
+
+      <q-card-actions align="right">
+        <q-btn flat label="OK" color="primary" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script>
+import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
 import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
 import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
+import { ref, onMounted, defineComponent } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { Field, Form } from "vee-validate";
-import { ref, onMounted } from "vue";
-import * as yup from "yup";
 import { baseURL } from "@/shared/http/api";
+import { Field, Form } from "vee-validate";
+import * as yup from "yup";
 import axios from "axios";
 
-export default {
+export default defineComponent({
   name: "Login",
 
   components: {
@@ -94,6 +113,8 @@ export default {
     const router = useRouter(),
       route = useRoute(),
       in_request = ref(false),
+      disapprovedModal = ref(false),
+      disapprovedMsg = ref(""),
       hasLoginRoute = ref(""),
       hasOtherSignUp = ref("application");
 
@@ -127,7 +148,10 @@ export default {
           } else router.push({ name: "dashboard" });
         })
         .catch((error) => {
-          showFailMessages(error.errors);
+          if ("disapproved" in error.errors) {
+            disapprovedMsg.value = error.errors.disapproved.pop();
+            disapprovedModal.value = true;
+          } else showFailMessages(error.errors);
           actions.setFieldValue("password", "");
         })
         .finally(() => (in_request.value = false));
@@ -151,11 +175,11 @@ export default {
     const fetchParam = (param) =>
       axios.get(`${baseURL}/api/v1/parameters/p/${route.params.slug}/${param}`);
 
-    onMounted(() => {
+    onMounted(() =>
       fetchParam("refirect_signup").then(
         (res) => (hasOtherSignUp.value = res.data.value)
-      );
-    });
+      )
+    );
 
     onMounted(() => {
       const loginRoute = getLoginRoute();
@@ -168,11 +192,13 @@ export default {
       schema,
       partner,
       in_request,
-      hasOtherSignUp,
       initialValues,
+      hasOtherSignUp,
+      disapprovedMsg,
+      disapprovedModal,
       onSubmit,
       redirectToSignUp,
     };
   },
-};
+});
 </script>
