@@ -97,38 +97,3 @@ export default defineComponent({
   },
 });
 </script>
-
-<style scoped lang="scss">
-.title {
-  font-size: 30pt;
-  font-weight: bold;
-}
-.message {
-  font-size: 14pt;
-}
-
-@media screen and (max-width: 1368px) {
-  .title {
-    font-size: 24pt;
-  }
-  .message {
-    font-size: 10pt;
-  }
-}
-
-@media screen and (max-width: 1280px) {
-  .title {
-    font-size: 20pt;
-  }
-}
-
-@media screen and (max-width: 700px) {
-  .title {
-    font-size: 14pt;
-  }
-  .message {
-    font-size: 12pt;
-    text-align: justify;
-  }
-}
-</style>
