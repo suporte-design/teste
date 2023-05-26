@@ -41,21 +41,14 @@
             <edit />
           </div>
           <div v-if="step == 2">
-            <div class="bg-white q-pa-lg default-rounded">
-              <div class="bg-grey-3 default-rounded q-pa-lg">
-                <div
-                  class="text-uppercase text-center q-mt-md title"
-                  v-html="$t('account.little_time')"
-                />
-                <div
-                  class="text-center q-mt-md text-center message"
-                  v-html="$t('account.data_analyzing')"
-                />
-                <div class="text-center q-mt-lg q-mb-xl">
-                  <q-spinner-hourglass color="grey" size="10em" />
-                </div>
-              </div>
-            </div>
+            <message-default-component
+              :data="{
+                title: $t('account.little_time'),
+                message: $t('account.data_analyzing'),
+              }"
+            >
+              <q-spinner-hourglass color="grey" size="10em" />
+            </message-default-component>
           </div>
         </div>
       </div>
@@ -64,14 +57,15 @@
 </template>
 
 <script>
+import MessageDefaultComponent from "./components/MessageDefaultComponent.vue";
+import { ref, defineComponent } from "vue";
 import { useI18n } from "vue-i18n";
 import edit from "./edit.vue";
-import { ref } from "vue";
 
-export default {
-  name: "EditPendingComponent",
+export default defineComponent({
+  name: "EditPendingPage",
 
-  components: { edit },
+  components: { edit, MessageDefaultComponent },
 
   setup() {
     const { t } = useI18n();
@@ -101,7 +95,7 @@ export default {
       stepsConfig,
     };
   },
-};
+});
 </script>
 
 <style scoped lang="scss">

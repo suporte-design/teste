@@ -144,19 +144,22 @@ export const fetchUserAction = ({ dispatch }) => {
           root: true,
         });
 
+        const partner = response.partner;
+
         const partnerCPFOrCNPJ =
-          response.partner.pf_pj == "PF"
-            ? response.partner.pf_cpf
-            : response.partner.pj_cnpj;
+          partner.pf_pj == "PF" ? partner.pf_cpf : partner.pj_cnpj;
 
         // Use this to set the partner CPF or CNPJ in the local storage
         localStorage.setItem("partnerCPFOrCNPJ", partnerCPFOrCNPJ);
 
         const pathName = window.location.pathname;
-        if (response.partner.has_pend == 1 || response.partner.has_pend == 2) {
-          localStorage.setItem("hasPendDoc", response.partner.has_pend);
+
+        if (partner.approved == null) {
+          if (!pathName.includes("/in-review")) redirectPartner("/in-review");
+        } else if (partner.has_pend == 1 || partner.has_pend == 2) {
+          localStorage.setItem("hasPendDoc", partner.has_pend);
           if (!pathName.includes("/pending/docs"))
-            window.location.href = "/pending/docs";
+            redirectPartner("/pending/docs");
         } else localStorage.removeItem("hasPendDoc");
 
         resolve();
@@ -168,9 +171,10 @@ export const fetchUserAction = ({ dispatch }) => {
   });
 };
 
+const redirectPartner = (path) => (window.location.href = path);
+
 /**
  * action to fetch sign up skeleton description
- *
  * @param dispatch
  * @param rootGetters
  * @returns {Promise<unknown>}
@@ -184,7 +188,6 @@ export const fetchSignUpSkeleton = async ({ dispatch, rootGetters }) => {
 
 /**
  * store a new partner action
- *
  * @param context
  * @param payload
  * @return {*}
@@ -193,12 +196,8 @@ export const storeSignUp = (context, payload) => {
   return new Promise((resolve, reject) => {
     services.auth
       .signUpStore(payload)
-      .then((response) => {
-        resolve(response);
-      })
-      .catch((error) => {
-        reject(error);
-      });
+      .then((response) => resolve(response))
+      .catch((error) => reject(error));
   });
 };
 
@@ -207,40 +206,33 @@ export const storeSignUp = (context, payload) => {
  * @param type
  * @return {{method: string, url: string}}
  */
-export const fetchTerms = ({ rootGetters }, { type }) => {
-  return services.auth.terms(null, {
+export const fetchTerms = ({ rootGetters }, { type }) =>
+  services.auth.terms(null, {
     partnerSlug: rootGetters["partner/getPartnerSlug"],
     type,
   });
-};
 
-export const fetchUserTerms = () => {
-  return services.auth.userTerms();
-};
+export const fetchUserTerms = () => services.auth.userTerms();
 
-export const acceptUserTerms = () => {
-  return services.auth.acceptUserTerms();
-};
+export const acceptUserTerms = () => services.auth.acceptUserTerms();
 
 /**
  * @param rootGetters
  * @param payload
  * @returns {{method: string, url: string}}
  */
-export const fetchSocialLogins = ({ rootGetters }, payload) => {
-  return services.auth.loginSocial(payload, {
+export const fetchSocialLogins = ({ rootGetters }, payload) =>
+  services.auth.loginSocial(payload, {
     slug_parent: rootGetters["partner/getPartnerSlug"],
   });
-};
 
 /**
  * @param rootGetters
  * @param payload
  * @returns {*}
  */
-export const confirmYou = ({ rootGetters }, payload) => {
-  return services.auth.confirmYou(null, {
+export const confirmYou = ({ rootGetters }, payload) =>
+  services.auth.confirmYou(null, {
     slug_parent: rootGetters["partner/getPartnerSlug"],
     confirmation: payload.confirmation,
   });
-};
