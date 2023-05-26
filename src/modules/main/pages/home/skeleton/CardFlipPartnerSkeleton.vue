@@ -1,6 +1,10 @@
 <template>
   <div class="row">
-    <div class="col-12 col-md-3" v-for="(e, i) in [1, 2, 3, 4]" :key="i">
+    <div
+      class="col-12 col-md-3"
+      v-for="(e, i) in $q.screen.width > 900 ? [1, 2, 3, 4] : [1]"
+      :key="i"
+    >
       <q-card flat class="default-rounded q-ma-lg q-mb-xl">
         <q-card-section class="text-center">
           <q-skeleton type="text" />
