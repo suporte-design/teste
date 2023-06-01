@@ -51,6 +51,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import { LocalStorage } from "quasar";
+import Cookies from "js-cookie";
 
 const { useGetters, useActions } = createNamespacedHelpers("missions");
 
@@ -79,6 +80,7 @@ export default {
           showModal.value = true;
         LocalStorage.remove("wanna_enroll");
       }
+      Cookies.remove("route-param-search");
     });
 
     return {

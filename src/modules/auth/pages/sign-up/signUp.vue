@@ -38,6 +38,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import { useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
+import Cookies from "js-cookie";
 
 const { useActions, useGetters } = createNamespacedHelpers("auth");
 
@@ -96,11 +97,11 @@ export default {
               slug: values.slug_parent,
             })
               .then(() => {
-                router.push({ name: "dashboard" });
+                const searchParams = Cookies.get("route-param-search");
+                if (searchParams) window.location.href = searchParams;
+                else router.push({ name: "dashboard" });
               })
-              .catch(() => {
-                router.push({ name: "login" });
-              });
+              .catch(() => router.push({ name: "login" }));
           }
         })
         .catch(() => {
