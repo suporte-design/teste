@@ -236,15 +236,14 @@
         <p class="text-center text-weight-bolder">{{ emailHidden }}</p>
         <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-sm">
           <q-input
-            ref="ageRef"
             filled
+            ref="ageRef"
             type="email"
-            v-model="email"
             label="Email"
+            v-model="email"
             :rules="[
               (value) => emailMatchValidation(value, userEmail, 'email'),
             ]"
-            lazy-rules="ondemand"
           />
           <q-toggle
             v-model="wasRead"
@@ -259,18 +258,19 @@
           </p>
           <div align="right">
             <q-btn
-              class="button-style"
-              :label="$t('global.send')"
               color="black"
               type="submit"
+              class="button-style"
+              :label="$t('global.send')"
+              :disabled="wasRead == false || !ableSendButtomVerify() == false"
             />
             <q-btn
-              :label="$t('global.cancel')"
-              color="primary"
               flat
-              class="q-ml-sm button-style"
-              @click="email = ''"
               v-close-popup
+              color="primary"
+              @click="email = ''"
+              :label="$t('global.cancel')"
+              class="q-ml-sm button-style"
             />
           </div>
         </q-form>
@@ -280,41 +280,41 @@
 
   <div class="col-12 col-md-3 q-mt-sm" v-if="item.preco != 0">
     <v-card
-      :title="item.fornecedor_nome"
-      :img="getImages(item.imagens)"
-      :description="item.fornecedor_nome"
-      :category="item.categoria_nome"
-      :titleButton="$t('global.select')"
-      @click="returnButtonEnable()"
-      :value="toMoneyLabel(parseInt(item.preco))"
       :item="item"
       :data="data"
       :disabled="disabled"
       v-on:openModal="openModal"
+      @click="returnButtonEnable()"
       v-on:openDetails="openDetails"
+      :title="item.fornecedor_nome"
+      :img="getImages(item.imagens)"
+      :category="item.categoria_nome"
+      :titleButton="$t('global.select')"
+      :description="item.fornecedor_nome"
+      :value="toMoneyLabel(parseInt(item.preco))"
     />
   </div>
   <reward-confirmation-modal-component
+    @submit="onSubmit()"
     v-model="confirmationDialog"
     :image="'/present-icon.svg'"
     :message="$t('my_points.reward_gift.final_confirmation')"
-    @submit="onSubmit()"
   />
 </template>
 
 <script>
 import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
+import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import VCard from "../../../components/v-card";
-import { ref } from "vue";
+import { ref, defineComponent } from "vue";
 
 const { useActions } = createNamespacedHelpers("rescue_award"),
   { useGetters } = createNamespacedHelpers("auth");
 
-export default {
+export default defineComponent({
   name: "RewardItem",
 
   props: {
@@ -354,7 +354,8 @@ export default {
       email = ref(""),
       confirmWrong = ref(false),
       confirmationWrong = ref(false),
-      confirm = ref("");
+      confirm = ref(""),
+      ableSendButtom = ref([true, true]);
 
     const { emailHidden, userEmail } = useGetters({
         emailHidden: "userEmailHidden",
@@ -363,8 +364,9 @@ export default {
       { rescueReward, fetchReward } = useActions([
         "rescueReward",
         "fetchReward",
-      ]),
-      openModal = (item) => {
+      ]);
+
+    const openModal = (item) => {
         itemSelected.value = item;
         dialog.value = true;
       },
@@ -401,64 +403,66 @@ export default {
       informationAdditional = (info) => {
         let content = JSON.parse(info.informacoes_adicionais).Informacao;
         return typeof content == "object" ? [content] : content;
-      },
-      descriptionDetails = (DescriptionDetails) =>
+      };
+
+    const descriptionDetails = (DescriptionDetails) =>
         JSON.parse(DescriptionDetails.detalhes_descricao),
       getImages = (images) =>
         images != null
           ? JSON.parse(images).g
-          : "/awards-icons/img_not_found.png",
-      ableSendButtom = ref([true, true]),
-      ableButtom1 = () => {
+          : "/awards-icons/img_not_found.png";
+
+    const ableButtom1 = () => {
         if (ableSendButtom.value[0] == true) ableSendButtom.value[0] = false;
       },
       ableButtom2 = () => {
         if (ableSendButtom.value[1] == true) ableSendButtom.value[1] = false;
-      },
-      ableSendButtomVerify = () =>
-        ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
-          ? false
-          : true,
-      returnButtonEnable = () => {
-        ableSendButtom.value = [true, true];
-      },
-      verifyIfExistsInfos = (data) => {
-        if (JSON.parse(data.informacoes_adicionais).Informacao == undefined) {
-          ableButtom1();
-          return false;
-        } else return true;
       };
 
+    const ableSendButtomVerify = () =>
+      ableSendButtom.value[0] == false && ableSendButtom.value[1] == false
+        ? false
+        : true;
+
+    const returnButtonEnable = () => (ableSendButtom.value = [true, true]);
+
+    const verifyIfExistsInfos = (data) => {
+      if (JSON.parse(data.informacoes_adicionais).Informacao == undefined) {
+        ableButtom1();
+        return false;
+      } else return true;
+    };
+
     return {
-      isCompacted,
-      openModal,
-      confirmationWrong,
-      confirmWrong,
       dialog,
-      confirmationDialog,
-      userEmail,
-      confirm,
       email,
+      confirm,
+      wasRead,
+      userEmail,
       emailHidden,
       toMoneyLabel,
-      openDetails,
       itemSelected,
-      informationAdditional,
-      descriptionDetails,
-      wasRead,
+      confirmWrong,
+      isCompacted,
+      ableSendButtom,
+      confirmationWrong,
+      confirmationDialog,
+      emailMatchValidation,
+      onSubmit,
       getImages,
+      openModal,
       ableButtom1,
       ableButtom2,
-      ableSendButtom,
+      confirmModal,
+      openDetails,
+      descriptionDetails,
       returnButtonEnable,
       ableSendButtomVerify,
-      onSubmit,
-      confirmModal,
-      emailMatchValidation,
       verifyIfExistsInfos,
+      informationAdditional,
     };
   },
-};
+});
 </script>
 
 <style lang="scss" scoped>
