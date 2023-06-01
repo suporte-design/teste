@@ -53,6 +53,10 @@ export const setPublicHeader = ({ commit }, payload) => {
   commit(types.SET_PUBLIC_HEADER, payload);
 };
 
+export const setMissionTerms = ({ commit }, payload) => {
+  commit(types.SET_MISSION_TERMS, payload);
+};
+
 export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
@@ -258,6 +262,18 @@ export const fetchPublicHeaderCompany = ({ dispatch }, payload) => {
       .showPublicHeaderCompany({}, payload)
       .then(({ data }) => {
         dispatch("setPublicHeader", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchTermByMission = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .getTermsByMission({}, payload)
+      .then((data) => {
+        dispatch("setMissionTerms", data);
         resolve();
       })
       .catch((error) => reject(error));

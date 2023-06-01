@@ -51,4 +51,8 @@ export default {
   [types.SET_PUBLIC_HEADER](state, payload) {
     state.public_header = payload;
   },
+
+  [types.SET_MISSION_TERMS](state, payload) {
+    state.mission_terms = payload;
+  },
 };

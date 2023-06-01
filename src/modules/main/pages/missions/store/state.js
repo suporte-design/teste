@@ -14,4 +14,5 @@ export default {
   public_finished: {},
   show_public_mission: {},
   public_header: [],
+  mission_terms: {},
 };
