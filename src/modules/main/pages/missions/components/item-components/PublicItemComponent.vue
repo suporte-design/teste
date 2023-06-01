@@ -4,9 +4,8 @@
     :class="tab == 'finished' ? 'bg-grey-3' : 'bg-white'"
   >
     <div class="row">
-      <q-space />
       <q-img
-        class="q-mb-sm"
+        class="q-mb-sm mobile-logo"
         v-if="$q.platform.is.mobile"
         :src="mission.partner.logo_foto_link"
       />
@@ -171,7 +170,12 @@ export default {
   }
 }
 
-.mobile {
+@media screen and (max-width: 900px) {
+  .mobile-logo {
+    width: 100px;
+    margin: 10px auto 15px auto;
+    display: block;
+  }
   .card-title {
     font-size: $cardTitleMob;
   }
