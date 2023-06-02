@@ -38,8 +38,9 @@
   <show-term-component
     v-if="showTerm"
     v-model="showTerm"
-    :term="getShowMission.terms.terms_participation"
+    :term="getMissionTerms.terms_participation"
   />
+  {{ getMissionTerms.terms_participation }}
 </template>
 
 <script>
@@ -69,8 +70,14 @@ export default {
     const route = useRoute(),
       showModal = ref(false),
       showTerm = ref(false),
-      { getShowMission } = useGetters(["getShowMission"]),
-      { fetchShowMission } = useActions(["fetchShowMission"]);
+      { getShowMission, getMissionTerms } = useGetters([
+        "getShowMission",
+        "getMissionTerms",
+      ]),
+      { fetchShowMission, fetchTermByMission } = useActions([
+        "fetchShowMission",
+        "fetchTermByMission",
+      ]);
 
     onMounted(async () => {
       if (!Object.keys(getShowMission.value).length)
@@ -81,11 +88,13 @@ export default {
         LocalStorage.remove("wanna_enroll");
       }
       Cookies.remove("route-param-search");
+      fetchTermByMission({ slug: route.params.slug });
     });
 
     return {
       showModal,
       showTerm,
+      getMissionTerms,
       getShowMission,
       showModalFn: () => (showModal.value = !showModal.value),
     };
