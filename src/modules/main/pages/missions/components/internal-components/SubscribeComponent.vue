@@ -203,7 +203,7 @@ export default {
       else
         return (
           nullData.value.length == 0 &&
-          confirmValue.value.toLowerCase() == t("missions.confirm")
+          confirmValue.value.toLowerCase().trim() == t("missions.confirm")
         );
     };
 

@@ -358,7 +358,7 @@ export default {
 
     const onSubmit = (group) => {
       let prepaidNumber = {
-        accesso_card: cardNumber.value.replace(/\s/g, ""),
+        acesso_card: cardNumber.value.replace(/\s/g, ""),
       };
 
       let data = {
