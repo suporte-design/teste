@@ -29,4 +29,5 @@ export default {
   companies_list: [],
   companies_registered_list: [],
   flip_thumb: [],
+  dash_image: [],
 };
