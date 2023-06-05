@@ -4,6 +4,7 @@
     class="full-height default-shadow default-rounded bg-white full-height-intersection"
     transition="slide-up"
   >
+    <!--
     <Form
       class="q-gutter-md"
       :initial-values="
@@ -56,31 +57,50 @@
         />
       </q-card-section>
     </Form>
+    -->
+    <div class="q-ma-md q-pa-md">
+      <div
+        class="bg-grey-4 default-rounded q-pa-md"
+        v-html="$t('account.change_email_message')"
+      />
+      <div class="q-mt-md">
+        <q-input
+          filled
+          disable
+          label="E-mail atual"
+          :model-value="initialValues.email"
+        >
+          <template v-slot:prepend>
+            <q-icon name="email" />
+          </template>
+        </q-input>
+      </div>
+    </div>
   </q-intersection>
 </template>
 
 <script>
 import {
-  getStructure,
   build,
-  getMappedFields,
   formChanged,
+  getStructure,
+  getMappedFields,
 } from "@/shared/form-presets";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifySuccess, notifyError } from "@/shared/helpers/notify";
 import PageTitle from "@/modules/main/components/page-title";
-import { Field, Form } from "vee-validate";
-import { ref } from "vue";
+//import { Field, Form } from "vee-validate";
+import { defineComponent, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("account");
 
-export default {
+export default defineComponent({
   name: "ChangeEmail",
 
   components: {
     PageTitle,
-    Field,
-    Form,
+    // Field,
+    // Form,
   },
 
   setup() {
@@ -120,5 +140,5 @@ export default {
       onSubmit,
     };
   },
-};
+});
 </script>
