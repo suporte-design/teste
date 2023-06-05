@@ -24,26 +24,28 @@
       <q-skeleton width="100px" height="150px" />
     </div>
   </div>
+
   <div v-else-if="ecomm" class="bg-white self-center row items-center">
-    <q-img v-if="$q.platform.is.desktop" :src="ecomm.df_desktop_photo"></q-img>
-    <q-img v-else :src="ecomm.df_mobile_photo"></q-img>
+    <q-img v-if="$q.platform.is.desktop" :src="ecomm.df_desktop_photo" />
+    <q-img v-else :src="ecomm.df_mobile_photo" />
   </div>
-  <div v-else class="bg-white self-center row items-center">
-    <q-img v-if="$q.platform.is.desktop" :src="storeNotFound"></q-img>
-    <q-img v-else :src="storeNotFoundMobile"></q-img>
-  </div>
+  <router-link v-else :to="{ name: 'me.store' }">
+    <div class="bg-white self-center row items-center">
+      <q-img :src="storeNotFound" v-if="$q.platform.is.desktop" />
+      <q-img :src="storeNotFoundMobile" v-else /></div
+  ></router-link>
 </template>
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { defineComponent, ref } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 const UseAssents = createNamespacedHelpers("assents");
 
-export default {
+export default defineComponent({
   setup() {
-    const in_request = ref(true),
+    const in_request = ref(false),
       { fetchEcomm } = useActions(["fetchEcomm"]),
       { ecomm } = useGetters({ ecomm: "getEcomm" }),
       { storeNotFound, storeNotFoundMobile } = UseAssents.useGetters([
@@ -60,7 +62,7 @@ export default {
       storeNotFoundMobile,
     };
   },
-};
+});
 </script>
 
 <style lang="scss">
