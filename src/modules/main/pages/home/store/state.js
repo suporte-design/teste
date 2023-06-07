@@ -26,4 +26,8 @@ export default {
   visitors_data: null,
   banner: [],
   doc_pending_dash: {},
+  companies_list: [],
+  companies_registered_list: [],
+  flip_thumb: [],
+  dash_image: [],
 };

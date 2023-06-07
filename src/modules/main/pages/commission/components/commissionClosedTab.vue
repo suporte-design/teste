@@ -54,7 +54,20 @@
           :summary="summary"
           :closure="closure"
         />
+
         <summary-skeleton v-else />
+        <div
+          v-if="checkPdfLink(pdfLink) && partner.pf_pj.toLowerCase() === 'pj'"
+          id="pdfLinkInstructions"
+          class="q-pa-md"
+        >
+          <a
+            :href="checkPdfLink(pdfLink)"
+            :download="$t('commission.nf_instructions_file_name')"
+            target="_blank"
+            >{{ $t("commission.nf_instructions") }}</a
+          >
+        </div>
       </div>
     </div>
   </div>
@@ -68,8 +81,9 @@ import PageSubtitle from "@/modules/main/components/page-subtitle";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PaidTotalItem from "./paidTotalItem";
 import movementItem from "./movementItem";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
+const partnerNamespace = createNamespacedHelpers("partner");
 const { useActions, useGetters } = createNamespacedHelpers("commission");
 
 export default {
@@ -97,7 +111,28 @@ export default {
 
     fetchClosedAction();
 
+    const { pdfLink } = useGetters({
+        pdfLink: "getPdfLink",
+      }),
+      { fetchParametersByKeys } = useActions(["fetchParametersByKeys"]);
+    const { partner } = partnerNamespace.useGetters({
+      partner: "getPartner",
+    });
+
+    onMounted(async () => {
+      await fetchParametersByKeys({ keys: ["document_pdf_instructions"] });
+    });
+    const checkPdfLink = (pdf) => {
+      if (pdf.document_pdf_instructions) {
+        return pdf.document_pdf_instructions.value;
+      }
+    };
+
+
     return {
+      partner,
+      checkPdfLink,
+      pdfLink,
       showBarInfo,
       in_request,
       closure,

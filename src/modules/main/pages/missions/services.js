@@ -101,7 +101,7 @@ export default {
   publicMissions: () => ({
     method: "GET",
     url: "/api/v1/missions/public?",
-    baseURL: baseUrlMissions,
+    baseURL: "https://api.flip.net.br/flip-missions", //baseUrlMissions,
   }),
 
   /**

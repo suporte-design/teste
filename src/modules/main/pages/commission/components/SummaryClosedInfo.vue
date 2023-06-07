@@ -103,6 +103,7 @@ import { toMoneyLabel, toMoney } from "@/shared/helpers/numbersManipulation";
 import UploadDoc from "@/modules/main/pages/commission/components/uploadDoc";
 import moment from "moment";
 
+
 export default {
   name: "SummaryClosedInfo",
 
@@ -133,6 +134,8 @@ export default {
         const require_doc = JSON.parse(value);
         return require_doc.require_doc ? true : false;
       };
+
+
 
     return {
       verifyRequireDoc,

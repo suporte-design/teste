@@ -147,8 +147,35 @@ export const setVisitorsData = ({ commit }, payload) => {
  * @param payload
  */
 export const setDocsPending = ({ commit }, payload) => {
-  console.log("setDocsPending", payload);
   commit(types.SET_DOC_PENDING_DASH, payload);
+};
+
+/**
+ * @param commit
+ * @param payload
+ */
+export const setCompaniesList = ({ commit }, payload) => {
+  commit(types.SET_COMPANIES_LIST, payload);
+};
+
+/**
+ * @param commit
+ * @param payload
+ */
+export const setCompaniesRegisteredList = ({ commit }, payload) => {
+  commit(types.SET_COMPANIES_REGISTERED_LIST, payload);
+};
+
+/**
+ * @param commit
+ * @param payload
+ */
+export const setFlipThumb = ({ commit }, payload) => {
+  commit(types.SET_FLIP_THUMB, payload);
+};
+
+export const setDashImage = ({ commit }, payload) => {
+  commit(types.SET_DASH_IMAGE, payload);
 };
 
 /**
@@ -495,6 +522,30 @@ export const fetchBanner = ({ dispatch }, payload) => {
   });
 };
 
+export const fetchDashImage = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.me_store
+      .getAssetsByPartnerStore(payload)
+      .then(({ data }) => {
+        dispatch("setDashImage", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchFlipThumb = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .showPublicHeader(payload)
+      .then(({ data }) => {
+        dispatch("setFlipThumb", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 export const fetchDocsPendingDash = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -503,6 +554,40 @@ export const fetchDocsPendingDash = ({ dispatch }) => {
         dispatch("setDocsPending", data);
         resolve();
       })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCompaniesList = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getCompaniesList()
+      .then((data) => {
+        dispatch("setCompaniesList", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCompaniesRegisteredList = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getCompaniesRegisteredList()
+      .then((data) => {
+        dispatch("setCompaniesRegisteredList", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchSubscribePartner = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .subscribePartner(payload)
+      .then(() => resolve())
       .catch((error) => reject(error));
   });
 };

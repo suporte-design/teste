@@ -51,4 +51,7 @@ export default {
   little_time: "Falta pouco!",
   data_analyzing:
     "Agora seus dados estão em análise, fique atento ao seu e-mail, pois te notificaremos assim que forem validados.",
+
+  perfil_analyzing:
+    "Agora seu perfil está em análise, fique atento ao seu e-mail, pois te notificaremos assim que for aprovado.",
 };
