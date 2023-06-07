@@ -174,6 +174,10 @@ export const setFlipThumb = ({ commit }, payload) => {
   commit(types.SET_FLIP_THUMB, payload);
 };
 
+export const setDashImage = ({ commit }, payload) => {
+  commit(types.SET_DASH_IMAGE, payload);
+};
+
 /**
  * fetch show up
  *
@@ -512,6 +516,18 @@ export const fetchBanner = ({ dispatch }, payload) => {
       .getAssetsByPartnerStore(payload)
       .then(({ data }) => {
         dispatch("setBanner", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchDashImage = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.me_store
+      .getAssetsByPartnerStore(payload)
+      .then(({ data }) => {
+        dispatch("setDashImage", data);
         resolve();
       })
       .catch((error) => reject(error));

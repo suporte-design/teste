@@ -1,5 +1,7 @@
 <template>
   <div v-if="initialized">
+    {{ menus }}
+
     <div>
       <pending-docs />
 
@@ -10,9 +12,7 @@
       <div v-if="dashboard_mode === 'commission'">
         <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
           <div class="col-8">
-            <router-link :to="{ name: 'me.store' }">
-              <my-store class="full-height default-card-border" />
-            </router-link>
+            <my-store class="full-height default-card-border" />
           </div>
           <div class="col-4">
             <voucher class="full-height default-card-border" />
@@ -39,9 +39,7 @@
       <div v-else>
         <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
           <div class="col-8">
-            <router-link :to="{ name: 'me.store' }">
-              <my-store class="full-height default-card-border" />
-            </router-link>
+            <my-store class="full-height default-card-border" />
           </div>
           <div class="col-4">
             <voucher class="full-height default-card-border" />
@@ -90,14 +88,11 @@ import Invite from "../components/invite";
 import ShowUp from "../components/showUp";
 import Graph from "../components/graph";
 
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { onMounted, ref } from "vue";
+import { useActions, useGetters } from "vuex-composition-helpers";
+import { defineComponent, onMounted, ref } from "vue";
 import moment from "moment";
 
-const { useActions, useGetters } = createNamespacedHelpers("home");
-const partnerNamespace = createNamespacedHelpers("partner");
-
-export default {
+export default defineComponent({
   name: "DefaultDashboard",
 
   components: {
@@ -124,18 +119,15 @@ export default {
         end: moment().endOf("day"),
       };
 
-    const { hasSpread, dashboard_mode } = useGetters({
-        hasSpread: "hasSpread",
-        dashboard_mode: "getDashboardMode",
+    const { hasSpread, dashboard_mode, partner } = useGetters({
+        hasSpread: "home/hasSpread",
+        dashboard_mode: "home/getDashboardMode",
+        partner: "partner/getPartner",
       }),
-      { fetchSpread, fetchRewardLayout } = useActions([
-        "fetchSpread",
-        "fetchRewardLayout",
-      ]);
-
-    const { partner } = partnerNamespace.useGetters({
-      partner: "getPartner",
-    });
+      { fetchSpread, fetchRewardLayout } = useActions({
+        fetchSpread: "home/fetchSpread",
+        fetchRewardLayout: "home/fetchRewardLayout",
+      });
 
     onMounted(async () => {
       fetchSpread();
@@ -150,7 +142,7 @@ export default {
       partner,
     };
   },
-};
+});
 </script>
 
 <style lang="scss">
