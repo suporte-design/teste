@@ -51,7 +51,9 @@
                 {{ item.slug_doc }}
               </div>
               <q-space />
-              <div><q-icon name="today" /> {{ formatFullDate(item) }}</div>
+              <div>
+                <q-icon name="today" /> {{ formatFullDate(item.updated_at) }}
+              </div>
             </div>
             <div class="q-pa-sm">
               <div>

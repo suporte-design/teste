@@ -143,4 +143,14 @@ export default {
     url: "/api/v1/assets/public/list-by-company/{slug}?{target}",
     baseURL: baseURL,
   }),
+
+  /**
+   * @api-version 1
+   * @returns {{method: string, url: string, baseURL: string}}
+   */
+  getTermsByMission: () => ({
+    method: "GET",
+    url: "/api/v1/terms/byMission/{slug}",
+    baseURL: baseUrlMissions,
+  }),
 };

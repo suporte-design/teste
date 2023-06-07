@@ -155,7 +155,11 @@
             <q-btn
               color="black"
               type="submit"
-              :disable="!wasRead || !getPrePaidCardElegible.elegible"
+              :disable="
+                !wasRead ||
+                  !getPrePaidCardElegible.elegible ||
+                  doc_pend.unfilled == 1
+              "
               class="button-style"
               :label="$t('global.send')"
             />
@@ -286,6 +290,10 @@ export default {
       type: Boolean,
       required: true,
     },
+    doc_pend: {
+      type: Object,
+      required: true,
+    },
   },
 
   setup(props) {
@@ -350,7 +358,7 @@ export default {
 
     const onSubmit = (group) => {
       let prepaidNumber = {
-        accesso_card: cardNumber.value.replace(/\s/g, ""),
+        acesso_card: cardNumber.value.replace(/\s/g, ""),
       };
 
       let data = {

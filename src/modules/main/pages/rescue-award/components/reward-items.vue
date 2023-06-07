@@ -133,6 +133,7 @@
                   :key="`option-${item.id}`"
                   :option="option"
                   :data="data"
+                  :disabled="disabled"
                 />
               </div>
               <div

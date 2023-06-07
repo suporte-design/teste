@@ -3,6 +3,8 @@ export default {
   delete_photo: "Excluir foto",
   change_password: "Alterar senha",
   change_email: "Alterar e-mail",
+  change_email_message:
+    "Para alterar seu e-mail, entre em contato com o suporte.",
   account: "Meus Dados",
   address: "Endereço",
   bank_account: "Conta Bancaria",
