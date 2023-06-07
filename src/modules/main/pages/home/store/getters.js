@@ -399,3 +399,12 @@ function transformObjectToArray(obj) {
 
   return newArray;
 }
+
+export const getCompaniesList = (state) => state.companies_list || [];
+
+export const getFlipThumb = (state) => state.flip_thumb[0] || { value: false };
+
+export const getCompaniesRegisteredList = (state) =>
+  state.companies_registered_list.filter((c) => c.slug !== "flipnet") || [];
+
+export const getDashImage = (state) => state.dash_image || [];

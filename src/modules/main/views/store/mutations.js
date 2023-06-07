@@ -11,4 +11,8 @@ export default {
   [types.SET_MISSION_MENU](state, payload) {
     state.menu_param = payload.mission_menu.value;
   },
+
+  [types.SET_ALCADAS](state, payload) {
+    state.alcadas = payload;
+  },
 };

@@ -51,6 +51,14 @@ export const getFinishedDetails = ({ finished_details }) =>
 export const getPublicMissions = ({ public_missions }) => public_missions || {};
 
 /**
+ * @param public_missions
+ */
+export const getPublicMissionsFlipDash = ({ public_missions }) => {
+  if (Object.keys(public_missions).length > 0)
+    return public_missions.data || [];
+};
+
+/**
  * @param public_finished
  */
 export const getPublicFinished = ({ public_finished }) => public_finished || {};

@@ -43,12 +43,50 @@ export default {
       "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
     reward_points_expired: "Créditos que vão expirar nos próximos meses.",
   },
-  reward_extract_button:"Ver Extrato",
-  reward_rescue_button:"Resgatar Créditos",
-  reward_no_points_message:"Você não possui créditos disponíveis para resgate.",
+  reward_extract_button: "Ver Extrato",
+  reward_rescue_button: "Resgatar Créditos",
+  reward_no_points_message:
+    "Você não possui créditos disponíveis para resgate.",
   reward_points_received: "Créditos Recebidos",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired: "Créditos a expirar",
   reward_points_balance: "Créditos disponíveis",
   graph_points_title: "Gráfico de créditos diário",
+
+  flip: {
+    my_companies: "Programas que estou participando",
+    opportunities: "Oportunidades",
+    last_missions: "Últimas missões",
+    missions_msg:
+      "Participe de campanhas e seja remunerado com produtos, créditos e até experiências!",
+    missions_not_found: "Não há missões disponíveis no momento.",
+
+    not_participate: "Você não está participando de nenhum programa.",
+    no_opportunities: "Não há oportunidades disponíveis no momento.",
+
+    subscribe_msg:
+      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Programas que estou participando"</b>.',
+
+    subscribe_msg_confirm:
+      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Programas que estou participando</b>",
+
+    cards: {
+      exit: "Sair do programa",
+      access: "Acessar programa",
+      subscribe: "Inscrever-se",
+
+      no_biography:
+        'Você está prestes a inscrever-se no programa {company}. Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em "Programas que estou participando".',
+    },
+  },
+
+  networks: {
+    facebook: "https://www.facebook.com/{value}",
+    instagram: "https://www.instagram.com/{value}",
+    youtube: "https://www.youtube.com/{value}",
+    linkedin: "https://www.linkedin.com/company/{value}",
+    tiktok: "https://www.tiktok.com/@{value}",
+  },
+
+  img_no_content: "Imagem não disponível",
 };

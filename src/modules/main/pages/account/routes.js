@@ -52,11 +52,21 @@ export const pendingRoutes = [
     path: "/pending/docs",
     name: "pending-docs",
     redirect: { name: "pending.my-documents" },
-    component: () => import("./EditPendingComponent"),
+    component: () => import("./EditPendingPage"),
     meta: {
       visible: false,
       noAuth: false,
     },
     children: childRoutes("pending"),
+  },
+
+  {
+    path: "/in-review",
+    name: "partner-in-review",
+    component: () => import("./PartnerInReviewPage"),
+    meta: {
+      visible: false,
+      noAuth: false,
+    },
   },
 ];

@@ -40,4 +40,6 @@ export default {
     url: "api/v3/partners/unfilled",
     baseURL: baseUrlCC,
   }),
+
 };
+

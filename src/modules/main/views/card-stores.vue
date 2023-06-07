@@ -1,5 +1,5 @@
 <template>
-  <q-btn dense flat class="no-wrap">
+  <q-btn dense flat class="no-wrap" v-if="partner.slug !== 'flipnet'">
     <div class="row no-wrap items-center">
       <q-icon name="shopping_bag" />
       <span
@@ -76,9 +76,10 @@ export default {
   components: { CardStore },
 
   setup() {
-    const { links, menu_params } = useGetters({
+    const { links, menu_params, partner } = useGetters({
         links: "partner/getStoreLinks",
         menu_params: "views/getCardLink",
+        partner: "partner/getPartner",
       }),
       { fetchParametersByKeys } = useActions({
         fetchParametersByKeys: "views/fetchParametersByKeys",
@@ -100,6 +101,7 @@ export default {
     });
 
     return {
+      partner,
       links,
       tab: ref("store_0"),
       menu_params,

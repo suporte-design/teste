@@ -90,3 +90,8 @@ export const getClosedDate = (state, getters) => {
     }
     else return null
 }
+
+
+export const getPdfLink = ({ pdfLink }) => {
+    return pdfLink || ""
+}
