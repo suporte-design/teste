@@ -101,7 +101,7 @@ export default {
           slug: formData.store_name,
           // approved: 0,
           email: formData.email,
-          celular: formData.celular,
+          celular: formData.celular.length ? formData.celular : null,
           facebook_id: formData.facebook_id,
           ...socialNetworks,
           password: formData.password,
