@@ -7,11 +7,13 @@
           :miniState="miniState"
           v-if="route.name != 'forum' || route.name != 'exit'"
         />
+      </template>
+      <template v-for="(route, key) in routes" :key="key">
         <menu-item
           @click="showModalFunc()"
           :route="route"
           :miniState="miniState"
-          v-else-if="route.name == 'forum' && showItem"
+          v-if="route.name == 'forum' && showItem"
         />
       </template>
       <menu-item
@@ -114,8 +116,7 @@ export default defineComponent({
       fetchAllCourses();
       fetchMissionMenu({ keys: ["mission_menu"] });
       fetchCustomerServiceAction().then(() => {
-        if (Object.keys(getCustomerService.value).length)
-          showItem.value = !showItem.value;
+        if (Object.keys(getCustomerService.value).length) showItem.value = true;
       });
     });
 

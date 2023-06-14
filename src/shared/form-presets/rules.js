@@ -21,6 +21,7 @@ export default {
   document_cpf: yup
     .string()
     .cpf()
+    .required()
     .label(labels.document_cpf),
   document_cpf_contact: yup
     .string()
