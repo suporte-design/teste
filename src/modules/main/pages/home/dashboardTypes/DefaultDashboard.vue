@@ -68,6 +68,7 @@
       </div>
     </div>
   </div>
+   <firstAcessTutorial />
 </template>
 
 <script>
@@ -79,6 +80,7 @@ import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
 import WidgetsContainer from "../components/widgetsContainer";
 import PendingDocs from "../components/pending-docs";
+import firstAcessTutorial from "../components/firstAcessTutorial";
 
 import Products from "../components/products";
 import ShareNow from "../components/shareNow";
@@ -96,6 +98,7 @@ export default defineComponent({
   name: "DefaultDashboard",
 
   components: {
+    firstAcessTutorial,
     Checklists,
     ShowUp,
     Graph,
