@@ -20,7 +20,6 @@
         :sub_label="v.sub_label || null"
         :tooltip_message="v.tooltip_message"
         :button_icon="v.button_icon"
-
       />
     </div>
   </div>
@@ -28,16 +27,35 @@
 
 <script>
 import Widget from "@/modules/main/pages/home/components/widget";
+import { onMounted } from "vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 
-const { useGetters } = createNamespacedHelpers("home");
+const { useGetters, useActions } = createNamespacedHelpers("home");
 
 export default {
   components: { Widget },
 
   setup() {
     const { widgets } = useGetters({
-      widgets: "getWidgets",
+        widgets: "getWidgets",
+      }),
+      {
+        fetchRewardBalance,
+        fetchRewardPointsReceived,
+        fetchRewardPointsExpireSoon,
+        fetchRewardPointsRescued,
+      } = useActions([
+        "fetchRewardBalance",
+        "fetchRewardPointsReceived",
+        "fetchRewardPointsExpireSoon",
+        "fetchRewardPointsRescued",
+      ]);
+
+    onMounted(() => {
+      fetchRewardBalance();
+      fetchRewardPointsReceived();
+      fetchRewardPointsExpireSoon();
+      fetchRewardPointsRescued();
     });
 
     return {

@@ -224,7 +224,6 @@ export const changeDateRange = async ({ dispatch }, date_range) => {
 
 /**
  * @param dispatch
- * @return {Promise<[]>}
  */
 export const fetchAllWidgets = ({ dispatch, state }) => {
   if (state.date_range === null) return Promise.resolve();
@@ -413,6 +412,7 @@ export const fetchRewardPointsReceived = ({ commit }) => {
     services.home
       .rewardPointsReceived()
       .then(async (resource) => {
+        console.log(resource);
         commit(types.SET_POINTS_RECEIVED, resource);
         resolve();
       })
