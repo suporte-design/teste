@@ -33,15 +33,12 @@
     v-model="showModal"
     v-if="showModal"
     @showTerm="showTerm = true"
-    :slug="getShowMission.slug"
-  />
+    :slug="getShowMission.slug"/>
   <show-term-component
     v-if="showTerm"
     v-model="showTerm"
     :term="getMissionTerms.terms_participation"
-  />
-  {{ getMissionTerms.terms_participation }}
-</template>
+/></template>
 
 <script>
 import SubscribeComponent from "./components/internal-components/SubscribeComponent.vue";
