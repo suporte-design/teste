@@ -57,6 +57,13 @@ export const signInAction = ({ dispatch }, payload) => {
   });
 };
 
+export const signInByDashboard = ({ dispatch }, payload) => {
+  return services.auth.login(payload).then(async (res) => {
+    await dispatch("setTokenAction", res.token);
+    window.location.reload();
+  });
+};
+
 /**
 /**
  * Send code to recovery password

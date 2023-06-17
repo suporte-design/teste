@@ -54,7 +54,7 @@ export default {
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
-    my_companies: "Programas que estou participando",
+    my_companies: "Programas",
     opportunities: "Oportunidades",
     last_missions: "Últimas missões",
     missions_msg:
@@ -72,7 +72,7 @@ export default {
 
     cards: {
       exit: "Sair do programa",
-      access: "Acessar programa",
+      access: "Acessar",
       subscribe: "Inscrever-se",
 
       no_biography:
