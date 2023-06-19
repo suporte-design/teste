@@ -37,7 +37,13 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
+            <template v-if="partner.slug == 'flipnet'">
+              <q-separator vertical />
+              <card-my-companies />
+            </template>
+
             <q-separator vertical />
+
             <card-user />
           </div>
         </q-toolbar>
@@ -72,6 +78,7 @@ import cardNotifications from "../views/card-notifications";
 import CardCluster from "@/modules/main/views/card-cluster";
 import CardStores from "@/modules/main/views/card-stores";
 import UserInfo from "@/modules/main/views/user-info";
+import CardMyCompanies from "../views/card-my-companies";
 import cardUser from "../views/card-user";
 import menuList from "../views/menu-list";
 import { ref } from "vue";
@@ -90,6 +97,7 @@ export default {
     UserTermsCheck,
     cardNotifications,
     FooterComponent,
+    CardMyCompanies,
   },
 
   setup() {

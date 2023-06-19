@@ -412,7 +412,7 @@ export const fetchRewardPointsReceived = ({ commit }) => {
     services.home
       .rewardPointsReceived()
       .then(async (resource) => {
-        console.log(resource);
+ 
         commit(types.SET_POINTS_RECEIVED, resource);
         resolve();
       })

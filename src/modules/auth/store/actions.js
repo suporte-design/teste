@@ -57,6 +57,14 @@ export const signInAction = ({ dispatch }, payload) => {
   });
 };
 
+// eslint-disable-next-line no-empty-pattern
+export const signInByDashboard = ({ dispatch }, payload) => {
+  return services.auth.loginWithoutPassword(payload).then(async (res) => {
+    await dispatch("setTokenAction", res.token);
+    await dispatch("fetchUserAction");
+  });
+};
+
 /**
 /**
  * Send code to recovery password
