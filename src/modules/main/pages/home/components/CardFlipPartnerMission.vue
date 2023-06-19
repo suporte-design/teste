@@ -43,7 +43,7 @@ export default defineComponent({
   },
 
   setup() {
-    const redirect = (slug) => window.open(`/missions/${slug}`, "_blank");
+    const redirect = (slug) => window.open(`/public/mission/${slug}`, "_blank");
 
     return { redirect, formatFullDate };
   },

@@ -88,7 +88,7 @@ export default defineComponent({
 
     const subscribePartner = (slug_parent) => {
       in_request.value = true;
-      subscribe({ slug_parent }).then(() => {
+      subscribe({ slug_parent, utm_source: "flipnet" }).then(() => {
         fetchCompaniesList();
         fetchCompaniesRegisteredList();
         notifySuccess("Inscrição realizada com sucesso!");

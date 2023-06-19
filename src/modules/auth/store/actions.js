@@ -57,6 +57,14 @@ export const signInAction = ({ dispatch }, payload) => {
   });
 };
 
+// eslint-disable-next-line no-empty-pattern
+export const signInByDashboard = ({ dispatch }, payload) => {
+  return services.auth.loginWithoutPassword(payload).then(async (res) => {
+    await dispatch("setTokenAction", res.token);
+    await dispatch("fetchUserAction");
+  });
+};
+
 /**
 /**
  * Send code to recovery password
@@ -154,12 +162,12 @@ export const fetchUserAction = ({ dispatch }) => {
 
         const pathName = window.location.pathname;
 
-        if (partner.approved == null) {
-          if (!pathName.includes("/in-review")) redirectPartner("/in-review");
-        } else if (partner.has_pend == 1 || partner.has_pend == 2) {
+        if (partner.has_pend == 1 || partner.has_pend == 2) {
           localStorage.setItem("hasPendDoc", partner.has_pend);
           if (!pathName.includes("/pending/docs"))
             redirectPartner("/pending/docs");
+        } else if (partner.approved == null) {
+          if (!pathName.includes("/in-review")) redirectPartner("/in-review");
         } else localStorage.removeItem("hasPendDoc");
 
         resolve();
