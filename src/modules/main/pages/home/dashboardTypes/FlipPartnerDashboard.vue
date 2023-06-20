@@ -63,6 +63,7 @@
     </div>
 
     <page-title
+      v-if="getCompaniesList.length"
       style="margin-top: -35px;"
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
@@ -88,11 +89,13 @@
         "
         v-if="getCompaniesList.length"
       />
+      <!--
       <div
         v-else
         class="full-width q-mb-lg text-center bg-white no_data_side"
         v-html="$t('dashboard.flip.no_opportunities')"
       />
+      -->
     </div>
     <card-flip-partner-subscribe-skeleton v-else class="q-mt-xl" />
 
