@@ -61,7 +61,7 @@ export default {
       "Participe de campanhas e seja remunerado com produtos, créditos e até experiências!",
     missions_not_found: "Não há missões disponíveis no momento.",
 
-    not_participate: "Você não está participando de nenhum programa.",
+    not_participate: "Você ainda não se cadastrou em nenhum programa.",
     no_opportunities: "Não há oportunidades disponíveis no momento.",
 
     subscribe_msg:

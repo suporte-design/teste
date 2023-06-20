@@ -10,7 +10,13 @@
         <q-item-label caption lines="1">{{ data.title }}</q-item-label>
       </q-item-section>
     </q-item>
-    <img :src="data.asset.url" class="q-pr-md q-pl-md" :ratio="16 / 9" />
+    <img
+      :src="
+        data.asset ? data.asset.url : 'https://via.placeholder.com/1280x720'
+      "
+      class="q-pr-md q-pl-md"
+      :ratio="16 / 9"
+    />
     <q-card-section class="row">
       <q-badge color="grey">
         <span
