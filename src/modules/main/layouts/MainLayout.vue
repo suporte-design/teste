@@ -37,13 +37,17 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
-            <template v-if="partner.slug == 'flipnet'">
+            <template
+              v-if="
+                partner.slug == 'flipnet' ||
+                  user.partner.utm_source == 'flipnet'
+              "
+            >
               <q-separator vertical />
               <list-my-companies />
             </template>
 
             <q-separator vertical />
-
             <card-user />
           </div>
         </q-toolbar>
@@ -83,7 +87,8 @@ import cardUser from "../views/card-user";
 import menuList from "../views/menu-list";
 import { ref } from "vue";
 
-const partnerNamespace = createNamespacedHelpers("partner");
+const partnerNamespace = createNamespacedHelpers("partner"),
+  authNamespace = createNamespacedHelpers("auth");
 
 export default {
   name: "MainLayout",
@@ -107,11 +112,13 @@ export default {
       drawer = ref(false);
 
     const { partner, logo } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-    });
+        partner: "getPartner",
+        logo: "getPartnerParentLogo",
+      }),
+      { user } = authNamespace.useState(["user"]);
 
     return {
+      user,
       logo,
       drawer,
       partner,

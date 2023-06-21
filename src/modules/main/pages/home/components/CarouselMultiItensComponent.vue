@@ -23,7 +23,7 @@
         >
           <div
             :key="y"
-            class="col-12 full-height"
+            class="col-12 q-mt-sm"
             :class="groupGrid"
             v-for="(item, y) in group.items"
           >

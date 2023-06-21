@@ -28,7 +28,7 @@
         :title="$t('dashboard.flip.opportunities')"
       />
       <div class="row">
-        <div class="col-12 col-md-3 q-mt-xl">
+        <div class="col-12 col-md-4 q-mt-xl">
           <div
             class="q-mt-lg text-weight-bold "
             style="font-size: 20pt;"
@@ -42,14 +42,14 @@
         </div>
         <div
           v-if="getPublicMissionsFlipDash.length"
-          class="col-12 col-md-9 row dash-grid full-height"
+          class="col-12 col-md-8 row dash-grid"
           :class="{ 'q-col-gutter-md': $q.screen.width > 900 }"
         >
           <carousel-multi-itens-component
             :data="getPublicMissionsFlipDash"
             :isFullHeight="false"
-            :group-size="$q.screen.width > 900 ? 3 : 1"
-            :group-grid="$q.screen.width > 900 ? 'col-md-4' : 'col-md-12'"
+            :group-size="$q.screen.width > 900 ? 2 : 1"
+            :group-grid="$q.screen.width > 900 ? 'col-md-6' : 'col-md-12'"
             :item-name="'CardFlipPartnerMission'"
           />
         </div>
@@ -64,7 +64,7 @@
 
     <page-title
       v-if="getCompaniesList.length"
-      style="margin-top: -35px;"
+      style="margin-top: 2vh;"
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
     />
@@ -159,7 +159,6 @@ export default defineComponent({
 
   setup() {
     const q = useQuasar(),
-      in_request_active = ref(false),
       in_request_register = ref(false),
       in_request_mission = ref(false);
 
@@ -180,26 +179,14 @@ export default defineComponent({
         "fetchPublicHeader",
       ]);
 
-    const {
-        getFlipThumb,
-        getCompaniesList,
-        getCompaniesRegisteredList,
-      } = homeNamespace.useGetters([
+    const { getFlipThumb, getCompaniesList } = homeNamespace.useGetters([
         "getFlipThumb",
         "getCompaniesList",
-        "getCompaniesRegisteredList",
       ]),
-      {
-        fetchCompaniesList,
-        fetchFlipThumb,
-        fetchCompaniesRegisteredList,
-      } = homeNamespace.useActions([
+      { fetchCompaniesList, fetchFlipThumb } = homeNamespace.useActions([
         "fetchCompaniesList",
         "fetchFlipThumb",
-        "fetchCompaniesRegisteredList",
       ]);
-
-    const redirect = () => window.open(`/public/missions`, "_blank");
 
     onMounted(() => {
       fetchPublicHeader({
@@ -218,15 +205,11 @@ export default defineComponent({
         () => (in_request_mission.value = true)
       );
 
-      fetchCompaniesList().then(() => (in_request_active.value = true));
-      fetchCompaniesRegisteredList().then(
-        () => (in_request_register.value = true)
-      );
+      fetchCompaniesList().then(() => (in_request_register.value = true));
     });
 
     return {
       in_request_mission,
-      in_request_active,
       in_request_register,
 
       logo,
@@ -239,8 +222,7 @@ export default defineComponent({
       getPublicHeader,
       getCompaniesList,
       getPublicMissionsFlipDash,
-      getCompaniesRegisteredList,
-      redirect,
+      redirect: () => window.open(`/public/missions`, "_blank"),
     };
   },
 });

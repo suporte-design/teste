@@ -1,7 +1,18 @@
 <template>
   <q-card class="my-card">
     <q-card-section class="text-center">
-      <q-badge outline rounded color="green" class="q-pa-sm">
+      <q-badge
+        outline
+        rounded
+        :color="
+          data.partners[0].approved == 1
+            ? 'green'
+            : data.partners[0].approved == null
+            ? 'blue'
+            : 'red'
+        "
+        class="q-pa-sm"
+      >
         {{
           data.partners[0].approved == 1
             ? "Aprovado"
@@ -13,7 +24,7 @@
     </q-card-section>
 
     <q-card-section class="text-center q-pt-none">
-      <img :src="data.logo_foto_link" style="width: 120px;" />
+      <img :src="data.logo_foto_link" style="height: 60px;" />
     </q-card-section>
 
     <q-card-actions class="q-pt-none">
@@ -23,6 +34,7 @@
         class="full-width"
         @click="login(data.slug)"
         :loading="in_request"
+        :disabled="data.partners[0].approved != 1"
         :label="$t($t('dashboard.flip.cards.access'))"
       />
     </q-card-actions>

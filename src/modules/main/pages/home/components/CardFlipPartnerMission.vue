@@ -7,7 +7,9 @@
 
       <q-item-section>
         <q-item-label>{{ data.partner.nome }}</q-item-label>
-        <q-item-label caption lines="1">{{ data.title }}</q-item-label>
+        <q-item-label caption lines="3">{{
+          data.short_description
+        }}</q-item-label>
       </q-item-section>
     </q-item>
     <img
