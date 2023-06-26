@@ -2,13 +2,15 @@
   <q-btn dense flat class="no-wrap" v-if="partner.slug !== 'flipnet'">
     <div class="row no-wrap items-center">
       <q-icon name="shopping_bag" />
-      <span
-        class="text-capitalize text-weight-regular row no-wrap"
-        :style="$q.platform.is.mobile ? 'font-size: 0.9em' : ''"
-      >
-        {{ $t("global.my_store") }}
-      </span>
-      <q-icon name="expand_more" />
+      <template v-if="$q.screen.width > 900">
+        <span
+          class="text-capitalize text-weight-regular row no-wrap"
+          :style="$q.platform.is.mobile ? 'font-size: 0.9em' : ''"
+        >
+          {{ $t("global.my_store") }}
+        </span>
+        <q-icon name="expand_more" />
+      </template>
     </div>
     <q-menu class="q-mt-lg" :offset="[10, 10]">
       <card-store
@@ -19,12 +21,12 @@
 
       <q-tabs
         dense
+        v-model="tab"
         align="center"
         narrow-indicator
         active-color="dark"
         indicator-color="grey-6"
         class="text-grey q-mt-sm"
-        v-model="tab"
         v-else-if="links.length > 1"
       >
         <q-tab

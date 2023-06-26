@@ -61,14 +61,14 @@ export default {
       "Participe de campanhas e seja remunerado com produtos, créditos e até experiências!",
     missions_not_found: "Não há missões disponíveis no momento.",
 
-    not_participate: "Você não está participando de nenhum programa.",
+    not_participate: "Você ainda não se cadastrou em nenhum programa.",
     no_opportunities: "Não há oportunidades disponíveis no momento.",
 
     subscribe_msg:
-      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Programas que estou participando"</b>.',
+      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Meus Programas"</b>.',
 
     subscribe_msg_confirm:
-      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Programas que estou participando</b>",
+      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Meus Programas</b>",
 
     cards: {
       exit: "Sair do programa",

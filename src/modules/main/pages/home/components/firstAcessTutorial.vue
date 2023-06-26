@@ -1,57 +1,51 @@
 <template>
   <q-dialog persistent v-model="carousel" content-class="no-scrollbar">
-    <q-carousel
-      dots
-      arrows
-      navigation
-      swipeable
-      v-model="slide"
-      control-color="black"
-      transition-next="slide-left"
-      transition-prev="slide-right"
-      :style="
-        $q.screen.gt.sm ? 'carousel-container-md' : 'carousel-container-sm'
-      "
-      class="bg-white shadow-1 rounded-borders q-pa-none q-ma-none"
-    >
-      <template v-for="(item, i) in checklists" :key="i">
-        <q-carousel-slide
-          :name="item.sequence"
-          class="q-pa-none q-ma-none"
-          v-if="item.text_html == null"
-        >
-          <q-img
-            class="check-image"
-            :src="
-              $q.screen.width < 800
-                ? item.mobile_banner_url
-                : item.desktop_banner_url
-            "
-            @click="openVideo(item)"
-            alt="Banner informativo sobre a plataforma Flip.net"
-          />
-        </q-carousel-slide>
-        <q-carousel-slide :name="item.sequence" v-if="item.text_html">
-          <div v-html="item.text_html" />
-        </q-carousel-slide>
-      </template>
-      <template v-slot:control>
-        <q-carousel-control
-          :offset="[13, 10]"
-          position="bottom-right"
-          class="text-white rounded-borders"
-        >
-          <q-btn
-            color="black"
-            v-close-popup
-            icon="check_circle"
-            @click="checkedOnClick"
-            label="Concluir Tutorial"
-            v-if="checklists.length == slide"
-          />
-        </q-carousel-control>
-      </template>
-    </q-carousel>
+    <q-card class="card">
+      <q-card-section class="q-pt-none" style="min-height: 50vh;">
+        <template v-for="(item, i) in checklists" :key="i">
+          <div v-if="currentItem == i">
+            <div v-if="item.text_html" v-html="item.text_html" />
+            <div v-else>
+              <q-img
+                class="check-image"
+                @click="redirect(item)"
+                :src="
+                  $q.screen.width < 800
+                    ? item.mobile_banner_url
+                    : item.desktop_banner_url
+                "
+              />
+            </div>
+          </div>
+        </template>
+      </q-card-section>
+
+      <q-card-actions align="right" class="bg-white">
+        <q-btn
+          dense
+          color="black"
+          label="Voltar"
+          icon="chevron_left"
+          @click="currentItem--"
+          v-if="currentItem"
+        />
+        <q-btn
+          dense
+          color="black"
+          label="Avançar"
+          icon-right="chevron_right"
+          @click="currentItem++"
+          v-if="currentItem < checklists.length - 1"
+        />
+        <q-btn
+          dense
+          color="black"
+          label="Concluir"
+          @click="checkedOnClick"
+          v-if="currentItem == checklists.length - 1"
+        />
+      </q-card-actions>
+    </q-card>
   </q-dialog>
 </template>
 
@@ -66,9 +60,10 @@ export default defineComponent({
   name: "firstAcessTutorial",
 
   setup() {
+    const currentItem = ref(0);
+
     const carousel = ref(false),
-      onRequest = ref(false),
-      seamless = ref(false);
+      onRequest = ref(false);
 
     const {
       fetchChecklistsAction,
@@ -95,6 +90,7 @@ export default defineComponent({
           : undoChecklistAction(ck);
 
         action
+          .then(() => (carousel.value = false))
           .catch(() => notifyError())
           .finally(() => (onRequest.value = false));
       });
@@ -106,48 +102,33 @@ export default defineComponent({
       });
     };
 
-    const openVideo = (item) => window.open(item.video_url, "_blank");
-
     onMounted(
       async () => await fetchChecklistsAction().then(() => verifyChecklist())
     );
 
     return {
+      currentItem,
       checklists,
       onRequest,
-      seamless,
       carousel,
-      slide: ref(1),
-      card: ref(false),
-      sliders: ref(false),
-      openVideo,
+
       checkedOnClick,
       verifyChecklist,
+      redirect: (item) => window.open(item.video_url, "_blank"),
     };
   },
 });
 </script>
 
-<style scoped lang="scss">
-.check-image {
-  cursor: pointer;
-  min-width: 1000px;
-  max-height: 500px;
-  object-fit: cover;
-  object-position: 50% 50%;
+<style scoped>
+.card {
+  min-width: 800px;
+  max-width: 80vw;
 }
 
-.carousel-container-md {
-  min-width: 1000px;
-}
-
-.carousel-container-sm {
-  min-width: 100%;
-}
-
-.carousel-container-md,
-.carousel-container-sm {
-  max-height: 500px;
-  min-height: 500px;
+@media (max-width: 800px) {
+  .card {
+    min-width: 90vw;
+  }
 }
 </style>
