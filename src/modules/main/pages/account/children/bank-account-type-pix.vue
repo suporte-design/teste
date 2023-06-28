@@ -37,7 +37,7 @@
           :type="structure.type"
           :mask="structure.mask"
           :reverse-fill-mask="false"
-          :debounce="structure.debounce || null"
+          :debounce="1000"
           v-show="structure.name === pix_selected.name"
           :counter="!!structure.maxlength"
           :maxlength="structure.maxlength"
