@@ -89,7 +89,7 @@ export default {
                 social_networks: [
                   {
                     network: "instagram",
-                    content: formData.instagram,
+                    content: formData.instagram.replace("@", ""),
                   },
                 ],
               }
