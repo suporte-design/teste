@@ -22,7 +22,7 @@
       <pending-docs />
     </div>
 
-    <div class="q-mt-xl" v-if="in_request_mission">
+    <div class="q-mt-lg" v-if="in_request_mission">
       <page-title
         class="q-pl-lg dash-title"
         :title="$t('dashboard.flip.opportunities')"
@@ -53,7 +53,7 @@
             :item-name="'CardFlipPartnerMission'"
           />
         </div>
-        <div v-else class="col-12 col-md-9 q-ml-auto row dash-grid">
+        <div v-else class="col-12 col-md-8 q-mb-lg q-ml-auto row dash-grid">
           <div
             class="full-width full-height q-mt-md  text-center bg-white no_data_side"
             v-html="$t('dashboard.flip.missions_not_found')"
@@ -68,9 +68,8 @@
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
     />
-    <div v-if="in_request_register">
+    <div v-if="in_request_register" class="q-mt-lg q-mb-lg">
       <carousel-multi-itens-component
-        class="q-mt-lg"
         :item-name="'CardFlipPartnerSubscribe'"
         :data="getCompaniesList"
         :group-size="
@@ -89,13 +88,6 @@
         "
         v-if="getCompaniesList.length"
       />
-      <!--
-      <div
-        v-else
-        class="full-width q-mb-lg text-center bg-white no_data_side"
-        v-html="$t('dashboard.flip.no_opportunities')"
-      />
-      -->
     </div>
     <card-flip-partner-subscribe-skeleton v-else class="q-mt-xl" />
 

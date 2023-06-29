@@ -16,20 +16,26 @@
       :src="
         data.asset ? data.asset.url : 'https://via.placeholder.com/1280x720'
       "
-      class="q-pr-md q-pl-md"
+      class="q-pr-md q-pl-md q-mt-md"
       :ratio="16 / 9"
+      style="height: 270px;"
     />
     <q-card-section class="row">
-      <q-badge color="grey">
-        <span
-          ><q-icon name="event" /> {{ ` ${formatFullDate(data.end_at)}` }}</span
+      <q-badge color="grey" v-if="data.start_at">
+        <span class="date_label"
+          ><q-icon name="event" />
+          {{
+            `De ${formatDate(data.start_at)} até ${formatDate(data.end_at)}`
+          }}</span
         >
       </q-badge>
       <q-space />
       <q-btn
         dense
+        style="font-size: 7pt !important;"
         label="detalhes"
         color="black"
+        class="q-pa-sm default-rounded"
         @click="redirect(data.slug)"
       />
     </q-card-section>
@@ -37,7 +43,7 @@
 </template>
 
 <script>
-import { formatFullDate } from "@/shared/helpers/numbersManipulation";
+import { formatDate } from "@/shared/helpers/numbersManipulation";
 import { defineComponent } from "vue";
 
 export default defineComponent({
@@ -53,7 +59,19 @@ export default defineComponent({
   setup() {
     const redirect = (slug) => window.open(`/public/mission/${slug}`, "_blank");
 
-    return { redirect, formatFullDate };
+    return { redirect, formatDate };
   },
 });
 </script>
+
+<style lang="scss" scoped>
+.date_labe {
+  font-size: 7pt !important;
+}
+
+@media screen and (max-width: 1280px) {
+  .date_label {
+    font-size: 6pt !important;
+  }
+}
+</style>
