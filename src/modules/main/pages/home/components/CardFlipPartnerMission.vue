@@ -30,24 +30,20 @@
         >
       </q-badge>
       <q-space />
-      <q-btn
-        dense
-        style="font-size: 7pt !important;"
-        label="detalhes"
-        color="black"
-        class="q-pa-sm default-rounded"
-        @click="redirect(data.slug)"
-      />
+      <cant-subs-on-mission :data="data" />
     </q-card-section>
   </q-card>
 </template>
 
 <script>
+import CantSubsOnMission from "./CantSubsOnMission.vue";
 import { formatDate } from "@/shared/helpers/numbersManipulation";
 import { defineComponent } from "vue";
 
 export default defineComponent({
   name: "CardFlipPartnerMission",
+
+  components: { CantSubsOnMission },
 
   props: {
     data: {

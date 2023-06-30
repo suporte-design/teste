@@ -1,4 +1,12 @@
 <template>
+  <q-btn
+    dense
+    style="font-size: 7pt !important;"
+    label="detalhes"
+    color="black"
+    class="q-pa-sm default-rounded"
+    @click="modal = true"
+  />
   <q-dialog v-if="modal" v-model="modal" persistent>
     <q-card>
       <q-bar class="bg-black">
