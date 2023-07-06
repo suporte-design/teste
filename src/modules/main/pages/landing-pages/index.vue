@@ -2,7 +2,7 @@
   <div class="row justify-between">
     <page-title :title="$t('landing_page.page_title')" :skeleton="in_request" />
     <q-item :to="{ name: 'lp.products', params: params }" target="_blank">
-      <q-item-label class="text-blue"> Ver minha landing pages </q-item-label>
+      <q-item-label class="text-blue"> Ver minha landing page </q-item-label>
     </q-item>
   </div>
   <landing-page-editor />
