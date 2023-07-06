@@ -2,7 +2,7 @@
   <div class="row justify-between">
     <page-title :title="$t('landing_page.page_title')" :skeleton="in_request" />
     <q-item :to="{ name: 'lp.products', params: params }" target="_blank">
-      <q-item-label class="text-blue"> Ver minha landing page </q-item-label>
+      <q-item-label class="text-blue"> Ver minha landing pages </q-item-label>
     </q-item>
   </div>
   <landing-page-editor />
@@ -58,8 +58,7 @@ export default {
         products: "getProducts",
         pagination: "getPaginationResource",
       }),
-      { user_id, user_slug } = authNamespaced.useGetters({
-        user_id: "userSlug",
+      { user_slug } = authNamespaced.useGetters({
         user_slug: "userId",
       }),
       { slug } = partnerNamespaced.useGetters({
@@ -69,7 +68,6 @@ export default {
     const params = {
       slug,
       user_slug,
-      user_id,
     };
 
     const { fetchProductsAction, setFilterValue } = useActions([

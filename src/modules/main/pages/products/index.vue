@@ -12,7 +12,7 @@
           target="_blank"
           class="self-center q-mt-lg"
           v-if="products.length > 0"
-          :to="{ name: 'lp.products', params: { slug, user_slug, user_id } }"
+          :to="{ name: 'lp.products', params: { slug, user_slug } }"
         >
           <q-item-label class="text-blue-11">
             {{ $t("landing_page.seen_my_landing_page") }}
