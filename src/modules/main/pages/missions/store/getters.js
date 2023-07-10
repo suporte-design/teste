@@ -78,3 +78,9 @@ export const getPublicHeader = ({ public_header }) => public_header || [];
  * @param mission_terms
  */
 export const getMissionTerms = ({ mission_terms }) => mission_terms || {};
+
+/**
+ * @param avaible_missions
+ */
+export const getAvaibleMissions = ({ avaible_missions }) =>
+  avaible_missions || [];

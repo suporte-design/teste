@@ -55,4 +55,8 @@ export default {
   [types.SET_MISSION_TERMS](state, payload) {
     state.mission_terms = payload;
   },
+
+  [types.SET_AVAIBLE_MISSIONS](state, payload) {
+    state.avaible_missions = payload;
+  },
 };

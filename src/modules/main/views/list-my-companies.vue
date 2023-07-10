@@ -1,8 +1,6 @@
 <template>
   <q-btn round dense flat :ripple="false">
-    <div
-      class="text-weight-medium text-capitalize q-ml-sm"
-    >
+    <div class="text-weight-medium text-capitalize q-ml-sm">
       <q-icon name="dashboard_customize" class="q-mr-sm" />
       <template v-if="$q.screen.width > 900">
         {{ $t("Meus programas") }}

@@ -1,5 +1,6 @@
 <template>
   <q-card flat class="default-rounded">
+    <br />
     <q-item>
       <q-item-section avatar>
         <img style="width: 60px;" :src="data.partner.logo_foto_link" />

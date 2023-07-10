@@ -41,12 +41,12 @@
           <q-btn label="Ver mais" color="black" @click="redirect()" />
         </div>
         <div
-          v-if="getPublicMissionsFlipDash.length"
+          v-if="getAvaibleMissions.length"
           class="col-12 col-md-8 row dash-grid"
           :class="{ 'q-col-gutter-md': $q.screen.width > 900 }"
         >
           <carousel-multi-itens-component
-            :data="getPublicMissionsFlipDash"
+            :data="getAvaibleMissions"
             :isFullHeight="false"
             :group-size="$q.screen.width > 900 ? 2 : 1"
             :group-grid="$q.screen.width > 900 ? 'col-md-6' : 'col-md-12'"
@@ -160,14 +160,17 @@ export default defineComponent({
     });
 
     const {
-        getPublicMissionsFlipDash,
+        getAvaibleMissions,
         getPublicHeader,
       } = missionNamespace.useGetters([
-        "getPublicMissionsFlipDash",
+        "getAvaibleMissions",
         "getPublicHeader",
       ]),
-      { fetchPublicMissions, fetchPublicHeader } = missionNamespace.useActions([
-        "fetchPublicMissions",
+      {
+        fetchAvaibleMissions,
+        fetchPublicHeader,
+      } = missionNamespace.useActions([
+        "fetchAvaibleMissions",
         "fetchPublicHeader",
       ]);
 
@@ -193,9 +196,7 @@ export default defineComponent({
             : "partner_flipnet_thumb",
       });
 
-      fetchPublicMissions({ vigente: true }).then(
-        () => (in_request_mission.value = true)
-      );
+      fetchAvaibleMissions().then(() => (in_request_mission.value = true));
 
       fetchCompaniesList().then(() => (in_request_register.value = true));
     });
@@ -213,7 +214,7 @@ export default defineComponent({
       getFlipThumb,
       getPublicHeader,
       getCompaniesList,
-      getPublicMissionsFlipDash,
+      getAvaibleMissions,
       redirect: () => window.open(`/public/missions`, "_blank"),
     };
   },
