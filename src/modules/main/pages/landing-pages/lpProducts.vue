@@ -52,7 +52,6 @@ export default {
       params: {
         slug: route.params.slug,
         user_slug: route.params.user_slug,
-        user_id: route.params.user_id,
       },
     }).finally(() => (in_request.value = false));
 
