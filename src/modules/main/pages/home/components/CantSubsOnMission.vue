@@ -19,17 +19,18 @@
         <div
           v-if="verifyIfIsSubscribed(data.partner.slug)"
           class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
-          v-html="
-            `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`
-          "
+          v-html="$t('dashboard.redirect_alert')"
         />
-        <div
-          v-else
-          class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
-          v-html="
-            `Verificamos que você não está cadastrado no programa <b>${data.partner.nome}</b>.<br/>Caso deseje prosseguir, você deve realizar o cadastro na área <b>Programas</b>.`
-          "
-        />
+        <div v-else class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md">
+          <div class="text-red text-center q-mb-sm" style="font-size: 2.5em">
+            <q-icon name="warning" />
+          </div>
+          <span
+            v-html="
+              $t('dashboard.cant_subs_alert', { programa: data.partner.nome })
+            "
+          />
+        </div>
       </q-card-section>
       <q-card-actions align="right">
         <template v-if="verifyIfIsSubscribed(data.partner.slug)">
@@ -43,7 +44,7 @@
             color="black"
             :loading="in_request"
             :label="$t('global.continue')"
-            @click="login(data.partner.slug)"
+            @click="login(data.partner.slug, data.slug)"
           />
         </template>
         <template v-else>
@@ -58,9 +59,7 @@
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
 
-const authNamespace = createNamespacedHelpers("auth"),
-  viewsNamespace = createNamespacedHelpers("views");
-
+const authNamespace = createNamespacedHelpers("auth");
 export default defineComponent({
   name: "CantSubsOnMission",
 
@@ -81,15 +80,14 @@ export default defineComponent({
     });
 
     const { signInByDashboard } = authNamespace.useActions([
-        "signInByDashboard",
-      ]),
-      { fetchAlcadas } = viewsNamespace.useActions(["fetchAlcadas"]);
+      "signInByDashboard",
+    ]);
 
-    const login = (slug) => {
-      in_request.value = true;
-      signInByDashboard({ slug })
-        .then(() => fetchAlcadas())
-        .finally(() => (in_request.value = false));
+    const login = (slug, missionSlug) => {
+      signInByDashboard({
+        slug,
+        path: `/${slug}/redirect/missions#${missionSlug}`,
+      });
     };
 
     const verifyIfIsSubscribed = (slug) =>

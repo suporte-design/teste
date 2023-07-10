@@ -44,9 +44,10 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
+// import { useRouter } from "vue-router";
 
-const authNamespace = createNamespacedHelpers("auth"),
-  viewsNamespace = createNamespacedHelpers("views");
+const authNamespace = createNamespacedHelpers("auth");
+// viewsNamespace = createNamespacedHelpers("views");
 
 export default defineComponent({
   name: "card-my-companies",
@@ -62,15 +63,12 @@ export default defineComponent({
     const in_request = ref(false);
 
     const { signInByDashboard } = authNamespace.useActions([
-        "signInByDashboard",
-      ]),
-      { fetchAlcadas } = viewsNamespace.useActions(["fetchAlcadas"]);
+      "signInByDashboard",
+    ]);
 
     const login = (slug) => {
       in_request.value = true;
-      signInByDashboard({ slug })
-        .then(() => fetchAlcadas())
-        .finally(() => (in_request.value = false));
+      signInByDashboard({ slug, path: `/${slug}/redirect/dashboard` });
     };
 
     return { in_request, login };

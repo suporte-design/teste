@@ -89,4 +89,8 @@ export default {
   },
 
   img_no_content: "Imagem não disponível",
+
+  cant_subs_alert:
+    "Verificamos que você não está participando do programa <b>{ programa }</b>. Caso deseje prosseguir, verifique se o programa está diponível para realizar cadastro na área <b>Programas</b>.",
+  redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };
