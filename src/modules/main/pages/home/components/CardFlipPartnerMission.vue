@@ -17,10 +17,10 @@
       :src="
         data.asset ? data.asset.url : 'https://via.placeholder.com/1280x720'
       "
-      class="q-pr-md q-pl-md q-mt-md"
+      class="q-pr-md q-pl-md q-mt-md imgHeight"
       :ratio="16 / 9"
-      style="height: 270px;"
     />
+
     <q-card-section class="row">
       <q-badge color="grey" v-if="data.start_at">
         <span class="date_label"
@@ -66,9 +66,19 @@ export default defineComponent({
   font-size: 7pt !important;
 }
 
+.imgHeight {
+  height: 270px;
+}
+
 @media screen and (max-width: 1280px) {
   .date_label {
     font-size: 6pt !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .imgHeight {
+    height: 140px;
   }
 }
 </style>
