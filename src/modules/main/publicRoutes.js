@@ -3,7 +3,7 @@
  */
 export default [
   {
-    path: "/lp/:slug/:user_slug/:user_id/products",
+    path: "/lp/:slug/:user_slug/products",
     name: "lp.products",
     component: () => import("./pages/landing-pages/lpProducts"),
     meta: {

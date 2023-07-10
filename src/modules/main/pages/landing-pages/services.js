@@ -17,6 +17,6 @@ export default {
    */
   lpProducts: () => ({
     method: "GET",
-    url: "api/v1/lp/{slug}/{user_slug}/{user_id}/products",
+    url: "api/v1/lp/{slug}/{user_slug}/products",
   }),
 };
