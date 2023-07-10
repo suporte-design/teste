@@ -44,8 +44,10 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
+// import { useRouter } from "vue-router";
 
 const authNamespace = createNamespacedHelpers("auth");
+// viewsNamespace = createNamespacedHelpers("views");
 
 export default defineComponent({
   name: "card-my-companies",
@@ -66,9 +68,7 @@ export default defineComponent({
 
     const login = (slug) => {
       in_request.value = true;
-      signInByDashboard({ slug })
-        .then(() => window.location.reload())
-        .finally(() => (in_request.value = false));
+      signInByDashboard({ slug, path: `/${slug}/redirect/dashboard` });
     };
 
     return { in_request, login };

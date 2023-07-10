@@ -153,4 +153,10 @@ export default {
     url: "/api/v1/terms/byMission/{slug}",
     baseURL: baseUrlMissions,
   }),
+
+  avaibleMissions: () => ({
+    method: "GET",
+    url: "/api/v1/missions/available",
+    baseURL: baseUrlMissions,
+  }),
 };
