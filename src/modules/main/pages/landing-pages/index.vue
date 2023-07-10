@@ -58,8 +58,7 @@ export default {
         products: "getProducts",
         pagination: "getPaginationResource",
       }),
-      { user_id, user_slug } = authNamespaced.useGetters({
-        user_id: "userSlug",
+      { user_slug } = authNamespaced.useGetters({
         user_slug: "userId",
       }),
       { slug } = partnerNamespaced.useGetters({
@@ -69,7 +68,6 @@ export default {
     const params = {
       slug,
       user_slug,
-      user_id,
     };
 
     const { fetchProductsAction, setFilterValue } = useActions([

@@ -162,13 +162,14 @@ export const fetchUserAction = ({ dispatch }) => {
 
         const pathName = window.location.pathname;
 
-        if (partner.has_pend == 1 || partner.has_pend == 2) {
+        /** Esse é o fluxo correto para o redirecionamento */
+        if (partner.approved == 1) localStorage.removeItem("hasPendDoc");
+        else if (partner.has_pend == 1 || partner.has_pend == 2) {
           localStorage.setItem("hasPendDoc", partner.has_pend);
           if (!pathName.includes("/pending/docs"))
             redirectPartner("/pending/docs");
-        } else if (partner.approved == null) {
+        } else if (partner.approved == null)
           if (!pathName.includes("/in-review")) redirectPartner("/in-review");
-        } else localStorage.removeItem("hasPendDoc");
 
         resolve();
       })

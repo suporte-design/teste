@@ -47,8 +47,8 @@
             :error-message="errorMessage"
             :error="!!errorMessage"
             @keyup="keepValue(structure.name, $event)"
-          >
-          </q-input>
+            :prefix="structure.name.includes('instagram') ? '@' : undefined"
+          />
           <q-item
             class="q-ma-none q-pa-none"
             v-if="canShowLoginRoute(field.name, errorMessage)"
