@@ -70,9 +70,21 @@ export default defineComponent({
   height: 270px;
 }
 
+@media screen and (max-width: 1600px) {
+  .imgHeight {
+    height: 210px;
+  }
+}
+
+@media screen and (max-width: 1440px) {
+  .imgHeight {
+    height: 185px;
+  }
+}
+
 @media screen and (max-width: 1280px) {
-  .date_label {
-    font-size: 6pt !important;
+  .imgHeight {
+    height: 150px;
   }
 }
 
