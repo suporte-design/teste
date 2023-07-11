@@ -3,9 +3,8 @@
     dense
     label="detalhes"
     color="black"
-    class="q-pa-sm default-rounded"
+    class="q-pa-sm default-rounded btn-details"
     @click="modal = true"
-    style="font-size: 7pt !important;"
   />
   <q-dialog v-if="modal" v-model="modal" persistent style="min-width: ;">
     <q-card>
@@ -104,3 +103,11 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="scss">
+@media screen and (max-width: 800px) {
+  .btn-details {
+    font-size: 8pt !important;
+  }
+}
+</style>

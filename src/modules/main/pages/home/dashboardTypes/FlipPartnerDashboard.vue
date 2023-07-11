@@ -8,6 +8,7 @@
       v-model="slide_header"
       :arrows="getPublicHeader.length > 1"
       v-if="getPublicHeader.length"
+      style="height: 280px; "
     >
       <q-carousel-slide
         :name="1"
