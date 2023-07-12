@@ -15,4 +15,5 @@ export default {
   show_public_mission: {},
   public_header: [],
   mission_terms: {},
+  avaible_missions: [],
 };

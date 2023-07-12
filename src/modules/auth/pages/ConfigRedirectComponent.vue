@@ -20,20 +20,28 @@ export default {
       route = useRoute(),
       router = useRouter();
 
-    onMounted(async () => {
-      userLogged.value = await checkAuth();
+    onMounted(() => {
+      setTimeout(async () => {
+        userLogged.value = await checkAuth();
 
-      const parentSlug = route.params.slug,
-        pathToAccess = `/` + route.fullPath.split("/").pop(),
-        pathWithoutParam = pathToAccess.split("#").shift();
+        const parentSlug = route.params.slug,
+          pathToAccess = `/` + route.fullPath.split("/").pop(),
+          pathWithoutParam = pathToAccess.split("#").shift();
 
-      if (userLogged.value) {
-        if (pathToAccess.includes("#")) setLoginRoute(pathToAccess);
-        router.push({ path: pathWithoutParam });
-      } else {
-        setLoginRoute(pathToAccess);
-        router.push({ name: "login", params: { slug: parentSlug } });
-      }
+        if (userLogged.value) {
+          if (pathToAccess.includes("missions")) {
+            const slug = pathToAccess.split("#").pop();
+            router.push({ name: `view-mission`, params: { slug } });
+            return;
+          }
+
+          if (pathToAccess.includes("#")) setLoginRoute(pathToAccess);
+          router.push({ path: pathWithoutParam });
+        } else {
+          setLoginRoute(pathToAccess);
+          router.push({ name: "login", params: { slug: parentSlug } });
+        }
+      }, 2500);
     });
   },
 };

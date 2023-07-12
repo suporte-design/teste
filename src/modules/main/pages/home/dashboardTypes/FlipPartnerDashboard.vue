@@ -8,7 +8,7 @@
       v-model="slide_header"
       :arrows="getPublicHeader.length > 1"
       v-if="getPublicHeader.length"
-      :style="$q.screen.width > 900 ? `height: 38vh;` : ''"
+      style="height: 280px; "
     >
       <q-carousel-slide
         :name="1"
@@ -22,7 +22,7 @@
       <pending-docs />
     </div>
 
-    <div class="q-mt-xl" v-if="in_request_mission">
+    <div class="q-mt-lg" v-if="in_request_mission">
       <page-title
         class="q-pl-lg dash-title"
         :title="$t('dashboard.flip.opportunities')"
@@ -41,19 +41,19 @@
           <q-btn label="Ver mais" color="black" @click="redirect()" />
         </div>
         <div
-          v-if="getPublicMissionsFlipDash.length"
+          v-if="getAvaibleMissions.length"
           class="col-12 col-md-8 row dash-grid"
           :class="{ 'q-col-gutter-md': $q.screen.width > 900 }"
         >
           <carousel-multi-itens-component
-            :data="getPublicMissionsFlipDash"
+            :data="getAvaibleMissions"
             :isFullHeight="false"
             :group-size="$q.screen.width > 900 ? 2 : 1"
             :group-grid="$q.screen.width > 900 ? 'col-md-6' : 'col-md-12'"
             :item-name="'CardFlipPartnerMission'"
           />
         </div>
-        <div v-else class="col-12 col-md-9 q-ml-auto row dash-grid">
+        <div v-else class="col-12 col-md-8 q-mb-lg q-ml-auto row dash-grid">
           <div
             class="full-width full-height q-mt-md  text-center bg-white no_data_side"
             v-html="$t('dashboard.flip.missions_not_found')"
@@ -68,9 +68,8 @@
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
     />
-    <div v-if="in_request_register">
+    <div v-if="in_request_register" class="q-mt-lg q-mb-lg">
       <carousel-multi-itens-component
-        class="q-mt-lg"
         :item-name="'CardFlipPartnerSubscribe'"
         :data="getCompaniesList"
         :group-size="
@@ -89,13 +88,6 @@
         "
         v-if="getCompaniesList.length"
       />
-      <!--
-      <div
-        v-else
-        class="full-width q-mb-lg text-center bg-white no_data_side"
-        v-html="$t('dashboard.flip.no_opportunities')"
-      />
-      -->
     </div>
     <card-flip-partner-subscribe-skeleton v-else class="q-mt-xl" />
 
@@ -168,14 +160,17 @@ export default defineComponent({
     });
 
     const {
-        getPublicMissionsFlipDash,
+        getAvaibleMissions,
         getPublicHeader,
       } = missionNamespace.useGetters([
-        "getPublicMissionsFlipDash",
+        "getAvaibleMissions",
         "getPublicHeader",
       ]),
-      { fetchPublicMissions, fetchPublicHeader } = missionNamespace.useActions([
-        "fetchPublicMissions",
+      {
+        fetchAvaibleMissions,
+        fetchPublicHeader,
+      } = missionNamespace.useActions([
+        "fetchAvaibleMissions",
         "fetchPublicHeader",
       ]);
 
@@ -201,9 +196,7 @@ export default defineComponent({
             : "partner_flipnet_thumb",
       });
 
-      fetchPublicMissions({ vigente: true }).then(
-        () => (in_request_mission.value = true)
-      );
+      fetchAvaibleMissions().then(() => (in_request_mission.value = true));
 
       fetchCompaniesList().then(() => (in_request_register.value = true));
     });
@@ -221,7 +214,7 @@ export default defineComponent({
       getFlipThumb,
       getPublicHeader,
       getCompaniesList,
-      getPublicMissionsFlipDash,
+      getAvaibleMissions,
       redirect: () => window.open(`/public/missions`, "_blank"),
     };
   },
