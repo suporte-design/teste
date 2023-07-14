@@ -107,7 +107,7 @@ import prepaidCardInfos from "./prepaid-componets/prepaidCardInfos.vue";
 import prepaidRecharge from "./prepaid-componets/prepaidRecharge.vue";
 import prepaidRescue from "./prepaid-componets/prepaidRescue.vue";
 
-// import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
@@ -154,8 +154,8 @@ export default {
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
       }),
       {
-        // rescueReward,
-        //  fetchReward,
+        rescueReward,
+        fetchReward,
         prePaidCardRescue,
         fetchCanRescuePaidCard,
       } = useActions({
@@ -241,8 +241,7 @@ export default {
     };
 
     const onSubmit = () => {
-      if (canRescueValue()) console.log(dataToSend.value);
-      /*
+      if (canRescueValue())
         rescueReward(dataToSend.value)
           .then(() =>
             fetchReward().then(() => {
@@ -251,7 +250,6 @@ export default {
             })
           )
           .catch(() => notifyError());
-        */
     };
 
     onMounted(() => fetchCanRescuePaidCard());
