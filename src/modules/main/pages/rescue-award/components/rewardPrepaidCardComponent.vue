@@ -1,257 +1,96 @@
 <template>
-  <div>
-    <q-btn
-      unelevated
-      color="dark"
-      :disable="!canRescueValue()"
-      :loading="recuse_in_request"
-      :label="$t('global.select')"
-      @click="openModal()"
-      class="q-ma-sm default-rounded text-weight-regular"
-    />
-  </div>
+  <q-btn
+    unelevated
+    color="dark"
+    @click="openModal()"
+    :disable="!canRescueValue()"
+    :loading="recuse_in_request"
+    :label="$t('global.select')"
+    class="q-ma-sm default-rounded text-weight-regular"
+  />
 
   <q-dialog v-model="dialog">
-    <q-card class="width-container">
+    <q-card class="width-container" v-if="currentSelectedOption">
       <q-card-section class="row items-center q-pb-none">
         <q-space />
         <q-btn
           flat
           round
           dense
-          v-close-popup
           icon="close"
+          v-close-popup
           class="text-red text-weight-bolder"
         />
       </q-card-section>
-      <q-card-section v-for="(item, i) in PrePaidCardInfo" :key="i">
-        <div class="row" v-if="i == group">
-          <div class="col-12 col-md-4 image-align">
-            <img
-              :src="getImages(PrePaidCardInfo[i].fotos)"
-              class="image-width"
-            />
-          </div>
-          <div class="col-12 col-md-8">
-            <div class="column justify-start">
-              <p
-                v-html="PrePaidCardInfo[i].produto_nome"
-                class="text-weight-bolder text-uppercase text-grey-8 prod-title q-mb-none"
-              />
-              <p
-                class="q-mb-lg text-weight-bolder q-mb-none"
-                v-html="PrePaidCardInfo[i].categoria_nome"
-              />
-              <p
-                class=" text-weight-bolder text-uppercase text-grey-8 q-mb-none"
-                v-html="$t('my_points.reward_pre_paid_card.description')"
-              />
-              <div
-                v-if="PrePaidCardInfo[i].descricao.length < 200"
-                class="text-justify prod-description"
-                v-html="PrePaidCardInfo[i].descricao"
-              />
-              <div
-                v-else
-                class="text-justify prod-description"
-                v-html="
-                  PrePaidCardInfo[i].descricao &&
-                  isCompacted.moreInformation === true
-                    ? PrePaidCardInfo[i].descricao.substr(0, 150) + '...'
-                    : PrePaidCardInfo[i].descricao
-                "
-              />
-              <div
-                class="q-mb-sm"
-                v-if="PrePaidCardInfo[i].descricao.length > 200"
-              >
-                <span
-                  v-if="isCompacted.moreInformation"
-                  @click="
-                    isCompacted.moreInformation = !isCompacted.moreInformation
-                  "
-                  style="cursor: pointer"
-                  v-html="$t('global.show_more')"
-                  class="text-blue-8 text-uppercase text-weight-bolder"
-                />
-                <span
-                  v-else
-                  style="cursor: pointer"
-                  @click="
-                    isCompacted.moreInformation = !isCompacted.moreInformation
-                  "
-                  class="text-blue-8 text-uppercase text-weight-bolder"
-                  v-html="$t('global.show_less')"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </q-card-section>
-      <q-card-section
-        v-if="i == 0"
-        class="
-          bg-red-2
-          justify-center
-          q-ml-md q-mr-md q-mb-sm
-          text-red-10 text-center
-        "
-      >
-        <q-icon name="warning" style="font-size: 16pt" class="q-pr-sm" />
-        <span v-html="$t('my_points.reward_pre_paid_card.alert')" />
-      </q-card-section>
-      <div
-        class="row justify-center text-weight-medium"
-        style="margin-top: -5px; margin-bottom: 10px"
-      >
+
+      <prepaidCardInfos :currentSelectedOption="currentSelectedOption">
+        <q-btn-group>
+          <q-btn
+            flat
+            icon="remove"
+            color="white"
+            class="bg-black"
+            @click="
+              changeCurrentSelectedOption(currentSelectedOption.preco, 'add')
+            "
+            :disabled="verifyBtnRemove(currentSelectedOption.preco)"
+          />
+          <q-btn
+            flat
+            disabled
+            color="white"
+            :label="currentSelectedOption.preco"
+            class="bg-black"
+          />
+          <q-btn
+            flat
+            icon="add"
+            color="white"
+            class="bg-black"
+            @click="
+              changeCurrentSelectedOption(currentSelectedOption.preco, 'remove')
+            "
+            :disabled="verifyBtnPlus(currentSelectedOption.preco)"
+          />
+        </q-btn-group>
+      </prepaidCardInfos>
+
+      <!-- 
+        Área opções
+      -->
+      <div class="row justify-center text-weight-medium">
         <q-option-group
           inline
           color="black"
           v-model="group"
           :options="options"
-          v-if="PrePaidCardInfo.length == 2"
+          v-if="rechargeOptions"
         />
       </div>
 
-      <q-card-section
+      <!-- 
+        Área de resgate 
+      -->
+      <prepaidRescue
         v-if="group == 0"
-        class="justify-center q-ml-md q-mr-md q-mb-sm bg-grey-3"
-        style="border-radius: 10px"
-      >
-        <div
-          class="bg-white q-pa-md q-mb-md q-mt-sm text-weight-bolder text-center"
-        >
-          <p
-            class="q-mb-none"
-            v-html="
-              $t('my_points.reward_pre_paid_card.calc_taxes1', {
-                value_1: toMoneyLabel(PrePaidCardInfo[0].preco_btdi),
-                value_2: toMoneyLabel(PrePaidCardInfo[0].preco),
-                value_3: toMoneyLabel(PrePaidCardInfo[0].frete),
-                value_4: toMoneyLabel(
-                  getTax(
-                    PrePaidCardInfo[0].preco_btdi,
-                    PrePaidCardInfo[0].preco,
-                    PrePaidCardInfo[0].frete
-                  )
-                ),
-              })
-            "
-          />
-        </div>
-        <prePaidCardInformation :elegible_data="getPrePaidCardElegible" />
-        <q-form @submit.prevent="confirmModal()">
-          <q-toggle
-            v-model="wasRead"
-            :label="$t('my_points.reward_gift.confirm_check')"
-          /><br />
-          <p
-            v-if="wasRead == false"
-            style="font-size: 9pt"
-            class="text-red-8 q-mt-sm q-ml-lg"
-            v-html="$t('my_points.reward_gift.alerts.alert_check')"
-          />
-          <div align="right">
-            <q-btn
-              color="black"
-              type="submit"
-              :disable="
-                !wasRead ||
-                  !getPrePaidCardElegible.elegible ||
-                  doc_pend.unfilled == 1
-              "
-              class="button-style"
-              :label="$t('global.send')"
-            />
-            <q-btn
-              flat
-              color="primary"
-              class="q-ml-sm button-style"
-              :label="$t('global.cancel')"
-              @click="cardNumber = ''"
-              v-close-popup
-            />
-          </div>
-        </q-form>
-      </q-card-section>
-      <q-card-section
+        :data="data"
+        :option="option"
+        :indexes="PrepaidIndexes"
+        @submitForm="confirmModal"
+        :selectedOption="currentSelectedOption"
+      />
+
+      <!-- 
+        Área de recarga 
+      -->
+      <prepaidRecharge
         v-if="group == 1"
-        class="bg-grey-3 justify-center q-ml-md q-mr-md q-mb-sm"
-      >
-        <div>
-          <div
-            class="bg-white q-pa-md default-rounded q-mt-sm text-weight-bolder text-center"
-          >
-            <p
-              class="q-mb-none"
-              v-html="
-                $t('my_points.reward_pre_paid_card.calc_taxes2', {
-                  value_1: toMoneyLabel(PrePaidCardInfo[1].preco_btdi),
-                  value_2: toMoneyLabel(
-                    PrePaidCardInfo[1].preco_btdi - PrePaidCardInfo[1].preco
-                  ),
-                  value_3: toMoneyLabel(PrePaidCardInfo[1].preco),
-                })
-              "
-            />
-          </div>
-          <div class="q-mt-md q-mb-lg">
-            <p
-              class="text-weight-bolder"
-              style="text-align: center; font-size: 10pt"
-              v-html="
-                $t('my_points.reward_pre_paid_card.disclaimer', {
-                  value: toMoneyLabel(PrePaidCardInfo[1].preco),
-                  option: option.title,
-                })
-              "
-            />
-          </div>
-          <q-form @submit.prevent="confirmModal()" class="q-gutter-md q-mt-md">
-            <div align="center">
-              <q-input
-                dense
-                filled
-                type="text"
-                ref="ageRef"
-                v-model="cardNumber"
-                label="Número do cartão"
-                mask="#### #### #### ####"
-                style="max-width: 350px;"
-                :rules="[(value) => checkPrePaidCardNumber(value)]"
-                lazy-rules="ondemand"
-              />
-            </div>
-            <q-toggle
-              v-model="wasRead"
-              :label="$t('my_points.reward_gift.confirm_check')"
-            /><br />
-            <p
-              v-if="wasRead == false"
-              style="font-size: 9pt"
-              class="text-red-8 q-mt-sm q-ml-lg"
-              v-html="$t('my_points.reward_gift.alerts.alert_check')"
-            />
-            <div align="right">
-              <q-btn
-                color="black"
-                type="submit"
-                :disable="!wasRead"
-                class="button-style"
-                :label="$t('global.send')"
-              />
-              <q-btn
-                flat
-                color="primary"
-                class="q-ml-sm button-style"
-                :label="$t('global.cancel')"
-                @click="cardNumber = ''"
-                v-close-popup
-              />
-            </div>
-          </q-form>
-        </div>
-      </q-card-section>
+        :data="data"
+        :option="option"
+        :indexes="rechargeIndexes"
+        @submitForm="confirmModal"
+        :selectedOption="currentSelectedOption"
+      />
     </q-card>
   </q-dialog>
   <reward-confirmation-modal-component
@@ -264,18 +103,24 @@
 
 <script>
 import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
-import { checkPrePaidCardNumber } from "@/shared/helpers/validationHelper";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import prePaidCardInformation from "./prePaidCardInformation.vue";
+import prepaidCardInfos from "./prepaid-componets/prepaidCardInfos.vue";
+import prepaidRecharge from "./prepaid-componets/prepaidRecharge.vue";
+import prepaidRescue from "./prepaid-componets/prepaidRescue.vue";
+
+// import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import { onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { onMounted, ref } from "vue";
 
 export default {
   name: "rewardPrepaidCardComponent",
 
-  components: { prePaidCardInformation, rewardConfirmationModalComponent },
+  components: {
+    prepaidRescue,
+    prepaidRecharge,
+    prepaidCardInfos,
+    rewardConfirmationModalComponent,
+  },
 
   props: {
     option: {
@@ -297,17 +142,20 @@ export default {
   },
 
   setup(props) {
-    const { t } = useI18n();
-    let PrePaidCardInfo = ref(null);
+    const { t } = useI18n(),
+      PrePaidCardInfo = ref(null),
+      rechargeOptions = ref(null),
+      PrepaidIndexes = ref(null),
+      rechargeIndexes = ref(null),
+      currentSelectedOption = ref(null),
+      dataToSend = ref(null);
 
-    const { partner, getPrePaidCardElegible, getPrePaidCardInfo } = useGetters({
-        partner: "account/getPartnerAccount",
-        getPrePaidCardElegible: "rescue_award/getPrePaidCardElegible",
+    const { getPrePaidCardInfo } = useGetters({
         getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
       }),
       {
-        rescueReward,
-        fetchReward,
+        // rescueReward,
+        //  fetchReward,
         prePaidCardRescue,
         fetchCanRescuePaidCard,
       } = useActions({
@@ -318,61 +166,84 @@ export default {
       });
 
     const isCompacted = ref({
-        moreInformation: true,
-        moreInformationAdditional: true,
-        descriptionDetails: true,
-      }),
-      options = [
-        {
-          label: t("my_points.reward_pre_paid_card.op0label"),
-          value: 0,
-        },
-        {
-          label: t("my_points.reward_pre_paid_card.op1label"),
-          value: 1,
-        },
-      ];
+      moreInformation: true,
+      moreInformationAdditional: true,
+      descriptionDetails: true,
+    });
 
-    const load = ref(false),
-      group = ref(0),
-      cardNumber = ref(""),
-      wasRead = ref(true),
+    const options = [0, 1].map((item) => ({
+      label: t(`my_points.reward_pre_paid_card.op${item}label`),
+      value: item,
+    }));
+
+    const group = ref(null),
       dialog = ref(false),
       confirm = ref(""),
       confirmationDialog = ref(false);
 
-    const confirmModal = () => {
-        if (wasRead.value == true) confirmationDialog.value = true;
+    const confirmModal = (values) => {
+        dataToSend.value = values;
+        confirmationDialog.value = true;
       },
       canRescueValue = () => props.data.amount >= props.data.min_value;
 
-    const getImages = (images) =>
-        images != null
-          ? JSON.parse(images).g
-          : "/awards-icons/img_not_found.png",
-      openModal = async () => {
-        await prePaidCardRescue({ value: props.option.total_points });
-        PrePaidCardInfo.value = getPrePaidCardInfo.value;
+    const openModal = async () => {
+      await prePaidCardRescue({
+        value: props.option.total_points,
+        several: true,
+      }).then(() => {
+        PrePaidCardInfo.value = getPrePaidCardInfo.value[0];
+        rechargeOptions.value = getPrePaidCardInfo.value[1];
+        PrepaidIndexes.value = getPrePaidCardInfo.value[0].map(
+          (element) => element.preco
+        );
+        rechargeIndexes.value = getPrePaidCardInfo.value[1].map(
+          (element) => element.preco
+        );
+        group.value = 0;
         dialog.value = true;
+      });
+    };
+
+    const verifyBtnPlus = (value) => {
+        if (group.value == 0) return value == PrepaidIndexes.value[0];
+        else return value == rechargeIndexes.value[0];
+      },
+      verifyBtnRemove = (value) => {
+        if (group.value == 0)
+          return value == PrepaidIndexes.value[PrepaidIndexes.value.length - 1];
+        else
+          return (
+            value == rechargeIndexes.value[rechargeIndexes.value.length - 1]
+          );
       };
 
-    const onSubmit = (group) => {
-      let prepaidNumber = {
-        acesso_card: cardNumber.value.replace(/\s/g, ""),
-      };
+    const changeCurrentSelectedOption = (value, addOrRemove) => {
+      if (group.value == 0) {
+        const currentIndex = PrePaidCardInfo.value.findIndex(
+          (element) => element.preco == value
+        );
+        if (addOrRemove == "add") {
+          currentSelectedOption.value = PrePaidCardInfo.value[currentIndex + 1];
+        } else {
+          currentSelectedOption.value = PrePaidCardInfo.value[currentIndex - 1];
+        }
+      } else {
+        const currentIndex = rechargeOptions.value.findIndex(
+          (element) => element.preco == value
+        );
+        if (addOrRemove == "add") {
+          currentSelectedOption.value = rechargeOptions.value[currentIndex + 1];
+        } else {
+          currentSelectedOption.value = rechargeOptions.value[currentIndex - 1];
+        }
+      }
+    };
 
-      let data = {
-        partner_email: partner.email_principal,
-        finantial_value: parseFloat(PrePaidCardInfo.value[group].preco),
-        amount: parseFloat(PrePaidCardInfo.value[group].preco_btdi),
-        reward_option_id: props.data.option.reward_option_id,
-        external_id: PrePaidCardInfo.value[group].codigo,
-        quantity: 1,
-        ...(group == 1 && prepaidNumber),
-      };
-
-      if (canRescueValue())
-        rescueReward(data)
+    const onSubmit = () => {
+      if (canRescueValue()) console.log(dataToSend.value);
+      /*
+        rescueReward(dataToSend.value)
           .then(() =>
             fetchReward().then(() => {
               notifySuccess();
@@ -380,33 +251,37 @@ export default {
             })
           )
           .catch(() => notifyError());
+        */
     };
-
-    const getTax = (preco_btdi, preco, frete) =>
-      parseFloat(preco_btdi) - (parseFloat(preco) + parseFloat(frete));
 
     onMounted(() => fetchCanRescuePaidCard());
 
+    watch(group, (value) => {
+      if (value == 0) currentSelectedOption.value = PrePaidCardInfo.value[0];
+      else currentSelectedOption.value = rechargeOptions.value[0];
+    });
+
     return {
-      load,
       group,
       dialog,
       options,
       confirm,
-      wasRead,
-      cardNumber,
       isCompacted,
-      toMoneyLabel,
       PrePaidCardInfo,
       confirmationDialog,
-      checkPrePaidCardNumber,
-      getPrePaidCardElegible,
+      rechargeOptions,
+
+      PrepaidIndexes,
+      rechargeIndexes,
+      currentSelectedOption,
+
       onSubmit,
-      getImages,
       openModal,
       confirmModal,
       canRescueValue,
-      getTax,
+      verifyBtnPlus,
+      verifyBtnRemove,
+      changeCurrentSelectedOption,
     };
   },
 };
@@ -415,56 +290,14 @@ export default {
 <style lang="scss" scoped>
 .width-container {
   min-width: 60vw;
-  max-width: 60vw;
-}
-.image-align {
-  text-align: center;
-}
-.image-width {
-  width: 60%;
-  margin-top: -20px;
-}
-.confirm-area {
-  border: 1px solid black;
-  padding: 2em;
-}
-.button-style {
-  padding: 4px;
-  padding-left: 20px;
-  padding-right: 20px;
-  border-radius: 10px;
-}
-.prod-title {
-  font-size: 14pt;
-}
-.prod-description {
-  width: 95%;
 }
 
-@media (max-width: 1284px) {
-  .width-container {
-    max-width: 100vw;
-  }
-  .image-align {
-    text-align: center;
-  }
-  .image-width {
-    width: 60%;
-  }
-  .prod-title {
-    font-size: 12pt;
-  }
-}
-
-@media (max-width: 600px) {
-  .prod-description {
-    width: 100%;
-  }
-}
-.mobile {
+@media (max-width: 800px) {
   .width-container {
     min-width: 95vw;
-    padding-left: 10px;
+  }
+  .prod-description {
+    width: 100%;
   }
 }
 </style>
