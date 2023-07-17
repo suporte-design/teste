@@ -27,7 +27,7 @@
         class="col-12 col-md-4 self-center"
         :class="$q.screen.width >= 800 ? 'q-pl-lg' : ''"
       >
-        <q-img class="default-rounded" :src="ImgNotFound" :ratio="16 / 9" />
+        <q-img class="default-rounded" :src="imageThumb" :ratio="16 / 9" />
       </div>
     </div>
     <div class="row q-mt-lg wrap-reverse">
