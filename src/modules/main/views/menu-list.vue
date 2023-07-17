@@ -76,14 +76,11 @@ export default defineComponent({
     const {
         signOutAction,
         fetchCustomerServiceAction,
-        fetchAllCourses,
-        fetchMissionMenu,
+
         fetchAlcadas,
       } = useActions({
         signOutAction: "auth/signOutAction",
         fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
-        fetchAllCourses: "courses/fetchAllCourses",
-        fetchMissionMenu: "views/fetchMissionMenu",
         fetchAlcadas: "views/fetchAlcadas",
       }),
       {
@@ -113,8 +110,7 @@ export default defineComponent({
 
     onMounted(() => {
       fetchAlcadas().then(() => (hasRoutes.value = true));
-      fetchAllCourses();
-      fetchMissionMenu({ keys: ["mission_menu"] });
+
       fetchCustomerServiceAction().then(() => {
         if (Object.keys(getCustomerService.value).length) showItem.value = true;
       });
