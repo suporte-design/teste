@@ -75,6 +75,7 @@
         v-if="group == 0"
         :data="data"
         :option="option"
+        :doc_pend="doc_pend"
         :indexes="PrepaidIndexes"
         @submitForm="confirmModal"
         :selectedOption="currentSelectedOption"
@@ -84,9 +85,10 @@
         Área de recarga 
       -->
       <prepaidRecharge
-        v-if="group == 1"
+        v-if="group == 1 && rechargeIndexes"
         :data="data"
         :option="option"
+        :doc_pend="doc_pend"
         :indexes="rechargeIndexes"
         @submitForm="confirmModal"
         :selectedOption="currentSelectedOption"
@@ -193,13 +195,17 @@ export default {
         several: true,
       }).then(() => {
         PrePaidCardInfo.value = getPrePaidCardInfo.value[0];
-        rechargeOptions.value = getPrePaidCardInfo.value[1];
+        rechargeOptions.value =
+          getPrePaidCardInfo.value.length > 1
+            ? getPrePaidCardInfo.value[1]
+            : null;
         PrepaidIndexes.value = getPrePaidCardInfo.value[0].map(
           (element) => element.preco
         );
-        rechargeIndexes.value = getPrePaidCardInfo.value[1].map(
-          (element) => element.preco
-        );
+        rechargeIndexes.value =
+          getPrePaidCardInfo.value.length > 1
+            ? getPrePaidCardInfo.value[1].map((element) => element.preco)
+            : null;
         group.value = 0;
         dialog.value = true;
       });
