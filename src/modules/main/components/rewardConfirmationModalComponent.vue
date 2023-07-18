@@ -11,7 +11,12 @@
         class="row justify-center"
         style="width: 100%; padding-top: 1rem"
       >
-        <q-btn color="black" :label="$t('global.confirm')" @click="onSubmit()" />
+        <q-btn
+          color="black"
+          :label="$t('global.confirm')"
+          @click="onSubmit()"
+          :loading="loading"
+        />
         <q-btn :label="$t('global.cancel')" v-close-popup />
       </q-card-actions>
     </q-card>
@@ -30,6 +35,10 @@ export default {
       type: String,
       required: false,
     },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
   },
 
   emits: ["submit"],
@@ -37,9 +46,9 @@ export default {
   setup(props, { emit }) {
     const onSubmit = () => emit("submit");
 
-    return{
-        onSubmit
-    }
+    return {
+      onSubmit,
+    };
   },
 };
 </script>
