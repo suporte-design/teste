@@ -54,25 +54,25 @@ export default {
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
-    my_companies: "Programas que estou participando",
+    my_companies: "Programas",
     opportunities: "Oportunidades",
     last_missions: "Últimas missões",
     missions_msg:
       "Participe de campanhas e seja remunerado com produtos, créditos e até experiências!",
     missions_not_found: "Não há missões disponíveis no momento.",
 
-    not_participate: "Você não está participando de nenhum programa.",
+    not_participate: "Você ainda não se cadastrou em nenhum programa.",
     no_opportunities: "Não há oportunidades disponíveis no momento.",
 
     subscribe_msg:
-      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Programas que estou participando"</b>.',
+      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Meus Programas"</b>.',
 
     subscribe_msg_confirm:
-      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Programas que estou participando</b>",
+      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Meus Programas</b>",
 
     cards: {
       exit: "Sair do programa",
-      access: "Acessar programa",
+      access: "Acessar",
       subscribe: "Inscrever-se",
 
       no_biography:
@@ -89,4 +89,8 @@ export default {
   },
 
   img_no_content: "Imagem não disponível",
+
+  cant_subs_alert:
+    "Verificamos que você não está participando do programa <b>{ programa }</b>. Caso deseje prosseguir, verifique se o programa está diponível para realizar cadastro na área <b>Programas</b>.",
+  redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };

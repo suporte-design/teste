@@ -137,7 +137,7 @@ export default {
 
       fetchPublicMissions(
         route.name == "public.missions"
-          ? {}
+          ? { vigente: true }
           : { slug: slug.value, vigente: true }
       );
       fetchPublicFinished(

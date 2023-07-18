@@ -57,6 +57,10 @@ export const setMissionTerms = ({ commit }, payload) => {
   commit(types.SET_MISSION_TERMS, payload);
 };
 
+export const setAvaibleMissions = ({ commit }, payload) => {
+  commit(types.SET_AVAIBLE_MISSIONS, payload);
+};
+
 export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
@@ -282,3 +286,16 @@ export const fetchTermByMission = ({ dispatch }, payload) => {
       .catch((error) => reject(error));
   });
 };
+
+export const fetchAvaibleMissions = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .avaibleMissions()
+      .then(({ data }) => {
+        dispatch("setAvaibleMissions", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+  
