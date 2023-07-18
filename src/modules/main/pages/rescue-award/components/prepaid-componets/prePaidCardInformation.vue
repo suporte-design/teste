@@ -128,6 +128,7 @@ export default defineComponent({
   },
 });
 </script>
+
 <style scoped>
 .linkStyle {
   color: rgb(14, 129, 243);

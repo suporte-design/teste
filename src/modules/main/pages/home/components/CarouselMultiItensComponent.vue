@@ -7,23 +7,23 @@
       swipeable
       v-model="slide"
       control-color="black"
-      class="bg-transparent"
+      class="bg-transparent full-height"
       transition-prev="slide-right"
       transition-next="slide-left"
     >
       <q-carousel-slide
         :key="i"
         :name="i"
-        class="column no-wrap"
+        class="column"
         v-for="(group, i) in formatData(data, groupSize)"
       >
         <div
-          class="row fit justify-start items-center  q-gutter-xs  no-wrap"
+          class="row justify-start items-center q-gutter-xs no-wrap"
           :class="$q.screen.width > 900 ? 'q-col-gutter-lg' : 'q-col-gutter-sm'"
         >
           <div
             :key="y"
-            class="col-12 full-height"
+            class="col-12 q-mt-sm"
             :class="groupGrid"
             v-for="(item, y) in group.items"
           >

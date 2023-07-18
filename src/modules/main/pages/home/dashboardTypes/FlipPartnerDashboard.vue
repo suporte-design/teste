@@ -8,7 +8,7 @@
       v-model="slide_header"
       :arrows="getPublicHeader.length > 1"
       v-if="getPublicHeader.length"
-      :style="$q.screen.width > 900 ? `height: 38vh;` : ''"
+      style="height: 280px; "
     >
       <q-carousel-slide
         :name="1"
@@ -22,46 +22,54 @@
       <pending-docs />
     </div>
 
+    <div class="q-mt-lg" v-if="in_request_mission">
+      <page-title
+        class="q-pl-lg dash-title"
+        :title="$t('dashboard.flip.opportunities')"
+      />
+      <div class="row">
+        <div class="col-12 col-md-4 q-mt-xl">
+          <div
+            class="q-mt-lg text-weight-bold "
+            style="font-size: 20pt;"
+            v-html="$t('menu.missions')"
+          />
+          <div
+            class="text-justify q-mt-md q-mb-md q-mr-lg"
+            v-html="$t('dashboard.flip.missions_msg')"
+          />
+          <q-btn label="Ver mais" color="black" @click="redirect()" />
+        </div>
+        <div
+          v-if="getAvaibleMissions.length"
+          class="col-12 col-md-8 row dash-grid"
+          :class="{ 'q-col-gutter-md': $q.screen.width > 900 }"
+        >
+          <carousel-multi-itens-component
+            :data="getAvaibleMissions"
+            :isFullHeight="false"
+            :group-size="$q.screen.width > 900 ? 2 : 1"
+            :group-grid="$q.screen.width > 900 ? 'col-md-6' : 'col-md-12'"
+            :item-name="'CardFlipPartnerMission'"
+          />
+        </div>
+        <div v-else class="col-12 col-md-8 q-mb-lg q-ml-auto row dash-grid">
+          <div
+            class="full-width full-height q-mt-md  text-center bg-white no_data_side"
+            v-html="$t('dashboard.flip.missions_not_found')"
+          />
+        </div>
+      </div>
+    </div>
+
     <page-title
+      v-if="getCompaniesList.length"
+      style="margin-top: 2vh;"
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
     />
-    <div v-if="in_request_active">
+    <div v-if="in_request_register" class="q-mt-lg q-mb-lg">
       <carousel-multi-itens-component
-        class="q-mt-lg"
-        :item-name="'CardFlipPartnerActive'"
-        :data="getCompaniesRegisteredList"
-        :group-size="
-          $q.screen.width > 1200
-            ? 4
-            : $q.screen.width < 1200 && $q.screen.width > 900
-            ? 3
-            : 1
-        "
-        :group-grid="
-          $q.screen.width > 1200
-            ? 'col-md-3'
-            : $q.screen.width < 1200 && $q.screen.width > 900
-            ? 'col-md-4'
-            : 'col-md-12'
-        "
-        v-if="getCompaniesRegisteredList.length"
-      />
-      <div
-        v-else
-        class="full-width q-mb-lg text-center bg-white no_data_side"
-        v-html="$t('dashboard.flip.not_participate')"
-      />
-    </div>
-    <card-flip-partner-skeleton v-else class="q-mt-lg" />
-
-    <page-title
-      class="q-pl-lg dash-title"
-      :title="$t('dashboard.flip.opportunities')"
-    />
-    <div v-if="in_request_register">
-      <carousel-multi-itens-component
-        class="q-mt-lg"
         :item-name="'CardFlipPartnerSubscribe'"
         :data="getCompaniesList"
         :group-size="
@@ -79,11 +87,6 @@
             : 'col-md-12'
         "
         v-if="getCompaniesList.length"
-      />
-      <div
-        v-else
-        class="full-width q-mb-lg text-center bg-white no_data_side"
-        v-html="$t('dashboard.flip.no_opportunities')"
       />
     </div>
     <card-flip-partner-subscribe-skeleton v-else class="q-mt-xl" />
@@ -112,53 +115,12 @@
         <invite class="full-height default-card-border" />
       </div>
     </div>
-
-    <div class="q-mt-xl" v-if="in_request_mission">
-      <page-title
-        class="q-pl-lg dash-title"
-        :title="$t('dashboard.flip.last_missions')"
-      />
-      <div class="row">
-        <div class="col-12 col-md-3 q-mt-xl">
-          <div
-            class="q-mt-lg text-weight-bold "
-            style="font-size: 20pt;"
-            v-html="$t('menu.missions')"
-          />
-          <div
-            class="text-justify q-mt-md q-mb-md q-mr-lg"
-            v-html="$t('dashboard.flip.missions_msg')"
-          />
-          <q-btn label="Ver mais" color="black" @click="redirect()" />
-        </div>
-        <div
-          v-if="getPublicMissionsFlipDash.length"
-          class="col-12 col-md-9 row dash-grid full-height"
-          :class="{ 'q-col-gutter-md': $q.screen.width > 900 }"
-        >
-          <carousel-multi-itens-component
-            :data="getPublicMissionsFlipDash"
-            :isFullHeight="false"
-            :group-size="$q.screen.width > 900 ? 3 : 1"
-            :group-grid="$q.screen.width > 900 ? 'col-md-4' : 'col-md-12'"
-            :item-name="'CardFlipPartnerMission'"
-          />
-        </div>
-        <div v-else class="col-12 col-md-9 q-ml-auto row dash-grid">
-          <div
-            class="full-width full-height q-mt-md  text-center bg-white no_data_side"
-            v-html="$t('dashboard.flip.missions_not_found')"
-          />
-        </div>
-      </div>
-    </div>
   </div>
   <share-flipnet-component />
 </template>
 
 <script>
 import CardFlipPartnerSubscribeSkeleton from "../skeleton/CardFlipPartnerSubscribeSkeleton.vue";
-import CardFlipPartnerSkeleton from "../skeleton/CardFlipPartnerSkeleton.vue";
 
 import CarouselMultiItensComponent from "../components/CarouselMultiItensComponent.vue";
 import ShareFlipnetComponent from "../components/ShareFlipnetComponent.vue";
@@ -183,14 +145,12 @@ export default defineComponent({
     PageTitle,
     PendingDocs,
     ShareFlipnetComponent,
-    CardFlipPartnerSkeleton,
     CarouselMultiItensComponent,
     CardFlipPartnerSubscribeSkeleton,
   },
 
   setup() {
     const q = useQuasar(),
-      in_request_active = ref(false),
       in_request_register = ref(false),
       in_request_mission = ref(false);
 
@@ -200,37 +160,28 @@ export default defineComponent({
     });
 
     const {
-        getPublicMissionsFlipDash,
+        getAvaibleMissions,
         getPublicHeader,
       } = missionNamespace.useGetters([
-        "getPublicMissionsFlipDash",
+        "getAvaibleMissions",
         "getPublicHeader",
       ]),
-      { fetchPublicMissions, fetchPublicHeader } = missionNamespace.useActions([
-        "fetchPublicMissions",
+      {
+        fetchAvaibleMissions,
+        fetchPublicHeader,
+      } = missionNamespace.useActions([
+        "fetchAvaibleMissions",
         "fetchPublicHeader",
       ]);
 
-    const {
-        getFlipThumb,
-        getCompaniesList,
-        getCompaniesRegisteredList,
-      } = homeNamespace.useGetters([
+    const { getFlipThumb, getCompaniesList } = homeNamespace.useGetters([
         "getFlipThumb",
         "getCompaniesList",
-        "getCompaniesRegisteredList",
       ]),
-      {
-        fetchCompaniesList,
-        fetchFlipThumb,
-        fetchCompaniesRegisteredList,
-      } = homeNamespace.useActions([
+      { fetchCompaniesList, fetchFlipThumb } = homeNamespace.useActions([
         "fetchCompaniesList",
         "fetchFlipThumb",
-        "fetchCompaniesRegisteredList",
       ]);
-
-    const redirect = () => window.open(`/missions`, "_blank");
 
     onMounted(() => {
       fetchPublicHeader({
@@ -245,19 +196,13 @@ export default defineComponent({
             : "partner_flipnet_thumb",
       });
 
-      fetchPublicMissions({ vigente: true }).then(
-        () => (in_request_mission.value = true)
-      );
+      fetchAvaibleMissions().then(() => (in_request_mission.value = true));
 
-      fetchCompaniesList().then(() => (in_request_active.value = true));
-      fetchCompaniesRegisteredList().then(
-        () => (in_request_register.value = true)
-      );
+      fetchCompaniesList().then(() => (in_request_register.value = true));
     });
 
     return {
       in_request_mission,
-      in_request_active,
       in_request_register,
 
       logo,
@@ -269,9 +214,8 @@ export default defineComponent({
       getFlipThumb,
       getPublicHeader,
       getCompaniesList,
-      getPublicMissionsFlipDash,
-      getCompaniesRegisteredList,
-      redirect,
+      getAvaibleMissions,
+      redirect: () => window.open(`/public/missions`, "_blank"),
     };
   },
 });

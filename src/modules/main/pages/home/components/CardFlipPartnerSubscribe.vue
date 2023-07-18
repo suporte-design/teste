@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="default-rounded">
+  <q-card flat class="default-rounded" style="min-height: 300px;">
     <q-card-section class="row">
       <q-space />
       <q-btn dense flat icon="add" color="black" @click="modal = true">
@@ -88,12 +88,12 @@ export default defineComponent({
 
     const subscribePartner = (slug_parent) => {
       in_request.value = true;
-      subscribe({ slug_parent }).then(() => {
-        fetchCompaniesList();
-        fetchCompaniesRegisteredList();
+      subscribe({ slug_parent, utm_source: "flipnet" }).then(() => {
         notifySuccess("Inscrição realizada com sucesso!");
         modal.value = false;
         in_request.value = false;
+        fetchCompaniesRegisteredList();
+        fetchCompaniesList();
       });
     };
 
