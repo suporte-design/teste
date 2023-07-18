@@ -37,12 +37,7 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
-            <template
-              v-if="
-                partner.slug == 'flipnet' ||
-                  user.partner.utm_source == 'flipnet'
-              "
-            >
+            <template v-if="partner.slug == 'flipnet' || partner.listed_flip">
               <q-separator vertical />
               <list-my-companies />
             </template>

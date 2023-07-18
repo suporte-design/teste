@@ -100,6 +100,7 @@
     :image="'/present-icon.svg'"
     :message="$t('my_points.reward_gift.final_confirmation')"
     @submit="onSubmit(group)"
+    :loading="loading"
   />
 </template>
 
@@ -150,6 +151,7 @@ export default {
       PrepaidIndexes = ref(null),
       rechargeIndexes = ref(null),
       currentSelectedOption = ref(null),
+      loading = ref(false),
       dataToSend = ref(null);
 
     const { getPrePaidCardInfo } = useGetters({
@@ -229,25 +231,24 @@ export default {
         const currentIndex = PrePaidCardInfo.value.findIndex(
           (element) => element.preco == value
         );
-        if (addOrRemove == "add") {
+        if (addOrRemove == "add")
           currentSelectedOption.value = PrePaidCardInfo.value[currentIndex + 1];
-        } else {
+        else
           currentSelectedOption.value = PrePaidCardInfo.value[currentIndex - 1];
-        }
       } else {
         const currentIndex = rechargeOptions.value.findIndex(
           (element) => element.preco == value
         );
-        if (addOrRemove == "add") {
+        if (addOrRemove == "add")
           currentSelectedOption.value = rechargeOptions.value[currentIndex + 1];
-        } else {
+        else
           currentSelectedOption.value = rechargeOptions.value[currentIndex - 1];
-        }
       }
     };
 
     const onSubmit = () => {
-      if (canRescueValue())
+      if (canRescueValue()) {
+        loading.value = true;
         rescueReward(dataToSend.value)
           .then(() =>
             fetchReward().then(() => {
@@ -255,7 +256,9 @@ export default {
               window.location.reload();
             })
           )
-          .catch(() => notifyError());
+          .catch(() => notifyError())
+          .finally(() => (loading.value = false));
+      }
     };
 
     onMounted(() => fetchCanRescuePaidCard());
@@ -270,6 +273,7 @@ export default {
       dialog,
       options,
       confirm,
+      loading,
       isCompacted,
       PrePaidCardInfo,
       confirmationDialog,
