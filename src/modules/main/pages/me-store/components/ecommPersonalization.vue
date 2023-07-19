@@ -74,6 +74,10 @@
         </template>
       </q-input>
       <q-input
+        v-if="
+          Object.keys(me_store_params).length > 0 &&
+            me_store_params.is_desc_read_only_in_lp.value == 0
+        "
         debounce="1000"
         :maxlength="
           Object.keys(me_store_params).length > 0
@@ -159,6 +163,7 @@ export default {
           "num_limit_characters_description",
           "num_limit_characters_title_lp",
           "is_title_read_only_in_lp",
+          "is_desc_read_only_in_lp",
           "show_button_favorites_in_lp",
         ],
       });
