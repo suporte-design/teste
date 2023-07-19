@@ -1,7 +1,5 @@
 <template>
   <div v-if="initialized">
-    {{ menus }}
-
     <div>
       <pending-docs />
 
@@ -55,7 +53,7 @@
         </div>
       </div>
 
-      <show-up />
+      <show-up v-if="partner.slug != 'insiderstore'" />
       <checklist-banner />
 
       <div class="row dash-grid q-col-gutter-sm">
