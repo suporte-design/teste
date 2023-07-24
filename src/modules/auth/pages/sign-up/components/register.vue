@@ -78,54 +78,55 @@ export default {
 
     let formData = {};
 
-    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha(),
-      submit = async () => {
-        // reCAPTCHA
-        await recaptchaLoaded();
-        let token = await executeRecaptcha("login");
-        let socialNetworks =
-          formData.instagram && formData.instagram.length > 0
-            ? {
-                social_networks: [
-                  {
-                    network: "instagram",
-                    content: formData.instagram.replace("@", ""),
-                  },
-                ],
-              }
-            : {};
+    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
-        let data = {
-          recaptcha_response: { token }.token,
-          slug_parent: slugPartner.value,
-          slug: formData.store_name,
-          // approved: 0,
-          email: formData.email,
-          celular: formData.celular.length ? formData.celular : null,
-          facebook_id: formData.facebook_id,
-          ...socialNetworks,
-          password: formData.password,
-          pf_pj: formData.type_person,
-          opt_in: formData.opt_in,
-          ...(formData.type_as ? { partner_type: formData.type_as } : {}),
-          ...(formData.type_person === "pf"
-            ? {
-                pf_cpf: removeCharsCpf(formData.document_cpf),
-                nome: formData.complete_name,
-              }
-            : {
-                pj_nome_contato: formData.name_default_contact,
-                pj_fantasia: formData.fantasy_name,
-                pj_cnpj: formData.document_pj,
-                //pj_cpf_contato: formData.document_cpf_contact,
-                pf_cpf: removeCharsCpf(formData.document_cpf_contact),
-              }),
-          ...(route.query.indicated_by
-            ? { slug_indicated_by: route.query.indicated_by }
-            : {}),
-        };
-        root.emit("submitted", Object.assign(route.query, data));
+    const submit = async () => {
+      // reCAPTCHA
+      await recaptchaLoaded();
+      let token = await executeRecaptcha("login");
+      let socialNetworks =
+        formData.instagram && formData.instagram.length > 0
+          ? {
+              social_networks: [
+                {
+                  network: "instagram",
+                  content: formData.instagram.replace("@", ""),
+                },
+              ],
+            }
+          : {};
+
+      let data = {
+        recaptcha_response: { token }.token,
+        slug_parent: slugPartner.value,
+        slug: formData.store_name,
+        // approved: 0,
+        email: formData.email,
+        celular: formData.celular.length ? formData.celular : null,
+        facebook_id: formData.facebook_id,
+        ...socialNetworks,
+        password: formData.password,
+        pf_pj: formData.type_person,
+        opt_in: formData.opt_in,
+        ...(formData.type_as ? { partner_type: formData.type_as } : {}),
+        ...(formData.type_person === "pf"
+          ? {
+              pf_cpf: removeCharsCpf(formData.document_cpf),
+              nome: formData.complete_name,
+            }
+          : {
+              pj_nome_contato: formData.name_default_contact,
+              pj_fantasia: formData.fantasy_name,
+              pj_cnpj: formData.document_pj,
+              //pj_cpf_contato: formData.document_cpf_contact,
+              pf_cpf: removeCharsCpf(formData.document_cpf_contact),
+            }),
+        ...(route.query.indicated_by
+          ? { slug_indicated_by: route.query.indicated_by }
+          : {}),
       };
+      root.emit("submitted", Object.assign(route.query, data));
+    };
 
     const onStepOneFinished = (values) => {
         formData = Object.assign(formData, values);
