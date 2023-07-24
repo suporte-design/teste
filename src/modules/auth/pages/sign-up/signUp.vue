@@ -16,7 +16,11 @@
     </q-card-section>
     <q-card-section v-else>
       <completed-register
-        v-if="show_completed_register"
+        v-if="blacklisted_register"
+        :layout="blacklistedData"
+      />
+      <completed-register
+        v-else-if="show_completed_register"
         :layout="sign_up_skeleton.messages.step3"
       />
       <unsuccessfully-register v-else-if="unsuccessfully_register" />
@@ -54,15 +58,23 @@ export default {
 
   setup() {
     const bar = ref(null),
-      show_completed_register = ref(false),
-      unsuccessfully_register = ref(false),
       router = useRouter(),
-      inRequest = ref(true);
+      inRequest = ref(true),
+      blacklistedData = ref({}),
+      blacklisted_register = ref(false),
+      show_completed_register = ref(false),
+      unsuccessfully_register = ref(false);
 
-    const { fetchSignUpSkeleton, storeSignUp, signInAction } = useActions([
+    const {
+        fetchSignUpSkeleton,
+        storeSignUp,
+        signInAction,
+        validateSignUp,
+      } = useActions([
         "fetchSignUpSkeleton",
         "signInAction",
         "storeSignUp",
+        "validateSignUp",
       ]),
       { sign_up_skeleton, approved_status } = useGetters({
         sign_up_skeleton: "getSignUpSkeleton",
@@ -82,41 +94,52 @@ export default {
     });
 
     const createPartner = (values) => {
-      bar.value.start();
       inRequest.value = true;
-      storeSignUp(values)
-        .then(() => {
-          if (approved_status.value === 0) {
-            inRequest.value = false;
-            show_completed_register.value = true;
-          } else {
-            inRequest.value = true;
-            signInAction({
-              email: values.email,
-              senha: values.password,
-              slug: values.slug_parent,
-            })
-              .then(() => {
-                const searchParams = Cookies.get("route-param-search");
-                if (searchParams) window.location.href = searchParams;
-                else router.push({ name: "dashboard" });
-              })
-              .catch(() => router.push({ name: "login" }));
-          }
-        })
-        .catch(() => {
-          notifyError("notify.unprocessed_error_on_created");
+      validateSignUp(values).then((res) => {
+        if (res.status == "error") {
           inRequest.value = false;
-          unsuccessfully_register.value = true;
-        })
-        .finally(() => bar.value.stop());
+          blacklistedData.value = JSON.parse(res.message);
+          if (res.message == null) router.push({ name: "login" });
+          blacklisted_register.value = true;
+        } else {
+          bar.value.start();
+          storeSignUp(values)
+            .then(() => {
+              if (approved_status.value === 0) {
+                inRequest.value = false;
+                show_completed_register.value = true;
+              } else {
+                inRequest.value = true;
+                signInAction({
+                  email: values.email,
+                  senha: values.password,
+                  slug: values.slug_parent,
+                })
+                  .then(() => {
+                    const searchParams = Cookies.get("route-param-search");
+                    if (searchParams) window.location.href = searchParams;
+                    else router.push({ name: "dashboard" });
+                  })
+                  .catch(() => router.push({ name: "login" }));
+              }
+            })
+            .catch(() => {
+              notifyError("notify.unprocessed_error_on_created");
+              inRequest.value = false;
+              unsuccessfully_register.value = true;
+            })
+            .finally(() => bar.value.stop());
+        }
+      });
     };
 
     return {
       bar,
       show_completed_register,
       unsuccessfully_register,
+      blacklisted_register,
       inRequest,
+      blacklistedData,
       sign_up_skeleton,
       createPartner,
     };

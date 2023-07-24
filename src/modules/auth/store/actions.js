@@ -212,6 +212,15 @@ export const storeSignUp = (context, payload) => {
   });
 };
 
+export const validateSignUp = (context, payload) => {
+  return new Promise((resolve, reject) => {
+    services.auth
+      .validateSignUpService(payload)
+      .then((response) => resolve(response))
+      .catch((error) => reject(error));
+  });
+};
+
 /**
  * @param rootGetters
  * @param type
