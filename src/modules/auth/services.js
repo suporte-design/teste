@@ -41,6 +41,11 @@ export default {
 
   signUpStore: () => ({ method: "POST", url: "api/v1/signup/create" }),
 
+  validateSignUpService: () => ({
+    method: "POST",
+    url: "api/v1/signup/validate",
+  }),
+
   terms: () => ({ method: "GET", url: "api/v1/terms/{partnerSlug}/{type}" }),
 
   userTerms: () => ({ method: "GET", url: "api/v1/terms" }),

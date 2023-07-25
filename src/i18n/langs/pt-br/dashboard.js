@@ -76,7 +76,7 @@ export default {
       subscribe: "Inscrever-se",
 
       no_biography:
-        'Você está prestes a inscrever-se no programa {company}. Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em "Programas que estou participando".',
+        'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Meus Programas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
     },
   },
 
@@ -90,7 +90,6 @@ export default {
 
   img_no_content: "Imagem não disponível",
 
-  cant_subs_alert:
-    "Verificamos que você não está participando do programa <b>{ programa }</b>. Caso deseje prosseguir, verifique se o programa está diponível para realizar cadastro na área <b>Programas</b>.",
+  cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Programas"</b>.`,
   redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };
