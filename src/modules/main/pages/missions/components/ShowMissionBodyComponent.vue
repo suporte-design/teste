@@ -73,6 +73,7 @@
         </div>
       </template>
 
+      <!--
       <div class="q-mt-md">
         <div
           class="text-h6 text-uppercase"
@@ -100,6 +101,7 @@
           </div>
         </div>
       </div>
+    -->
 
       <template v-for="(p, i) in periods" :key="i">
         <div :class="'q-mt-lg'" v-if="p.verify">
@@ -245,15 +247,15 @@ export default {
     ]);
 
     const verifyDisable = (
-      { limit, participants, total_participants, subscribe_vigente },
+      { /*limit,*/ participants, /* total_participants,*/ subscribe_vigente },
       type
     ) =>
       (type === "private" && participants.length > 0) ||
-      !subscribe_vigente ||
-      (limit && total_participants >= limit);
+      !subscribe_vigente; /*||
+      (limit && total_participants >= limit);*/
 
     const getButtonLabel = (
-      { limit, participants, total_participants, subscribe_vigente },
+      { /*limit*/ participants, /* total_participants*/ subscribe_vigente },
       type
     ) => {
       if (type === "private" && participants.length) {
@@ -270,11 +272,13 @@ export default {
           : "missions.enroll";
       }
 
-      return limit && total_participants >= limit
+      return type === "private" ? "missions.enroll" : "missions.wanna_enroll";
+      /* return limit && total_participants >= limit
         ? "missions.enroll_limit"
-        : type === "private"
+        :  type === "private"
         ? "missions.enroll"
         : "missions.wanna_enroll";
+        */
     };
 
     onMounted(() => {
