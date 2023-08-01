@@ -82,6 +82,7 @@ export const getTargetIcon = (target) => {
 
 export const getTargetIcon = (target) => {
   const targetIcons = {
+    ["Texto"]: "text_fields",
     [t("missions.targets.flip")]: "fas fa-upload",
     [t("missions.targets.social")]: `fab fa-google-${target.toLowerCase()}`,
   };
