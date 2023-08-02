@@ -2,10 +2,10 @@
   <div class="body-content">
     <div class="row">
       <div class="col-12 col-md-2 image-align q-mb-md">
-        <q-img width="13em" src="/awards-icons/award_voucher.png" />
+        <q-img width="10em" src="/awards-icons/award_voucher.png" />
       </div>
       <div class="col-12 col-md-6">
-        <div class="text-h6 q-mb-sm text-uppercase text-grey-8">
+        <div class="q-mb-sm text-uppercase text-grey-8">
           {{
             $t("my_points.awards.voucher_award", {
               parent: reward.company_description,
@@ -20,7 +20,7 @@
             v-for="(detail, i) in JSON.parse(reward.details)"
             :key="i"
           >
-            <p>{{ detail }}</p>
+            <p v-html="detail" style="font-size: 9pt;" />
           </li>
         </ul>
       </div>
@@ -97,7 +97,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .body-content {
   background-color: white;
   padding: 20px;
@@ -114,6 +114,9 @@ p {
 }
 .text-data {
   text-align: right;
+  p {
+    font-size: 9pt;
+  }
 }
 @media only screen and (max-width: 1090px) {
   .image-align {

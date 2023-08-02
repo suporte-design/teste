@@ -157,7 +157,7 @@ export default {
       return {
         1: "/icons-cards/voucher.png",
         2: "/icons-cards/money.png",
-        3: "/icons-cards/giftcard.png",
+        3: "/icons-cards/gift.png",
       }[props.type];
     };
 

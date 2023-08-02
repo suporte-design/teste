@@ -11,6 +11,11 @@
       v-if="reward.type == 1"
       :reward="reward"
     />
+    <award-mastercard
+      class="voucher-ajust"
+      v-if="reward.type == 6"
+      :reward="reward"
+    />
   </div>
 </template>
 
@@ -18,6 +23,7 @@
 import awardBonification from "./award-bonification.vue";
 import awardVoucher from "./award-voucher.vue";
 import awardGift from "./award-gift.vue";
+import awardMastercard from "./award-mastercard.vue";
 
 export default {
   name: "AllAwards",
@@ -26,6 +32,7 @@ export default {
     awardGift,
     awardVoucher,
     awardBonification,
+    awardMastercard,
   },
 
   props: {
