@@ -34,6 +34,15 @@
             }}
           </span>
         </p>
+        <p v-if="reward.rastreamento">
+          <span class="text-weight-bold">
+            {{
+              $t("my_points.awards.show_rastreamento_code", {
+                value: reward.rastreamento,
+              })
+            }}
+          </span>
+        </p>
         <p>
           <span class="text-weight-bold">
             {{ $t("my_points.awards.infos.get_date") }}
