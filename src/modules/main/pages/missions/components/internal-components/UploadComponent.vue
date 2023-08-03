@@ -114,11 +114,13 @@
                     <q-input
                       filled
                       :key="i"
-                      type="url"
                       class="q-mb-md"
                       :label="link.label"
                       v-model="link.url_posted"
                       v-for="(link, i) in content_posted"
+                      :type="
+                        link.label.toLowerCase() == 'texto' ? 'text' : 'url'
+                      "
                       :rules="[
                         (val) =>
                           val.length > 0 ||
