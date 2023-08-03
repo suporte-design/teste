@@ -156,6 +156,8 @@ export default {
     title: "Meus Resgates",
     help: "Nesse painel você encontra o seu histórico de prêmios resgatados",
     show_voucher_code: "Visualizar código: ",
+    show_card_code: "Nº do cartão: {value}",
+    show_rastreamento_code: "Cód rastreamento: {value}",
     bonification_award: "Fique atento à data prevista de pagamento.",
     voucher_award: "Voucher { parent }",
     credit_used: "Créditos utilizados: { value }",

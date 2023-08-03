@@ -95,7 +95,7 @@ export default {
       created_date = moment(get(props.reward, "created_at")).format("LL");
 
     const showMoreData = (option_id) => {
-      const dontShow = [5, 6];
+      const dontShow = [5];
 
       return !dontShow.includes(option_id);
     };
