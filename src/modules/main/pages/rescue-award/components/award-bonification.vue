@@ -2,14 +2,14 @@
   <div class="body-content">
     <div class="row">
       <div class="col-12 col-md-2 image-align q-mb-md">
-        <q-img width="13em" src="/awards-icons/award_bonification.png" />
+        <q-img width="10em" src="/awards-icons/award_bonification.png" />
       </div>
       <div class="col-12 col-md-7">
-        <div class="text-h6 q-mb-sm text-uppercase text-grey-8">
+        <div class="q-mb-sm text-uppercase text-grey-8">
           {{ reward.title }}
         </div>
 
-        <p class="q-pr-sm text-justify">
+        <p class="q-pr-sm text-justify" style="font-size: 9pt;">
           {{ $t("my_points.awards.bonification_award") }}
         </p>
       </div>
@@ -69,7 +69,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .body-content {
   background-color: white;
   padding: 20px;
@@ -86,6 +86,9 @@ p {
 }
 .text-data {
   text-align: right;
+  p {
+    font-size: 9pt;
+  }
 }
 @media only screen and (max-width: 1090px) {
   .image-align {

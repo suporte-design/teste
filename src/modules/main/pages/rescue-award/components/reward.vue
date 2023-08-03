@@ -44,40 +44,40 @@
         :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :data="{
-          point: point,
-          option: option,
-          amount: amount,
-          min_value: min_value,
+          point,
+          option,
+          amount,
+          min_value,
           doc_pend: doc_pend.unfilled == 1,
           can_rescue: canRescueValue() == false,
         }"
       />
       <reward-items2
-        v-if="option.hasChildren && title !== 'Gift Card' && type !== '6'"
         :option="option"
+        @selected="select"
         :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        @selected="select"
+        v-if="option.hasChildren && title !== 'Gift Card' && type !== '6'"
       />
       <reward-confirmation-modal
-        v-if="!option.hasChildren && title !== 'Gift Card' && type !== '6'"
         :option="option"
-        :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
-        :data="{ amount: amount, min_value: min_value, point: point }"
+        :recuse_in_request="in_request"
+        :data="{ amount, min_value, point }"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+        v-if="!option.hasChildren && title !== 'Gift Card' && type !== '6'"
       />
       <rewardPrepaidCardComponent
-        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6'"
         :option="option"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
         :doc_pend="doc_pend"
         :recuse_in_request="in_request"
+        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6'"
         :data="{
-          amount: amount,
-          option: option,
-          min_value: min_value,
-          point: point,
+          point,
+          amount,
+          option,
+          min_value,
         }"
       />
     </div>
@@ -90,10 +90,10 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import RewardConfirmationModal from "./reward-confirmation-modal";
 import rewardPrepaidCardComponent from "./rewardPrepaidCardComponent.vue";
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import RewardConfirmationModal from "./reward-confirmation-modal";
 import docsPendComponent from "./docsPendComponent.vue";
 import RewardItems2 from "./reward-items-more";
 import RewardItems from "./reward-items";
@@ -157,7 +157,7 @@ export default {
       return {
         1: "/icons-cards/voucher.png",
         2: "/icons-cards/money.png",
-        3: "/icons-cards/giftcard.png",
+        3: "/icons-cards/gift.png",
       }[props.type];
     };
 
