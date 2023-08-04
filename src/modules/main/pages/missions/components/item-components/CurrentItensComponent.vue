@@ -1,10 +1,11 @@
 <template>
-  <a
-    target="_blank"
-    :href="item.url_post ? item.url_post : ''"
-    style="text-decoration: none; color: black"
+  <div
+    @click="itemAction(item.target.target?.toLocaleLowerCase(), item.url_post)"
   >
-    <q-item class="item bg-grey-4 q-ma-sm">
+    <q-item
+      class="item bg-grey-4 q-mt-sm q-mr-sm q-ml-sm"
+      :class="!showSide ? 'q-mb-sm' : ''"
+    >
       <q-item-section avatar>
         <q-avatar>
           <img
@@ -20,13 +21,30 @@
         {{ item.target.target }}
       </q-item-section>
       <q-item-section side>
-        <q-icon name="arrow_right" />
+        <q-icon
+          :name="
+            item.target.target?.toLocaleLowerCase() !== 'texto'
+              ? 'link'
+              : showSide
+              ? 'arrow_drop_up'
+              : 'arrow_drop_down'
+          "
+        />
       </q-item-section>
     </q-item>
-  </a>
+    <div v-if="showSide" class="q-mr-sm q-ml-sm q-mt-none q-mb-sm show-side">
+      <q-card flat>
+        <q-card-section>
+          <div class="q-mt-sm" v-html="item.url_post" />
+        </q-card-section>
+      </q-card>
+    </div>
+  </div>
 </template>
 
 <script>
+import { ref } from "vue";
+
 export default {
   name: "CurrentItensComponent",
 
@@ -38,34 +56,24 @@ export default {
   },
 
   setup() {
-    const getTimlineIcon = (status, i) => {
-        switch (status) {
-          case "Content_to_be_improved":
-            return i == 0 ? "info" : "flag";
-          case "Content_approved":
-            return "check";
-          default:
-            return "pending";
-        }
-      },
-      getTimlineColor = (status, i) => {
-        switch (status) {
-          case "Content_to_be_improved":
-            return i == 0 ? "orange" : "red";
-          case "Content_approved":
-            return "green";
-          default:
-            return "";
-        }
-      };
+    const showSide = ref(false);
 
-    return { getTimlineIcon, getTimlineColor };
+    const itemAction = (type, content) => {
+      if (type !== "texto") window.open(content, "_blank");
+      else showSide.value = !showSide.value;
+    };
+
+    return { showSide, itemAction };
   },
 };
 </script>
 
 <style scoped lang="scss">
 .item {
+  border-radius: 10px;
+  cursor: pointer;
+}
+.show-side {
   border-radius: 10px;
 }
 </style>
