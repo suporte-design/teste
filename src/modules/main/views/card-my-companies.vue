@@ -44,6 +44,7 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
+import { setSwitchCompanies } from "../../../shared/helpers/switchCompaniesHelper";
 // import { useRouter } from "vue-router";
 
 const authNamespace = createNamespacedHelpers("auth");
@@ -68,7 +69,11 @@ export default defineComponent({
 
     const login = (slug) => {
       in_request.value = true;
-      signInByDashboard({ slug, path: `/${slug}/redirect/dashboard` });
+      setSwitchCompanies();
+      signInByDashboard({
+        slug,
+        path: `/${slug}/redirect/dashboard`,
+      });
     };
 
     return { in_request, login };

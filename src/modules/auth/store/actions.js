@@ -1,3 +1,7 @@
+import {
+  setSwitchCompanies,
+  deleteSwitchCompanies,
+} from "@/shared/helpers/switchCompaniesHelper";
 import services from "@/shared/http";
 import * as storage from "../storage";
 import * as types from "./mutation-types";
@@ -63,6 +67,7 @@ export const signInByDashboard = ({ dispatch }, payload) => {
     .loginWithoutPassword({ slug: payload.slug })
     .then(async (res) => {
       await dispatch("setTokenAction", res.token);
+      setSwitchCompanies();
       window.location.href = payload.path;
     });
 };
@@ -111,6 +116,7 @@ export const changePassword = (context, payload) => {
 export const signOutAction = ({ dispatch }) => {
   storage.setHeaderToken("");
   storage.deleteLocalToken();
+  deleteSwitchCompanies();
   dispatch("setUserAction", {});
   dispatch("setTokenAction", "");
 };
