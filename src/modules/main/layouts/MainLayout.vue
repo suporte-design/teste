@@ -37,7 +37,7 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
-            <template v-if="partner.slug == 'flipnet'">
+            <template v-if="partner.slug == 'flipnet' || getSwitchCompanies()">
               <q-separator vertical />
               <list-my-companies />
             </template>
@@ -70,6 +70,7 @@
 </template>
 
 <script>
+import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import UserTermsCheck from "@/modules/main/views/userTermsCheck";
 import FooterComponent from "../components/FooterComponent.vue";
@@ -118,7 +119,7 @@ export default {
       drawer,
       partner,
       miniState,
-
+      getSwitchCompanies,
       myTweak: () => ({ minHeight: "65vh" }),
     };
   },

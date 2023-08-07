@@ -68,7 +68,10 @@ export default defineComponent({
 
     const login = (slug) => {
       in_request.value = true;
-      signInByDashboard({ slug, path: `/${slug}/redirect/dashboard` });
+      signInByDashboard({
+        slug,
+        path: `/${slug}/redirect/dashboard`,
+      });
     };
 
     return { in_request, login };
