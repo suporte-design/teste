@@ -1,4 +1,5 @@
 import checkAuth from "./middleware/checkAuth";
+import { deleteSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import checkPartnerSlug from "./middleware/checkPartnerSlug";
 import { getLocalSlug } from "@/modules/partner/storage";
 import { setLocalToken } from "@/modules/auth/storage";
@@ -19,12 +20,15 @@ export default async (to, from, next) => {
     lastRoute = from.fullPath.split("/");
 
   if (routeData.includes("login") && routeData[2] != lastRoute[2]) {
+    deleteSwitchCompanies();
     await checkPartnerSlug(to.params.slug);
     return next();
   }
 
   if (to.name === SET_TOKEN_ROUTE_NAME) {
     setLocalToken(to.params.token);
+    deleteSwitchCompanies();
+
     return next({ name: DASHBOARD_ROUTE_NAME });
   }
 
