@@ -2,25 +2,30 @@
   <div class="body-content">
     <div class="row">
       <div class="col-12 col-md-2 image-align q-mb-md">
-        <q-img width="13em" :src="getGiftImage(reward.imagens)" />
+        <q-img width="10em" :src="getGiftImage(reward.imagens)" />
       </div>
       <div class="col-12 col-md-7">
-        <div class="text-h6 q-mb-sm text-uppercase text-grey-8">
+        <div class="q-mb-sm text-uppercase text-grey-8">
           {{ reward.produto_nome }}
         </div>
-        <p class="q-pr-sm text-justify" v-if="!showMore">
+        <p
+          class="q-pr-sm text-justify"
+          v-if="!showMore"
+          style="font-size: 9pt;"
+        >
           {{ formatDescription(reward.descricao) }}..
           <a href="#" class="show-more" @click.prevent="showMore = !showMore">{{
             $t("global.show_more")
           }}</a>
         </p>
-        <p class="q-pr-sm text-justify" v-else>
+        <p class="q-pr-sm text-justify" v-else style="font-size: 9pt;">
           {{ reward.descricao }}..
           <a href="#" class="show-more" @click.prevent="showMore = !showMore">{{
             $t("global.show_less")
           }}</a>
         </p>
         <award-more-info
+          style="font-size: 9pt;"
           :moreinfo="JSON.parse(reward.informacoes_adicionais).Informacao"
         />
       </div>
@@ -88,7 +93,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .body-content {
   background-color: white;
   padding: 20px;
@@ -105,6 +110,9 @@ p {
 }
 .text-data {
   text-align: right;
+  p {
+    font-size: 9pt;
+  }
 }
 @media only screen and (max-width: 1090px) {
   .image-align {
