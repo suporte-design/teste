@@ -173,6 +173,14 @@ const data = {
     icon: "smartphone",
     maxlength: "15",
   },
+  celular_pj: {
+    mask: "(##) #####-####",
+    type: "text",
+    name: "celular_pj",
+    label: labels.cel,
+    icon: "smartphone",
+    maxlength: "15",
+  },
   phone_pix: {
     mask: "(##) #####-####",
     type: "text",
