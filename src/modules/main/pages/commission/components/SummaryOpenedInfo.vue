@@ -28,12 +28,14 @@
         v-html="$t(minValueLabel, { label: minValueBold })"
       />
     </div>
+    <!--
     <q-separator inset="instructions" />
     <div
       id="instructions"
       class="q-mt-lg"
       v-html="summary.instructions_open_commissions"
-    ></div>
+    />
+    -->
   </div>
 </template>
 <script>

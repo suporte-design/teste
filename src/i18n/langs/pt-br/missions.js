@@ -85,7 +85,7 @@ export default {
   file_rejected: "Arquivo muito grande, o tamanho máximo é de 2MB",
 
   tabs: {
-    link: "Links",
+    link: "Links/Texto",
     upload: "Upload",
     info: "Informações",
   },

@@ -16,8 +16,8 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
           "name_default_contact",
           "document_pj",
           "document_cpf_contact",
+          "celular_pj",
           isSNRequired == "0" ? "instagram" : "instagram_req",
-          "calular",
         ];
 
   return conf;
