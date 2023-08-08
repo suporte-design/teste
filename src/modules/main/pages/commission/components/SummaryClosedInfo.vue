@@ -84,11 +84,7 @@
         label="Visualizar Rpa"
       />
     </a>
-    <upload-doc
-      class="q-mb-lg"
-      v-if="summary.require_doc && verifyRequireDoc(summary.require_doc)"
-      :closure-id="closure.id"
-    />
+    <upload-doc class="q-mb-lg" :closure-id="closure.id" />
     <q-separator inset="instructions" />
     <div
       id="instructions"
@@ -102,7 +98,6 @@
 import { toMoneyLabel, toMoney } from "@/shared/helpers/numbersManipulation";
 import UploadDoc from "@/modules/main/pages/commission/components/uploadDoc";
 import moment from "moment";
-
 
 export default {
   name: "SummaryClosedInfo",
@@ -134,8 +129,6 @@ export default {
         const require_doc = JSON.parse(value);
         return require_doc.require_doc ? true : false;
       };
-
-
 
     return {
       verifyRequireDoc,
