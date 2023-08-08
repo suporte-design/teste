@@ -1,10 +1,12 @@
 import Cookies from "js-cookie";
 
-export const generateUtmUrl = (obj) =>
-  Cookies.set("utm_params", JSON.stringify(obj), { expires: 60 });
+const UTM_PARAMS = "utm_params";
 
-export const getUtmParams = () => Cookies.get("utm_params");
+export const generateUtmUrl = (obj) =>
+  Cookies.set(UTM_PARAMS, JSON.stringify(obj), { expires: 60 });
+
+export const getUtmParams = () => Cookies.get(UTM_PARAMS);
 
 export const deleteUtmParams = () => {
-  if (Cookies.get("utm_params")) Cookies.remove("utm_params");
+  if (Cookies.get(UTM_PARAMS)) Cookies.remove(UTM_PARAMS);
 };
