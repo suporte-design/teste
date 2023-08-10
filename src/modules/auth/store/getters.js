@@ -80,6 +80,9 @@ export const userId = ({ user }) => user.id || null;
 export const getSignUpSkeleton = ({ sign_up_skeleton }) =>
   sign_up_skeleton || {};
 
+export const getSignUpCnaes = ({ sign_up_skeleton }) =>
+  sign_up_skeleton.cnaes || {};
+
 export const getRegisterPersonType = ({ sign_up_skeleton }) => {
   let types = ["PF", "PJ"];
   if (

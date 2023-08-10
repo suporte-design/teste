@@ -28,7 +28,7 @@ export default {
   },
   labels: {
     email: "E-mail (usuário)",
-    store_name: "Nome da loja",
+    store_name: "Identificador único",
     complete_name: "Nome Completo",
     fantasy_name: "Nome Fantasia",
     social_name: "Razão Social",
