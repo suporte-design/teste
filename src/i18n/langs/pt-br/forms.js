@@ -25,10 +25,11 @@ export default {
     required: "O campo {label} é requerido",
     invalid: "O campo {label} é requerido",
     oneOf: "O campo {path} precisa ser igual a {ref}",
+    is_not_link: "Não é um link válido",
   },
   labels: {
     email: "E-mail (usuário)",
-    store_name: "Nome da loja",
+    store_name: "Identificador único",
     complete_name: "Nome Completo",
     fantasy_name: "Nome Fantasia",
     social_name: "Razão Social",
@@ -90,5 +91,21 @@ export default {
   placeholders: {
     email: "seuemail{'@'}email.com",
     passwordConfirmation: "Confirme a senha",
+  },
+
+  tips: {
+    store_name:
+      "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />Essa palavra irá compor o link que você vai divulgar. Exemplo: www.lojaparceira.com.br/<b>anamaria</b>",
+    how_do_you_identify: "Como você se identifica?",
+    we_want_to_know_more_about_you: "Queremos saber mais sobre você!",
+    select_categories: "Selecione as categorias que você se encaixa",
+    select_categories_tip:
+      "Selecione de 1 a 3 categorias. Se você não se encaixa em nenhuma, basta selecionar 'Outros'",
+    type_to_add: "Digite para pesquisar e adicionar",
+    whats_ur_main_social_network: "Qual a sua principal rede social?",
+    network_link: "Link do perfil na rede ou site",
+
+    select_network: "Selecione a rede social",
+    case_site: "Caso você tenha um site, selecione a opção 'Site'",
   },
 };

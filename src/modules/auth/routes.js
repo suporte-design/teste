@@ -33,6 +33,11 @@ export default [
         component: () => import("./pages/sign-up/signUp"),
       },
       {
+        path: "sign-up-v2",
+        name: "sign.up-v2",
+        component: () => import("./pages/sign-up/v2/signUp"),
+      },
+      {
         path: "recover",
         name: "recover",
         component: () => import("./pages/Recover/Recover"),
