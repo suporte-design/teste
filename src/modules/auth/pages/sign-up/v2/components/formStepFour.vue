@@ -24,7 +24,10 @@
           @new-value="createValue"
           v-model="modelAddUnique"
           :options="partnerCategories"
-          :rules="[(val) => val.length || $t('forms.validation.required')]"
+          :rules="
+            ([(val) => val.length || $t('forms.validation.required')],
+            [(val) => val.length <= 5 || $t('forms.validation.only_5')])
+          "
           options-selected-class="bg-grey-8 text-white"
         />
       </q-card-section>

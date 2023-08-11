@@ -69,7 +69,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const stepper = ref(4),
       docContent = ref(null),
       route = useRoute();
 
