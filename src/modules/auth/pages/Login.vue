@@ -48,7 +48,9 @@
       />
     </q-card-section>
   </Form>
+  <!--
   <social-login />
+  -->
   <q-card-section class="text-center q-pa-lg">
     <q-item :to="{ name: 'recover' }">
       <q-item-label>
@@ -89,7 +91,7 @@
 <script>
 import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
 import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
-import SocialLogin from "@/modules/auth/pages/components/social-login";
+//import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
@@ -104,7 +106,7 @@ export default defineComponent({
   name: "Login",
 
   components: {
-    SocialLogin,
+    // SocialLogin,
     Field,
     Form,
   },
@@ -158,14 +160,17 @@ export default defineComponent({
     };
 
     const redirectToSignUp = () => {
-      if (hasOtherSignUp.value !== "application") {
+      if (
+        hasOtherSignUp.value !== "application" &&
+        hasOtherSignUp.value !== "signup-v2"
+      ) {
         window.open(hasOtherSignUp.value, "_blank");
         return;
       }
 
       const utmParams = getUtmParams(),
         routeConf = {
-          name: "sign.up",
+          name: hasOtherSignUp.value == "signup-v2" ? "sign.up-v2" : "sign.up",
         };
 
       if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };

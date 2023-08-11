@@ -26,6 +26,7 @@ export default {
     invalid: "O campo {label} é requerido",
     oneOf: "O campo {path} precisa ser igual a {ref}",
     is_not_link: "Não é um link válido",
+    only_5: "Selecione apenas entre 1 e 5 categorias",
   },
   labels: {
     email: "E-mail (usuário)",
@@ -100,7 +101,7 @@ export default {
     we_want_to_know_more_about_you: "Queremos saber mais sobre você!",
     select_categories: "Selecione as categorias que você se encaixa",
     select_categories_tip:
-      "Selecione de 1 a 3 categorias. Se você não se encaixa em nenhuma, basta selecionar 'Outros'",
+      "Selecione de 1 a 5 categorias. Se você não se encaixa em nenhuma, basta selecionar 'Outros'",
     type_to_add: "Digite para pesquisar e adicionar",
     whats_ur_main_social_network: "Qual a sua principal rede social?",
     network_link: "Link do perfil na rede ou site",
