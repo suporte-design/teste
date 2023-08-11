@@ -53,6 +53,7 @@
           class="q-mt-sm"
           v-model="socialNetworkLink"
           :label="$t($t('forms.tips.network_link'))"
+          :prefix="getNetworksMask(socialNetwork)"
           :rules="
             ([(val) => !!val || $t('forms.validation.required')],
             [
@@ -75,6 +76,7 @@
 </template>
 
 <script>
+import { verifyIfIsLink, getNetworksMask } from "./setup";
 import { ref } from "vue";
 
 export default {
@@ -128,9 +130,6 @@ export default {
       return ids;
     };
 
-    const verifyIfIsLink = (value) =>
-      /^(https?:\/\/)?[\w-]+(\.[\w-]+)+[/#?]?.*$/.test(value);
-
     const onSubmit = () => {
       root.emit("finished", {
         data: {
@@ -152,6 +151,7 @@ export default {
       onSubmit,
       filterFn,
       verifyIfIsLink,
+      getNetworksMask,
       getIdsByCategoriesDesc,
       createValue: () => {
         return;

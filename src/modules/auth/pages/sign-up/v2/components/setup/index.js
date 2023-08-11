@@ -63,6 +63,23 @@ export const getCelularField = (formData) => {
   return celularField.length ? celularField : null;
 };
 
+export const verifyIfIsLink = (value) =>
+  /^(https?:\/\/)?[\w-]+(\.[\w-]+)+[/#?]?.*$/.test(value);
+
+export const getNetworksMask = (network) => {
+  const masks = {
+    facebook: "facebook.com/",
+    instagram: "instagram.com/",
+    linkedin: "linkedin.com/in/",
+    twitter: "twitter.com/",
+    youtube: "youtube.com/",
+    whatsapp: "+55 ",
+    tiktok: "tiktok.com/@",
+  };
+
+  return network ? masks[network.value] : undefined;
+};
+
 /**
  * generate payload to send on sign up service
  * @param {*} recaptcha
