@@ -170,7 +170,7 @@ export default defineComponent({
 
       const utmParams = getUtmParams(),
         routeConf = {
-          name: hasOtherSignUp.value !== "signup-v2" ? "sign.up-v2" : "sign.up",
+          name: hasOtherSignUp.value == "signup-v2" ? "sign.up-v2" : "sign.up",
         };
 
       if (utmParams) routeConf["query"] = { ...JSON.parse(utmParams) };
