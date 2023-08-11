@@ -1,6 +1,22 @@
 import { removeCharsCpf } from "@/shared/helpers/stringManipulations";
 
 /**
+ * get component name by stepper value
+ * @param {Number} stepperValue
+ * @returns {String}
+ */
+export const getComponentName = (stepperValue) => {
+  const formSteps = [
+    "FormStepOne",
+    "FormStepTwo",
+    "FormStepThree",
+    "FormStepFour",
+  ];
+
+  return formSteps[stepperValue - 1];
+};
+
+/**
  * inputs to use on sign up step one by company type
  * @param {*} type
  */
@@ -73,6 +89,8 @@ export const generateSignUpPayload = (
     celular: getCelularField(formData),
     facebook_id: formData.facebook_id,
     opt_in: formData.opt_in,
+    categories: formData.categories,
+    partner_type_id: formData.partner_type_id,
     ...socialNetworks,
     ...(formData.type_as ? { partner_type: formData.type_as } : {}),
     ...(formData.type_person === "pf"
@@ -85,7 +103,7 @@ export const generateSignUpPayload = (
           pj_fantasia: formData.fantasy_name,
           pj_cnpj: formData.document_pj,
           pf_cpf: removeCharsCpf(formData.document_cpf_contact),
-          pj_cnaes: formData.cnaes,
+          pj_cnaes: formData.pj_cnaes,
         }),
     ...(indicated_by ? { slug_indicated_by: indicated_by } : {}),
   };

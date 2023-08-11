@@ -1,105 +1,46 @@
 <template>
   <q-intersection transition="slide-left">
-    <Form
-      class="column justify-between full-height"
-      :initial-values="initialValues"
-      :validation-schema="schema"
-      @submit="onSubmit"
-    >
-      <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <Field
-          v-for="(structure, key) in structureForm"
-          :key="key"
-          :name="structure.name"
-          v-slot="{ errorMessage, value, field }"
+    <div class="q-gutter-sm">
+      <div class="text-h6 text-center">
+        {{ $t("forms.tips.how_do_you_identify") }}
+      </div>
+      <q-list>
+        <q-item
+          v-for="(type, i) in partnerTypes"
+          :key="i"
+          v-ripple
+          class="q-mt-sm q-pt-md q-pb-md"
+          style="border: 1px solid rgb(139, 139, 139); border-radius: 10px;"
         >
-          <q-select
-            v-if="structure.type === 'select'"
-            color="dark"
-            v-bind="field"
-            :model-value="value"
-            :label="structure.label"
-            :error="!!errorMessage"
-            :type="structure.type"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :error-message="errorMessage"
-            :options="structure.options"
-            option-label="singular_name"
-          >
-          </q-select>
-          <q-input
-            v-else
-            dense
-            color="dark"
-            class="q-mb-sm"
-            bottom-slots
-            v-bind="field"
-            :debounce="1000"
-            :model-value="value"
-            :label="structure.label"
-            :type="structure.type"
-            :mask="structure.mask"
-            :error="!!errorMessage"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :error-message="errorMessage"
-            :stack-label="structure['stack-label']"
-          >
-            <template v-slot:append>
-              <q-icon
-                v-if="structure.name === 'password'"
-                :name="
-                  structure.type === 'password'
-                    ? 'visibility_off'
-                    : 'visibility'
-                "
-                class="cursor-pointer"
-                @click="passwordIconClick"
-              />
-              <q-icon
-                v-if="structure.name === 'store_name'"
-                name="help"
-                class="cursor-pointer"
-                @click="alert = true"
-              />
-            </template>
-          </q-input>
-        </Field>
-        <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
-      </q-card-section>
-
-      <q-btn
-        outline
-        color="white"
-        type="submit"
-        :loading="in_request"
-        :disable="in_request"
-        :label="$t('login.signUp.next')"
-        class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
-      />
-    </Form>
-
-    <q-dialog v-model="alert">
-      <q-card>
-        <q-card-section
-          class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
-        >
-          Seu identificador será utilizado para trackear (mensurar) os impactos
-          da suas ações (vendas, cliques, visitantes).<br />
-          Escolha uma palavra que identifique sua empresa ou você. <br />Essa
-          palavra irá compor o link que você vai divulgar. Exemplo:
-          www.lojaparceira.com.br/<b>anamaria</b>
-        </q-card-section>
-        <q-card-actions align="right" class="q-pt-none">
-          <q-btn flat label="OK" color="primary" v-close-popup />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
+          <q-item-section avatar top>
+            <q-radio
+              left-label
+              v-model="partner_type"
+              :val="type.id"
+              color="grey-8"
+            />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>{{ type.singular_name }}</q-item-label>
+            <q-item-label caption class="text-justify">
+              {{ type.description }}
+            </q-item-label>
+          </q-item-section>
+        </q-item>
+      </q-list>
+    </div>
+    <q-btn
+      outline
+      color="white"
+      @click="onSubmit"
+      :label="$t('login.signUp.next')"
+      class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
+    />
   </q-intersection>
 </template>
 
 <script>
+import { notifyError } from "@/shared/helpers/notify";
 import { ref } from "vue";
 
 export default {
@@ -108,30 +49,31 @@ export default {
   emits: ["finished"],
 
   props: {
-    typePerson: {
+    partnerTypes: {
       require: true,
       type: Array,
-    },
-    slugReadyOnly: {
-      required: true,
-      type: Boolean,
     },
   },
 
   setup(props, root) {
-    const categories = ref(false);
+    const partner_type = ref(0);
 
     const onSubmit = () => {
+      if (partner_type.value === 0) {
+        notifyError("Por favor, selecione uma opção");
+        return;
+      }
+
       root.emit("finished", {
         data: {
-          categories: categories.value,
+          partner_type_id: partner_type.value,
         },
         goTo: 4,
       });
     };
 
     return {
-      categories,
+      partner_type,
       onSubmit,
     };
   },

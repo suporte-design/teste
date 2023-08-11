@@ -75,7 +75,7 @@
         type="submit"
         :loading="in_request"
         :disable="in_request"
-        :label="$t('global.register')"
+        :label="$t('login.signUp.next')"
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
       />
     </Form>
@@ -85,14 +85,15 @@
         <q-card-section
           class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
         >
-          Seu identificador será utilizado para trackear (mensurar) os impactos
-          da suas ações (vendas, cliques, visitantes).<br />
-          Escolha uma palavra que identifique sua empresa ou você. <br />Essa
-          palavra irá compor o link que você vai divulgar. Exemplo:
-          www.lojaparceira.com.br/<b>anamaria</b>
+          <span v-html="$t('forms.tips.store_name')" />
         </q-card-section>
         <q-card-actions align="right" class="q-pt-none">
-          <q-btn flat label="OK" color="primary" v-close-popup />
+          <q-btn
+            flat
+            :label="$t('global.close')"
+            color="primary"
+            v-close-popup
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>

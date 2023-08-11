@@ -24,6 +24,8 @@
 
 <script>
 export default {
+  name: "CompletedRegister",
+
   props: {
     layout: {
       require: true,

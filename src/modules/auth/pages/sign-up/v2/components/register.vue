@@ -1,7 +1,7 @@
 <template>
   <q-intersection transition="slide-left">
     <confirm-dialog :content="layout.warning_message" />
-    <div class="text-center">
+    <div class="text-center" v-if="stepper < 3">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
       <q-item-label class="q-mb-md subtitle text-grey-9">{{
         layout.subtitle
@@ -10,29 +10,14 @@
     <!--
     <social-sign-up />
     -->
-    <form-step-one
-      v-if="stepper === 1"
+    <component
+      :is="getComponentName(stepper)"
+      :networks="networks"
+      :categories="categories"
       :type-person="person_types"
       :signup-cnaes="signup_cnaes"
+      :partner-types="partner_types"
       @changedPersonType="changedPersonType"
-      @finished="onStepChange"
-    />
-    <form-step-two
-      v-if="stepper === 2"
-      :type-person="person_types"
-      :slug-ready-only="slug_readonly"
-      @finished="onStepChange"
-    />
-    <form-step-three
-      v-if="stepper === 3"
-      :type-person="person_types"
-      :slug-ready-only="slug_readonly"
-      @finished="onStepChange"
-    />
-    <form-step-four
-      v-if="stepper === 4"
-      :type-person="person_types"
-      :slug-ready-only="slug_readonly"
       @finished="onStepChange"
     />
     <footer-content v-if="docContent" :doc-content="docContent" />
@@ -49,7 +34,7 @@ import FormStepThree from "@/modules/auth/pages/sign-up/v2/components/formStepTh
 import FormStepFour from "@/modules/auth/pages/sign-up/v2/components/formStepFour";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { generateSignUpPayload } from "./setup";
+import { generateSignUpPayload, getComponentName } from "./setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { useRoute } from "vue-router";
 import { ref, nextTick } from "vue";
@@ -84,7 +69,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(3),
+    const stepper = ref(1),
       docContent = ref(null),
       route = useRoute();
 
@@ -93,47 +78,30 @@ export default {
     const { slugPartner } = partnerNamespace.useGetters({
         slugPartner: "getPartnerSlug",
       }),
-      { slug_readonly, person_types, signup_cnaes } = useGetters({
+      {
+        slug_readonly,
+        person_types,
+        signup_cnaes,
+        partner_types,
+        networks,
+        categories,
+      } = useGetters({
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
         signup_cnaes: "getSignUpCnaes",
+        partner_types: "getSignUpPartnerTypes",
+        networks: "getSignUpSocialNetworks",
+        categories: "getSignUpCategories",
       }),
       { fetchTerms } = useActions(["fetchTerms"]);
 
     const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
-    const submit = async () => {
-      // reCAPTCHA
-      await recaptchaLoaded();
-      let token = await executeRecaptcha("login"),
-        socialNetworks =
-          formData.instagram && formData.instagram.length > 0
-            ? {
-                social_networks: [
-                  {
-                    network: "instagram",
-                    content: formData.instagram.replace("@", ""),
-                  },
-                ],
-              }
-            : {};
-
-      let data = generateSignUpPayload(
-        { token },
-        formData,
-        socialNetworks,
-        slugPartner.value,
-        route.query.indicated_by
-      );
-
-      root.emit("submitted", Object.assign(route.query, data));
-    };
-
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
 
-      if (values.goTo == 10) submit();
-      stepper.value = values.goTo;
+      if (values.goTo == 5) submit();
+      else stepper.value = values.goTo;
     };
 
     const changedPersonType = (type) => {
@@ -154,16 +122,45 @@ export default {
       });
     };
 
+    const submit = async () => {
+      // reCAPTCHA
+      await recaptchaLoaded();
+      let token = await executeRecaptcha("login"),
+        socialNetworks = {
+          social_networks: [
+            {
+              network: "instagram",
+              content: formData.instagram?.replace("@", ""), // Use optional chaining to handle possible null or undefined values
+            },
+            formData.main_network,
+          ].filter((network) => network.content), // Remove falsy values from the array
+        };
+
+      let data = generateSignUpPayload(
+        { token },
+        formData,
+        socialNetworks,
+        slugPartner.value,
+        route.query.indicated_by
+      );
+
+      root.emit("submitted", Object.assign(route.query, data));
+    };
+
     changedPersonType("pf");
 
     return {
       stepper,
+      networks,
       docContent,
       person_types,
       slug_readonly,
       signup_cnaes,
-      changedPersonType,
+      partner_types,
+      categories,
       onStepChange,
+      getComponentName,
+      changedPersonType,
     };
   },
 };

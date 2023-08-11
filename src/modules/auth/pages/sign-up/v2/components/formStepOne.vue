@@ -206,10 +206,14 @@ export default {
         delete values.instagram_req;
       }
 
-      if (personType.value === "pj")
+      if (personType.value == "pj") {
+        alert("Teste");
         values.pj_cnaes = cnae_mei.value.length
           ? cnae_mei.value
           : cnae_me.value;
+      }
+
+      console.log(values);
 
       in_request.value = true;
       let data = {
