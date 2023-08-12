@@ -26,6 +26,7 @@ export default {
   document_cpf_contact: yup
     .string()
     .cpf()
+    .required()
     .label(labels.document_cpf),
   document_cpf_no_required: yup
     .string()
@@ -66,12 +67,12 @@ export default {
     .label(labels.phone),
   celular: yup
     .string()
-    .phone()
-    .nullable()
+    .celular()
+    .required()
     .label(labels.cel),
   celular_pj: yup
     .string()
-    .phone()
+    .celular()
     .required()
     .label(labels.cel),
   sex: yup

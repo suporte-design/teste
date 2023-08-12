@@ -24,10 +24,11 @@
           @new-value="createValue"
           v-model="modelAddUnique"
           :options="partnerCategories"
-          :rules="
-            ([(val) => val.length || $t('forms.validation.required')],
-            [(val) => val.length <= 5 || $t('forms.validation.only_5')])
-          "
+          :rules="[
+            (val) =>
+              (val.length > 0 && val.length <= 5) ||
+              $t('forms.validation.only_5'),
+          ]"
           options-selected-class="bg-grey-8 text-white"
         />
       </q-card-section>
@@ -57,14 +58,7 @@
           v-model="socialNetworkLink"
           :label="$t($t('forms.tips.network_link'))"
           :prefix="getNetworksMask(socialNetwork)"
-          :rules="
-            ([(val) => !!val || $t('forms.validation.required')],
-            [
-              (val) =>
-                verifyIfIsLink(val) ||
-                $t('forms.validation.is_not_link', { length: 5 }),
-            ])
-          "
+          :rules="[(val) => !!val || $t('forms.validation.required')]"
         />
         <q-btn
           outline

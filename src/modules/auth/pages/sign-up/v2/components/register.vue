@@ -127,13 +127,9 @@ export default {
       await recaptchaLoaded();
       let token = await executeRecaptcha("login"),
         socialNetworks = {
-          social_networks: [
-            {
-              network: "instagram",
-              content: formData.instagram?.replace("@", ""), // Use optional chaining to handle possible null or undefined values
-            },
-            formData.main_network,
-          ].filter((network) => network.content), // Remove falsy values from the array
+          social_networks: [formData.main_network].filter(
+            (network) => network.content
+          ), // Remove falsy values from the array
         };
 
       let data = generateSignUpPayload(

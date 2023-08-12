@@ -20,13 +20,13 @@ export const getComponentName = (stepperValue) => {
  * inputs to use on sign up step one by company type
  * @param {*} type
  */
-export const signUpStepOneConfig = (type, isSNRequired) => {
+export const signUpStepOneConfig = (type /*isSNRequired*/) => {
   const conf =
     type === "pf"
       ? [
           "complete_name",
           "document_cpf",
-          isSNRequired == "0" ? "instagram" : "instagram_req",
+          // isSNRequired == "0" ? "instagram" : "instagram_req",
           "celular",
         ]
       : [
@@ -35,7 +35,7 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
           "document_pj",
           "document_cpf_contact",
           "celular_pj",
-          isSNRequired == "0" ? "instagram" : "instagram_req",
+          // isSNRequired == "0" ? "instagram" : "instagram_req",
         ];
 
   return conf;
@@ -69,7 +69,7 @@ export const verifyIfIsLink = (value) =>
 export const getNetworksMask = (network) => {
   const masks = {
     facebook: "facebook.com/",
-    instagram: "instagram.com/",
+    instagram: "@",
     linkedin: "linkedin.com/in/",
     twitter: "twitter.com/",
     youtube: "youtube.com/",

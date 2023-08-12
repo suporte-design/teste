@@ -30,7 +30,6 @@
         :layout="sign_up_skeleton.messages.step1"
         :type-person="sign_up_skeleton.partnerTypes"
       />
-      {{ sign_up_skeleton.partnerTypes }}
     </q-card-section>
   </q-intersection>
 </template>
