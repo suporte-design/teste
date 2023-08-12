@@ -57,12 +57,18 @@
           </q-item>
         </Field>
 
-        <div class="" v-if="personType == 'pj'">
+        <div class="q-mt-sm" v-if="personType == 'pj'">
           <div class="text-weight-bold">
             Marque abaixo os CNAES de sua empresa
           </div>
+          <div
+            class="text-grey text-italic"
+            v-html="$t('forms.tips.cnaes_tip')"
+          />
           <div>
-            <div class="q-mt-sm q-mb-sm">Válidos para parceiro MEI</div>
+            <div class="q-mt-sm q-mb-sm text-italic">
+              Válidos para parceiro MEI
+            </div>
             <q-option-group
               color="grey-8"
               type="checkbox"
@@ -78,7 +84,9 @@
             />
           </div>
           <div>
-            <div class="q-mt-sm q-mb-sm">Válidos para parceiro ME</div>
+            <div class="q-mt-sm q-mb-sm text-italic">
+              Válidos para parceiro ME
+            </div>
             <q-option-group
               color="grey-8"
               type="checkbox"
@@ -117,6 +125,7 @@ import {
 } from "@/shared/form-presets";
 import { signUpStepOneConfig, getInitialValues } from "./setup";
 import { ref, nextTick, onMounted /* watch*/ } from "vue";
+import { notifyError } from "@/shared/helpers/notify";
 import { useRoute, useRouter } from "vue-router";
 import { baseURL } from "@/shared/http/api";
 import { Field, Form } from "vee-validate";
@@ -206,10 +215,15 @@ export default {
         delete values.instagram_req;
       }
 
-      if (personType.value == "pj")
+      if (personType.value == "pj") {
+        if (cnae_mei.value.length == 0 && cnae_me.value.length == 0) {
+          notifyError("Selecione pelo menos um CNAE");
+          return;
+        }
         values.pj_cnaes = cnae_mei.value.length
           ? cnae_mei.value
           : cnae_me.value;
+      }
 
       in_request.value = true;
       let data = {
