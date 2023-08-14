@@ -19,6 +19,7 @@
       :partner-types="partner_types"
       @changedPersonType="changedPersonType"
       @finished="onStepChange"
+      @return="returnStep"
     />
     <footer-content v-if="docContent" :doc-content="docContent" />
   </q-intersection>
@@ -143,6 +144,8 @@ export default {
       root.emit("submitted", Object.assign(route.query, data));
     };
 
+    const returnStep = () => (stepper.value = stepper.value - 1);
+
     changedPersonType("pf");
 
     return {
@@ -154,6 +157,7 @@ export default {
       signup_cnaes,
       partner_types,
       categories,
+      returnStep,
       onStepChange,
       getComponentName,
       changedPersonType,

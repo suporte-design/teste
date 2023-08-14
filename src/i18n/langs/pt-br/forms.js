@@ -26,6 +26,7 @@ export default {
     invalid: "O campo {label} é requerido",
     oneOf: "O campo {path} precisa ser igual a {ref}",
     is_not_link: "Não é um link válido",
+    is_not_instagram: "Não é um instagram válido",
     only_5: "Selecione entre 1 e 5 categorias",
   },
   labels: {

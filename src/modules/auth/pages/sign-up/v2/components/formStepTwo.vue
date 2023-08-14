@@ -68,16 +68,29 @@
         </Field>
         <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
-
-      <q-btn
-        outline
-        color="white"
-        type="submit"
-        :loading="in_request"
-        :disable="in_request"
-        :label="$t('login.signUp.next')"
-        class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
-      />
+      <div class="q-mt-lg row">
+        <div class="col-12 col-md-6">
+          <q-btn
+            outline
+            color="white"
+            type="submit"
+            :loading="in_request"
+            :disable="in_request"
+            class="width-100 bg-grey-10"
+            :label="$t('login.signUp.next')"
+          />
+        </div>
+        <!--
+        <div class="col-12 col-md-6">
+          <q-btn
+            flat
+            outline
+            class="width-100"
+            @click="returnForm"
+            :label="$t('login.signUp.return')"
+          />
+        </div>
+      --></div>
     </Form>
 
     <q-dialog v-model="alert">
@@ -108,7 +121,7 @@ import { ref, reactive } from "vue";
 export default {
   name: "formStepTwo",
 
-  emits: ["finished"],
+  emits: ["finished", "return"],
 
   components: {
     Field,
@@ -152,6 +165,8 @@ export default {
       root.emit("finished", { data, goTo: 3 });
     };
 
+    const returnForm = () => root.emit("return");
+
     return {
       opt_in,
       schema,
@@ -160,6 +175,7 @@ export default {
       structureForm,
       alert: ref(false),
       onSubmit,
+      returnForm,
       passwordIconClick: function() {
         if (structureForm.password.type === "text")
           structureForm.password.type = "password";

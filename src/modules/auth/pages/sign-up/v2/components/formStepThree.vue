@@ -46,7 +46,7 @@ import { ref } from "vue";
 export default {
   name: "formStepThree",
 
-  emits: ["finished"],
+  emits: ["finished", "return"],
 
   props: {
     partnerTypes: {
@@ -72,9 +72,12 @@ export default {
       });
     };
 
+    const returnForm = () => root.emit("return");
+
     return {
       partner_type,
       onSubmit,
+      returnForm,
     };
   },
 };
