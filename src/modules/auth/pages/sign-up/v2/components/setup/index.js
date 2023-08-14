@@ -1,4 +1,7 @@
 import { removeCharsCpf } from "@/shared/helpers/stringManipulations";
+import i18n from "@/i18n/wrappers/i18n";
+
+const t = i18n.global.t;
 
 /**
  * get component name by stepper value
@@ -45,16 +48,20 @@ export const signUpStepOneConfig = (type /*isSNRequired*/) => {
  * initial values to use on sign up step one by company type
  * @param {*} route
  */
-export const getInitialValues = (route) => ({
-  celular: "",
-  instagram: "",
-  document_pj: "",
-  fantasy_name: "",
-  document_cpf: "",
-  document_cpf_contact: "",
-  complete_name: route || "",
-  name_default_contact: route || "",
-});
+export const getInitialValues = (route, oldData = null) => {
+  if (oldData) return oldData;
+
+  return {
+    celular: "",
+    instagram: "",
+    document_pj: "",
+    fantasy_name: "",
+    document_cpf: "",
+    document_cpf_contact: "",
+    complete_name: route || "",
+    name_default_contact: route || "",
+  };
+};
 
 export const getCelularField = (formData) => {
   const celularField =
@@ -63,11 +70,26 @@ export const getCelularField = (formData) => {
   return celularField.length ? celularField : null;
 };
 
-export const verifyIfIsLink = (value) =>
-  /^(https?:\/\/)?[\w-]+(\.[\w-]+)+[/#?]?.*$/.test(value);
+export const verifyIfIsLink = (value) => {
+  const regex = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+[/#?]?.*$/;
+  return regex.test(value);
+};
 
-export const getNetworksMask = (network) => {
-  const masks = {
+export const verifyIfIsInstagram = (value) => {
+  const regex = /^[a-zA-Z0-9_.]*$/;
+  return regex.test(value);
+};
+
+export const validateMainNetwork = (value, type) => {
+  if (!value) return !!value || t("forms.validation.required");
+  if (type.value === "instagram")
+    return verifyIfIsInstagram(value) || t("forms.validation.is_not_instagram");
+  if (type.value === "site")
+    return verifyIfIsLink(value) || t("forms.validation.is_not_link");
+};
+
+export const getNetworksConfig = (network, type) => {
+  const prefix = {
     facebook: "facebook.com/",
     instagram: "@",
     linkedin: "linkedin.com/in/",
@@ -77,7 +99,20 @@ export const getNetworksMask = (network) => {
     tiktok: "tiktok.com/@",
   };
 
-  return network ? masks[network.value] : undefined;
+  const masks = {
+    whatsapp: "(##) #####-####",
+  };
+
+  const typeField = {
+    whatsapp: "text",
+    site: "url",
+  };
+
+  if (type == "mask") return network ? masks[network.value] : undefined;
+
+  if (type == "type") return network ? typeField[network.value] : undefined;
+
+  return network ? prefix[network.value] : undefined;
 };
 
 /**

@@ -62,7 +62,7 @@
             Marque abaixo os CNAES de sua empresa
           </div>
           <div
-            class="text-grey text-italic"
+            class="text-red text-italic"
             v-html="$t('forms.tips.cnaes_tip')"
           />
           <div>
@@ -162,10 +162,17 @@ export default {
       cnae_mei = ref([]),
       cnae_me = ref([]);
 
+    // const localInitialValues = localStorage.getItem("signUpStepOne");
+
     const structureForm = ref(null),
       isSocialNetworkRequired = ref("0"),
       personType = ref(props.typePerson[0].toLowerCase()),
-      initialValues = ref(getInitialValues(route.query.name));
+      initialValues = ref(
+        getInitialValues(
+          route.query.name
+          //  localInitialValues ? JSON.parse(localInitialValues) : null
+        )
+      );
 
     const buildFormSetup = (type) => {
       const fieldsDefinitions = signUpStepOneConfig(
@@ -192,6 +199,7 @@ export default {
 
     const keepValue = (name, event) => {
       const newInitialValues = Object.assign({}, initialValues.value);
+
       newInitialValues[name] = event.target.value;
       initialValues.value = newInitialValues;
     };
@@ -232,10 +240,15 @@ export default {
         facebook_id: route.query.id || null,
       };
 
+      localStorage.setItem("signUpStepOne", JSON.stringify(data));
+
       emit("finished", { data, goTo: 2 });
     };
 
-    onMounted(() => verifySocialLogin());
+    onMounted(() => {
+      verifySocialLogin();
+      console.log("mounted");
+    });
 
     return {
       cnae_mei,

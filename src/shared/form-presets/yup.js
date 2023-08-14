@@ -133,6 +133,9 @@ yup.addMethod(yup.string, "celular", function(errorMessage) {
 
   return this.test(`test-celular-check`, errorMessage, function(value) {
     if (!value) return true;
+
+    if (value.length < 15) return true;
+
     const { path, createError } = this;
     // let result = useValidationsBR("phone", value);
     // if (result) {

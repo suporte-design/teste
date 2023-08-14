@@ -52,5 +52,6 @@ export default {
     create_with_facebook: "Cadastre-se com o facebook",
     create_with_google: "Cadastre-se com o google",
     next: "Proximo",
+    return: "Voltar",
   },
 };
