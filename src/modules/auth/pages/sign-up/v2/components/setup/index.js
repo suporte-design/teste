@@ -63,6 +63,13 @@ export const getInitialValues = (route, oldData = null) => {
   };
 };
 
+export const removeAllOldData = () => {
+  localStorage.removeItem("signUpStepOne");
+  localStorage.removeItem("signUpStepTwo");
+  localStorage.removeItem("signUpStepThree");
+  localStorage.removeItem("signUpStepFour");
+};
+
 export const getCelularField = (formData) => {
   const celularField =
     formData.type_person === "pf" ? formData.celular : formData.celular_pj;
