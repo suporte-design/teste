@@ -69,7 +69,16 @@
         <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
       <div class="q-mt-lg row">
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-sm-6">
+          <q-btn
+            flat
+            outline
+            class="width-100"
+            @click="returnForm"
+            :label="$t('login.signUp.return')"
+          />
+        </div>
+        <div class="col-12 col-sm-6">
           <q-btn
             outline
             color="white"
@@ -80,17 +89,7 @@
             :label="$t('login.signUp.next')"
           />
         </div>
-        <!--
-        <div class="col-12 col-md-6">
-          <q-btn
-            flat
-            outline
-            class="width-100"
-            @click="returnForm"
-            :label="$t('login.signUp.return')"
-          />
-        </div>
-      --></div>
+      </div>
     </Form>
 
     <q-dialog v-model="alert">
@@ -156,12 +155,17 @@ export default {
 
     const schema = build(getMappedFields(fieldsDefinitions));
 
-    let initialValues = {};
+    const localInitialValues = localStorage.getItem("signUpStepTwo");
+
+    let initialValues = localInitialValues
+      ? JSON.parse(localInitialValues)
+      : {};
 
     const onSubmit = (data) => {
       in_request.value = true;
-
       data.opt_in = opt_in.value == true ? 1 : 0;
+      localStorage.setItem("signUpStepTwo", JSON.stringify(data));
+
       root.emit("finished", { data, goTo: 3 });
     };
 

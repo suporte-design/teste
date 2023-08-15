@@ -60,22 +60,30 @@
           :mask="getNetworksConfig(socialNetwork, 'mask')"
           :type="getNetworksConfig(socialNetwork, 'type')"
           :prefix="getNetworksConfig(socialNetwork, 'prefix')"
-          :rules="[
-            (val) =>
-              /*!!val || $t('forms.validation.required')*/ validateMainNetwork(
-                val,
-                socialNetwork
-              ),
-          ]"
+          :rules="[(val) => validateMainNetwork(val, socialNetwork)]"
           lazy-rules="ondemand"
         />
-        <q-btn
-          outline
-          type="submit"
-          color="white"
-          :label="$t('global.register')"
-          class="width-100 bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
-        />
+
+        <div class="q-mt-lg row">
+          <div class="col-12 col-sm-6">
+            <q-btn
+              flat
+              outline
+              class="width-100"
+              @click="returnForm"
+              :label="$t('login.signUp.return')"
+            />
+          </div>
+          <div class="col-12 col-sm-6">
+            <q-btn
+              outline
+              type="submit"
+              color="white"
+              :label="$t('global.register')"
+              class="width-100 bg-grey-10"
+            />
+          </div>
+        </div>
       </q-card-section>
     </q-form>
   </q-intersection>
@@ -92,7 +100,7 @@ import { ref, watch } from "vue";
 export default {
   name: "formStepFour",
 
-  emits: ["finished"],
+  emits: ["finished", "return"],
 
   props: {
     categories: {
@@ -141,29 +149,53 @@ export default {
     };
 
     const onSubmit = () => {
+      const data = getData("submit");
+
       root.emit("finished", {
-        data: {
-          main_network: {
-            network: socialNetwork.value.value,
-            content: socialNetworkLink.value,
-          },
-          categories: getIdsByCategoriesDesc(modelAddUnique.value),
-        },
+        data,
         goTo: 5,
       });
     };
 
-    watch(socialNetwork, () => {
-      socialNetworkLink.value = "";
+    const returnForm = () => {
+      const data = getData("return");
+      localStorage.setItem("signUpStepFour", JSON.stringify(data));
+
+      root.emit("return");
+    };
+
+    const getData = (type) => ({
+      main_network: {
+        network: socialNetwork.value ? socialNetwork.value.value : "",
+        content: socialNetworkLink.value,
+      },
+      categories:
+        type == "submit"
+          ? getIdsByCategoriesDesc(modelAddUnique.value)
+          : modelAddUnique.value,
     });
+
+    const data = localStorage.getItem("signUpStepFour");
+
+    if (data) {
+      const { main_network, categories } = JSON.parse(data);
+      modelAddUnique.value = categories;
+      socialNetwork.value = props.networks.find(
+        (item) => item.value === main_network.network
+      );
+      socialNetworkLink.value = main_network.content;
+    }
+
+    watch(socialNetwork, () => (socialNetworkLink.value = ""));
 
     return {
       socialNetwork,
-      socialNetworkLink,
       modelAddUnique,
+      socialNetworkLink,
       partnerCategories,
       onSubmit,
       filterFn,
+      returnForm,
       verifyIfIsLink,
       getNetworksConfig,
       validateMainNetwork,

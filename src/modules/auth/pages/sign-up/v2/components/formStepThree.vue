@@ -29,13 +29,25 @@
         </q-item>
       </q-list>
     </div>
-    <q-btn
-      outline
-      color="white"
-      @click="onSubmit"
-      :label="$t('login.signUp.next')"
-      class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
-    />
+    <div class="q-mt-lg row">
+      <div class="col-12 col-sm-6">
+        <q-btn
+          flat
+          outline
+          class="width-100"
+          @click="returnForm"
+          :label="$t('login.signUp.return')"
+        />
+      </div>
+      <div class="col-12 col-sm-6">
+        <q-btn
+          color="white"
+          @click="onSubmit"
+          class="width-100 bg-grey-10"
+          :label="$t('login.signUp.next')"
+        />
+      </div>
+    </div>
   </q-intersection>
 </template>
 
@@ -64,15 +76,23 @@ export default {
         return;
       }
 
+      const data = {
+        partner_type_id: partner_type.value,
+      };
+
+      localStorage.setItem("signUpStepThree", JSON.stringify(data));
+
       root.emit("finished", {
-        data: {
-          partner_type_id: partner_type.value,
-        },
+        data,
         goTo: 4,
       });
     };
 
     const returnForm = () => root.emit("return");
+
+    const data = localStorage.getItem("signUpStepThree");
+
+    if (data) partner_type.value = JSON.parse(data).partner_type_id;
 
     return {
       partner_type,

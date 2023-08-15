@@ -162,15 +162,15 @@ export default {
       cnae_mei = ref([]),
       cnae_me = ref([]);
 
-    // const localInitialValues = localStorage.getItem("signUpStepOne");
+    const localInitialValues = localStorage.getItem("signUpStepOne");
 
     const structureForm = ref(null),
       isSocialNetworkRequired = ref("0"),
       personType = ref(props.typePerson[0].toLowerCase()),
       initialValues = ref(
         getInitialValues(
-          route.query.name
-          //  localInitialValues ? JSON.parse(localInitialValues) : null
+          route.query.name,
+          localInitialValues ? JSON.parse(localInitialValues) : null
         )
       );
 
@@ -193,6 +193,13 @@ export default {
 
     const onChangedTypePerson = (newValue) => {
       formInReset.value = true;
+
+      localStorage.removeItem("signUpStepOne");
+
+      formInReset.value = false;
+
+      console.log("changedPersonType", newValue);
+
       emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
     };
@@ -247,7 +254,21 @@ export default {
 
     onMounted(() => {
       verifySocialLogin();
-      console.log("mounted");
+      const stepOne = localStorage.getItem("signUpStepOne");
+      if (stepOne) {
+        const { type_person, pj_cnaes } = JSON.parse(stepOne);
+        personType.value = type_person;
+
+        props.signupCnaes.mei.forEach((cnae) => {
+          if (pj_cnaes.includes(cnae.external_id))
+            cnae_mei.value.push(cnae.external_id);
+        });
+
+        props.signupCnaes.me.forEach((cnae) => {
+          if (pj_cnaes.includes(cnae.external_id))
+            cnae_me.value.push(cnae.external_id);
+        });
+      }
     });
 
     return {
