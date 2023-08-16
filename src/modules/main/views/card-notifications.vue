@@ -6,6 +6,7 @@
     <q-menu class="q-mt-lg" :offset="[10, 10]">
       <q-list class="card-max-width">
         <messages
+          :isMenu="true"
           :show-skeleton="inRequest"
           :show-icon="false"
           item-class="q-pa-md"

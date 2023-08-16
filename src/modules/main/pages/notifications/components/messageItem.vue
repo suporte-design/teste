@@ -62,6 +62,10 @@ export default {
       type: Boolean,
       required: true,
     },
+    isMenu: {
+      type: Boolean,
+      default: false,
+    },
   },
 
   setup(props) {
@@ -70,15 +74,12 @@ export default {
     ]);
 
     const setItemAsReady = (action = null) => {
+      if (props.isMenu) return;
       if (props.message.read_at) return action ? action() : null;
 
       putNotificationAsReadAction(props.message)
-        .then(() => {
-          notifyInfo("notifications.readySuccess");
-        })
-        .catch(() => {
-          notifyError("notifications.readyError");
-        })
+        .then(() => notifyInfo("notifications.readySuccess"))
+        .catch(() => notifyError("notifications.readyError"))
         .finally(() => {
           if (action) action();
         });
@@ -97,23 +98,10 @@ export default {
           ) {
             return props.message.content.body;
           } else return null;
-        } else {
-          return props.message.content;
-        }
+        } else return props.message.content;
       },
       routeName = () => {
-        if (typeof props.message.content === "object") {
-          if (
-            props.message.content &&
-            Object.prototype.hasOwnProperty.call(
-              props.message.content,
-              "route_name"
-            )
-          ) {
-            return { name: props.message.content.route_name };
-          }
-        }
-        return null;
+        return { name: "notifications" };
       };
 
     return {
@@ -135,6 +123,6 @@ export default {
   max-width: 900px;
 }
 .notify-ready {
-  opacity: 0.5;
+  opacity: 0.8;
 }
 </style>
