@@ -13,6 +13,7 @@
     :item-class="itemClass"
     :show-icon="showIcon"
     :message="msg"
+    :isMenu="isMenu"
     :expand-message="msg.id === labelExpanded"
     @click="itemClicked(msg.id)"
   />
@@ -45,12 +46,17 @@ export default {
       type: Array,
       required: true,
     },
+    isMenu: {
+      type: Boolean,
+      default: false,
+    },
   },
 
-  setup() {
+  setup(props) {
     const labelExpanded = ref(null);
 
     const itemClicked = (keyId) => {
+      if (props.isMenu) return;
       if (labelExpanded.value === keyId) {
         labelExpanded.value = null;
       } else {
