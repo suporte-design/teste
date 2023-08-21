@@ -257,19 +257,21 @@ export default {
     onMounted(() => {
       verifySocialLogin();
       const stepOne = localStorage.getItem("signUpStepOne");
-      if (stepOne && personType.value == "pj") {
+      if (stepOne) {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);
         personType.value = type_person;
 
-        props.signupCnaes.mei.forEach((cnae) => {
-          if (pj_cnaes.includes(cnae.external_id))
-            cnae_mei.value.push(cnae.external_id);
-        });
+        if (type_person === "pj") {
+          props.signupCnaes.mei.forEach((cnae) => {
+            if (pj_cnaes.includes(cnae.external_id))
+              cnae_mei.value.push(cnae.external_id);
+          });
 
-        props.signupCnaes.me.forEach((cnae) => {
-          if (pj_cnaes.includes(cnae.external_id))
-            cnae_me.value.push(cnae.external_id);
-        });
+          props.signupCnaes.me.forEach((cnae) => {
+            if (pj_cnaes.includes(cnae.external_id))
+              cnae_me.value.push(cnae.external_id);
+          });
+        }
       }
     });
 
