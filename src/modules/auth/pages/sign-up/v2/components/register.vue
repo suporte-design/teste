@@ -1,6 +1,9 @@
 <template>
   <q-intersection transition="slide-left">
-    <confirm-dialog :content="layout.warning_message" />
+    <confirm-dialog
+      :content="layout.warning_message"
+      v-if="layout.warning_message"
+    />
     <div class="text-center" v-if="stepper < 3">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
       <q-item-label class="q-mb-md subtitle text-grey-9">{{

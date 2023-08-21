@@ -8,7 +8,11 @@
       @submit="onSubmit"
     >
       <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div class="row justify-around" v-show="typePerson.length === 2">
+        <div
+          class="q-mb-md"
+          style="margin-left: -5px;"
+          v-show="typePerson.length === 2"
+        >
           <q-radio
             :key="key"
             color="dark"
@@ -198,8 +202,6 @@ export default {
 
       formInReset.value = false;
 
-      console.log("changedPersonType", newValue);
-
       emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
     };
@@ -255,7 +257,7 @@ export default {
     onMounted(() => {
       verifySocialLogin();
       const stepOne = localStorage.getItem("signUpStepOne");
-      if (stepOne) {
+      if (stepOne && personType.value == "pj") {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);
         personType.value = type_person;
 
