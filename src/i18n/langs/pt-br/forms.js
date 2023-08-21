@@ -98,7 +98,7 @@ export default {
   tips: {
     store_name:
       "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />Essa palavra irá compor o link que você vai divulgar. Exemplo: www.lojaparceira.com.br/<b>anamaria</b>",
-    how_do_you_identify: "Como você se identifica?",
+    how_do_you_identify: "Qual opção você mais se identifica?",
     cnaes_tip:
       "Você deve ter um dos CNAES a seguir para conseguir atuar como PJ",
     we_want_to_know_more_about_you: "Queremos saber mais sobre você!",

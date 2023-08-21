@@ -53,5 +53,6 @@ export default {
     create_with_google: "Cadastre-se com o google",
     next: "Proximo",
     return: "Voltar",
+    whats_unique_identify: "O que é um identificador único?",
   },
 };
