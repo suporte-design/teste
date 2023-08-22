@@ -56,6 +56,11 @@
                 "
                 class="cursor-pointer"
                 @click="passwordIconClick"
+              /><q-icon
+                v-if="structure.name === 'store_name'"
+                name="help"
+                class="cursor-pointer"
+                @click="alert = true"
               />
             </template>
           </q-input>
@@ -63,16 +68,50 @@
         <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
 
-      <q-btn
-        color="white"
-        outline
-        class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
-        type="submit"
-        :label="$t('global.register')"
-        :loading="in_request"
-        :disable="in_request"
-      />
+      <div class="q-mt-lg row">
+        <div class="col-12 col-sm-6">
+          <q-btn
+            flat
+            outline
+            class="width-100"
+            @click="returnForm"
+            :label="$t('login.signUp.return')"
+          />
+        </div>
+        <div class="col-12 col-sm-6">
+          <q-btn
+            outline
+            color="white"
+            type="submit"
+            :loading="in_request"
+            :disable="in_request"
+            class="width-100 bg-grey-10"
+            :label="$t('global.register')"
+          />
+        </div>
+      </div>
     </Form>
+
+    <q-dialog v-model="alert">
+      <q-card>
+        <q-bar class="bg-dark text-white">
+          <div v-html="$t('login.signUp.whats_unique_identify')" />
+        </q-bar>
+        <q-card-section
+          class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
+        >
+          <span v-html="$t('forms.tips.store_name')" />
+        </q-card-section>
+        <q-card-actions align="right" class="q-pt-none">
+          <q-btn
+            flat
+            :label="$t('global.close')"
+            color="primary"
+            v-close-popup
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
   </q-intersection>
 </template>
 <script>
@@ -81,7 +120,8 @@ import { Field, Form } from "vee-validate";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
 
 export default {
-  emits: ["finished"],
+  emits: ["finished", "return"],
+
   props: {
     typePerson: {
       require: true,
@@ -92,17 +132,18 @@ export default {
       type: Boolean,
     },
   },
+
   components: {
     Field,
     Form,
   },
+
   setup(props, root) {
     const in_request = ref(false),
       opt_in = ref(true);
 
     const fieldsDefinitions = [
-      
-      ...(props.typePerson.length > 0 ? ["type_as"] : []),
+      // ...(props.typePerson.length > 0 ? ["type_as"] : []),
       ...(props.slugReadyOnly ? [] : ["store_name"]),
       "email",
       "password",
@@ -115,27 +156,37 @@ export default {
 
     const schema = build(getMappedFields(fieldsDefinitions));
 
-    let initialValues = {       };
+    const localInitialValues = localStorage.getItem("signUpStepTwo");
 
-    const onSubmit = (values) => {
+    let initialValues = localInitialValues
+      ? JSON.parse(localInitialValues)
+      : {};
+
+    const onSubmit = (data) => {
       in_request.value = true;
-      values.opt_in = opt_in.value == true ? 1 : 0;
-      root.emit("finished", values);
+      data.opt_in = opt_in.value == true ? 1 : 0;
+      localStorage.setItem("signUpStepTwo", JSON.stringify(data));
+
+      root.emit("finished", { data, goTo: 3 });
+    };
+
+    const returnForm = () => {
+      root.emit("return");
     };
 
     return {
       opt_in,
-      in_request,
       schema,
+      in_request,
       initialValues,
       structureForm,
       onSubmit,
+      returnForm,
+      alert: ref(false),
       passwordIconClick: function() {
-        if (structureForm.password.type === "text") {
+        if (structureForm.password.type === "text")
           structureForm.password.type = "password";
-        } else {
-          structureForm.password.type = "text";
-        }
+        else structureForm.password.type = "text";
       },
     };
   },
