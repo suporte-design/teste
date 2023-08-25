@@ -22,18 +22,3 @@ export const signUpStepOneConfig = (type, isSNRequired) => {
 
   return conf;
 };
-
-/**
- * initial values to use on sign up step one by company type
- * @param {*} route
- */
-export const getInitialValues = (route) => ({
-  celular: "",
-  instagram: "",
-  document_pj: "",
-  fantasy_name: "",
-  document_cpf: "",
-  document_cpf_contact: "",
-  complete_name: route || "",
-  name_default_contact: route || "",
-});

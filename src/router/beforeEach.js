@@ -3,6 +3,7 @@ import { deleteSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import checkPartnerSlug from "./middleware/checkPartnerSlug";
 import { getLocalSlug } from "@/modules/partner/storage";
 import { setLocalToken } from "@/modules/auth/storage";
+import { removeAllOldData } from "../modules/auth/pages/sign-up/v2/components/setup";
 
 const LOGIN_ROUTE_NAME = "login";
 const NOT_FOUND_ROUTE_NAME = "404";
@@ -24,6 +25,8 @@ export default async (to, from, next) => {
     await checkPartnerSlug(to.params.slug);
     return next();
   }
+
+  if (routeData.includes("sign-up")) removeAllOldData();
 
   if (to.name === SET_TOKEN_ROUTE_NAME) {
     setLocalToken(to.params.token);

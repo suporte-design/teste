@@ -28,7 +28,7 @@
         v-else
         @submitted="createPartner"
         :layout="sign_up_skeleton.messages.step1"
-        :type-person="sign_up_skeleton.partnerTypes"
+        :type-person="sign_up_skeleton.partner_types"
       />
     </q-card-section>
   </q-intersection>
@@ -105,7 +105,10 @@ export default {
           bar.value.start();
           storeSignUp(values)
             .then(() => {
-              if (approved_status.value === 0) {
+              if (
+                approved_status.value == 0 ||
+                approved_status.value == "null"
+              ) {
                 inRequest.value = false;
                 show_completed_register.value = true;
               } else {

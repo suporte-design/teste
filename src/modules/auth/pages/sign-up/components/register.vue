@@ -1,24 +1,29 @@
 <template>
   <q-intersection transition="slide-left">
-    <confirm-dialog :content="layout.warning_message" />
+    <confirm-dialog
+      :content="layout.warning_message"
+      v-if="layout.warning_message"
+    />
     <div class="text-center">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
       <q-item-label class="q-mb-md subtitle text-grey-9">{{
         layout.subtitle
       }}</q-item-label>
     </div>
+    <!--
     <social-sign-up />
-    <form-step-one
-      v-if="stepper === 1"
+    -->
+
+    <component
+      :is="getComponentName(stepper)"
+      :networks="networks"
+      :categories="categories"
       :type-person="person_types"
+      :signup-cnaes="signup_cnaes"
+      :partner-types="partner_types"
       @changedPersonType="changedPersonType"
-      @finished="onStepOneFinished"
-    />
-    <form-step-two
-      v-if="stepper === 2"
-      :type-person="typePerson"
-      :slug-ready-only="slug_readonly"
-      @finished="onStepTwoFinished"
+      @finished="onStepChange"
+      @return="returnStep"
     />
     <footer-content v-if="docContent" :doc-content="docContent" />
   </q-intersection>
@@ -31,6 +36,7 @@ import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { getComponentName } from "../v2/components/setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { useRoute } from "vue-router";
 import { ref, nextTick } from "vue";
@@ -142,28 +148,38 @@ export default {
       onStepTwoFinished = (values) => {
         formData = Object.assign(formData, values);
         submit();
-      },
-      changedPersonType = (type) => {
-        docContent.value = null;
-        nextTick(() => {
-          fetchTerms({ type }).then(({ data }) => {
-            let mergedDocs = { ops: [] };
-
-            mergedDocs.ops = data.reduce((acc, e) => {
-              return acc.concat(e.doc.ops);
-            }, []);
-
-            docContent.value = {
-              content: data.length ? mergedDocs : [],
-              type: type,
-            };
-          });
-        });
       };
+
+    const onStepChange = (values) => {
+      formData = Object.assign(formData, values.data);
+
+      if (values.goTo == 3) submit();
+      else stepper.value = values.goTo;
+    };
+
+    const changedPersonType = (type) => {
+      docContent.value = null;
+      nextTick(() => {
+        fetchTerms({ type }).then(({ data }) => {
+          let mergedDocs = { ops: [] };
+
+          mergedDocs.ops = data.reduce((acc, e) => {
+            return acc.concat(e.doc.ops);
+          }, []);
+
+          docContent.value = {
+            content: data.length ? mergedDocs : [],
+            type: type,
+          };
+        });
+      });
+    };
 
     function removeCharsCpf(cpf) {
       return cpf.replace(/[^\d]/g, "");
     }
+
+    const returnStep = () => (stepper.value = stepper.value - 1);
 
     changedPersonType("pf");
 
@@ -172,6 +188,9 @@ export default {
       docContent,
       person_types,
       slug_readonly,
+      onStepChange,
+      returnStep,
+      getComponentName,
       changedPersonType,
       onStepOneFinished,
       onStepTwoFinished,

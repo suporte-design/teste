@@ -35,3 +35,7 @@ export function isJson(item) {
 
   return false;
 }
+
+export function removeCharsCpf(cpf) {
+  return cpf.replace(/[^\d]/g, "");
+}
