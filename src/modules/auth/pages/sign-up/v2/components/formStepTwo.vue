@@ -94,6 +94,9 @@
 
     <q-dialog v-model="alert">
       <q-card>
+        <q-bar class="bg-dark text-white">
+          <div v-html="$t('login.signUp.whats_unique_identify')" />
+        </q-bar>
         <q-card-section
           class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
         >

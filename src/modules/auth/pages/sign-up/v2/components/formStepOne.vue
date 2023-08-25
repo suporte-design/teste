@@ -8,7 +8,11 @@
       @submit="onSubmit"
     >
       <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div class="row justify-around" v-show="typePerson.length === 2">
+        <div
+          class="q-mb-md"
+          style="margin-left: -5px;"
+          v-show="typePerson.length === 2"
+        >
           <q-radio
             :key="key"
             color="dark"
@@ -198,8 +202,6 @@ export default {
 
       formInReset.value = false;
 
-      console.log("changedPersonType", newValue);
-
       emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
     };
@@ -259,15 +261,17 @@ export default {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);
         personType.value = type_person;
 
-        props.signupCnaes.mei.forEach((cnae) => {
-          if (pj_cnaes.includes(cnae.external_id))
-            cnae_mei.value.push(cnae.external_id);
-        });
+        if (type_person === "pj") {
+          props.signupCnaes.mei.forEach((cnae) => {
+            if (pj_cnaes.includes(cnae.external_id))
+              cnae_mei.value.push(cnae.external_id);
+          });
 
-        props.signupCnaes.me.forEach((cnae) => {
-          if (pj_cnaes.includes(cnae.external_id))
-            cnae_me.value.push(cnae.external_id);
-        });
+          props.signupCnaes.me.forEach((cnae) => {
+            if (pj_cnaes.includes(cnae.external_id))
+              cnae_me.value.push(cnae.external_id);
+          });
+        }
       }
     });
 

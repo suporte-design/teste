@@ -8,7 +8,7 @@
       @submit="onSubmit"
     >
       <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div class="row justify-around" v-show="typePerson.length === 2">
+        <div class="row q-mb-md" v-show="typePerson.length === 2">
           <q-radio
             @update:model-value="onChangedTypePerson"
             v-model="personType"
@@ -32,20 +32,20 @@
         >
           <q-input
             dense
+            bottom-slots
             color="dark"
             class="q-mb-sm"
-            bottom-slots
             :debounce="1000"
-            :stack-label="structure['stack-label']"
             v-bind="field"
+            :model-value="value"
             :type="structure.type"
             :mask="structure.mask"
+            :label="structure.label"
+            :error="!!errorMessage"
+            :error-message="errorMessage"
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
-            :model-value="value"
-            :label="structure.label"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
+            :stack-label="structure['stack-label']"
             @keyup="keepValue(structure.name, $event)"
             :prefix="structure.name.includes('instagram') ? '@' : undefined"
           />
@@ -82,7 +82,8 @@ import {
   getStructure,
   getMappedFields,
 } from "@/shared/form-presets";
-import { signUpStepOneConfig, getInitialValues } from "./setup";
+import { getInitialValues } from "../v2/components/setup";
+import { signUpStepOneConfig } from "./setup";
 import { useRoute, useRouter } from "vue-router";
 import { ref, nextTick, onMounted } from "vue";
 import { baseURL } from "@/shared/http/api";
@@ -114,10 +115,17 @@ export default {
       router = useRouter(),
       route = useRoute();
 
+    const localInitialValues = localStorage.getItem("signUpStepOne");
+
     const structureForm = ref(null),
       isSocialNetworkRequired = ref("0"),
       personType = ref(props.typePerson[0].toLowerCase()),
-      initialValues = ref(getInitialValues(route.query.name));
+      initialValues = ref(
+        getInitialValues(
+          route.query.name,
+          localInitialValues ? JSON.parse(localInitialValues) : null
+        )
+      );
 
     const buildFormSetup = (type) => {
       const fieldsDefinitions = signUpStepOneConfig(
@@ -138,6 +146,11 @@ export default {
 
     const onChangedTypePerson = (newValue) => {
       formInReset.value = true;
+
+      localStorage.removeItem("signUpStepOne");
+
+      formInReset.value = false;
+
       emit("changedPersonType", newValue);
       nextTick(() => buildFormSetup(newValue));
     };
@@ -174,10 +187,20 @@ export default {
         facebook_id: route.query.id || null,
       };
 
-      emit("finished", data);
+      localStorage.setItem("signUpStepOne", JSON.stringify(data));
+
+      emit("finished", { data, goTo: 2 });
     };
 
-    onMounted(() => verifySocialLogin());
+    onMounted(() => {
+      verifySocialLogin();
+      const stepOne = localStorage.getItem("signUpStepOne");
+
+      if (stepOne) {
+        const { type_person } = JSON.parse(stepOne);
+        personType.value = type_person;
+      }
+    });
 
     return {
       schema,

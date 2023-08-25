@@ -102,7 +102,7 @@ export default {
       bar.value.start();
       storeSignUp(values)
         .then(() => {
-          if (approved_status.value === 0) {
+          if (approved_status.value == 0 || approved_status.value == "null") {
             inRequest.value = false;
             show_completed_register.value = true;
           } else {
@@ -138,6 +138,7 @@ export default {
 
     return {
       bar,
+      approved_status,
       inRequest,
       blacklistedData,
       sign_up_skeleton,
