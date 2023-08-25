@@ -10,12 +10,12 @@
     v-else
     v-for="msg in messages"
     :key="msg.id"
-    :item-class="itemClass"
-    :show-icon="showIcon"
     :message="msg"
     :isMenu="isMenu"
-    :expand-message="msg.id === labelExpanded"
+    :show-icon="showIcon"
+    :item-class="itemClass"
     @click="itemClicked(msg.id)"
+    :expand-message="msg.id === labelExpanded"
   />
 </template>
 
