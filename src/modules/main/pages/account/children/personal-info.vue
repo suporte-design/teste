@@ -62,7 +62,11 @@
             :stack-label="structure['stack-label']"
             v-bind="field"
             :type="structure.type"
-            :mask="structure.mask"
+            :mask="
+              structure.label == 'Telefone'
+                ? getPhoneMask(value)
+                : structure.mask
+            "
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
             :model-value="value"
@@ -123,21 +127,27 @@ export default {
 
     let physic_type = {
         complete_name: "nome",
-        document_rg: "pf_rg",
-        document_cpf_no_required: "pf_cpf",
-        pf_pis_pasep: "pf_pis_pasep",
         birthdate: "pf_nascimento",
+        document_cpf_no_required: "pf_cpf",
+        document_rg: "pf_rg",
+        pf_pis_pasep: "pf_pis_pasep",
+        phone: "fone",
+        celular: "celular",
         parent_name: "pf_nome_pai",
         mother_name: "pf_nome_mae",
         uf_birth: "pf_nasc_uf",
         city_birth: "pf_cidade_nascimento",
         education: "pf_nasc_escolaridade",
+        sex: "sexo",
       },
       juridic_type = {
         fantasy_name: "pj_fantasia",
         social_name: "pj_razaosocial",
         document_pj_no_required: "pj_cnpj",
         document_ie: "pj_ie",
+        phone: "fone",
+        celular: "celular",
+        sex: "sexo",
         nome: "pj_nome_contato",
         email_contact: "pj_email_contato",
         document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
@@ -148,9 +158,6 @@ export default {
       partner.value.pf_pj.toString().toUpperCase() === "PJ";
 
     const fieldsDefinitions = {
-      phone: "fone",
-      celular: "celular",
-      sex: "sexo",
       ...(isJuridic ? juridic_type : physic_type),
     };
 
@@ -204,6 +211,12 @@ export default {
       }
     };
 
+    const getPhoneMask = (value) => {
+      if (value) {
+        return value.length == 14 ? "(##) ####-#####" : "(##) #####-####";
+      } else return "(##) #####-####";
+    };
+
     return {
       labels,
       schema,
@@ -211,6 +224,7 @@ export default {
       initialValues,
       structureForm,
       onSubmit,
+      getPhoneMask,
     };
   },
 };
