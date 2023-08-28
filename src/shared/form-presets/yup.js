@@ -97,6 +97,7 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
+
     if (result) {
       if (Object.prototype.hasOwnProperty.call(testable, value)) {
         return testable[value];
@@ -122,6 +123,7 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
 
       return testPhoneInProgress;
     } else {
+      // alert(messages.phoneIncorrect);
       return createError({ path, message: messages.phoneIncorrect });
     }
   });
