@@ -19,7 +19,7 @@ export default {
     index: "Meus Dados",
     children: {
       address: "Endereço",
-      "bank-account": "Conta Bancaria",
+      "bank-account": "Dados Bancários",
       "change-password": "Alterar Senha",
       "change-email": "Alterar E-mail",
       "personal-info": "Meus Dados",

@@ -106,6 +106,7 @@ import {
 } from "@/shared/form-presets";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import { getPersonalInfoFields, getPhoneMask } from "./setup";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
 import { ref } from "vue";
@@ -125,33 +126,7 @@ export default {
         partner: "account/getPartnerAccount",
       });
 
-    let physic_type = {
-        complete_name: "nome",
-        birthdate: "pf_nascimento",
-        document_cpf_no_required: "pf_cpf",
-        document_rg: "pf_rg",
-        pf_pis_pasep: "pf_pis_pasep",
-        phone: "fone",
-        celular: "celular",
-        parent_name: "pf_nome_pai",
-        mother_name: "pf_nome_mae",
-        uf_birth: "pf_nasc_uf",
-        city_birth: "pf_cidade_nascimento",
-        education: "pf_nasc_escolaridade",
-        sex: "sexo",
-      },
-      juridic_type = {
-        fantasy_name: "pj_fantasia",
-        social_name: "pj_razaosocial",
-        document_pj_no_required: "pj_cnpj",
-        document_ie: "pj_ie",
-        phone: "fone",
-        celular: "celular",
-        sex: "sexo",
-        nome: "pj_nome_contato",
-        email_contact: "pj_email_contato",
-        document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
-      };
+    const { physic_type, juridic_type } = getPersonalInfoFields();
 
     let isJuridic =
       partner.value.pf_pj &&
@@ -199,7 +174,6 @@ export default {
             const notify = (error) => notifyError(error, false);
 
             if (errors) Object.values(errors).forEach(notify);
-
             if (message) notify(message);
           })
           .finally(() => {
@@ -209,12 +183,6 @@ export default {
       } else {
         notifySuccess("actions.data_changed_success");
       }
-    };
-
-    const getPhoneMask = (value) => {
-      if (value) {
-        return value.length == 14 ? "(##) ####-#####" : "(##) #####-####";
-      } else return "(##) #####-####";
     };
 
     return {
