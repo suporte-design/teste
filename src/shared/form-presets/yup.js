@@ -131,37 +131,41 @@ yup.addMethod(yup.string, "celular", function(errorMessage) {
   let testPhoneInProgress = null;
   let testable = {};
 
-  return this.test(`test-phone-check`, errorMessage, function(value) {
+  return this.test(`test-celular-check`, errorMessage, function(value) {
     if (!value) return true;
+
+    if (value.length < 15) return true;
+
     const { path, createError } = this;
-    let result = useValidationsBR("phone", value);
-    if (result) {
-      if (Object.prototype.hasOwnProperty.call(testable, value)) {
-        return testable[value];
-      }
-      if (testPhoneInProgress) {
-        return testPhoneInProgress;
-      }
-
-      testPhoneInProgress = services.validations
-        .phone(null, {
-          partnerSlug: store.getters["partner/getPartnerSlug"],
-          phone: value,
-        })
-        .then(() => true)
-        .catch(({ errors }) =>
-          createError({
-            path,
-            message: errors ? errors.phone[0] : messages.phoneIncorrect,
-          })
-        )
-        .finally(() => (testPhoneInProgress = null));
-      testable[value] = testPhoneInProgress;
-
-      return testPhoneInProgress;
-    } else {
-      return createError({ path, message: messages.phoneIncorrect });
+    // let result = useValidationsBR("phone", value);
+    // if (result) {
+    if (Object.prototype.hasOwnProperty.call(testable, value)) {
+      return testable[value];
     }
+    if (testPhoneInProgress) {
+      return testPhoneInProgress;
+    }
+
+    testPhoneInProgress = services.validations
+      .cel(null, {
+        partnerSlug: store.getters["partner/getPartnerSlug"],
+        phone: value,
+      })
+      .then(() => true)
+      .catch(() => {
+        return createError({
+          path,
+          message: "Celular não pode ser utilizado",
+        });
+      })
+      .finally(() => (testPhoneInProgress = null));
+
+    testable[value] = testPhoneInProgress;
+
+    return testPhoneInProgress;
+    /* } else {
+      return createError({ path, message: messages.phoneIncorrect });
+    }*/
   });
 });
 

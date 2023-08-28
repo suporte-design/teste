@@ -80,6 +80,51 @@ export const userId = ({ user }) => user.id || null;
 export const getSignUpSkeleton = ({ sign_up_skeleton }) =>
   sign_up_skeleton || {};
 
+export const getSignUpCnaes = ({ sign_up_skeleton }) =>
+  sign_up_skeleton.cnaes || {};
+
+export const getSignUpPartnerTypes = ({ sign_up_skeleton }) =>
+  sign_up_skeleton.partner_types || {};
+
+export const getSignUpCategories = ({ sign_up_skeleton }) =>
+  sign_up_skeleton.categories_to_publish || {};
+
+export const getSignUpSocialNetworks = () => {
+  return [
+    {
+      value: "facebook",
+      label: "Facebook",
+    },
+    {
+      value: "instagram",
+      label: "Instagram",
+    },
+    {
+      value: "twitter",
+      label: "Twitter",
+    },
+    {
+      value: "linkedin",
+      label: "Linkedin",
+    },
+    {
+      value: "youtube",
+      label: "Youtube",
+    },
+    {
+      value: "whatsapp",
+      label: "Whatsapp",
+    },
+    {
+      value: "tiktok",
+      label: "Tiktok",
+    },
+    {
+      value: "site",
+      label: "Site",
+    },
+  ];
+};
 export const getRegisterPersonType = ({ sign_up_skeleton }) => {
   let types = ["PF", "PJ"];
   if (
@@ -104,13 +149,12 @@ export const getRegisterPersonType = ({ sign_up_skeleton }) => {
  */
 export const getSignUpCreateApprovedStatus = ({ sign_up_skeleton }) => {
   let status = 0;
+
   if (sign_up_skeleton && sign_up_skeleton.params) {
-    each(sign_up_skeleton.params, (p) => {
-      if (p.var === "default_partner_status") {
-        status = parseInt(p.value);
-      }
-    });
+    const defaultStatusObj = sign_up_skeleton.params.default_partner_status;
+    status = defaultStatusObj.value;
   }
+
   return status;
 };
 
