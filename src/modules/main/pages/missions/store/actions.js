@@ -65,7 +65,7 @@ export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
   dispatch("fetchFinishedMissions", {
-    status: ["mission_finished", "mission_paid"],
+    status: ["finished", "paid", "awarded"],
   });
 };
 
@@ -298,4 +298,3 @@ export const fetchAvaibleMissions = ({ dispatch }) => {
       .catch((error) => reject(error));
   });
 };
-  
