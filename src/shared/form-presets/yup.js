@@ -227,7 +227,9 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
   return this.test(`test-cpf-check`, errorMessage, function(value) {
     if (!value) return true;
     const { path, createError } = this;
+
     let result = useValidationsBR("cpf", value);
+
     if (result) {
       if (Object.prototype.hasOwnProperty.call(testable, value)) {
         return testable[value];
@@ -242,18 +244,21 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
           cpf: value.replace(/[^0-9]/g, ""),
         })
         .then(() => true)
-        .catch(({ errors }) =>
+        .catch(() =>
           createError({
             path,
-            message: errors ? errors.cpf[0] : messages.cpfIncorrect,
+            message: messages.cpfIncorrect,
           })
         )
         .finally(() => (testCpfInProgress = null));
+
       testable[value] = testCpfInProgress;
 
       return testCpfInProgress;
     } else {
-      return createError({ path, message: messages.cpfIncorrect });
+      const errorMessage =
+        value.length == 14 ? messages.cnpjIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
@@ -291,7 +296,10 @@ yup.addMethod(yup.string, "cnpj", function(errorMessage) {
 
       return testCnpjInProgress;
     } else {
-      return createError({ path, message: messages.cnpjIncorrect });
+      console.log("cnpj", value.length);
+      const errorMessage =
+        value.length == 18 ? messages.cnpjIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
