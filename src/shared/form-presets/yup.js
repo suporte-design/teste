@@ -225,7 +225,9 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
   return this.test(`test-cpf-check`, errorMessage, function(value) {
     if (!value) return true;
     const { path, createError } = this;
+
     let result = useValidationsBR("cpf", value);
+
     if (result) {
       if (Object.prototype.hasOwnProperty.call(testable, value)) {
         return testable[value];
@@ -247,11 +249,14 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
           })
         )
         .finally(() => (testCpfInProgress = null));
+
       testable[value] = testCpfInProgress;
 
       return testCpfInProgress;
     } else {
-      return createError({ path, message: messages.cpfIncorrect });
+      const errorMessage =
+        value.length == 14 ? messages.cnpjIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
