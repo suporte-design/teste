@@ -242,10 +242,10 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
           cpf: value.replace(/[^0-9]/g, ""),
         })
         .then(() => true)
-        .catch(({ errors }) =>
+        .catch(() =>
           createError({
             path,
-            message: errors ? errors.cpf[0] : messages.cpfIncorrect,
+            message: messages.cpfIncorrect,
           })
         )
         .finally(() => (testCpfInProgress = null));
@@ -294,7 +294,10 @@ yup.addMethod(yup.string, "cnpj", function(errorMessage) {
 
       return testCnpjInProgress;
     } else {
-      return createError({ path, message: messages.cnpjIncorrect });
+      console.log("cnpj", value.length);
+      const errorMessage =
+        value.length == 18 ? messages.cnpjIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
