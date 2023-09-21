@@ -70,6 +70,7 @@ export const fetchMissionsServices = ({ dispatch }) => {
 };
 
 export const fetchMissions = ({ dispatch }, payload) => {
+
   return new Promise((resolve, reject) => {
     services.missions
       .getMissions(payload)
