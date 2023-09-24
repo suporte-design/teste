@@ -3,6 +3,7 @@
     <template v-if="hasRoutes">
       <template v-for="(route, key) in filterRoutes(routes)" :key="key">
         <menu-item
+          :itemTextColor="listColor"
           :route="route"
           :miniState="miniState"
           v-if="route.name != 'forum' || route.name != 'exit'"
@@ -10,6 +11,7 @@
       </template>
       <template v-for="(route, key) in routes" :key="key">
         <menu-item
+          :itemTextColor="listColor"
           @click="showModalFunc()"
           :route="route"
           :miniState="miniState"
@@ -18,6 +20,7 @@
       </template>
 
       <menu-item
+        :itemTextColor="listColor"
         :isLogout="true"
         @click="signOut()"
         :route="{
@@ -63,6 +66,10 @@ export default defineComponent({
   props: {
     miniState: {
       type: Boolean,
+    },
+    listColor: {
+      type: String,
+      default: "#FFFFFF",
     },
   },
 

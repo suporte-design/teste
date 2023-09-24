@@ -68,7 +68,11 @@
           style="z-index: 1;"
           :style="`background-color: ${layoutConfig.menu_top_background}`"
         />
-        <menu-list :mini-state="miniState" style="z-index: 2;" />
+        <menu-list
+          :mini-state="miniState"
+          style="z-index: 2;"
+          :listColor="layoutConfig.menu_itens_text_color"
+        />
       </q-drawer>
       <q-page-container>
         <q-page padding :style-fn="myTweak">
