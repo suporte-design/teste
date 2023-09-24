@@ -3,7 +3,8 @@
     clickable
     v-ripple
     :to="{ name: route.name }"
-    active-class="menu-item-active"
+    class="text-grey-5"
+    :active-class="isLogout ? '' : 'active-class'"
   >
     <q-tooltip
       class="desktop-only"
@@ -41,6 +42,10 @@ export default {
     route: {
       type: Object,
     },
+    isLogout: {
+      type: Boolean,
+      default: false,
+    },
   },
 };
 </script>
@@ -48,5 +53,8 @@ export default {
 <style scoped lang="scss">
 .font-size-10 {
   font-size: 11px;
+}
+.active-class {
+  border-left: 3px solid #ffffff;
 }
 </style>

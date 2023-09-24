@@ -16,11 +16,13 @@
           v-if="route.name == 'forum' && showItem"
         />
       </template>
+
       <menu-item
+        :isLogout="true"
         @click="signOut()"
         :route="{
           meta: {
-            sort: 11,
+            sort: 12,
             isRouteExit: true,
             visible: true,
             label: 'dashboard.card_user.exit',

@@ -1,7 +1,14 @@
 <template>
-  <div class="q-pa-md bg-grey-4">
+  <div
+    class="q-pa-md"
+    v-if="layoutConfig"
+    :style="`background-color: ${layoutConfig.body_background}`"
+  >
     <q-layout view="lHh Lpr lff">
-      <q-header bordered class="bg-white">
+      <q-header
+        bordered
+        :style="`background-color: ${layoutConfig.navbar_background}`"
+      >
         <q-toolbar class="q-pr-lg row text-cs-black">
           <q-btn
             flat
@@ -54,8 +61,13 @@
         v-model="drawer"
         :mini="miniState"
         :breakpoint="400"
+        :style="`background-color: ${layoutConfig.menu_itens_background}`"
       >
-        <user-info :mini-state="miniState" style="z-index: 1;" />
+        <user-info
+          :mini-state="miniState"
+          style="z-index: 1;"
+          :style="`background-color: ${layoutConfig.menu_top_background}`"
+        />
         <menu-list :mini-state="miniState" style="z-index: 2;" />
       </q-drawer>
       <q-page-container>
@@ -81,7 +93,10 @@ import UserInfo from "@/modules/main/views/user-info";
 import ListMyCompanies from "../views/list-my-companies";
 import cardUser from "../views/card-user";
 import menuList from "../views/menu-list";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import helpers from "@/shared/helpers";
+
+const { getCustomLayout } = helpers.customLayout;
 
 const partnerNamespace = createNamespacedHelpers("partner"),
   authNamespace = createNamespacedHelpers("auth");
@@ -102,10 +117,11 @@ export default {
   },
 
   setup() {
-    document.body.classList.add("theme-light-dark");
-
     const miniState = ref(true),
       drawer = ref(false);
+    const layoutConfig = ref(null);
+
+    document.body.classList.add("theme-light-dark");
 
     const { partner, logo } = partnerNamespace.useGetters({
         partner: "getPartner",
@@ -113,12 +129,17 @@ export default {
       }),
       { user } = authNamespace.useState(["user"]);
 
+    onMounted(() => {
+      layoutConfig.value = getCustomLayout();
+    });
+
     return {
       user,
       logo,
       drawer,
       partner,
       miniState,
+      layoutConfig,
       getSwitchCompanies,
       myTweak: () => ({ minHeight: "65vh" }),
     };
