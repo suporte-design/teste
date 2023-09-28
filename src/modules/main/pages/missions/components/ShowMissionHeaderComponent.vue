@@ -8,21 +8,11 @@
           class="text-weight-bold text-blue-grey-9 q-mb-md text-uppercase"
           v-html="mission.title"
         />
-        <div class="q-gutter-md">
-          <q-badge
-            rounded
-            :key="i"
-            color="info"
-            :label="hashtag"
-            class="q-pa-sm text-weight-bold"
-            v-for="(hashtag, i) in JSON.parse(mission.hashtags)"
-          />
-        </div>
         <p
-          :class="$q.platform.is.desktop ? 'q-mr-md' : 'text-justify'"
-          class="text-blue-grey-9 q-mb-md q-mt-lg"
           style="font-size: 12pt;"
+          class="text-blue-grey-9 q-mb-md "
           v-html="mission.short_description"
+          :class="$q.platform.is.desktop ? 'q-mr-md' : 'text-justify'"
         />
         <div class="q-gutter-md q-mt-md">
           <q-icon
