@@ -15,7 +15,7 @@
         <q-separator class="q-mr-md q-ml-md" />
 
         <q-card-section class="q-pt-none q-mt-md">
-          <template
+          <div
             v-if="
               finished_details.status.status == 'awarded' ||
                 finished_details.status.status == 'paid'
@@ -63,7 +63,14 @@
                 </q-item-section>
               </q-item>
             </div>
+          </div>
 
+          <div
+            v-if="
+              finished_details.status.status == 'awarded' ||
+                finished_details.status.status == 'paid'
+            "
+          >
             <div
               class="bg-grey-4 default-rounded q-mt-sm q-pb-xs"
               v-if="
@@ -85,11 +92,11 @@
                     rounded
                     class="text-uppercase q-pa-sm"
                     :color="
-                      finished_details.status_reason != null ? 'green' : 'blue'
+                      finished_details.reward_sent_at != null ? 'green' : 'blue'
                     "
                     :label="
                       $t(
-                        finished_details.status_reason
+                        finished_details.reward_sent_at
                           ? 'missions.rewards_ok'
                           : 'missions.rewards_waiting'
                       )
@@ -99,7 +106,7 @@
               </q-item>
               <div
                 class="bg-white q-mr-md q-ml-md q-mb-md default-rounded"
-                v-if="finished_details.status_reason != null"
+                v-if="finished_details.reward_sent_at != null"
               >
                 <div
                   v-html="$t('missions.shipping_details')"
@@ -111,7 +118,7 @@
                 />
               </div>
             </div>
-          </template>
+          </div>
 
           <div v-html="$t('missions.show_finished_info')" class="q-mt-lg" />
 
