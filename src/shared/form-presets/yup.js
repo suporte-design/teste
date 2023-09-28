@@ -97,6 +97,7 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
+
     if (result) {
       if (Object.prototype.hasOwnProperty.call(testable, value)) {
         return testable[value];
@@ -122,6 +123,7 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
 
       return testPhoneInProgress;
     } else {
+      // alert(messages.phoneIncorrect);
       return createError({ path, message: messages.phoneIncorrect });
     }
   });
@@ -225,7 +227,9 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
   return this.test(`test-cpf-check`, errorMessage, function(value) {
     if (!value) return true;
     const { path, createError } = this;
+
     let result = useValidationsBR("cpf", value);
+
     if (result) {
       if (Object.prototype.hasOwnProperty.call(testable, value)) {
         return testable[value];
@@ -247,11 +251,14 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
           })
         )
         .finally(() => (testCpfInProgress = null));
+
       testable[value] = testCpfInProgress;
 
       return testCpfInProgress;
     } else {
-      return createError({ path, message: messages.cpfIncorrect });
+      const errorMessage =
+        value.length == 14 ? messages.cpfIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
@@ -289,7 +296,10 @@ yup.addMethod(yup.string, "cnpj", function(errorMessage) {
 
       return testCnpjInProgress;
     } else {
-      return createError({ path, message: messages.cnpjIncorrect });
+      console.log("cnpj", value.length);
+      const errorMessage =
+        value.length == 18 ? messages.cnpjIncorrect : "Verificando...";
+      return createError({ path, message: errorMessage });
     }
   });
 });
@@ -330,11 +340,7 @@ yup.addMethod(yup.string, "testCNPJPix", function(errorMessage) {
     let result = useValidationsBR("cnpj", value);
 
     if (result) {
-      testInProgress = testInProgress = testInProgress = fetchValidationField(
-        value,
-        path,
-        createError
-      );
+      testInProgress = fetchValidationField(value, path, createError);
 
       return testInProgress;
     } else return createError({ path, message: messages.cnpjIncorrect });
@@ -350,11 +356,7 @@ yup.addMethod(yup.string, "testCPFPix", function(errorMessage) {
     let result = useValidationsBR("cpf", value);
 
     if (result) {
-      testInProgress = testInProgress = testInProgress = fetchValidationField(
-        value,
-        path,
-        createError
-      );
+      testInProgress = fetchValidationField(value, path, createError);
 
       return testInProgress;
     } else return createError({ path, message: messages.cpfIncorrect });
@@ -370,13 +372,12 @@ yup.addMethod(yup.string, "testPhonePix", function(errorMessage) {
     let result = useValidationsBR("phone", value);
 
     if (result) {
-      testInProgress = testInProgress = fetchValidationField(
+      testInProgress = fetchValidationField(
         value,
         path,
         createError,
         "testPhonePix"
       );
-
       return testInProgress;
     }
   });
@@ -391,12 +392,7 @@ yup.addMethod(yup.string, "testEmailPix", function(errorMessage) {
     let result = useValidationsBR("email", value);
 
     if (result) {
-      testInProgress = testInProgress = fetchValidationField(
-        value,
-        path,
-        createError
-      );
-
+      testInProgress = fetchValidationField(value, path, createError);
       return testInProgress;
     } else return createError({ path, message: messages.emailIncorrect });
   });
@@ -422,8 +418,8 @@ yup.addMethod(yup.string, "testRadomKey", function(errorMessage) {
  * @param type
  * @returns
  */
-export const fetchValidationField = (value, path, createError, type) =>
-  services.account
+export const fetchValidationField = (value, path, createError, type) => {
+  return services.account
     .validatePIX({
       key:
         type == "testPhonePix" ? `+55${value.replace(/[^0-9]/g, "")}` : value,
@@ -442,5 +438,6 @@ export const fetchValidationField = (value, path, createError, type) =>
     .catch(() =>
       createError({ path, message: t("validations.error_key_pix") })
     );
+};
 
 export default yup;

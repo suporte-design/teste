@@ -45,3 +45,39 @@ export const getFieldsDefinitionsPix = () => ({
   phone_pix: "phone",
   random_key: "random",
 });
+
+export const getPhoneMask = (value) => {
+  if (value) {
+    return value.length == 14 ? "(##) ####-#####" : "(##) #####-####";
+  } else return "(##) #####-####";
+};
+
+export const getPersonalInfoFields = () => ({
+  physic_type: {
+    complete_name: "nome",
+    phone: "fone",
+    celular: "celular",
+    document_cpf_no_required: "pf_cpf",
+    document_rg: "pf_rg",
+    pf_pis_pasep: "pf_pis_pasep",
+    birthdate: "pf_nascimento",
+    parent_name: "pf_nome_pai",
+    mother_name: "pf_nome_mae",
+    uf_birth: "pf_nasc_uf",
+    city_birth: "pf_cidade_nascimento",
+    education: "pf_nasc_escolaridade",
+    sex: "sexo",
+  },
+  juridic_type: {
+    fantasy_name: "pj_fantasia",
+    social_name: "pj_razaosocial",
+    document_pj_no_required: "pj_cnpj",
+    document_ie: "pj_ie",
+    phone: "fone",
+    celular: "celular",
+    sex: "sexo",
+    nome: "pj_nome_contato",
+    email_contact: "pj_email_contato",
+    document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
+  },
+});

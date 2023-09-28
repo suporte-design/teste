@@ -62,7 +62,11 @@
             :stack-label="structure['stack-label']"
             v-bind="field"
             :type="structure.type"
-            :mask="structure.mask"
+            :mask="
+              structure.label == 'Telefone'
+                ? getPhoneMask(value)
+                : structure.mask
+            "
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
             :model-value="value"
@@ -102,6 +106,7 @@ import {
 } from "@/shared/form-presets";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import { getPersonalInfoFields, getPhoneMask } from "./setup";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
 import { ref } from "vue";
@@ -121,36 +126,13 @@ export default {
         partner: "account/getPartnerAccount",
       });
 
-    let physic_type = {
-        complete_name: "nome",
-        document_rg: "pf_rg",
-        document_cpf_no_required: "pf_cpf",
-        pf_pis_pasep: "pf_pis_pasep",
-        birthdate: "pf_nascimento",
-        parent_name: "pf_nome_pai",
-        mother_name: "pf_nome_mae",
-        uf_birth: "pf_nasc_uf",
-        city_birth: "pf_cidade_nascimento",
-        education: "pf_nasc_escolaridade",
-      },
-      juridic_type = {
-        fantasy_name: "pj_fantasia",
-        social_name: "pj_razaosocial",
-        document_pj_no_required: "pj_cnpj",
-        document_ie: "pj_ie",
-        nome: "pj_nome_contato",
-        email_contact: "pj_email_contato",
-        document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
-      };
+    const { physic_type, juridic_type } = getPersonalInfoFields();
 
     let isJuridic =
       partner.value.pf_pj &&
       partner.value.pf_pj.toString().toUpperCase() === "PJ";
 
     const fieldsDefinitions = {
-      phone: "fone",
-      celular: "celular",
-      sex: "sexo",
       ...(isJuridic ? juridic_type : physic_type),
     };
 
@@ -192,7 +174,6 @@ export default {
             const notify = (error) => notifyError(error, false);
 
             if (errors) Object.values(errors).forEach(notify);
-
             if (message) notify(message);
           })
           .finally(() => {
@@ -211,6 +192,7 @@ export default {
       initialValues,
       structureForm,
       onSubmit,
+      getPhoneMask,
     };
   },
 };

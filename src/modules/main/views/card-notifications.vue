@@ -6,17 +6,19 @@
     <q-menu class="q-mt-lg" :offset="[10, 10]">
       <q-list class="card-max-width">
         <messages
+          :isMenu="true"
           :show-skeleton="inRequest"
           :show-icon="false"
           item-class="q-pa-md"
           :messages="notifications"
         />
         <q-card class="text-center no-shadow no-border">
-          <q-item clickable v-close-popup :to="{ name: 'notifications' }">
-            <q-item-section>
-              {{ $t("notifications.show_all") }}
-            </q-item-section>
-          </q-item>
+          <q-btn
+            color="black"
+            class="full-width"
+            :to="{ name: 'notifications' }"
+            :label="$t('notifications.show_all')"
+          />
         </q-card>
       </q-list>
     </q-menu>

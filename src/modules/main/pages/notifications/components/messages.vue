@@ -10,11 +10,12 @@
     v-else
     v-for="msg in messages"
     :key="msg.id"
-    :item-class="itemClass"
-    :show-icon="showIcon"
     :message="msg"
-    :expand-message="msg.id === labelExpanded"
+    :isMenu="isMenu"
+    :show-icon="showIcon"
+    :item-class="itemClass"
     @click="itemClicked(msg.id)"
+    :expand-message="msg.id === labelExpanded"
   />
 </template>
 
@@ -45,12 +46,17 @@ export default {
       type: Array,
       required: true,
     },
+    isMenu: {
+      type: Boolean,
+      default: false,
+    },
   },
 
-  setup() {
+  setup(props) {
     const labelExpanded = ref(null);
 
     const itemClicked = (keyId) => {
+      if (props.isMenu) return;
       if (labelExpanded.value === keyId) {
         labelExpanded.value = null;
       } else {

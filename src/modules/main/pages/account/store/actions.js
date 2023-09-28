@@ -287,3 +287,24 @@ export const fetchUploadDoc = ({ dispatch }, payload) => {
       });
   });
 };
+
+// eslint-disable-next-line no-empty-pattern
+export const setInvalidPix = ({}, payload) => {
+  console.log(payload);
+};
+
+export const validatePix = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .validatePix(payload)
+      .then((res) => {
+        console.log(res);
+        dispatch("setInvalidPix", res);
+        resolve();
+      })
+      .catch(({ errors }) => {
+        notifyError(errors.file[0]);
+        reject(errors);
+      });
+  });
+};

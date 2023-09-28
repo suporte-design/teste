@@ -9,8 +9,8 @@
     <q-select
       @update:model-value="buildSchema"
       color="indigo-11"
-      v-model="pix_selected"
       :options="pix_types"
+      v-model="pix_selected"
       label="Tipo de Chave"
     >
       <template v-slot:prepend>
@@ -18,51 +18,51 @@
       </template>
     </q-select>
     <q-card-section class="justify-between form-inputs-content">
-      <Field
-        v-for="(structure, key) in structureForm"
-        :key="key"
-        :name="structure.name"
-        v-slot="{ errorMessage, value, field }"
-      >
-        <q-input
-          style="min-width: 100%"
-          class="q-mb-sm"
-          filled
-          :disable="verifyPix(structure.name, structure.maxlength)"
-          :dense="$q.platform.is.mobile"
-          bottom-slots
-          clearable
-          :stack-label="structure['stack-label']"
-          v-bind="field"
-          :type="structure.type"
-          :mask="structure.mask"
-          :reverse-fill-mask="false"
-          :debounce="1000"
-          v-show="structure.name === pix_selected.name"
-          :counter="!!structure.maxlength"
-          :maxlength="structure.maxlength"
-          :model-value="
-            verifyPix(structure.name, structure.maxlength)
-              ? pix_cpf_cnpj
-              : value
-          "
-          :label="structure.label"
-          :error-message="errorMessage"
-          :error="!!errorMessage"
-        >
-          <template v-slot:before><q-icon :name="structure.icon"/></template>
-        </q-input>
-      </Field>
+      <template :key="key" v-for="(structure, key) in structureForm">
+        <template v-if="structure.name === pix_selected.name">
+          <Field :name="structure.name" v-slot="{ errorMessage, value, field }">
+            <q-input
+              filled
+              clearable
+              bottom-slots
+              v-bind="field"
+              class="q-mb-sm"
+              :debounce="1000"
+              :type="structure.type"
+              :mask="structure.mask"
+              :reverse-fill-mask="false"
+              :dense="$q.platform.is.mobile"
+              :maxlength="structure.maxlength"
+              :stack-label="structure['stack-label']"
+              :disable="verifyPix(structure.name, structure.maxlength)"
+              :model-value="
+                verifyPix(structure.name, structure.maxlength)
+                  ? pix_cpf_cnpj
+                  : value
+              "
+              :error="!!errorMessage"
+              :label="structure.label"
+              :error-message="errorMessage"
+              lazy-rules="ondemand"
+            >
+              <template v-slot:before>
+                <q-icon :name="structure.icon" />
+              </template>
+            </q-input>
+          </Field>
+        </template>
+      </template>
     </q-card-section>
+
     <q-card-section class="row q-mt-none q-pt-none">
       <q-btn
-        color="grey"
         outline
-        class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
+        color="grey"
         type="submit"
-        :label="$t('login.recover.submit')"
         :loading="in_request"
         :disable="in_request"
+        :label="$t('login.recover.submit')"
+        class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
       />
     </q-card-section>
   </Form>

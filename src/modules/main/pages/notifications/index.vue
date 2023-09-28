@@ -1,6 +1,8 @@
 <template>
   <page-title :title="$t('notifications.title')" />
-  <div class="default-card-border default-rounded bg-white overflow-hidden">
+  <div
+    class="default-card-border default-rounded bg-white overflow-hidden q-mt-xl"
+  >
     <messages
       :show-skeleton="inRequest"
       :show-icon="true"
