@@ -412,7 +412,6 @@ export const fetchRewardPointsReceived = ({ commit }) => {
     services.home
       .rewardPointsReceived()
       .then(async (resource) => {
- 
         commit(types.SET_POINTS_RECEIVED, resource);
         resolve();
       })
@@ -421,9 +420,8 @@ export const fetchRewardPointsReceived = ({ commit }) => {
 };
 export const fetchRewardPointsExpireSoon = ({ commit }) => {
   return new Promise((resolve, reject) => {
-    let binds = { inNexMonths: new Date().getMonth() };
     services.home
-      .rewardPointsExpireSoon(null, binds)
+      .rewardPointsExpireSoon(null, { inNexMonths: 3 })
       .then(async (resource) => {
         commit(types.SET_POINTS_EXPIRED, resource);
         resolve();

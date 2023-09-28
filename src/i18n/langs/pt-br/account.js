@@ -7,7 +7,7 @@ export default {
     "Para alterar seu e-mail, entre em contato com o suporte.",
   account: "Meus Dados",
   address: "Endereço",
-  bank_account: "Conta Bancaria",
+  bank_account: "Dados Bancários",
   change_store_name: "Nome do seu espaço",
   you_store: "link da sua loja atual: ",
   social_account: "Dados Sociais",
