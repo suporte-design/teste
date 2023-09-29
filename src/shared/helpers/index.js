@@ -5,6 +5,7 @@ import * as utmHelper from "./utmHelper";
 import * as validationHelper from "./validationHelper";
 import * as stringManipulations from "./stringManipulations";
 import * as numbersManipulation from "./numbersManipulation";
+import * as customLayout from "./customLayoutHelper";
 
 export default {
   urls,
@@ -14,4 +15,5 @@ export default {
   validationHelper,
   numbersManipulation,
   stringManipulations,
+  customLayout,
 };
