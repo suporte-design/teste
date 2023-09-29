@@ -6,7 +6,7 @@
       </router-link>
       <div class="description q-ml-sm">
         <div class="column text-center">
-          <span class="text-cs-featured text-weight-medium text-uppercase"
+          <span class="text-white text-weight-bold text-uppercase"
             >{{ $t("global.welcome") }},
           </span>
           <span class="text-grey-custom">{{ first_name }}</span>
@@ -18,8 +18,9 @@
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-const partnerNamespace = createNamespacedHelpers("partner");
-const authNamespace = createNamespacedHelpers("auth");
+
+const partnerNamespace = createNamespacedHelpers("partner"),
+  authNamespace = createNamespacedHelpers("auth");
 
 export default {
   name: "user-info",
@@ -58,7 +59,7 @@ export default {
   height: 100px;
   overflow: hidden;
   .text-grey-custom {
-    color: #8c8c8c;
+    color: #ffffff;
   }
   .description {
     font-size: 12px;

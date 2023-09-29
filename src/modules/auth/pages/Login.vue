@@ -93,6 +93,7 @@ import { getUtmParams, deleteUtmParams } from "@/shared/helpers/utmHelper";
 import { getLoginRoute, deleteLoginRoute } from "../../partner/storage";
 //import SocialLogin from "@/modules/auth/pages/components/social-login";
 import { useActions, useGetters } from "vuex-composition-helpers";
+import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
 import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
 import { ref, onMounted, defineComponent } from "vue";
@@ -180,13 +181,15 @@ export default defineComponent({
     const fetchParam = (param) =>
       axios.get(`${baseURL}/api/v1/parameters/p/${route.params.slug}/${param}`);
 
-    onMounted(() =>
+    onMounted(() => {
       fetchParam("refirect_signup").then(
         (res) => (hasOtherSignUp.value = res.data.value)
-      )
-    );
+      );
 
-    onMounted(() => {
+      fetchParam("custom_layout").then(({ data }) => {
+        setCustomLayout(data.value);
+      });
+
       const loginRoute = getLoginRoute();
       if (loginRoute) hasLoginRoute.value = loginRoute;
       if (!Object.keys(partner.value).length) router.push({ name: "404" });
