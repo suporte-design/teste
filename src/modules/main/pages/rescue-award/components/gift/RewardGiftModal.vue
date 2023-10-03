@@ -10,7 +10,7 @@
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">
-      <q-card>
+      <q-card :style="`background-color: ${layout.body_background};`">
         <q-bar class="bg-dark text-white padding-title">
           <q-icon name="redeem" />
           <div
@@ -27,7 +27,7 @@
             <q-tooltip>{{ $t("global.close") }}</q-tooltip>
           </q-btn>
         </q-bar>
-        <q-card-section :style="`background-color: ${layout.body_background};`">
+        <q-card-section>
           <reward-card-information
             :data="data.point.toFixed(2)"
             v-if="!disabled"
@@ -37,16 +37,18 @@
             v-if="disabled"
           >
             <ul>
-              <li v-if="data.can_rescue">
-                {{
-                  $t("my_points.award.min_rescue_internal", {
+              <li
+                v-if="data.can_rescue"
+                v-html="
+                  $t('my_points.award.min_rescue_internal', {
                     value: toMoneyLabel(data.min_value),
                   })
-                }}
-              </li>
-              <li v-if="data.doc_pend">
-                {{ $t("my_points.award.doc_pend_rescue_internal") }}
-              </li>
+                "
+              />
+              <li
+                v-if="data.doc_pend"
+                v-html="$t('my_points.award.doc_pend_rescue_internal')"
+              />
             </ul>
           </div>
 
@@ -58,7 +60,6 @@
                 bottom-slots
                 v-model="text_search"
                 label="Busca"
-                dense
                 style="width: 99%"
               >
                 <template v-slot:append>
@@ -76,69 +77,85 @@
               <q-select
                 outlined
                 clearable
-                dense
                 bg-color="white"
                 v-model="suplierFilter"
-                :options="giftCardSuppliers"
+                :options="getGiftCardSuppliers"
                 option-label="fornecedor_nome"
                 option-value="fornecedor_id"
                 label="Fornecedores"
                 class="selectFilter"
               />
             </div>
-            <div class="col-12 col-md-3 itens-center">
+            <div class="col-12 col-md-2 itens-center">
               <q-select
                 outlined
                 clearable
-                dense
                 bg-color="white"
                 v-model="categoryFilter"
-                :options="giftCardCategories"
+                :options="getGiftCardCategories"
                 option-label="categoria_nome"
                 option-value="categoria_id"
                 label="Categorias"
                 class="selectFilter"
               />
             </div>
-            <div class="col-12 col-md-3">
-              <div class="row">
-                <div class="col-2">
-                  <q-btn flat icon="remove" color="white" class="bg-black" />
-                </div>
-                <div class="col-8">
-                  <q-input
+            <div class="col-12 col-md-2">
+              <q-input
+                outlined
+                type="number"
+                :debounce="1000"
+                bg-color="white"
+                label="Valor com taxa"
+                v-model="valueWithTax"
+                class="selectFilter"
+              >
+                <template v-slot:prepend>
+                  <q-btn
+                    round
                     dense
-                    outlined
-                    type="number"
-                    :debounce="1000"
-                    bg-color="white"
-                    class="q-ml-sm q-mr-sm"
-                    v-model="valueWithTax"
-                    label="Valor com taxa"
+                    icon="remove"
+                    color="black"
+                    @click="sumOrMinus('remove')"
                   />
-                </div>
-                <div class="col-2">
-                  <q-btn flat icon="remove" color="white" class="bg-black" />
-                </div>
-              </div>
+                </template>
+                <template v-slot:append>
+                  <q-btn
+                    round
+                    dense
+                    icon="add"
+                    color="black"
+                    @click="sumOrMinus('add')"
+                  />
+                </template>
+              </q-input>
+            </div>
+            <div class="col-12 col-md-2">
+              <q-btn
+                color="dark"
+                icon="search"
+                :loading="loading"
+                :label="$t('Aplicar filtro')"
+                class="q-pa-md full-width"
+                @click="filterGifts"
+              />
             </div>
           </div>
           <hr />
           <div>
             <q-scroll-area
+              v-if="!loading"
               :thumb-style="{ width: '5px' }"
               :content-style="{ width: '5px' }"
               :content-active-style="{ color: 'black' }"
               style="height: 72vh"
             >
-              <div class="row q-pb-lg" v-if="giftCards.data.length">
+              <div class="row q-pb-lg" v-if="getGiftCards.length > 0">
                 <reward-item
                   :data="data"
                   :item="item"
                   :option="option"
-                  :disabled="disabled"
                   :key="`option-${item.id}`"
-                  v-for="item in giftCards.data"
+                  v-for="item in getGiftCards"
                 />
               </div>
               <div
@@ -147,6 +164,14 @@
                 v-html="$t('my_points.no_gift')"
               />
             </q-scroll-area>
+            <div class="text-center q-pa-xl full-height" v-else>
+              <q-spinner
+                color="grey-5"
+                class="q-mb-xl q-mt-lg"
+                size="30em"
+                :thickness="10"
+              />
+            </div>
           </div>
         </q-card-section>
       </q-card>
@@ -158,13 +183,12 @@
 import RewardCardInformation from "./reward-card-information.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { ref, onBeforeMount, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import RewardItem from "./reward-item";
 import helpers from "@/shared/helpers";
 
-const { getCustomLayout } = helpers.customLayout;
-
-const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
+const { getCustomLayout } = helpers.customLayout,
+  { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
   name: "RewardGiftModal",
@@ -192,36 +216,33 @@ export default {
 
   setup(props) {
     const bar = ref(false),
+      loading = ref(false),
       showFilters = ref(true),
       text_search = ref(""),
       suplierFilter = ref(""),
       categoryFilter = ref(""),
       valueWithTax = ref(props.data.point.toFixed(2));
 
-    let giftCards = ref(null),
-      giftCardSuppliers = ref([]),
-      giftCardCategories = ref([]),
-      giftCardDepartments = ref([]),
-      searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
-
-    const changeIcon = () =>
-      !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up";
+    const searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
 
     const filterGifts = async () => {
-        await fetchGiftCards(searchParams.value);
-        giftCards.value = getGiftCards.value;
-      },
-      {
+      loading.value = true;
+      await fetchGiftCards(searchParams.value).finally(
+        () => (loading.value = false)
+      );
+    };
+
+    const {
         fetchGiftCards,
         fetchGiftCardSuppliers,
         fetchGiftCardCategories,
         fetchGiftCardDepartments,
-      } = useActions({
-        fetchGiftCards: "fetchGiftCards",
-        fetchGiftCardSuppliers: "fetchGiftCardSuppliers",
-        fetchGiftCardCategories: "fetchGiftCardCategories",
-        fetchGiftCardDepartments: "fetchGiftCardDepartments",
-      }),
+      } = useActions([
+        "fetchGiftCards",
+        "fetchGiftCardSuppliers",
+        "fetchGiftCardCategories",
+        "fetchGiftCardDepartments",
+      ]),
       {
         getGiftCards,
         getGiftCardSuppliers,
@@ -234,57 +255,70 @@ export default {
         getGiftCardDepartments: "getGiftCardDepartments",
       });
 
-    onBeforeMount(async () => {
-      await fetchGiftCards({ preco_ate: valueWithTax.value });
-      giftCards.value = getGiftCards.value;
-      await fetchGiftCardSuppliers();
-      giftCardSuppliers.value = getGiftCardSuppliers.value;
-      await fetchGiftCardCategories();
-      giftCardCategories.value = getGiftCardCategories.value;
-      await fetchGiftCardDepartments();
-      giftCardDepartments.value = getGiftCardDepartments.value;
-    });
-
-    watch(valueWithTax, (currentValue) => {
-      let value = currentValue != "" ? currentValue : props.data.amount;
-      searchParams.value["preco_ate"] = value;
-      filterGifts();
-    });
-    watch(text_search, (currentValue) => {
-      if (currentValue != "") searchParams.value["q"] = currentValue;
-      else delete searchParams.value.q;
-      filterGifts();
-    });
-    watch(suplierFilter, (currentValue) => {
-      if (currentValue != null)
-        searchParams.value["fornecedor_id"] = currentValue.fornecedor_id;
-      else delete searchParams.value.fornecedor_id;
-      filterGifts();
-    });
-    watch(categoryFilter, (currentValue) => {
-      if (currentValue != null)
-        searchParams.value["categoria_id"] = currentValue.categoria_id;
-      else delete searchParams.value.categoria_id;
-      filterGifts();
-    });
-
     const layout = getCustomLayout();
+
+    // Função para definir os parâmetros de pesquisa
+    const setSearchParams = () => {
+      if (valueWithTax.value !== "") {
+        searchParams.value["preco_ate"] = valueWithTax.value;
+      } else delete searchParams.value.preco_ate;
+
+      if (text_search.value !== "") {
+        searchParams.value["q"] = text_search.value;
+      } else delete searchParams.value.q;
+
+      if (suplierFilter.value) {
+        searchParams.value["fornecedor_id"] = suplierFilter.value.fornecedor_id;
+      } else delete searchParams.value.fornecedor_id;
+
+      if (categoryFilter.value) {
+        searchParams.value["categoria_id"] = categoryFilter.value.categoria_id;
+      } else delete searchParams.value.categoria_id;
+    };
+
+    // Função para carregar dados
+    const loadData = async () => {
+      loading.value = true;
+      await Promise.all([
+        filterGifts(),
+        fetchGiftCardSuppliers(),
+        fetchGiftCardCategories(),
+        fetchGiftCardDepartments(),
+      ]);
+      loading.value = false;
+    };
+
+    // Executar as funções quando o componente é montado
+    onMounted(async () => await loadData());
+
+    // Observadores para monitorar mudanças nos valores
+    watch([valueWithTax, text_search, suplierFilter, categoryFilter], () =>
+      setSearchParams()
+    );
 
     return {
       bar,
       layout,
-      giftCards,
-      changeIcon,
+      loading,
       showFilters,
       text_search,
       valueWithTax,
       toMoneyLabel,
       suplierFilter,
       categoryFilter,
-      giftCardSuppliers,
-      giftCardCategories,
-      giftCardDepartments,
+
+      getGiftCards,
+      getGiftCardCategories,
+      getGiftCardDepartments,
       getGiftCardSuppliers,
+
+      filterGifts,
+      sumOrMinus: (type) => {
+        const currentValue = parseFloat(valueWithTax.value);
+        const increment = type === "add" ? 50 : -50;
+        const newValue = (currentValue + increment).toFixed(2);
+        valueWithTax.value = newValue;
+      },
     };
   },
 };

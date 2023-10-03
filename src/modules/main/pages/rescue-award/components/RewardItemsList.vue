@@ -30,43 +30,54 @@
       <br />
       <span>{{ toMoneyLabel(min_value) }}</span>
     </p>
-    <div class="footer text-center">
-      <RewardGiftModal
-        v-if="option.type == 3"
-        :option="option"
-        :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        :data="{
-          point,
-          option,
-          amount,
-          min_value,
-          doc_pend: doc_pend.unfilled == 1,
-          can_rescue: canRescueValue() == false,
-        }"
-      />
-      <RewardMoney
-        v-if="type == 2"
-        :option="option"
-        :doc_pend="doc_pend"
-        :recuse_in_request="in_request"
-        :data="{ amount, min_value, point }"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-      />
-      <rewardPrepaidCardComponent
-        v-if="type == 6"
-        :option="option"
-        :doc_pend="doc_pend"
-        :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        :data="{
-          point,
-          amount,
-          option,
-          min_value,
-        }"
-      />
-    </div>
+
+    <q-expansion-item expand-separator label="Wifi settings">
+      <q-card>
+        <q-card-section>
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quidem, eius
+          reprehenderit eos corrupti commodi magni quaerat ex numquam, dolorum
+          officiis modi facere maiores architecto suscipit iste eveniet
+          doloribus ullam aliquid.
+        </q-card-section>
+        <div class="footer text-center">
+          <RewardGiftModal
+            v-if="option.type == 3"
+            :option="option"
+            :recuse_in_request="in_request"
+            :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+            :data="{
+              point,
+              option,
+              amount,
+              min_value,
+              doc_pend: doc_pend.unfilled == 1,
+              can_rescue: canRescueValue() == false,
+            }"
+          />
+          <RewardMoney
+            v-if="type == 2"
+            :option="option"
+            :doc_pend="doc_pend"
+            :recuse_in_request="in_request"
+            :data="{ amount, min_value, point }"
+            :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+          />
+          <rewardPrepaidCardComponent
+            v-if="type == 6"
+            :option="option"
+            :doc_pend="doc_pend"
+            :recuse_in_request="in_request"
+            :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
+            :data="{
+              point,
+              amount,
+              option,
+              min_value,
+            }"
+          />
+        </div>
+      </q-card>
+    </q-expansion-item>
   </div>
   <docs-pend-component
     v-model="docPend"

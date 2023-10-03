@@ -282,7 +282,7 @@
     <v-card
       :item="item"
       :data="data"
-      :disabled="disabled"
+      :disabled="data.point < item.preco"
       v-on:openModal="openModal"
       @click="returnButtonEnable()"
       v-on:openDetails="openDetails"

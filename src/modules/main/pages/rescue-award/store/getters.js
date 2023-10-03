@@ -123,7 +123,9 @@ export const getLastRewardOpened = ({ last_rewards_opened }) =>
  * @param {*} gift_cards
  * @returns
  */
-export const getGiftCards = ({ gift_cards }) => gift_cards || [];
+export const getGiftCards = ({ gift_cards }) => {
+  return gift_cards || [];
+};
 
 /**
  * @param {*} gift_card_suppliers

@@ -17,7 +17,7 @@
       />
     </div>
 
-    <div class="row wrap justify-around q-ma-lg q-pt-sm q-pb-lg">
+    <div class="row justify-around q-ma-lg q-pt-sm q-pb-lg">
       <template v-if="options.length < 1">
         <reward-skeleton v-for="skeleton in 3" :key="skeleton" />
       </template>
