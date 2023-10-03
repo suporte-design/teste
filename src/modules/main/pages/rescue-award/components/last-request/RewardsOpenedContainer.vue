@@ -3,7 +3,7 @@
     <p class="q-mt-lg text-blue-grey-7 text-weight-medium text-subtitle1">
       {{ $t("my_points.award.reward_opened_title") }}
     </p>
-    <award-opened-item
+    <OpenedItem
       v-for="(reward, key) in last_reward_opened"
       :reward="reward"
       :key="key"
@@ -13,14 +13,14 @@
 
 <script>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import AwardOpenedItem from "./award-opened-item";
+import OpenedItem from "./OpenedItem";
 
 const { useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
   name: "RewardOpenedContainer",
 
-  components: { AwardOpenedItem },
+  components: { OpenedItem },
 
   setup() {
     const { in_request, last_reward_opened } = useGetters({

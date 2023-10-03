@@ -308,7 +308,7 @@ import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import VCard from "../../../components/v-card";
+import VCard from "@/modules/main/components/v-card";
 import { ref, defineComponent } from "vue";
 
 const { useActions } = createNamespacedHelpers("rescue_award"),

@@ -1,12 +1,12 @@
 <template>
   <div class="q-pa-md q-gutter-sm">
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular"
+      class="full-width"
       @click="bar = true"
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('global.show')"
+      :label="$t('global.select')"
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">
@@ -27,7 +27,7 @@
             <q-tooltip>{{ $t("global.close") }}</q-tooltip>
           </q-btn>
         </q-bar>
-        <q-card-section>
+        <q-card-section :style="`background-color: ${layout.body_background};`">
           <reward-card-information
             :data="data.point.toFixed(2)"
             v-if="!disabled"
@@ -50,10 +50,11 @@
             </ul>
           </div>
 
-          <div class="row q-mt-md">
-            <div class="col-12 col-md-8">
+          <div class="row q-ma-md" v-if="showFilters">
+            <div class="col-12 col-md-3">
               <q-input
                 outlined
+                bg-color="white"
                 bottom-slots
                 v-model="text_search"
                 label="Busca"
@@ -71,22 +72,12 @@
                 </template>
               </q-input>
             </div>
-            <div class="col-12 col-md-4">
-              <q-btn
-                class="full-width bg-grey-4 q-mb-md"
-                @click="showFilters = !showFilters"
-                label="Filtros"
-                ><q-icon :name="changeIcon()" />
-              </q-btn>
-            </div>
-          </div>
-
-          <div class="row" v-if="showFilters">
-            <div class="col-12 col-md-4 itens-center q-mb-sm">
+            <div class="col-12 col-md-3 itens-center">
               <q-select
                 outlined
                 clearable
                 dense
+                bg-color="white"
                 v-model="suplierFilter"
                 :options="giftCardSuppliers"
                 option-label="fornecedor_nome"
@@ -95,11 +86,12 @@
                 class="selectFilter"
               />
             </div>
-            <div class="col-12 col-md-4 itens-center q-mb-sm">
+            <div class="col-12 col-md-3 itens-center">
               <q-select
                 outlined
                 clearable
                 dense
+                bg-color="white"
                 v-model="categoryFilter"
                 :options="giftCardCategories"
                 option-label="categoria_nome"
@@ -108,14 +100,27 @@
                 class="selectFilter"
               />
             </div>
-            <div class="col-12 col-md-4 itens-center q-mb-sm">
-              <q-input
-                type="number"
-                outlined
-                dense
-                v-model="valueWithTax"
-                label="Valor com taxa"
-              />
+            <div class="col-12 col-md-3">
+              <div class="row">
+                <div class="col-2">
+                  <q-btn flat icon="remove" color="white" class="bg-black" />
+                </div>
+                <div class="col-8">
+                  <q-input
+                    dense
+                    outlined
+                    type="number"
+                    :debounce="1000"
+                    bg-color="white"
+                    class="q-ml-sm q-mr-sm"
+                    v-model="valueWithTax"
+                    label="Valor com taxa"
+                  />
+                </div>
+                <div class="col-2">
+                  <q-btn flat icon="remove" color="white" class="bg-black" />
+                </div>
+              </div>
             </div>
           </div>
           <hr />
@@ -128,12 +133,12 @@
             >
               <div class="row q-pb-lg" v-if="giftCards.data.length">
                 <reward-item
-                  v-for="item in giftCards.data"
-                  :item="item"
-                  :key="`option-${item.id}`"
-                  :option="option"
                   :data="data"
+                  :item="item"
+                  :option="option"
                   :disabled="disabled"
+                  :key="`option-${item.id}`"
+                  v-for="item in giftCards.data"
                 />
               </div>
               <div
@@ -155,11 +160,14 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { ref, onBeforeMount, watch } from "vue";
 import RewardItem from "./reward-item";
+import helpers from "@/shared/helpers";
+
+const { getCustomLayout } = helpers.customLayout;
 
 const { useActions, useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
-  name: "RewardItems",
+  name: "RewardGiftModal",
 
   components: { RewardCardInformation, RewardItem },
 
@@ -184,7 +192,7 @@ export default {
 
   setup(props) {
     const bar = ref(false),
-      showFilters = ref(false),
+      showFilters = ref(true),
       text_search = ref(""),
       suplierFilter = ref(""),
       categoryFilter = ref(""),
@@ -197,8 +205,9 @@ export default {
       searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
 
     const changeIcon = () =>
-        !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up",
-      filterGifts = async () => {
+      !showFilters.value ? "keyboard_arrow_down" : "keyboard_arrow_up";
+
+    const filterGifts = async () => {
         await fetchGiftCards(searchParams.value);
         giftCards.value = getGiftCards.value;
       },
@@ -259,8 +268,11 @@ export default {
       filterGifts();
     });
 
+    const layout = getCustomLayout();
+
     return {
       bar,
+      layout,
       giftCards,
       changeIcon,
       showFilters,

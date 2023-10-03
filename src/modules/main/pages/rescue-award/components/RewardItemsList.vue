@@ -1,16 +1,10 @@
 <template>
-  <div class="reward default-card-border default-rounded q-ma-sm">
-    <div class="title" v-html="title" />
-    <div class="icon-content text-center">
-      <q-img width="5em" :src="option.image" />
-    </div>
-    <div class="receiver" v-html="receiver" />
-    <div class="descriptions">
-      <p
-        v-for="(description, key) in descriptions"
-        :key="key"
-        v-html="'- ' + description"
-      />
+  <div class="reward default-card-border q-ma-sm">
+    <div class="">
+      <div class="icon-content text-center">
+        <img :src="option.image" width="170" height="110" />
+      </div>
+      <div class="title" v-html="title" />
     </div>
     <p
       v-if="doc_pend.unfilled"
@@ -37,9 +31,8 @@
       <span>{{ toMoneyLabel(min_value) }}</span>
     </p>
     <div class="footer text-center">
-      <reward-items
-        v-if="option.hasChildren && title === 'Gift Card'"
-        class="q-mt-sm"
+      <RewardGiftModal
+        v-if="option.type == 3"
         :option="option"
         :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
@@ -52,27 +45,20 @@
           can_rescue: canRescueValue() == false,
         }"
       />
-      <reward-items2
-        :option="option"
-        @selected="select"
-        :recuse_in_request="in_request"
-        :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        v-if="option.hasChildren && title !== 'Gift Card' && type !== '6'"
-      />
-      <reward-confirmation-modal
+      <RewardMoney
+        v-if="type == 2"
         :option="option"
         :doc_pend="doc_pend"
         :recuse_in_request="in_request"
         :data="{ amount, min_value, point }"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        v-if="!option.hasChildren && title !== 'Gift Card' && type !== '6'"
       />
       <rewardPrepaidCardComponent
+        v-if="type == 6"
         :option="option"
         :doc_pend="doc_pend"
         :recuse_in_request="in_request"
         :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
-        v-if="!option.hasChildren && title !== 'Gift Card' && type == '6'"
         :data="{
           point,
           amount,
@@ -90,13 +76,12 @@
 </template>
 
 <script>
-import rewardPrepaidCardComponent from "./rewardPrepaidCardComponent.vue";
+import rewardPrepaidCardComponent from "./prepaidCard/rewardPrepaidCardComponent.vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import RewardConfirmationModal from "./reward-confirmation-modal";
+import RewardMoney from "./money/RewardMoney";
 import docsPendComponent from "./docsPendComponent.vue";
-import RewardItems2 from "./reward-items-more";
-import RewardItems from "./reward-items";
+import RewardGiftModal from "./gift/RewardGiftModal.vue";
 import { ref } from "vue";
 
 const { useGetters } = createNamespacedHelpers("rescue_award");
@@ -105,9 +90,8 @@ export default {
   name: "Reward",
 
   components: {
-    RewardItems,
-    RewardItems2,
-    RewardConfirmationModal,
+    RewardMoney,
+    RewardGiftModal,
     rewardPrepaidCardComponent,
     docsPendComponent,
   },
@@ -153,14 +137,6 @@ export default {
       in_request: "tradeInRequest",
     });
 
-    const getImgByType = () => {
-      return {
-        1: "/icons-cards/voucher.png",
-        2: "/icons-cards/money.png",
-        3: "/icons-cards/gift.png",
-      }[props.type];
-    };
-
     const canRescueValue = () => props.amount >= props.min_value,
       docPend = ref(false),
       showDocPendModal = () => {
@@ -171,7 +147,6 @@ export default {
       toMoneyLabel,
       in_request,
       docPend,
-      getImgByType,
       canRescueValue,
       showDocPendModal,
     };
@@ -189,20 +164,18 @@ export default {
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  color: #3b3b3b;
-  font-size: 1.4em;
-  padding: 10px 30px;
+  padding: 30px 10px;
   max-width: 400px;
   min-width: 350px;
   margin-top: 1em;
   flex: 1;
+  font-size: 1.3em;
   text-align: justify;
-  .title,
-  .receiver {
+  .title {
     font-weight: 500;
     margin: 10px;
-    font-size: 0.9em;
     text-align: center;
+    text-transform: uppercase;
   }
   .descriptions {
     margin-top: 40px;
