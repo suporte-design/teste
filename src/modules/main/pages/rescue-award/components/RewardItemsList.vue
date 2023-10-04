@@ -1,43 +1,19 @@
 <template>
-  <div class="reward default-card-border q-ma-sm">
-    <div class="">
-      <div class="icon-content text-center">
-        <img :src="option.image" width="170" height="110" />
-      </div>
-      <div class="title" v-html="title" />
+  <div class="reward default-rounded q-pa-sm text-center bg-grey-2 full-height">
+    <div class="icon-content text-center">
+      <img :src="option.image" width="170" />
     </div>
-    <p
-      v-if="doc_pend.unfilled"
-      class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
+    <div class="title" v-html="title" />
+    <q-expansion-item
+      expand-separator
+      label="Informações do resgate"
+      header-class="q-mt-md text-left"
     >
-      {{ $t("my_points.award.doc_pend_rescue_value") }}
-      <q-icon
-        name="warning"
-        tooltip="Clique"
-        style="font-size: 20pt; cursor: pointer"
-        @click="showDocPendModal()"
-      >
-        <q-tooltip anchor="bottom middle" self="top middle">
-          {{ $t("my_points.award.doc_pend_rescue_alert") }}
-        </q-tooltip>
-      </q-icon>
-    </p>
-    <p
-      v-if="canRescueValue() === false"
-      class="text-negative text-center bg-grey-11 default-rounded text-weight-light text-subtitle-small"
-    >
-      {{ $t("my_points.award.min_rescue_value") }}
-      <br />
-      <span>{{ toMoneyLabel(min_value) }}</span>
-    </p>
-
-    <q-expansion-item expand-separator label="Wifi settings">
-      <q-card>
+      <q-card class="info">
         <q-card-section>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quidem, eius
-          reprehenderit eos corrupti commodi magni quaerat ex numquam, dolorum
-          officiis modi facere maiores architecto suscipit iste eveniet
-          doloribus ullam aliquid.
+          <p v-for="(detail, i) in option.details" :key="i">
+            - <span v-html="detail" />
+          </p>
         </q-card-section>
         <div class="footer text-center">
           <RewardGiftModal
@@ -54,8 +30,8 @@
               can_rescue: canRescueValue() == false,
             }"
           />
-          <RewardMoney
-            v-if="type == 2"
+          <RewardMoneyOrVoucher
+            v-if="type == 2 || type == 1"
             :option="option"
             :doc_pend="doc_pend"
             :recuse_in_request="in_request"
@@ -78,6 +54,32 @@
         </div>
       </q-card>
     </q-expansion-item>
+    <div class="q-mt-md">
+      <p
+        v-if="doc_pend.unfilled"
+        class="text-negative text-center text-subtitle-small"
+      >
+        {{ $t("my_points.award.doc_pend_rescue_value") }}
+        <q-icon
+          name="warning"
+          tooltip="Clique"
+          style="font-size: 20pt; cursor: pointer"
+          @click="showDocPendModal()"
+        >
+          <q-tooltip anchor="bottom middle" self="top middle">
+            {{ $t("my_points.award.doc_pend_rescue_alert") }}
+          </q-tooltip>
+        </q-icon>
+      </p>
+      <p
+        v-if="canRescueValue() === false"
+        class="text-negative text-center text-subtitle-small"
+      >
+        {{ $t("my_points.award.min_rescue_value") }}
+        <br />
+        <span>{{ toMoneyLabel(min_value) }}</span>
+      </p>
+    </div>
   </div>
   <docs-pend-component
     v-model="docPend"
@@ -90,7 +92,7 @@
 import rewardPrepaidCardComponent from "./prepaidCard/rewardPrepaidCardComponent.vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import RewardMoney from "./money/RewardMoney";
+import RewardMoneyOrVoucher from "./money/RewardMoney";
 import docsPendComponent from "./docsPendComponent.vue";
 import RewardGiftModal from "./gift/RewardGiftModal.vue";
 import { ref } from "vue";
@@ -101,7 +103,7 @@ export default {
   name: "Reward",
 
   components: {
-    RewardMoney,
+    RewardMoneyOrVoucher,
     RewardGiftModal,
     rewardPrepaidCardComponent,
     docsPendComponent,
@@ -144,15 +146,13 @@ export default {
   },
 
   setup(props) {
+    const docPend = ref(false);
     const { in_request } = useGetters({
       in_request: "tradeInRequest",
     });
 
     const canRescueValue = () => props.amount >= props.min_value,
-      docPend = ref(false),
-      showDocPendModal = () => {
-        docPend.value = !docPend.value;
-      };
+      showDocPendModal = () => (docPend.value = !docPend.value);
 
     return {
       toMoneyLabel,
@@ -167,39 +167,15 @@ export default {
 
 <style scoped lang="scss">
 .reward {
-  &.disabled {
-    opacity: 0.5;
-  }
-  display: flex;
-  background: #f3f3f3;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  padding: 30px 10px;
-  max-width: 400px;
-  min-width: 350px;
-  margin-top: 1em;
-  flex: 1;
-  font-size: 1.3em;
-  text-align: justify;
+  border: 2px solid #bebebe;
   .title {
-    font-weight: 500;
-    margin: 10px;
-    text-align: center;
+    font-size: 13pt;
     text-transform: uppercase;
+    font-weight: bold;
   }
-  .descriptions {
-    margin-top: 40px;
-    margin-bottom: 40px;
-    p {
-      font-size: 0.9em;
-      color: black;
-    }
-  }
-}
-.mobile {
-  .reward {
-    min-width: 300px;
+  .info {
+    text-align: justify;
+    font-size: 10pt;
   }
 }
 </style>

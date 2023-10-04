@@ -108,11 +108,11 @@ export default {
     }
   }
   .reward-item {
-    background-color: #eeeeee;
+    background-color: white;
     .reward-badge {
       max-width: 180px;
       width: 100%;
-      background: #d8d8d8;
+      background: #cccccc;
       border-radius: 10px;
       font-weight: 400;
       min-width: 134px;

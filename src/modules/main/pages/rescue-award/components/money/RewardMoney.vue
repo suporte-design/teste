@@ -7,7 +7,7 @@
       @click="modalView = true"
       :disable="disabled"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('Resgatar')"
     />
     <q-dialog v-model="modalView">
       <q-card>

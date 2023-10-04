@@ -5,7 +5,7 @@
       @click="openModal()"
       :disable="!canRescueValue()"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('Resgatar')"
       class="full-width"
     />
   </div>

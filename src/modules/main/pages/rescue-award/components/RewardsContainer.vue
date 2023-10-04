@@ -17,14 +17,17 @@
       />
     </div>
 
-    <div class="row justify-around q-ma-lg q-pt-sm q-pb-lg">
+    <div class="row q-col-gutter-md q-pa-md">
       <template v-if="options.length < 1">
         <reward-skeleton v-for="skeleton in 3" :key="skeleton" />
       </template>
-      <template v-else>
+      <div
+        class="col-xs-12 col-sm-6 col-md-4 col-lg-3  q-ml-auto q-mr-auto"
+        v-else
+        v-for="option in options"
+        :key="'reward-' + option.id"
+      >
         <RewardItemsList
-          v-for="option in options"
-          :key="'reward-' + option.id"
           :option="option"
           :type="option.type"
           :title="option.title"
@@ -35,7 +38,7 @@
           :min_value="option.min_rescue_value"
           :receiver="option.incentive_string"
         />
-      </template>
+      </div>
     </div>
   </div>
 </template>

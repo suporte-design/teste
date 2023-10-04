@@ -1,12 +1,12 @@
 <template>
-  <div class="q-pa-md q-gutter-sm">
+  <div class="q-pa-md ">
     <q-btn
       class="full-width"
       @click="bar = true"
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('Resgatar')"
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">
@@ -132,7 +132,6 @@
             <div class="col-12 col-md-2">
               <q-btn
                 color="dark"
-                icon="search"
                 :loading="loading"
                 :label="$t('Aplicar filtro')"
                 class="q-pa-md full-width"
