@@ -21,8 +21,8 @@
       >
         <div class="order-details-item">
           <div class="row">
-            <q-img width="4.2em" :src="`/icons-cards/${reward.option.image}`" />
-            <div class="text-dark text-uppercase text-left">
+            <q-img width="4.2em" :src="reward.option.image_full_path" />
+            <div class="text-dark text-uppercase text-left q-mt-md">
               <span
                 style="font-size: 14pt; font-weight: bolder; margin: 15px"
                 :class="reward.option.id == 5 ? 'q-mt-lg' : ''"
@@ -128,7 +128,7 @@ export default {
     }
   }
   .reward-item {
-    background-color: #eeeeee;
+    background-color: #f3f3f3;
     .reward-badge {
       max-width: 180px;
       width: 100%;

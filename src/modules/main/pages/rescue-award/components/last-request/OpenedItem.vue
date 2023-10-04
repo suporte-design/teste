@@ -51,6 +51,9 @@
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { get } from "lodash";
 import moment from "moment";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+
+const { useGetters } = createNamespacedHelpers("rescue_award");
 
 export default {
   name: "AwardOpenedItem",
@@ -69,15 +72,16 @@ export default {
   setup(props) {
     const created_date = moment(get(props.reward, "created_at")).format("LL");
 
-    const getImgByType = (option_id) => {
-      const icons = {
-        1: "voucher",
-        2: "money",
-        3: "giftcard",
-        5: "course",
-        6: "mastercard",
-      };
-      return `/icons-cards/${icons[option_id]}.png`;
+    const { options } = useGetters({
+      options: "getRewardOptions",
+    });
+
+    const getImgByType = () => {
+      const item = options.value.find(
+        (option) => option.reward_option_id === props.reward.reward_option_id
+      );
+
+      return item.image;
     };
 
     return {
@@ -104,11 +108,11 @@ export default {
     }
   }
   .reward-item {
-    background-color: #eeeeee;
+    background-color: white;
     .reward-badge {
       max-width: 180px;
       width: 100%;
-      background: #d8d8d8;
+      background: #cccccc;
       border-radius: 10px;
       font-weight: 400;
       min-width: 134px;
