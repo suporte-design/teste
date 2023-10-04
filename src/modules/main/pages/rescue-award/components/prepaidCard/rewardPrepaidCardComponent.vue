@@ -7,6 +7,7 @@
       :loading="recuse_in_request"
       :label="$t('Resgatar')"
       class="full-width"
+      style="border-radius: 10px;"
     />
   </div>
 

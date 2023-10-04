@@ -7,6 +7,7 @@
       color="dark"
       :loading="recuse_in_request"
       :label="$t('Resgatar')"
+      style="border-radius: 10px;"
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">

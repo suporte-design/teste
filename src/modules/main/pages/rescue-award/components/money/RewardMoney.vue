@@ -8,6 +8,7 @@
       :disable="disabled"
       :loading="recuse_in_request"
       :label="$t('Resgatar')"
+      style="border-radius: 10px;"
     />
     <q-dialog v-model="modalView">
       <q-card>
