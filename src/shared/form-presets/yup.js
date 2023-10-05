@@ -154,10 +154,10 @@ yup.addMethod(yup.string, "celular", function(errorMessage) {
         phone: value,
       })
       .then(() => true)
-      .catch(() => {
+      .catch((errors) => {
         return createError({
           path,
-          message: "Celular não pode ser utilizado",
+          message: errors ? errors.celular[0] : "Celular inválido",
         });
       })
       .finally(() => (testPhoneInProgress = null));
