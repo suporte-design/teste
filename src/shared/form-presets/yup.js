@@ -154,7 +154,7 @@ yup.addMethod(yup.string, "celular", function(errorMessage) {
         phone: value,
       })
       .then(() => true)
-      .catch((errors) => {
+      .catch(({ errors }) => {
         return createError({
           path,
           message: errors ? errors.celular[0] : "Celular inválido",
