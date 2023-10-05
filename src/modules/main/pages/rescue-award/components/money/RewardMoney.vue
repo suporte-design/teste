@@ -1,13 +1,14 @@
 <template>
   <div class="q-pa-md q-gutter-sm">
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular"
-      @click="modalView = true"
-      :disable="disabled"
       unelevated
       color="dark"
+      class="full-width"
+      @click="modalView = true"
+      :disable="disabled"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('Resgatar')"
+      style="border-radius: 10px;"
     />
     <q-dialog v-model="modalView">
       <q-card>
@@ -88,7 +89,7 @@ import { ref } from "vue";
 const { useActions } = createNamespacedHelpers("rescue_award");
 
 export default {
-  name: "RewardConfirmationModal",
+  name: "RewardMoney",
 
   props: {
     disabled: {
