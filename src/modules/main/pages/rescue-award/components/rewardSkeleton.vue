@@ -1,5 +1,5 @@
 <template>
-  <div class="reward">
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3  q-ml-auto q-mr-auto">
     <q-item style="width: 200px; margin: 0 auto">
       <q-item-section>
         <q-item-label>
@@ -13,16 +13,6 @@
         </q-item-label>
       </q-item-section>
     </q-item>
-    <div class="q-ma-lg">
-      <q-skeleton type="text" />
-      <q-skeleton type="text" />
-      <q-skeleton type="text" />
-    </div>
-    <div class="q-ma-lg">
-      <q-skeleton type="text" />
-      <q-skeleton type="text" />
-      <q-skeleton type="text" />
-    </div>
     <div class="q-ma-lg">
       <q-skeleton type="text" />
       <q-skeleton type="text" />
