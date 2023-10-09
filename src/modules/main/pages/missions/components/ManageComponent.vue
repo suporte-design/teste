@@ -1,26 +1,8 @@
 <template>
-  <div class="row">
-    <q-space />
-    <q-badge
-      rounded
-      :color="
-        getCurrentStep().content.length
-          ? getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
-          : 'grey-7'
-      "
-      class="text-uppercase card-badge"
-      :label="
-        getCurrentStep().content.length
-          ? getCurrentStep().content[0].statuses.description
-          : $t('missions.no_content_sent')
-      "
-      v-if="data.status.status != 'analyzing'"
-    />
-  </div>
   <q-item-label
     lines="1"
     :class="{ 'q-mt-md': data.status.status == 'analyzing' }"
-    class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
+    class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify q-mt-md"
     >{{ data.mission.title }}</q-item-label
   >
   <div class="card-data">

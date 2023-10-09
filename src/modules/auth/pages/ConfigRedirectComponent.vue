@@ -31,6 +31,11 @@ export default {
         if (userLogged.value) {
           if (pathToAccess.includes("missions")) {
             const slug = pathToAccess.split("#").pop();
+            router.push({ name: `missions`, params: { tab: slug } });
+            return;
+          }
+          if (pathToAccess.includes("mission")) {
+            const slug = pathToAccess.split("#").pop();
             router.push({ name: `view-mission`, params: { slug } });
             return;
           }

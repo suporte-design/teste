@@ -54,6 +54,7 @@ import MissionsEnrolledComponent from "./components/MissionsEnrolledComponent.vu
 import MissionsFinishedComponent from "./components/MissionsFinishedComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 const { useActions, useGetters } = createNamespacedHelpers("missions");
 
@@ -65,6 +66,7 @@ export default {
   },
 
   setup() {
+    const route = useRoute();
     const in_request = ref(false);
 
     const { fetchMissionsServices } = useActions(["fetchMissionsServices"]),
@@ -82,6 +84,12 @@ export default {
       if (localStorage.getItem("isSubscribed")) {
         tab.value = "inProgress";
         localStorage.removeItem("isSubscribed");
+      }
+
+      alert(route.params.tab);
+
+      if (route.params.tab) {
+        tab.value = route.params.tab;
       }
     });
 
