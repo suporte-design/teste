@@ -68,7 +68,7 @@ export default {
   twitter: "Twitter",
   show_more: "Ver Mais",
   show_less: "Ver Menos",
-  my_store: "Minha Loja",
+  my_store: "Meu espaço",
   save: "Salvar",
   confirm: "confirmar",
   key_pix_type: "Tipo de chave Pix (preencher chave Pix ou Conta)",

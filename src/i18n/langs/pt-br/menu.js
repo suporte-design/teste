@@ -5,7 +5,7 @@ export default {
   home: "Homepage",
   faq: "FAQ",
   mag: "Área de Conteúdo",
-  me_store: "Minha Loja",
+  me_store: "Meu espaço",
   my_points: "Resgatar Meus Créditos",
   commission: "Minhas Bonificações ",
   extracts: "Extrato de Cŕéditos",

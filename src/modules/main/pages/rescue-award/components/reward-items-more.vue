@@ -1,13 +1,13 @@
 <template>
   <div class="q-pa-md q-gutter-sm">
     <q-btn
-      class="q-ma-sm default-rounded text-weight-regular"
+      class="q-ma-sm full-width"
       @click="bar = true"
-      :disable="disabled"
+      :disable="false"
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('global.select')"
+      :label="$t('Resgatar')"
     />
     <q-dialog v-model="bar" persistent position="bottom">
       <q-card
@@ -95,7 +95,7 @@ export default {
       required: true,
     },
   },
-  
+
   setup(props, root) {
     const resource = ref({}),
       bar = ref(false),

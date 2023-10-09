@@ -1,6 +1,6 @@
 <template>
-  <div class="q-ma-sm bg-grey-4 q-pa-md border-radius" v-show="show_infos">
-    <q-bar class="text-black bg-grey-4 q-mb-md">
+  <div class="q-ma-sm bg-white q-pa-md border-radius" v-show="show_infos">
+    <q-bar class="text-black bg-white q-mb-md">
       <q-space />
       <q-btn flat icon="close" class="text-red" @click="show_infos = false" />
     </q-bar>

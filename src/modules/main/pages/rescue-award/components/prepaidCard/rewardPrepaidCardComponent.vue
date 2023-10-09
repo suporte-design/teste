@@ -1,13 +1,15 @@
 <template>
-  <q-btn
-    unelevated
-    color="dark"
-    @click="openModal()"
-    :disable="!canRescueValue()"
-    :loading="recuse_in_request"
-    :label="$t('global.select')"
-    class="q-ma-sm default-rounded text-weight-regular"
-  />
+  <div class="q-pa-md q-gutter-sm">
+    <q-btn
+      color="black"
+      @click="openModal()"
+      :disable="!canRescueValue()"
+      :loading="recuse_in_request"
+      :label="$t('Resgatar')"
+      class="full-width"
+      style="border-radius: 10px;"
+    />
+  </div>
 
   <q-dialog v-model="dialog">
     <q-card class="width-container" v-if="currentSelectedOption">
@@ -106,9 +108,9 @@
 
 <script>
 import rewardConfirmationModalComponent from "@/modules/main/components/rewardConfirmationModalComponent.vue";
-import prepaidCardInfos from "./prepaid-componets/prepaidCardInfos.vue";
-import prepaidRecharge from "./prepaid-componets/prepaidRecharge.vue";
-import prepaidRescue from "./prepaid-componets/prepaidRescue.vue";
+import prepaidCardInfos from "./prepaidCardInfos.vue";
+import prepaidRecharge from "./prepaidRecharge.vue";
+import prepaidRescue from "./prepaidRescue.vue";
 
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
