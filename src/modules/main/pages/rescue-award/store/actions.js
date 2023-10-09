@@ -381,15 +381,16 @@ export const fetchGiftCards = (
   return new Promise((resolve, reject) => {
     services.rescue_award
       .giftCards(options)
-      .then((resources) => {
-        dispatch("setGiftCards", resources);
+      .then(({ data }) => {
+        console.log(data);
+        dispatch("setGiftCards", data);
         resolve();
       })
       .catch((error) => {
         notifyError();
         reject(error);
-      })
-      .finally(() => dispatch("setGiftCards", false));
+      });
+    // .finally(() => dispatch("setGiftCards", false));
   });
 };
 
@@ -411,8 +412,8 @@ export const fetchGiftCardSuppliers = ({ dispatch }) => {
       .catch((error) => {
         showNotifyFailToResponses(error);
         reject(error);
-      })
-      .finally(() => dispatch("setGiftCardSuppliers", false));
+      });
+    //.finally(() => dispatch("setGiftCardSuppliers", false));
   });
 };
 
@@ -434,8 +435,8 @@ export const fetchGiftCardCategories = ({ dispatch }) => {
       .catch((error) => {
         showNotifyFailToResponses(error);
         reject(error);
-      })
-      .finally(() => dispatch("setGiftCardCategories", false));
+      });
+    // .finally(() => dispatch("setGiftCardCategories", false));
   });
 };
 
@@ -457,8 +458,8 @@ export const fetchGiftCardDepartments = ({ dispatch }) => {
       .catch((error) => {
         showNotifyFailToResponses(error);
         reject(error);
-      })
-      .finally(() => dispatch("setGiftCardDepartments", false));
+      });
+    //.finally(() => dispatch("setGiftCardDepartments", false));
   });
 };
 

@@ -3,7 +3,8 @@
     clickable
     v-ripple
     :to="{ name: route.name }"
-    active-class="menu-item-active"
+    :style="`color: ${itemTextColor}`"
+    :active-class="isLogout ? '' : 'active-class'"
   >
     <q-tooltip
       class="desktop-only"
@@ -12,7 +13,7 @@
       :offset="miniState ? [5, 10] : null"
       self="center left"
     >
-      <span class="font-size-10 text-white">{{ $t(route.meta.label) }}</span>
+      <span class="font-size-10">{{ $t(route.meta.label) }}</span>
     </q-tooltip>
     <q-item-section avatar>
       <div v-if="route.meta.isNew">
@@ -41,6 +42,14 @@ export default {
     route: {
       type: Object,
     },
+    isLogout: {
+      type: Boolean,
+      default: false,
+    },
+    itemTextColor: {
+      type: String,
+      default: "#FFFFFF",
+    },
   },
 };
 </script>
@@ -48,5 +57,8 @@ export default {
 <style scoped lang="scss">
 .font-size-10 {
   font-size: 11px;
+}
+.active-class {
+  border-left: 3px solid #ffffff;
 }
 </style>
