@@ -18,7 +18,7 @@
     </div>
 
     <div class="row q-col-gutter-md q-pa-md">
-      <template v-if="0 < 1">
+      <template v-if="options.length < 1">
         <reward-skeleton v-for="skeleton in 3" :key="skeleton" />
       </template>
       <div
