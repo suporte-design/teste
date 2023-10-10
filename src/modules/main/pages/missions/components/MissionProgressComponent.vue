@@ -5,9 +5,46 @@
         <q-badge
           outline
           rounded
-          :color="getBadgePaticipantColor(mission.status.status)"
+          :color="getBadgePaticipantColor1(mission.status.status)"
           class="text-uppercase text-weight-bolder card-badge"
           :label="mission.status.description"
+          v-if="mission.status.status == 'analyzing'"
+        />
+        <q-badge
+          v-else
+          rounded
+          class="text-uppercase card-badge"
+          :color="
+            getCurrentStepContent(
+              mission.mission.steps,
+              mission.current_mission_steps
+            ).length
+              ? getBadgePaticipantColor(
+                  getCurrentStepContent(
+                    mission.mission.steps,
+                    mission.current_mission_steps
+                  )[0].statuses.status
+                )
+              : 'bg-grey'
+          "
+          :label="
+            getCurrentStepContent(
+              mission.mission.steps,
+              mission.current_mission_steps
+            ).length
+              ? `Passo ${
+                  getCurrentStep(
+                    mission.mission.steps,
+                    mission.current_mission_steps
+                  ).sequence
+                } - ${
+                  getCurrentStepContent(
+                    mission.mission.steps,
+                    mission.current_mission_steps
+                  )[0].statuses.description
+                }`
+              : $t('missions.no_content_sent')
+          "
         />
         <div class="col-12 q-mt-sm">
           <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
@@ -42,6 +79,7 @@
 </template>
 
 <script>
+import { getBadgePaticipantColor } from "../helpers/script_helpers";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import BasicInfoComponent from "./BasicInfoComponent.vue";
 import ManageComponent from "./ManageComponent.vue";
@@ -89,13 +127,20 @@ export default {
       disapproved: "red-9",
     };
 
-    const getBadgePaticipantColor = (status) =>
+    const getBadgePaticipantColor1 = (status) =>
       colorMapping[status] || "primary";
 
     return {
       show_side,
       getImage,
       getBadgePaticipantColor,
+      getBadgePaticipantColor1,
+      getCurrentStepContent: (steps, currentStepId) => {
+        return steps.find((step) => step.id === currentStepId).content;
+      },
+      getCurrentStep: (steps, currentStepId) => {
+        return steps.find((step) => step.id === currentStepId);
+      },
     };
   },
 };
