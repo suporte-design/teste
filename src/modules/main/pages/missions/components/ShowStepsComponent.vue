@@ -14,6 +14,29 @@
 
         <q-separator class="q-mr-md q-ml-md" />
 
+        <q-card-section
+          class="q-pt-none q-mt-md bg-orange default-rounded q-ma-md q-pa-sm"
+          v-if="
+            currentStep(current, data).content[0].status ==
+              'Content_to_be_improved'
+          "
+        >
+          <div class="q-ma-sm q-mb-md bg-white q-pa-md default-rounded">
+            <div
+              v-html="$t('missions.content_feedback')"
+              class="text-weight-bolder text-uppercase text-orange-8"
+            />
+
+            <q-separator />
+            <div class="q-mt-sm">
+              <q-icon name="flag" color="orange-8" style="font-size: 16pt" />
+              {{
+                currentStep(current, data).content[0].content_feedbacks
+                  .observation
+              }}
+            </div>
+          </div>
+        </q-card-section>
         <q-card-section class="q-pt-none q-mt-md bg-grey-2 q-ma-md q-pa-md">
           <div class="q-pa-sm text-justify ">
             <span
@@ -165,7 +188,11 @@ export default {
         : "more_horiz";
     };
 
-    return { getIcon, getTargetIcon, getFinishDate };
+    const currentStep = (id, data) => {
+      return data.find((d) => d.id === id);
+    };
+
+    return { getIcon, getTargetIcon, getFinishDate, currentStep };
   },
 };
 </script>
