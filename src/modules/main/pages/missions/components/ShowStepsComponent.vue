@@ -17,8 +17,9 @@
         <q-card-section
           class="q-pt-none q-mt-md bg-orange default-rounded q-ma-md q-pa-sm"
           v-if="
-            currentStep(current, data).content[0].status ==
-              'Content_to_be_improved'
+            currentStep(current, data).content.length &&
+              currentStep(current, data).content[0].status ==
+                'Content_to_be_improved'
           "
         >
           <div class="q-ma-sm q-mb-md bg-white q-pa-md default-rounded">
