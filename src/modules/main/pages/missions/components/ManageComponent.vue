@@ -12,7 +12,10 @@
       style="cursor: pointer"
       class="text-uppercase card-badge"
       v-if="
-        getCurrentStep().content[0].statuses.status == 'Content_to_be_improved'
+        getCurrentStep().content.length
+          ? getCurrentStep().content[0].statuses.status ==
+            'Content_to_be_improved'
+          : false
       "
       @click="showModal('show')"
     />
@@ -21,6 +24,7 @@
     lines="1"
     :class="{
       'q-mt-md':
+        getCurrentStep().content.length &&
         getCurrentStep().content[0].statuses.status != 'Content_to_be_improved',
     }"
     class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
