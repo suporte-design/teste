@@ -1,8 +1,29 @@
 <template>
+  <div class="row">
+    <q-space />
+    <q-badge
+      rounded
+      :color="
+        getCurrentStep().content.length
+          ? getBadgePaticipantColor(getCurrentStep().content[0].statuses.status)
+          : 'grey-7'
+      "
+      label="Ver Feedback"
+      style="cursor: pointer"
+      class="text-uppercase card-badge"
+      v-if="
+        getCurrentStep().content[0].statuses.status == 'Content_to_be_improved'
+      "
+      @click="showModal('show')"
+    />
+  </div>
   <q-item-label
     lines="1"
-    :class="{ 'q-mt-md': data.status.status == 'analyzing' }"
-    class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify q-mt-md"
+    :class="{
+      'q-mt-md':
+        getCurrentStep().content[0].statuses.status != 'Content_to_be_improved',
+    }"
+    class="card-title q-mb-sm text-weight-bolder text-uppercase text-justify"
     >{{ data.mission.title }}</q-item-label
   >
   <div class="card-data">
@@ -64,7 +85,7 @@ import ExitMissionComponent from "./internal-components/ExitMissionComponent.vue
 import UploadComponent from "./internal-components/UploadComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { useActions } = createNamespacedHelpers("missions");
@@ -88,9 +109,9 @@ export default {
   emits: ["reload"],
 
   setup(props, { emit }) {
-    const { t } = useI18n(),
-      // eslint-disable-next-line vue/no-setup-props-destructure
-      {
+    const { t } = useI18n();
+    // eslint-disable-next-line vue/no-setup-props-destructure
+    const {
         status,
         mission,
         total_mission_steps,
@@ -164,6 +185,15 @@ export default {
       },
     ];
 
+    onMounted(() => {
+      const isShowFeedback = localStorage.getItem("showFeedBack");
+      if (isShowFeedback) {
+        const { slug } = JSON.parse(isShowFeedback);
+        if (slug == mission.slug) showModal("show");
+        localStorage.removeItem("showFeedBack");
+      }
+    });
+
     return {
       progress,
       stepsModal,
@@ -193,6 +223,10 @@ export default {
   padding: 15px;
   transform: translateY(-50%);
 }
+.card-badge:hover {
+  opacity: 0.8;
+}
+
 .card-title {
   font-size: 12pt;
 }

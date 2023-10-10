@@ -3,7 +3,7 @@
  */
 export default [
   {
-    path: "missions/:tab?",
+    path: "missions/:tab?/:slug?",
     name: "missions",
     component: () => import("./index"),
     meta: {

@@ -32,10 +32,17 @@
               mission.mission.steps,
               mission.current_mission_steps
             ).length
-              ? getCurrentStepContent(
-                  mission.mission.steps,
-                  mission.current_mission_steps
-                )[0].statuses.description
+              ? `Passo ${
+                  getCurrentStep(
+                    mission.mission.steps,
+                    mission.current_mission_steps
+                  ).sequence
+                } - ${
+                  getCurrentStepContent(
+                    mission.mission.steps,
+                    mission.current_mission_steps
+                  )[0].statuses.description
+                }`
               : $t('missions.no_content_sent')
           "
         />
@@ -130,6 +137,9 @@ export default {
       getBadgePaticipantColor1,
       getCurrentStepContent: (steps, currentStepId) => {
         return steps.find((step) => step.id === currentStepId).content;
+      },
+      getCurrentStep: (steps, currentStepId) => {
+        return steps.find((step) => step.id === currentStepId);
       },
     };
   },
