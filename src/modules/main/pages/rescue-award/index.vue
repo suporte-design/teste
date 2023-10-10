@@ -7,21 +7,21 @@
   />
   <widgets-container />
   <rewards-opened-container />
-  <rewards />
+  <RewardsContainer />
 </template>
 <script>
-import RewardsOpenedContainer from "./components/RewardsOpenedContainer";
+import RewardsOpenedContainer from "./components/last-request/RewardsOpenedContainer.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import WidgetsContainer from "./components/widgetsContainer";
 import PageTitle from "../../components/page-title";
-import Rewards from "./components/rewards";
+import RewardsContainer from "./components/RewardsContainer.vue";
 
 const { useActions } = createNamespacedHelpers("rescue_award");
 
 export default {
   components: {
     RewardsOpenedContainer,
-    Rewards,
+    RewardsContainer,
     WidgetsContainer,
     PageTitle,
   },

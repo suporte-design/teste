@@ -4,6 +4,12 @@ import checkPartnerSlug from "./middleware/checkPartnerSlug";
 import { getLocalSlug } from "@/modules/partner/storage";
 import { setLocalToken } from "@/modules/auth/storage";
 import { removeAllOldData } from "../modules/auth/pages/sign-up/v2/components/setup";
+import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
+import { baseURL } from "@/shared/http/api";
+import axios from "axios";
+
+const fetchParam = (param, slug) =>
+  axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
 
 const LOGIN_ROUTE_NAME = "login";
 const NOT_FOUND_ROUTE_NAME = "404";
@@ -29,6 +35,10 @@ export default async (to, from, next) => {
   if (routeData.includes("sign-up")) removeAllOldData();
 
   if (to.name === SET_TOKEN_ROUTE_NAME) {
+    await fetchParam("custom_layout", to.params.slug).then(({ data }) =>
+      setCustomLayout(data.value)
+    );
+
     setLocalToken(to.params.token);
     deleteSwitchCompanies();
 
