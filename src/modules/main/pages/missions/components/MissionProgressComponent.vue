@@ -8,7 +8,10 @@
           :color="getBadgePaticipantColor1(mission.status.status)"
           class="text-uppercase text-weight-bolder card-badge"
           :label="mission.status.description"
-          v-if="mission.status.status == 'analyzing'"
+          v-if="
+            mission.status.status == 'analyzing' ||
+              mission.status.status == 'disapproved'
+          "
         />
         <q-badge
           v-else
