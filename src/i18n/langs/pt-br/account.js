@@ -2,7 +2,7 @@ export default {
   change_photo: "Mudar foto",
   delete_photo: "Excluir foto",
   change_password: "Alterar senha",
-  change_email: "Alterar e-mail",
+  change_email: "Informações de Contato",
   change_email_message:
     "Para alterar seu e-mail, entre em contato com o suporte.",
   account: "Meus Dados",

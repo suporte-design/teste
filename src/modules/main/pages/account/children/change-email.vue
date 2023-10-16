@@ -67,7 +67,7 @@
         <q-input
           filled
           disable
-          label="E-mail atual"
+          label="E-mail"
           :model-value="initialValues.email"
         >
           <template v-slot:prepend>
@@ -75,7 +75,21 @@
           </template>
         </q-input>
       </div>
+      <div class="q-mt-md">
+        <q-input
+          filled
+          disable
+          label="Celular"
+          mask="(XX) XXXXX-XXXXX"
+          :model-value="initialValues.celular"
+        >
+          <template v-slot:prepend>
+            <q-icon name="smartphone" />
+          </template>
+        </q-input>
+      </div>
     </div>
+    <pre>{{ user }}</pre>
   </q-intersection>
 </template>
 
@@ -116,6 +130,7 @@ export default defineComponent({
 
     let initialValues = {
       email: user.value.email,
+      celular: user.value.partner.celular, //.celular,
     };
 
     const onSubmit = (values) => {
@@ -132,13 +147,7 @@ export default defineComponent({
       }
     };
 
-    return {
-      schema,
-      in_request,
-      initialValues,
-      structureForm,
-      onSubmit,
-    };
+    return { user, schema, in_request, initialValues, structureForm, onSubmit };
   },
 });
 </script>
