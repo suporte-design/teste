@@ -21,7 +21,7 @@ export default {
       address: "Endereço",
       "bank-account": "Dados Bancários",
       "change-password": "Alterar Senha",
-      "change-email": "Informações de Contato",
+      "change-email": "Dados de Contato",
       "personal-info": "Meus Dados",
       "change-space": "Meu Espaço",
       "social-account": "Redes Sociais",

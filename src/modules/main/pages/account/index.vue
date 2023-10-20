@@ -25,7 +25,7 @@
             <q-item-label class="text-h6 text-item">Alterar senha</q-item-label>
           </q-item>
           <q-item
-            :to="{ name: 'account.change-email' }"
+            :to="{ name: 'account.contact-details' }"
             style="max-width: 420px"
             clickable
             v-ripple

@@ -7,4 +7,6 @@ export default {
   documents: [],
   doc_types: [],
   params: [],
+  partner_challenges: [],
+  challenge_hash: "",
 };
