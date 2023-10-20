@@ -4,7 +4,7 @@
 export const childRoutes = (routeName) => {
   const paths = [
     "change-password",
-    "change-email",
+    "contact-details",
     "personal-info",
     "disable-account",
     "address",

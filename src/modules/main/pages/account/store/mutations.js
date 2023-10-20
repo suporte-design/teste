@@ -43,4 +43,12 @@ export default {
   [types.SET_PARAMS](state, payload) {
     state.params = Object.assign(payload, state.params);
   },
+
+  [types.SET_PARTNER_CHALLENGES](state, payload) {
+    state.partner_challenges = payload;
+  },
+
+  [types.SET_CHALLENGE_CODE](state, payload) {
+    state.challenge_hash = payload;
+  },
 };

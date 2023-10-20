@@ -10,4 +10,6 @@ export default {
   error_key_pix: "Erro ao validar a chave PIX",
   key_pix_dont_match:
     "A chave pix indicada não pertence ao CPF/CNPJ informado {value}",
+
+  required: "Campo obrigatório",
 };

@@ -98,3 +98,52 @@ export const getUserDocuments = (state) => state.documents;
 export const getDocTypes = (state) => state.doc_types;
 
 export const getParams = (state) => state.params;
+
+export const getPartnerChallenges = ({ partner_challenges }) => {
+  const cha = partner_challenges.link_challenges;
+
+  let challenges = cha
+    ? cha.map((ch) => (ch.channel == "sms" ? "celular" : ch.channel))
+    : [];
+
+  const data = [
+    {
+      label: "Email",
+      icon: "email",
+      type: "email",
+      value: partner_challenges.email_principal,
+      isValidate: challenges.includes("email"),
+      ...(challenges.includes("email")
+        ? {
+            validated: partner_challenges.email_principal_validated_at
+              ? true
+              : false,
+            validated_at: partner_challenges.email_principal_validated_at
+              ? "Verificado"
+              : "Não verificado",
+          }
+        : {}),
+    },
+    {
+      label: "Celular",
+      type: "celular",
+      icon: "smartphone",
+      mask: "(##) #####-####",
+      placeholder: "(00) 00000-0000",
+      value: partner_challenges.celular,
+      isValidate: challenges.includes("celular"),
+      ...(challenges.includes("celular")
+        ? {
+            validated: partner_challenges.celular_validated_at ? true : false,
+            validated_at: partner_challenges.celular_validated_at
+              ? "Verificado"
+              : "Não verificado",
+          }
+        : {}),
+    },
+  ];
+
+  return data;
+};
+
+export const getChallengeCode = (state) => state.challenge_hash;

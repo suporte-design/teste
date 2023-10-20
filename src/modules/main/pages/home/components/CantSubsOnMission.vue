@@ -85,7 +85,7 @@ export default defineComponent({
     const login = (slug, missionSlug) => {
       signInByDashboard({
         slug,
-        path: `/${slug}/redirect/missions#${missionSlug}`,
+        path: `/${slug}/redirect/mission#${missionSlug}`,
       });
     };
 

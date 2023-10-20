@@ -31,6 +31,20 @@ export default {
         if (userLogged.value) {
           if (pathToAccess.includes("missions")) {
             const slug = pathToAccess.split("#").pop();
+
+            localStorage.setItem(
+              "showFeedBack",
+              JSON.stringify({
+                tab: pathWithoutParam,
+                slug: slug,
+              })
+            );
+
+            router.push({ name: `missions` });
+            return;
+          }
+          if (pathToAccess.includes("mission")) {
+            const slug = pathToAccess.split("#").pop();
             router.push({ name: `view-mission`, params: { slug } });
             return;
           }
@@ -39,6 +53,19 @@ export default {
           router.push({ path: pathWithoutParam });
         } else {
           setLoginRoute(pathToAccess);
+
+          if (pathToAccess.includes("missions")) {
+            const slug = pathToAccess.split("#").pop();
+
+            localStorage.setItem(
+              "showFeedBack",
+              JSON.stringify({
+                tab: pathWithoutParam,
+                slug: slug,
+              })
+            );
+          }
+
           router.push({ name: "login", params: { slug: parentSlug } });
         }
       }, 2500);

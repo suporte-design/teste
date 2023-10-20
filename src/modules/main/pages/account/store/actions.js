@@ -1,7 +1,11 @@
 import services from "@/shared/http";
 import * as auth_types from "@/modules/auth/store/mutation-types.js";
 import * as types from "./mutation-types";
-import { notifyError } from "@/shared/helpers/notify";
+import {
+  notifyError,
+  showNotifyFailToResponses,
+  showFailMessages,
+} from "@/shared/helpers/notify";
 
 const SET_USER = "auth/" + auth_types.SET_USER;
 
@@ -298,13 +302,99 @@ export const validatePix = ({ dispatch }, payload) => {
     services.account
       .validatePix(payload)
       .then((res) => {
-        console.log(res);
         dispatch("setInvalidPix", res);
         resolve();
       })
       .catch(({ errors }) => {
         notifyError(errors.file[0]);
         reject(errors);
+      });
+  });
+};
+
+/**
+ * CHALLENGE ACTIONS
+ */
+
+export const setPartnerChallenges = ({ commit }, payload) => {
+  commit(types.SET_PARTNER_CHALLENGES, payload);
+};
+
+export const setChallengeCode = ({ commit }, payload) => {
+  commit(types.SET_CHALLENGE_CODE, payload);
+};
+
+export const fetchPartnerChallenges = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .partnerChallenges()
+      .then((res) => {
+        dispatch("setPartnerChallenges", res);
+        resolve();
+      })
+      .catch(({ errors }) => {
+        reject(errors);
+      });
+  });
+};
+
+/// sendAndUpdateChallenge
+export const fetchSendAndUpdateChallenge = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .sendAndUpdateChallenge({}, payload)
+      .then((res) => {
+        dispatch("setChallengeCode", res.challenge_hash);
+        resolve();
+      })
+      .catch((error) => {
+        showFailMessages(error);
+        reject(error.errors);
+      });
+  });
+};
+
+export const fetchSendChallenge = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .sendChallenge({}, payload)
+      .then((res) => {
+        dispatch("setChallengeCode", res.challenge_hash);
+        resolve();
+      })
+      .catch((error) => {
+        showFailMessages(error.errors);
+        reject(error.errors);
+      });
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchValidateChallenge = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .validateChallenge({}, payload)
+      .then(() => {
+        resolve();
+      })
+      .catch((error) => {
+        showFailMessages(error.errors);
+        reject(error.errors);
+      });
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchResendChallenge = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .resendChallenge({}, payload)
+      .then(() => {
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error.errors);
       });
   });
 };
