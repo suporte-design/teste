@@ -7,7 +7,7 @@
       @click="modalView = true"
       :disable="disabled"
       :loading="recuse_in_request"
-      :label="$t('Resgatar')"
+      :label="$t('visualizar')"
       style="border-radius: 10px;"
     />
     <q-dialog v-model="modalView">

@@ -5,7 +5,7 @@
       @click="openModal()"
       :disable="!canRescueValue()"
       :loading="recuse_in_request"
-      :label="$t('Resgatar')"
+      :label="$t('visualizar')"
       class="full-width"
       style="border-radius: 10px;"
     />
