@@ -5,7 +5,7 @@ import { useValidationsBR } from "validations-br";
 import moment from "moment";
 import store from "@/store";
 import i18n from "@/i18n/wrappers/i18n";
-
+import axios from "axios";
 const t = i18n.global.t;
 
 yup.addMethod(yup.string, "checkPassword", function(errorMessage) {
@@ -439,5 +439,46 @@ export const fetchValidationField = (value, path, createError, type) => {
       createError({ path, message: t("validations.error_key_pix") })
     );
 };
+
+
+const fetchIdValidation = ({ idExterno }) => {
+  let conf = {
+    url:
+      store.getters['auth/getSignUpSkeleton'].id_validation.endpoint +
+      "/" +
+      idExterno,
+    method: "GET",
+  };
+
+  return axios(conf);
+};
+
+yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
+  let testInProgress = null;
+   let testable = {};
+
+  return this.test(`test-id-externo-check`, errorMessage, function(value) {
+    const { path, createError } = this;
+    if (!value) return true;
+  if (Object.prototype.hasOwnProperty.call(testable, value)) {
+    return testable[value];
+  }
+    if (value.length == 11) {
+      testInProgress = fetchIdValidation({ idExterno: value })
+        .then((data) => {
+          if (data.status) return true;
+        })
+        .catch((data) => {
+          return createError({path,message:data.response.data.errors.external_id[0]});
+        }).finally(()=>{
+          testInProgress = null;
+        });
+    }else{
+      return createError({path,message:"Verificando"})
+    }
+testable[value] = testInProgress;
+    return testInProgress;
+  });
+});
 
 export default yup;

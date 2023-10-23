@@ -15,6 +15,7 @@
     -->
 
     <component
+      :sign_up_skeleton="sign_up_skeleton"
       :is="getComponentName(stepper)"
       :networks="networks"
       :categories="categories"
@@ -75,15 +76,15 @@ export default {
     const { slugPartner } = partnerNamespace.useGetters({
         slugPartner: "getPartnerSlug",
       }),
-      { slug_readonly, person_types } = useGetters({
+      { slug_readonly, person_types, sign_up_skeleton } = useGetters({
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
+        sign_up_skeleton: "getSignUpSkeleton",
+
       }),
       route = useRoute(),
       { fetchTerms } = useActions(["fetchTerms"]);
-
     let formData = {};
-
     const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
     const submit = async () => {
@@ -108,6 +109,7 @@ export default {
         slug: formData.store_name,
         // approved: 0,
         email: formData.email,
+        idexterno: formData.idExterno,
         celular:
           formData.type_person === "pf"
             ? formData.celular.length
@@ -184,6 +186,7 @@ export default {
     changedPersonType("pf");
 
     return {
+      sign_up_skeleton,
       stepper,
       docContent,
       person_types,
