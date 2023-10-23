@@ -27,7 +27,7 @@
               amount,
               min_value,
               doc_pend: doc_pend.unfilled == 1,
-              can_rescue: canRescueValue() == false,
+              can_rescue: canRescueValue() == false || doc_pend.unfilled == 1,
             }"
           />
           <RewardMoneyOrVoucher
