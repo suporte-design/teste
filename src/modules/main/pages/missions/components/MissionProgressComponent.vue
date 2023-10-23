@@ -54,14 +54,35 @@ import ShowHelperComponent from './internal-components/ShowHelperComponent.vue';
           "
         />
         <q-icon
-          v-if="mission.status.help"
+          v-if="
+            mission.status.status == 'analyzing' ||
+            mission.status.status == 'disapproved'
+              ? mission.status.help
+              : getCurrentStepContent(
+                  mission.mission.steps,
+                  mission.current_mission_steps
+                ).length
+              ? getCurrentStepContent(
+                  mission.mission.steps,
+                  mission.current_mission_steps
+                )[0].statuses.help
+              : false
+          "
           name="help"
           style="font-size: 20pt; cursor: pointer;"
           class="q-mt-xs"
           @click="helpModal = true"
         />
         <div class="col-12 q-mt-sm">
-          <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
+          <q-img
+            class="card-img"
+            :src="getImage()"
+            position="cover"
+            :ratio="16 / 9"
+            @click="
+              goToMission(mission.slug ? mission.slug : mission.mission.slug)
+            "
+          />
         </div>
         <div class="col-12 q-mt-sm">
           <basic-info-component
@@ -91,7 +112,20 @@ import ShowHelperComponent from './internal-components/ShowHelperComponent.vue';
     </div>
   </div>
   <ShowHelperComponent
-    :helper="mission.status.help"
+    :helper="
+      mission.status.status == 'analyzing' ||
+      mission.status.status == 'disapproved'
+        ? mission.status.help
+        : getCurrentStepContent(
+            mission.mission.steps,
+            mission.current_mission_steps
+          ).length
+        ? getCurrentStepContent(
+            mission.mission.steps,
+            mission.current_mission_steps
+          )[0].statuses.help
+        : ''
+    "
     v-model="helpModal"
     v-if="helpModal"
   />
@@ -165,12 +199,22 @@ export default {
         steps.find((step) => step.id === currentStepId).content,
       getCurrentStep: (steps, currentStepId) =>
         steps.find((step) => step.id === currentStepId),
+
+      goToMission: (slug) => {
+        window.open(`/mission/${slug}`, "_blank");
+      },
     };
   },
 };
 </script>
 
 <style scoped lang="scss">
+.card-img {
+  cursor: pointer;
+}
+.card-img:hover {
+  opacity: 0.8;
+}
 .card-badge {
   padding: 10px;
   margin: auto;
