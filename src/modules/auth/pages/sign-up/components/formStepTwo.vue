@@ -8,6 +8,29 @@
     >
       <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
         <Field
+          v-if="sign_up_skeleton.id_validation"
+          :name="sign_up_skeleton.id_validation.field"
+          v-slot="{ value, field, errorMessage }"
+        >
+          <q-input
+            color="dark"
+            class="q-mb-sm"
+            bottom-slots
+            dense
+            :counter="true"
+            :maxlength="11"
+            :debounce="1000"
+            :label="sign_up_skeleton.id_validation.label"
+            :mask="sign_up_skeleton.id_validation.mask"
+            :placeholder="sign_up_skeleton.id_validation.placeHolder"
+            v-bind="field"
+            :model-value="value"
+            :error-message="errorMessage"
+            :error="!!errorMessage"
+            :rules="(val) => val || createError('error')"
+          />
+        </Field>
+        <Field
           v-for="(structure, key) in structureForm"
           :key="key"
           :name="structure.name"
@@ -118,6 +141,8 @@
 import { ref, reactive } from "vue";
 import { Field, Form } from "vee-validate";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
+import yup from "@/shared/form-presets/yup";
+import { useI18n } from "vue-i18n";
 
 export default {
   emits: ["finished", "return"],
@@ -131,6 +156,10 @@ export default {
       required: true,
       type: Boolean,
     },
+    sign_up_skeleton: {
+      required: false,
+      type: Object,
+    },
   },
 
   components: {
@@ -141,9 +170,22 @@ export default {
   setup(props, root) {
     const in_request = ref(false),
       opt_in = ref(true);
+    const { t } = useI18n();
+    let extraFields = {};
+    if (props.sign_up_skeleton.id_validation) {
+      extraFields[props.sign_up_skeleton.id_validation.field] = yup
+        .string()
+        .testIdExterno()
+        .required(
+          t("forms.validation.required", {
+            label: props.sign_up_skeleton.id_validation.label,
+          })
+        );
+    }
 
     const fieldsDefinitions = [
       // ...(props.typePerson.length > 0 ? ["type_as"] : []),
+      ...(props.sign_up_skeleton.id_validation ? ["idExterno"] : []),
       ...(props.slugReadyOnly ? [] : ["store_name"]),
       "email",
       "password",
@@ -154,8 +196,11 @@ export default {
     if (structureForm.type_as)
       structureForm.type_as.options = [...props.typePerson];
 
-    const schema = build(getMappedFields(fieldsDefinitions));
-
+    let allFields = Object.assign(
+      extraFields,
+      getMappedFields(fieldsDefinitions)
+    );
+    const schema = build(allFields);
     const localInitialValues = localStorage.getItem("signUpStepTwo");
 
     let initialValues = localInitialValues

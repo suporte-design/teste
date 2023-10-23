@@ -11,6 +11,7 @@ import {
  *
  * @type {{}}
  */
+
 const data = {
   password: {
     type: "password",
