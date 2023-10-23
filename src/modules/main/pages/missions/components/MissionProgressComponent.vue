@@ -1,18 +1,22 @@
+import ShowHelperComponent from './internal-components/ShowHelperComponent.vue';
 <template>
   <div class="q-ma-sm q-pa-md default-rounded bg-white full-height">
     <div>
       <div class="row">
-        <q-badge
-          outline
-          rounded
-          :color="getBadgePaticipantColor1(mission.status.status)"
-          class="text-uppercase text-weight-bolder card-badge"
-          :label="mission.status.description"
+        <template
           v-if="
             mission.status.status == 'analyzing' ||
               mission.status.status == 'disapproved'
           "
-        />
+        >
+          <q-badge
+            outline
+            rounded
+            :color="getBadgePaticipantColor1(mission.status.status)"
+            class="text-uppercase text-weight-bolder card-badge"
+            :label="mission.status.description"
+          />
+        </template>
         <q-badge
           v-else
           rounded
@@ -49,6 +53,13 @@
               : $t('missions.no_content_sent')
           "
         />
+        <q-icon
+          v-if="mission.status.help"
+          name="help"
+          style="font-size: 20pt; cursor: pointer;"
+          class="q-mt-xs"
+          @click="helpModal = true"
+        />
         <div class="col-12 q-mt-sm">
           <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
         </div>
@@ -79,9 +90,15 @@
       </div>
     </div>
   </div>
+  <ShowHelperComponent
+    :helper="mission.status.help"
+    v-model="helpModal"
+    v-if="helpModal"
+  />
 </template>
 
 <script>
+import ShowHelperComponent from "./internal-components/ShowHelperComponent.vue";
 import { getBadgePaticipantColor } from "../helpers/script_helpers";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import BasicInfoComponent from "./BasicInfoComponent.vue";
@@ -96,6 +113,7 @@ export default {
   components: {
     BasicInfoComponent,
     ManageComponent,
+    ShowHelperComponent,
   },
 
   props: {
@@ -110,6 +128,8 @@ export default {
   },
 
   setup(props) {
+    const helpModal = ref(false);
+
     const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset, mission } = props.mission,
@@ -134,16 +154,17 @@ export default {
       colorMapping[status] || "primary";
 
     return {
+      helpModal,
       show_side,
+
+      //-- Getters
       getImage,
       getBadgePaticipantColor,
       getBadgePaticipantColor1,
-      getCurrentStepContent: (steps, currentStepId) => {
-        return steps.find((step) => step.id === currentStepId).content;
-      },
-      getCurrentStep: (steps, currentStepId) => {
-        return steps.find((step) => step.id === currentStepId);
-      },
+      getCurrentStepContent: (steps, currentStepId) =>
+        steps.find((step) => step.id === currentStepId).content,
+      getCurrentStep: (steps, currentStepId) =>
+        steps.find((step) => step.id === currentStepId),
     };
   },
 };
