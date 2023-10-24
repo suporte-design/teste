@@ -49,7 +49,6 @@ export default {
     cel: "Celular",
     celular: "Celular",
     celular_pj: "Celular do contato principal",
-
     random_key: "Chave Aleatoria",
     pf_pis_pasep: "PIS/PASEP",
     sex: "Sexo",
