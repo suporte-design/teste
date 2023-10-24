@@ -10,11 +10,13 @@
       <p class="text-justify" v-html="$t('account.contact_details_message')" />
       <p
         class="text-justify q-pb-none text-weight-bold q-mb-none"
-        v-html="$t('account.change_email_message')"
+        v-html="
+          $t('account.change_email_message', { value: 'suporte@flip.net.br' })
+        "
       />
     </div>
 
-    <div class="q-mr-md q-ml-md">
+    <div class="q-mr-md q-ml-md" v-if="in_request">
       <div class="q-mb-md" v-for="(field, i) in partnerData" :key="i">
         <field-to-validate-component
           v-if="field.isValidate"
@@ -28,6 +30,9 @@
           @verifyOrChange="setAction($event)"
         />
       </div>
+    </div>
+    <div class="q-mr-md q-ml-md" v-else>
+      <contact-details-skeleton />
     </div>
   </q-intersection>
 
@@ -50,6 +55,7 @@ import FieldToValidateComponent from "./verification-components/FieldToValidateC
 import FieldToUpdateComponent from "./verification-components/FieldToUpdateComponent.vue";
 import ValidateOrChangeEmail from "./verification-components/ValidateOrChangeEmail.vue";
 import ValidateOrChangeCelular from "./verification-components/ValidateOrChangeCelular.vue";
+import ContactDetailsSkeleton from "./skeletons/ContactDetailsSkeleton.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import { defineComponent, onMounted, ref } from "vue";
@@ -65,6 +71,7 @@ export default defineComponent({
     ValidateOrChangeCelular,
     FieldToValidateComponent,
     FieldToUpdateComponent,
+    ContactDetailsSkeleton,
   },
 
   setup() {
@@ -78,7 +85,9 @@ export default defineComponent({
         partnerData: "getPartnerChallenges",
       });
 
-    onMounted(async () => await fetchPartnerChallenges());
+    onMounted(() => {
+      fetchPartnerChallenges().finally(() => (in_request.value = true));
+    });
 
     return {
       in_request,
