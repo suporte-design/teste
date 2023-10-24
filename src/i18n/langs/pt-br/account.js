@@ -6,7 +6,7 @@ export default {
   contact_details_message:
     "Mantenha seus dados atualizados para que possamos entrar em contato com você.",
   change_email_message:
-    "Caso não consiga realizar a verificação ou alteração entre em contato com o suporte <b>suporte@flip.net.br</b>",
+    "Caso não consiga realizar a verificação ou alteração entre em contato com o suporte <b>{value}</b>",
   account: "Meus Dados",
   address: "Endereço",
   bank_account: "Dados Bancários",
