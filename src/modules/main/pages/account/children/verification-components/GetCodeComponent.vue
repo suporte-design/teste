@@ -3,12 +3,14 @@
     <div class="col-2" v-for="(e, i) in code" :key="i">
       <q-input
         filled
-        placeholder="0"
+        placeholder="X"
         class="q-pa-sm"
         mask="X"
         v-model="e.char"
         style="font-size: 20pt"
         @paste="handlePaste(i)"
+        :data-index="i"
+        @update:model-value="handleGoNext()"
       />
     </div>
   </div>
@@ -58,9 +60,19 @@ export default {
       }, 0);
     };
 
-    watch(code.value, () => getCode());
+    const handleGoNext = () => {
+      const index = code.value.findIndex((i) => i.char === "");
+      if (index !== -1) {
+        const input = document.querySelector(`input[data-index="${index}"]`);
+        input.focus();
+      }
+    };
 
-    return { code, getCode, handlePaste };
+    watch(code.value, () => {
+      getCode();
+    });
+
+    return { code, getCode, handlePaste, handleGoNext };
   },
 };
 </script>
