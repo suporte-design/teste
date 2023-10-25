@@ -171,7 +171,8 @@ export default {
         color: "black",
         tooltip: t("missions.progress_actions.progress_tooltip"),
         action: () => showModal("show"),
-        condition: status.status !== "analyzing",
+        condition:
+          status.status !== "analyzing" && status.status !== "disapproved",
       },
       {
         icon: "upload",
@@ -185,7 +186,8 @@ export default {
         color: "red",
         tooltip: t("missions.progress_actions.exit_tooltip"),
         action: () => showModal("exit"),
-        condition: true,
+        condition:
+          status.status !== "analyzing" && status.status !== "disapproved",
       },
     ];
 

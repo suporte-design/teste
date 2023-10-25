@@ -26,7 +26,7 @@
       <q-btn
         label="Alterar"
         color="white"
-        :disabled="!field.validated"
+        :disabled="field.type != 'celular' ? !field.validated : false"
         class="bg-black q-pa-md q-ml-sm"
         @click="
           verifyOrChange('change', {

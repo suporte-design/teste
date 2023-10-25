@@ -7,7 +7,7 @@
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('Resgatar')"
+      :label="$t('visualizar')"
     />
     <q-dialog v-model="bar" persistent position="bottom">
       <q-card

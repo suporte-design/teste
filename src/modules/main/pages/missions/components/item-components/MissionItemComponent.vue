@@ -45,11 +45,27 @@
         class="col-12 col-md-5"
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
-        <q-item-label
-          lines="1"
-          class="q-mb-md q-mt-md text-weight-bold text-uppercase text-justify card-title"
-          >{{ $t("missions.description") }}</q-item-label
-        >
+        <div class="row">
+          <div class="col-8">
+            <q-item-label
+              lines="1"
+              class="q-mb-md q-mt-md text-weight-bold text-uppercase text-justify card-title"
+              >{{ $t("missions.description") }}
+            </q-item-label>
+          </div>
+          <div class="col-4" align="right">
+            <q-badge
+              @click="finishedModal = true"
+              :color="getBadgeColor(mission.status.status)"
+              v-if="tab == 'finished'"
+              class="text-uppercase text-weight-bolder card-badge"
+              style="border-radius: 10px; cursor: pointer;"
+            >
+              {{ mission.status.description }}
+            </q-badge>
+          </div>
+        </div>
+
         <div class="text-justify">
           <div v-if="hasDescription(tab)">
             <q-item-label lines="3" class="card-data">
@@ -162,6 +178,16 @@ export default {
       return description ? true : false;
     };
 
+    const colorMapping = {
+      approved: "green-7",
+      cancelled: "red-7",
+      blocked: "grey-7",
+      analyzing: "blue-7",
+      disapproved: "red-9",
+    };
+
+    const getBadgeColor = (status) => colorMapping[status] || "primary";
+
     return {
       finishedModal,
       getFinishedDetails,
@@ -169,6 +195,7 @@ export default {
       getImage,
       getDetails,
       hasDescription,
+      getBadgeColor,
     };
   },
 };
@@ -176,6 +203,9 @@ export default {
 
 <style scoped lang="scss">
 @import "src/styles/app.scss";
+.card-badge {
+  padding: 10px;
+}
 
 .card-title {
   font-size: $cardTitle;

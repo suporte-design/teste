@@ -6,8 +6,9 @@
       unelevated
       color="dark"
       :loading="recuse_in_request"
-      :label="$t('Resgatar')"
+      :label="$t('visualizar')"
       style="border-radius: 10px;"
+      :disabled="data.can_rescue"
     />
 
     <q-dialog v-model="bar" full-width :maximized="true">

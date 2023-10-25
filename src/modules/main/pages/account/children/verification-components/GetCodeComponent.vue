@@ -7,7 +7,8 @@
         class="q-pa-sm"
         mask="X"
         v-model="e.char"
-        style="font-size: 20pt; "
+        style="font-size: 20pt"
+        @paste="handlePaste(i)"
       />
     </div>
   </div>
@@ -43,9 +44,23 @@ export default {
       emit("getCode", chars.join(""));
     };
 
+    const handlePaste = (index) => {
+      setTimeout(() => {
+        const clipboardData = navigator.clipboard.readText();
+        clipboardData.then((data) => {
+          const chars = data.split("");
+          chars.forEach((char, i) => {
+            if (index + i < code.value.length) {
+              code.value[index + i].char = char;
+            }
+          });
+        });
+      }, 0);
+    };
+
     watch(code.value, () => getCode());
 
-    return { code, getCode };
+    return { code, getCode, handlePaste };
   },
 };
 </script>

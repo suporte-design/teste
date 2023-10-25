@@ -65,12 +65,11 @@ export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
   dispatch("fetchFinishedMissions", {
-    status: ["finished", "paid", "awarded"],
+    status: ["finished", "paid", "awarded", "disapproved"],
   });
 };
 
 export const fetchMissions = ({ dispatch }, payload) => {
-
   return new Promise((resolve, reject) => {
     services.missions
       .getMissions(payload)

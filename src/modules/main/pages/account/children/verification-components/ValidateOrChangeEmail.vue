@@ -82,10 +82,12 @@
                   'text-grey-8': inTime > 0,
                   'text-primary': inTime == 0,
                 }"
-                :style="`cursor: ${inTime > 0 ? 'wait' : 'pointer'}`"
-                @click="resend"
               >
-                Não recebeu o código? Clique aqui para reenviar.
+                <span
+                  @click="resend"
+                  :style="`cursor: ${inTime > 0 ? 'wait' : 'pointer'}`"
+                  >Não recebeu o código? Clique aqui para reenviar.</span
+                >
                 {{ inTime ? `(${inTime}s)` : "" }}
               </div>
             </q-card-section>
