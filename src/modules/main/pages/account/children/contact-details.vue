@@ -9,7 +9,7 @@
     >
       <p class="text-justify" v-html="$t('account.contact_details_message')" />
       <p
-        class="text-justify q-pb-none text-weight-bold q-mb-none"
+        class="text-justify q-pb-none q-mb-none"
         v-html="
           $t('account.change_email_message', { value: 'suporte@flip.net.br' })
         "
@@ -42,6 +42,7 @@
     :data="dataToValidateOrVerify"
     @changeOrVerify="showEmailModal = false"
   />
+  
   <ValidateOrChangeCelular
     v-if="showCelularModal"
     v-model="showCelularModal"

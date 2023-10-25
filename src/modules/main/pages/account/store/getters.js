@@ -1,4 +1,5 @@
 import { baseURL } from "@/shared/http/api";
+import { formatDate } from "@/shared/helpers/numbersManipulation";
 
 /**
  * @param state
@@ -115,11 +116,10 @@ export const getPartnerChallenges = ({ partner_challenges }) => {
       isValidate: challenges.includes("email"),
       ...(challenges.includes("email")
         ? {
-            validated: partner_challenges.email_principal_validated_at
-              ? true
-              : false,
-            validated_at: partner_challenges.email_principal_validated_at
-              ? "Verificado"
+            validated: partner_challenges.email_validated_at ? true : false,
+            validated_at: partner_challenges.email_validated_at
+              ? "Verificado em " +
+              formatDate(partner_challenges.email_validated_at)
               : "Não verificado",
           }
         : {}),
@@ -136,7 +136,8 @@ export const getPartnerChallenges = ({ partner_challenges }) => {
         ? {
             validated: partner_challenges.celular_validated_at ? true : false,
             validated_at: partner_challenges.celular_validated_at
-              ? "Verificado"
+              ? "Verificado em " +
+                formatDate(partner_challenges.celular_validated_at)
               : "Não verificado",
           }
         : {}),

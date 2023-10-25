@@ -82,10 +82,12 @@
                   'text-grey-8': inTime > 0,
                   'text-primary': inTime == 0,
                 }"
-                :style="`cursor: ${inTime > 0 ? 'wait' : 'pointer'}`"
-                @click="resend"
               >
-                Não recebeu o código? Clique aqui para reenviar.
+                <span
+                  @click="resend"
+                  :style="`cursor: ${inTime > 0 ? 'wait' : 'pointer'}`"
+                  >Não recebeu o código? Clique aqui para reenviar.</span
+                >
                 {{ inTime ? `(${inTime}s)` : "" }}
               </div>
             </q-card-section>
@@ -135,7 +137,7 @@ export default {
   setup(props, { emit }) {
     const { t } = useI18n();
 
-    const step = ref(0);
+    const step = ref(1);
     const code = ref("");
     const inTime = ref(0);
     const newEmail = ref("");
@@ -214,7 +216,7 @@ export default {
     };
 
     onMounted(() => {
-      props.data.action == "verify" ? (step.value = 1) : (step.value = 0);
+      props.data.action == "verify" ? (step.value = 1) : (step.value = 1);
     });
 
     return {

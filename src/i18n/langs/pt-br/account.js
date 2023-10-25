@@ -6,7 +6,7 @@ export default {
   contact_details_message:
     "Mantenha seus dados atualizados para que possamos entrar em contato com você.",
   change_email_message:
-    "Caso não consiga realizar a verificação ou alteração entre em contato com o suporte <b>{value}</b>",
+    "Por medida de segurança, o e-mail somente pode ser alterado mediante a alteração do e-mail anterior. Caso você não consiga alterar seu e-mail, você deve validar o seu e-mail antes de alterá-lo, se estiver com problemas entre em contato com o <b>{value}</b>",
   account: "Meus Dados",
   address: "Endereço",
   bank_account: "Dados Bancários",
