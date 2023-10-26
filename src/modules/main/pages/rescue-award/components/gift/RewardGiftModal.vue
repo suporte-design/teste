@@ -30,7 +30,6 @@
           </q-btn>
         </q-bar>
         <q-card-section>
-          {{ data.option.min_rescue_value }}
           <reward-card-information
             :data="data.point.toFixed(2)"
             v-if="!disabled"
