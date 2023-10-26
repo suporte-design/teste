@@ -14,7 +14,7 @@
         label="Verificar"
         class="q-pa-md"
         :loading="in_request"
-        :disabled="field.validated"
+        v-if="!field.validated"
         @click="
           verifyOrChange('verify', {
             type: field.type,
@@ -47,12 +47,12 @@
     }"
     :label="field.validated_at"
   />
-  <div v-if="$q.screen.width <= 800" align="right">
+  <div v-if="$q.screen.width <= 800" align="right" class="q-mt-sm">
     <q-btn
       label="Verificar"
       class="q-pa-md"
       :loading="in_request"
-      :disabled="field.validated"
+      v-if="!field.validated"
       @click="
         verifyOrChange('verify', {
           type: field.type,
