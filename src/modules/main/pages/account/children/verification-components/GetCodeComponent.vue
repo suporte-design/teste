@@ -1,16 +1,12 @@
 <template>
   <div class="row q-mt-md">
-    <div class="col-2" v-for="(e, i) in code" :key="i">
+    <div class="col-9 q-mr-auto q-ml-auto">
       <q-input
         filled
-        placeholder="X"
-        class="q-pa-sm"
-        mask="X"
-        v-model="e.char"
-        style="font-size: 20pt"
-        @paste="handlePaste(i)"
-        :data-index="i"
-        @update:model-value="handleGoNext()"
+        placeholder="X-X-X-X-X-X"
+        class="q-pa-sm q-text-center input"
+        mask="#-#-#-#-#-#"
+        v-model="code"
       />
     </div>
   </div>
@@ -32,47 +28,22 @@ export default {
   emits: ["getCode"],
 
   setup(props, { emit }) {
-    const code = ref([
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-    ]);
-
+    const code = ref("");
     const getCode = () => {
-      const chars = code.value.map((i) => i.char);
-      emit("getCode", chars.join(""));
+      emit("getCode", code.value.replace(/-/g, ""));
     };
 
-    const handlePaste = (index) => {
-      setTimeout(() => {
-        const clipboardData = navigator.clipboard.readText();
-        clipboardData.then((data) => {
-          const chars = data.split("");
-          chars.forEach((char, i) => {
-            if (index + i < code.value.length) {
-              code.value[index + i].char = char;
-            }
-          });
-        });
-      }, 0);
-    };
+    watch(code, () => getCode());
 
-    const handleGoNext = () => {
-      const index = code.value.findIndex((i) => i.char === "");
-      if (index !== -1) {
-        const input = document.querySelector(`input[data-index="${index}"]`);
-        input.focus();
-      }
-    };
-
-    watch(code.value, () => {
-      getCode();
-    });
-
-    return { code, getCode, handlePaste, handleGoNext };
+    return { code, getCode };
   },
 };
 </script>
+
+<style scoped>
+.input,
+.input::placeholder {
+  text-align: center !important;
+  font-size: 2rem !important;
+}
+</style>
