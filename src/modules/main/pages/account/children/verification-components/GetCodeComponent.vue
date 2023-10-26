@@ -29,7 +29,9 @@ export default {
 
   setup(props, { emit }) {
     const code = ref("");
-    const getCode = () => emit("getCode", code.value.replace(/-/g, ""));
+    const getCode = () => {
+      emit("getCode", code.value.replace(/-/g, ""));
+    };
 
     watch(code, () => getCode());
 
