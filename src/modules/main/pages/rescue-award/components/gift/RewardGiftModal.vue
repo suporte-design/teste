@@ -315,10 +315,24 @@ export default {
 
       filterGifts,
       sumOrMinus: (type) => {
+        const minValue = parseFloat(props.data.option.min_rescue_value);
+
         const currentValue = parseFloat(valueWithTax.value);
         const increment = type === "add" ? 50 : -50;
-        const newValue = (currentValue + increment).toFixed(2);
-        valueWithTax.value = newValue;
+
+        // Verifique se o currentValue é igual ao minValue e o tipo é "add" (soma)
+        if (currentValue === minValue && type === "add") {
+          valueWithTax.value = (50).toFixed(2);
+        } else {
+          let newValue = (currentValue + increment).toFixed(2);
+
+          // Certifique-se de que newValue nunca seja menor que minValue
+          if (parseFloat(newValue) < minValue) {
+            newValue = minValue.toFixed(2);
+          }
+
+          valueWithTax.value = newValue;
+        }
       },
     };
   },
