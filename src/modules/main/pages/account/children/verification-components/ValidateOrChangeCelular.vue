@@ -226,7 +226,7 @@ export default {
     };
 
     onMounted(() => {
-      props.data.action == "verify" ? (step.value = 1) : (step.value = 1);
+      props.data.action == "verify" ? (step.value = 1) : (step.value = 0);
     });
 
     return {
