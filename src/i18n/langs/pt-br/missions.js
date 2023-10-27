@@ -31,11 +31,11 @@ export default {
   show_rewards: "Ver prêmios",
 
   credit_if_complete_show:
-    " Ganhe até <b>{ value } créditos</b> ao completar essa missão!",
+    " Você poderá ganhar até <b>{ value } créditos</b> durante essa missão!",
   credit_if_complete_with_reward:
-    " Ganhe até <b>{ value } créditos + prêmios</b> ao completar essa missão!",
+    " Você poderá ganhar <b>{ value } créditos + recebíveis</b> durante essa missão!",
   credit_if_complete_only_reward:
-    " Ganhe <b>prêmios</b> ao completar essa missão!",
+    " Você poderá ganhar <b>recebíveis</b> durante esta missão!",
   only_reward: " Ganhe bonificação por suas vendas!",
 
   statuses: {
