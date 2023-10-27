@@ -1,14 +1,12 @@
 <template>
   <div class="row q-mt-md">
-    <div class="col-2" v-for="(e, i) in code" :key="i">
+    <div class="col-9 q-mr-auto q-ml-auto">
       <q-input
         filled
-        placeholder="0"
-        class="q-pa-sm"
-        mask="X"
-        v-model="e.char"
-        style="font-size: 20pt"
-        @paste="handlePaste(i)"
+        placeholder="X-X-X-X-X-X"
+        class="q-pa-sm q-text-center input"
+        mask="#-#-#-#-#-#"
+        v-model="code"
       />
     </div>
   </div>
@@ -30,37 +28,22 @@ export default {
   emits: ["getCode"],
 
   setup(props, { emit }) {
-    const code = ref([
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-      { char: "" },
-    ]);
-
+    const code = ref("");
     const getCode = () => {
-      const chars = code.value.map((i) => i.char);
-      emit("getCode", chars.join(""));
+      emit("getCode", code.value.replace(/-/g, ""));
     };
 
-    const handlePaste = (index) => {
-      setTimeout(() => {
-        const clipboardData = navigator.clipboard.readText();
-        clipboardData.then((data) => {
-          const chars = data.split("");
-          chars.forEach((char, i) => {
-            if (index + i < code.value.length) {
-              code.value[index + i].char = char;
-            }
-          });
-        });
-      }, 0);
-    };
+    watch(code, () => getCode());
 
-    watch(code.value, () => getCode());
-
-    return { code, getCode, handlePaste };
+    return { code, getCode };
   },
 };
 </script>
+
+<style scoped>
+.input,
+.input::placeholder {
+  text-align: center !important;
+  font-size: 2rem !important;
+}
+</style>

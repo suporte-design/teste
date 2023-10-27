@@ -75,7 +75,7 @@
               />
               <get-code-component @getCode="setCode($event)" />
             </q-card-section>
-            <q-card-section class="q-pt-none q-mt-md">
+            <q-card-section class="q-pt-none q-mt-md q-mb-md">
               <div
                 class="text-justify"
                 :class="{
@@ -85,7 +85,11 @@
               >
                 <span
                   @click="resend"
-                  :style="`cursor: ${inTime > 0 ? 'wait' : 'pointer'}`"
+                  :style="
+                    `cursor: ${
+                      inTime > 0 ? 'wait' : 'pointer'
+                    }; font-size: 0.9em;`
+                  "
                   >Não recebeu o código? Clique aqui para reenviar.</span
                 >
                 {{ inTime ? `(${inTime}s)` : "" }}
@@ -216,7 +220,7 @@ export default {
     };
 
     onMounted(() => {
-      props.data.action == "verify" ? (step.value = 1) : (step.value = 0);
+      props.data.action == "verify" ? (step.value = 1) : (step.value = 1);
     });
 
     return {
