@@ -45,6 +45,13 @@
                 </template>
               </q-input>
             </q-card-section>
+            <q-card-section class="q-pt-none" v-if="!isValidCelular">
+              <div
+                class="bg-red-2 q-pa-md text-justify q-mb-md"
+                style="border-radius: 5px;"
+                v-html="$t(errorMessage)"
+              />
+            </q-card-section>
             <q-card-actions align="center">
               <q-btn
                 unelevated
@@ -144,7 +151,7 @@ export default {
     const step = ref(0);
     const inTime = ref(0);
     const newCelular = ref("");
-    const isValidCelular = ref(false);
+    const isValidCelular = ref(true);
     const in_request_validate = ref(false);
     const in_request_update = ref(false);
     const errorMessage = ref("O campo email já está sendo utilizado");
@@ -175,6 +182,7 @@ export default {
           }).then(() => (step.value = 1));
         })
         .catch(({ errors }) => {
+          alert(errors.celular[0]);
           errorMessage.value = errors.celular[0];
           isValidCelular.value = false;
         })
@@ -219,7 +227,7 @@ export default {
     };
 
     onMounted(() => {
-      props.data.action == "verify" ? (step.value = 1) : (step.value = 0);
+      props.data.action == "verify" ? (step.value = 1) : (step.value = 1);
     });
 
     return {
@@ -227,6 +235,8 @@ export default {
       code,
       inTime,
       newCelular,
+      errorMessage,
+      isValidCelular,
       in_request_validate,
       in_request_update,
       submit,
