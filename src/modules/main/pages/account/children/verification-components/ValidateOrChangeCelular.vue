@@ -182,7 +182,6 @@ export default {
           }).then(() => (step.value = 1));
         })
         .catch(({ errors }) => {
-          alert(errors.celular[0]);
           errorMessage.value = errors.celular[0];
           isValidCelular.value = false;
         })
