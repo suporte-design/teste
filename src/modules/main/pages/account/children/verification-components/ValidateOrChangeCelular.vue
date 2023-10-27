@@ -195,14 +195,18 @@ export default {
         code: code.value,
         hash: challenge_code.value,
       })
-        .then(() => {
-          notifySuccess(
-            props.data.action == "verify"
-              ? t("account.validate_or_change.celular.verified")
-              : t("account.validate_or_change.celular.updated")
-          );
-          fetchPartnerChallenges();
-          emit("changeOrVerify");
+        .then((res) => {
+          if (res.validated == true) {
+            notifySuccess(
+              props.data.action == "verify"
+                ? t("account.validate_or_change.celular.verified")
+                : t("account.validate_or_change.celular.updated")
+            );
+            fetchPartnerChallenges();
+            emit("changeOrVerify");
+          } else {
+            notifyError(t("account.validate_or_change.invalid_code"));
+          }
         })
         .catch(() => notifyError(t("account.validate_or_change.invalid_code")))
         .finally(() => (in_request_update.value = false));
