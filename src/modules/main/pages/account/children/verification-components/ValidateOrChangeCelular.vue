@@ -196,7 +196,6 @@ export default {
         hash: challenge_code.value,
       })
         .then((res) => {
-          console.log(res);
           if (res.validated == true) {
             notifySuccess(
               props.data.action == "verify"
