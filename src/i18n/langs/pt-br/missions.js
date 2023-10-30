@@ -25,7 +25,7 @@ export default {
   reward_side_label: "Premiação",
   paid_value_ok: "Efetuado",
   paid_value_waiting: "Aguardando",
-  rewards_ok: "Prêmio enviado",
+  rewards_ok: "Concluído",
   rewards_waiting: "Aguardando envio",
   shipping_details: "Detalhes do envio:",
   show_rewards: "Ver prêmios",
