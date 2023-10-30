@@ -1,10 +1,16 @@
 <template>
   <div class="row q-mt-md">
-    <div class="col-9 q-mr-auto q-ml-auto">
+    <div
+      class=" q-mr-auto q-ml-auto"
+      :class="{
+        'col-7': $q.screen.width <= 800,
+        'col-5': $q.screen.width > 800,
+      }"
+    >
       <q-input
         filled
         placeholder="X-X-X-X-X-X"
-        class="q-pa-sm q-text-center input"
+        class="q-pa-sm q-text-center input q-self-center "
         mask="#-#-#-#-#-#"
         v-model="code"
       />
@@ -40,10 +46,8 @@ export default {
 };
 </script>
 
-<style scoped>
-.input,
-.input::placeholder {
-  text-align: center !important;
-  font-size: 2rem !important;
+<style scoped lang="scss">
+.input {
+  font-size: 1.5rem;
 }
 </style>

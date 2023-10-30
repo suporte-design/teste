@@ -45,6 +45,13 @@
                 </template>
               </q-input>
             </q-card-section>
+            <q-card-section class="q-pt-none" v-if="!isValidCelular">
+              <div
+                class="bg-red-2 q-pa-md text-justify q-mb-md"
+                style="border-radius: 5px;"
+                v-html="$t(errorMessage)"
+              />
+            </q-card-section>
             <q-card-actions align="center">
               <q-btn
                 unelevated
@@ -144,7 +151,7 @@ export default {
     const step = ref(0);
     const inTime = ref(0);
     const newCelular = ref("");
-    const isValidCelular = ref(false);
+    const isValidCelular = ref(true);
     const in_request_validate = ref(false);
     const in_request_update = ref(false);
     const errorMessage = ref("O campo email já está sendo utilizado");
@@ -188,14 +195,18 @@ export default {
         code: code.value,
         hash: challenge_code.value,
       })
-        .then(() => {
-          notifySuccess(
-            props.data.action == "verify"
-              ? t("account.validate_or_change.celular.verified")
-              : t("account.validate_or_change.celular.updated")
-          );
-          fetchPartnerChallenges();
-          emit("changeOrVerify");
+        .then((res) => {
+          if (res.validated == true) {
+            notifySuccess(
+              props.data.action == "verify"
+                ? t("account.validate_or_change.celular.verified")
+                : t("account.validate_or_change.celular.updated")
+            );
+            fetchPartnerChallenges();
+            emit("changeOrVerify");
+          } else {
+            notifyError(t("account.validate_or_change.invalid_code"));
+          }
         })
         .catch(() => notifyError(t("account.validate_or_change.invalid_code")))
         .finally(() => (in_request_update.value = false));
@@ -227,6 +238,8 @@ export default {
       code,
       inTime,
       newCelular,
+      errorMessage,
+      isValidCelular,
       in_request_validate,
       in_request_update,
       submit,

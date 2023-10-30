@@ -374,8 +374,8 @@ export const fetchValidateChallenge = ({}, payload) => {
   return new Promise((resolve, reject) => {
     services.account
       .validateChallenge({}, payload)
-      .then(() => {
-        resolve();
+      .then((response) => {
+        resolve(response);
       })
       .catch((error) => {
         showFailMessages(error.errors);
