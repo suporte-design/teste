@@ -73,4 +73,16 @@ export default {
     url: "api/challenge/{type}/validate/{hash}/{code}",
     baseURL: baseUrlXmailing,
   }),
+
+  sendChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/send/{hash}/{value}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  validateChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/validate/{hash}/{code}",
+    baseURL: baseUrlXmailing,
+  }),
 };
