@@ -26,6 +26,12 @@ const data = {
     label: labels.password,
     icon: "lock",
   },
+  passwordConfirmation: {
+    type: "password",
+    name: "passwordConfirmation",
+    label: labels.passwordConfirmation,
+    icon: "lock",
+  },
   complete_name: {
     name: "complete_name",
     label: labels.complete_name,

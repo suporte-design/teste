@@ -68,6 +68,7 @@
             :label="structure.label"
             :error-message="errorMessage"
             :error="!!errorMessage"
+            @updated="setFields(value)"
           >
             <template v-slot:append>
               <q-icon
@@ -86,10 +87,41 @@
                 @click="alert = true"
               />
             </template>
+            <template
+              v-slot:after
+              v-if="$q.screen.width > 800 && structure.name === 'email'"
+            >
+              <q-btn
+                dense
+                label="Verificar"
+                class="bg-black text-white"
+                :loading="in_request_email_validate"
+                @click="openValidateEmail(value)"
+                :disable="
+                  errorMessage == undefined && typeof value == 'string'
+                    ? false
+                    : true
+                "
+                v-if="isEmailValidated == false"
+              />
+              <q-btn
+                dense
+                round
+                icon="check"
+                color="green"
+                text-color="white"
+                v-else
+              />
+            </template>
           </q-input>
         </Field>
         <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
+
+      <div class="bg-yellow-3 q-pa-sm default-rounded q-mt-sm">
+        Para finalizar o cadastro, você precisa antes <b>verificar</b> seu
+        e-mail.
+      </div>
 
       <div class="q-mt-lg row">
         <div class="col-12 col-sm-6">
@@ -107,7 +139,7 @@
             color="white"
             type="submit"
             :loading="in_request"
-            :disable="in_request"
+            :disable="in_request || !isEmailValidated"
             class="width-100 bg-grey-10"
             :label="$t('global.register')"
           />
@@ -135,12 +167,27 @@
         </q-card-actions>
       </q-card>
     </q-dialog>
+
+    <ValidateEmailExt
+      v-model="validateEmail"
+      :email="emailField"
+      :hash="emailHash"
+      @resend="openValidateEmail('', true)"
+      @verify="verified()"
+    />
   </q-intersection>
 </template>
+
 <script>
-import { ref, reactive } from "vue";
-import { Field, Form } from "vee-validate";
+import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
+import { Field, Form } from "vee-validate";
+import { ref, reactive } from "vue";
+
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+const accountNamespace = createNamespacedHelpers("account");
+const authNamespace = createNamespacedHelpers("auth");
+
 import yup from "@/shared/form-presets/yup";
 import { useI18n } from "vue-i18n";
 
@@ -165,12 +212,27 @@ export default {
   components: {
     Field,
     Form,
+    ValidateEmailExt,
   },
 
   setup(props, root) {
-    const in_request = ref(false),
-      opt_in = ref(true);
     const { t } = useI18n();
+
+    const in_request = ref(false),
+      in_request_email_validate = ref(false),
+      opt_in = ref(true),
+      emailField = ref(""),
+      emailHash = ref(""),
+      validateEmail = ref(false),
+      isEmailValidated = ref(false);
+
+    const { fetchSendChallengeExt } = accountNamespace.useActions([
+        "fetchSendChallengeExt",
+      ]),
+      { challengeCodes } = authNamespace.useGetters({
+        challengeCodes: "getSignUpSkeletonChallengeCodes",
+      });
+
     let extraFields = {};
     if (props.sign_up_skeleton.id_validation) {
       extraFields[props.sign_up_skeleton.id_validation.field] = yup
@@ -184,11 +246,11 @@ export default {
     }
 
     const fieldsDefinitions = [
-      // ...(props.typePerson.length > 0 ? ["type_as"] : []),
       ...(props.sign_up_skeleton.id_validation ? ["idExterno"] : []),
       ...(props.slugReadyOnly ? [] : ["store_name"]),
       "email",
       "password",
+      "passwordConfirmation",
     ];
 
     const structureForm = reactive(getStructure(fieldsDefinitions));
@@ -215,23 +277,48 @@ export default {
       root.emit("finished", { data, goTo: 3 });
     };
 
-    const returnForm = () => {
-      root.emit("return");
+    const returnForm = () => root.emit("return");
+
+    const openValidateEmail = (value, resent = false) => {
+      in_request_email_validate.value = true;
+      emailField.value = emailField.value ? emailField.value : value;
+      emailHash.value = challengeCodes.value.find(
+        (e) => e.channel == "email"
+      ).hash;
+      fetchSendChallengeExt({
+        value,
+        type: "email",
+        hash: emailHash.value,
+      })
+        .then(() => (resent == false ? (validateEmail.value = true) : null))
+        .finally(() => (in_request_email_validate.value = false));
     };
 
     return {
       opt_in,
       schema,
       in_request,
+      emailField,
+      emailHash,
+      validateEmail,
+      isEmailValidated,
       initialValues,
       structureForm,
+      challengeCodes,
+      in_request_email_validate,
       onSubmit,
+      openValidateEmail,
       returnForm,
       alert: ref(false),
       passwordIconClick: function() {
         if (structureForm.password.type === "text")
           structureForm.password.type = "password";
         else structureForm.password.type = "text";
+      },
+
+      verified: () => {
+        isEmailValidated.value = true;
+        validateEmail.value = false;
       },
     };
   },

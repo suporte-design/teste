@@ -6,7 +6,7 @@
     />
     <div class="text-center">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
-      <q-item-label class="q-mb-md subtitle text-grey-9">{{
+      <q-item-label class=" subtitle text-grey-9">{{
         layout.subtitle
       }}</q-item-label>
     </div>
@@ -70,7 +70,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const stepper = ref(2),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({
@@ -80,7 +80,6 @@ export default {
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
         sign_up_skeleton: "getSignUpSkeleton",
-
       }),
       route = useRoute(),
       { fetchTerms } = useActions(["fetchTerms"]);

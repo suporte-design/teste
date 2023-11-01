@@ -324,6 +324,10 @@ export const setChallengeCode = ({ commit }, payload) => {
   commit(types.SET_CHALLENGE_CODE, payload);
 };
 
+export const setChallengeExtCode = ({ commit }, payload) => {
+  commit(types.SET_CHALLENGE_EXT_CODE, payload);
+};
+
 export const fetchPartnerChallenges = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.account
@@ -394,6 +398,41 @@ export const fetchResendChallenge = ({}, payload) => {
       })
       .catch((error) => {
         showNotifyFailToResponses(error);
+        reject(error.errors);
+      });
+  });
+};
+
+/**
+ * challenge external
+ */
+
+export const fetchSendChallengeExt = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .sendChallengeExt({}, payload)
+      .then((res) => {
+        console.log(res);
+        dispatch("setChallengeExtCode", "awdawd");
+        resolve();
+      })
+      .catch((error) => {
+        showFailMessages(error.errors);
+        reject(error.errors);
+      });
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchValidateChallengeExt = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .validateChallengeExt({}, payload)
+      .then((response) => {
+        resolve(response);
+      })
+      .catch((error) => {
+        showFailMessages(error.errors);
         reject(error.errors);
       });
   });
