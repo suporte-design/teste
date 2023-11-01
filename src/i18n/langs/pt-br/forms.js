@@ -84,7 +84,7 @@ export default {
     site: "Site",
 
     Refpassword: "Senha",
-    passwordConfirmation: "Confirmação",
+    passwordConfirmation: "Confirmação de senha",
     code: "Código",
     password: "Senha",
     currentPassword: "Senha atual",

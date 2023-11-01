@@ -80,6 +80,9 @@ export const userId = ({ user }) => user.id || null;
 export const getSignUpSkeleton = ({ sign_up_skeleton }) =>
   sign_up_skeleton || {};
 
+export const getSignUpSkeletonChallengeCodes = ({ sign_up_skeleton }) =>
+  sign_up_skeleton.challenge_links || {};
+
 export const getSignUpCnaes = ({ sign_up_skeleton }) =>
   sign_up_skeleton.cnaes || {};
 
