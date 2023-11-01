@@ -87,10 +87,7 @@
                 @click="alert = true"
               />
             </template>
-            <template
-              v-slot:after
-              v-if="$q.screen.width > 800 && structure.name === 'email'"
-            >
+            <template v-slot:after v-if="structure.name === 'email'">
               <q-btn
                 dense
                 label="Verificar"
