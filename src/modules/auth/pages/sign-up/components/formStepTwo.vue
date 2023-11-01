@@ -115,7 +115,10 @@
         <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       </q-card-section>
 
-      <div class="bg-yellow-3 q-pa-sm default-rounded q-mt-sm">
+      <div
+        class="bg-yellow-3 q-pa-sm default-rounded q-mt-sm"
+        v-if="isEmailValidated == false"
+      >
         Para finalizar o cadastro, você precisa antes <b>verificar</b> seu
         e-mail.
       </div>
