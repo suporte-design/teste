@@ -33,9 +33,9 @@ export default {
   credit_if_complete_show:
     " Você poderá ganhar até <b>{ value } créditos</b> durante essa missão!",
   credit_if_complete_with_reward:
-    " Você poderá ganhar <b>{ value } créditos + recebíveis</b> durante essa missão!",
+    " Você poderá ganhar <b>{ value } créditos + recebidos</b> durante essa missão!",
   credit_if_complete_only_reward:
-    " Você poderá ganhar <b>recebíveis</b> durante esta missão!",
+    " Você poderá ganhar <b>recebidos</b> durante esta missão!",
   only_reward: " Ganhe bonificação por suas vendas!",
 
   statuses: {
