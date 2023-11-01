@@ -25,17 +25,17 @@ export default {
   reward_side_label: "Premiação",
   paid_value_ok: "Efetuado",
   paid_value_waiting: "Aguardando",
-  rewards_ok: "Prêmio enviado",
+  rewards_ok: "Concluído",
   rewards_waiting: "Aguardando envio",
   shipping_details: "Detalhes do envio:",
   show_rewards: "Ver prêmios",
 
   credit_if_complete_show:
-    " Ganhe até <b>{ value } créditos</b> ao completar essa missão!",
+    " Você poderá ganhar até <b>{ value } créditos</b> durante essa missão!",
   credit_if_complete_with_reward:
-    " Ganhe até <b>{ value } créditos + prêmios</b> ao completar essa missão!",
+    " Você poderá ganhar <b>{ value } créditos + recebíveis</b> durante essa missão!",
   credit_if_complete_only_reward:
-    " Ganhe <b>prêmios</b> ao completar essa missão!",
+    " Você poderá ganhar <b>recebíveis</b> durante esta missão!",
   only_reward: " Ganhe bonificação por suas vendas!",
 
   statuses: {
