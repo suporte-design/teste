@@ -134,8 +134,16 @@
                   style="border-radius: 5px"
                   class="q-pb-xl q-pt-xl q-ma-md text-center bg-grey-3 text-uppercase text-weight-light"
                   v-if="!d.content.length"
-                  v-html="$t('missions.no_contents')"
-                />
+                >
+                  <p>{{ $t("missions.no_contents") }}</p>
+                  <q-btn
+                    :icon="'upload'"
+                    color="primary"
+                    label="Enviar Conteúdo"
+                    @click="sendContent()"
+                  >
+                  </q-btn>
+                </div>
               </div>
             </q-expansion-item>
           </q-list>
@@ -179,7 +187,9 @@ export default {
     },
   },
 
-  setup() {
+  emits: ["sendContent"],
+
+  setup(props, { emit }) {
     const getIcon = (id, current) => {
       if (!current) return "more_horiz";
       return id < current
@@ -193,7 +203,9 @@ export default {
       return data.find((d) => d.id === id);
     };
 
-    return { getIcon, getTargetIcon, getFinishDate, currentStep };
+    const sendContent = () => emit("sendContent");
+
+    return { getIcon, getTargetIcon, getFinishDate, currentStep, sendContent };
   },
 };
 </script>

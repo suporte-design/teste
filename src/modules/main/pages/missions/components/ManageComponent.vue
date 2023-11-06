@@ -69,6 +69,7 @@
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
     :start_current_step="data.partner_start_current_step"
+    @sendContent="closeModalAndSendContent()"
   />
   <exit-mission-component v-model="exitMission" :data="data" />
   <upload-component
@@ -191,6 +192,11 @@ export default {
       },
     ];
 
+    const closeModalAndSendContent = () => {
+      stepsModal.value = false;
+      uploadLinks.value = true;
+    };
+
     onMounted(() => {
       const isShowFeedback = localStorage.getItem("showFeedBack");
       if (isShowFeedback) {
@@ -211,6 +217,7 @@ export default {
       getCurrentStep,
       showDeadlineBadge,
       getBadgePaticipantColor,
+      closeModalAndSendContent,
       closeModal: async () => {
         emit("reload", false);
         uploadLinks.value = false;
