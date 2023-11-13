@@ -179,3 +179,31 @@ export const fetchVerifyLandingPageLink = ({ dispatch }, payload) => {
       .catch((error) => reject(error));
   });
 };
+
+// CHECKOUT ACTIONS
+export const setCheckoutData = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_DATA, payload);
+
+export const setCheckoutDataToEmpty = ({ commit }) =>
+  commit(types.SET_CHECKOUT_DATA_TO_EMPTY);
+
+export const setReplaceProduct = ({ commit }, payload) =>
+  commit(types.SET_REPLACE_PRODUCT_QUANTITY, payload);
+
+export const checkoutAction = ({ dispatch }, payload) =>
+  dispatch("setCheckoutData", payload);
+
+export const clearCheckoutData = ({ dispatch }) =>
+  dispatch("setCheckoutDataToEmpty");
+
+export const replaceProductById = ({ dispatch }, payload) =>
+  dispatch("setReplaceProduct", payload);
+
+export const setOpenCheckoutSide = ({ commit }, payload) =>
+  commit(types.SET_OPEN_CHECKOUT_SIDE, payload);
+
+export const openCheckoutSide = ({ dispatch }) =>
+  dispatch("setOpenCheckoutSide", true);
+
+export const closeCheckoutSide = ({ dispatch }) =>
+  dispatch("setOpenCheckoutSide", false);

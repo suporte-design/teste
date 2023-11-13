@@ -6,34 +6,32 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div>
-      <div class="col-12 col-md-2" v-if="!getLandingPageLink.length > 0">
-        <q-item
-          target="_blank"
-          class="self-center q-mt-lg"
-          v-if="products.length > 0"
-          :to="{ name: 'lp.products', params: { slug, user_slug } }"
+    <div class="q-mr-md q-ml-md">
+      <div class="col-12 col-md-3">
+        <q-btn
+          dense
+          round
+          flat
+          icon="shopping_cart"
+          style="font-size: 15pt; cursor: pointer;"
+          @click="openCheckoutFn"
+          :class="{
+            'q-mt-sm': $q.screen.width < 800,
+            'q-mt-md': $q.screen.width > 800,
+          }"
         >
-          <q-item-label class="text-blue-11">
-            {{ $t("landing_page.seen_my_landing_page") }}
-          </q-item-label>
-        </q-item>
-      </div>
-      <div class="col-12 col-md-2 text-center" v-else>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          style="text-decoration: none;"
-          :href="getLandingPageLink + user_slug"
-        >
-          <q-item class="self-center q-mt-lg text-blue-11" target="_blank">
-            {{ $t("landing_page.seen_my_landing_page") }}
-          </q-item>
-        </a>
+          <q-badge
+            color="red"
+            floating
+            transparent
+            v-if="getCheckoutData.length"
+          >
+            {{ getCheckoutData.length }}
+          </q-badge>
+        </q-btn>
       </div>
     </div>
   </div>
-  {{ getLandingPageLink }}
   <landing-page-editor />
   <q-tabs
     v-model="tab"
@@ -72,9 +70,12 @@
 import FavoritesProductsContainer from "@/modules/main/pages/products/components/FavoritesProductsContainer";
 import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
 import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import pageTitle from "@/modules/main/components/page-title";
 import { ref, onMounted, defineComponent } from "vue";
+
+const productsState = createNamespacedHelpers("products");
 
 export default defineComponent({
   components: {
@@ -85,7 +86,8 @@ export default defineComponent({
   },
 
   setup() {
-    const tab = ref("favorites");
+    const tab = ref("favorites"),
+      showCart = ref(false);
 
     const {
       user_id,
@@ -108,6 +110,13 @@ export default defineComponent({
         fetchVerifyLandingPageLink: "products/fetchVerifyLandingPageLink",
       });
 
+    const { getCheckoutData } = productsState.useGetters(["getCheckoutData"]);
+
+    const { openCheckoutSide, closeCheckoutSide } = productsState.useActions([
+      "openCheckoutSide",
+      "closeCheckoutSide",
+    ]);
+
     onMounted(() =>
       fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] })
     );
@@ -118,8 +127,18 @@ export default defineComponent({
       user_id,
       products,
       user_slug,
+      showCart,
+      getCheckoutData,
       getLandingPageLink,
       changeTabToProducts,
+      closeCheckoutFn: () => {
+        showCart.value = false;
+        closeCheckoutSide();
+      },
+      openCheckoutFn: () => {
+        showCart.value = true;
+        openCheckoutSide();
+      },
     };
   },
 });

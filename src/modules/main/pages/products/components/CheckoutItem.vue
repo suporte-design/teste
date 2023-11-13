@@ -1,0 +1,117 @@
+<template>
+  <q-card class="bg-white q-mr-auto q-ml-auto">
+    <q-img
+      fit="cover"
+      width="100%"
+      class="q-ml-auto q-mr-auto"
+      :src="prodImage"
+      @error="onErrorImage"
+    />
+    <p class="p-description" v-html="product.name" />
+    <div class="text-center p-price q-mb-md column">
+      <span
+        class="color-purple"
+        v-if="
+          product.price > product.promotion_price && product.promotion_price
+        "
+      >
+        <span class="prod-line" v-html="toMoneyLabel(product.price)" />
+        <br />
+        <span
+          class="prod-promotional"
+          v-if="product.promotion_price"
+          v-html="toMoneyLabel(product.promotion_price)"
+        />
+      </span>
+      <span class="color-purple" v-else v-html="toMoneyLabel(product.price)" />
+    </div>
+    <div class="text-center p-price q-mb-md column row">
+      <q-input
+        dense
+        filled
+        bottom-slots
+        v-model="quantity"
+        style="width: 150px;"
+        :disable="true"
+        class="q-mr-auto q-ml-auto"
+      >
+        <template v-slot:before>
+          <q-btn
+            round
+            dense
+            icon="remove"
+            color="black"
+            :disable="quantity < 0"
+            @click="quantity--"
+          />
+        </template>
+        <template v-slot:after>
+          <q-btn round dense icon="add" color="black" @click="quantity++" />
+        </template>
+      </q-input>
+    </div>
+  </q-card>
+</template>
+
+<script>
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref, watch } from "vue";
+
+const UseAssents = createNamespacedHelpers("assents");
+const { useActions } = createNamespacedHelpers("products");
+
+export default {
+  name: "CheckoutItem",
+
+  props: {
+    product: {
+      type: Object,
+      required: true,
+    },
+  },
+
+  setup(props) {
+    let imageSt = 1;
+    const prodImage = ref(props.product.path);
+    const quantity = ref(1);
+
+    const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
+    const { replaceProductById } = useActions(["replaceProductById"]);
+
+    const onErrorImage = () => {
+      if (imageSt === 1) {
+        prodImage.value = props.product.full_url;
+        imageSt++;
+      } else prodImage.value = ImgNotFound;
+    };
+
+    watch(quantity, (cv) => {
+      const data = {
+        ...props.product,
+        quantity: cv,
+      };
+
+      replaceProductById(data);
+    });
+
+    return { quantity, prodImage, toMoneyLabel, onErrorImage };
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.p-description {
+  padding: 5px;
+  font-size: 9pt;
+  color: #28283b;
+  text-align: center;
+  font-weight: 300;
+  transition: color 1s;
+  margin: 9px 0 0;
+  flex: 1;
+}
+.prod-line {
+  text-decoration: line-through;
+}
+</style>

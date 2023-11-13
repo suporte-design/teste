@@ -16,6 +16,16 @@ export const notifySuccess = (message = "notify.success", translate = true) => {
   });
 };
 
+export const notifyBottom = (message) => {
+  Notify.create({
+    message,
+    html: true,
+    type: "positive",
+    color: "light-blue-8",
+    position: "bottom",
+  });
+};
+
 export const notifyInfo = (message, translate = true) => {
   Notify.create(getMessage(message, translate));
 };

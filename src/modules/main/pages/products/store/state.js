@@ -7,4 +7,6 @@ export default {
   store_search_filter: "",
   favorite_search_filter: "",
   landing_page_link: "",
+  checkout_data: [],
+  open_checkout_side: false,
 };
