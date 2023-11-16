@@ -2,66 +2,64 @@
   <div v-if="show_form">
     <Form
       v-if="formInReset === false"
-      class="column justify-between full-height"
+      class="column justify-between full-height q-mt-lg"
       :initial-values="Object.assign({}, initialValues)"
       :validation-schema="schema"
       @submit="onSubmit"
     >
-      <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div class="row q-mb-md" v-show="typePerson.length === 2">
-          <q-radio
-            @update:model-value="onChangedTypePerson"
-            v-model="personType"
-            color="dark"
-            val="pf"
-            :label="$t('login.signUp.physical')"
-          />
-          <q-radio
-            @update:model-value="onChangedTypePerson"
-            v-model="personType"
-            color="dark"
-            val="pj"
-            :label="$t('login.signUp.juridic')"
-          />
-        </div>
-        <Field
-          v-for="(structure, key) in structureForm"
-          :key="key"
-          :name="structure.name"
-          v-slot="{ errorMessage, value, field }"
+      <div class="row q-mb-md" v-show="typePerson.length === 2">
+        <q-radio
+          @update:model-value="onChangedTypePerson"
+          v-model="personType"
+          color="dark"
+          val="pf"
+          :label="$t('login.signUp.physical')"
+        />
+        <q-radio
+          @update:model-value="onChangedTypePerson"
+          v-model="personType"
+          color="dark"
+          val="pj"
+          :label="$t('login.signUp.juridic')"
+        />
+      </div>
+      <Field
+        v-for="(structure, key) in structureForm"
+        :key="key"
+        :name="structure.name"
+        v-slot="{ errorMessage, value, field }"
+      >
+        <q-input
+          filled
+          bottom-slots
+          color="dark"
+          class="q-mb-md"
+          :debounce="1000"
+          v-bind="field"
+          :model-value="value"
+          :type="structure.type"
+          :mask="structure.mask"
+          :label="structure.label"
+          :error="!!errorMessage"
+          :error-message="errorMessage"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :stack-label="structure['stack-label']"
+          @keyup="keepValue(structure.name, $event)"
+          :prefix="structure.name.includes('instagram') ? '@' : undefined"
+        />
+        <q-item
+          class="q-ma-none q-pa-none"
+          v-if="canShowLoginRoute(field.name, errorMessage)"
+          :to="{ name: 'login', query: { email: value } }"
         >
-          <q-input
-            dense
-            bottom-slots
-            color="dark"
-            class="q-mb-sm"
-            :debounce="1000"
-            v-bind="field"
-            :model-value="value"
-            :type="structure.type"
-            :mask="structure.mask"
-            :label="structure.label"
-            :error="!!errorMessage"
-            :error-message="errorMessage"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :stack-label="structure['stack-label']"
-            @keyup="keepValue(structure.name, $event)"
-            :prefix="structure.name.includes('instagram') ? '@' : undefined"
-          />
-          <q-item
-            class="q-ma-none q-pa-none"
-            v-if="canShowLoginRoute(field.name, errorMessage)"
-            :to="{ name: 'login', query: { email: value } }"
-          >
-            <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
-              <small class="cursor-pointer">
-                {{ $t("login.signUp.would_like_to_access") }}
-              </small>
-            </q-item-label>
-          </q-item>
-        </Field>
-      </q-card-section>
+          <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
+            <small class="cursor-pointer">
+              {{ $t("login.signUp.would_like_to_access") }}
+            </small>
+          </q-item-label>
+        </q-item>
+      </Field>
       <q-btn
         outline
         color="white"

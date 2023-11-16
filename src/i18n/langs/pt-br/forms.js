@@ -31,7 +31,7 @@ export default {
   },
   labels: {
     email: "E-mail (usuário)",
-    store_name: "Identificador único",
+    store_name: "Identificador da empresa / cupom",
     complete_name: "Nome Completo",
     fantasy_name: "Nome Fantasia",
     social_name: "Razão Social",
@@ -98,7 +98,7 @@ export default {
 
   tips: {
     store_name:
-      "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />Essa palavra irá compor o link que você vai divulgar. Exemplo: www.lojaparceira.com.br/<b>anamaria</b>",
+      "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />O identificador irá compor o link que você vai divulgar e possíveis cupons. Exemplos: <br/>&rsaquo; www.lojaparceira.com.br/<b>anamaria</b><br/>&rsaquo; XPTO-<b>ANAMARIA</b>",
     how_do_you_identify: "Qual opção você mais se identifica?",
     cnaes_tip:
       "Você deve ter um dos CNAES a seguir para conseguir atuar como PJ",
