@@ -9,6 +9,7 @@
             v-html="$t('account.validate_or_change.email.verify')"
           />
           <q-space />
+          <q-btn flat round dense icon="close" class="q-mr-sm" v-close-popup />
         </q-card-section>
         <q-separator class="q-mr-md q-ml-md" />
         <div>
