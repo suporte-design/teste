@@ -148,10 +148,6 @@ export default {
 
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
-
-      alert("onStepChange");
-      console.log(values);
-
       if (values.goTo == 4) submit();
       else stepper.value = values.goTo;
     };

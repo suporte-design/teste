@@ -12,6 +12,13 @@
         :name="structure.name"
         v-slot="{ errorMessage, value, field }"
       >
+        <div
+          class="bg-yellow-3 q-pa-md default-rounded q-mb-sm"
+          v-if="isEmailValidated == false && structure.name === 'email'"
+        >
+          Para finalizar o cadastro, você precisa antes <b>verificar</b> seu
+          e-mail.
+        </div>
         <q-select
           v-if="structure.type === 'select'"
           color="dark"
@@ -106,14 +113,6 @@
         </q-input>
       </Field>
       <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
-
-      <div
-        class="bg-yellow-3 q-pa-md default-rounded q-mt-md"
-        v-if="isEmailValidated == false"
-      >
-        Para finalizar o cadastro, você precisa antes <b>verificar</b> seu
-        e-mail.
-      </div>
 
       <div class="q-mt-lg row">
         <div class="col-12 col-sm-6">
