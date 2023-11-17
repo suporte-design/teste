@@ -9,7 +9,7 @@
 
   <q-intersection
     transition="slide-up"
-    class="full-width full-height overflow-hidden"
+    class="full-width full-height overflow-hidden q-ma-none"
   >
     <q-card-section v-if="inRequest">
       <register-skeleton class="full-width" />

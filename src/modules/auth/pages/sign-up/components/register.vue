@@ -14,6 +14,8 @@
     <social-sign-up />
     -->
 
+    <q-separator class="q-mt-md q-mr-lg q-ml-lg" style="padding: 1px;" />
+
     <component
       :sign_up_skeleton="sign_up_skeleton"
       :is="getComponentName(stepper)"
@@ -36,14 +38,15 @@ import FooterContent from "@/modules/auth/pages/sign-up/components/footerContent
 import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
+import FormStepThree from "@/modules/auth/pages/sign-up/components/formStepThree";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { getComponentName } from "../v2/components/setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { useRoute } from "vue-router";
 import { ref, nextTick } from "vue";
 
-const partnerNamespace = createNamespacedHelpers("partner");
-const { useActions, useGetters } = createNamespacedHelpers("auth");
+const partnerNamespace = createNamespacedHelpers("partner"),
+  { useActions, useGetters } = createNamespacedHelpers("auth");
 
 export default {
   name: "Register",
@@ -51,6 +54,7 @@ export default {
   components: {
     FormStepTwo,
     FormStepOne,
+    FormStepThree,
     FooterContent,
     ConfirmDialog,
     SocialSignUp,
@@ -142,19 +146,13 @@ export default {
       root.emit("submitted", Object.assign(route.query, data));
     };
 
-    const onStepOneFinished = (values) => {
-        formData = Object.assign(formData, values);
-        stepper.value = 2;
-      },
-      onStepTwoFinished = (values) => {
-        formData = Object.assign(formData, values);
-        submit();
-      };
-
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
 
-      if (values.goTo == 3) submit();
+      alert("onStepChange");
+      console.log(values);
+
+      if (values.goTo == 4) submit();
       else stepper.value = values.goTo;
     };
 
@@ -194,8 +192,6 @@ export default {
       returnStep,
       getComponentName,
       changedPersonType,
-      onStepOneFinished,
-      onStepTwoFinished,
     };
   },
 };
