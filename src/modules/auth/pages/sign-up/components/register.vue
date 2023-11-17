@@ -74,7 +74,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const stepper = ref(3),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({
@@ -148,10 +148,6 @@ export default {
 
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
-
-      alert("onStepChange");
-      console.log(values);
-
       if (values.goTo == 4) submit();
       else stepper.value = values.goTo;
     };
