@@ -9,4 +9,5 @@ export default {
   landing_page_link: "",
   checkout_data: [],
   open_checkout_side: false,
+  checkout_link: "",
 };

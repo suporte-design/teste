@@ -88,4 +88,8 @@ export default {
   [types.SET_OPEN_CHECKOUT_SIDE](state, payload) {
     state.open_checkout_side = payload;
   },
+
+  [types.SET_CHECKOUT_LINK](state, payload) {
+    state.checkout_link = payload;
+  },
 };

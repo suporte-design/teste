@@ -54,8 +54,22 @@
           dense
           color="black"
           class="full-width"
-          label="Copiar carrinho"
+          icon="computer"
+          label="Acessar"
           style="font-size: 10pt;"
+          @click="generateLink('access')"
+          :loading="in_request_access"
+          :disable="getCheckoutData.length === 0"
+        />
+        <q-btn
+          dense
+          color="primary"
+          class="full-width q-mt-sm"
+          icon="content_copy"
+          label="Copiar"
+          style="font-size: 10pt;"
+          @click="generateLink('copy')"
+          :loading="in_request_copy"
           :disable="getCheckoutData.length === 0"
         />
       </div>
@@ -91,15 +105,27 @@ export default {
   },
 
   setup() {
-    const slide = ref(`slide-0`);
+    const slide = ref(`slide-0`),
+      in_request_access = ref(false),
+      in_request_copy = ref(false);
 
-    const { getCheckoutData, getCheckoutDataSubTotal } = useGetters([
+    const {
+        getCheckoutData,
+        getCheckoutDataSubTotal,
+        getCheckoutLink,
+      } = useGetters([
         "getCheckoutData",
         "getCheckoutDataSubTotal",
+        "getCheckoutLink",
       ]),
-      { clearCheckoutData, closeCheckoutSide } = useActions([
+      {
+        clearCheckoutData,
+        closeCheckoutSide,
+        fetchGenerateCheckoutLink,
+      } = useActions([
         "clearCheckoutData",
         "closeCheckoutSide",
+        "fetchGenerateCheckoutLink",
       ]);
 
     const closeCheckout = () => closeCheckoutSide();
@@ -110,8 +136,37 @@ export default {
       notifySuccess("Carrinho limpo com sucesso!");
     };
 
+    const generateLink = (type) => {
+      if (type === "copy") in_request_copy.value = true;
+      else in_request_access.value = true;
+
+      const payload = {
+        products: getCheckoutData.value.map((e) => ({
+          sku: e.prod_ref,
+          quantity: e.quantity,
+        })),
+        subtotal: getCheckoutDataSubTotal.value,
+      };
+
+      fetchGenerateCheckoutLink(payload)
+        .then(() => {
+          if (type === "copy") copyLink();
+          else accessLink();
+        })
+        .finally(() => {
+          if (type === "copy") in_request_copy.value = false;
+          else in_request_access.value = false;
+        });
+    };
+
+    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value);
+
+    const accessLink = () => window.open(getCheckoutLink.value, "_blank");
+
     return {
       slide,
+      in_request_access,
+      in_request_copy,
       getCheckoutData,
       clearCheckoutData,
       getCheckoutDataSubTotal,
@@ -126,6 +181,9 @@ export default {
       toMoneyLabel,
       closeCheckout,
       clearAndClose,
+      generateLink,
+      copyLink,
+      accessLink,
     };
   },
 };

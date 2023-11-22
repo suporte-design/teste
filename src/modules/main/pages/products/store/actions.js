@@ -190,6 +190,12 @@ export const setCheckoutDataToEmpty = ({ commit }) =>
 export const setReplaceProduct = ({ commit }, payload) =>
   commit(types.SET_REPLACE_PRODUCT_QUANTITY, payload);
 
+export const setCheckoutLink = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_LINK, payload);
+
+export const setOpenCheckoutSide = ({ commit }, payload) =>
+  commit(types.SET_OPEN_CHECKOUT_SIDE, payload);
+
 export const checkoutAction = ({ dispatch }, payload) =>
   dispatch("setCheckoutData", payload);
 
@@ -199,11 +205,21 @@ export const clearCheckoutData = ({ dispatch }) =>
 export const replaceProductById = ({ dispatch }, payload) =>
   dispatch("setReplaceProduct", payload);
 
-export const setOpenCheckoutSide = ({ commit }, payload) =>
-  commit(types.SET_OPEN_CHECKOUT_SIDE, payload);
-
 export const openCheckoutSide = ({ dispatch }) =>
   dispatch("setOpenCheckoutSide", true);
 
 export const closeCheckoutSide = ({ dispatch }) =>
   dispatch("setOpenCheckoutSide", false);
+
+export const fetchGenerateCheckoutLink = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.products
+      .generateCheckoutLink(payload)
+      .then((response) => {
+        console.log(response.link);
+        dispatch("setCheckoutLink", response.link);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};

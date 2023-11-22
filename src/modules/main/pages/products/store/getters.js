@@ -86,3 +86,5 @@ export const getCheckoutDataSubTotal = ({ checkout_data }) => {
 
 export const getIsOpenedCheckoutSide = ({ open_checkout_side }) =>
   open_checkout_side;
+
+export const getCheckoutLink = ({ checkout_link }) => checkout_link;
