@@ -196,6 +196,9 @@ export const setCheckoutLink = ({ commit }, payload) =>
 export const setOpenCheckoutSide = ({ commit }, payload) =>
   commit(types.SET_OPEN_CHECKOUT_SIDE, payload);
 
+export const setCheckoutParams = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_PARAMS, payload);
+
 export const checkoutAction = ({ dispatch }, payload) =>
   dispatch("setCheckoutData", payload);
 
@@ -216,10 +219,20 @@ export const fetchGenerateCheckoutLink = ({ dispatch }, payload) => {
     services.products
       .generateCheckoutLink(payload)
       .then((response) => {
-        console.log(response.link);
         dispatch("setCheckoutLink", response.link);
         resolve(response);
       })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCheckoutParam = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .params(payload)
+      .then((response) =>
+        dispatch("setCheckoutParams", response.checkout_rules.value)
+      )
       .catch((error) => reject(error));
   });
 };

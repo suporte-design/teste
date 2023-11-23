@@ -88,3 +88,9 @@ export const getIsOpenedCheckoutSide = ({ open_checkout_side }) =>
   open_checkout_side;
 
 export const getCheckoutLink = ({ checkout_link }) => checkout_link;
+
+export const getCheckoutParams = ({ checkout_params }) => checkout_params.rules;
+
+export const getCheckoutRules = ({ checkout_rules }) => {
+  return checkout_rules.filter((e) => e.value !== null);
+};

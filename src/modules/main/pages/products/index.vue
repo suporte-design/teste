@@ -32,6 +32,13 @@
       </div>
     </div>
   </div>
+
+  <div class="q-pa-md  q-ml-sm bg-yellow-3 default-rounded">
+    <p class="text-uppercase">Regras para criação do carrinho</p>
+    <li v-for="(el, i) in getCheckoutRules" :key="i">
+      {{ el.label }}
+    </li>
+  </div>
   <landing-page-editor />
   <q-tabs
     v-model="tab"
@@ -110,16 +117,30 @@ export default defineComponent({
         fetchVerifyLandingPageLink: "products/fetchVerifyLandingPageLink",
       });
 
-    const { getCheckoutData } = productsState.useGetters(["getCheckoutData"]);
-
-    const { openCheckoutSide, closeCheckoutSide } = productsState.useActions([
-      "openCheckoutSide",
-      "closeCheckoutSide",
+    const {
+      getCheckoutData,
+      getCheckoutParams,
+      getCheckoutRules,
+    } = productsState.useGetters([
+      "getCheckoutData",
+      "getCheckoutParams",
+      "getCheckoutRules",
     ]);
 
-    onMounted(() =>
-      fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] })
-    );
+    const {
+      openCheckoutSide,
+      closeCheckoutSide,
+      //   fetchCheckoutParam,
+    } = productsState.useActions([
+      "openCheckoutSide",
+      "closeCheckoutSide",
+      "fetchCheckoutParam",
+    ]);
+
+    onMounted(() => {
+      fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] });
+      // fetchCheckoutParam({ keys: ["checkout_rules"] });
+    });
 
     return {
       tab,
@@ -128,6 +149,8 @@ export default defineComponent({
       products,
       user_slug,
       showCart,
+      getCheckoutRules,
+      getCheckoutParams,
       getCheckoutData,
       getLandingPageLink,
       changeTabToProducts,
@@ -139,6 +162,7 @@ export default defineComponent({
         showCart.value = true;
         openCheckoutSide();
       },
+      removeNullValues: (arr) => arr.filter((el) => el.value != null),
     };
   },
 });

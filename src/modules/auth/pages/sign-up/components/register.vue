@@ -70,7 +70,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const stepper = ref(2),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({

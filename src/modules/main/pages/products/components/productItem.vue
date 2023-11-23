@@ -74,7 +74,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import BarShare from "@/modules/main/components/barShare";
-import { notifyInfo } from "@/shared/helpers/notify";
+import { notifyInfo, notifyBottom } from "@/shared/helpers/notify";
 import { ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("products"),
@@ -98,7 +98,15 @@ export default {
     const prodImage = ref(props.product.path),
       favoriteInProcess = ref(false);
 
-    const { getCheckoutData } = useGetters(["getCheckoutData"]);
+    const {
+      getCheckoutData,
+      getCheckoutDataSubTotal,
+      getCheckoutParams,
+    } = useGetters([
+      "getCheckoutData",
+      "getCheckoutDataSubTotal",
+      "getCheckoutParams",
+    ]);
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
       { userSlug } = authNamespaced.useGetters(["userSlug"]),
@@ -111,6 +119,24 @@ export default {
         "removeProductsFromFavorite",
         "checkoutAction",
       ]);
+
+    const verifySubTotal = () => {
+      const currentPrice =
+        props.product.price > props.product.promotion_price &&
+        props.product.promotion_price
+          ? props.product.promotion_price
+          : props.product.price;
+
+      const nextAmount = currentPrice + getCheckoutDataSubTotal.value;
+
+      // Quando não há regra de subtotal
+      if (getCheckoutParams.value.maxPurchaseAmount.value == null) {
+        alert("teste");
+        return false;
+      }
+
+      return nextAmount >= getCheckoutParams.value.maxPurchaseAmount.value;
+    };
 
     const favoriteClick = () => {
       favoriteInProcess.value = true;
@@ -141,7 +167,29 @@ export default {
         ? link.replace(/{slug_parceiro}/g, userSlug.value)
         : link;
 
-    const addToCheckout = (prod) => checkoutAction(prod);
+    const addToCheckout = (prod) => {
+      if (verifySubTotal()) {
+        notifyBottom(
+          getCheckoutParams.value.maxPurchaseAmount.label,
+          "negative"
+        );
+        return;
+      }
+
+      if (
+        getCheckoutParams.value.maxSkuQuantity.value &&
+        getCheckoutData.value.length >=
+          getCheckoutParams.value.maxSkuQuantity.value
+      ) {
+        notifyBottom(
+          "Não é permitido adicionar mais itens ao carrinho",
+          "negative"
+        );
+        return;
+      }
+
+      checkoutAction(prod);
+    };
 
     const isOnCheckout = (prod) =>
       getCheckoutData.value.find((p) => p.id === prod.id);

@@ -34,7 +34,10 @@
           :bar-style="barStyle"
           :thumb-style="thumbStyle"
         >
-          <template v-for="(el, i) in getCheckoutData" :key="i">
+          <template
+            v-for="(el, i) in getCheckoutData"
+            :key="`${i}-checkout-item`"
+          >
             <checkout-item :product="el" class="q-mb-sm q-mt-sm" />
           </template>
         </q-scroll-area>
@@ -159,17 +162,10 @@ export default {
         });
     };
 
-    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value);
-
-    const accessLink = () => window.open(getCheckoutLink.value, "_blank");
+    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value),
+      accessLink = () => window.open(getCheckoutLink.value, "_blank");
 
     return {
-      slide,
-      in_request_access,
-      in_request_copy,
-      getCheckoutData,
-      clearCheckoutData,
-      getCheckoutDataSubTotal,
       barStyle: {
         right: "0px",
         width: "2px",
@@ -178,7 +174,16 @@ export default {
         right: "0px",
         width: "2px",
       },
+
+      // ------------------------
+      slide,
       toMoneyLabel,
+      in_request_access,
+      in_request_copy,
+      getCheckoutData,
+      clearCheckoutData,
+      getCheckoutDataSubTotal,
+
       closeCheckout,
       clearAndClose,
       generateLink,

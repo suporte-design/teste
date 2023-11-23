@@ -46,7 +46,18 @@
           />
         </template>
         <template v-slot:after>
-          <q-btn round dense icon="add" color="black" @click="quantity++" />
+          <q-btn
+            round
+            dense
+            icon="add"
+            color="black"
+            @click="quantity++"
+            :disable="
+              getCheckoutParams.maxTotalItems.value != null &&
+                (getCheckoutParams.maxTotalItems.value == product.quantity ||
+                  verifySubTotal())
+            "
+          />
         </template>
       </q-input>
     </div>
@@ -59,7 +70,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref, watch } from "vue";
 
 const UseAssents = createNamespacedHelpers("assents");
-const { useActions } = createNamespacedHelpers("products");
+const { useActions, useGetters } = createNamespacedHelpers("products");
 
 export default {
   name: "CheckoutItem",
@@ -74,10 +85,14 @@ export default {
   setup(props) {
     let imageSt = 1;
     const prodImage = ref(props.product.path);
-    const quantity = ref(1);
+    const quantity = ref(props.product.quantity);
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
-    const { replaceProductById } = useActions(["replaceProductById"]);
+    const { replaceProductById } = useActions(["replaceProductById"]),
+      { getCheckoutParams, getCheckoutDataSubTotal } = useGetters([
+        "getCheckoutParams",
+        "getCheckoutDataSubTotal",
+      ]);
 
     const onErrorImage = () => {
       if (imageSt === 1) {
@@ -86,7 +101,18 @@ export default {
       } else prodImage.value = ImgNotFound;
     };
 
-    watch(quantity, (cv) => {
+    const verifySubTotal = () => {
+      const currentPrice =
+        props.product.price > props.product.promotion_price &&
+        props.product.promotion_price
+          ? props.product.promotion_price
+          : props.product.price;
+
+      const nextAmount = currentPrice + getCheckoutDataSubTotal.value;
+      return nextAmount >= getCheckoutParams.value.maxPurchaseAmount.value;
+    };
+
+    watch(quantity, async (cv) => {
       const data = {
         ...props.product,
         quantity: cv,
@@ -95,7 +121,15 @@ export default {
       replaceProductById(data);
     });
 
-    return { quantity, prodImage, toMoneyLabel, onErrorImage };
+    return {
+      quantity,
+      prodImage,
+      toMoneyLabel,
+      getCheckoutDataSubTotal,
+      getCheckoutParams,
+      onErrorImage,
+      verifySubTotal,
+    };
   },
 };
 </script>
