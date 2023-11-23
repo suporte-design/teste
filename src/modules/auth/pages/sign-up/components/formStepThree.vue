@@ -16,8 +16,8 @@
           class="bg-yellow-3 q-pa-md default-rounded q-mb-sm"
           v-if="isEmailValidated == false && structure.name === 'email'"
         >
-          Para finalizar o cadastro, você precisa antes <b>verificar</b> seu
-          e-mail.
+          Por favor digite seu e-mail corretamente, enviaremos um código para
+          validação.
         </div>
         <q-select
           v-if="structure.type === 'select'"
@@ -52,8 +52,11 @@
           :model-value="value"
           :label="structure.label"
           :error-message="errorMessage"
-          :error="!!errorMessage"
+          :error="onErrorFields(structure.name, errorMessage)"
           @updated="setFields(value)"
+          :success="
+            (structure.name === 'email' && isEmailValidated) || undefined
+          "
         >
           <template v-slot:append>
             <q-icon
@@ -81,36 +84,28 @@
               <q-btn
                 dense
                 round
-                icon="mark_email_read"
-                class="bg-black text-white q-pa-md"
-                :loading="in_request_email_validate"
-                @click="openValidateEmail(value)"
-                :disable="
-                  errorMessage == undefined && typeof value == 'string'
-                    ? false
-                    : true
-                "
-                v-if="isEmailValidated == false"
-              >
-                <q-tooltip
-                  transition-show="flip-right"
-                  transition-hide="flip-left"
-                >
-                  Verificar e-mail
-                </q-tooltip>
-              </q-btn>
-
-              <q-btn
-                dense
-                round
                 icon="check"
                 color="green"
                 text-color="white"
-                v-else
+                v-if="isEmailValidated == true"
               />
             </template>
           </template>
         </q-input>
+        <q-btn
+          v-if="
+            structure.name === 'email' &&
+              errorMessage == undefined &&
+              typeof value == 'string' &&
+              isEmailValidated == false
+          "
+          style="margin-top: -20px;"
+          color="white"
+          class="q-mb-md bg-grey-10"
+          label="Clique para validar o e-mail"
+          @click="openValidateEmail(value)"
+          :loading="in_request_email_validate"
+        />
       </Field>
       <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
 
@@ -261,7 +256,7 @@ export default {
       data.opt_in = opt_in.value == true ? 1 : 0;
       localStorage.setItem("signUpStepTwo", JSON.stringify(data));
 
-      root.emit("finished", { data, goTo: 3 });
+      root.emit("finished", { data, goTo: 4 });
     };
 
     const returnForm = () => root.emit("return");
@@ -283,6 +278,14 @@ export default {
         .finally(() => (in_request_email_validate.value = false));
     };
 
+    const onErrorFields = (field, errorMessage) => {
+      if (field == "email" && errorMessage) {
+        isEmailValidated.value = false;
+      }
+
+      return !!errorMessage;
+    };
+
     return {
       opt_in,
       schema,
@@ -298,6 +301,7 @@ export default {
       alert: ref(false),
       onSubmit,
       returnForm,
+      onErrorFields,
       openValidateEmail,
       verified: () => {
         isEmailValidated.value = true;
