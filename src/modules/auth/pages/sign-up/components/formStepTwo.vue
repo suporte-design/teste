@@ -74,7 +74,18 @@
           :error-message="errorMessage"
           :error="!!errorMessage"
           :rules="(val) => val || createError('error')"
-        />
+        >
+          <template v-slot:append>
+            <q-btn
+              flat
+              icon="help"
+              v-if="dataHelper.helper"
+              v-model="dataHelper.helper"
+              class="q-ma-none q-pa-none "
+              color="red"
+              @click="help = true"
+            ></q-btn></template
+        ></q-input>
       </Field>
 
       <div class="q-mt-lg row">
@@ -119,6 +130,26 @@
         </q-card-actions>
       </q-card>
     </q-dialog>
+    <q-dialog v-model="help">
+      <q-card>
+        <q-bar class="bg-dark text-white">
+          <div>{{ sign_up_skeleton.id_validation.label }}</div>
+        </q-bar>
+        <q-card-section
+          class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
+        >
+          {{ dataHelper.helper }}
+        </q-card-section>
+        <q-card-actions align="right" class="q-pt-none">
+          <q-btn
+            flat
+            :label="$t('global.close')"
+            color="primary"
+            v-close-popup
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
   </q-intersection>
 </template>
 
@@ -128,7 +159,7 @@ import yup from "@/shared/form-presets/yup";
 import { Field, Form } from "vee-validate";
 import { ref, reactive } from "vue";
 import { useI18n } from "vue-i18n";
-
+import { dataHelper } from "@/shared/helpers/dataHelper";
 export default {
   name: "formStepTwo",
 
@@ -199,10 +230,10 @@ export default {
 
     return {
       schema,
-
+      dataHelper,
       initialValues,
       structureForm,
-
+      help: ref(false),
       alert: ref(false),
       onSubmit,
       returnForm,

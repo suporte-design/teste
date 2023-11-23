@@ -7,7 +7,7 @@ import store from "@/store";
 import i18n from "@/i18n/wrappers/i18n";
 import axios from "axios";
 const t = i18n.global.t;
-
+import { dataHelper } from "../helpers/dataHelper";
 yup.addMethod(yup.string, "checkPassword", function(errorMessage) {
   let testPasswordInProgress = null;
   let testable = {};
@@ -441,12 +441,14 @@ export const fetchValidationField = (value, path, createError, type) => {
 };
 
 
-const fetchIdValidation = ({ idExterno }) => {
+const fetchIdValidation = ({ idExterno }, { cpf }) => {
   let conf = {
     url:
-      store.getters['auth/getSignUpSkeleton'].id_validation.endpoint +
+      store.getters["auth/getSignUpSkeleton"].id_validation.endpoint +
       "/" +
-      idExterno,
+      idExterno +
+      "/" +
+      cpf,
     method: "GET",
   };
 
@@ -455,28 +457,47 @@ const fetchIdValidation = ({ idExterno }) => {
 
 yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
   let testInProgress = null;
-   let testable = {};
+  let testable = {};
 
   return this.test(`test-id-externo-check`, errorMessage, function(value) {
     const { path, createError } = this;
-    if (!value) return true;
-  if (Object.prototype.hasOwnProperty.call(testable, value)) {
-    return testable[value];
-  }
-    if (value.length == 11) {
-      testInProgress = fetchIdValidation({ idExterno: value })
+    if (!value) return true && dataHelper.helperText("");
+    if (Object.prototype.hasOwnProperty.call(testable, value)) {
+      return testable[value];
+    }
+    if (value.length) {
+      testInProgress = fetchIdValidation(
+        { idExterno: value },
+        {
+          cpf: `${JSON.parse(localStorage.getItem("signUpStepOne"))
+            .document_cpf_contact.replaceAll(".", "")
+            .replaceAll("-", "")}`,
+        }
+      )
         .then((data) => {
+          dataHelper.helperText(data.data.help ? data.data.help : "");
           if (data.status) return true;
         })
         .catch((data) => {
-          return createError({path,message:data.response.data.errors.external_id[0]});
-        }).finally(()=>{
+          dataHelper.helperText(
+            data.response.data.errors.external_id[1]
+              ? data.response.data.errors.external_id[1]
+              : ""
+          );
+
+          return createError({
+            path,
+            message: data.response.data.errors.external_id[0],
+          });
+        })
+        .finally(() => {
           testInProgress = null;
         });
-    }else{
-      return createError({path,message:"Verificando"})
+    } else {
+      dataHelper.helperText("");
+      return createError({ path, message: "Verificando" });
     }
-testable[value] = testInProgress;
+    testable[value] = testInProgress;
     return testInProgress;
   });
 });
