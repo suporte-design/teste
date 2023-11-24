@@ -46,4 +46,10 @@ export default {
     url: "api/v1/parameters/byKeys",
     baseURL: baseURL,
   }),
+
+  generateCheckoutLink: () => ({
+    method: "POST",
+    url: "api/v1/cart-link/generate",
+    baseURL: baseURL,
+  }),
 };
