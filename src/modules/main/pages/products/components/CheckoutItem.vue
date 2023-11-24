@@ -1,5 +1,5 @@
 <template>
-  <q-card class="bg-white q-mr-auto q-ml-auto">
+  <q-card class="bg-white q-mr-auto q-ml-auto" v-if="test">
     <q-img
       fit="cover"
       width="100%"
@@ -82,10 +82,13 @@ export default {
     },
   },
 
-  setup(props) {
+  emits: ["updateQuantity"],
+
+  setup(props, { emit }) {
     let imageSt = 1;
     const prodImage = ref(props.product.path);
     const quantity = ref(props.product.quantity);
+    const test = ref(true);
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]);
     const { replaceProductById } = useActions(["replaceProductById"]),
@@ -118,10 +121,12 @@ export default {
         quantity: cv,
       };
 
+      if (cv == 0) emit("updateQuantity");
       replaceProductById(data);
     });
 
     return {
+      test,
       quantity,
       prodImage,
       toMoneyLabel,

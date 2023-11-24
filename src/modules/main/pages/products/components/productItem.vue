@@ -13,7 +13,7 @@
         />
       </span>
       <span
-        v-if="!isOnCheckout(product)"
+        v-if="!isOnCheckout(product) && getHasCheckout"
         @click="addToCheckout(product)"
         class="cursor-pointer add-store"
         :class="{ 'bg-white': favoriteInProcess }"
@@ -102,10 +102,12 @@ export default {
       getCheckoutData,
       getCheckoutDataSubTotal,
       getCheckoutParams,
+      getHasCheckout,
     } = useGetters([
       "getCheckoutData",
       "getCheckoutDataSubTotal",
       "getCheckoutParams",
+      "getHasCheckout",
     ]);
 
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
@@ -197,6 +199,7 @@ export default {
     return {
       userSlug,
       prodImage,
+      getHasCheckout,
       toMoneyLabel,
       getCheckoutData,
       favoriteInProcess,

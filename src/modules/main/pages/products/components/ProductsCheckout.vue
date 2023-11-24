@@ -33,13 +33,23 @@
           class="scroll-height"
           :bar-style="barStyle"
           :thumb-style="thumbStyle"
-        >
-          <template
-            v-for="(el, i) in getCheckoutData"
-            :key="`${i}-checkout-item`"
-          >
-            <checkout-item :product="el" class="q-mb-sm q-mt-sm" />
-          </template>
+          ><div v-if="showCards">
+            <template
+              v-for="(el, i) in getCheckoutData"
+              :key="`${i}-checkout-item`"
+            >
+              <checkout-item
+                :product="el"
+                class="q-mb-sm q-mt-sm"
+                @updateQuantity="loadCards()"
+              />
+            </template>
+          </div>
+          <div class="q-pa-md" v-else>
+            <div class="text-center">
+              <q-spinner color="grey" size="3em" />
+            </div>
+          </div>
         </q-scroll-area>
       </div>
 
@@ -109,6 +119,7 @@ export default {
 
   setup() {
     const slide = ref(`slide-0`),
+      showCards = ref(true),
       in_request_access = ref(false),
       in_request_copy = ref(false);
 
@@ -165,7 +176,13 @@ export default {
     const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value),
       accessLink = () => window.open(getCheckoutLink.value, "_blank");
 
+    const loadCards = () => {
+      showCards.value = false;
+      setTimeout(() => (showCards.value = true), 100);
+    };
+
     return {
+      loadCards,
       barStyle: {
         right: "0px",
         width: "2px",
@@ -177,6 +194,7 @@ export default {
 
       // ------------------------
       slide,
+      showCards,
       toMoneyLabel,
       in_request_access,
       in_request_copy,

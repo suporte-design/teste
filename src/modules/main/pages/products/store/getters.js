@@ -94,3 +94,5 @@ export const getCheckoutParams = ({ checkout_params }) => checkout_params.rules;
 export const getCheckoutRules = ({ checkout_rules }) => {
   return checkout_rules.filter((e) => e.value !== null);
 };
+
+export const getHasCheckout = ({ has_checkout }) => has_checkout;

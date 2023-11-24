@@ -6,7 +6,7 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div class="q-mr-md q-ml-md">
+    <div class="q-mr-md q-ml-md" v-if="getHasCheckout">
       <div class="col-12 col-md-3">
         <q-btn
           dense
@@ -33,11 +33,18 @@
     </div>
   </div>
 
-  <div class="q-pa-md  q-ml-sm bg-yellow-3 default-rounded">
-    <p class="text-uppercase">Regras para criação do carrinho</p>
-    <li v-for="(el, i) in getCheckoutRules" :key="i">
-      {{ el.label }}
-    </li>
+  <div
+    class="q-pa-md  q-ml-sm bg-yellow-3 default-rounded text-grey-8"
+    v-if="getHasCheckout"
+  >
+    <p class="text-uppercase text-weight-bolder ">
+      Regras para criação do carrinho
+    </p>
+    <div class="" style="margin-top: -10px;">
+      <li v-for="(el, i) in getCheckoutRules" :key="i">
+        {{ el.label }}
+      </li>
+    </div>
   </div>
   <landing-page-editor />
   <q-tabs
@@ -121,16 +128,18 @@ export default defineComponent({
       getCheckoutData,
       getCheckoutParams,
       getCheckoutRules,
+      getHasCheckout,
     } = productsState.useGetters([
       "getCheckoutData",
       "getCheckoutParams",
       "getCheckoutRules",
+      "getHasCheckout",
     ]);
 
     const {
       openCheckoutSide,
       closeCheckoutSide,
-      //   fetchCheckoutParam,
+      fetchCheckoutParam,
     } = productsState.useActions([
       "openCheckoutSide",
       "closeCheckoutSide",
@@ -139,7 +148,9 @@ export default defineComponent({
 
     onMounted(() => {
       fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] });
-      // fetchCheckoutParam({ keys: ["checkout_rules"] });
+      fetchCheckoutParam({
+        keys: ["checkout_rules", "generate_checkout_link"],
+      });
     });
 
     return {
@@ -149,6 +160,7 @@ export default defineComponent({
       products,
       user_slug,
       showCart,
+      getHasCheckout,
       getCheckoutRules,
       getCheckoutParams,
       getCheckoutData,

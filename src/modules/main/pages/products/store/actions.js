@@ -202,6 +202,9 @@ export const setCheckoutParams = ({ commit }, payload) =>
 export const checkoutAction = ({ dispatch }, payload) =>
   dispatch("setCheckoutData", payload);
 
+export const setHascheckout = ({ commit }, payload) =>
+  commit(types.SET_HAS_CHECKOUT, payload);
+
 export const clearCheckoutData = ({ dispatch }) =>
   dispatch("setCheckoutDataToEmpty");
 
@@ -230,9 +233,10 @@ export const fetchCheckoutParam = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.account
       .params(payload)
-      .then((response) =>
-        dispatch("setCheckoutParams", response.checkout_rules.value)
-      )
+      .then((response) => {
+        dispatch("setCheckoutParams", response.checkout_rules.value);
+        dispatch("setHascheckout", response.generate_checkout_link.value);
+      })
       .catch((error) => reject(error));
   });
 };

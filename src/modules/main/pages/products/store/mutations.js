@@ -75,15 +75,25 @@ export default {
   },
 
   [types.SET_REPLACE_PRODUCT_QUANTITY](state, payload) {
-    const indexToReplace = state.checkout_data.findIndex(
-      (e) => e.id === payload.id
-    );
+    const itemToReplace = state.checkout_data.find((e) => e.id === payload.id);
 
-    if (indexToReplace !== -1) {
+    if (itemToReplace) {
       if (payload.quantity === 0) {
-        state.checkout_data.splice(indexToReplace, 1);
+        state.checkout_data = state.checkout_data.filter(
+          (e) => e.id !== payload.id
+        );
+
+        notifyBottom("Produto removido do carrinho");
       } else {
-        state.checkout_data[indexToReplace].quantity = payload.quantity;
+        state.checkout_data = state.checkout_data.map((e) => {
+          if (e.id === payload.id) {
+            return {
+              ...e,
+              quantity: payload.quantity,
+            };
+          }
+          return e;
+        });
       }
     }
   },
@@ -99,5 +109,9 @@ export default {
   [types.SET_CHECKOUT_PARAMS](state, payload) {
     state.checkout_params = payload;
     state.checkout_rules = Object.values(payload.rules);
+  },
+
+  [types.SET_HAS_CHECKOUT](state, payload) {
+    state.has_checkout = payload;
   },
 };
