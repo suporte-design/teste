@@ -132,7 +132,7 @@ export default {
 }
 
 .search-wrapper .input-holder .search-input {
-  padding: 10px;
+  padding: 15px;
   width: 100%;
   opacity: 0;
   position: absolute;
@@ -147,7 +147,6 @@ export default {
   transform: translate(0, 0px);
   transition: all 0.3s cubic-bezier(0, 0.105, 0.035, 1.57);
   transition-delay: 0.3s;
-  border-radius: 17px;
   background: #ffffff;
 }
 .search-wrapper.active .input-holder .search-input {
@@ -155,8 +154,8 @@ export default {
   transform: translate(0, 0px);
 }
 .search-wrapper .input-holder .search-icon {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border: none;
   border-radius: 6px;
   background: #fff;

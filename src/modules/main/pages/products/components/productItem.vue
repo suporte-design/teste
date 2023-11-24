@@ -12,6 +12,20 @@
           :name="product.favorite ? 'favorite' : 'favorite_border'"
         />
       </span>
+      <span
+        v-if="!isOnCheckout(product) && getHasCheckout"
+        @click="addToCheckout(product)"
+        class="cursor-pointer add-store"
+        :class="{ 'bg-white': favoriteInProcess }"
+      >
+        <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="2em" />
+        <q-icon v-else name="shopping_bag">
+          <q-tooltip class="bg-grey-8" :offset="[10, 10]">
+            Adicionar ao carrinho
+          </q-tooltip>
+        </q-icon>
+      </span>
+
       <div class="cursor-pointer full-height" @click="openProduct">
         <div
           class="card-picture default-rounded overflow-hidden cursor-pointer"
@@ -60,10 +74,10 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import BarShare from "@/modules/main/components/barShare";
-import { notifyInfo } from "@/shared/helpers/notify";
+import { notifyInfo, notifyBottom } from "@/shared/helpers/notify";
 import { ref } from "vue";
 
-const { useActions } = createNamespacedHelpers("products"),
+const { useActions, useGetters } = createNamespacedHelpers("products"),
   authNamespaced = createNamespacedHelpers("auth"),
   UseAssents = createNamespacedHelpers("assents");
 
@@ -81,57 +95,120 @@ export default {
 
   setup(props) {
     let imageSt = 1;
-
     const prodImage = ref(props.product.path),
       favoriteInProcess = ref(false);
 
+    const {
+      getCheckoutData,
+      getCheckoutDataSubTotal,
+      getCheckoutParams,
+      getHasCheckout,
+    } = useGetters([
+      "getCheckoutData",
+      "getCheckoutDataSubTotal",
+      "getCheckoutParams",
+      "getHasCheckout",
+    ]);
+
     const { ImgNotFound } = UseAssents.useGetters(["ImgNotFound"]),
       { userSlug } = authNamespaced.useGetters(["userSlug"]),
-      { removeProductsFromFavorite, setProductsAsFavorite } = useActions([
+      {
+        removeProductsFromFavorite,
+        setProductsAsFavorite,
+        checkoutAction,
+      } = useActions([
         "setProductsAsFavorite",
         "removeProductsFromFavorite",
+        "checkoutAction",
       ]);
+
+    const verifySubTotal = () => {
+      const currentPrice =
+        props.product.price > props.product.promotion_price &&
+        props.product.promotion_price
+          ? props.product.promotion_price
+          : props.product.price;
+
+      const nextAmount = currentPrice + getCheckoutDataSubTotal.value;
+
+      // Quando não há regra de subtotal
+      if (getCheckoutParams.value.maxPurchaseAmount.value == null) {
+        alert("teste");
+        return false;
+      }
+
+      return nextAmount >= getCheckoutParams.value.maxPurchaseAmount.value;
+    };
 
     const favoriteClick = () => {
       favoriteInProcess.value = true;
       if (!props.product.favorite)
         setProductsAsFavorite({ prod_id: props.product.id })
-          .then(() => {
-            notifyInfo("products.product_marked_as_favorite");
-          })
+          .then(() => notifyInfo("products.product_marked_as_favorite"))
           .finally(() => {});
       else
         removeProductsFromFavorite({
           prod_id: props.product.id,
         })
-          .then(() => {
-            notifyInfo("products.product_removed_from_favorite");
-          })
+          .then(() => notifyInfo("products.product_removed_from_favorite"))
           .finally(() => {});
     };
 
     const onErrorImage = () => {
-        if (imageSt === 1) {
-          prodImage.value = props.product.full_url;
-          imageSt++;
-        } else prodImage.value = ImgNotFound;
-      },
-      openProduct = () =>
-        window.open(getSharedLink(props.product.shared_link), "_blank"),
-      getSharedLink = (link) =>
-        link.includes("{slug_parceiro}")
-          ? link.replace(/{slug_parceiro}/g, userSlug.value)
-          : link;
+      if (imageSt === 1) {
+        prodImage.value = props.product.full_url;
+        imageSt++;
+      } else prodImage.value = ImgNotFound;
+    };
+
+    const openProduct = () =>
+      window.open(getSharedLink(props.product.shared_link), "_blank");
+
+    const getSharedLink = (link) =>
+      link.includes("{slug_parceiro}")
+        ? link.replace(/{slug_parceiro}/g, userSlug.value)
+        : link;
+
+    const addToCheckout = (prod) => {
+      if (verifySubTotal()) {
+        notifyBottom(
+          getCheckoutParams.value.maxPurchaseAmount.label,
+          "negative"
+        );
+        return;
+      }
+
+      if (
+        getCheckoutParams.value.maxSkuQuantity.value &&
+        getCheckoutData.value.length >=
+          getCheckoutParams.value.maxSkuQuantity.value
+      ) {
+        notifyBottom(
+          "Não é permitido adicionar mais itens ao carrinho",
+          "negative"
+        );
+        return;
+      }
+
+      checkoutAction(prod);
+    };
+
+    const isOnCheckout = (prod) =>
+      getCheckoutData.value.find((p) => p.id === prod.id);
 
     return {
       userSlug,
       prodImage,
+      getHasCheckout,
       toMoneyLabel,
+      getCheckoutData,
       favoriteInProcess,
+      isOnCheckout,
       openProduct,
       onErrorImage,
       favoriteClick,
       getSharedLink,
+      addToCheckout,
     };
   },
 };
@@ -158,6 +235,20 @@ export default {
       position: absolute;
       top: 5px;
       right: 15px;
+      z-index: 5;
+      width: 30px;
+      text-align: center;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #cccccc7a;
+      border-radius: 18px;
+    }
+    .add-store {
+      position: absolute;
+      top: 5px;
+      left: 15px;
       z-index: 5;
       width: 30px;
       text-align: center;
