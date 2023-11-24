@@ -31,7 +31,7 @@ export default {
   },
   labels: {
     email: "E-mail (usuário)",
-    store_name: "Identificador da empresa / cupom",
+    store_name: "Identificador",
     complete_name: "Nome Completo",
     fantasy_name: "Nome Fantasia",
     social_name: "Razão Social",
