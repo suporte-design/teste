@@ -102,6 +102,7 @@ export const getSignUpConfig = ({ sign_up_skeleton }) => {
 };
 
 export const getSignUpConfigLinkCupom = ({ sign_up_skeleton }) => {
+  console.log("sign_up_skeleton", sign_up_skeleton);
   const data = {
     cupom_prefix: sign_up_skeleton.params2.sign_cupom_prefix,
     store_link_prefix: sign_up_skeleton.params2.sign_link_sufix,
