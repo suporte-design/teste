@@ -19,11 +19,14 @@
       >
         <div
           class="bg-grey-4 q-mb-md q-pa-sm default-rounded"
-          v-if="getSignUpConfigLinkCupom"
+          v-if="
+            getSignUpConfigLinkCupom.cupom_prefix ||
+              getSignUpConfigLinkCupom.store_link_prefix
+          "
         >
           <p
             v-if="getSignUpConfigLinkCupom.store_link_prefix"
-            class="q-mb-mb"
+            class="q-mb-sm q-mt-sm"
           >
             <b>- Link da loja:</b> <br /><span
               v-html="
@@ -35,7 +38,10 @@
             />
           </p>
 
-          <p v-if="getSignUpConfigLinkCupom.cupom_prefix" class="q-mb-none">
+          <p
+            v-if="getSignUpConfigLinkCupom.cupom_prefix"
+            class="q-mb-sm q-mt-sm"
+          >
             <b>- Cupom:</b> <br /><span
               v-html="
                 formatCupom(getSignUpConfigLinkCupom.cupom_prefix, field.value)
