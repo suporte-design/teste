@@ -101,8 +101,9 @@
           "
           style="margin-top: -20px;"
           color="white"
-          class="q-mb-md bg-grey-10"
+          class="q-mb-md bg-red"
           label="Clique para validar o e-mail"
+          icon="email"
           @click="openValidateEmail(value)"
           :loading="in_request_email_validate"
         />
@@ -213,8 +214,12 @@ export default {
       validateEmail = ref(false),
       isEmailValidated = ref(false);
 
-    const { fetchSendChallengeExt } = accountNamespace.useActions([
+    const {
+        fetchSendChallengeExt,
+        fetchResendChallengeExt,
+      } = accountNamespace.useActions([
         "fetchSendChallengeExt",
+        "fetchResendChallengeExt",
       ]),
       { challengeCodes, getSignUpConfig } = authNamespace.useGetters({
         challengeCodes: "getSignUpSkeletonChallengeCodes",
@@ -270,13 +275,21 @@ export default {
         (e) => e.channel == "email"
       ).hash;
 
-      fetchSendChallengeExt({
-        value,
-        type: "email",
-        hash: emailHash.value,
-      })
-        .then(() => (resent == false ? (validateEmail.value = true) : null))
-        .finally(() => (in_request_email_validate.value = false));
+      if (resent) {
+        fetchResendChallengeExt({
+          value,
+          type: "email",
+          hash: emailHash.value,
+        }).finally(() => (in_request_email_validate.value = false));
+      } else {
+        fetchSendChallengeExt({
+          value,
+          type: "email",
+          hash: emailHash.value,
+        })
+          .then(() => (validateEmail.value = true))
+          .finally(() => (in_request_email_validate.value = false));
+      }
     };
 
     const onErrorFields = (field, errorMessage) => {

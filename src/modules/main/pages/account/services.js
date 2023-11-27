@@ -80,6 +80,12 @@ export default {
     baseURL: baseUrlXmailing,
   }),
 
+  resendChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/resend/{hash}",
+    baseURL: baseUrlXmailing,
+  }),
+
   validateChallengeExt: () => ({
     method: "GET",
     url: "api/challengeExt/{type}/validate/{hash}/{code}",
