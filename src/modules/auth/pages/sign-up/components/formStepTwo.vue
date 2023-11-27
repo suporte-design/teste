@@ -9,7 +9,7 @@
       <q-card-section
         class="q-pt-none bg-grey-4 q-pa-md q-mb-md default-rounded text-justify"
       >
-        <span v-html="$t('forms.tips.store_name')" />
+        <span v-html="getSignUpConfig.message_link.value || ''" />
       </q-card-section>
       <Field
         v-for="(structure, key) in structureForm"
@@ -17,6 +17,38 @@
         :name="structure.name"
         v-slot="{ errorMessage, value, field }"
       >
+        <div
+          class="bg-grey-4 q-mb-md q-pa-sm default-rounded"
+          v-if="
+            getSignUpConfigLinkCupom.cupom_prefix ||
+              getSignUpConfigLinkCupom.store_link_prefix
+          "
+        >
+          <p
+            v-if="getSignUpConfigLinkCupom.store_link_prefix"
+            class="q-mb-sm q-mt-sm"
+          >
+            <b>- Link da loja:</b> <br /><span
+              v-html="
+                formatLink(
+                  getSignUpConfigLinkCupom.store_link_prefix,
+                  field.value
+                )
+              "
+            />
+          </p>
+
+          <p
+            v-if="getSignUpConfigLinkCupom.cupom_prefix"
+            class="q-mb-sm q-mt-sm"
+          >
+            <b>- Cupom:</b> <br /><span
+              v-html="
+                formatCupom(getSignUpConfigLinkCupom.cupom_prefix, field.value)
+              "
+            />
+          </p>
+        </div>
         <q-select
           v-if="structure.type === 'select'"
           color="dark"
@@ -46,7 +78,11 @@
           :counter="!!structure.maxlength"
           :maxlength="structure.maxlength"
           :model-value="value"
-          :label="structure.label"
+          :label="
+            structure.name == 'store_name'
+              ? getSignUpConfig.slug_placeholder.value
+              : structure.label
+          "
           :error-message="errorMessage"
           :error="!!errorMessage"
           @updated="setFields(value)"
@@ -155,11 +191,15 @@
 
 <script>
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { dataHelper } from "@/shared/helpers/dataHelper";
 import yup from "@/shared/form-presets/yup";
 import { Field, Form } from "vee-validate";
 import { ref, reactive } from "vue";
 import { useI18n } from "vue-i18n";
-import { dataHelper } from "@/shared/helpers/dataHelper";
+
+const authNamespace = createNamespacedHelpers("auth");
+
 export default {
   name: "formStepTwo",
 
@@ -187,6 +227,22 @@ export default {
 
   setup(props, root) {
     const { t } = useI18n();
+
+    const formatLink = (prefix, slug) => {
+      return prefix.replace("{tobereplaced}", slug ? `<b>${slug}</b>` : "");
+    };
+
+    const formatCupom = (prefix, slug) => {
+      return `${prefix}-<b>${slug ? slug.toUpperCase() : ""}</b>`;
+    };
+
+    const {
+      getSignUpConfig,
+      getSignUpConfigLinkCupom,
+    } = authNamespace.useGetters({
+      getSignUpConfig: "getSignUpConfig",
+      getSignUpConfigLinkCupom: "getSignUpConfigLinkCupom",
+    });
 
     let extraFields = {};
 
@@ -229,14 +285,20 @@ export default {
     const returnForm = () => root.emit("return");
 
     return {
+      help: ref(false),
+      alert: ref(false),
+
       schema,
       dataHelper,
       initialValues,
       structureForm,
-      help: ref(false),
-      alert: ref(false),
+      getSignUpConfig,
+      getSignUpConfigLinkCupom,
+
       onSubmit,
       returnForm,
+      formatLink,
+      formatCupom,
     };
   },
 };

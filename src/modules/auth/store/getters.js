@@ -92,6 +92,25 @@ export const getSignUpPartnerTypes = ({ sign_up_skeleton }) =>
 export const getSignUpCategories = ({ sign_up_skeleton }) =>
   sign_up_skeleton.categories_to_publish || {};
 
+export const getSignUpConfig = ({ sign_up_skeleton }) => {
+  return (
+    {
+      slug_placeholder: sign_up_skeleton.params.sign_slug_placeholder,
+      message_link: sign_up_skeleton.params.sign_message_link_store,
+    } || {}
+  );
+};
+
+export const getSignUpConfigLinkCupom = ({ sign_up_skeleton }) => {
+  console.log("sign_up_skeleton", sign_up_skeleton);
+  const data = {
+    cupom_prefix: sign_up_skeleton.params2.sign_cupom_prefix,
+    store_link_prefix: sign_up_skeleton.params2.sign_link_sufix,
+  };
+
+  return data;
+};
+
 export const getSignUpSocialNetworks = () => {
   return [
     {

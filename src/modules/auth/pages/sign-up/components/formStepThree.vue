@@ -216,8 +216,9 @@ export default {
     const { fetchSendChallengeExt } = accountNamespace.useActions([
         "fetchSendChallengeExt",
       ]),
-      { challengeCodes } = authNamespace.useGetters({
+      { challengeCodes, getSignUpConfig } = authNamespace.useGetters({
         challengeCodes: "getSignUpSkeletonChallengeCodes",
+        getSignUpConfig: "getSignUpConfig",
       });
 
     let extraFields = {};
@@ -297,6 +298,7 @@ export default {
       structureForm,
       challengeCodes,
       isEmailValidated,
+      getSignUpConfig,
       in_request_email_validate,
       alert: ref(false),
       onSubmit,
