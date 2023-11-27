@@ -74,7 +74,7 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(3),
+    const stepper = ref(1),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({
