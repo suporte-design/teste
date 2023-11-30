@@ -6,19 +6,52 @@
       :validation-schema="schema"
       @submit="onSubmit"
     >
-      <q-card-section
-        class="q-pt-none bg-grey-4 q-pa-md q-mb-md default-rounded text-justify"
-      >
-        <span v-html="getSignUpConfig.message_link.value || ''" />
-      </q-card-section>
       <Field
         v-for="(structure, key) in structureForm"
         :key="key"
         :name="structure.name"
         v-slot="{ errorMessage, value, field }"
       >
+        <q-select
+          v-if="structure.type === 'select'"
+          color="dark"
+          v-bind="field"
+          :type="structure.type"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :model-value="value"
+          :label="structure.label"
+          :error-message="errorMessage"
+          :error="!!errorMessage"
+          :options="structure.options"
+          option-label="singular_name"
+        >
+        </q-select>
+        <q-input
+          v-else
+          filled
+          color="dark"
+          class="q-mb-sm q-mt-sm"
+          bottom-slots
+          :stack-label="structure['stack-label']"
+          v-bind="field"
+          :debounce="1000"
+          :type="structure.type"
+          :mask="structure.mask"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :model-value="value"
+          :label="
+            structure.name == 'store_name'
+              ? getSignUpConfig.slug_placeholder.value
+              : structure.label
+          "
+          :error-message="errorMessage"
+          :error="!!errorMessage"
+          @updated="setFields(value)"
+        />
         <div
-          class="bg-grey-4 q-mb-md q-pa-sm default-rounded"
+          class="bg-blue-1 q-mb-md q-pa-sm default-rounded"
           v-if="
             getSignUpConfigLinkCupom.cupom_prefix ||
               getSignUpConfigLinkCupom.store_link_prefix
@@ -49,44 +82,6 @@
             />
           </p>
         </div>
-        <q-select
-          v-if="structure.type === 'select'"
-          color="dark"
-          v-bind="field"
-          :type="structure.type"
-          :counter="!!structure.maxlength"
-          :maxlength="structure.maxlength"
-          :model-value="value"
-          :label="structure.label"
-          :error-message="errorMessage"
-          :error="!!errorMessage"
-          :options="structure.options"
-          option-label="singular_name"
-        >
-        </q-select>
-        <q-input
-          v-else
-          filled
-          color="dark"
-          class="q-mb-md"
-          bottom-slots
-          :stack-label="structure['stack-label']"
-          v-bind="field"
-          :debounce="1000"
-          :type="structure.type"
-          :mask="structure.mask"
-          :counter="!!structure.maxlength"
-          :maxlength="structure.maxlength"
-          :model-value="value"
-          :label="
-            structure.name == 'store_name'
-              ? getSignUpConfig.slug_placeholder.value
-              : structure.label
-          "
-          :error-message="errorMessage"
-          :error="!!errorMessage"
-          @updated="setFields(value)"
-        />
       </Field>
 
       <Field

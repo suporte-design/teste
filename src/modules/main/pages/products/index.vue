@@ -6,7 +6,10 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div class="q-mr-md q-ml-md" v-if="getHasCheckout">
+    <div
+      class="q-mr-md q-ml-md"
+      v-if="getHasCheckout && getCheckoutData.length"
+    >
       <div class="col-12 col-md-3">
         <q-btn
           dense
@@ -20,12 +23,7 @@
             'q-mt-md': $q.screen.width > 800,
           }"
         >
-          <q-badge
-            color="red"
-            floating
-            transparent
-            v-if="getCheckoutData.length"
-          >
+          <q-badge color="red" floating transparent>
             {{ getCheckoutData.length }}
           </q-badge>
         </q-btn>
@@ -33,19 +31,6 @@
     </div>
   </div>
 
-  <div
-    class="q-pa-md  q-ml-sm bg-yellow-3 default-rounded text-grey-8"
-    v-if="getHasCheckout"
-  >
-    <p class="text-uppercase text-weight-bolder ">
-      Regras para criação do carrinho
-    </p>
-    <div class="" style="margin-top: -10px;">
-      <li v-for="(el, i) in getCheckoutRules" :key="i">
-        {{ el.label }}
-      </li>
-    </div>
-  </div>
   <landing-page-editor />
   <q-tabs
     v-model="tab"

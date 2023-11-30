@@ -42,7 +42,7 @@
             icon="remove"
             color="black"
             :disable="quantity < 0"
-            @click="quantity--"
+            @click="handleQuantity('remove')"
           />
         </template>
         <template v-slot:after>
@@ -51,12 +51,7 @@
             dense
             icon="add"
             color="black"
-            @click="quantity++"
-            :disable="
-              getCheckoutParams.maxTotalItems.value != null &&
-                (getCheckoutParams.maxTotalItems.value == product.quantity ||
-                  verifySubTotal())
-            "
+            @click="handleQuantity('add')"
           />
         </template>
       </q-input>
@@ -67,6 +62,7 @@
 <script>
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { notifyBottom } from "@/shared/helpers/notify";
 import { ref, watch } from "vue";
 
 const UseAssents = createNamespacedHelpers("assents");
@@ -125,6 +121,24 @@ export default {
       replaceProductById(data);
     });
 
+    const handleQuantity = (type) => {
+      if (type == "add") {
+        if (
+          getCheckoutParams.value.maxTotalItems.value != null &&
+          (getCheckoutParams.value.maxTotalItems.value ==
+            props.product.quantity ||
+            verifySubTotal())
+        )
+          notifyBottom(
+            "Não é permitido adicionar mais itens ao carrinho",
+            "negative"
+          );
+        else quantity.value++;
+      } else {
+        quantity.value--;
+      }
+    };
+
     return {
       test,
       quantity,
@@ -134,6 +148,7 @@ export default {
       getCheckoutParams,
       onErrorImage,
       verifySubTotal,
+      handleQuantity,
     };
   },
 };

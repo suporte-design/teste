@@ -132,10 +132,7 @@ export default {
       const nextAmount = currentPrice + getCheckoutDataSubTotal.value;
 
       // Quando não há regra de subtotal
-      if (getCheckoutParams.value.maxPurchaseAmount.value == null) {
-        alert("teste");
-        return false;
-      }
+      if (getCheckoutParams.value.maxPurchaseAmount.value == null) return false;
 
       return nextAmount >= getCheckoutParams.value.maxPurchaseAmount.value;
     };

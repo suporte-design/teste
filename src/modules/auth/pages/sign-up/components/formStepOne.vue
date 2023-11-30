@@ -33,10 +33,10 @@
           filled
           bottom-slots
           color="dark"
-          class="q-mb-md"
           :debounce="1000"
           v-bind="field"
           :model-value="value"
+          class="q-mb-sm q-mt-sm"
           :type="structure.type"
           :mask="structure.mask"
           :label="structure.label"
@@ -47,6 +47,11 @@
           :stack-label="structure['stack-label']"
           @keyup="keepValue(structure.name, $event)"
           :prefix="structure.name.includes('instagram') ? '@' : undefined"
+        />
+        <div
+          class="bg-blue-1 q-pa-sm q-mb-sm default-rounded"
+          v-if="fieldHasMessage(structure.name)"
+          v-html="$t(`login.signUp.${structure.name}`)"
         />
         <q-item
           class="q-ma-none q-pa-none"
@@ -213,6 +218,11 @@ export default {
       onChangedTypePerson,
       canShowLoginRoute(fieldName, msgError) {
         return fieldName === "email" && msgError && msgError.includes("base");
+      },
+      fieldHasMessage: (fieldName) => {
+        const fields = ["document_pj", "instagram", "instagram_req"];
+
+        return fields.includes(fieldName);
       },
     };
   },
