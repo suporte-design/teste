@@ -47,6 +47,7 @@
           :stack-label="structure['stack-label']"
           @keyup="keepValue(structure.name, $event)"
           :prefix="structure.name.includes('instagram') ? '@' : undefined"
+          @change="setCpfSignup(structure.name, $event)"
         />
         <div
           class="bg-blue-1 q-pa-sm q-mb-sm default-rounded"
@@ -65,6 +66,43 @@
           </q-item-label>
         </q-item>
       </Field>
+
+      <!-- CAMPO PARA CARTERINHA/CÓDIGO DE PAREIROS -->
+      <Field
+        v-if="sign_up_skeleton.id_validation"
+        :name="sign_up_skeleton.id_validation.field"
+        v-slot="{ value, field, errorMessage }"
+      >
+        <q-input
+          color="dark"
+          class="q-mb-sm q-mt-sm"
+          bottom-slots
+          filled
+          :counter="true"
+          :maxlength="11"
+          :debounce="1000"
+          :label="sign_up_skeleton.id_validation.label"
+          :mask="sign_up_skeleton.id_validation.mask"
+          :placeholder="sign_up_skeleton.id_validation.placeHolder"
+          v-bind="field"
+          :model-value="value"
+          :error-message="errorMessage"
+          :error="!!errorMessage"
+        >
+          <template v-slot:append>
+            <q-btn
+              flat
+              icon="help"
+              v-if="dataHelper.helper"
+              v-model="dataHelper.helper"
+              class="q-ma-none q-pa-none "
+              color="red"
+              @click="help = true"
+            />
+          </template>
+        </q-input>
+      </Field>
+
       <q-btn
         outline
         color="white"
@@ -74,7 +112,30 @@
         :label="$t('login.signUp.next')"
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
       />
+      <!------>
     </Form>
+
+    <!-- External ID help -->
+    <q-dialog v-model="help">
+      <q-card>
+        <q-bar class="bg-dark text-white">
+          <div>{{ sign_up_skeleton.id_validation.label }}</div>
+        </q-bar>
+        <q-card-section
+          class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
+        >
+          <span v-html="dataHelper.helper" />
+        </q-card-section>
+        <q-card-actions align="right" class="q-pt-none">
+          <q-btn
+            flat
+            :label="$t('global.close')"
+            color="primary"
+            v-close-popup
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
   </div>
 </template>
 
@@ -86,8 +147,9 @@ import {
   getMappedFields,
 } from "@/shared/form-presets";
 import { getInitialValues } from "../v2/components/setup";
-import { signUpStepOneConfig } from "./setup";
+import { dataHelper } from "@/shared/helpers/dataHelper";
 import { useRoute, useRouter } from "vue-router";
+import { signUpStepOneConfig } from "./setup";
 import { ref, nextTick, onMounted } from "vue";
 import { baseURL } from "@/shared/http/api";
 import { Field, Form } from "vee-validate";
@@ -105,6 +167,10 @@ export default {
     typePerson: {
       type: Array,
       required: true,
+    },
+    sign_up_skeleton: {
+      required: false,
+      type: Object,
     },
   },
 
@@ -131,10 +197,15 @@ export default {
       );
 
     const buildFormSetup = (type) => {
-      const fieldsDefinitions = signUpStepOneConfig(
+      let fieldsDefinitions = signUpStepOneConfig(
         type,
         isSocialNetworkRequired.value
       );
+
+      fieldsDefinitions = [
+        ...fieldsDefinitions,
+        ...(props.sign_up_skeleton.id_validation ? ["idExterno"] : []),
+      ];
 
       structureForm.value = getStructure(fieldsDefinitions);
 
@@ -197,6 +268,7 @@ export default {
 
     onMounted(() => {
       verifySocialLogin();
+      localStorage.removeItem("signUpCPF");
       const stepOne = localStorage.getItem("signUpStepOne");
 
       if (stepOne) {
@@ -215,14 +287,30 @@ export default {
       structureForm,
       onSubmit,
       keepValue,
+      dataHelper,
+      help: ref(false),
+      alert: ref(false),
       onChangedTypePerson,
       canShowLoginRoute(fieldName, msgError) {
         return fieldName === "email" && msgError && msgError.includes("base");
       },
       fieldHasMessage: (fieldName) => {
         const fields = ["document_pj", "instagram", "instagram_req"];
-
         return fields.includes(fieldName);
+      },
+
+      /*-----------------*/
+      setCpfSignup(field, value) {
+        if (field === "document_cpf_contact") {
+          if (!value) localStorage.removeItem("signUpCPF");
+          else
+            localStorage.setItem(
+              "signUpCPF",
+              JSON.stringify({
+                document_cpf_contact: value,
+              })
+            );
+        }
       },
     };
   },
