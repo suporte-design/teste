@@ -440,7 +440,6 @@ export const fetchValidationField = (value, path, createError, type) => {
     );
 };
 
-
 const fetchIdValidation = ({ idExterno }, { cpf }) => {
   let conf = {
     url:
@@ -461,17 +460,37 @@ yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
 
   return this.test(`test-id-externo-check`, errorMessage, function(value) {
     const { path, createError } = this;
-    if (!value) return true && dataHelper.helperText("");
+
+    if (!value) {
+      dataHelper.helperText("");
+
+      return false;
+    }
+
     if (Object.prototype.hasOwnProperty.call(testable, value)) {
       return testable[value];
     }
+
     if (value.length) {
+      const cpfToSignUp = localStorage.getItem("signUpCPF");
+
+      if (!cpfToSignUp) {
+        dataHelper.helperText("");
+
+        return createError({
+          path,
+          message: "Digite um CPF válido em 'CPF do contato principal'",
+        });
+      }
+
+      console.log("teste");
+
       testInProgress = fetchIdValidation(
         { idExterno: value },
         {
-          cpf: `${JSON.parse(localStorage.getItem("signUpStepOne"))
+          cpf: JSON.parse(cpfToSignUp)
             .document_cpf_contact.replaceAll(".", "")
-            .replaceAll("-", "")}`,
+            .replaceAll("-", ""),
         }
       )
         .then((data) => {
@@ -495,7 +514,7 @@ yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
         });
     } else {
       dataHelper.helperText("");
-      return createError({ path, message: "Verificando" });
+      return createError({ path, message: "Verificando..." });
     }
     testable[value] = testInProgress;
     return testInProgress;
