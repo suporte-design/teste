@@ -134,27 +134,6 @@
       </div>
     </Form>
 
-    <q-dialog v-model="alert">
-      <q-card>
-        <q-bar class="bg-dark text-white">
-          <div v-html="$t('login.signUp.whats_unique_identify')" />
-        </q-bar>
-        <q-card-section
-          class="q-pt-none bg-grey-4 q-pa-md q-ma-md default-rounded text-justify"
-        >
-          <span v-html="$t('forms.tips.store_name')" />
-        </q-card-section>
-        <q-card-actions align="right" class="q-pt-none">
-          <q-btn
-            flat
-            :label="$t('global.close')"
-            color="primary"
-            v-close-popup
-          />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
-
     <ValidateEmailExt
       v-model="validateEmail"
       :email="emailField"
@@ -169,10 +148,8 @@
 import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import yup from "@/shared/form-presets/yup";
 import { Field, Form } from "vee-validate";
 import { ref, reactive } from "vue";
-import { useI18n } from "vue-i18n";
 
 const accountNamespace = createNamespacedHelpers("account");
 const authNamespace = createNamespacedHelpers("auth");
@@ -204,8 +181,6 @@ export default {
   },
 
   setup(props, root) {
-    const { t } = useI18n();
-
     const in_request = ref(false),
       in_request_email_validate = ref(false),
       opt_in = ref(true),
@@ -226,19 +201,6 @@ export default {
         getSignUpConfig: "getSignUpConfig",
       });
 
-    let extraFields = {};
-
-    if (props.sign_up_skeleton.id_validation) {
-      extraFields[props.sign_up_skeleton.id_validation.field] = yup
-        .string()
-        .testIdExterno()
-        .required(
-          t("forms.validation.required", {
-            label: props.sign_up_skeleton.id_validation.label,
-          })
-        );
-    }
-
     const fieldsDefinitions = ["email", "password", "passwordConfirmation"];
 
     const structureForm = reactive(getStructure(fieldsDefinitions));
@@ -246,12 +208,10 @@ export default {
     if (structureForm.type_as)
       structureForm.type_as.options = [...props.typePerson];
 
-    let allFields = Object.assign(
-      extraFields,
-      getMappedFields(fieldsDefinitions)
-    );
+    let allFields = getMappedFields(fieldsDefinitions);
+
     const schema = build(allFields);
-    const localInitialValues = localStorage.getItem("signUpStepTwo");
+    const localInitialValues = localStorage.getItem("signUpStepThree");
 
     let initialValues = localInitialValues
       ? JSON.parse(localInitialValues)
@@ -260,7 +220,7 @@ export default {
     const onSubmit = (data) => {
       in_request.value = true;
       data.opt_in = opt_in.value == true ? 1 : 0;
-      localStorage.setItem("signUpStepTwo", JSON.stringify(data));
+      localStorage.setItem("signUpStepThree", JSON.stringify(data));
 
       root.emit("finished", { data, goTo: 4 });
     };
@@ -313,7 +273,6 @@ export default {
       isEmailValidated,
       getSignUpConfig,
       in_request_email_validate,
-      alert: ref(false),
       onSubmit,
       returnForm,
       onErrorFields,
