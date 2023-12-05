@@ -403,6 +403,21 @@ export const fetchResendChallenge = ({}, payload) => {
   });
 };
 
+// eslint-disable-next-line no-empty-pattern
+export const fetchResendChallengeExt = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .resendChallengeExt({}, payload)
+      .then(() => {
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error.errors);
+      });
+  });
+};
+
 /**
  * challenge external
  */

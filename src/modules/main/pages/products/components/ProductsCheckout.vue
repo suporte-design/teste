@@ -7,7 +7,7 @@
     <q-card class="bg-white q-pa-sm" style="width: 210px; height: 100vh;">
       <div class="row">
         <div style="font-size: 10pt" class="text-uppercase text-grey-8">
-          carrinho<br /><span style="font-size: 6pt"
+          carrinho<br /><span style="font-size: 9pt"
             >itens: {{ getCheckoutData.length }}</span
           >
         </div>
@@ -57,8 +57,8 @@
       <div class="q-mt-lg">
         <p
           v-if="getCheckoutData.length > 0"
-          style="font-size: 8pt; cursor: pointer;"
-          class="text-primary q-mt-sm q-mb-sm text-center"
+          style="font-size: 10pt; cursor: pointer;"
+          class="text-red q-mt-sm q-mb-sm text-center"
           @click="clearAndClose()"
         >
           Limpar carrinho
@@ -88,7 +88,7 @@
       </div>
       <div class="q-mt-md">
         <span class="text-grey-8">Subtotal: </span>
-        <span class="text-red-7">{{
+        <span class="text-blue-7">{{
           toMoneyLabel(getCheckoutDataSubTotal)
         }}</span>
       </div>
@@ -100,6 +100,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifySuccess } from "@/shared/helpers/notify";
+
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
 

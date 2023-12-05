@@ -60,6 +60,10 @@ export default {
     .required()
     .slug()
     .label(labels.store_name),
+  idExterno: yup
+    .string()
+    .testIdExterno()
+    .label(""),
   phone: yup
     .string()
     .phone()
