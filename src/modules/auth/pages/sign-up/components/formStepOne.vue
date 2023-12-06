@@ -251,7 +251,7 @@ export default {
     const onSubmit = (values) => {
       if (isSocialNetworkRequired.value == 1) {
         values.instagram = values.instagram_req;
-        // delete values.instagram_req;
+        delete values.instagram_req;
       }
 
       in_request.value = true;

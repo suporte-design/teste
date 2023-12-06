@@ -143,6 +143,7 @@ export default {
           ? { slug_indicated_by: route.query.indicated_by }
           : {}),
       };
+
       root.emit("submitted", Object.assign(route.query, data));
     };
 
