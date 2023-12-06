@@ -110,6 +110,14 @@
                         </span>
                         <div class="q-mt-sm">
                           <span v-html="t.pivot.description" />
+                          <br />
+                          <q-badge
+                            color="grey-7"
+                            class="q-pa-sm q-mt-md"
+                            v-if="'hashtag' in t.pivot && t.pivot.hashtag"
+                          >
+                            #{{ t.pivot.hashtag }}
+                          </q-badge>
                         </div>
                       </div>
                     </div>
