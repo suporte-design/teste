@@ -181,7 +181,9 @@ export default {
           getCheckoutParams.value.maxSkuQuantity.value
       ) {
         notifyBottom(
-          "Não é permitido adicionar mais itens ao carrinho",
+          "Só é permitido adicionar a quantidade máxima de " +
+            getCheckoutParams.value.maxSkuQuantity.value +
+            " produtos diferentes no carrinho.",
           "negative"
         );
         return;
