@@ -130,7 +130,9 @@ export default {
             verifySubTotal())
         )
           notifyBottom(
-            "Não é permitido adicionar mais itens ao carrinho",
+            "Só é permitido adicionar a quantidade máxima de " +
+              getCheckoutParams.value.maxTotalItems.value +
+              " para cada produto selecionado.",
             "negative"
           );
         else quantity.value++;
