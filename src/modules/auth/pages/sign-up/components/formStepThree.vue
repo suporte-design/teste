@@ -74,7 +74,8 @@
               "
               class="cursor-pointer"
               @click="togglePasswordVisibility('passwordConfirmation')"
-            /><q-icon
+            />
+            <q-icon
               v-if="structure.name === 'store_name'"
               name="help"
               class="cursor-pointer"
@@ -87,27 +88,31 @@
                 icon="check"
                 color="green"
                 text-color="white"
-                v-if="isEmailValidated == true"
+                v-if="isEmailValidated == true && verifyHasEmailValidation()"
               />
             </template>
           </template>
         </q-input>
+
+        <!-- Botão para abrir modal de validação de email -->
         <q-btn
           v-if="
             structure.name === 'email' &&
               errorMessage == undefined &&
               typeof value == 'string' &&
-              isEmailValidated == false
+              isEmailValidated == false &&
+              verifyHasEmailValidation()
           "
-          style="margin-top: -20px;"
+          icon="email"
           color="white"
           class="q-mb-md bg-red"
+          style="margin-top: -20px;"
           label="Clique para validar o e-mail"
-          icon="email"
           @click="openValidateEmail(value)"
           :loading="in_request_email_validate"
         />
       </Field>
+
       <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
 
       <div class="q-mt-lg row">
@@ -227,13 +232,26 @@ export default {
 
     const returnForm = () => root.emit("return");
 
+    /**
+     * Quando a empresa não tem regra de validação de email, liberar o cadastro
+     */
+    const verifyHasEmailValidation = () => {
+      const existEmailLink = challengeCodes.value.find(
+        (e) => e.channel == "email"
+      );
+
+      if (existEmailLink) return existEmailLink;
+      else {
+        isEmailValidated.value = true;
+        return false;
+      }
+    };
+
     const openValidateEmail = (value, resent = false) => {
+      emailHash.value = verifyHasEmailValidation().hash;
+
       in_request_email_validate.value = true;
       emailField.value = emailField.value ? emailField.value : value;
-
-      emailHash.value = challengeCodes.value.find(
-        (e) => e.channel == "email"
-      ).hash;
 
       if (resent) {
         fetchResendChallengeExt({
@@ -253,10 +271,7 @@ export default {
     };
 
     const onErrorFields = (field, errorMessage) => {
-      if (field == "email" && errorMessage) {
-        isEmailValidated.value = false;
-      }
-
+      if (field == "email" && errorMessage) isEmailValidated.value = false;
       return !!errorMessage;
     };
 
@@ -277,6 +292,7 @@ export default {
       returnForm,
       onErrorFields,
       openValidateEmail,
+      verifyHasEmailValidation,
       verified: () => {
         isEmailValidated.value = true;
         validateEmail.value = false;
