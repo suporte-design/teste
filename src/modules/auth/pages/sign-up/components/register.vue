@@ -74,7 +74,8 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const route = useRoute(),
+      stepper = ref(1),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({
@@ -85,9 +86,10 @@ export default {
         person_types: "getRegisterPersonType",
         sign_up_skeleton: "getSignUpSkeleton",
       }),
-      route = useRoute(),
       { fetchTerms } = useActions(["fetchTerms"]);
+
     let formData = {};
+
     const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
     const submit = async () => {

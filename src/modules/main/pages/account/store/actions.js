@@ -324,10 +324,6 @@ export const setChallengeCode = ({ commit }, payload) => {
   commit(types.SET_CHALLENGE_CODE, payload);
 };
 
-export const setChallengeExtCode = ({ commit }, payload) => {
-  commit(types.SET_CHALLENGE_EXT_CODE, payload);
-};
-
 export const fetchPartnerChallenges = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.account
@@ -421,14 +417,14 @@ export const fetchResendChallengeExt = ({}, payload) => {
 /**
  * challenge external
  */
-
-export const fetchSendChallengeExt = ({ dispatch }, payload) => {
+// eslint-disable-next-line no-empty-pattern
+export const fetchSendChallengeExt = ({}, payload) => {
   return new Promise((resolve, reject) => {
     services.account
       .sendChallengeExt({}, payload)
-      .then((res) => {
-        console.log(res);
-        dispatch("setChallengeExtCode", "awdawd");
+      .then(() => {
+        //console.log(res);
+        //dispatch("setChallengeExtCode", "awdawd");
         resolve();
       })
       .catch((error) => {
