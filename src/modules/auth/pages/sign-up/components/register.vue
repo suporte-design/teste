@@ -112,7 +112,6 @@ export default {
         recaptcha_response: { token }.token,
         slug_parent: slugPartner.value,
         slug: formData.store_name,
-        // approved: 0,
         email: formData.email,
         idexterno: formData.idExterno,
         celular:
@@ -138,13 +137,16 @@ export default {
               pj_nome_contato: formData.name_default_contact,
               pj_fantasia: formData.fantasy_name,
               pj_cnpj: formData.document_pj,
-              //pj_cpf_contato: formData.document_cpf_contact,
               pf_cpf: removeCharsCpf(formData.document_cpf_contact),
             }),
         ...(route.query.indicated_by
           ? { slug_indicated_by: route.query.indicated_by }
           : {}),
       };
+
+      // when there is email validation, send the verification date
+      if (formData.email_validated_at)
+        data.email_validated_at = formData.email_validated_at;
 
       root.emit("submitted", Object.assign(route.query, data));
     };
