@@ -1,5 +1,8 @@
 <template>
-  <div class="q-mt-md bg-red-4 text-white" v-if="pending_docs.percent < 100">
+  <div
+    class="q-mt-md bg-red-4 text-white"
+    v-if="pending_docs.percent < 100 && showComponent"
+  >
     <div class="row" v-if="$q.screen.width > 800">
       <div class="col-md-1 text-center">
         <q-circular-progress
@@ -80,6 +83,7 @@ export default {
   },
 
   setup() {
+    const showComponent = ref(false);
     const showModal = ref(false);
 
     const { pending_docs } = useGetters({
@@ -88,12 +92,15 @@ export default {
       { fetchDocsPendingDash } = useActions(["fetchDocsPendingDash"]);
 
     onMounted(() => {
-      fetchDocsPendingDash();
+      fetchDocsPendingDash().then(() => {
+        showComponent.value = true;
+      });
     });
 
     return {
       showModal,
       pending_docs,
+      showComponent,
       openModal: () => (showModal.value = true),
     };
   },
