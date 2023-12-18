@@ -152,6 +152,7 @@
 <script>
 import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
+import { formatTimestamp } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { Field, Form } from "vee-validate";
 import { ref, reactive } from "vue";
@@ -206,6 +207,21 @@ export default {
         getSignUpConfig: "getSignUpConfig",
       });
 
+    /**
+     * Quando a empresa não tem regra de validação de email, liberar o cadastro
+     */
+    const verifyHasEmailValidation = () => {
+      const existEmailLink = challengeCodes.value.find(
+        (e) => e.channel == "email"
+      );
+
+      if (existEmailLink) return existEmailLink;
+      else {
+        isEmailValidated.value = true;
+        return false;
+      }
+    };
+
     const fieldsDefinitions = ["email", "password", "passwordConfirmation"];
 
     const structureForm = reactive(getStructure(fieldsDefinitions));
@@ -222,30 +238,28 @@ export default {
       ? JSON.parse(localInitialValues)
       : {};
 
+    console.log(
+      verifyHasEmailValidation() ? formatTimestamp(new Date()) : false
+    );
+
     const onSubmit = (data) => {
       in_request.value = true;
       data.opt_in = opt_in.value == true ? 1 : 0;
       localStorage.setItem("signUpStepThree", JSON.stringify(data));
 
-      root.emit("finished", { data, goTo: 4 });
+      root.emit("finished", {
+        data: {
+          ...data,
+          email_validated_at: verifyHasEmailValidation()
+            ? formatTimestamp(new Date())
+            : false,
+        },
+
+        goTo: 4,
+      });
     };
 
     const returnForm = () => root.emit("return");
-
-    /**
-     * Quando a empresa não tem regra de validação de email, liberar o cadastro
-     */
-    const verifyHasEmailValidation = () => {
-      const existEmailLink = challengeCodes.value.find(
-        (e) => e.channel == "email"
-      );
-
-      if (existEmailLink) return existEmailLink;
-      else {
-        isEmailValidated.value = true;
-        return false;
-      }
-    };
 
     const openValidateEmail = (value, resent = false) => {
       emailHash.value = verifyHasEmailValidation().hash;
