@@ -1,4 +1,4 @@
-import { baseUrlCC, baseUrlAdmin } from "@/shared/http/api";
+import { baseUrlCC, baseUrlAdmin, baseUrlXmailing } from "@/shared/http/api";
 
 /**
  * @account-services
@@ -42,5 +42,53 @@ export default {
     method: "GET",
     url: "api/v1/parameters/byKeys",
     baseURL: baseUrlAdmin,
+  }),
+
+  partnerChallenges: () => ({
+    method: "GET",
+    url: "api/v1/partner-challenges",
+    baseURL: baseUrlAdmin,
+  }),
+
+  sendAndUpdateChallenge: () => ({
+    method: "GET",
+    url: "api/challenge/{type}/sendAndUpdate/{value}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  sendChallenge: () => ({
+    method: "GET",
+    url: "api/challenge/{type}/send",
+    baseURL: baseUrlXmailing,
+  }),
+
+  resendChallenge: () => ({
+    method: "GET",
+    url: "api/challenge/{type}/resend/{hash}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  validateChallenge: () => ({
+    method: "GET",
+    url: "api/challenge/{type}/validate/{hash}/{code}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  sendChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/send/{hash}/{value}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  resendChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/resend/{hash}",
+    baseURL: baseUrlXmailing,
+  }),
+
+  validateChallengeExt: () => ({
+    method: "GET",
+    url: "api/challengeExt/{type}/validate/{hash}/{code}",
+    baseURL: baseUrlXmailing,
   }),
 };

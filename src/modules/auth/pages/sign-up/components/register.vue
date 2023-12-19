@@ -6,7 +6,7 @@
     />
     <div class="text-center">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
-      <q-item-label class="q-mb-md subtitle text-grey-9">{{
+      <q-item-label class=" subtitle text-grey-9">{{
         layout.subtitle
       }}</q-item-label>
     </div>
@@ -14,7 +14,10 @@
     <social-sign-up />
     -->
 
+    <q-separator class="q-mt-md q-mr-lg q-ml-lg" style="padding: 1px;" />
+
     <component
+      :sign_up_skeleton="sign_up_skeleton"
       :is="getComponentName(stepper)"
       :networks="networks"
       :categories="categories"
@@ -35,14 +38,15 @@ import FooterContent from "@/modules/auth/pages/sign-up/components/footerContent
 import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
+import FormStepThree from "@/modules/auth/pages/sign-up/components/formStepThree";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { getComponentName } from "../v2/components/setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { useRoute } from "vue-router";
 import { ref, nextTick } from "vue";
 
-const partnerNamespace = createNamespacedHelpers("partner");
-const { useActions, useGetters } = createNamespacedHelpers("auth");
+const partnerNamespace = createNamespacedHelpers("partner"),
+  { useActions, useGetters } = createNamespacedHelpers("auth");
 
 export default {
   name: "Register",
@@ -50,6 +54,7 @@ export default {
   components: {
     FormStepTwo,
     FormStepOne,
+    FormStepThree,
     FooterContent,
     ConfirmDialog,
     SocialSignUp,
@@ -69,17 +74,18 @@ export default {
   },
 
   setup(props, root) {
-    const stepper = ref(1),
+    const route = useRoute(),
+      stepper = ref(1),
       docContent = ref(null);
 
     const { slugPartner } = partnerNamespace.useGetters({
         slugPartner: "getPartnerSlug",
       }),
-      { slug_readonly, person_types } = useGetters({
+      { slug_readonly, person_types, sign_up_skeleton } = useGetters({
         slug_readonly: "getSlugIsReadyOnly",
         person_types: "getRegisterPersonType",
+        sign_up_skeleton: "getSignUpSkeleton",
       }),
-      route = useRoute(),
       { fetchTerms } = useActions(["fetchTerms"]);
 
     let formData = {};
@@ -106,8 +112,8 @@ export default {
         recaptcha_response: { token }.token,
         slug_parent: slugPartner.value,
         slug: formData.store_name,
-        // approved: 0,
         email: formData.email,
+        idexterno: formData.idExterno,
         celular:
           formData.type_person === "pf"
             ? formData.celular.length
@@ -131,29 +137,23 @@ export default {
               pj_nome_contato: formData.name_default_contact,
               pj_fantasia: formData.fantasy_name,
               pj_cnpj: formData.document_pj,
-              //pj_cpf_contato: formData.document_cpf_contact,
               pf_cpf: removeCharsCpf(formData.document_cpf_contact),
             }),
         ...(route.query.indicated_by
           ? { slug_indicated_by: route.query.indicated_by }
           : {}),
       };
+
+      // when there is email validation, send the verification date
+      if (formData.email_validated_at)
+        data.email_validated_at = formData.email_validated_at;
+
       root.emit("submitted", Object.assign(route.query, data));
     };
 
-    const onStepOneFinished = (values) => {
-        formData = Object.assign(formData, values);
-        stepper.value = 2;
-      },
-      onStepTwoFinished = (values) => {
-        formData = Object.assign(formData, values);
-        submit();
-      };
-
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
-
-      if (values.goTo == 3) submit();
+      if (values.goTo == 4) submit();
       else stepper.value = values.goTo;
     };
 
@@ -184,6 +184,7 @@ export default {
     changedPersonType("pf");
 
     return {
+      sign_up_skeleton,
       stepper,
       docContent,
       person_types,
@@ -192,8 +193,6 @@ export default {
       returnStep,
       getComponentName,
       changedPersonType,
-      onStepOneFinished,
-      onStepTwoFinished,
     };
   },
 };

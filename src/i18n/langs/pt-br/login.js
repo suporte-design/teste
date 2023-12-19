@@ -54,5 +54,12 @@ export default {
     next: "Proximo",
     return: "Voltar",
     whats_unique_identify: "O que é um identificador único?",
+
+    document_pj:
+      "Ei, é preciso que seu CNPJ esteja ativo e regular. As comissões serão pagas através de emissão de nota fiscal. Fique atento! ;)",
+    instagram:
+      "É preciso que sua rede social esteja de acordo com nossas políticas de comunicação, sem posts ofensivos, discriminatórios ou que incitem a violência. Caso seja identificado algo fora destes critérios, o cadastro da MAC se reserva o direito de retirá-lo do programa.",
+    instagram_req:
+      "É preciso que sua rede social esteja de acordo com nossas políticas de comunicação, sem posts ofensivos, discriminatórios ou que incitem a violência. Caso seja identificado algo fora destes critérios, o cadastro da MAC se reserva o direito de retirá-lo do programa.",
   },
 };

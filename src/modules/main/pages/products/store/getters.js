@@ -60,3 +60,39 @@ export const hasFavoriteProductFilter = ({ favorite_search_filter }) =>
  */
 export const getLandingPageLink = ({ landing_page_link }) =>
   landing_page_link || "";
+
+/**
+ * @param checkout_data
+ */
+export const getCheckoutData = ({ checkout_data }) => checkout_data || [];
+
+export const getCheckoutDataSubTotal = ({ checkout_data }) => {
+  let subtotal = 0;
+
+  // Itera sobre cada item no array
+  checkout_data.forEach((item) => {
+    // Verifica se há um preço promocional e se é menor que o preço regular
+    const itemPrice =
+      item.promotion_price && item.promotion_price < item.price
+        ? item.promotion_price
+        : item.price;
+
+    // Adiciona ao subtotal o preço do item multiplicado pela quantidade
+    subtotal += itemPrice * item.quantity;
+  });
+
+  return subtotal;
+};
+
+export const getIsOpenedCheckoutSide = ({ open_checkout_side }) =>
+  open_checkout_side;
+
+export const getCheckoutLink = ({ checkout_link }) => checkout_link;
+
+export const getCheckoutParams = ({ checkout_params }) => checkout_params.rules;
+
+export const getCheckoutRules = ({ checkout_rules }) => {
+  return checkout_rules.filter((e) => e.value !== null);
+};
+
+export const getHasCheckout = ({ has_checkout }) => has_checkout;

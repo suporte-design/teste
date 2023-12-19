@@ -34,6 +34,11 @@ const /**
    */
   baseUrlMissions = urls.baseUrlMissions,
   /**
+   * base url from xmailing api
+   * @type {string}
+   */
+  baseUrlXmailing = urls.baseUrlXmailing,
+  /**
    * base url from default
    * @type {string}
    */
@@ -71,6 +76,7 @@ export {
   baseUrlAdmin,
   baseUrlOMS,
   baseUrlCC,
+  baseUrlXmailing,
   baseUrlReward,
   baseUrlLearning,
   baseUrlMissions,

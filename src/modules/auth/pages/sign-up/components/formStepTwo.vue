@@ -1,72 +1,88 @@
 <template>
   <q-intersection transition="slide-left">
     <Form
-      class="column justify-between full-height"
+      class="column justify-between full-height q-mt-lg"
       :initial-values="initialValues"
       :validation-schema="schema"
       @submit="onSubmit"
     >
-      <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <Field
-          v-for="(structure, key) in structureForm"
-          :key="key"
-          :name="structure.name"
-          v-slot="{ errorMessage, value, field }"
+      <Field
+        v-for="(structure, key) in structureForm"
+        :key="key"
+        :name="structure.name"
+        v-slot="{ errorMessage, value, field }"
+      >
+        <q-select
+          v-if="structure.type === 'select'"
+          color="dark"
+          v-bind="field"
+          :type="structure.type"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :model-value="value"
+          :label="structure.label"
+          :error-message="errorMessage"
+          :error="!!errorMessage"
+          :options="structure.options"
+          option-label="singular_name"
         >
-          <q-select
-            v-if="structure.type === 'select'"
-            color="dark"
-            v-bind="field"
-            :type="structure.type"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :model-value="value"
-            :label="structure.label"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
-            :options="structure.options"
-            option-label="singular_name"
+        </q-select>
+        <q-input
+          v-else
+          filled
+          color="dark"
+          class="q-mb-sm q-mt-sm"
+          bottom-slots
+          :stack-label="structure['stack-label']"
+          v-bind="field"
+          :debounce="1000"
+          :type="structure.type"
+          :mask="structure.mask"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :model-value="value"
+          :label="
+            structure.name == 'store_name'
+              ? getSignUpConfig.slug_placeholder.value
+              : structure.label
+          "
+          :error-message="errorMessage"
+          :error="!!errorMessage"
+          @updated="setFields(value)"
+        />
+        <div
+          class="bg-blue-1 q-mb-md q-pa-sm default-rounded"
+          v-if="
+            getSignUpConfigLinkCupom.cupom_prefix ||
+              getSignUpConfigLinkCupom.store_link_prefix
+          "
+        >
+          <p
+            v-if="getSignUpConfigLinkCupom.store_link_prefix"
+            class="q-mb-sm q-mt-sm"
           >
-          </q-select>
-          <q-input
-            v-else
-            color="dark"
-            class="q-mb-sm"
-            bottom-slots
-            dense
-            :stack-label="structure['stack-label']"
-            v-bind="field"
-            :debounce="1000"
-            :type="structure.type"
-            :mask="structure.mask"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :model-value="value"
-            :label="structure.label"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
+            <b>- Link da loja:</b> <br /><span
+              v-html="
+                formatLink(
+                  getSignUpConfigLinkCupom.store_link_prefix,
+                  field.value
+                )
+              "
+            />
+          </p>
+
+          <p
+            v-if="getSignUpConfigLinkCupom.cupom_prefix"
+            class="q-mb-sm q-mt-sm"
           >
-            <template v-slot:append>
-              <q-icon
-                v-if="structure.name === 'password'"
-                :name="
-                  structure.type === 'password'
-                    ? 'visibility_off'
-                    : 'visibility'
-                "
-                class="cursor-pointer"
-                @click="passwordIconClick"
-              /><q-icon
-                v-if="structure.name === 'store_name'"
-                name="help"
-                class="cursor-pointer"
-                @click="alert = true"
-              />
-            </template>
-          </q-input>
-        </Field>
-        <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
-      </q-card-section>
+            <b>- Cupom:</b> <br /><span
+              v-html="
+                formatCupom(getSignUpConfigLinkCupom.cupom_prefix, field.value)
+              "
+            />
+          </p>
+        </div>
+      </Field>
 
       <div class="q-mt-lg row">
         <div class="col-12 col-sm-6">
@@ -83,10 +99,8 @@
             outline
             color="white"
             type="submit"
-            :loading="in_request"
-            :disable="in_request"
             class="width-100 bg-grey-10"
-            :label="$t('global.register')"
+            :label="$t('login.signUp.next')"
           />
         </div>
       </div>
@@ -114,12 +128,19 @@
     </q-dialog>
   </q-intersection>
 </template>
+
 <script>
-import { ref, reactive } from "vue";
-import { Field, Form } from "vee-validate";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { dataHelper } from "@/shared/helpers/dataHelper";
+import { Field, Form } from "vee-validate";
+import { reactive } from "vue";
+
+const authNamespace = createNamespacedHelpers("auth");
 
 export default {
+  name: "formStepTwo",
+
   emits: ["finished", "return"],
 
   props: {
@@ -131,6 +152,10 @@ export default {
       required: true,
       type: Boolean,
     },
+    sign_up_skeleton: {
+      required: false,
+      type: Object,
+    },
   },
 
   components: {
@@ -139,23 +164,35 @@ export default {
   },
 
   setup(props, root) {
-    const in_request = ref(false),
-      opt_in = ref(true);
+    const formatLink = (prefix, slug) => {
+      return prefix.replace("{tobereplaced}", slug ? `<b>${slug}</b>` : "");
+    };
 
-    const fieldsDefinitions = [
-      // ...(props.typePerson.length > 0 ? ["type_as"] : []),
-      ...(props.slugReadyOnly ? [] : ["store_name"]),
-      "email",
-      "password",
-    ];
+    const formatCupom = (prefix, slug) => {
+      return `${prefix}-<b>${slug ? slug.toUpperCase() : ""}</b>`;
+    };
 
+    const {
+      getSignUpConfig,
+      getSignUpConfigLinkCupom,
+    } = authNamespace.useGetters({
+      getSignUpConfig: "getSignUpConfig",
+      getSignUpConfigLinkCupom: "getSignUpConfigLinkCupom",
+    });
+
+    let extraFields = {};
+
+    const fieldsDefinitions = [...(props.slugReadyOnly ? [] : ["store_name"])];
     const structureForm = reactive(getStructure(fieldsDefinitions));
 
     if (structureForm.type_as)
       structureForm.type_as.options = [...props.typePerson];
 
-    const schema = build(getMappedFields(fieldsDefinitions));
-
+    let allFields = Object.assign(
+      extraFields,
+      getMappedFields(fieldsDefinitions)
+    );
+    const schema = build(allFields);
     const localInitialValues = localStorage.getItem("signUpStepTwo");
 
     let initialValues = localInitialValues
@@ -163,31 +200,24 @@ export default {
       : {};
 
     const onSubmit = (data) => {
-      in_request.value = true;
-      data.opt_in = opt_in.value == true ? 1 : 0;
       localStorage.setItem("signUpStepTwo", JSON.stringify(data));
-
       root.emit("finished", { data, goTo: 3 });
     };
 
-    const returnForm = () => {
-      root.emit("return");
-    };
+    const returnForm = () => root.emit("return");
 
     return {
-      opt_in,
       schema,
-      in_request,
+      dataHelper,
       initialValues,
       structureForm,
+      getSignUpConfig,
+      getSignUpConfigLinkCupom,
+
       onSubmit,
       returnForm,
-      alert: ref(false),
-      passwordIconClick: function() {
-        if (structureForm.password.type === "text")
-          structureForm.password.type = "password";
-        else structureForm.password.type = "text";
-      },
+      formatLink,
+      formatCupom,
     };
   },
 };

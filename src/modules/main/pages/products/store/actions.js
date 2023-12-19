@@ -179,3 +179,64 @@ export const fetchVerifyLandingPageLink = ({ dispatch }, payload) => {
       .catch((error) => reject(error));
   });
 };
+
+// CHECKOUT ACTIONS
+export const setCheckoutData = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_DATA, payload);
+
+export const setCheckoutDataToEmpty = ({ commit }) =>
+  commit(types.SET_CHECKOUT_DATA_TO_EMPTY);
+
+export const setReplaceProduct = ({ commit }, payload) =>
+  commit(types.SET_REPLACE_PRODUCT_QUANTITY, payload);
+
+export const setCheckoutLink = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_LINK, payload);
+
+export const setOpenCheckoutSide = ({ commit }, payload) =>
+  commit(types.SET_OPEN_CHECKOUT_SIDE, payload);
+
+export const setCheckoutParams = ({ commit }, payload) =>
+  commit(types.SET_CHECKOUT_PARAMS, payload);
+
+export const checkoutAction = ({ dispatch }, payload) =>
+  dispatch("setCheckoutData", payload);
+
+export const setHascheckout = ({ commit }, payload) =>
+  commit(types.SET_HAS_CHECKOUT, payload);
+
+export const clearCheckoutData = ({ dispatch }) =>
+  dispatch("setCheckoutDataToEmpty");
+
+export const replaceProductById = ({ dispatch }, payload) =>
+  dispatch("setReplaceProduct", payload);
+
+export const openCheckoutSide = ({ dispatch }) =>
+  dispatch("setOpenCheckoutSide", true);
+
+export const closeCheckoutSide = ({ dispatch }) =>
+  dispatch("setOpenCheckoutSide", false);
+
+export const fetchGenerateCheckoutLink = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.products
+      .generateCheckoutLink(payload)
+      .then((response) => {
+        dispatch("setCheckoutLink", response.link);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchCheckoutParam = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .params(payload)
+      .then((response) => {
+        dispatch("setCheckoutParams", response.checkout_rules.value);
+        dispatch("setHascheckout", response.generate_checkout_link.value);
+      })
+      .catch((error) => reject(error));
+  });
+};
