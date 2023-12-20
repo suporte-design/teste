@@ -70,17 +70,6 @@
               "
             />
           </p>
-
-          <p
-            v-if="getSignUpConfigLinkCupom.cupom_prefix"
-            class="q-mb-sm q-mt-sm"
-          >
-            <b>- Cupom:</b> <br /><span
-              v-html="
-                formatCupom(getSignUpConfigLinkCupom.cupom_prefix, field.value)
-              "
-            />
-          </p>
         </div>
       </Field>
 
