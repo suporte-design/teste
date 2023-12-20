@@ -4,6 +4,17 @@
   >
     <div class="row">
       <div class="col-12 col-md-3">
+        <div class="q-mb-md" align="center" v-if="$q.screen.width <= 800">
+          <q-badge
+            @click="finishedModal = true"
+            :color="getBadgeColor(mission.status.status)"
+            v-if="tab == 'finished'"
+            class="text-uppercase text-weight-bolder q-mt-xs card-badge"
+            style="border-radius: 10px; cursor: pointer;"
+          >
+            {{ mission.status.description }}
+          </q-badge>
+        </div>
         <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
         <q-card-action class="row">
           <q-btn
@@ -46,19 +57,19 @@
         :class="$q.platform.is.desktop ? 'separator' : ''"
       >
         <div class="row">
-          <div class="col-8">
+          <div :class="{ 'col-6': $q.screen.width > 800 }">
             <q-item-label
               lines="1"
               class="q-mb-md q-mt-md text-weight-bold text-uppercase text-justify card-title"
               >{{ $t("missions.description") }}
             </q-item-label>
           </div>
-          <div class="col-4" align="right">
+          <div class="col-6" align="right" v-if="$q.screen.width > 800">
             <q-badge
               @click="finishedModal = true"
               :color="getBadgeColor(mission.status.status)"
               v-if="tab == 'finished'"
-              class="text-uppercase text-weight-bolder card-badge"
+              class="text-uppercase text-weight-bolder q-mt-xs card-badge"
               style="border-radius: 10px; cursor: pointer;"
             >
               {{ mission.status.description }}
