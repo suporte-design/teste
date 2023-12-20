@@ -2,9 +2,11 @@ export default {
   change_photo: "Mudar foto",
   delete_photo: "Excluir foto",
   change_password: "Alterar senha",
-  change_email: "Alterar e-mail",
+  change_email: "Dados de Contato",
+  contact_details_message:
+    "Mantenha seus dados atualizados para que possamos entrar em contato com você.",
   change_email_message:
-    "Para alterar seu e-mail, entre em contato com o suporte.",
+    "Por medida de segurança, o e-mail somente pode ser alterado mediante a alteração do e-mail anterior. Caso você não consiga alterar seu e-mail, você deve validar o seu e-mail antes de alterá-lo, se estiver com problemas entre em contato com o <b>{value}</b>",
   account: "Meus Dados",
   address: "Endereço",
   bank_account: "Dados Bancários",
@@ -54,4 +56,32 @@ export default {
 
   perfil_analyzing:
     "Agora seu perfil está em análise, fique atento ao seu e-mail, pois te notificaremos assim que for aprovado.",
+
+  validate_or_change: {
+    email: {
+      verify: "Verificar Email",
+      change: "Alterar Email",
+      label_step_1:
+        "Insira no campo abaixo o novo endereço de email que deseja utilizar.",
+      label_step_2:
+        "Um email com o código de verificação foi enviado para o endereço <b>{value}</b>.",
+
+      verified: "Email verificado com sucesso!",
+      updated: "Email atualizado com sucesso!",
+    },
+    celular: {
+      verify: "Verificar Celular",
+      change: "Alterar Celular",
+      label_step_1:
+        "Insira no campo abaixo o novo número de celular que deseja utilizar.",
+      label_step_2:
+        "Um código de verificação foi enviado via SMS para o seguinte número de celular: <b>{value}</b>",
+
+      verified: "Celular verificado com sucesso!",
+      updated: "Celular atualizado com sucesso!",
+    },
+
+    invalid_code: "Código inválido.",
+    resended_code: "Código reenviado com sucesso!",
+  },
 };

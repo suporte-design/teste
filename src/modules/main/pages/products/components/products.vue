@@ -14,21 +14,39 @@
       <product-item :product="product" :key="`product-item-${product.id}`" />
     </div>
   </div>
+
+  <ProductsCheckout v-if="getIsOpenedCheckoutSide" />
 </template>
 
 <script>
+import ProductsCheckout from "./ProductsCheckout.vue";
 import ProductItem from "@/modules/main/pages/products/components/productItem";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+
+const { useGetters } = createNamespacedHelpers("products");
 
 export default {
   name: "Products",
 
-  components: { ProductItem },
+  components: { ProductItem, ProductsCheckout },
 
   props: {
     products: {
       type: Array,
       required: true,
     },
+  },
+
+  setup() {
+    const { getCheckoutData, getIsOpenedCheckoutSide } = useGetters([
+      "getCheckoutData",
+      "getIsOpenedCheckoutSide",
+    ]);
+
+    return {
+      getCheckoutData,
+      getIsOpenedCheckoutSide,
+    };
   },
 };
 </script>

@@ -119,27 +119,33 @@
               <q-tab-panels v-model="tab" animated>
                 <q-tab-panel name="link">
                   <div class="q-mt-md">
-                    <q-input
-                      filled
-                      :key="i"
-                      class="q-mb-md"
-                      :label="link.label"
-                      v-model="link.url_posted"
-                      v-for="(link, i) in content_posted"
-                      :type="
-                        link.label.toLowerCase() == 'texto' ? 'text' : 'url'
-                      "
-                      :rules="[
-                        (val) =>
-                          val.length > 0 ||
-                          $t(`missions.required`, {
-                            value: link.label.toLowerCase(),
-                          }),
-                      ]"
-                      ><template v-slot:before
-                        ><q-icon :name="link.icon"
-                      /></template>
-                    </q-input>
+                    <template v-for="(link, i) in content_posted" :key="i">
+                      <div
+                        class="bg-blue-1 q-pa-md q-mb-md default-rounded"
+                        v-if="link.automatic"
+                      >
+                        <span v-html="link.exception" />
+                      </div>
+                      <q-input
+                        filled
+                        class="q-mb-md"
+                        :label="link.label"
+                        v-model="link.url_posted"
+                        :type="
+                          link.label.toLowerCase() == 'texto' ? 'text' : 'url'
+                        "
+                        :rules="[
+                          (val) =>
+                            val.length > 0 ||
+                            $t(`missions.required`, {
+                              value: link.label.toLowerCase(),
+                            }),
+                        ]"
+                        ><template v-slot:before
+                          ><q-icon :name="link.icon"
+                        /></template>
+                      </q-input>
+                    </template>
                   </div>
                 </q-tab-panel>
 
@@ -350,6 +356,8 @@ export default {
           url_posted: "",
           target_id: i.id,
           label: i.target,
+          automatic: i.automatic_tracking,
+          exception: i.tracking_exception,
           icon:
             i.target == t("missions.targets.social")
               ? `fab fa-google-${i.target.toLowerCase()}`

@@ -5,6 +5,9 @@ const t = i18n.global.t;
 
 export const formatDate = (date) => moment(date).format("DD/MM/YY");
 
+export const formatDateWithHours = (date) =>
+  moment(date).format("DD/MM/YY HH:mm");
+
 export const formatFullDate = (date) => moment(date).format("DD/MM/YYYY");
 
 export const formatPeriod = (period) => {

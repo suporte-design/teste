@@ -36,6 +36,7 @@ export default {
   order: "Pedido",
   send: "Enviar",
   cancel: "Cancelar",
+  verify: "Verificar",
   continue: "Continuar",
   select: "Selecionar",
   isAgree: "Estou de acordo",

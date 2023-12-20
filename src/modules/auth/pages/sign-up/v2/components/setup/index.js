@@ -60,6 +60,7 @@ export const getInitialValues = (route, oldData = null) => {
     document_cpf_contact: "",
     complete_name: route || "",
     name_default_contact: route || "",
+    instagram_req: "",
   };
 };
 

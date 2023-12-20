@@ -11,6 +11,7 @@ import {
  *
  * @type {{}}
  */
+
 const data = {
   password: {
     type: "password",
@@ -23,6 +24,12 @@ const data = {
     name: "passwordValidation",
     debounce: 300,
     label: labels.password,
+    icon: "lock",
+  },
+  passwordConfirmation: {
+    type: "password",
+    name: "passwordConfirmation",
+    label: labels.passwordConfirmation,
     icon: "lock",
   },
   complete_name: {

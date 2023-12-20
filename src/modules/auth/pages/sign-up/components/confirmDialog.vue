@@ -7,17 +7,17 @@
     <q-card class="bg-grey-11 default-rounded">
       <q-card-section class="row items-center justify-center">
         <q-avatar
-          class="q-mb-lg"
+          class="q-mb-sm q-mt-md"
           size="5em"
           icon="campaign"
           color="light-blue-10"
           text-color="white"
         />
-        <span
-          class="q-ml-sm text-weight-medium text-light-blue-10 text-center dialog-title"
-          v-html="content.title"
-        />
       </q-card-section>
+      <p
+        class="q-ml-sm text-weight-medium text-light-blue-10 text-center dialog-title"
+        v-html="content.title"
+      />
       <q-card-section style="max-height: 50vh" class="scroll">
         <p
           class="text-justify text-weight-medium text-grey-7 dialog-body-text"

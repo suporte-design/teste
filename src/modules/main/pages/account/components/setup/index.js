@@ -10,7 +10,7 @@ export const getPersonalInfosMenus = ({
   isSlugReadOnly,
 }) => [
   {
-    redirect: { name: `${routeType}.change-email` },
+    redirect: { name: `${routeType}.contact-details` },
     icon: "email",
     title: t("menu.account.children.change-email"),
     desc: "",
