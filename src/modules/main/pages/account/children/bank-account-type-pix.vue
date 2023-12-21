@@ -1,87 +1,74 @@
 <template>
-  <Form
-    ref="form_ref"
-    class="q-gutter-md q-mt-lg"
-    :initial-values="Object.assign({}, initialValues)"
-    :validation-schema="schema"
-    @submit="onSubmit"
-  >
-    <q-select
-      @update:model-value="buildSchema"
-      color="indigo-11"
-      :options="pix_types"
-      v-model="pix_selected"
-      label="Tipo de Chave"
-    >
-      <template v-slot:prepend>
-        <q-icon name="vpn_key" />
-      </template>
-    </q-select>
-    <q-card-section class="justify-between form-inputs-content">
-      <template :key="key" v-for="(structure, key) in structureForm">
-        <template v-if="structure.name === pix_selected.name">
-          <Field :name="structure.name" v-slot="{ errorMessage, value, field }">
+  <div>
+    <q-form class="q-gutter-md q-mt-lg" @submit="onSubmit">
+      <q-card-section class="justify-between form-inputs-content">
+        <q-select
+          filled
+          color="indigo-11"
+          :options="pix_types"
+          v-model="pix_selected"
+          label="Tipo de Chave"
+          @update:model-value="onChangeSelectedPix(pix_selected.name)"
+        >
+          <template v-slot:prepend>
+            <q-icon name="vpn_key" />
+          </template>
+        </q-select>
+
+        <template :key="key" v-for="(structure, key) in structureForm">
+          <template v-if="structure.name === pix_selected.name">
             <q-input
               filled
               clearable
-              bottom-slots
-              v-bind="field"
-              class="q-mb-sm"
               :debounce="1000"
               :type="structure.type"
               :mask="structure.mask"
-              :reverse-fill-mask="false"
+              class="q-mb-sm q-mt-lg"
               :dense="$q.platform.is.mobile"
               :maxlength="structure.maxlength"
-              :stack-label="structure['stack-label']"
               :disable="verifyPix(structure.name, structure.maxlength)"
-              :model-value="
-                verifyPix(structure.name, structure.maxlength)
-                  ? pix_cpf_cnpj
-                  : value
-              "
-              :error="!!errorMessage"
+              v-model="currentValue"
               :label="structure.label"
-              :error-message="errorMessage"
-              lazy-rules="ondemand"
+              :rules="[
+                (v) => !!v || $t('validations.required'),
+                (v) => validatePix({ type: pix_selected.name, content: v }),
+              ]"
             >
-              <template v-slot:before>
+              <template v-slot:prepend>
                 <q-icon :name="structure.icon" />
               </template>
             </q-input>
-          </Field>
+          </template>
         </template>
-      </template>
-    </q-card-section>
+      </q-card-section>
 
-    <q-card-section class="row q-mt-none q-pt-none">
-      <q-btn
-        outline
-        color="grey"
-        type="submit"
-        :loading="in_request"
-        :disable="in_request"
-        :label="$t('login.recover.submit')"
-        class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
-      />
-    </q-card-section>
-  </Form>
+      <q-card-section class="row q-pt-none">
+        <q-btn
+          outline
+          color="grey"
+          type="submit"
+          :loading="in_request"
+          :disable="in_request"
+          :label="$t('login.recover.submit')"
+          class="full-width bg-grey-10 q-pa-sm q-pr-lg q-pl-lg"
+        />
+      </q-card-section>
+    </q-form>
+  </div>
 </template>
 
 <script>
 import {
+  build,
   labels,
   getStructure,
-  build,
   getMappedFields,
 } from "@/shared/form-presets";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
-import { ref, reactive, nextTick, onMounted } from "vue";
 import { useActions } from "vuex-composition-helpers";
 import { getFieldsDefinitionsPix } from "./setup";
-import { Field, Form } from "vee-validate";
-
+import { ref, reactive, onMounted } from "vue";
 import { getPartnerTypes } from "./setup";
 
 const { useGetters } = createNamespacedHelpers("account");
@@ -89,88 +76,91 @@ const { useGetters } = createNamespacedHelpers("account");
 export default {
   name: "BankAccountTypePix",
 
-  components: {
-    Field,
-    Form,
-  },
-
   setup() {
-    const in_request = ref(false),
-      schema = ref(false),
-      form_in_request = ref(true),
-      form_ref = ref(),
-      pix_cpf_cnpj = ref(null);
+    const schema = ref(false),
+      in_request = ref(false),
+      pix_cpf_cnpj = ref(null),
+      currentValue = ref(null),
+      form_in_request = ref(true);
 
     const { pix_account, partner } = useGetters({
         pix_account: "getPartnerPixAccount",
         partner: "getPartnerAccount",
       }),
-      { updateUserPartnerPix } = useActions({
+      { updateUserPartnerPix, validatePix } = useActions({
         updateUserPartnerPix: "account/updateUserPartnerPix",
+        validatePix: "account/validatePix",
       });
 
     const pix_types = getPartnerTypes(partner.value.pf_pj);
+    const pix_selected = ref(pix_types[0]);
 
-    const pix_selected = ref(pix_types[0]),
-      fieldsDefinitions = getFieldsDefinitionsPix(),
-      structureForm = reactive(getStructure(Object.keys(fieldsDefinitions))),
-      buildSchema = (selected) => {
-        schema.value = build(getMappedFields([selected.name]));
-        nextTick(() => form_ref.value.$forceUpdate());
-      };
+    const fieldsDefinitions = getFieldsDefinitionsPix(),
+      structureForm = reactive(getStructure(Object.keys(fieldsDefinitions)));
 
-    let initialValues = {};
+    const buildSchema = (selected) => {
+      schema.value = build(getMappedFields([selected.name]));
+    };
+
     if (pix_account.value && pix_account.value.type)
       pix_types.forEach((type) => {
         if (type.value === pix_account.value.type) {
           pix_selected.value = type;
-          initialValues[type.name] = pix_account.value.content;
+          currentValue.value = pix_account.value.content;
         }
       });
 
     buildSchema(pix_selected.value);
 
-    const onSubmit = (values) => {
-      const { value, name } = pix_selected.value,
+    const verifyPix = (type) => type.includes("cpf") || type.includes("pj");
+
+    const onChangeSelectedPix = (value) => {
+      currentValue.value = verifyPix(value)
+        ? localStorage.getItem("partnerCPFOrCNPJ")
+        : null;
+    };
+
+    const onSubmit = () => {
+      const { value } = pix_selected.value,
         isPhone = value === "phone",
         isCpfOrCnpj = value === "cpf" || value === "cnpj";
 
       const content = isPhone
-        ? values[name].replace(/[^0-9]/g, "")
+        ? currentValue.value.replace(/[^0-9]/g, "")
         : isCpfOrCnpj
         ? pix_cpf_cnpj.value
-        : values[name];
+        : currentValue.value;
+
+      console.log({ type: value, content: content });
 
       in_request.value = true;
-      updateUserPartnerPix({ type: value, content })
+      updateUserPartnerPix({ type: value, content: content })
         .then(() => {
-          initialValues = { type: value, content };
           notifySuccess("actions.bank_account_changed_success");
         })
         .finally(() => (in_request.value = false));
     };
 
-    const verifyPix = (type) => type.includes("cpf") || type.includes("pj");
-
-    onMounted(() => {
-      pix_cpf_cnpj.value = localStorage.getItem("partnerCPFOrCNPJ");
-    });
+    onMounted(
+      () => (pix_cpf_cnpj.value = localStorage.getItem("partnerCPFOrCNPJ"))
+    );
 
     return {
       partner,
       form_in_request,
       in_request,
-      form_ref,
       labels,
       schema,
-      initialValues,
       structureForm,
       pix_cpf_cnpj,
       pix_types,
       pix_selected,
+      currentValue,
       verifyPix,
       onSubmit,
       buildSchema,
+      validatePix,
+      onChangeSelectedPix,
     };
   },
 };
