@@ -53,7 +53,9 @@
         </div>
       </div>
 
-      <show-up v-if="partner.slug != 'insiderstore'" />
+      <show-up
+        v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
+      />
       <checklist-banner />
 
       <div class="row dash-grid q-col-gutter-sm">
@@ -66,7 +68,7 @@
       </div>
     </div>
   </div>
-   <firstAcessTutorial />
+  <firstAcessTutorial />
 </template>
 
 <script>
