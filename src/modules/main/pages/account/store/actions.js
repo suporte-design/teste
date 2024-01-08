@@ -7,6 +7,9 @@ import {
   showFailMessages,
 } from "@/shared/helpers/notify";
 
+import i18n from "@/i18n/wrappers/i18n";
+const t = i18n.global.t;
+
 const SET_USER = "auth/" + auth_types.SET_USER;
 
 /**
@@ -297,19 +300,36 @@ export const setInvalidPix = ({}, payload) => {
   console.log(payload);
 };
 
-export const validatePix = ({ dispatch }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.account
-      .validatePix(payload)
-      .then((res) => {
-        dispatch("setInvalidPix", res);
-        resolve();
-      })
-      .catch(({ errors }) => {
-        notifyError(errors.file[0]);
-        reject(errors);
-      });
-  });
+// eslint-disable-next-line no-empty-pattern
+export const validatePix = ({}, payload) => {
+  const payloadService = {
+    key:
+      payload.type == "phone_pix"
+        ? `+55${payload.content.replace(/[^0-9]/g, "")}`
+        : payload.content,
+    taxId: localStorage.getItem("partnerCPFOrCNPJ").replace(/[^0-9]/g, ""),
+  };
+
+  return services.account
+    .validatePIX(payloadService)
+    .then((res) => {
+      if (res.status) return true;
+      else
+        return (
+          false ||
+          t("validations.key_pix_dont_match", {
+            value: localStorage.getItem("partnerCPFOrCNPJ"),
+          })
+        );
+    })
+    .catch(() => {
+      return (
+        false ||
+        t("validations.key_pix_dont_match", {
+          value: localStorage.getItem("partnerCPFOrCNPJ"),
+        })
+      );
+    });
 };
 
 /**
