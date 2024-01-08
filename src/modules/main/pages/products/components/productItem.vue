@@ -20,7 +20,7 @@
         :class="{ 'bg-white': favoriteInProcess }"
       >
         <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="2em" />
-        <q-icon v-else name="shopping_cart" style="font-size: 13pt;">
+        <q-icon v-else name="shopping_bag" style="font-size: 13pt;">
           <q-tooltip class="bg-grey-8" :offset="[10, 10]">
             Adicionar ao carrinho
           </q-tooltip>
