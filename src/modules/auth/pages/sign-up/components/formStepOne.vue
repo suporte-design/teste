@@ -81,6 +81,7 @@
           :counter="true"
           :maxlength="11"
           :debounce="1000"
+          :disable="!abbleExternalId()"
           :label="sign_up_skeleton.id_validation.label"
           :mask="sign_up_skeleton.id_validation.mask"
           :placeholder="sign_up_skeleton.id_validation.placeHolder"
@@ -269,6 +270,13 @@ export default {
     onMounted(() => {
       verifySocialLogin();
       localStorage.removeItem("signUpCPF");
+
+      // rule to not abble external id field without a valid cpf
+      localStorage.setItem(
+        "validCPFToSignup",
+        JSON.stringify({ value: false })
+      );
+
       const stepOne = localStorage.getItem("signUpStepOne");
 
       if (stepOne) {
@@ -276,6 +284,15 @@ export default {
         personType.value = type_person;
       }
     });
+
+    const abbleExternalId = () => {
+      const validCPFToSignup = localStorage.getItem("validCPFToSignup");
+      if (validCPFToSignup) {
+        const { value } = JSON.parse(validCPFToSignup);
+        return value;
+      }
+      return false;
+    };
 
     return {
       schema,
@@ -287,6 +304,7 @@ export default {
       structureForm,
       onSubmit,
       keepValue,
+      abbleExternalId,
       dataHelper,
       help: ref(false),
       alert: ref(false),

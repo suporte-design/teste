@@ -6,10 +6,7 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div
-      class="q-mr-md q-ml-md"
-      v-if="getHasCheckout && getCheckoutData.length"
-    >
+    <div class="q-mr-md q-ml-md">
       <div class="col-12 col-md-3">
         <q-btn
           dense
@@ -23,7 +20,12 @@
             'q-mt-md': $q.screen.width > 800,
           }"
         >
-          <q-badge color="red" floating transparent>
+          <q-badge
+            color="red"
+            floating
+            transparent
+            v-if="getCheckoutData.length"
+          >
             {{ getCheckoutData.length }}
           </q-badge>
         </q-btn>
