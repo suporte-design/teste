@@ -243,19 +243,34 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
           partnerSlug: store.getters["partner/getPartnerSlug"],
           cpf: value.replace(/[^0-9]/g, ""),
         })
-        .then(() => true)
-        .catch(({ errors }) =>
-          createError({
+        .then(() => {
+          localStorage.setItem(
+            "validCPFToSignup",
+            JSON.stringify({ value: true })
+          );
+          return true;
+        })
+        .catch(({ errors }) => {
+          localStorage.setItem(
+            "validCPFToSignup",
+            JSON.stringify({ value: false })
+          );
+          return createError({
             path,
             message: errors ? errors.cpf[0] : messages.cpfIncorrect,
-          })
-        )
+          });
+        })
         .finally(() => (testCpfInProgress = null));
 
       testable[value] = testCpfInProgress;
 
       return testCpfInProgress;
     } else {
+      localStorage.setItem(
+        "validCPFToSignup",
+        JSON.stringify({ value: false })
+      );
+
       const errorMessage =
         value.length == 14 ? messages.cpfIncorrect : "Verificando...";
       return createError({ path, message: errorMessage });
@@ -482,8 +497,6 @@ yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
           message: "Digite um CPF válido em 'CPF do contato principal'",
         });
       }
-
-      console.log("teste");
 
       testInProgress = fetchIdValidation(
         { idExterno: value },
