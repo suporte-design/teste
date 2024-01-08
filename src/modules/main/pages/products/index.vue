@@ -12,7 +12,7 @@
           dense
           round
           flat
-          icon="shopping_cart"
+          icon="shopping_bag"
           style="font-size: 15pt; cursor: pointer;"
           @click="openCheckoutFn"
           :class="{
