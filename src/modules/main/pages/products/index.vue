@@ -6,7 +6,7 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div class="q-mr-md q-ml-md">
+    <div class="q-mr-md q-ml-md" v-if="getHasCheckout">
       <div class="col-12 col-md-3">
         <q-btn
           dense
