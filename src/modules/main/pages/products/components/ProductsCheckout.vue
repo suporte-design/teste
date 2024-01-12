@@ -74,10 +74,11 @@
           :loading="in_request_access"
           :disable="getCheckoutData.length === 0"
         />
+
         <q-btn
           dense
           color="primary"
-          class="full-width q-mt-sm"
+          class="copy-btn full-width q-mt-sm"
           icon="content_copy"
           label="Copiar"
           style="font-size: 10pt;"
@@ -100,6 +101,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifySuccess } from "@/shared/helpers/notify";
+import ClipboardJS from "clipboard";
 
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
@@ -175,19 +177,43 @@ export default {
     };
 
     const copyLink = () => {
-      const checkoutLink = getCheckoutLink.value; // Supondo que `getCheckoutLink` seja algum elemento ou função que retorna o link desejado.
+      const checkoutLink = getCheckoutLink.value;
 
-      // Método de fallback para navegadores mais antigos
-      var input = document.createElement("textarea");
-      input.value = checkoutLink;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      document.body.removeChild(input);
-      alert("Link copiado com sucesso!");
+      const clipboard = new ClipboardJS(".copy-btn", {
+        text: () => checkoutLink,
+      });
+
+      clipboard.on("success", () => {
+        clipboard.destroy();
+        notifySuccess("Link copiado com sucesso!");
+      });
+
+      clipboard.on("error", () => {
+        clipboard.destroy();
+        notifySuccess("Erro ao copiar link!");
+      });
     };
 
-    const accessLink = () => window.open(getCheckoutLink.value, "_blank");
+    const accessLink = () => {
+      const checkoutLink = getCheckoutLink.value;
+
+      // Cria um elemento de link temporário
+      const tempLink = document.createElement("a");
+      tempLink.href = checkoutLink;
+      tempLink.target = "_blank";
+      tempLink.rel = "noopener noreferrer"; // Adiciona esses atributos para segurança no Safari
+
+      // Adiciona o link temporário ao corpo do documento (necessário para o Safari)
+      document.body.appendChild(tempLink);
+
+      // Simula o clique no link
+      tempLink.click();
+
+      // Remove o link temporário após um pequeno intervalo de tempo (opcional)
+      setTimeout(() => {
+        document.body.removeChild(tempLink);
+      }, 100);
+    };
 
     const loadCards = () => {
       showCards.value = false;
