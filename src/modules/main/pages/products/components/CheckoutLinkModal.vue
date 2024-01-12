@@ -43,23 +43,7 @@ export default {
   setup() {
     const { getCheckoutLink } = useGetters(["getCheckoutLink"]);
 
-    const copyLink = () => {
-      const checkoutLink = getCheckoutLink.value;
-
-      let textArea = document.createElement("textarea");
-      textArea.value = checkoutLink;
-      document.body.appendChild(textArea);
-      textArea.select();
-
-      try {
-        document.execCommand("copy");
-        console.log("Link copiado com sucesso!");
-      } catch (error) {
-        console.error("Erro ao copiar o link:", error);
-      } finally {
-        document.body.removeChild(textArea);
-      }
-    };
+    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value);
 
     const accessLink = () => window.open(getCheckoutLink.value, "_blank");
 

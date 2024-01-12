@@ -174,8 +174,20 @@ export default {
         });
     };
 
-    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value),
-      accessLink = () => window.open(getCheckoutLink.value, "_blank");
+    const copyLink = () => {
+      const checkoutLink = getCheckoutLink.value; // Supondo que `getCheckoutLink` seja algum elemento ou função que retorna o link desejado.
+
+      // Método de fallback para navegadores mais antigos
+      var input = document.createElement("textarea");
+      input.value = checkoutLink;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      alert("Link copiado com sucesso!");
+    };
+
+    const accessLink = () => window.open(getCheckoutLink.value, "_blank");
 
     const loadCards = () => {
       showCards.value = false;
