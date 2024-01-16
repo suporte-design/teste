@@ -63,6 +63,8 @@
         >
           Limpar carrinho
         </p>
+
+        <!---
         <q-btn
           dense
           color="black"
@@ -74,6 +76,7 @@
           :loading="in_request_access"
           :disable="getCheckoutData.length === 0"
         />
+        -->
 
         <q-btn
           dense
@@ -85,6 +88,7 @@
           @click="generateLink('copy')"
           :loading="in_request_copy"
           :disable="getCheckoutData.length === 0"
+          v-if="hasCopyBtn"
         />
       </div>
       <div class="q-mt-md">
@@ -104,7 +108,7 @@ import { notifySuccess } from "@/shared/helpers/notify";
 import ClipboardJS from "clipboard";
 
 import CheckoutItem from "./CheckoutItem.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("products");
 
@@ -123,6 +127,7 @@ export default {
   setup() {
     const slide = ref(`slide-0`),
       showCards = ref(true),
+      hasCopyBtn = ref(false),
       in_request_access = ref(false),
       in_request_copy = ref(false);
 
@@ -167,7 +172,7 @@ export default {
 
       fetchGenerateCheckoutLink(payload)
         .then(() => {
-          if (type === "copy") copyLink();
+          if (type === "copy") copyLink(getCheckoutLink.value, true);
           else accessLink();
         })
         .finally(() => {
@@ -176,11 +181,9 @@ export default {
         });
     };
 
-    const copyLink = () => {
-      const checkoutLink = getCheckoutLink.value;
-
+    const copyLink = (content) => {
       const clipboard = new ClipboardJS(".copy-btn", {
-        text: () => checkoutLink,
+        text: () => content,
       });
 
       clipboard.on("success", () => {
@@ -192,33 +195,26 @@ export default {
         clipboard.destroy();
         notifySuccess("Erro ao copiar link!");
       });
+
+      clipboard.onClick({ currentTarget: document.querySelector(".copy-btn") });
     };
 
     const accessLink = () => {
       const checkoutLink = getCheckoutLink.value;
 
-      // Cria um elemento de link temporário
-      const tempLink = document.createElement("a");
-      tempLink.href = checkoutLink;
-      tempLink.target = "_blank";
-      tempLink.rel = "noopener noreferrer"; // Adiciona esses atributos para segurança no Safari
-
-      // Adiciona o link temporário ao corpo do documento (necessário para o Safari)
-      document.body.appendChild(tempLink);
-
-      // Simula o clique no link
-      tempLink.click();
-
-      // Remove o link temporário após um pequeno intervalo de tempo (opcional)
-      setTimeout(() => {
-        document.body.removeChild(tempLink);
-      }, 100);
+      console.log(checkoutLink);
     };
 
     const loadCards = () => {
       showCards.value = false;
       setTimeout(() => (showCards.value = true), 100);
     };
+
+    onMounted(() => {
+      setTimeout(() => {
+        hasCopyBtn.value = true;
+      }, 1000);
+    });
 
     return {
       loadCards,
@@ -233,6 +229,7 @@ export default {
 
       // ------------------------
       slide,
+      hasCopyBtn,
       showCards,
       toMoneyLabel,
       in_request_access,
