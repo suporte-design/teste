@@ -88,7 +88,6 @@
           @click="generateLink('copy')"
           :loading="in_request_copy"
           :disable="getCheckoutData.length === 0"
-          v-if="hasCopyBtn"
         />
       </div>
       <div class="q-mt-md">
@@ -102,13 +101,15 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import {
+  copyLink,
+  formatCheckoutByMac,
+} from "@/shared/helpers/checkoutHelpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
-import ClipboardJS from "clipboard";
-
 import CheckoutItem from "./CheckoutItem.vue";
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("products");
 
@@ -127,18 +128,19 @@ export default {
   setup() {
     const slide = ref(`slide-0`),
       showCards = ref(true),
-      hasCopyBtn = ref(false),
       in_request_access = ref(false),
       in_request_copy = ref(false);
 
     const {
         getCheckoutData,
         getCheckoutDataSubTotal,
-        getCheckoutLink,
+        // getCheckoutLink,
+        getCheckoutUrlData,
       } = useGetters([
         "getCheckoutData",
         "getCheckoutDataSubTotal",
-        "getCheckoutLink",
+        // "getCheckoutLink",
+        "getCheckoutUrlData",
       ]),
       {
         clearCheckoutData,
@@ -167,42 +169,25 @@ export default {
           sku: e.prod_ref,
           quantity: e.quantity,
         })),
-        subtotal: getCheckoutDataSubTotal.value,
       };
 
-      fetchGenerateCheckoutLink(payload)
-        .then(() => {
-          if (type === "copy") copyLink(getCheckoutLink.value, true);
-          else accessLink();
-        })
-        .finally(() => {
-          if (type === "copy") in_request_copy.value = false;
-          else in_request_access.value = false;
-        });
-    };
+      // TODO:: analisar problema de copy para que seja utilizado com
+      // o serviço do backend de forma abstrata, de forma que seja
+      // possível trabalhar com a formatação de outras marcas
+      const checkoutLink = formatCheckoutByMac(
+        payload,
+        getCheckoutUrlData.value
+      );
 
-    const copyLink = (content) => {
-      const clipboard = new ClipboardJS(".copy-btn", {
-        text: () => content,
-      });
+      if (type === "copy") copyLink(checkoutLink);
+      else accessLink();
 
-      clipboard.on("success", () => {
-        clipboard.destroy();
-        notifySuccess("Link copiado com sucesso!");
-      });
-
-      clipboard.on("error", () => {
-        clipboard.destroy();
-        notifySuccess("Erro ao copiar link!");
-      });
-
-      clipboard.onClick({ currentTarget: document.querySelector(".copy-btn") });
+      if (type === "copy") in_request_copy.value = false;
+      else in_request_access.value = false;
     };
 
     const accessLink = () => {
-      const checkoutLink = getCheckoutLink.value;
-
-      console.log(checkoutLink);
+      console.log("Teste");
     };
 
     const loadCards = () => {
@@ -210,14 +195,7 @@ export default {
       setTimeout(() => (showCards.value = true), 100);
     };
 
-    onMounted(() => {
-      setTimeout(() => {
-        hasCopyBtn.value = true;
-      }, 1000);
-    });
-
     return {
-      loadCards,
       barStyle: {
         right: "0px",
         width: "2px",
@@ -229,15 +207,17 @@ export default {
 
       // ------------------------
       slide,
-      hasCopyBtn,
       showCards,
       toMoneyLabel,
       in_request_access,
       in_request_copy,
       getCheckoutData,
       clearCheckoutData,
+      getCheckoutUrlData,
       getCheckoutDataSubTotal,
+      fetchGenerateCheckoutLink,
 
+      loadCards,
       closeCheckout,
       clearAndClose,
       generateLink,
