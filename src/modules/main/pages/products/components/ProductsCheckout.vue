@@ -64,7 +64,6 @@
           Limpar carrinho
         </p>
 
-        <!---
         <q-btn
           dense
           color="black"
@@ -76,7 +75,6 @@
           :loading="in_request_access"
           :disable="getCheckoutData.length === 0"
         />
-        -->
 
         <q-btn
           dense
@@ -180,14 +178,14 @@ export default {
       );
 
       if (type === "copy") copyLink(checkoutLink);
-      else accessLink();
+      else accessLink(checkoutLink);
 
       if (type === "copy") in_request_copy.value = false;
       else in_request_access.value = false;
     };
 
-    const accessLink = () => {
-      console.log("Teste");
+    const accessLink = (link) => {
+      window.open(link, "_blank");
     };
 
     const loadCards = () => {
