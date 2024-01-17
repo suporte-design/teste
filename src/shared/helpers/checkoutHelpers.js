@@ -1,0 +1,30 @@
+import { notifySuccess, notifyError } from "@/shared/helpers/notify";
+import ClipboardJS from "clipboard";
+
+export const copyLink = (content) => {
+  const clipboard = new ClipboardJS(".copy-btn", {
+    text: () => content,
+  });
+
+  clipboard.on("success", () => {
+    clipboard.destroy();
+    notifySuccess("Link copiado com sucesso!");
+  });
+
+  clipboard.on("error", () => {
+    clipboard.destroy();
+    notifyError("Erro ao copiar link!");
+  });
+};
+
+export const formatCheckoutByMac = (payload, urlData) => {
+  const skuAndQuantity = payload.products
+    .map((e) => `${formatSkuToLinkByMac(e.sku)}:${e.quantity}`)
+    .join(",");
+
+  return urlData[0] + skuAndQuantity + urlData[1];
+};
+
+const formatSkuToLinkByMac = (sku) => {
+  return sku.replace("SKU", "");
+};

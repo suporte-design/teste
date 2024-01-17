@@ -13,4 +13,5 @@ export default {
   checkout_params: {},
   checkout_rules: [],
   has_checkout: 0,
+  checkout_link_prefix_sufix: [],
 };
