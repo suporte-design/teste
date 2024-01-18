@@ -104,12 +104,12 @@ import {
   formatCheckoutByMac,
 } from "@/shared/helpers/checkoutHelpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
 
-const { useGetters, useActions } = createNamespacedHelpers("products");
+const ProductStore = createNamespacedHelpers("products");
 
 export default {
   name: "ProductsCheckout",
@@ -134,7 +134,7 @@ export default {
         getCheckoutDataSubTotal,
         // getCheckoutLink,
         getCheckoutUrlData,
-      } = useGetters([
+      } = ProductStore.useGetters([
         "getCheckoutData",
         "getCheckoutDataSubTotal",
         // "getCheckoutLink",
@@ -144,11 +144,15 @@ export default {
         clearCheckoutData,
         closeCheckoutSide,
         fetchGenerateCheckoutLink,
-      } = useActions([
+      } = ProductStore.useActions([
         "clearCheckoutData",
         "closeCheckoutSide",
         "fetchGenerateCheckoutLink",
       ]);
+
+    const { userSlug } = useGetters({
+      userSlug: "auth/userSlug",
+    });
 
     const closeCheckout = () => closeCheckoutSide();
 
@@ -174,7 +178,8 @@ export default {
       // possível trabalhar com a formatação de outras marcas
       const checkoutLink = formatCheckoutByMac(
         payload,
-        getCheckoutUrlData.value
+        getCheckoutUrlData.value,
+        userSlug.value
       );
 
       if (type === "copy") copyLink(checkoutLink);
@@ -184,9 +189,7 @@ export default {
       else in_request_access.value = false;
     };
 
-    const accessLink = (link) => {
-      window.open(link, "_blank");
-    };
+    const accessLink = (link) => window.open(link, "_blank");
 
     const loadCards = () => {
       showCards.value = false;
