@@ -63,6 +63,7 @@
         >
           Limpar carrinho
         </p>
+
         <q-btn
           dense
           color="black"
@@ -74,10 +75,11 @@
           :loading="in_request_access"
           :disable="getCheckoutData.length === 0"
         />
+
         <q-btn
           dense
           color="primary"
-          class="full-width q-mt-sm"
+          class="copy-btn full-width q-mt-sm"
           icon="content_copy"
           label="Copiar"
           style="font-size: 10pt;"
@@ -97,10 +99,13 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import {
+  copyLink,
+  formatCheckoutByMac,
+} from "@/shared/helpers/checkoutHelpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
-
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
 
@@ -127,11 +132,13 @@ export default {
     const {
         getCheckoutData,
         getCheckoutDataSubTotal,
-        getCheckoutLink,
+        // getCheckoutLink,
+        getCheckoutUrlData,
       } = useGetters([
         "getCheckoutData",
         "getCheckoutDataSubTotal",
-        "getCheckoutLink",
+        // "getCheckoutLink",
+        "getCheckoutUrlData",
       ]),
       {
         clearCheckoutData,
@@ -160,22 +167,26 @@ export default {
           sku: e.prod_ref,
           quantity: e.quantity,
         })),
-        subtotal: getCheckoutDataSubTotal.value,
       };
 
-      fetchGenerateCheckoutLink(payload)
-        .then(() => {
-          if (type === "copy") copyLink();
-          else accessLink();
-        })
-        .finally(() => {
-          if (type === "copy") in_request_copy.value = false;
-          else in_request_access.value = false;
-        });
+      // TODO:: analisar problema de copy para que seja utilizado com
+      // o serviço do backend de forma abstrata, de forma que seja
+      // possível trabalhar com a formatação de outras marcas
+      const checkoutLink = formatCheckoutByMac(
+        payload,
+        getCheckoutUrlData.value
+      );
+
+      if (type === "copy") copyLink(checkoutLink);
+      else accessLink(checkoutLink);
+
+      if (type === "copy") in_request_copy.value = false;
+      else in_request_access.value = false;
     };
 
-    const copyLink = () => navigator.clipboard.writeText(getCheckoutLink.value),
-      accessLink = () => window.open(getCheckoutLink.value, "_blank");
+    const accessLink = (link) => {
+      window.open(link, "_blank");
+    };
 
     const loadCards = () => {
       showCards.value = false;
@@ -183,7 +194,6 @@ export default {
     };
 
     return {
-      loadCards,
       barStyle: {
         right: "0px",
         width: "2px",
@@ -201,8 +211,11 @@ export default {
       in_request_copy,
       getCheckoutData,
       clearCheckoutData,
+      getCheckoutUrlData,
       getCheckoutDataSubTotal,
+      fetchGenerateCheckoutLink,
 
+      loadCards,
       closeCheckout,
       clearAndClose,
       generateLink,
