@@ -91,6 +91,11 @@ export const getCheckoutLink = ({ checkout_link }) => checkout_link;
 
 export const getCheckoutParams = ({ checkout_params }) => checkout_params.rules;
 
+export const getCheckoutUrlData = ({ checkout_params }) => [
+  checkout_params.prefixUrl,
+  checkout_params.sufixUrl,
+];
+
 export const getCheckoutRules = ({ checkout_rules }) => {
   return checkout_rules.filter((e) => e.value !== null);
 };
