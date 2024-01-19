@@ -17,12 +17,12 @@ export const copyLink = (content) => {
   });
 };
 
-export const formatCheckoutByMac = (payload, urlData) => {
+export const formatCheckoutByMac = (payload, urlData, userSlug) => {
   const skuAndQuantity = payload.products
     .map((e) => `${formatSkuToLinkByMac(e.sku)}:${e.quantity}`)
     .join(",");
 
-  return urlData[0] + skuAndQuantity + urlData[1];
+  return urlData[0] + skuAndQuantity + urlData[1] + `&artist=${userSlug}`;
 };
 
 const formatSkuToLinkByMac = (sku) => {
