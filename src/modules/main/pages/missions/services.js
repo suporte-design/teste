@@ -159,4 +159,10 @@ export default {
     url: "/api/v1/missions/available",
     baseURL: baseUrlMissions,
   }),
+
+  getTemporaryUploadLinks: () => ({
+    method: "POST",
+    url: "/api/v1/generate-temporary-upload-url",
+    baseURL: baseURL,
+  }),
 };

@@ -84,3 +84,9 @@ export const getMissionTerms = ({ mission_terms }) => mission_terms || {};
  */
 export const getAvaibleMissions = ({ avaible_missions }) =>
   avaible_missions || [];
+
+/**
+ * @param temporary_upload_links
+ */
+export const getTemporaryUploadLinks = ({ temporary_upload_links }) =>
+  temporary_upload_links || {};

@@ -170,17 +170,17 @@
                     filled
                     clearable
                     v-model="file"
-                    max-file-size="2000000"
-                    :label="$t('missions.select_file')"
-                    :accept="
-                      $t(`missions.upload_mimes.${upload_type?.pivot.type}`)
-                    "
                     @rejected="rejectedFile()"
+                    :label="$t('missions.select_file')"
+                    :accept="upload_data.type.extension"
+                    :max-file-size="upload_data.type.file_size_bytes"
                   >
                     <template v-slot:prepend>
                       <q-icon name="cloud_upload" />
                     </template>
                   </q-file>
+                  <pre>{{ upload_data }}</pre>
+                  <h6>{{ getTemporaryUploadLinks }}</h6>
                 </q-tab-panel>
               </q-tab-panels>
             </q-card>
@@ -192,7 +192,8 @@
                 size="25px"
                 color="secondary"
                 class="q-mt-sm q-mb-md"
-            /></q-card-section>
+              />
+            </q-card-section>
 
             <q-card-actions align="right">
               <q-btn
@@ -240,12 +241,12 @@ import {
   getFinishDate,
 } from "../../helpers/script_helpers";
 
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { notifyError /*, notifySuccess*/ } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { useActions } = createNamespacedHelpers("missions");
+const { useActions, useGetters } = createNamespacedHelpers("missions");
 
 export default {
   name: "UploadComponent",
@@ -263,15 +264,22 @@ export default {
 
   emits: ["close"],
 
-  setup(props, { emit }) {
-    const { fetchCreateContent } = useActions(["fetchCreateContent"]),
-      { t } = useI18n(),
+  setup(props /*, { emit }*/) {
+    const { /*fetchCreateContent, */ fetchTemporaryUploadLinks } = useActions([
+      // "fetchCreateContent",
+      "fetchTemporaryUploadLinks",
+    ]);
+
+    const { getTemporaryUploadLinks } = useGetters(["getTemporaryUploadLinks"]);
+
+    const { t } = useI18n(),
       tab = ref("link"),
       tab_labels = ref([]),
       in_request = ref(false);
 
     const content_posted = ref([]),
       upload_type = ref(""),
+      upload_data = ref(null),
       option_labels = ref(1),
       file = ref(null),
       payload = ref({
@@ -317,6 +325,20 @@ export default {
       else {
         let formData = generateFormData();
 
+        console.log(formData);
+
+        console.log(getFileAttributes(file.value));
+
+        fetchTemporaryUploadLinks({
+          extension: "mp4",
+          file_type: "video",
+          file_size: "100",
+        }).then(() => {
+          console.log("success");
+          console.log(getTemporaryUploadLinks);
+        });
+
+        /*
         in_request.value = true;
         fetchCreateContent(formData)
           .then(() => {
@@ -325,7 +347,20 @@ export default {
             clearData();
           })
           .finally(() => (in_request.value = false));
+          */
       }
+    };
+
+    const getFileAttributes = (file) => {
+      const file_size = file.size,
+        extension = file.name.split(".").pop(),
+        file_type = upload_data.value.type.mime_type;
+
+      return {
+        file_type,
+        file_size,
+        extension,
+      };
     };
 
     const clearData = () => {
@@ -343,6 +378,10 @@ export default {
     onMounted(() => {
       upload_type.value = props.step.targets.find(
         (i) => i.target == t("missions.targets.flip")
+      );
+
+      upload_data.value = props.step.mission_include.find(
+        (i) => i.target.slug == t("missions.targets.flip").toLocaleLowerCase()
       );
 
       option_labels.value = getOptionLabels(
@@ -374,12 +413,14 @@ export default {
       payload,
       tab_labels,
       in_request,
+      upload_data,
       upload_type,
       content_posted,
       submit,
       clearData,
       getTargetIcon,
       getFinishDate,
+      getTemporaryUploadLinks,
       getBack: (value) => {
         const index = tab_labels.value.indexOf(value);
         if (index > 0) tab.value = tab_labels.value[index - 1];
