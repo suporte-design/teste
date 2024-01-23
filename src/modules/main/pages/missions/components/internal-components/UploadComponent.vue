@@ -239,6 +239,7 @@ import {
   getTargetIcon,
   getOptionLabels,
   getFinishDate,
+  fetchUploadFileToS3,
 } from "../../helpers/script_helpers";
 
 import { notifyError /*, notifySuccess*/ } from "@/shared/helpers/notify";
@@ -324,18 +325,19 @@ export default {
       if (!isFormValid()) notifyError(t("missions.validations.error"));
       else {
         let formData = generateFormData();
-
         console.log(formData);
 
-        console.log(getFileAttributes(file.value));
+        let uploadFormData = new FormData();
 
-        fetchTemporaryUploadLinks({
-          extension: "mp4",
-          file_type: "video",
-          file_size: "100",
-        }).then(() => {
-          console.log("success");
-          console.log(getTemporaryUploadLinks);
+        uploadFormData.append("file", file.value);
+
+        fetchTemporaryUploadLinks(getFileAttributes(file.value)).then(() => {
+          console.log(getTemporaryUploadLinks.value);
+
+          fetchUploadFileToS3(
+            getTemporaryUploadLinks.value.url_pre_signed,
+            uploadFormData
+          );
         });
 
         /*
@@ -373,6 +375,8 @@ export default {
       };
       content_posted.value = [];
       file.value = null;
+      upload_type.value = "";
+      upload_data.value = null;
     };
 
     onMounted(() => {

@@ -303,12 +303,12 @@ export const fetchAvaibleMissions = ({ dispatch }) => {
   });
 };
 
-export const fetchTemporaryUploadLinks = ({ dispatch }) => {
+export const fetchTemporaryUploadLinks = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.missions
-      .getTemporaryUploadLinks()
-      .then(({ data }) => {
-        dispatch("setTemporaryUploadLinks", data);
+      .getTemporaryUploadLinks(payload)
+      .then((response) => {
+        dispatch("setTemporaryUploadLinks", response);
         resolve();
       })
       .catch((error) => reject(error));
