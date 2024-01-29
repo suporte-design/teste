@@ -317,7 +317,7 @@ export default {
 @media (max-width: 620px) {
   .card-icon-actions {
     font-size: 25pt;
-    margin-top: 10px;
+  //  margin-top: 10px;
   }
 }
 </style>
