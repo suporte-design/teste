@@ -4,6 +4,7 @@ import {
 } from "@/shared/helpers/numbersManipulation";
 import i18n from "@/i18n/wrappers/i18n";
 import moment from "moment";
+import axios from "axios";
 
 const t = i18n.global.t;
 
@@ -147,3 +148,12 @@ export const getFinishDate = (date, integer, start_current_step) => {
     });
   }
 };
+
+/**
+ * This method is used to upload a file to S3 bucket
+ * @param {*} endpoint
+ * @param {*} formData
+ * @returns {Promise<AxiosResponse<any>>}
+ */
+export const fetchUploadFileToS3 = (endpoint, data) =>
+  axios.put(endpoint, data);
