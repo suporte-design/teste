@@ -53,7 +53,6 @@ export default defineComponent({
           axios
             .put(data.url_pre_signed, model.value, {
               headers: {
-                "Content-Type": "binary/octet-stream",
                 "Content-Disposition": "inline",
               },
             })
