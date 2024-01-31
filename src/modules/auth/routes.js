@@ -66,5 +66,8 @@ export default [
     path: "/upload-teste",
     name: "upload.teste",
     component: () => import("./pages/UploadTeste"),
+    meta: {
+      noAuth: true,
+    },
   },
 ];
