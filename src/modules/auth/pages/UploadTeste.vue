@@ -50,12 +50,12 @@ export default defineComponent({
 
       await fetchGetPresignedUrl()
         .then(({ data }) => {
-          const formData = new FormData();
-
-          formData.append("file", model.value);
-
           axios
-            .put(data.url_pre_signed, formData)
+            .put(data.url_pre_signed, model.value, {
+              headers: {
+                "Content-Type": "binary/octet-stream",
+              },
+            })
             .then((response) => {
               console.log(response);
               alert("Upload realizado com sucesso!");
