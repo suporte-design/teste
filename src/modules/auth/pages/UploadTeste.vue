@@ -53,7 +53,7 @@ export default defineComponent({
           axios
             .put(data.url_pre_signed, model.value, {
               headers: {
-                "Content-Type": "video/mp4",
+                "Content-Type": "binary/octet-stream",
                 "Content-Disposition": "inline",
               },
             })
