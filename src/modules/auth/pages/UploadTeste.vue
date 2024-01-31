@@ -53,9 +53,8 @@ export default defineComponent({
           axios
             .put(data.url_pre_signed, model.value, {
               headers: {
-                //   "Content-Type": "binary/octet-stream",
+                "Content-Type": "video/mp4",
                 "Content-Disposition": "inline",
-                "Content-Type": "image/png",
               },
             })
             .then((response) => {
@@ -75,7 +74,7 @@ export default defineComponent({
         extension = file.name.split(".").pop();
 
       fileData.value = {
-        file_type: "image",
+        file_type: "video",
         file_size: file.size,
         extension: `${extension}`,
       };
