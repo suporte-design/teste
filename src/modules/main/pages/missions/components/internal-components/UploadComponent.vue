@@ -363,19 +363,18 @@ export default {
     const submit = async () => {
       if (!isFormValid()) notifyError(t("missions.validations.error"));
       else {
+        in_request.value = true;
+
         // Subida de arquivos na AWS
         if (tab_labels.value.includes("upload")) await handleUploadFile();
 
-        console.log(content_posted.value);
-        console.log(upload_type.value);
-        console.log("------------------");
-
         let payloadCreteContent = handlePayload();
 
-        console.log(payloadCreteContent);
-
-        in_request.value = true;
-        fetchCreateContent(payloadCreteContent)
+        fetchCreateContent({
+          mission_todo_id: props.step.id,
+          mission_id: props.step.mission_id,
+          content_posted: payloadCreteContent,
+        })
           .then(() => {
             notifySuccess(t("missions.validations.success"));
             emit("close");
