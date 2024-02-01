@@ -155,5 +155,18 @@ export const getFinishDate = (date, integer, start_current_step) => {
  * @param {*} formData
  * @returns {Promise<AxiosResponse<any>>}
  */
-export const fetchUploadFileToS3 = (endpoint, data) =>
-  axios.put(endpoint, data);
+export const fetchUploadFileToS3 = (endpoint, file, fileAttributes) => {
+  console.log({
+    headers: {
+      "Content-Disposition": "inline",
+      "Content-Type": fileAttributes.file_type + "/" + fileAttributes.extension,
+    },
+  });
+
+  return axios.put(endpoint, file, {
+    headers: {
+      "Content-Disposition": "inline",
+      "Content-Type": fileAttributes.file_type + "/" + fileAttributes.extension,
+    },
+  });
+};
