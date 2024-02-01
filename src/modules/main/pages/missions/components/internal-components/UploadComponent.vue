@@ -370,13 +370,11 @@ export default {
 
         let payloadCreteContent = handlePayload();
 
-        fetchCreateContent(
-          JSON.stringify({
-            mission_todo_id: props.step.id,
-            mission_id: props.step.mission_id,
-            content_posted: payloadCreteContent,
-          })
-        )
+        fetchCreateContent({
+          mission_todo_id: props.step.id,
+          mission_id: props.step.mission_id,
+          content_posted: JSON.stringify(payloadCreteContent),
+        })
           .then(() => {
             notifySuccess(t("missions.validations.success"));
             emit("close");
