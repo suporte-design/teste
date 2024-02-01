@@ -235,7 +235,7 @@
 
 <script>
 import {
-  generateformData,
+  //  generateformData,
   getTargetIcon,
   getOptionLabels,
   getFinishDate,
@@ -312,6 +312,7 @@ export default {
         : !tab_labels.value.includes("link") ||
           content_posted.value.every((c) => c.url_posted.length > 0);
 
+    /*
     const generateFormData = () => {
       const formData = generateformData(payload.value);
       if (tab_labels.value.includes("upload"))
@@ -320,23 +321,19 @@ export default {
         formData.append("content_posted", JSON.stringify(content_posted.value));
       return formData;
     };
+    */
 
     const submit = () => {
       if (!isFormValid()) notifyError(t("missions.validations.error"));
       else {
-        let formData = generateFormData();
-        console.log(formData);
+        // Subida de arquivos na AWS
+        const fileAttributes = getFileAttributes(file.value);
 
-        let uploadFormData = new FormData();
-
-        uploadFormData.append("file", file.value);
-
-        fetchTemporaryUploadLinks(getFileAttributes(file.value)).then(() => {
-          console.log(getTemporaryUploadLinks.value);
-
+        fetchTemporaryUploadLinks(fileAttributes).then(() => {
           fetchUploadFileToS3(
             getTemporaryUploadLinks.value.url_pre_signed,
-            uploadFormData
+            file.value,
+            fileAttributes
           );
         });
 
