@@ -179,8 +179,6 @@
                       <q-icon name="cloud_upload" />
                     </template>
                   </q-file>
-                  <pre>{{ upload_data }}</pre>
-                  <h6>{{ getTemporaryUploadLinks }}</h6>
                 </q-tab-panel>
               </q-tab-panels>
             </q-card>
@@ -242,7 +240,7 @@ import {
   fetchUploadFileToS3,
 } from "../../helpers/script_helpers";
 
-import { notifyError /*, notifySuccess*/ } from "@/shared/helpers/notify";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -265,9 +263,9 @@ export default {
 
   emits: ["close"],
 
-  setup(props /*, { emit }*/) {
-    const { /*fetchCreateContent, */ fetchTemporaryUploadLinks } = useActions([
-      // "fetchCreateContent",
+  setup(props, { emit }) {
+    const { fetchCreateContent, fetchTemporaryUploadLinks } = useActions([
+      "fetchCreateContent",
       "fetchTemporaryUploadLinks",
     ]);
 
@@ -306,47 +304,84 @@ export default {
       }));
     });
 
-    const isFormValid = () =>
-      tab_labels.value.includes("upload")
-        ? !!file.value
-        : !tab_labels.value.includes("link") ||
-          content_posted.value.every((c) => c.url_posted.length > 0);
-
-    /*
-    const generateFormData = () => {
-      const formData = generateformData(payload.value);
-      if (tab_labels.value.includes("upload"))
-        formData.append("file[]", file.value);
-      if (tab_labels.value.includes("link"))
-        formData.append("content_posted", JSON.stringify(content_posted.value));
-      return formData;
+    const isFormValid = () => {
+      if (
+        tab_labels.value.includes("upload") &&
+        tab_labels.value.includes("link")
+      ) {
+        return (
+          !!file.value &&
+          content_posted.value.every((c) => c.url_posted.length > 0)
+        );
+      } else if (tab_labels.value.includes("upload")) {
+        return !!file.value;
+      } else if (tab_labels.value.includes("link")) {
+        return content_posted.value.every((c) => c.url_posted.length > 0);
+      }
     };
-    */
 
-    const submit = () => {
+    const handleUploadFile = () => {
+      const fileAttributes = getFileAttributes(file.value);
+
+      return fetchTemporaryUploadLinks(fileAttributes).then(() => {
+        fetchUploadFileToS3(
+          getTemporaryUploadLinks.value.url_pre_signed,
+          file.value,
+          fileAttributes
+        );
+      });
+    };
+
+    const handlePayload = () => {
+      var payloadCreteContent = [];
+
+      if (
+        tab_labels.value.includes("upload") &&
+        tab_labels.value.includes("link")
+      ) {
+        payloadCreteContent = [
+          {
+            target_id: upload_type.value.id,
+            url_posted: getTemporaryUploadLinks.value.url,
+          },
+          ...content_posted.value,
+        ];
+      } else if (tab_labels.value.includes("upload")) {
+        payloadCreteContent = [
+          {
+            target_id: upload_type.value.id,
+            url_posted: getTemporaryUploadLinks.value.url,
+          },
+        ];
+      } else if (tab_labels.value.includes("link")) {
+        payloadCreteContent = content_posted.value;
+      }
+
+      return payloadCreteContent;
+    };
+
+    const submit = async () => {
       if (!isFormValid()) notifyError(t("missions.validations.error"));
       else {
         // Subida de arquivos na AWS
-        const fileAttributes = getFileAttributes(file.value);
+        if (tab_labels.value.includes("upload")) await handleUploadFile();
 
-        fetchTemporaryUploadLinks(fileAttributes).then(() => {
-          fetchUploadFileToS3(
-            getTemporaryUploadLinks.value.url_pre_signed,
-            file.value,
-            fileAttributes
-          );
-        });
+        console.log(content_posted.value);
+        console.log(upload_type.value);
+        console.log("------------------");
 
-        /*
+        let payloadCreteContent = handlePayload();
+
+        console.log(payloadCreteContent);
+
         in_request.value = true;
-        fetchCreateContent(formData)
+        fetchCreateContent(payloadCreteContent)
           .then(() => {
             notifySuccess(t("missions.validations.success"));
             emit("close");
             clearData();
           })
           .finally(() => (in_request.value = false));
-          */
       }
     };
 
@@ -421,6 +456,7 @@ export default {
       clearData,
       getTargetIcon,
       getFinishDate,
+      handleUploadFile,
       getTemporaryUploadLinks,
       getBack: (value) => {
         const index = tab_labels.value.indexOf(value);
