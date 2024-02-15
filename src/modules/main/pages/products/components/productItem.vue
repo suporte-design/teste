@@ -9,7 +9,7 @@
         <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="4em" />
         <q-icon
           v-else
-          style="font-size: 18pt;"
+          class="card-icon-actions"
           :name="product.favorite ? 'favorite' : 'favorite_border'"
         />
       </span>
@@ -19,8 +19,7 @@
         class="cursor-pointer add-store"
         :class="{ 'bg-white': favoriteInProcess }"
       >
-        <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="4em" />
-        <q-icon v-else name="shopping_bag" style="font-size: 18pt;">
+        <q-icon name="shopping_bag" class="card-icon-actions">
           <q-tooltip class="bg-grey-8" :offset="[10, 10]">
             Adicionar ao carrinho
           </q-tooltip>
@@ -308,6 +307,17 @@ export default {
         font-size: 14pt;
       }
     }
+  }
+}
+
+.card-icon-actions {
+  font-size: 18pt;
+}
+
+@media (max-width: 620px) {
+  .card-icon-actions {
+    font-size: 25pt;
+  //  margin-top: 10px;
   }
 }
 </style>
