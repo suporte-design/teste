@@ -59,17 +59,31 @@
         </Field>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
-        <div class="q-pa-md bg-red-2 default-rounded full-width">
-          <div class="row">
-            <q-icon name="warning" class="text-red" style="font-size: 15pt;" />
-            <div class="q-ml-md col-md-11">
+        <div
+          class="q-pa-md bg-red-2 default-rounded full-width "
+          :class="{
+            'q-mt-xl': $q.screen.width < 760,
+          }"
+        >
+          <div class="text-justify">
+            <q-icon
+              name="warning"
+              style="font-size: 15pt;"
+              class="text-red q-mr-auto q-ml-auto "
+            />
+            <span
+              :class="{
+                'alert-font-size-mobile': $q.screen.width < 760,
+                'alert-font-size-desktop': $q.screen.width >= 760,
+              }"
+            >
               Esteja ciente de que
               <b>ao alterar o seu identificador</b>, o
               <b>link anterior da sua loja não registrará mais vendas</b>. É
               crucial <b>atualizar os canais de divulgação</b>, se necessário,
               para garantir que
               <b>todas as vendas sejam contabilizadas corretamente</b>.
-            </div>
+            </span>
           </div>
         </div>
       </q-card-section>
@@ -157,3 +171,12 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.alert-font-size-mobile {
+  font-size: 12px;
+}
+.alert-font-size-desktop {
+  font-size: 14px;
+}
+</style>
