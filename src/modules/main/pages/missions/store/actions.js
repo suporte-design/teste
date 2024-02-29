@@ -61,6 +61,10 @@ export const setAvaibleMissions = ({ commit }, payload) => {
   commit(types.SET_AVAIBLE_MISSIONS, payload);
 };
 
+export const setTemporaryUploadLinks = ({ commit }, payload) => {
+  commit(types.SET_TEMPORARY_UPLOAD_LINKS, payload);
+};
+
 export const fetchMissionsServices = ({ dispatch }) => {
   dispatch("fetchMissions", { vigente: true });
   dispatch("fetchNotSubMissions");
@@ -293,6 +297,18 @@ export const fetchAvaibleMissions = ({ dispatch }) => {
       .avaibleMissions()
       .then(({ data }) => {
         dispatch("setAvaibleMissions", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchTemporaryUploadLinks = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.missions
+      .getTemporaryUploadLinks(payload)
+      .then((response) => {
+        dispatch("setTemporaryUploadLinks", response);
         resolve();
       })
       .catch((error) => reject(error));

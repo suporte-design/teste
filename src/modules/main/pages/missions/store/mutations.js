@@ -59,4 +59,8 @@ export default {
   [types.SET_AVAIBLE_MISSIONS](state, payload) {
     state.avaible_missions = payload;
   },
+
+  [types.SET_TEMPORARY_UPLOAD_LINKS](state, payload) {
+    state.temporary_upload_links = payload;
+  },
 };

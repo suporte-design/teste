@@ -16,4 +16,5 @@ export default {
   public_header: [],
   mission_terms: {},
   avaible_missions: [],
+  temporary_upload_links: {},
 };
