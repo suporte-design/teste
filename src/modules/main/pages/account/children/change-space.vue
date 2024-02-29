@@ -45,12 +45,47 @@
           >
             <template v-slot:before><q-icon :name="structure.icon"/></template>
             <template v-if="structure.name === 'store_name'" v-slot:hint>
-              <div v-for="(link,i) in my_url" :key="i">
-              <strong v-html="$t('account.you_store')" />
-              <a class="text-grey-10" style="font-weight: 500" :href="my_url[i]">{{ my_url[i] }}</a></div>
+              <div v-for="(link, i) in my_url" :key="i">
+                <strong v-html="$t('account.you_store')" />
+                <a
+                  class="text-grey-10"
+                  style="font-weight: 500"
+                  :href="my_url[i]"
+                  >{{ my_url[i] }}</a
+                >
+              </div>
             </template>
           </q-input>
         </Field>
+      </q-card-section>
+      <q-card-section class="row q-mt-none q-pt-none">
+        <div
+          class="q-pa-md bg-red-2 default-rounded full-width "
+          :class="{
+            'q-mt-xl': $q.screen.width < 760,
+          }"
+        >
+          <div class="text-justify">
+            <q-icon
+              name="warning"
+              style="font-size: 15pt;"
+              class="text-red q-mr-auto q-ml-auto "
+            />
+            <span
+              :class="{
+                'alert-font-size-mobile': $q.screen.width < 760,
+                'alert-font-size-desktop': $q.screen.width >= 760,
+              }"
+            >
+              Esteja ciente de que
+              <b>ao alterar o seu identificador</b>, o
+              <b>link anterior da sua loja não registrará mais vendas</b>. É
+              crucial <b>atualizar os canais de divulgação</b>, se necessário,
+              para garantir que
+              <b>todas as vendas sejam contabilizadas corretamente</b>.
+            </span>
+          </div>
+        </div>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
@@ -136,3 +171,12 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.alert-font-size-mobile {
+  font-size: 12px;
+}
+.alert-font-size-desktop {
+  font-size: 14px;
+}
+</style>
