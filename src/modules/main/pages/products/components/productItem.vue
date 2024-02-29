@@ -6,10 +6,10 @@
         class="cursor-pointer favorite"
         :class="{ 'bg-white': favoriteInProcess }"
       >
-        <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="2em" />
+        <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="4em" />
         <q-icon
           v-else
-          style="font-size: 13pt;"
+          class="card-icon-actions"
           :name="product.favorite ? 'favorite' : 'favorite_border'"
         />
       </span>
@@ -19,15 +19,14 @@
         class="cursor-pointer add-store"
         :class="{ 'bg-white': favoriteInProcess }"
       >
-        <q-spinner-hearts v-if="favoriteInProcess" color="dark" size="2em" />
-        <q-icon v-else name="shopping_bag" style="font-size: 13pt;">
+        <q-icon name="shopping_bag" class="card-icon-actions">
           <q-tooltip class="bg-grey-8" :offset="[10, 10]">
             Adicionar ao carrinho
           </q-tooltip>
         </q-icon>
       </span>
 
-      <div class="cursor-pointer full-height" @click="openProduct">
+      <div class="cursor-pointer full-height">
         <div
           class="card-picture default-rounded overflow-hidden cursor-pointer"
         >
@@ -38,7 +37,7 @@
             @error="onErrorImage"
           />
         </div>
-        <p class="p-description" v-html="product.name" />
+        <p class="p-description" v-html="product.name" @click="openProduct" />
       </div>
       <div class="text-center p-price q-mb-md q-mt-lg column">
         <span
@@ -308,6 +307,17 @@ export default {
         font-size: 14pt;
       }
     }
+  }
+}
+
+.card-icon-actions {
+  font-size: 18pt;
+}
+
+@media (max-width: 620px) {
+  .card-icon-actions {
+    font-size: 25pt;
+  //  margin-top: 10px;
   }
 }
 </style>

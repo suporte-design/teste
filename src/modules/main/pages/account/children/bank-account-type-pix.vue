@@ -33,6 +33,7 @@
                 (v) => !!v || $t('validations.required'),
                 (v) => validatePix({ type: pix_selected.name, content: v }),
               ]"
+              lazy-rules="ondemand"
             >
               <template v-slot:prepend>
                 <q-icon :name="structure.icon" />
