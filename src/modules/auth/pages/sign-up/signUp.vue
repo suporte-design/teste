@@ -102,25 +102,27 @@ export default {
           bar.value.start();
           storeSignUp(values)
             .then(() => {
-              if (
-                approved_status.value == 0 ||
-                isLoginToUploadDocs.value == 0
-              ) {
+              if (approved_status.value == 0) {
                 inRequest.value = false;
                 show_completed_register.value = true;
               } else {
-                inRequest.value = true;
-                signInAction({
-                  email: values.email,
-                  senha: values.password,
-                  slug: values.slug_parent,
-                })
-                  .then(() => {
-                    const searchParams = Cookies.get("route-param-search");
-                    if (searchParams) window.location.href = searchParams;
-                    else router.push({ name: "dashboard" });
+                if (isLoginToUploadDocs.value == 1) {
+                  inRequest.value = true;
+                  signInAction({
+                    email: values.email,
+                    senha: values.password,
+                    slug: values.slug_parent,
                   })
-                  .catch(() => router.push({ name: "login" }));
+                    .then(() => {
+                      const searchParams = Cookies.get("route-param-search");
+                      if (searchParams) window.location.href = searchParams;
+                      else router.push({ name: "dashboard" });
+                    })
+                    .catch(() => router.push({ name: "login" }));
+                } else {
+                  inRequest.value = false;
+                  show_completed_register.value = true;
+                }
               }
             })
             .catch(() => {
