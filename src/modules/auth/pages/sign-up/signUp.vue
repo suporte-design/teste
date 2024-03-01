@@ -106,7 +106,12 @@ export default {
                 inRequest.value = false;
                 show_completed_register.value = true;
               } else {
-                if (isLoginToUploadDocs.value == 1) {
+                if (
+                  (isLoginToUploadDocs.value == 0 &&
+                    approved_status.value == 1) ||
+                  (approved_status.value == "null" &&
+                    isLoginToUploadDocs.value == 1)
+                ) {
                   inRequest.value = true;
                   signInAction({
                     email: values.email,
@@ -136,7 +141,9 @@ export default {
     };
 
     const verifyLoginToUploadDocs = (slug) => {
-      console.log("realizando verificação de login para upload de documentos");
+      console.log(
+        "realizando verificação se há o login para upload de documentos"
+      );
 
       axios
         .get(
