@@ -136,6 +136,8 @@ export default {
     };
 
     const verifyLoginToUploadDocs = (slug) => {
+      console.log("realizando verificação de login para upload de documentos");
+
       axios
         .get(
           `${baseURL}/api/v1/parameters/p/${slug}/signup_redirect_upload_doc`
