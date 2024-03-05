@@ -43,13 +43,13 @@
             :option="option"
             :doc_pend="doc_pend"
             :recuse_in_request="in_request"
-            :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
             :data="{
               point,
               amount,
               option,
               min_value,
             }"
+            :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
           />
         </div>
       </q-card>
