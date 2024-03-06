@@ -40,9 +40,11 @@ import RegisterSkeleton from "@/modules/auth/pages/sign-up/components/registerSk
 import Register from "@/modules/auth/pages/sign-up/components/register";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import { ref, onMounted } from "vue";
 import Cookies from "js-cookie";
+import axios from "axios";
+import { baseURL } from "@/shared/http/api";
 
 const { useActions, useGetters } = createNamespacedHelpers("auth");
 
@@ -59,11 +61,14 @@ export default {
   setup() {
     const bar = ref(null),
       router = useRouter(),
+      route = useRoute(),
       inRequest = ref(true),
       blacklistedData = ref({}),
       blacklisted_register = ref(false),
       show_completed_register = ref(false),
       unsuccessfully_register = ref(false);
+
+    const isLoginToUploadDocs = ref(0);
 
     const {
         fetchSignUpSkeleton,
@@ -83,15 +88,7 @@ export default {
 
     bar.value = null;
 
-    onMounted(() => {
-      bar.value.start();
-      fetchSignUpSkeleton().then(() => {
-        inRequest.value = false;
-        if (bar.value) {
-          bar.value.stop();
-        }
-      });
-    });
+    //signup_redirect_upload_doc
 
     const createPartner = (values) => {
       inRequest.value = true;
@@ -105,25 +102,32 @@ export default {
           bar.value.start();
           storeSignUp(values)
             .then(() => {
-              if (
-                approved_status.value == 0 ||
-                approved_status.value == "null"
-              ) {
+              if (approved_status.value == 0) {
                 inRequest.value = false;
                 show_completed_register.value = true;
               } else {
-                inRequest.value = true;
-                signInAction({
-                  email: values.email,
-                  senha: values.password,
-                  slug: values.slug_parent,
-                })
-                  .then(() => {
-                    const searchParams = Cookies.get("route-param-search");
-                    if (searchParams) window.location.href = searchParams;
-                    else router.push({ name: "dashboard" });
+                if (
+                  (isLoginToUploadDocs.value == 0 &&
+                    approved_status.value == 1) ||
+                  (approved_status.value == "null" &&
+                    isLoginToUploadDocs.value == 1)
+                ) {
+                  inRequest.value = true;
+                  signInAction({
+                    email: values.email,
+                    senha: values.password,
+                    slug: values.slug_parent,
                   })
-                  .catch(() => router.push({ name: "login" }));
+                    .then(() => {
+                      const searchParams = Cookies.get("route-param-search");
+                      if (searchParams) window.location.href = searchParams;
+                      else router.push({ name: "dashboard" });
+                    })
+                    .catch(() => router.push({ name: "login" }));
+                } else {
+                  inRequest.value = false;
+                  show_completed_register.value = true;
+                }
               }
             })
             .catch(() => {
@@ -136,6 +140,29 @@ export default {
       });
     };
 
+    const verifyLoginToUploadDocs = (slug) => {
+      console.log(
+        "realizando verificação se há o login para upload de documentos"
+      );
+
+      axios
+        .get(
+          `${baseURL}/api/v1/parameters/p/${slug}/signup_redirect_upload_doc`
+        )
+        .then(({ data }) => (isLoginToUploadDocs.value = data.value))
+        .catch(() => (isLoginToUploadDocs.value = !isLoginToUploadDocs.value));
+    };
+
+    onMounted(() => {
+      bar.value.start();
+      fetchSignUpSkeleton().then(() => {
+        inRequest.value = false;
+        if (bar.value) bar.value.stop();
+      });
+
+      verifyLoginToUploadDocs(route.params.slug);
+    });
+
     return {
       bar,
       show_completed_register,
@@ -145,6 +172,7 @@ export default {
       blacklistedData,
       sign_up_skeleton,
       createPartner,
+      isLoginToUploadDocs,
     };
   },
 };
