@@ -20,6 +20,16 @@ const reCaptchaConfigs = {
 import Particles from "particles.vue3";
 import Jquery from "jquery";
 
+let routesExceptSignup = [];
+
+router.getRoutes().forEach((route) => {
+  if (route.name !== "sign.up" && route.name !== "sign.up-v2") {
+    if (route.name) routesExceptSignup.push(route.name);
+  }
+});
+
+console.log(routesExceptSignup);
+
 /**
  * set jquery function
  * @type {(function(*=): *)|*}
