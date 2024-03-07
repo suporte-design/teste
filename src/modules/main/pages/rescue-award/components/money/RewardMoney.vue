@@ -183,13 +183,14 @@ export default {
 
     const select = (item = null) => {
       item;
-      if (Object.values(pix_account.value).length === 0) {
-        fetchRewardMoney();
-      } else {
-        pixValue.value = pix_account.value.content;
-        modalValidatePix.value = true;
-        modalView.value = false;
-      }
+      // if (Object.values(pix_account.value).length === 0) {
+      //    fetchRewardMoney();
+      // } else {
+      // pixValue.value = pix_account.value.content;
+      // modalValidatePix.value = true;
+      // modalView.value = false;
+      // }
+      fetchRewardMoney();
     };
 
     const fetchRewardMoney = () => {
