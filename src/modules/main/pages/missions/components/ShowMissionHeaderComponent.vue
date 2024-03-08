@@ -18,6 +18,8 @@
           <q-icon
             :key="i"
             size="30px"
+            width="30px"
+            height="30px"
             :name="network.icon"
             v-for="(network, i) in filterNetworks(networks)"
           />
@@ -58,16 +60,26 @@ export default {
       { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       getImage = (asset) => (asset ? asset.url : ImgNotFound);
 
-    const filterNetworks = (networks) =>
-      networks.filter(
-        (network, index, self) =>
-          index === self.findIndex((t) => t.icon === network.icon)
-      );
+    const filterNetworks = (networks) => {
+      const networksFiltered = networks
+        .map((network) => {
+          // Remover conteúdo entre parênteses
+          const iconName = network.icon.replace(/\([^)]+\)/, "").trim();
+          return { icon: iconName };
+        })
+        .filter((network, index, self) => {
+          // Filtrar itens únicos
+          return index === self.findIndex((t) => t.icon === network.icon);
+        });
+
+      return networksFiltered;
+    };
 
     const targetIcons = {
       [t("missions.targets.flip")]: "",
       [t("missions.targets.social")]: "fab fa-google-social",
       [t("missions.targets.global")]: "fas fa-globe",
+      ["drive"]: "fab fa-google-drive",
     };
 
     networks.value = props.mission.mission_include

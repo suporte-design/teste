@@ -8,6 +8,8 @@ import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
 import { baseURL } from "@/shared/http/api";
 import axios from "axios";
 
+// import { useGtm } from "@/shared/helpers/gtmHelper";
+
 const fetchParam = (param, slug) =>
   axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
 

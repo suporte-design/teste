@@ -29,10 +29,8 @@
               :disable="verifyPix(structure.name, structure.maxlength)"
               v-model="currentValue"
               :label="structure.label"
-              :rules="[
-                (v) => !!v || $t('validations.required'),
-                (v) => validatePix({ type: pix_selected.name, content: v }),
-              ]"
+              :rules="[(v) => !!v || $t('validations.required')]"
+              lazy-rules="ondemand"
             >
               <template v-slot:prepend>
                 <q-icon :name="structure.icon" />
