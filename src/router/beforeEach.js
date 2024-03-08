@@ -8,6 +8,8 @@ import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
 import { baseURL } from "@/shared/http/api";
 import axios from "axios";
 
+// import { useGtm } from "@/shared/helpers/gtmHelper";
+
 const fetchParam = (param, slug) =>
   axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
 
@@ -32,7 +34,33 @@ export default async (to, from, next) => {
     return next();
   }
 
-  if (routeData.includes("sign-up")) removeAllOldData();
+  if (routeData.includes("sign-up")) {
+    removeAllOldData();
+
+    /*
+      const script = document.createElement("script");
+      script.setAttribute("gtm-id", "GTM-MRDDCG2G");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${"GTM-MRDDCG2G"}`;
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        "gtm.start": new Date().getTime(),
+        event: "gtm.js",
+      });
+
+      const noscript = document.createElement("noscript");
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.googletagmanager.com/ns.html?id=${"GTM-MRDDCG2G"}`;
+      iframe.height = "0";
+      iframe.width = "0";
+      iframe.style.display = "none";
+      iframe.style.visibility = "hidden";
+      noscript.appendChild(iframe);
+      document.body.insertBefore(noscript, document.body.firstChild);
+    */
+  }
 
   if (to.name === SET_TOKEN_ROUTE_NAME) {
     await fetchParam("custom_layout", to.params.slug).then(({ data }) =>
