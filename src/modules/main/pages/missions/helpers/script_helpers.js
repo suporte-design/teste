@@ -152,16 +152,14 @@ export const getFinishDate = (date, integer, start_current_step) => {
 /**
  * This method is used to upload a file to S3 bucket
  * @param {*} endpoint
- * @param {*} formData
+ * @param {*} file
+ * @param {*} fileAttributes
  * @returns {Promise<AxiosResponse<any>>}
  */
 export const fetchUploadFileToS3 = (endpoint, file, fileAttributes) => {
-  console.log({
-    headers: {
-      "Content-Disposition": "inline",
-      "Content-Type": fileAttributes.file_type + "/" + fileAttributes.extension,
-    },
-  });
+  console.log(endpoint);
+  console.log(file);
+  console.log(fileAttributes);
 
   return axios.put(endpoint, file, {
     headers: {
