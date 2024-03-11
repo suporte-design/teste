@@ -170,12 +170,10 @@
                     filled
                     clearable
                     v-model="file"
-                    max-file-size="2000000"
-                    :label="$t('missions.select_file')"
-                    :accept="
-                      $t(`missions.upload_mimes.${upload_type?.pivot.type}`)
-                    "
                     @rejected="rejectedFile()"
+                    :label="$t('missions.select_file')"
+                    :accept="upload_data.type.extension"
+                    :max-file-size="upload_data.type.file_size_bytes"
                   >
                     <template v-slot:prepend>
                       <q-icon name="cloud_upload" />
@@ -192,7 +190,8 @@
                 size="25px"
                 color="secondary"
                 class="q-mt-sm q-mb-md"
-            /></q-card-section>
+              />
+            </q-card-section>
 
             <q-card-actions align="right">
               <q-btn
@@ -234,10 +233,11 @@
 
 <script>
 import {
-  generateformData,
+  //  generateformData,
   getTargetIcon,
   getOptionLabels,
   getFinishDate,
+  fetchUploadFileToS3,
 } from "../../helpers/script_helpers";
 
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
@@ -245,7 +245,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { useActions } = createNamespacedHelpers("missions");
+const { useActions, useGetters } = createNamespacedHelpers("missions");
 
 export default {
   name: "UploadComponent",
@@ -264,14 +264,21 @@ export default {
   emits: ["close"],
 
   setup(props, { emit }) {
-    const { fetchCreateContent } = useActions(["fetchCreateContent"]),
-      { t } = useI18n(),
+    const { fetchCreateContent, fetchTemporaryUploadLinks } = useActions([
+      "fetchCreateContent",
+      "fetchTemporaryUploadLinks",
+    ]);
+
+    const { getTemporaryUploadLinks } = useGetters(["getTemporaryUploadLinks"]);
+
+    const { t } = useI18n(),
       tab = ref("link"),
       tab_labels = ref([]),
       in_request = ref(false);
 
     const content_posted = ref([]),
       upload_type = ref(""),
+      upload_data = ref(null),
       option_labels = ref(1),
       file = ref(null),
       payload = ref({
@@ -297,28 +304,77 @@ export default {
       }));
     });
 
-    const isFormValid = () =>
-      tab_labels.value.includes("upload")
-        ? !!file.value
-        : !tab_labels.value.includes("link") ||
-          content_posted.value.every((c) => c.url_posted.length > 0);
-
-    const generateFormData = () => {
-      const formData = generateformData(payload.value);
-      if (tab_labels.value.includes("upload"))
-        formData.append("file[]", file.value);
-      if (tab_labels.value.includes("link"))
-        formData.append("content_posted", JSON.stringify(content_posted.value));
-      return formData;
+    const isFormValid = () => {
+      if (
+        tab_labels.value.includes("upload") &&
+        tab_labels.value.includes("link")
+      ) {
+        return (
+          !!file.value &&
+          content_posted.value.every((c) => c.url_posted.length > 0)
+        );
+      } else if (tab_labels.value.includes("upload")) {
+        return !!file.value;
+      } else if (tab_labels.value.includes("link")) {
+        return content_posted.value.every((c) => c.url_posted.length > 0);
+      }
     };
 
-    const submit = () => {
+    const handleUploadFile = () => {
+      const fileAttributes = getFileAttributes(file.value);
+
+      return fetchTemporaryUploadLinks(fileAttributes).then(() => {
+        fetchUploadFileToS3(
+          getTemporaryUploadLinks.value.url_pre_signed,
+          file.value,
+          fileAttributes
+        );
+      });
+    };
+
+    const handlePayload = () => {
+      var payloadCreteContent = [];
+
+      if (
+        tab_labels.value.includes("upload") &&
+        tab_labels.value.includes("link")
+      ) {
+        payloadCreteContent = [
+          {
+            target_id: upload_type.value.id,
+            url_posted: getTemporaryUploadLinks.value.url,
+          },
+          ...content_posted.value,
+        ];
+      } else if (tab_labels.value.includes("upload")) {
+        payloadCreteContent = [
+          {
+            target_id: upload_type.value.id,
+            url_posted: getTemporaryUploadLinks.value.url,
+          },
+        ];
+      } else if (tab_labels.value.includes("link")) {
+        payloadCreteContent = content_posted.value;
+      }
+
+      return payloadCreteContent;
+    };
+
+    const submit = async () => {
       if (!isFormValid()) notifyError(t("missions.validations.error"));
       else {
-        let formData = generateFormData();
-
         in_request.value = true;
-        fetchCreateContent(formData)
+
+        // Subida de arquivos na AWS
+        if (tab_labels.value.includes("upload")) await handleUploadFile();
+
+        let payloadCreteContent = handlePayload();
+
+        fetchCreateContent({
+          mission_todo_id: props.step.id,
+          mission_id: props.step.mission_id,
+          content_posted: JSON.stringify(payloadCreteContent),
+        })
           .then(() => {
             notifySuccess(t("missions.validations.success"));
             emit("close");
@@ -326,6 +382,18 @@ export default {
           })
           .finally(() => (in_request.value = false));
       }
+    };
+
+    const getFileAttributes = (file) => {
+      const file_size = file.size,
+        extension = file.name.split(".").pop(),
+        file_type = upload_data.value.type.mime_type;
+
+      return {
+        file_type,
+        file_size,
+        extension,
+      };
     };
 
     const clearData = () => {
@@ -338,11 +406,17 @@ export default {
       };
       content_posted.value = [];
       file.value = null;
+      upload_type.value = "";
+      upload_data.value = null;
     };
 
     onMounted(() => {
       upload_type.value = props.step.targets.find(
         (i) => i.target == t("missions.targets.flip")
+      );
+
+      upload_data.value = props.step.mission_include.find(
+        (i) => i.target.slug == t("missions.targets.flip").toLocaleLowerCase()
       );
 
       option_labels.value = getOptionLabels(
@@ -374,12 +448,15 @@ export default {
       payload,
       tab_labels,
       in_request,
+      upload_data,
       upload_type,
       content_posted,
       submit,
       clearData,
       getTargetIcon,
       getFinishDate,
+      handleUploadFile,
+      getTemporaryUploadLinks,
       getBack: (value) => {
         const index = tab_labels.value.indexOf(value);
         if (index > 0) tab.value = tab_labels.value[index - 1];
