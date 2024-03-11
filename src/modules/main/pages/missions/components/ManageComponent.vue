@@ -79,6 +79,7 @@
     @close="closeModal()"
     :start_current_step="data.partner_start_current_step"
   />
+  <pre>{{ getCurrentStep() }}</pre>
 </template>
 
 <script>
