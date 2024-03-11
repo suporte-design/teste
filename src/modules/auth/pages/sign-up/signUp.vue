@@ -45,6 +45,7 @@ import { ref, onMounted } from "vue";
 import Cookies from "js-cookie";
 import axios from "axios";
 import { baseURL } from "@/shared/http/api";
+import { useGtm } from "@/shared/helpers/gtmHelper";
 
 const { useActions, useGetters } = createNamespacedHelpers("auth");
 
@@ -141,16 +142,13 @@ export default {
     };
 
     const verifyLoginToUploadDocs = (slug) => {
-      console.log(
-        "realizando verificação se há o login para upload de documentos"
-      );
-
-      axios
-        .get(
-          `${baseURL}/api/v1/parameters/p/${slug}/signup_redirect_upload_doc`
-        )
+      fetchParam(slug, "signup_redirect_upload_doc")
         .then(({ data }) => (isLoginToUploadDocs.value = data.value))
         .catch(() => (isLoginToUploadDocs.value = !isLoginToUploadDocs.value));
+    };
+
+    const fetchParam = (slug, param) => {
+      return axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
     };
 
     onMounted(() => {
@@ -161,6 +159,10 @@ export default {
       });
 
       verifyLoginToUploadDocs(route.params.slug);
+
+      fetchParam(route.params.slug, "inject_gtm_signup")
+        .then(({ data }) => data.value && useGtm(data.value))
+        .catch(() => console.log("error: inject_gtm_signup"));
     });
 
     return {
