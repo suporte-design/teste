@@ -314,13 +314,10 @@ export const validatePix = ({}, payload) => {
     .validatePIX(payloadService)
     .then((res) => {
       if (res.status) return true;
-      else
-        return (
-          false ||
-          t("validations.key_pix_dont_match", {
-            value: localStorage.getItem("partnerCPFOrCNPJ"),
-          })
-        );
+      else {
+        console.log(res.message);
+        return false || res.message;
+      }
     })
     .catch(() => {
       return (
