@@ -234,13 +234,11 @@
 
 <script>
 import {
-  //  generateformData,
   getTargetIcon,
   getOptionLabels,
   getFinishDate,
-  fetchUploadFileToS3,
 } from "../../helpers/script_helpers";
-
+import { fetchUploadFileToS3 } from "@/shared/helpers/s3Helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { computed, onMounted, ref } from "vue";
@@ -397,6 +395,7 @@ export default {
         file_type,
         file_size,
         extension,
+        module: "missions_content",
       };
     };
 
