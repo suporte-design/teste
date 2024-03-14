@@ -228,6 +228,7 @@
         </q-card-section>
       </div>
     </q-card>
+    {{ tab_labels }}
   </q-dialog>
 </template>
 
@@ -333,13 +334,13 @@ export default {
     };
 
     const handlePayload = () => {
-      var payloadCreteContent = [];
+      var payloadCreateContent = [];
 
       if (
         tab_labels.value.includes("upload") &&
         tab_labels.value.includes("link")
       ) {
-        payloadCreteContent = [
+        payloadCreateContent = [
           {
             target_id: upload_type.value.id,
             url_posted: getTemporaryUploadLinks.value.url,
@@ -347,17 +348,17 @@ export default {
           ...content_posted.value,
         ];
       } else if (tab_labels.value.includes("upload")) {
-        payloadCreteContent = [
+        payloadCreateContent = [
           {
             target_id: upload_type.value.id,
             url_posted: getTemporaryUploadLinks.value.url,
           },
         ];
       } else if (tab_labels.value.includes("link")) {
-        payloadCreteContent = content_posted.value;
+        payloadCreateContent = content_posted.value;
       }
 
-      return payloadCreteContent;
+      return payloadCreateContent;
     };
 
     const submit = async () => {
@@ -366,14 +367,17 @@ export default {
         in_request.value = true;
 
         // Subida de arquivos na AWS
-        if (tab_labels.value.includes("upload")) await handleUploadFile();
+        if (tab_labels.value.includes("upload")) {
+          console.log("uploading file");
+          await handleUploadFile();
+        }
 
-        let payloadCreteContent = handlePayload();
+        let payloadCreateContent = handlePayload();
 
         fetchCreateContent({
           mission_todo_id: props.step.id,
           mission_id: props.step.mission_id,
-          content_posted: JSON.stringify(payloadCreteContent),
+          content_posted: JSON.stringify(payloadCreateContent),
         })
           .then(() => {
             notifySuccess(t("missions.validations.success"));
