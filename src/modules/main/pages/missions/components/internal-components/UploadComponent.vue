@@ -395,7 +395,7 @@ export default {
         file_type,
         file_size,
         extension,
-        module: "missions_content",
+        module: "mission_content",
       };
     };
 
