@@ -19,7 +19,7 @@
       >
         <div
           class="row justify-start items-center q-gutter-xs no-wrap"
-          :class="$q.screen.width > 900 ? 'q-col-gutter-lg' : 'q-col-gutter-sm'"
+          :class="$q.screen.width > 900 ? 'q-col-gutter-md' : 'q-col-gutter-sm'"
         >
           <div
             :key="y"
