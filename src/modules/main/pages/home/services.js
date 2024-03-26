@@ -124,4 +124,14 @@ export default {
     method: "POST",
     url: "api/v1/partner/copy-partner",
   }),
+
+  getAllLinks: () => ({
+    method: "GET",
+    url: "/api/v1/dash/all-link-stores",
+  }),
+
+  getAllVouchers: () => ({
+    method: "GET",
+    url: "/api/v1/dash/myvouchers",
+  }),
 };

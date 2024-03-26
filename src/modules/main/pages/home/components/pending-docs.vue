@@ -1,6 +1,6 @@
 <template>
   <div
-    class="q-mt-md bg-red-4 text-white"
+    class="bg-red-4 text-white"
     v-if="pending_docs.percent < 100 && showComponent"
   >
     <div class="row" v-if="$q.screen.width > 800">

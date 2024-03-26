@@ -108,4 +108,12 @@ export default {
   [types.SET_DASH_IMAGE](state, data) {
     state.dash_image = data;
   },
+
+  [types.SET_ALL_VOUCHERS](state, data) {
+    state.all_vouchers = data;
+  },
+
+  [types.SET_ALL_LINKS](state, data) {
+    state.all_links = data;
+  },
 };

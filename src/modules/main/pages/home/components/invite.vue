@@ -27,26 +27,25 @@
     v-else
     class="card-invite row justify-between q-pa-md bg-white text-ds-grey"
   >
-    <page-title
+    <SideTitleComponent
       class="q-mb-lg"
       :title="$t('dashboard.invite_title', { value: maxValue })"
       :title-class="{ 'title-small': true }"
       :tooltip="bonusInviteHelp"
       :floating="false"
-    >
-    </page-title>
+    />
 
-    <div class="full-width row text-center justify-center q-ma-lg">
+    <div class="full-width row text-center justify-center q-ma-sm">
       <q-knob
         show-value
         font-size="16px"
-        class="q-ma-md"
+        class="q-mb-md"
         readonly
         v-model="percent"
         size="180px"
         :thickness="0.03"
-        color="blue-grey-4"
-        track-color="grey-3"
+        color="black"
+        track-color="grey-6"
       >
         <q-item-label style="font-size: 25px">
           {{ valueBase }} / {{ maxValue }}
@@ -68,7 +67,7 @@ import {
   useGetters,
   useActions,
 } from "vuex-composition-helpers";
-import PageTitle from "@/modules/main/components/page-title";
+import SideTitleComponent from "@/modules/main/components/SideTitleComponent";
 import BarShare from "@/modules/main/components/barShare";
 import { baseURL } from "@/shared/http/api";
 import { useRouter } from "vue-router";
@@ -79,7 +78,7 @@ const namespacedHelpers = createNamespacedHelpers("home");
 const namespacedPartner = createNamespacedHelpers("partner");
 
 export default {
-  components: { BarShare, PageTitle },
+  components: { BarShare, SideTitleComponent },
 
   setup() {
     const in_request = ref(true),
@@ -144,15 +143,14 @@ export default {
     });
 
     return {
-      signUpRoute,
-      signUpRouteOptional,
-      in_request,
-      maxValue,
-      valueBase,
       percent,
       message,
-      PageTitle,
+      maxValue,
+      valueBase,
+      in_request,
+      signUpRoute,
       bonusInviteHelp,
+      signUpRouteOptional,
     };
   },
 };

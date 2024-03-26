@@ -224,7 +224,8 @@ export default {
     };
 
     const defineFileType = (extension) => {
-      if (extension == "pdf" || extension == "doc") return "document";
+      if (extension == "pdf" || extension == "doc" || extension == "docx")
+        return "document";
       if (extension == "png" || extension == "jpg" || extension == "jpeg")
         return "image";
     };
@@ -264,7 +265,6 @@ export default {
       message,
       docTypes,
       in_request,
-      clearData,
       formatMessage,
       validExtensions,
       rejected: () => notifyError(formatMessage(message.value.validation[1])),

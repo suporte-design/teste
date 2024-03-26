@@ -408,3 +408,7 @@ export const getCompaniesRegisteredList = (state) =>
   state.companies_registered_list || [];
 
 export const getDashImage = (state) => state.dash_image || [];
+
+export const getAllLinks = (state) => state.all_links || [];
+
+export const getAllVouchers = (state) => state.all_vouchers || [];

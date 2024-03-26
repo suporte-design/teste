@@ -178,6 +178,14 @@ export const setDashImage = ({ commit }, payload) => {
   commit(types.SET_DASH_IMAGE, payload);
 };
 
+export const setAllLinks = ({ commit }, payload) => {
+  commit(types.SET_ALL_LINKS, payload);
+};
+
+export const setAllVouchers = ({ commit }, payload) => {
+  commit(types.SET_ALL_VOUCHERS, payload);
+};
+
 /**
  * fetch show up
  *
@@ -586,6 +594,30 @@ export const fetchSubscribePartner = ({}, payload) => {
     services.home
       .subscribePartner(payload)
       .then(() => resolve())
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchAllLinks = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getAllLinks()
+      .then((data) => {
+        dispatch("setAllLinks", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchAllVouchers = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getAllVouchers()
+      .then((data) => {
+        dispatch("setAllVouchers", data);
+        resolve();
+      })
       .catch((error) => reject(error));
   });
 };
