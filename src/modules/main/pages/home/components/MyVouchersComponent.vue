@@ -19,12 +19,7 @@
         </q-item-section>
 
         <q-item-section side>
-          <q-icon
-            name="share"
-            color="black"
-            class="share-icon"
-            @click="nativeShare('Cupom', cupon.number)"
-          />
+          <ShareComponent :valueToShare="cupon.number.toUpperCase()" />
         </q-item-section>
       </q-item>
     </q-list>
@@ -39,12 +34,9 @@
       <p class="q-mt-md full-width voucher-code">
         CÓD: {{ allCupons[0].number }}
       </p>
-      <q-btn
-        label="Compartilhar"
-        icon="share"
-        class="text-white"
-        color="black"
-        @click="nativeShare('Cupom', allCupons[0].number)"
+      <ShareComponent
+        :valueToShare="allCupons[0].number.toUpperCase()"
+        :shareType="'button'"
       />
     </div>
     <div
@@ -62,12 +54,12 @@
 <script>
 import VoucherIcon from "@/modules/main/components/voucherIcon";
 import DashAreaComponent from "./DashAreaComponent.vue";
-import { nativeShare } from "@/shared/helpers/navigatorHelpers";
+import ShareComponent from "./ShareComponent.vue";
 
 export default {
   name: "MyVouchersComponent",
 
-  components: { DashAreaComponent, VoucherIcon },
+  components: { DashAreaComponent, VoucherIcon, ShareComponent },
 
   props: {
     allCupons: Array,
@@ -81,7 +73,7 @@ export default {
       return `R$ ${value} OFF`;
     };
 
-    return { formatVoucherDescription, nativeShare };
+    return { formatVoucherDescription };
   },
 };
 </script>

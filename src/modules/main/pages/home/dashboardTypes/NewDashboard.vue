@@ -60,20 +60,35 @@
         'q-mt-md': isMobile,
       }"
     >
-      <div class="col-12 col-md-4">
+      <div
+        class="col-12 col-md-4"
+        :class="{
+          'q-mt-md': isMobile,
+        }"
+      >
         <MyVouchersComponent
           class="full-height default-card-border"
           :allCupons="getAllVouchers"
         />
       </div>
-      <div class="col-12 col-md-4">
+      <div
+        class="col-12 col-md-4"
+        :class="{
+          'q-mt-md': isMobile,
+        }"
+      >
         <MyLinksComponent
           class="full-height default-card-border"
           :allLinks="getAllLinks"
         />
       </div>
 
-      <div class="col-12 col-md-4">
+      <div
+        class="col-12 col-md-4"
+        :class="{
+          'q-mt-md': isMobile,
+        }"
+      >
         <invite class="full-height default-card-border" />
       </div>
     </div>
