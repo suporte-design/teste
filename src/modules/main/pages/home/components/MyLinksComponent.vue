@@ -22,12 +22,7 @@
           />
         </q-item-section>
         <q-item-section side>
-          <q-icon
-            name="share"
-            color="black"
-            class="share-icon"
-            @click="nativeShare('Link', link.link_store)"
-          />
+          <ShareComponent :valueToShare="link.link_store" />
         </q-item-section>
       </q-item>
     </q-list>
@@ -51,12 +46,9 @@
         class="text-white q-mr-md"
         color="blue-8"
       />
-      <q-btn
-        label="Compartilhar"
-        icon="share"
-        class="text-white"
-        color="black"
-        @click="nativeShare('Link', allLinks[0].link_store)"
+      <ShareComponent
+        :valueToShare="allLinks[0].link_store"
+        :shareType="'button'"
       />
     </div>
     <div
@@ -73,12 +65,12 @@
 
 <script>
 import DashAreaComponent from "./DashAreaComponent.vue";
-import { nativeShare } from "@/shared/helpers/navigatorHelpers";
+import ShareComponent from "./ShareComponent.vue";
 
 export default {
   name: "MyLinksComponent",
 
-  components: { DashAreaComponent },
+  components: { DashAreaComponent, ShareComponent },
 
   props: {
     allLinks: {
@@ -92,7 +84,7 @@ export default {
       window.open(link, "_blank");
     };
 
-    return { accessLink, nativeShare };
+    return { accessLink };
   },
 };
 </script>
