@@ -41,10 +41,7 @@
 </template>
 
 <script>
-import {
-  shareToSocialMedia,
-  nativeShare,
-} from "@/shared/helpers/navigatorHelpers";
+import { shareToSocialMedia } from "@/shared/helpers/navigatorHelpers";
 import { ref } from "vue";
 
 export default {
@@ -67,7 +64,7 @@ export default {
       {
         name: "Facebook",
         icon: "fab fa-facebook",
-        action: () => nativeShare("Teste", props.valueToShare), // shareToSocialMedia("facebook", props.valueToShare),
+        action: () => shareToSocialMedia("facebook", props.valueToShare),
       },
       {
         name: "WhatsApp",

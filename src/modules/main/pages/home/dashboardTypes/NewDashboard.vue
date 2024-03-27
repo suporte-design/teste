@@ -93,12 +93,19 @@
       </div>
     </div>
 
-    <div class="col-12 q-mt-xl">
-      <page-title
-        v-if="getCompaniesList.length"
-        class="q-pl-lg q-mt-lg dash-title"
-        :title="$t('dashboard.flip.my_companies')"
-      />
+    <div class="col-12 q-mt-lg">
+      <div
+        class="col-12 row"
+        :class="{
+          'q-col-gutter-md': !isMobile,
+        }"
+      >
+        <page-title
+          class="dash-title"
+          v-if="getCompaniesList.length"
+          :title="$t('dashboard.flip.my_companies')"
+        />
+      </div>
       <div class="q-mb-lg">
         <carousel-multi-itens-component
           :item-name="'CardFlipPartnerSubscribe'"
@@ -126,7 +133,7 @@
 
 <script>
 import CarouselMultiItensComponent from "../components/CarouselMultiItensComponent.vue";
-import PageTitle from "@/modules/main/components/page-title";
+// import PageTitle from "@/modules/main/components/page-title";
 
 import TotalSalesComponent from "../components/TotalSalesComponent";
 import CreditDataComponent from "../components/CreditDataComponent";
@@ -145,7 +152,7 @@ export default defineComponent({
   name: "NewDashboard",
 
   components: {
-    PageTitle,
+    // PageTitle,
     CarouselMultiItensComponent,
     //--------------------------------
     Invite,
