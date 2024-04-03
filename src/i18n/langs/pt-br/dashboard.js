@@ -55,7 +55,7 @@ export default {
 
   flip: {
     my_companies: "Programas",
-    opportunities: "Oportunidades",
+    opportunities: "Missões ativas",
     last_missions: "Últimas missões",
     missions_msg:
       "Participe de campanhas e seja remunerado com produtos, créditos e até experiências!",

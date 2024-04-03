@@ -16,7 +16,7 @@
   />
 
   <q-dialog v-model="modal" transition-show="scale" transition-hide="scale">
-    <q-card style="width: 350px">
+    <q-card style="width: 350px" class="modal">
       <q-card-section>
         <q-card-title class="text-h6 text-uppercase text-grey-8"
           >Compartilhar</q-card-title
@@ -79,6 +79,9 @@ export default {
 </script>
 
 <style scoped>
+.modal {
+  border-top: 5px solid gray;
+}
 .share-icon {
   cursor: pointer;
 }

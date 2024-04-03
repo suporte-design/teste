@@ -2,15 +2,21 @@
   <DashAreaComponent title="Meus links" :titleBorder="false">
     <q-list bordered v-if="allLinks.length > 1">
       <q-item v-for="(link, i) in allLinks" :key="i">
-        <q-item-section avatar top>
-          <img
-            :src="link.link_company_image"
-            style="width: 90px; height: 35px;"
-          />
+        <q-item-section
+          avatar
+          style=" cursor: pointer;"
+          @click="accessLink(link.link_store)"
+        >
+          <q-icon name="language" color="blue" />
         </q-item-section>
 
-        <q-item-section>
-          <q-item-label lines="1">{{ link.link_store }}</q-item-label>
+        <q-item-section
+          style="margin-left: -20px; cursor: pointer;"
+          @click="accessLink(link.link_store)"
+        >
+          <q-item-label lines="1" class="text-blue">{{
+            link.parent_name
+          }}</q-item-label>
         </q-item-section>
 
         <q-item-section side>
@@ -30,15 +36,9 @@
       class="row text-center justify-center q-ma-lg q-mt-lg"
       v-if="allLinks.length == 1"
     >
-      <q-icon name="shopping_bag" style="font-size: 70px;" color="black" />
+      <q-icon name="shopping_bag" style="font-size: 90px;" color="black" />
       <p class="q-ma-lg full-width link-txt text-uppercase">
         Link da sua loja
-      </p>
-      <p
-        class="full-width text-uppercase link-txt"
-        style="margin-top: -15px; font-size: 10pt;"
-      >
-        20 visitas
       </p>
       <q-btn
         label="Acessar"
@@ -80,9 +80,7 @@ export default {
   },
 
   setup() {
-    const accessLink = (link) => {
-      window.open(link, "_blank");
-    };
+    const accessLink = (link) => window.open(link, "_blank");
 
     return { accessLink };
   },

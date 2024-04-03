@@ -33,4 +33,10 @@ export default {
 
   all_links: [],
   all_vouchers: [],
+
+  points_sumary: {},
+
+  in_requests_dash: {
+    companies: true,
+  },
 };

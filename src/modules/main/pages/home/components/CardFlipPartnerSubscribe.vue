@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="default-rounded" style="min-height: 300px;">
+  <q-card flat class="default-rounded card-border" style="min-height: 300px;">
     <q-card-section class="row">
       <q-space />
       <q-btn dense flat icon="add" color="black" @click="modal = true">
@@ -101,3 +101,9 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="scss" scoped>
+.card-border {
+  border: 1px solid #5a5a5a;
+}
+</style>

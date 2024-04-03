@@ -1,7 +1,36 @@
 <template>
   <div class="row">
     <div
-      class="col-12 row"
+      class="col-12 row q-mb-lg"
+      :class="{
+        'q-col-gutter-md': !isMobile,
+      }"
+      v-if="getPublicHeader.length"
+    >
+      <div class="col-12">
+        <q-carousel
+          animated
+          infinite
+          v-model="slide_header"
+          :arrows="getPublicHeader.length > 1"
+          :style="{
+            height: isMobile ? '200px' : '280px',
+            borderRadius: '10px',
+          }"
+          control-color="black"
+        >
+          <q-carousel-slide
+            :name="1"
+            :key="i"
+            :img-src="item.value"
+            v-for="(item, i) in getPublicHeader"
+          />
+        </q-carousel>
+      </div>
+    </div>
+
+    <div
+      class="col-12 row q-mb-lg"
       :class="{
         'q-col-gutter-md': !isMobile,
       }"
@@ -15,19 +44,39 @@
       class="col-12 row"
       :class="{
         'q-col-gutter-md': !isMobile,
-        'q-mt-sm': !isMobile,
+      }"
+    >
+      <div class="col-12">
+        <AvaibleCompaniesComponent :in_request="getInRequestsDash.companies" />
+      </div>
+    </div>
+
+    <div
+      class="col-12 row"
+      :class="{
+        'q-col-gutter-md': !isMobile,
         'q-mt-md': isMobile,
       }"
+      v-if="Object.keys(getCompaniesRegisteredSelect).length"
     >
       <div class="col-12 col-md-4">
         <q-select
           filled
           clearable
-          v-model="model"
-          :options="options"
-          label="Selecionar marca"
           class="bg-white"
-        />
+          label="Selecionar marca"
+          v-model="selectedCompany"
+          :options="getCompaniesRegisteredSelect"
+        >
+          <template v-slot:option="scope">
+            <q-item v-bind="scope.itemProps">
+              <q-item-section>
+                <q-item-label>{{ scope.opt.label }}</q-item-label>
+                <q-item-label caption>{{ scope.opt.description }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </template>
+        </q-select>
       </div>
     </div>
 
@@ -40,7 +89,14 @@
       }"
     >
       <div class="col-12 col-md-4">
-        <TotalSalesComponent class="full-height default-card-border" />
+        <TotalSalesComponent
+          class="full-height default-card-border"
+          :totalOrders="
+            Object.keys(getTotalOrderDash).length
+              ? getTotalOrderDash.value.sum_order
+              : 0
+          "
+        />
       </div>
       <div
         class="col-12 col-md-8"
@@ -48,7 +104,10 @@
           'q-mt-md': isMobile,
         }"
       >
-        <CreditDataComponent class="full-height default-card-border" />
+        <CreditDataComponent
+          class="full-height default-card-border"
+          :creditData="getPointsSummary"
+        />
       </div>
     </div>
 
@@ -93,105 +152,148 @@
       </div>
     </div>
 
-    <div class="col-12 q-mt-lg">
+    <div
+      class="col-12 row q-mt-md"
+      :class="{
+        'q-col-gutter-md': !isMobile,
+      }"
+    >
+      <div class="col-12 col-md-8">
+        <checklists />
+      </div>
       <div
-        class="col-12 row"
+        class="col-12 col-md-4"
         :class="{
-          'q-col-gutter-md': !isMobile,
+          'q-mt-md': isMobile,
         }"
       >
-        <page-title
-          class="dash-title"
-          v-if="getCompaniesList.length"
-          :title="$t('dashboard.flip.my_companies')"
-        />
+        <visitors-box-component />
       </div>
-      <div class="q-mb-lg">
-        <carousel-multi-itens-component
-          :item-name="'CardFlipPartnerSubscribe'"
-          :data="getCompaniesList"
-          :group-size="
-            $q.screen.width > 1200
-              ? 4
-              : $q.screen.width < 1200 && $q.screen.width > 900
-              ? 3
-              : 1
-          "
-          :group-grid="
-            $q.screen.width > 1200
-              ? 'col-md-3'
-              : $q.screen.width < 1200 && $q.screen.width > 900
-              ? 'col-md-4'
-              : 'col-md-12'
-          "
-          v-if="getCompaniesList.length"
-        />
+    </div>
+
+    <div
+      class="col-12 q-mt-md row"
+      :class="{
+        'q-col-gutter-md': !isMobile,
+      }"
+    >
+      <div class="col-12">
+        <AvaibleMissionsComponent />
       </div>
     </div>
   </div>
+
+  <!-- Modals -->
+  <checklist-banner />
+  <firstAcessTutorial />
 </template>
 
 <script>
-import CarouselMultiItensComponent from "../components/CarouselMultiItensComponent.vue";
-// import PageTitle from "@/modules/main/components/page-title";
-
+import AvaibleMissionsComponent from "../components/AvaibleMissionsComponent.vue";
+import AvaibleCompaniesComponent from "../components/AvaibleCompaniesComponent.vue";
+import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import TotalSalesComponent from "../components/TotalSalesComponent";
 import CreditDataComponent from "../components/CreditDataComponent";
 import MyVouchersComponent from "../components/MyVouchersComponent";
+import ChecklistBanner from "../../../components/checklistBanner";
+import firstAcessTutorial from "../components/firstAcessTutorial";
 import MyLinksComponent from "../components/MyLinksComponent";
+import Checklists from "../../../components/checklists";
 import PendingDocs from "../components/pending-docs";
 import Invite from "../components/invite";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref, defineComponent, onMounted } from "vue";
+import { ref, defineComponent, onMounted, watch } from "vue";
 import { useQuasar } from "quasar";
 
-const dashNamespace = createNamespacedHelpers("home");
+const homeNamespace = createNamespacedHelpers("home"),
+  missionNamespace = createNamespacedHelpers("missions");
 
 export default defineComponent({
   name: "NewDashboard",
 
   components: {
-    // PageTitle,
-    CarouselMultiItensComponent,
-    //--------------------------------
     Invite,
     PendingDocs,
+    AvaibleCompaniesComponent,
+    AvaibleMissionsComponent,
+    visitorsBoxComponent,
     TotalSalesComponent,
     CreditDataComponent,
     MyVouchersComponent,
+    firstAcessTutorial,
     MyLinksComponent,
+    ChecklistBanner,
+    Checklists,
   },
 
   setup() {
-    const q = useQuasar();
+    const selectedCompany = ref(null);
 
-    const isMobile = q.screen.width < 700;
+    const $q = useQuasar();
+    const isMobile = $q.screen.width < 700;
 
     const {
       getAllLinks,
       getAllVouchers,
       getCompaniesList,
-    } = dashNamespace.useGetters([
+      getPointsSummary,
+      getTotalOrderDash,
+      getInRequestsDash,
+      getCompaniesRegisteredSelect,
+    } = homeNamespace.useGetters([
       "getAllLinks",
       "getAllVouchers",
       "getCompaniesList",
+      "getPointsSummary",
+      "getTotalOrderDash",
+      "getInRequestsDash",
+      "getCompaniesRegisteredSelect",
     ]);
 
+    const { getPublicHeader } = missionNamespace.useGetters([
+        "getPublicHeader",
+      ]),
+      {
+        fetchAvaibleMissions,
+        fetchPublicHeader,
+      } = missionNamespace.useActions([
+        "fetchAvaibleMissions",
+        "fetchPublicHeader",
+      ]);
+
     const {
-      fetchAllLinks,
-      fetchAllVouchers,
+      handleDashboardServices,
       fetchCompaniesList,
-    } = dashNamespace.useActions([
-      "fetchAllLinks",
-      "fetchAllVouchers",
+    } = homeNamespace.useActions([
+      "handleDashboardServices",
       "fetchCompaniesList",
     ]);
 
+    const fetchDashboardData = (id = null) => {
+      $q.loading.show();
+      if (id) {
+        const payload = {
+          ["filter[company_id]"]: id,
+        };
+
+        handleDashboardServices(payload).finally(() => $q.loading.hide());
+      } else handleDashboardServices().finally(() => $q.loading.hide());
+    };
+
+    watch(selectedCompany, (newVal) =>
+      fetchDashboardData(newVal ? newVal.id : null)
+    );
+
     onMounted(() => {
-      fetchAllLinks();
-      fetchAllVouchers();
-      fetchCompaniesList(); //.then(() => (in_request_register.value = true));
+      $q.loading.show();
+
+      Promise.all([
+        fetchPublicHeader(),
+        fetchCompaniesList(),
+        fetchDashboardData(),
+        fetchAvaibleMissions(),
+      ]).then(() => $q.loading.hide());
     });
 
     return {
@@ -199,10 +301,15 @@ export default defineComponent({
       getAllLinks,
       getAllVouchers,
       getCompaniesList,
+      getPointsSummary,
+      getTotalOrderDash,
+      getInRequestsDash,
+      getPublicHeader,
+      getCompaniesRegisteredSelect,
 
-      // Teste select
-      model: ref(null),
-      options: ["Google", "Facebook", "Twitter", "Apple", "Oracle"],
+      // refs
+      selectedCompany,
+      slide_header: ref(1),
     };
   },
 });

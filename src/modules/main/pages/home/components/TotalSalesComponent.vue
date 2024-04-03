@@ -1,10 +1,10 @@
 <template>
   <DashAreaComponent title="Vendas Totais" :titleBorder="false">
     <div
-      class="text-subtitle2 text-red"
-      style="font-size:8pt;margin-top: -15px;"
+      class="text-subtitle2 text-red text-uppercase"
+      style="font-size:8pt; margin-top: -15px;"
     >
-      Total em vendas faturadas
+      Vendas faturadas
     </div>
     <div class="q-mt-sm">
       <vue3-autocounter
@@ -14,7 +14,7 @@
         ref="counter"
         :autoinit="true"
         :startAmount="0"
-        :endAmount="5000"
+        :endAmount="totalOrders"
         decimalSeparator=","
         class="text-counter-size"
         :prefix="$t('global.moneyTypeLabel') + ' '"
@@ -25,6 +25,7 @@
       color="black"
       label="Ver minhas vendas"
       class="full-width q-mt-md"
+      @click="redirect('/sales')"
     />
   </DashAreaComponent>
 </template>
@@ -32,11 +33,28 @@
 <script>
 import Vue3autocounter from "vue3-autocounter";
 import DashAreaComponent from "./DashAreaComponent.vue";
+import { useRouter } from "vue-router";
 
 export default {
   name: "TotalSalesComponent",
 
+  props: {
+    totalOrders: {
+      type: Number,
+      required: true,
+    },
+  },
+
   components: { DashAreaComponent, "vue3-autocounter": Vue3autocounter },
+
+  setup() {
+    const router = useRouter();
+    return {
+      redirect: (endpoint) => {
+        router.push(endpoint);
+      },
+    };
+  },
 };
 </script>
 
