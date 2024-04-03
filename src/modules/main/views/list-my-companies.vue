@@ -61,15 +61,25 @@ export default defineComponent({
     const { getCompaniesRegisteredList } = homeNamespace.useGetters([
         "getCompaniesRegisteredList",
       ]),
-      { partner } = partnerNamespaced.useGetters({ partner: "getPartner" }),
-      { fetchCompaniesRegisteredList } = homeNamespace.useActions([
+      {
+        fetchCompaniesRegisteredList,
+        setInRequestDash,
+      } = homeNamespace.useActions([
         "fetchCompaniesRegisteredList",
-      ]);
+        "setInRequestDash",
+      ]),
+      { partner } = partnerNamespaced.useGetters({ partner: "getPartner" });
 
     const filterCompanies = (companies) =>
       companies.filter((company) => company.slug != partner.value.slug);
 
-    onMounted(() => fetchCompaniesRegisteredList());
+    onMounted(() =>
+      fetchCompaniesRegisteredList().finally(() =>
+        setInRequestDash({
+          companies: false,
+        })
+      )
+    );
 
     return { getCompaniesRegisteredList, partner, filterCompanies };
   },

@@ -23,41 +23,39 @@
       <q-skeleton width="100%" height="40px" />
     </div>
   </div>
-  <div
-    v-else
-    class="card-invite row justify-between q-pa-md bg-white text-ds-grey"
-  >
-    <SideTitleComponent
+  <div v-else class="bg-white">
+    <DashAreaComponent
       class="q-mb-lg"
       :title="$t('dashboard.invite_title', { value: maxValue })"
       :title-class="{ 'title-small': true }"
-      :tooltip="bonusInviteHelp"
+      :tooltipText="bonusInviteHelp"
       :floating="false"
-    />
-
-    <div class="full-width row text-center justify-center q-ma-sm">
-      <q-knob
-        show-value
-        font-size="16px"
-        class="q-mb-md"
-        readonly
-        v-model="percent"
-        size="180px"
-        :thickness="0.03"
-        color="black"
-        track-color="grey-6"
-      >
-        <q-item-label style="font-size: 25px">
-          {{ valueBase }} / {{ maxValue }}
-        </q-item-label>
-      </q-knob>
-    </div>
-    <bar-share
-      color="#79899d"
-      class="full-width"
-      :title="message"
-      :link="signUpRouteOptional ? signUpRouteOptional : signUpRoute.url"
-    />
+      :titleBorder="false"
+    >
+      <div class="full-width row text-center justify-center q-ma-sm">
+        <q-knob
+          show-value
+          font-size="16px"
+          class="q-mb-lg q-mt-lg"
+          readonly
+          v-model="percent"
+          size="180px"
+          :thickness="0.03"
+          color="black"
+          track-color="grey-6"
+        >
+          <q-item-label style="font-size: 25px">
+            {{ valueBase }} / {{ maxValue }}
+          </q-item-label>
+        </q-knob>
+      </div>
+      <bar-share
+        color="#444444"
+        :title="message"
+        class="full-width q-mt-md"
+        :link="signUpRouteOptional ? signUpRouteOptional : signUpRoute.url"
+      />
+    </DashAreaComponent>
   </div>
 </template>
 
@@ -67,21 +65,22 @@ import {
   useGetters,
   useActions,
 } from "vuex-composition-helpers";
-import SideTitleComponent from "@/modules/main/components/SideTitleComponent";
 import BarShare from "@/modules/main/components/barShare";
+import DashAreaComponent from "./DashAreaComponent.vue";
 import { baseURL } from "@/shared/http/api";
 import { useRouter } from "vue-router";
 import { onMounted, ref } from "vue";
 import axios from "axios";
 
-const namespacedHelpers = createNamespacedHelpers("home");
-const namespacedPartner = createNamespacedHelpers("partner");
+const namespacedHelpers = createNamespacedHelpers("home"),
+  namespacedPartner = createNamespacedHelpers("partner");
 
 export default {
-  components: { BarShare, SideTitleComponent },
+  components: { BarShare, DashAreaComponent },
 
   setup() {
-    const in_request = ref(true),
+    const router = useRouter(),
+      in_request = ref(true),
       signUpRouteOptional = ref("");
 
     const valueBase = ref(0),
@@ -105,9 +104,8 @@ export default {
       );
 
     const { fetchInvites } = useActions({
-        fetchInvites: "home/fetchInvites",
-      }),
-      router = useRouter();
+      fetchInvites: "home/fetchInvites",
+    });
 
     const signUpRoute = router.resolve({
       name: "sign.up",

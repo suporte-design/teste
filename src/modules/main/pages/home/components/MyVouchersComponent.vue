@@ -2,20 +2,12 @@
   <DashAreaComponent title="Meus cupons" :titleBorder="false">
     <q-list bordered v-if="allCupons.length > 1">
       <q-item v-for="(cupon, i) in allCupons" :key="i">
-        <q-item-section avatar top>
-          <img
-            :src="cupon.parceiro.logo_foto_link"
-            style="width: 90px; height: 35px;"
-          />
+        <q-item-section avatar>
+          <q-icon name="local_activity" />
         </q-item-section>
 
-        <q-item-section>
-          <q-item-label lines="1">{{
-            `${formatVoucherDescription(
-              cupon.discount,
-              cupon.type_discount
-            )} | CÓD: ${cupon.number.toUpperCase()}`
-          }}</q-item-label>
+        <q-item-section style="margin-left: -20px;">
+          <q-item-label lines="1">{{ cupon.label }}</q-item-label>
         </q-item-section>
 
         <q-item-section side>
@@ -45,7 +37,7 @@
     >
       <voucher-icon :value="'--'" :type="''" />
       <p class="q-ma-lg full-width voucher-code">
-        Não há cupons disponíveis
+        Não há cupom disponível.
       </p>
     </div>
   </DashAreaComponent>
@@ -63,17 +55,6 @@ export default {
 
   props: {
     allCupons: Array,
-  },
-
-  setup() {
-    const formatVoucherDescription = (value, type) => {
-      if (type === "percent") {
-        return `${value}% OFF`;
-      }
-      return `R$ ${value} OFF`;
-    };
-
-    return { formatVoucherDescription };
   },
 };
 </script>

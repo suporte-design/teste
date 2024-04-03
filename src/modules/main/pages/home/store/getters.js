@@ -200,6 +200,10 @@ export const getTotalOrderSum = ({ order_totals, on_request }) => {
   };
 };
 
+export const getTotalOrderDash = ({ order_totals }) => {
+  return order_totals || {};
+};
+
 /**
  * get visitors data
  * @param {*} visitors_data
@@ -281,6 +285,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 };
 
 export const getWidgets = (state, getters) => {
+  /*
   if (getters.getDashboardMode === "commission") {
     return [
       getters.getTotalVisitors,
@@ -291,6 +296,7 @@ export const getWidgets = (state, getters) => {
   } else {
     return getters.rewardWidgets;
   }
+  */ return getters.rewardWidgets;
 };
 
 /**
@@ -384,6 +390,8 @@ export const getDocsPendingDash = (state) => {
   };
 };
 
+export const getPointsSummary = (state) => state.points_sumary || {};
+
 /**
  * receive objects like { key1: "v1, v2", key2: "v3, v4" } and return an array like [v1, v2, v3, v4]
  */
@@ -407,8 +415,40 @@ export const getFlipThumb = (state) => state.flip_thumb[0] || { value: false };
 export const getCompaniesRegisteredList = (state) =>
   state.companies_registered_list || [];
 
+export const getCompaniesRegisteredSelect = (state) =>
+  state.companies_registered_list.map((e) => ({
+    id: e.id,
+    image: e.logo_foto_link,
+    label: capitalize(e.nome),
+  })) || [];
+
 export const getDashImage = (state) => state.dash_image || [];
 
-export const getAllLinks = (state) => state.all_links || [];
+export const getAllLinks = (state) =>
+  state.all_links.map((e) => ({
+    link_store: e.link_store,
+    link_company_image: e.link_company_image,
+    parent_name: capitalize(e.parent_name),
+  })) || [];
 
-export const getAllVouchers = (state) => state.all_vouchers || [];
+export const getAllVouchers = (state) =>
+  state.all_vouchers.map((e) => ({
+    ...e,
+    label: `${capitalize(
+      e.parceiro.friendly_name
+    )} - ${formatVoucherDescription(
+      e.discount,
+      e.type_discount
+    )} | CÓD: ${e.number.toUpperCase()}`,
+  })) || [];
+
+export const getInRequestsDash = (state) => state.in_requests_dash;
+
+const formatVoucherDescription = (value, type) => {
+  if (type === "percent") {
+    return `${value}% OFF`;
+  }
+  return `R$ ${value} OFF`;
+};
+
+const capitalize = (str) => str && str.charAt(0).toUpperCase() + str.slice(1);

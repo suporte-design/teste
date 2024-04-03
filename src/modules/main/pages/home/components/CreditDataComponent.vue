@@ -8,7 +8,7 @@
         ref="counter"
         :autoinit="true"
         :startAmount="0"
-        :endAmount="5000"
+        :endAmount="creditData.points_received"
         decimalSeparator=","
         class="text-counter-size"
       />
@@ -23,7 +23,7 @@
           ref="counter"
           :autoinit="true"
           :startAmount="0"
-          :endAmount="2000"
+          :endAmount="creditData.points_rescued"
           decimalSeparator=","
           class="text-counter-size2"
         />
@@ -34,6 +34,7 @@
           icon="receipt_long"
           label="Extrato"
           class="full-width q-mt-md"
+          @click="redirect('/my-points/extracts')"
         />
       </div>
 
@@ -50,7 +51,12 @@
             'expire-value-position-mobile': isMobile,
           }"
         >
-          A expirar 231,54
+          A expirar:
+          {{
+            creditData.points_expire_soon > 0
+              ? creditData.points_expire_soon
+              : "0,00"
+          }}
         </div>
         Resgatar:
         <vue3-autocounter
@@ -60,7 +66,7 @@
           ref="counter"
           :autoinit="true"
           :startAmount="0"
-          :endAmount="400"
+          :endAmount="creditData.balance"
           decimalSeparator=","
           class="text-counter-size2"
         />
@@ -71,6 +77,7 @@
           icon="payments"
           label="Resgatar"
           class="full-width q-mt-md"
+          @click="redirect('/my-points/award')"
         />
       </div>
     </div>
@@ -80,19 +87,33 @@
 <script>
 import Vue3autocounter from "vue3-autocounter";
 import DashAreaComponent from "./DashAreaComponent.vue";
+import { useRouter } from "vue-router";
 import { useQuasar } from "quasar";
 
 export default {
   name: "CreditDataComponent",
 
+  props: {
+    creditData: {
+      type: Object,
+      required: true,
+    },
+  },
+
   components: { DashAreaComponent, "vue3-autocounter": Vue3autocounter },
 
   setup() {
     const $q = useQuasar();
+    const router = useRouter();
 
     const isMobile = $q.screen.width < 700;
 
-    return { isMobile };
+    return {
+      isMobile,
+      redirect: (endpoint) => {
+        router.push(endpoint);
+      },
+    };
   },
 };
 </script>

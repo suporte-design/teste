@@ -186,6 +186,15 @@ export const setAllVouchers = ({ commit }, payload) => {
   commit(types.SET_ALL_VOUCHERS, payload);
 };
 
+export const setPointsSummary = ({ commit }, payload) => {
+  commit(types.SET_POINTS_SUMARY, payload);
+};
+
+export const setInRequestDash = ({ commit }, payload) => {
+  console.log(payload);
+  commit(types.SET_IN_REQUESTS_DASH, payload);
+};
+
 /**
  * fetch show up
  *
@@ -248,18 +257,23 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
 
 /**
  * @param dispatch
- * @param state
  * @return {*}
  */
-export const fetchTotalOrders = ({ dispatch, state }) => {
+export const fetchTotalOrders = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
+    let payloadToSend = {
+      period: "all",
+    };
+
+    if (payload) {
+      payloadToSend = {
+        ...payloadToSend,
+        ...payload,
+      };
+    }
+
     services.home
-      .orderTotals({
-        range: {
-          begin: state.date_range.start,
-          end: state.date_range.end,
-        },
-      })
+      .orderTotals(payloadToSend)
       .then(async (resource) => {
         await dispatch("setOrderTotals", resource.data);
         return resolve();
@@ -426,6 +440,7 @@ export const fetchRewardPointsReceived = ({ commit }) => {
       .catch((error) => reject(error));
   });
 };
+
 export const fetchRewardPointsExpireSoon = ({ commit }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -437,6 +452,7 @@ export const fetchRewardPointsExpireSoon = ({ commit }) => {
       .catch((error) => reject(error));
   });
 };
+
 export const fetchRewardPointsRescued = ({ commit }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -448,6 +464,7 @@ export const fetchRewardPointsRescued = ({ commit }) => {
       .catch((error) => reject(error));
   });
 };
+
 export const fetchRewardBalance = ({ commit }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -459,6 +476,7 @@ export const fetchRewardBalance = ({ commit }) => {
       .catch((error) => reject(error));
   });
 };
+
 export const fetchRewardRanking = ({ commit }) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -470,6 +488,7 @@ export const fetchRewardRanking = ({ commit }) => {
       .catch((error) => reject(error));
   });
 };
+
 export const fetchRewardPointsRange = ({ commit }) => {
   return new Promise((resolve, reject) => {
     let range = {
@@ -498,8 +517,30 @@ export const fetchRewardLayout = ({ commit }) => {
   });
 };
 
+export const fetchPointsSummary = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    let payloadToSend = {
+      ["filter[inNexMonths]"]: 3,
+    };
+
+    if (payload) {
+      payloadToSend = {
+        ...payloadToSend,
+        ...payload,
+      };
+    }
+
+    services.home
+      .dashPointsSummary(payloadToSend)
+      .then((data) => {
+        dispatch("setPointsSummary", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 /**
- *
  * @param {*} param0
  * @param {*} payload
  * @returns
@@ -569,6 +610,7 @@ export const fetchCompaniesList = ({ dispatch }) => {
     services.home
       .getCompaniesList()
       .then((data) => {
+        console.log(data);
         dispatch("setCompaniesList", data);
         resolve();
       })
@@ -576,8 +618,12 @@ export const fetchCompaniesList = ({ dispatch }) => {
   });
 };
 
-export const fetchCompaniesRegisteredList = ({ dispatch }) => {
+export const fetchCompaniesRegisteredList = async ({ dispatch }) => {
   return new Promise((resolve, reject) => {
+    dispatch("setInRequestDash", {
+      companies: true,
+    });
+
     services.home
       .getCompaniesRegisteredList()
       .then((data) => {
@@ -598,10 +644,10 @@ export const fetchSubscribePartner = ({}, payload) => {
   });
 };
 
-export const fetchAllLinks = ({ dispatch }) => {
+export const fetchAllLinks = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .getAllLinks()
+      .getAllLinks(payload ? payload : {})
       .then((data) => {
         dispatch("setAllLinks", data);
         resolve();
@@ -610,14 +656,21 @@ export const fetchAllLinks = ({ dispatch }) => {
   });
 };
 
-export const fetchAllVouchers = ({ dispatch }) => {
+export const fetchAllVouchers = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .getAllVouchers()
+      .getAllVouchers(payload ? payload : {})
       .then((data) => {
         dispatch("setAllVouchers", data);
         resolve();
       })
       .catch((error) => reject(error));
   });
+};
+
+export const handleDashboardServices = async ({ dispatch }, filter) => {
+  await dispatch("fetchPointsSummary", filter);
+  await dispatch("fetchTotalOrders", filter);
+  await dispatch("fetchAllVouchers", filter);
+  await dispatch("fetchAllLinks", filter);
 };

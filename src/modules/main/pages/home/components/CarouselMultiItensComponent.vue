@@ -17,10 +17,7 @@
         class="column"
         v-for="(group, i) in formatData(data, groupSize)"
       >
-        <div
-          class="row justify-start items-center q-gutter-xs no-wrap"
-          :class="$q.screen.width > 900 ? 'q-col-gutter-md' : 'q-col-gutter-sm'"
-        >
+        <div class="row justify-start items-center" :class="'q-col-gutter-md'">
           <div
             :key="y"
             class="col-12 q-mt-sm"
@@ -40,9 +37,11 @@
 </template>
 
 <script>
-import CardFlipPartnerActive from "./CardFlipPartnerActive.vue";
+import CardFlipPartnerSubscribeSkeleton from "./skeletons/CardFlipPartnerSubscribeSkeleton.vue";
+import CardFlipPartnerMissionSkeleton from "./skeletons/CardFlipPartnerMissionSkeleton.vue";
 import CardFlipPartnerSubscribe from "./CardFlipPartnerSubscribe.vue";
 import CardFlipPartnerMission from "./CardFlipPartnerMission.vue";
+import CardFlipPartnerActive from "./CardFlipPartnerActive.vue";
 import { defineComponent, ref } from "vue";
 
 export default defineComponent({
@@ -55,6 +54,10 @@ export default defineComponent({
     CardFlipPartnerSubscribe,
     // eslint-disable-next-line vue/no-unused-components
     CardFlipPartnerMission,
+    // eslint-disable-next-line vue/no-unused-components
+    CardFlipPartnerSubscribeSkeleton,
+    // eslint-disable-next-line vue/no-unused-components
+    CardFlipPartnerMissionSkeleton,
   },
 
   props: {

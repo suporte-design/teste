@@ -116,4 +116,15 @@ export default {
   [types.SET_ALL_LINKS](state, data) {
     state.all_links = data;
   },
+
+  [types.SET_POINTS_SUMARY](state, data) {
+    state.points_sumary = data;
+  },
+
+  [types.SET_IN_REQUESTS_DASH](state, data) {
+    let newData = { ...state.in_requests_dash, ...data };
+
+    console.log("newData", newData);
+    state.in_requests_dash = newData;
+  },
 };
