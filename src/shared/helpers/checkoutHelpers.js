@@ -8,7 +8,7 @@ export const copyLink = (content) => {
 
   clipboard.on("success", () => {
     clipboard.destroy();
-    notifySuccess("Link copiado com sucesso!");
+    notifySuccess("Copiado com sucesso!");
   });
 
   clipboard.on("error", () => {

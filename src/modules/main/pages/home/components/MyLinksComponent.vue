@@ -21,6 +21,14 @@
 
         <q-item-section side>
           <q-icon
+            name="content_copy"
+            color="black"
+            class="share-icon copy-btn"
+            @click="copyLink(link.link_store)"
+          />
+        </q-item-section>
+        <q-item-section side>
+          <q-icon
             name="link"
             color="black"
             class="share-icon"
@@ -64,6 +72,7 @@
 </template>
 
 <script>
+import { copyLink } from "../../../../../shared/helpers/checkoutHelpers";
 import DashAreaComponent from "./DashAreaComponent.vue";
 import ShareComponent from "./ShareComponent.vue";
 
@@ -82,7 +91,7 @@ export default {
   setup() {
     const accessLink = (link) => window.open(link, "_blank");
 
-    return { accessLink };
+    return { accessLink, copyLink };
   },
 };
 </script>
