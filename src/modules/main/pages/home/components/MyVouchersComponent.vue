@@ -11,6 +11,15 @@
         </q-item-section>
 
         <q-item-section side>
+          <q-icon
+            name="content_copy"
+            color="black"
+            class="share-icon copy-btn"
+            @click="copyLink(cupon.number.toUpperCase())"
+          />
+        </q-item-section>
+
+        <q-item-section side>
           <ShareComponent :valueToShare="cupon.number.toUpperCase()" />
         </q-item-section>
       </q-item>
@@ -26,6 +35,7 @@
       <p class="q-mt-md full-width voucher-code">
         CÓD: {{ allCupons[0].number }}
       </p>
+
       <ShareComponent
         :valueToShare="allCupons[0].number.toUpperCase()"
         :shareType="'button'"
@@ -44,6 +54,7 @@
 </template>
 
 <script>
+import { copyLink } from "../../../../../shared/helpers/checkoutHelpers";
 import VoucherIcon from "@/modules/main/components/voucherIcon";
 import DashAreaComponent from "./DashAreaComponent.vue";
 import ShareComponent from "./ShareComponent.vue";
@@ -55,6 +66,10 @@ export default {
 
   props: {
     allCupons: Array,
+  },
+
+  setup() {
+    return { copyLink };
   },
 };
 </script>

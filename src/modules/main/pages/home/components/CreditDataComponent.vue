@@ -13,7 +13,7 @@
         class="text-counter-size"
         v-if="!in_request"
       />
-      <q-skeleton v-else name="text" class="q-pa-xs" style="width: 100px;" />
+      <q-skeleton v-else name="text" style="width: 100px;" animation="none" />
     </div>
     <div class="row q-mt-sm">
       <div class="col-12 col-md-6 text-uppercase text-grey-9 q-pr-sm">
@@ -21,7 +21,8 @@
           Resgatados:
           <q-skeleton
             name="text"
-            class="q-ml-sm"
+            class="q-ml-md"
+            animation="none"
             style="width: 100px; margin-top: -2px;"
           />
         </div>
@@ -39,6 +40,7 @@
             class="text-counter-size2"
           />
         </template>
+        <!--
         <q-btn
           dense
           outline
@@ -48,6 +50,7 @@
           class="full-width q-mt-md"
           @click="redirect('/my-points/extracts')"
         />
+        -->
       </div>
 
       <div
@@ -68,6 +71,7 @@
             <q-skeleton
               name="text"
               class="q-ml-sm"
+              animation="none"
               style="width: 100px; margin-top: -2px;"
             />
           </div>
@@ -85,6 +89,7 @@
           <q-skeleton
             name="text"
             class="q-ml-sm"
+            animation="none"
             style="width: 100px; margin-top: 2px;"
           />
         </div>
@@ -102,6 +107,7 @@
             class="text-counter-size2"
           />
         </div>
+        <!--
         <q-btn
           dense
           outline
@@ -111,25 +117,30 @@
           class="full-width q-mt-md"
           @click="redirect('/my-points/award')"
         />
+        -->
       </div>
     </div>
     <div class="row">
       <q-icon
-        :name="in_request ? 'visibility' : 'visibility_off'"
         size="sm"
         class="q-ml-auto"
-        style="margin-top: -130px; cursor: pointer;"
+        style="cursor: pointer;"
         @click="changeVisibility()"
+        :class="{
+          'margin-show': !in_request,
+          'margin-block': in_request,
+        }"
+        :name="in_request ? 'visibility' : 'visibility_off'"
       />
     </div>
   </DashAreaComponent>
 </template>
 
 <script>
-import Vue3autocounter from "vue3-autocounter";
 import DashAreaComponent from "./DashAreaComponent.vue";
+import Vue3autocounter from "vue3-autocounter";
 import { useRouter } from "vue-router";
-import { useQuasar } from "quasar";
+import { useQuasar } from "quasar"; 
 import { ref } from "vue";
 
 export default {
@@ -155,7 +166,6 @@ export default {
     const $q = useQuasar();
     const router = useRouter();
     const visibility = ref(true);
-
     const isMobile = $q.screen.width < 700;
 
     return {
@@ -197,5 +207,12 @@ export default {
 .expire-value-position-mobile {
   margin-top: 15px;
   font-size: 8pt;
+}
+
+.margin-show {
+  margin-top: -85px;
+}
+.margin-block {
+  margin-top: -75px;
 }
 </style>
