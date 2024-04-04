@@ -265,6 +265,10 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
       period: "all",
     };
 
+    dispatch("setInRequestDash", {
+      totalSales: true,
+    });
+
     if (payload) {
       payloadToSend = {
         ...payloadToSend,
@@ -278,7 +282,8 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
         await dispatch("setOrderTotals", resource.data);
         return resolve();
       })
-      .catch((err) => reject(err));
+      .catch((err) => reject(err))
+      .finally(() => dispatch("setInRequestDash", { totalSales: false }));
   });
 };
 
@@ -517,7 +522,7 @@ export const fetchRewardLayout = ({ commit }) => {
   });
 };
 
-export const fetchPointsSummary = ({ dispatch }, payload) => {
+export const fetchPointsSummary = ({ dispatch }, { payload, visibility }) => {
   return new Promise((resolve, reject) => {
     let payloadToSend = {
       ["filter[inNexMonths]"]: 3,
@@ -530,13 +535,24 @@ export const fetchPointsSummary = ({ dispatch }, payload) => {
       };
     }
 
-    services.home
-      .dashPointsSummary(payloadToSend)
-      .then((data) => {
-        dispatch("setPointsSummary", data);
-        resolve();
-      })
-      .catch((error) => reject(error));
+    dispatch("setInRequestDash", {
+      pointsSummary: true,
+    });
+
+    if (!visibility)
+      services.home
+        .dashPointsSummary(payloadToSend)
+        .then((data) => {
+          dispatch("setPointsSummary", data);
+          resolve();
+        })
+        .catch((error) => reject(error))
+        .finally(() => {
+          dispatch("setInRequestDash", {
+            pointsSummary: false,
+          });
+        });
+    else resolve();
   });
 };
 
@@ -669,8 +685,11 @@ export const fetchAllVouchers = ({ dispatch }, payload) => {
 };
 
 export const handleDashboardServices = async ({ dispatch }, filter) => {
-  await dispatch("fetchPointsSummary", filter);
+  // await dispatch("fetchPointsSummary", filter);
   await dispatch("fetchTotalOrders", filter);
   await dispatch("fetchAllVouchers", filter);
   await dispatch("fetchAllLinks", filter);
+  dispatch("setInRequestDash", {
+    pointsSummary: true,
+  });
 };

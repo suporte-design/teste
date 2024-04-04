@@ -415,12 +415,18 @@ export const getFlipThumb = (state) => state.flip_thumb[0] || { value: false };
 export const getCompaniesRegisteredList = (state) =>
   state.companies_registered_list || [];
 
-export const getCompaniesRegisteredSelect = (state) =>
-  state.companies_registered_list.map((e) => ({
-    id: e.id,
-    image: e.logo_foto_link,
-    label: capitalize(e.nome),
-  })) || [];
+export const getCompaniesRegisteredSelect = (state) => {
+  console.log(state.companies_registered_list);
+  return (
+    state.companies_registered_list
+      .filter((e) => e.slug !== "flipnet")
+      .map((e) => ({
+        id: e.id,
+        image: e.logo_foto_link,
+        label: capitalize(e.nome),
+      })) || []
+  );
+};
 
 export const getDashImage = (state) => state.dash_image || [];
 

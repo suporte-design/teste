@@ -90,6 +90,7 @@
     >
       <div class="col-12 col-md-4">
         <TotalSalesComponent
+          :in_request="getInRequestsDash.totalSales"
           class="full-height default-card-border"
           :totalOrders="
             Object.keys(getTotalOrderDash).length
@@ -105,8 +106,10 @@
         }"
       >
         <CreditDataComponent
+          :in_request="getInRequestsDash.pointsSummary"
           class="full-height default-card-border"
           :creditData="getPointsSummary"
+          @change-visibility="changeDataVisibility"
         />
       </div>
     </div>
@@ -265,20 +268,35 @@ export default defineComponent({
     const {
       handleDashboardServices,
       fetchCompaniesList,
+      fetchPointsSummary,
     } = homeNamespace.useActions([
       "handleDashboardServices",
       "fetchCompaniesList",
+      "fetchPointsSummary",
     ]);
+
+    const getFilter = (id) => ({
+      ["filter[company_id]"]: id,
+    });
 
     const fetchDashboardData = (id = null) => {
       $q.loading.show();
       if (id) {
-        const payload = {
-          ["filter[company_id]"]: id,
-        };
+        const payload = getFilter(id);
 
         handleDashboardServices(payload).finally(() => $q.loading.hide());
       } else handleDashboardServices().finally(() => $q.loading.hide());
+    };
+
+    const changeDataVisibility = (e) => {
+      const payload = selectedCompany.value
+        ? getFilter(selectedCompany.value.id)
+        : null;
+
+      $q.loading.show();
+      fetchPointsSummary({ payload, visibility: e }).finally(() =>
+        $q.loading.hide()
+      );
     };
 
     watch(selectedCompany, (newVal) =>
@@ -305,6 +323,7 @@ export default defineComponent({
       getTotalOrderDash,
       getInRequestsDash,
       getPublicHeader,
+      changeDataVisibility,
       getCompaniesRegisteredSelect,
 
       // refs
