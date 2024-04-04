@@ -38,5 +38,7 @@ export default {
 
   in_requests_dash: {
     companies: true,
+    totalSales: true,
+    pointsSummary: true,
   },
 };

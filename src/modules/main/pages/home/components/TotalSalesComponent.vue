@@ -18,7 +18,9 @@
         decimalSeparator=","
         class="text-counter-size"
         :prefix="$t('global.moneyTypeLabel') + ' '"
+        v-if="!in_request"
       />
+      <q-skeleton v-else name="text" class="q-pa-xs" style="width: 100px;" />
     </div>
     <q-btn
       dense
@@ -42,6 +44,11 @@ export default {
     totalOrders: {
       type: Number,
       required: true,
+    },
+    in_request: {
+      type: Boolean,
+      required: true,
+      default: true,
     },
   },
 
