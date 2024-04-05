@@ -78,6 +78,8 @@ export default {
       no_biography:
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Meus Programas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
     },
+    my_companies_tooltip:
+      "É possível realizar o cadastro de em até 5 programas.",
   },
 
   networks: {

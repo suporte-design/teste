@@ -1,6 +1,6 @@
 <template>
   <DashAreaComponent title="Meus links" :titleBorder="false">
-    <q-list bordered v-if="allLinks.length > 1">
+    <q-list bordered v-if="allLinks.length > 0">
       <q-item v-for="(link, i) in allLinks" :key="i">
         <q-item-section
           avatar
@@ -40,6 +40,7 @@
         </q-item-section>
       </q-item>
     </q-list>
+    <!--
     <div
       class="row text-center justify-center q-ma-lg q-mt-lg"
       v-if="allLinks.length == 1"
@@ -59,13 +60,14 @@
         :shareType="'button'"
       />
     </div>
+  -->
     <div
       class="row text-center justify-center q-ma-lg q-mt-xl"
       v-if="allLinks.length == 0"
     >
-      <q-icon name="shopping_bag" style="font-size: 70px;" color="black" />
-      <p class="q-ma-lg full-width link-txt">
-        Não há links disponíveis
+      <q-icon name="shopping_bag" style="font-size: 120px;" color="black" />
+      <p class="q-ma-sm full-width link-code">
+        Não há links disponíveis.
       </p>
     </div>
   </DashAreaComponent>
@@ -102,5 +104,9 @@ export default {
 }
 .link-txt {
   color: black;
+}
+.link-code {
+  font-size: 1.2em;
+  color: #5d5d5d;
 }
 </style>

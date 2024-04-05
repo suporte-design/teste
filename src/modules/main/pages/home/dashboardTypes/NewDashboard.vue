@@ -11,16 +11,39 @@
         <q-carousel
           animated
           infinite
+          control-color="black"
           v-model="slide_header"
           :arrows="getPublicHeader.length > 1"
           :style="{
             height: isMobile ? '200px' : '280px',
             borderRadius: '10px',
           }"
-          control-color="black"
+          navigation
         >
+          <template v-slot:navigation-icon="{ active, btnProps, onClick }">
+            <q-btn
+              v-if="active"
+              size="lg"
+              icon="adjust"
+              color="black"
+              flat
+              round
+              dense
+              @click="onClick"
+            />
+            <q-btn
+              v-else
+              size="sm"
+              :icon="btnProps.icon"
+              color="black"
+              flat
+              round
+              dense
+              @click="onClick"
+            />
+          </template>
           <q-carousel-slide
-            :name="1"
+            :name="i"
             :key="i"
             :img-src="item.value"
             v-for="(item, i) in getPublicHeader"
@@ -231,6 +254,7 @@ export default defineComponent({
   },
 
   setup() {
+    const slide_header = ref(1);
     const selectedCompany = ref(null);
 
     const $q = useQuasar();
@@ -328,7 +352,7 @@ export default defineComponent({
 
       // refs
       selectedCompany,
-      slide_header: ref(1),
+      slide_header,
     };
   },
 });

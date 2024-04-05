@@ -1,20 +1,23 @@
 <template>
   <q-card flat class="default-rounded card-border" style="min-height: 300px;">
-    <q-card-section class="row">
-      <q-space />
-      <q-btn dense flat icon="add" color="black" @click="modal = true">
-        <q-tooltip>
-          {{ $t("dashboard.flip.cards.subscribe") }}
-        </q-tooltip>
-      </q-btn>
-    </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 4.5em;" />
-      <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">{{
-        data.biography
-          ? data.biography
-          : $t("dashboard.flip.cards.no_biography", { company: data.nome })
-      }}</q-item-label>
+      <img :src="data.logo_foto_link" class="q-mt-xl" style="height: 4.5em;" />
+      <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">
+        <div
+          class="text-uppercase text-weight-bolder text-center"
+          style="font-size: 14pt;"
+        >
+          {{ data.nome }}
+        </div>
+
+        <div class="q-mt-md">
+          {{
+            data.biography
+              ? data.biography
+              : $t("dashboard.flip.cards.no_biography", { company: data.nome })
+          }}
+        </div>
+      </q-item-label>
     </div>
 
     <!-- Modal -->
@@ -52,6 +55,14 @@
       </q-card>
     </q-dialog>
   </q-card>
+  <div class="q-pa-sm" style="margin-top:-55px;">
+    <q-btn
+      label="Inscrever-se"
+      class="full-width"
+      color="black"
+      @click="modal = true"
+    />
+  </div>
 </template>
 
 <script>
@@ -80,7 +91,9 @@ export default defineComponent({
         subscribe,
         fetchCompaniesList,
         fetchCompaniesRegisteredList,
+        handleDashboardServices,
       } = useActions({
+        handleDashboardServices: "home/handleDashboardServices",
         subscribe: "home/fetchSubscribePartner",
         fetchCompaniesList: "home/fetchCompaniesList",
         fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
@@ -94,6 +107,7 @@ export default defineComponent({
         in_request.value = false;
         fetchCompaniesRegisteredList();
         fetchCompaniesList();
+        handleDashboardServices();
       });
     };
 
