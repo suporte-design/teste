@@ -646,7 +646,12 @@ export const fetchCompaniesRegisteredList = async ({ dispatch }) => {
         dispatch("setCompaniesRegisteredList", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => reject(error))
+      .finally(() => {
+        dispatch("setInRequestDash", {
+          companies: false,
+        });
+      });
   });
 };
 

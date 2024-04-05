@@ -1,6 +1,6 @@
 <template>
   <DashAreaComponent title="Meus cupons" :titleBorder="false">
-    <q-list bordered v-if="allCupons.length > 1">
+    <q-list bordered v-if="allCupons.length > 0">
       <q-item v-for="(cupon, i) in allCupons" :key="i">
         <q-item-section avatar>
           <q-icon name="local_activity" />
@@ -24,6 +24,7 @@
         </q-item-section>
       </q-item>
     </q-list>
+    <!--    
     <div
       class="row text-center justify-center q-ma-lg q-mt-md"
       v-if="allCupons.length == 1"
@@ -41,13 +42,14 @@
         :shareType="'button'"
       />
     </div>
+  -->
     <div
       class="row text-center justify-center q-ma-lg q-mt-xl"
       v-if="allCupons.length == 0"
     >
       <voucher-icon :value="'--'" :type="''" />
       <p class="q-ma-lg full-width voucher-code">
-        Não há cupom disponível.
+        Não há cupons disponíveis.
       </p>
     </div>
   </DashAreaComponent>

@@ -1,9 +1,10 @@
 <template>
-  <div v-if="showOrInRqst()" class="q-mb-lg">
+  <div v-if="getCompaniesRegisteredList.length < 5" class="q-mb-lg">
     <DashAreaComponent
-      :title="$t('dashboard.flip.my_companies')"
-      :titleBorder="false"
       v-if="!in_request"
+      :titleBorder="false"
+      :title="$t('dashboard.flip.my_companies')"
+      :tooltipText="$t('dashboard.flip.my_companies_tooltip')"
     >
       <div class="row">
         <div>
@@ -40,7 +41,6 @@
 <script>
 import CarouselMultiItensComponent from "../components/CarouselMultiItensComponent.vue";
 import DashAreaComponent from "../components/DashAreaComponent.vue";
-
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent } from "vue";
 import { useQuasar } from "quasar";
@@ -62,26 +62,22 @@ export default defineComponent({
     },
   },
 
-  setup(props) {
+  setup() {
     const $q = useQuasar();
     const isMobile = $q.screen.width < 700;
 
-    const { getCompaniesList } = homeNamespace.useGetters(["getCompaniesList"]);
-
-    const showOrInRqst = () => {
-      if (props.in_request && getCompaniesList.value.length === 0) {
-        return true;
-      } else if (!props.in_request && getCompaniesList.value.length > 0) {
-        return true;
-      } else {
-        return false;
-      }
-    };
+    const {
+      getCompaniesList,
+      getCompaniesRegisteredList,
+    } = homeNamespace.useGetters([
+      "getCompaniesList",
+      "getCompaniesRegisteredList",
+    ]);
 
     return {
       isMobile,
-      showOrInRqst,
       getCompaniesList,
+      getCompaniesRegisteredList,
     };
   },
 });
