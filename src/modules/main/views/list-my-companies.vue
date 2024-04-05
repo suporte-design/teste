@@ -11,30 +11,52 @@
       class="q-mt-lg full-width"
       :max-width="
         filterCompanies(getCompaniesRegisteredList).length > 1
-          ? '500px'
+          ? '300px'
           : '250px'
       "
       :offset="[5, 10]"
     >
-      <div
-        class="q-pa-md row q-col-gutter-sm bg-grey-2"
+      <q-list
+        bordered
+        padding
         v-if="filterCompanies(getCompaniesRegisteredList).length > 0"
       >
         <template
           v-for="(el, i) in filterCompanies(getCompaniesRegisteredList)"
           :key="i"
         >
-          <div
-            class="col-12"
-            :class="{
-              'col-md-6':
-                filterCompanies(getCompaniesRegisteredList).length > 1,
-            }"
-          >
-            <card-my-companies :data="el" />
-          </div>
+          <q-separator spaced v-if="i" />
+          <q-item>
+            <q-item-section>
+              <q-img :src="el.logo_foto_link" />
+              <div class="full-width text-center q-mt-sm">
+                <q-badge
+                  rounded
+                  :color="el.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
+                  class="q-pa-sm"
+                >
+                  <q-icon
+                    class="q-mr-sm"
+                    :name="el.partners[0].approved == 1 ? 'done' : 'pending'"
+                  />
+                  {{ el.partners[0].approved == 1 ? "Aprovado" : "Em análise" }}
+                </q-badge>
+              </div>
+            </q-item-section>
+            <q-item-section class="q-pl-md">
+              <q-btn
+                dense
+                color="black"
+                class="full-width"
+                @click="login(el.slug)"
+                :loading="in_request"
+                :disabled="el.partners[0].approved != 1"
+                :label="$t($t('dashboard.flip.cards.access'))"
+              />
+            </q-item-section>
+          </q-item>
         </template>
-      </div>
+      </q-list>
       <div class="text-center bg-grey-4 q-pa-xl q-ma-md default-rounded" v-else>
         Você ainda não se cadastrou em nenhum programa.
       </div>
@@ -43,7 +65,7 @@
 </template>
 
 <script>
-import cardMyCompanies from "./card-my-companies.vue";
+//import cardMyCompanies from "./card-my-companies.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent, onMounted } from "vue";
 
@@ -54,7 +76,7 @@ export default defineComponent({
   name: "list-my-companies",
 
   components: {
-    cardMyCompanies,
+    //  cardMyCompanies,
   },
 
   setup() {
