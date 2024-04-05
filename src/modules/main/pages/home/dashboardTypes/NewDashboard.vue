@@ -254,7 +254,7 @@ export default defineComponent({
   },
 
   setup() {
-    const slide_header = ref(1);
+    const slide_header = ref(0);
     const selectedCompany = ref(null);
 
     const $q = useQuasar();
