@@ -1,5 +1,10 @@
 <template>
-  <div class="card-voucher full-height q-pa-md bg-white text-ds-grey">
+  <div
+    class="card-voucher full-height q-pa-md bg-white"
+    :class="{
+      'border-top-flip': partner.slug == 'flipnet',
+    }"
+  >
     <div class="row">
       <div class="col-12 col-md-7">
         <page-title
@@ -8,6 +13,9 @@
           :tooltip="$t('dashboard.tooltip_text')"
           :title="$t('dashboard.visitors')"
           class="q-mb-md"
+          :class="{
+            'margin-top-flip': partner.slug == 'flipnet',
+          }"
         />
       </div>
       <div class="col-12 col-md-5">
@@ -56,13 +64,13 @@
 
       <vue3-highcharts
         type="chart"
+        @update="onUpdate"
+        @rendered="onRender"
+        @destroy="onDestroy"
         :options="chartData"
         :redrawOnUpdate="true"
         :oneToOneUpdate="false"
         :animateOnUpdate="true"
-        @rendered="onRender"
-        @update="onUpdate"
-        @destroy="onDestroy"
       />
     </q-card>
     <div class="text-grey-7" style="font-size: 8pt">
@@ -82,6 +90,7 @@ import moment from "moment";
 
 const t = i18n.global.t;
 const { useGetters, useActions } = createNamespacedHelpers("home");
+const partnerNamespace = createNamespacedHelpers("partner");
 
 export default {
   name: "visitorsBoxComponent",
@@ -121,6 +130,11 @@ export default {
       { visitors } = useGetters({
         visitors: "getVisitorsData",
       });
+
+    const { partner } = partnerNamespace.useGetters({
+      partner: "getPartner",
+    });
+
     onMounted(() => {
       fetchVisitors({
         range: {
@@ -219,6 +233,7 @@ export default {
       visitors,
       old,
       chartData,
+      partner,
     };
   },
 };
@@ -247,5 +262,14 @@ export default {
   .value {
     font-size: 20pt;
   }
+}
+
+//TODO: arrumar essas classes quando o dashboard for unico
+.margin-top-flip {
+  margin-top: -20px;
+}
+
+.border-top-flip {
+  border-top: 5px solid grey;
 }
 </style>

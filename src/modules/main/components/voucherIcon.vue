@@ -52,26 +52,26 @@ export default {
 <style scoped lang="scss">
 .ic-voucher {
   padding: 10px;
-  border: #bdd6ff solid;
+  border: #5d5d5d solid;
   height: 100px;
   max-width: 200px;
   position: relative;
   .content {
-    border-left: 2px #bdd6ff dashed;
+    border-left: 2px #5d5d5d dashed;
     height: 100%;
     width: 80%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 28px;
-    color: #bdd6ff;
+    color: #5d5d5d;
   }
   .border-voucher {
     background-color: white;
     border-radius: 50%;
     height: 50px;
     width: 50px;
-    border-right: #bdd6ff solid;
+    border-right: #5d5d5d solid;
     position: absolute;
     left: -30px;
     top: 24%;

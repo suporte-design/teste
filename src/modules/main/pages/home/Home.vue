@@ -1,11 +1,15 @@
 <template>
   <default-dashboard v-if="partner.slug !== 'flipnet'" />
+  <new-dashboard v-else />
+  <!--
   <flip-partner-dashboard v-else />
+  -->
 </template>
 
 <script>
 import DefaultDashboard from "./dashboardTypes/DefaultDashboard";
-import FlipPartnerDashboard from "./dashboardTypes/FlipPartnerDashboard";
+// import FlipPartnerDashboard from "./dashboardTypes/FlipPartnerDashboard";
+import NewDashboard from "./dashboardTypes/NewDashboard";
 import { defineComponent } from "vue";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
@@ -17,7 +21,8 @@ export default defineComponent({
 
   components: {
     DefaultDashboard,
-    FlipPartnerDashboard,
+    NewDashboard,
+    // FlipPartnerDashboard,
   },
 
   setup() {

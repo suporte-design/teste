@@ -102,6 +102,7 @@
 <script>
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
+import { fetchUploadFileToS3 } from "@/shared/helpers/s3Helpers";
 import { useI18n } from "vue-i18n";
 import { ref, watch } from "vue";
 
@@ -134,13 +135,19 @@ export default {
       message = ref(""),
       in_request = ref(false);
 
-    const { docTypes, userId } = useGetters({
+    const { docTypes, userId, getTemporaryUploadLinks } = useGetters({
         docTypes: "account/getDocTypes",
         userId: "auth/userPartnerId",
+        getTemporaryUploadLinks: "missions/getTemporaryUploadLinks",
       }),
-      { fetchUploadDoc, fetchUserAction } = useActions({
+      {
+        fetchUploadDoc,
+        fetchUserAction,
+        fetchTemporaryUploadLinks,
+      } = useActions({
         fetchUploadDoc: "account/fetchUploadDoc",
         fetchUserAction: "auth/fetchUserAction",
+        fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
       });
 
     const validExtensions = (validationStr) => {
@@ -169,33 +176,72 @@ export default {
     };
 
     const submit = () => {
-        if (!file.value) return;
+      if (!file.value) return;
 
-        const formData = new FormData();
-        formData.set("valid", 0);
-        formData.set("file", file.value);
-        formData.set("partner_id", userId.value);
-        formData.set("slug_doc", option.value.slug);
-        formData.set("observation", "");
+      const payload = {
+        valid: 0,
+        observation: "",
+        partner_id: userId.value,
+        slug_doc: option.value.slug,
+      };
 
-        in_request.value = true;
-        fetchUploadDoc(formData)
+      in_request.value = true;
+
+      handleUploadFileToS3().then(() => {
+        payload.doc_url = getTemporaryUploadLinks.value.url;
+        fetchUploadDoc(payload)
           .then(async () => {
             notifySuccess(t("account.my_docs.success"));
             await fetchUserAction();
             clearData();
           })
           .finally(() => (in_request.value = false));
-      },
-      clearData = () => {
-        const currentStep = localStorage.getItem("hasPendDoc");
-        if (currentStep == 2) window.location.reload(); // if has_pending_docs is 2, go to analyzing page
-        option.value = { value: "", label: t("account.my_docs.select") };
-        file.value = null;
-        mimes.value = "";
-        message.value = "";
-        emit("uploaded");
+      });
+    };
+
+    const clearData = () => {
+      const currentStep = localStorage.getItem("hasPendDoc");
+      if (currentStep == 2) window.location.reload(); // if has_pending_docs is 2, go to analyzing page
+      option.value = { value: "", label: t("account.my_docs.select") };
+      file.value = null;
+      mimes.value = "";
+      message.value = "";
+      emit("uploaded");
+    };
+
+    const handleUploadFileToS3 = () => {
+      const fileAttributes = getFileAttributes(file.value);
+
+      return fetchTemporaryUploadLinks(fileAttributes)
+        .then(() => {
+          fetchUploadFileToS3(
+            getTemporaryUploadLinks.value.url_pre_signed,
+            file.value,
+            fileAttributes
+          );
+        })
+        .catch((error) => console.log(error));
+    };
+
+    const defineFileType = (extension) => {
+      if (extension == "pdf" || extension == "doc" || extension == "docx")
+        return "document";
+      if (extension == "png" || extension == "jpg" || extension == "jpeg")
+        return "image";
+    };
+
+    const getFileAttributes = (file) => {
+      const file_size = file.size,
+        extension = file.name.split(".").pop(),
+        file_type = defineFileType(extension);
+
+      return {
+        file_type,
+        file_size,
+        extension,
+        module: "partner_doc",
       };
+    };
 
     watch(
       () => option.value,
@@ -213,13 +259,12 @@ export default {
     return {
       userId,
       file,
+      submit,
       mimes,
       option,
       message,
       docTypes,
       in_request,
-      submit,
-      clearData,
       formatMessage,
       validExtensions,
       rejected: () => notifyError(formatMessage(message.value.validation[1])),
