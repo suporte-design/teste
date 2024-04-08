@@ -25,36 +25,7 @@
           v-for="(el, i) in filterCompanies(getCompaniesRegisteredList)"
           :key="i"
         >
-          <q-separator spaced v-if="i" />
-          <q-item>
-            <q-item-section>
-              <q-img :src="el.logo_foto_link" />
-            </q-item-section>
-            <q-item-section class="q-pl-md">
-              <div class="full-width text-right q-mb-sm">
-                <q-badge
-                  rounded
-                  :color="el.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
-                  class="q-pa-sm"
-                >
-                  <q-icon
-                    class="q-mr-sm"
-                    :name="el.partners[0].approved == 1 ? 'done' : 'pending'"
-                  />
-                  {{ el.partners[0].approved == 1 ? "Aprovado" : "Em análise" }}
-                </q-badge>
-              </div>
-              <q-btn
-                dense
-                color="black"
-                class="full-width"
-                @click="login(el.slug)"
-                :loading="in_request"
-                :disabled="el.partners[0].approved != 1"
-                :label="$t($t('dashboard.flip.cards.access'))"
-              />
-            </q-item-section>
-          </q-item>
+          <cardMyCompanies :company="el" />
         </template>
       </q-list>
       <div class="text-center bg-grey-4 q-pa-xl q-ma-md default-rounded" v-else>
@@ -65,9 +36,9 @@
 </template>
 
 <script>
-//import cardMyCompanies from "./card-my-companies.vue";
+import cardMyCompanies from "./card-my-companies.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { defineComponent, onMounted } from "vue";
+import { defineComponent, onMounted, ref } from "vue";
 
 const homeNamespace = createNamespacedHelpers("home"),
   partnerNamespaced = createNamespacedHelpers("partner");
@@ -76,10 +47,12 @@ export default defineComponent({
   name: "list-my-companies",
 
   components: {
-    //  cardMyCompanies,
+    cardMyCompanies,
   },
 
   setup() {
+    const in_request = ref(false);
+
     const { getCompaniesRegisteredList } = homeNamespace.useGetters([
         "getCompaniesRegisteredList",
       ]),
@@ -103,7 +76,12 @@ export default defineComponent({
       )
     );
 
-    return { getCompaniesRegisteredList, partner, filterCompanies };
+    return {
+      getCompaniesRegisteredList,
+      partner,
+      in_request,
+      filterCompanies,
+    };
   },
 });
 </script>
