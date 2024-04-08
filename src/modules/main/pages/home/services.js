@@ -81,6 +81,12 @@ export default {
     baseURL: baseUrlReward,
   }),
 
+  dashPointsSummary: () => ({
+    method: "GET",
+    url: "/api/v1/partner-dash/points-summary",
+    baseURL: baseUrlReward,
+  }),
+
   rewardPointsRange: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-per-day",
@@ -123,5 +129,24 @@ export default {
   subscribePartner: () => ({
     method: "POST",
     url: "api/v1/partner/copy-partner",
+  }),
+
+  getAllLinks: () => ({
+    method: "GET",
+    url: "/api/v1/dash/all-link-stores",
+    noPersist: true,
+  }),
+
+  getAllVouchers: () => ({
+    method: "GET",
+    url: "/api/v1/dash/myvouchers",
+    noPersist: true,
+  }),
+
+  getTotalOrders: (data) => ({
+    method: "POST",
+    url: "/v2/dashboard/totals/orders",
+    data: data,
+    baseURL: baseUrlOMS,
   }),
 };

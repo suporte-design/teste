@@ -30,4 +30,15 @@ export default {
   companies_registered_list: [],
   flip_thumb: [],
   dash_image: [],
+
+  all_links: [],
+  all_vouchers: [],
+
+  points_sumary: {},
+
+  in_requests_dash: {
+    companies: true,
+    totalSales: true,
+    pointsSummary: true,
+  },
 };
