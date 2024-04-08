@@ -29,7 +29,9 @@
           <q-item>
             <q-item-section>
               <q-img :src="el.logo_foto_link" />
-              <div class="full-width text-center q-mt-sm">
+            </q-item-section>
+            <q-item-section class="q-pl-md">
+              <div class="full-width text-right q-mb-sm">
                 <q-badge
                   rounded
                   :color="el.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
@@ -42,8 +44,6 @@
                   {{ el.partners[0].approved == 1 ? "Aprovado" : "Em análise" }}
                 </q-badge>
               </div>
-            </q-item-section>
-            <q-item-section class="q-pl-md">
               <q-btn
                 dense
                 color="black"
