@@ -1,14 +1,15 @@
 <template>
-  <q-card flat class="default-rounded">
-    <br />
-    <q-item>
+  <q-card flat class="default-rounded full-height card-border">
+    <q-item class="q-mt-sm">
       <q-item-section avatar>
         <img style="width: 60px;" :src="data.partner.logo_foto_link" />
       </q-item-section>
 
       <q-item-section>
-        <q-item-label>{{ data.partner.nome }}</q-item-label>
-        <q-item-label caption lines="3">{{
+        <q-item-label class="text-black text-uppercase">{{
+          data.partner.nome
+        }}</q-item-label>
+        <q-item-label caption lines="3" class="text-justify text-grey-8">{{
           data.short_description
         }}</q-item-label>
       </q-item-section>
@@ -62,7 +63,10 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-.date_labe {
+.card-border {
+  border: 1px solid #5a5a5a;
+}
+.date_label {
   font-size: 7pt !important;
 }
 

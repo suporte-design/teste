@@ -1,5 +1,5 @@
 <template>
-  <q-card class="my-card">
+  <q-card flat class="my-card">
     <q-card-section class="text-center">
       <q-badge
         outline
@@ -82,5 +82,6 @@ export default defineComponent({
 <style scoped>
 .my-card {
   cursor: pointer;
+  border: 1px solid rgb(84, 84, 84);
 }
 </style>

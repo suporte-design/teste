@@ -6,7 +6,7 @@
     class="q-pa-sm default-rounded btn-details"
     @click="modal = true"
   />
-  <q-dialog v-if="modal" v-model="modal" persistent style="min-width: ;">
+  <q-dialog v-if="modal" v-model="modal" persistent style="min-width: 500px;">
     <q-card>
       <q-bar class="bg-black">
         <q-space />
