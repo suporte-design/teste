@@ -1,12 +1,15 @@
 <template>
-  <div v-if="getCompaniesRegisteredList.length < 6" class="q-mb-lg">
+  <div v-if="getCompaniesRegisteredList.length < 20" class="q-mb-lg">
     <DashAreaComponent
       v-if="!in_request"
       :titleBorder="false"
       :title="$t('dashboard.flip.my_companies')"
-      :tooltipText="$t('dashboard.flip.my_companies_tooltip')"
     >
       <div class="row">
+        <div
+          class="bg-grey-4 full-width q-pa-md default-rounded"
+          v-html="$t('dashboard.flip.my_companies_tooltip')"
+        />
         <div>
           <carousel-multi-itens-component
             :isFullHeight="false"
@@ -22,7 +25,6 @@
       v-else
       :titleBorder="false"
       :title="$t('dashboard.flip.my_companies')"
-      :tooltipText="$t('dashboard.flip.my_companies_tooltip')"
     >
       <div class="row">
         <div class="full-width">
