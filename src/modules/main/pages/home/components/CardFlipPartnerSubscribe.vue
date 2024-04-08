@@ -35,7 +35,11 @@
           </div>
           <div
             class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
-            v-html="$t('dashboard.flip.subscribe_msg', { name: data.nome })"
+            v-html="
+              data.biography
+                ? data.biography
+                : $t('dashboard.flip.subscribe_msg', { name: data.nome })
+            "
           />
         </q-card-section>
         <q-card-actions align="right">
