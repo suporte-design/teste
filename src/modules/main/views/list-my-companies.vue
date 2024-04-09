@@ -25,6 +25,7 @@
           v-for="(el, i) in filterCompanies(getCompaniesRegisteredList)"
           :key="i"
         >
+          <q-separator class="q-ma-xs" v-if="i" />
           <cardMyCompanies :company="el" />
         </template>
       </q-list>
