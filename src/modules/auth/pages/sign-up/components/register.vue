@@ -153,7 +153,7 @@ export default {
 
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
-      if (values.goTo == 4) submit();
+      if (values.goTo == "subscribe") submit();
       else stepper.value = values.goTo;
     };
 

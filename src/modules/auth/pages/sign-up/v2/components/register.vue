@@ -13,6 +13,11 @@
     <!--
     <social-sign-up />
     -->
+    <q-separator
+      class="q-mt-sm q-mr-lg q-ml-lg q-mb-md"
+      style="padding: 1px;"
+    />
+
     <component
       :is="getComponentName(stepper)"
       :networks="networks"
@@ -36,6 +41,7 @@ import FormStepOne from "@/modules/auth/pages/sign-up/v2/components/formStepOne"
 import FormStepTwo from "@/modules/auth/pages/sign-up/v2/components/formStepTwo";
 import FormStepThree from "@/modules/auth/pages/sign-up/v2/components/formStepThree";
 import FormStepFour from "@/modules/auth/pages/sign-up/v2/components/formStepFour";
+import FormStepFive from "@/modules/auth/pages/sign-up/components/formStepThree";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { generateSignUpPayload, getComponentName } from "./setup";
@@ -54,6 +60,7 @@ export default {
     FormStepTwo,
     FormStepThree,
     FormStepFour,
+    FormStepFive,
     FooterContent,
     ConfirmDialog,
     // SocialSignUp,
@@ -104,7 +111,7 @@ export default {
     const onStepChange = (values) => {
       formData = Object.assign(formData, values.data);
 
-      if (values.goTo == 5) submit();
+      if (values.goTo == "subscribe") submit();
       else stepper.value = values.goTo;
     };
 
@@ -143,6 +150,9 @@ export default {
         slugPartner.value,
         route.query.indicated_by
       );
+
+      alert("Teste");
+      console.log(Object.assign(route.query, data));
 
       root.emit("submitted", Object.assign(route.query, data));
     };

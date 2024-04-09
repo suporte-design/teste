@@ -2,111 +2,106 @@
   <div v-if="show_form">
     <Form
       v-if="formInReset === false"
-      class="column justify-between full-height"
+      class="column justify-between full-height q-mt-lg"
       :initial-values="Object.assign({}, initialValues)"
       :validation-schema="schema"
       @submit="onSubmit"
     >
-      <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div
-          class="q-mb-md"
-          style="margin-left: -5px;"
-          v-show="typePerson.length === 2"
-        >
-          <q-radio
-            :key="key"
-            color="dark"
-            v-model="personType"
-            :val="type.toLowerCase()"
-            v-for="(type, key) in typePerson"
-            @update:model-value="onChangedTypePerson"
-            :label="$t(`login.signUp.${type == 'PF' ? 'physical' : 'juridic'}`)"
-          />
-        </div>
-        <Field
-          v-for="(structure, key) in structureForm"
+      <div
+        class="q-mb-md"
+        style="margin-left: -5px;"
+        v-show="typePerson.length === 2"
+      >
+        <q-radio
           :key="key"
-          :name="structure.name"
-          v-slot="{ errorMessage, value, field }"
+          color="dark"
+          v-model="personType"
+          :val="type.toLowerCase()"
+          v-for="(type, key) in typePerson"
+          @update:model-value="onChangedTypePerson"
+          :label="$t(`login.signUp.${type == 'PF' ? 'physical' : 'juridic'}`)"
+        />
+      </div>
+      <Field
+        v-for="(structure, key) in structureForm"
+        :key="key"
+        :name="structure.name"
+        v-slot="{ errorMessage, value, field }"
+      >
+        <q-input
+          filled
+          color="dark"
+          bottom-slots
+          class="q-mb-sm q-mt-sm"
+          :debounce="1000"
+          v-bind="field"
+          :model-value="value"
+          :type="structure.type"
+          :mask="structure.mask"
+          :error="!!errorMessage"
+          :label="structure.label"
+          :error-message="errorMessage"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :stack-label="structure['stack-label']"
+          @keyup="keepValue(structure.name, $event)"
+          :prefix="structure.name.includes('instagram') ? '@' : undefined"
+        />
+        <q-item
+          class="q-ma-none q-pa-none"
+          v-if="canShowLoginRoute(field.name, errorMessage)"
+          :to="{ name: 'login', query: { email: value } }"
         >
-          <q-input
-            dense
-            color="dark"
-            bottom-slots
-            class="q-mb-sm"
-            :debounce="1000"
-            v-bind="field"
-            :model-value="value"
-            :type="structure.type"
-            :mask="structure.mask"
-            :error="!!errorMessage"
-            :label="structure.label"
-            :error-message="errorMessage"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :stack-label="structure['stack-label']"
-            @keyup="keepValue(structure.name, $event)"
-            :prefix="structure.name.includes('instagram') ? '@' : undefined"
-          />
-          <q-item
-            class="q-ma-none q-pa-none"
-            v-if="canShowLoginRoute(field.name, errorMessage)"
-            :to="{ name: 'login', query: { email: value } }"
-          >
-            <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
-              <small class="cursor-pointer">
-                {{ $t("login.signUp.would_like_to_access") }}
-              </small>
-            </q-item-label>
-          </q-item>
-        </Field>
+          <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
+            <small class="cursor-pointer">
+              {{ $t("login.signUp.would_like_to_access") }}
+            </small>
+          </q-item-label>
+        </q-item>
+      </Field>
 
-        <div class="q-mt-sm" v-if="personType == 'pj'">
-          <div class="text-weight-bold">
-            Marque abaixo os CNAES de sua empresa
-          </div>
-          <div
-            class="text-red text-italic"
-            v-html="$t('forms.tips.cnaes_tip')"
-          />
-          <div>
-            <div class="q-mt-sm q-mb-sm text-italic">
-              Válidos para parceiro MEI
-            </div>
-            <q-option-group
-              color="grey-8"
-              type="checkbox"
-              style="font-size: 9pt;"
-              v-model="cnae_mei"
-              :options="
-                signupCnaes.mei.map((e) => ({
-                  label: e.description,
-                  value: e.external_id,
-                }))
-              "
-              @update:model-value="clearCnae('mei')"
-            />
-          </div>
-          <div>
-            <div class="q-mt-sm q-mb-sm text-italic">
-              Válidos para parceiro ME
-            </div>
-            <q-option-group
-              color="grey-8"
-              type="checkbox"
-              style="font-size: 9pt;"
-              v-model="cnae_me"
-              :options="
-                signupCnaes.me.map((e) => ({
-                  label: e.description,
-                  value: e.external_id,
-                }))
-              "
-              @update:model-value="clearCnae('me')"
-            />
-          </div>
+      <div class="q-mt-sm" v-if="personType == 'pj'">
+        <div class="text-weight-bold">
+          Marque abaixo os CNAES de sua empresa
         </div>
-      </q-card-section>
+        <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip')" />
+        <div>
+          <div class="q-mt-sm q-mb-sm text-italic">
+            Válidos para parceiro MEI
+          </div>
+          <q-option-group
+            color="grey-8"
+            type="checkbox"
+            style="font-size: 9pt;"
+            v-model="cnae_mei"
+            :options="
+              signupCnaes.mei.map((e) => ({
+                label: e.description,
+                value: e.external_id,
+              }))
+            "
+            @update:model-value="clearCnae('mei')"
+          />
+        </div>
+        <div>
+          <div class="q-mt-sm q-mb-sm text-italic">
+            Válidos para parceiro ME
+          </div>
+          <q-option-group
+            color="grey-8"
+            type="checkbox"
+            style="font-size: 9pt;"
+            v-model="cnae_me"
+            :options="
+              signupCnaes.me.map((e) => ({
+                label: e.description,
+                value: e.external_id,
+              }))
+            "
+            @update:model-value="clearCnae('me')"
+          />
+        </div>
+      </div>
       <q-btn
         outline
         color="white"
