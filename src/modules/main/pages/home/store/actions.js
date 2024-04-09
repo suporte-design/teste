@@ -379,7 +379,7 @@ export const fetchVoucher = ({ dispatch }) => {
     services.home
       .voucher()
       .then(async (resource) => {
-        await dispatch("setVoucher", resource);
+        await dispatch("setVoucher", resource[0]);
         return resolve();
       })
       .catch((err) => reject(err));

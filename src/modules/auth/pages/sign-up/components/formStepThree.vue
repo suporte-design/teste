@@ -255,7 +255,7 @@ export default {
             : false,
         },
 
-        goTo: 4,
+        goTo: "subscribe",
       });
     };
 

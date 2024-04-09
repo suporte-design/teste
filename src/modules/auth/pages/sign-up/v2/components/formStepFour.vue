@@ -4,87 +4,79 @@
       {{ $t("forms.tips.we_want_to_know_more_about_you") }}
     </div>
 
-    <q-form @submit="onSubmit()" greedy>
-      <q-card-section class="default-rounded q-mt-sm full-height">
-        <div
-          class="text-weight-bold"
-          v-html="$t('forms.tips.select_categories')"
-        />
-        <div
-          class="text-grey text-italic"
-          v-html="$t('forms.tips.select_categories_tip')"
-        />
-        <q-select
-          filled
-          multiple
-          use-chips
-          class="q-mt-sm"
-          @filter="filterFn"
-          input-debounce="0"
-          @new-value="createValue"
-          v-model="modelAddUnique"
-          :options="partnerCategories"
-          :rules="[
-            (val) =>
-              (val.length > 0 && val.length <= 5) ||
-              $t('forms.validation.only_5'),
-          ]"
-          options-selected-class="bg-grey-8 text-white"
-          lazy-rules="ondemand"
-        />
-      </q-card-section>
+    <q-form @submit="onSubmit()" greedy class="q-mt-md">
+      <div
+        class="text-weight-bold"
+        v-html="$t('forms.tips.select_categories')"
+      />
+      <div
+        class="text-grey text-italic"
+        v-html="$t('forms.tips.select_categories_tip')"
+      />
+      <q-select
+        filled
+        multiple
+        use-chips
+        class="q-mt-sm"
+        @filter="filterFn"
+        input-debounce="0"
+        @new-value="createValue"
+        v-model="modelAddUnique"
+        :options="partnerCategories"
+        :rules="[
+          (val) =>
+            (val.length > 0 && val.length <= 5) ||
+            $t('forms.validation.only_5'),
+        ]"
+        options-selected-class="bg-grey-8 text-white"
+        lazy-rules="ondemand"
+      />
+      <div
+        class="text-weight-bold"
+        v-html="$t('forms.tips.whats_ur_main_social_network')"
+      />
+      <div class="text-grey text-italic" v-html="$t('forms.tips.case_site')" />
+      <q-select
+        filled
+        class="q-mt-sm"
+        :options="networks"
+        v-model="socialNetwork"
+        :label="$t('forms.tips.select_network')"
+        :rules="[(val) => !!val || $t('forms.validation.required')]"
+        lazy-rules="ondemand"
+      />
+      <q-input
+        filled
+        class="q-mt-sm"
+        v-model="socialNetworkLink"
+        :label="$t($t('forms.tips.network_link'))"
+        :mask="getNetworksConfig(socialNetwork, 'mask')"
+        :type="getNetworksConfig(socialNetwork, 'type')"
+        :prefix="getNetworksConfig(socialNetwork, 'prefix')"
+        :rules="[(val) => validateMainNetwork(val, socialNetwork)]"
+        lazy-rules="ondemand"
+      />
 
-      <q-card-section class="default-rounded full-height">
-        <div
-          class="text-weight-bold"
-          v-html="$t('forms.tips.whats_ur_main_social_network')"
-        />
-        <div
-          class="text-grey text-italic"
-          v-html="$t('forms.tips.case_site')"
-        />
-        <q-select
-          filled
-          class="q-mt-sm"
-          :options="networks"
-          v-model="socialNetwork"
-          :label="$t('forms.tips.select_network')"
-          :rules="[(val) => !!val || $t('forms.validation.required')]"
-          lazy-rules="ondemand"
-        />
-        <q-input
-          filled
-          class="q-mt-sm"
-          v-model="socialNetworkLink"
-          :label="$t($t('forms.tips.network_link'))"
-          :mask="getNetworksConfig(socialNetwork, 'mask')"
-          :type="getNetworksConfig(socialNetwork, 'type')"
-          :prefix="getNetworksConfig(socialNetwork, 'prefix')"
-          :rules="[(val) => validateMainNetwork(val, socialNetwork)]"
-          lazy-rules="ondemand"
-        />
-
-        <div class="q-mt-lg row">
-          <div class="col-12 col-sm-6">
-            <q-btn
-              flat
-              outline
-              class="width-100"
-              @click="returnForm"
-              :label="$t('login.signUp.return')"
-            />
-          </div>
-          <div class="col-12 col-sm-6">
-            <q-btn
-              outline
-              type="submit"
-              color="white"
-              :label="$t('global.register')"
-              class="width-100 bg-grey-10"
-            />
-          </div>
+      <div class="q-mt-lg row">
+        <div class="col-12 col-sm-6">
+          <q-btn
+            flat
+            outline
+            class="width-100"
+            @click="returnForm"
+            :label="$t('login.signUp.return')"
+          />
         </div>
-      </q-card-section>
+        <div class="col-12 col-sm-6">
+          <q-btn
+            outline
+            type="submit"
+            color="white"
+            :label="$t('login.signUp.next')"
+            class="width-100 bg-grey-10"
+          />
+        </div>
+      </div>
     </q-form>
   </q-intersection>
 </template>

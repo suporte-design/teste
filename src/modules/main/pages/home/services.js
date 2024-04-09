@@ -43,7 +43,7 @@ export default {
     baseURL: baseUrlCC,
   }),
 
-  voucher: () => ({ method: "GET", url: "api/v1/dash/myvoucher" }),
+  voucher: () => ({ method: "GET", url: "api/v1/dash/myvouchers" }),
 
   invites: () => ({ method: "GET", url: "api/v1/dash/inviteXofY" }),
 
