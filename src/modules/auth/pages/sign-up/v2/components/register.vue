@@ -18,6 +18,8 @@
       style="padding: 1px;"
     />
 
+    <SignupCounter :step="stepper" :totalSteps="5" />
+
     <component
       :is="getComponentName(stepper)"
       :networks="networks"
@@ -43,6 +45,8 @@ import FormStepThree from "@/modules/auth/pages/sign-up/v2/components/formStepTh
 import FormStepFour from "@/modules/auth/pages/sign-up/v2/components/formStepFour";
 import FormStepFive from "@/modules/auth/pages/sign-up/components/formStepThree";
 
+import SignupCounter from "../../../components/SignupCounter.vue";
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { generateSignUpPayload, getComponentName } from "./setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
@@ -64,6 +68,7 @@ export default {
     FooterContent,
     ConfirmDialog,
     // SocialSignUp,
+    SignupCounter,
   },
 
   emits: ["submitted"],

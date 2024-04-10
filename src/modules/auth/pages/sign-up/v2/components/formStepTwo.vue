@@ -76,6 +76,7 @@
       <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
       -->
       <div class="q-mt-lg row">
+        <!--
         <div class="col-12 col-sm-6">
           <q-btn
             flat
@@ -84,8 +85,8 @@
             @click="returnForm"
             :label="$t('login.signUp.return')"
           />
-        </div>
-        <div class="col-12 col-sm-6">
+        </div>    -->
+        <div class="col-12">
           <q-btn
             outline
             color="white"
