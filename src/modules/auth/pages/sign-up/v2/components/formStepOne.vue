@@ -2,7 +2,7 @@
   <div v-if="show_form">
     <Form
       v-if="formInReset === false"
-      class="column justify-between full-height q-mt-lg"
+      class="column justify-between full-height q-mt-md"
       :initial-values="Object.assign({}, initialValues)"
       :validation-schema="schema"
       @submit="onSubmit"
@@ -46,7 +46,38 @@
           :stack-label="structure['stack-label']"
           @keyup="keepValue(structure.name, $event)"
           :prefix="structure.name.includes('instagram') ? '@' : undefined"
+        >
+          <template v-slot:append>
+            <template v-if="structure.name.includes('celular')">
+              <q-btn
+                dense
+                round
+                icon="check"
+                color="green"
+                text-color="white"
+                v-if="isSmsValidated == true && verifyHasSmsValidation()"
+              />
+            </template>
+          </template>
+        </q-input>
+        <!-- Botão para abrir modal de validação de email -->
+        <q-btn
+          v-if="
+            structure.name.includes('celular') &&
+              errorMessage == undefined &&
+              typeof value == 'string' &&
+              value.length &&
+              isSmsValidated == false &&
+              verifyHasSmsValidation()
+          "
+          icon="call"
+          color="white"
+          class="q-mb-md bg-red"
+          label="Clique para validar o celular"
+          @click="openValidateSms(value)"
+          :loading="in_request_sms_validate"
         />
+
         <q-item
           class="q-ma-none q-pa-none"
           v-if="canShowLoginRoute(field.name, errorMessage)"
@@ -107,12 +138,21 @@
         color="white"
         type="submit"
         :loading="in_request"
-        :disable="in_request"
+        :disable="in_request || !isSmsValidated"
         :label="$t('login.signUp.next')"
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
       />
     </Form>
   </div>
+
+  <ValidateEmailExt
+    v-model="validateSms"
+    :email="smsField"
+    :hash="smsHash"
+    typeValidation="celular"
+    @resend="openValidateSms('', true)"
+    @verify="verified()"
+  />
 </template>
 
 <script>
@@ -122,6 +162,8 @@ import {
   getStructure,
   getMappedFields,
 } from "@/shared/form-presets";
+import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { signUpStepOneConfig, getInitialValues } from "./setup";
 import { ref, nextTick, onMounted /* watch*/ } from "vue";
 import { notifyError } from "@/shared/helpers/notify";
@@ -130,12 +172,16 @@ import { baseURL } from "@/shared/http/api";
 import { Field, Form } from "vee-validate";
 import axios from "axios";
 
+const authNamespace = createNamespacedHelpers("auth");
+const accountNamespace = createNamespacedHelpers("account");
+
 export default {
   name: "formStepOne",
 
   components: {
     Field,
     Form,
+    ValidateEmailExt,
   },
 
   props: {
@@ -160,6 +206,38 @@ export default {
       schema = ref(null),
       cnae_mei = ref([]),
       cnae_me = ref([]);
+
+    const smsHash = ref(""),
+      smsField = ref(""),
+      validateSms = ref(false),
+      isSmsValidated = ref(false),
+      in_request_sms_validate = ref(false);
+
+    const { challengeCodes } = authNamespace.useGetters({
+        challengeCodes: "getSignUpSkeletonChallengeCodes",
+      }),
+      {
+        fetchSendChallengeExt,
+        fetchResendChallengeExt,
+      } = accountNamespace.useActions([
+        "fetchSendChallengeExt",
+        "fetchResendChallengeExt",
+      ]);
+
+    /**
+     * Quando a empresa não tem regra de validação de email, liberar o cadastro
+     */
+    const verifyHasSmsValidation = () => {
+      const existSmsLink = challengeCodes.value.find((e) => e.channel == "sms");
+
+      console.log("existSmsLink", existSmsLink);
+
+      if (existSmsLink) return existSmsLink;
+      else {
+        isSmsValidated.value = true;
+        return false;
+      }
+    };
 
     const localInitialValues = localStorage.getItem("signUpStepOne");
 
@@ -249,9 +327,41 @@ export default {
       emit("finished", { data, goTo: 2 });
     };
 
+    /**
+     * Verifica se o usuário já validou o celular
+     */
+    const openValidateSms = (value, resent = false) => {
+      smsHash.value = verifyHasSmsValidation().hash;
+
+      in_request_sms_validate.value = true;
+      smsField.value = smsField.value ? smsField.value : value;
+
+      let payload = {
+        value: normalizedPhone(value),
+        type: "sms",
+        hash: smsHash.value,
+      };
+
+      if (resent) {
+        fetchResendChallengeExt(payload).finally(
+          () => (in_request_sms_validate.value = false)
+        );
+      } else {
+        fetchSendChallengeExt(payload)
+          .then(() => (validateSms.value = true))
+          .finally(() => (in_request_sms_validate.value = false));
+      }
+    };
+
+    const normalizedPhone = (phone) => phone.replace(/[^0-9]/g, "");
+
     onMounted(() => {
       verifySocialLogin();
       const stepOne = localStorage.getItem("signUpStepOne");
+      const validatedCelular = localStorage.getItem("validatedCelular");
+
+      if (validatedCelular) isSmsValidated.value = true;
+
       if (stepOne) {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);
         personType.value = type_person;
@@ -280,15 +390,29 @@ export default {
       formInReset,
       initialValues,
       structureForm,
+
+      smsHash,
+      smsField,
+      validateSms,
+      isSmsValidated,
+      in_request_sms_validate,
+
       onSubmit,
       keepValue,
       onChangedTypePerson,
+      verifyHasSmsValidation,
       canShowLoginRoute(fieldName, msgError) {
         return fieldName === "email" && msgError && msgError.includes("base");
       },
       clearCnae: (type) => {
         if (type === "mei") cnae_me.value = [];
         else cnae_mei.value = [];
+      },
+      openValidateSms,
+      verified: () => {
+        validateSms.value = false;
+        isSmsValidated.value = true;
+        localStorage.setItem("validatedCelular", true);
       },
     };
   },

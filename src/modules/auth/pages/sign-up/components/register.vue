@@ -14,7 +14,12 @@
     <social-sign-up />
     -->
 
-    <q-separator class="q-mt-md q-mr-lg q-ml-lg" style="padding: 1px;" />
+    <q-separator
+      class="q-mt-sm q-mr-lg q-ml-lg q-mb-md"
+      style="padding: 1px;"
+    />
+
+    <SignupCounter :step="stepper" :totalSteps="3" />
 
     <component
       :sign_up_skeleton="sign_up_skeleton"
@@ -36,9 +41,12 @@
 import ConfirmDialog from "@/modules/auth/pages/sign-up/components/confirmDialog";
 import FooterContent from "@/modules/auth/pages/sign-up/components/footerContent";
 import SocialSignUp from "@/modules/auth/pages/sign-up/components/socialSignUp";
+
 import FormStepOne from "@/modules/auth/pages/sign-up/components/formStepOne";
 import FormStepTwo from "@/modules/auth/pages/sign-up/components/formStepTwo";
 import FormStepThree from "@/modules/auth/pages/sign-up/components/formStepThree";
+import SignupCounter from "../../components/SignupCounter.vue";
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { getComponentName } from "../v2/components/setup";
 import { useReCaptcha } from "vue-recaptcha-v3";
@@ -58,6 +66,7 @@ export default {
     FooterContent,
     ConfirmDialog,
     SocialSignUp,
+    SignupCounter,
   },
 
   emits: ["submitted"],
@@ -171,13 +180,12 @@ export default {
             content: data.length ? mergedDocs : [],
             type: type,
           };
+          [];
         });
       });
     };
 
-    function removeCharsCpf(cpf) {
-      return cpf.replace(/[^\d]/g, "");
-    }
+    const removeCharsCpf = (cpf) => cpf.replace(/[^\d]/g, "");
 
     const returnStep = () => (stepper.value = stepper.value - 1);
 
