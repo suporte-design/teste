@@ -116,6 +116,7 @@
       <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
 
       <div class="q-mt-lg row">
+        <!---
         <div class="col-12 col-sm-6">
           <q-btn
             flat
@@ -125,7 +126,8 @@
             :label="$t('login.signUp.return')"
           />
         </div>
-        <div class="col-12 col-sm-6">
+      -->
+        <div class="col-12">
           <q-btn
             outline
             color="white"
@@ -238,10 +240,6 @@ export default {
       ? JSON.parse(localInitialValues)
       : {};
 
-    console.log(
-      verifyHasEmailValidation() ? formatTimestamp(new Date()) : false
-    );
-
     const onSubmit = (data) => {
       in_request.value = true;
       data.opt_in = opt_in.value == true ? 1 : 0;
@@ -255,7 +253,7 @@ export default {
             : false,
         },
 
-        goTo: 4,
+        goTo: "subscribe",
       });
     };
 
