@@ -1,44 +1,34 @@
 <template>
-  <q-card flat class="my-card">
-    <q-card-section class="text-center">
-      <q-badge
-        outline
-        rounded
-        :color="
-          data.partners[0].approved == 1
-            ? 'green'
-            : data.partners[0].approved == null
-            ? 'blue'
-            : 'red'
-        "
-        class="q-pa-sm"
-      >
-        {{
-          data.partners[0].approved == 1
-            ? "Aprovado"
-            : data.partners[0].approved == null
-            ? "Em análise"
-            : "Reprovados"
-        }}
-      </q-badge>
-    </q-card-section>
-
-    <q-card-section class="text-center q-pt-none">
-      <img :src="data.logo_foto_link" style="height: 60px;" />
-    </q-card-section>
-
-    <q-card-actions class="q-pt-none">
+  <q-separator spaced v-if="i" />
+  <q-item>
+    <q-item-section>
+      <q-img :src="company.logo_foto_link" />
+    </q-item-section>
+    <q-item-section class="q-pl-md">
+      <div class="full-width text-right q-mb-sm">
+        <q-badge
+          rounded
+          :color="company.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
+          class="q-pa-sm"
+        >
+          <q-icon
+            class="q-mr-sm"
+            :name="company.partners[0].approved == 1 ? 'done' : 'pending'"
+          />
+          {{ company.partners[0].approved == 1 ? "Aprovado" : "Em análise" }}
+        </q-badge>
+      </div>
       <q-btn
         dense
         color="black"
         class="full-width"
-        @click="login(data.slug)"
+        @click="login(company.slug)"
         :loading="in_request"
-        :disabled="data.partners[0].approved != 1"
+        :disabled="company.partners[0].approved != 1"
         :label="$t($t('dashboard.flip.cards.access'))"
       />
-    </q-card-actions>
-  </q-card>
+    </q-item-section>
+  </q-item>
 </template>
 
 <script>
@@ -53,8 +43,8 @@ export default defineComponent({
   name: "card-my-companies",
 
   props: {
-    data: {
-      type: Object,
+    company: {
+      type: Array,
       required: true,
     },
   },
