@@ -334,7 +334,7 @@ export default {
       smsHash.value = verifyHasSmsValidation().hash;
 
       in_request_sms_validate.value = true;
-      smsField.value = smsField.value ? smsField.value : value;
+      smsField.value = smsField.value && resent ? smsField.value : value;
 
       let payload = {
         value: normalizedPhone(value),

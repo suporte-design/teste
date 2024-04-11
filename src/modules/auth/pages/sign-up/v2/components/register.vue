@@ -156,9 +156,6 @@ export default {
         route.query.indicated_by
       );
 
-      alert("Teste");
-      console.log(Object.assign(route.query, data));
-
       root.emit("submitted", Object.assign(route.query, data));
     };
 
