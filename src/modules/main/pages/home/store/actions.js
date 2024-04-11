@@ -451,10 +451,14 @@ export const fetchRewardPointsExpireSoon = ({ commit }) => {
     services.home
       .rewardPointsExpireSoon(null, { inNexMonths: 3 })
       .then(async (resource) => {
+        console.log(resource);
         commit(types.SET_POINTS_EXPIRED, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        commit(types.SET_POINTS_EXPIRED, 0);
+        reject(error);
+      });
   });
 };
 
