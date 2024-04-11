@@ -15,7 +15,7 @@
           v-model="slide_header"
           :arrows="getPublicHeader.length > 1"
           :style="{
-            height: isMobile ? '200px' : '280px',
+            height: isMobile ? '200px' : '420px',
             borderRadius: '10px',
           }"
           navigation
@@ -331,7 +331,10 @@ export default defineComponent({
       $q.loading.show();
 
       Promise.all([
-        fetchPublicHeader(),
+        fetchPublicHeader({
+          target:
+            $q.screen.width < 900 ? "mission_header_mobile" : "mission_header",
+        }),
         fetchCompaniesList(),
         fetchDashboardData(),
         fetchAvaibleMissions(),

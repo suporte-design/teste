@@ -223,17 +223,14 @@ export default {
         .catch((error) => console.log(error));
     };
 
-    const defineFileType = (extension) => {
-      if (extension == "pdf" || extension == "doc" || extension == "docx")
-        return "document";
-      if (extension == "png" || extension == "jpg" || extension == "jpeg")
-        return "image";
+    const defineFileType = (file) => {
+      return file.type.split("/")[0];
     };
 
     const getFileAttributes = (file) => {
       const file_size = file.size,
         extension = file.name.split(".").pop(),
-        file_type = defineFileType(extension);
+        file_type = defineFileType(file);
 
       return {
         file_type,

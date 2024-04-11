@@ -14,6 +14,7 @@ export const getComponentName = (stepperValue) => {
     "FormStepTwo",
     "FormStepThree",
     "FormStepFour",
+    "FormStepFive",
   ];
 
   return formSteps[stepperValue - 1];

@@ -74,6 +74,7 @@
       </Field>
 
       <div class="q-mt-lg row">
+        <!--
         <div class="col-12 col-sm-6">
           <q-btn
             flat
@@ -83,7 +84,8 @@
             :label="$t('login.signUp.return')"
           />
         </div>
-        <div class="col-12 col-sm-6">
+      -->
+        <div class="col-12">
           <q-btn
             outline
             color="white"
