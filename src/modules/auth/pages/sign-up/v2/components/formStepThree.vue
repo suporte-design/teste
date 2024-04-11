@@ -1,6 +1,6 @@
 <template>
   <q-intersection transition="slide-left">
-    <div class="q-gutter-sm">
+    <div class="q-gutter-sm q-mt-md">
       <div class="text-h6 text-center">
         {{ $t("forms.tips.how_do_you_identify") }}
       </div>
@@ -30,6 +30,7 @@
       </q-list>
     </div>
     <div class="q-mt-lg row">
+      <!--
       <div class="col-12 col-sm-6">
         <q-btn
           flat
@@ -39,7 +40,8 @@
           :label="$t('login.signUp.return')"
         />
       </div>
-      <div class="col-12 col-sm-6">
+    -->
+      <div class="col-12">
         <q-btn
           color="white"
           @click="onSubmit"

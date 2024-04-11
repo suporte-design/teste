@@ -2,122 +2,157 @@
   <div v-if="show_form">
     <Form
       v-if="formInReset === false"
-      class="column justify-between full-height"
+      class="column justify-between full-height q-mt-md"
       :initial-values="Object.assign({}, initialValues)"
       :validation-schema="schema"
       @submit="onSubmit"
     >
-      <q-card-section class="bg-grey-11 default-rounded q-mt-lg full-height">
-        <div
-          class="q-mb-md"
-          style="margin-left: -5px;"
-          v-show="typePerson.length === 2"
-        >
-          <q-radio
-            :key="key"
-            color="dark"
-            v-model="personType"
-            :val="type.toLowerCase()"
-            v-for="(type, key) in typePerson"
-            @update:model-value="onChangedTypePerson"
-            :label="$t(`login.signUp.${type == 'PF' ? 'physical' : 'juridic'}`)"
-          />
-        </div>
-        <Field
-          v-for="(structure, key) in structureForm"
+      <div
+        class="q-mb-md"
+        style="margin-left: -5px;"
+        v-show="typePerson.length === 2"
+      >
+        <q-radio
           :key="key"
-          :name="structure.name"
-          v-slot="{ errorMessage, value, field }"
+          color="dark"
+          v-model="personType"
+          :val="type.toLowerCase()"
+          v-for="(type, key) in typePerson"
+          @update:model-value="onChangedTypePerson"
+          :label="$t(`login.signUp.${type == 'PF' ? 'physical' : 'juridic'}`)"
+        />
+      </div>
+      <Field
+        v-for="(structure, key) in structureForm"
+        :key="key"
+        :name="structure.name"
+        v-slot="{ errorMessage, value, field }"
+      >
+        <q-input
+          filled
+          color="dark"
+          bottom-slots
+          class="q-mb-sm q-mt-sm"
+          :debounce="1000"
+          v-bind="field"
+          :model-value="value"
+          :type="structure.type"
+          :mask="structure.mask"
+          :error="!!errorMessage"
+          :label="structure.label"
+          :error-message="errorMessage"
+          :counter="!!structure.maxlength"
+          :maxlength="structure.maxlength"
+          :stack-label="structure['stack-label']"
+          @keyup="keepValue(structure.name, $event)"
+          :prefix="structure.name.includes('instagram') ? '@' : undefined"
         >
-          <q-input
-            dense
-            color="dark"
-            bottom-slots
-            class="q-mb-sm"
-            :debounce="1000"
-            v-bind="field"
-            :model-value="value"
-            :type="structure.type"
-            :mask="structure.mask"
-            :error="!!errorMessage"
-            :label="structure.label"
-            :error-message="errorMessage"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
-            :stack-label="structure['stack-label']"
-            @keyup="keepValue(structure.name, $event)"
-            :prefix="structure.name.includes('instagram') ? '@' : undefined"
-          />
-          <q-item
-            class="q-ma-none q-pa-none"
-            v-if="canShowLoginRoute(field.name, errorMessage)"
-            :to="{ name: 'login', query: { email: value } }"
-          >
-            <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
-              <small class="cursor-pointer">
-                {{ $t("login.signUp.would_like_to_access") }}
-              </small>
-            </q-item-label>
-          </q-item>
-        </Field>
+          <template v-slot:append>
+            <template v-if="structure.name.includes('celular')">
+              <q-btn
+                dense
+                round
+                icon="check"
+                color="green"
+                text-color="white"
+                v-if="isSmsValidated == true && verifyHasSmsValidation()"
+              />
+            </template>
+          </template>
+        </q-input>
+        <!-- Botão para abrir modal de validação de email -->
+        <q-btn
+          v-if="
+            structure.name.includes('celular') &&
+              errorMessage == undefined &&
+              typeof value == 'string' &&
+              value.length &&
+              isSmsValidated == false &&
+              verifyHasSmsValidation()
+          "
+          icon="call"
+          color="white"
+          class="q-mb-md bg-red"
+          label="Clique para validar o celular"
+          @click="openValidateSms(value)"
+          :loading="in_request_sms_validate"
+        />
 
-        <div class="q-mt-sm" v-if="personType == 'pj'">
-          <div class="text-weight-bold">
-            Marque abaixo os CNAES de sua empresa
-          </div>
-          <div
-            class="text-red text-italic"
-            v-html="$t('forms.tips.cnaes_tip')"
-          />
-          <div>
-            <div class="q-mt-sm q-mb-sm text-italic">
-              Válidos para parceiro MEI
-            </div>
-            <q-option-group
-              color="grey-8"
-              type="checkbox"
-              style="font-size: 9pt;"
-              v-model="cnae_mei"
-              :options="
-                signupCnaes.mei.map((e) => ({
-                  label: e.description,
-                  value: e.external_id,
-                }))
-              "
-              @update:model-value="clearCnae('mei')"
-            />
-          </div>
-          <div>
-            <div class="q-mt-sm q-mb-sm text-italic">
-              Válidos para parceiro ME
-            </div>
-            <q-option-group
-              color="grey-8"
-              type="checkbox"
-              style="font-size: 9pt;"
-              v-model="cnae_me"
-              :options="
-                signupCnaes.me.map((e) => ({
-                  label: e.description,
-                  value: e.external_id,
-                }))
-              "
-              @update:model-value="clearCnae('me')"
-            />
-          </div>
+        <q-item
+          class="q-ma-none q-pa-none"
+          v-if="canShowLoginRoute(field.name, errorMessage)"
+          :to="{ name: 'login', query: { email: value } }"
+        >
+          <q-item-label class="q-mt-xs text-weight-bold text-blue-11">
+            <small class="cursor-pointer">
+              {{ $t("login.signUp.would_like_to_access") }}
+            </small>
+          </q-item-label>
+        </q-item>
+      </Field>
+
+      <div class="q-mt-sm" v-if="personType == 'pj'">
+        <div class="text-weight-bold">
+          Marque abaixo os CNAES de sua empresa
         </div>
-      </q-card-section>
+        <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip')" />
+        <div>
+          <div class="q-mt-sm q-mb-sm text-italic">
+            Válidos para parceiro MEI
+          </div>
+          <q-option-group
+            color="grey-8"
+            type="checkbox"
+            style="font-size: 9pt;"
+            v-model="cnae_mei"
+            :options="
+              signupCnaes.mei.map((e) => ({
+                label: e.description,
+                value: e.external_id,
+              }))
+            "
+            @update:model-value="clearCnae('mei')"
+          />
+        </div>
+        <div>
+          <div class="q-mt-sm q-mb-sm text-italic">
+            Válidos para parceiro ME
+          </div>
+          <q-option-group
+            color="grey-8"
+            type="checkbox"
+            style="font-size: 9pt;"
+            v-model="cnae_me"
+            :options="
+              signupCnaes.me.map((e) => ({
+                label: e.description,
+                value: e.external_id,
+              }))
+            "
+            @update:model-value="clearCnae('me')"
+          />
+        </div>
+      </div>
       <q-btn
         outline
         color="white"
         type="submit"
         :loading="in_request"
-        :disable="in_request"
+        :disable="in_request || !isSmsValidated"
         :label="$t('login.signUp.next')"
         class="width-100 bg-grey-10 q-mt-lg q-pa-sm q-pr-lg q-pl-lg"
       />
     </Form>
   </div>
+
+  <ValidateEmailExt
+    v-model="validateSms"
+    :email="smsField"
+    :hash="smsHash"
+    typeValidation="celular"
+    @resend="openValidateSms('', true)"
+    @verify="verified()"
+  />
 </template>
 
 <script>
@@ -127,6 +162,8 @@ import {
   getStructure,
   getMappedFields,
 } from "@/shared/form-presets";
+import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { signUpStepOneConfig, getInitialValues } from "./setup";
 import { ref, nextTick, onMounted /* watch*/ } from "vue";
 import { notifyError } from "@/shared/helpers/notify";
@@ -135,12 +172,16 @@ import { baseURL } from "@/shared/http/api";
 import { Field, Form } from "vee-validate";
 import axios from "axios";
 
+const authNamespace = createNamespacedHelpers("auth");
+const accountNamespace = createNamespacedHelpers("account");
+
 export default {
   name: "formStepOne",
 
   components: {
     Field,
     Form,
+    ValidateEmailExt,
   },
 
   props: {
@@ -165,6 +206,38 @@ export default {
       schema = ref(null),
       cnae_mei = ref([]),
       cnae_me = ref([]);
+
+    const smsHash = ref(""),
+      smsField = ref(""),
+      validateSms = ref(false),
+      isSmsValidated = ref(false),
+      in_request_sms_validate = ref(false);
+
+    const { challengeCodes } = authNamespace.useGetters({
+        challengeCodes: "getSignUpSkeletonChallengeCodes",
+      }),
+      {
+        fetchSendChallengeExt,
+        fetchResendChallengeExt,
+      } = accountNamespace.useActions([
+        "fetchSendChallengeExt",
+        "fetchResendChallengeExt",
+      ]);
+
+    /**
+     * Quando a empresa não tem regra de validação de email, liberar o cadastro
+     */
+    const verifyHasSmsValidation = () => {
+      const existSmsLink = challengeCodes.value.find((e) => e.channel == "sms");
+
+      console.log("existSmsLink", existSmsLink);
+
+      if (existSmsLink) return existSmsLink;
+      else {
+        isSmsValidated.value = true;
+        return false;
+      }
+    };
 
     const localInitialValues = localStorage.getItem("signUpStepOne");
 
@@ -254,9 +327,41 @@ export default {
       emit("finished", { data, goTo: 2 });
     };
 
+    /**
+     * Verifica se o usuário já validou o celular
+     */
+    const openValidateSms = (value, resent = false) => {
+      smsHash.value = verifyHasSmsValidation().hash;
+
+      in_request_sms_validate.value = true;
+      smsField.value = smsField.value ? smsField.value : value;
+
+      let payload = {
+        value: normalizedPhone(value),
+        type: "sms",
+        hash: smsHash.value,
+      };
+
+      if (resent) {
+        fetchResendChallengeExt(payload).finally(
+          () => (in_request_sms_validate.value = false)
+        );
+      } else {
+        fetchSendChallengeExt(payload)
+          .then(() => (validateSms.value = true))
+          .finally(() => (in_request_sms_validate.value = false));
+      }
+    };
+
+    const normalizedPhone = (phone) => phone.replace(/[^0-9]/g, "");
+
     onMounted(() => {
       verifySocialLogin();
       const stepOne = localStorage.getItem("signUpStepOne");
+      const validatedCelular = localStorage.getItem("validatedCelular");
+
+      if (validatedCelular) isSmsValidated.value = true;
+
       if (stepOne) {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);
         personType.value = type_person;
@@ -285,15 +390,29 @@ export default {
       formInReset,
       initialValues,
       structureForm,
+
+      smsHash,
+      smsField,
+      validateSms,
+      isSmsValidated,
+      in_request_sms_validate,
+
       onSubmit,
       keepValue,
       onChangedTypePerson,
+      verifyHasSmsValidation,
       canShowLoginRoute(fieldName, msgError) {
         return fieldName === "email" && msgError && msgError.includes("base");
       },
       clearCnae: (type) => {
         if (type === "mei") cnae_me.value = [];
         else cnae_mei.value = [];
+      },
+      openValidateSms,
+      verified: () => {
+        validateSms.value = false;
+        isSmsValidated.value = true;
+        localStorage.setItem("validatedCelular", true);
       },
     };
   },
