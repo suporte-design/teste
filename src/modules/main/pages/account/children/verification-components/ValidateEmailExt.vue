@@ -6,7 +6,7 @@
           <div
             style="font-size: 14pt"
             class="text-uppercase text-grey-8 q-mt-sm"
-            v-html="$t('account.validate_or_change.email.verify')"
+            v-html="$t(`account.validate_or_change.${typeValidation}.verify`)"
           />
           <q-space />
           <q-btn flat round dense icon="close" class="q-mr-sm" v-close-popup />
@@ -19,9 +19,12 @@
                 class="bg-grey-3 q-pa-md text-justify"
                 style="border-radius: 5px;"
                 v-html="
-                  $t('account.validate_or_change.email.label_step_2', {
-                    value: email,
-                  })
+                  $t(
+                    `account.validate_or_change.${typeValidation}.label_step_2`,
+                    {
+                      value: email,
+                    }
+                  )
                 "
               />
               <get-code-component @getCode="setCode($event)" />
@@ -92,6 +95,10 @@ export default {
       type: String,
       required: true,
     },
+    typeValidation: {
+      type: String,
+      default: "email",
+    },
   },
 
   emits: ["verify", "resend"],
@@ -102,7 +109,9 @@ export default {
     const code = ref("");
     const inTime = ref(0);
     const in_request_validate = ref(false);
-    const errorMessage = ref("O campo email já está sendo utilizado");
+    const errorMessage = ref(
+      `O campo ${props.typeValidation} já está sendo utilizado`
+    );
 
     const { fetchValidateChallengeExt } = useActions([
         "fetchValidateChallengeExt",
@@ -112,13 +121,15 @@ export default {
     const submit = () => {
       in_request_validate.value = true;
       fetchValidateChallengeExt({
-        type: "email",
+        type: props.typeValidation == "email" ? "email" : "sms",
         code: code.value,
         hash: props.hash,
       })
         .then((res) => {
           if (res.validated == true) {
-            notifySuccess(t("account.validate_or_change.email.verified"));
+            notifySuccess(
+              t(`account.validate_or_change.${props.typeValidation}.verified`)
+            );
             emit("verify");
           } else notifyError(t("account.validate_or_change.invalid_code"));
         })
