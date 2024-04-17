@@ -123,18 +123,20 @@ export default {
     const changedPersonType = (type) => {
       docContent.value = null;
       nextTick(() => {
-        fetchTerms({ type }).then(({ data }) => {
-          let mergedDocs = { ops: [] };
+        fetchTerms({ type, companySlug: route.params.slug }).then(
+          ({ data }) => {
+            let mergedDocs = { ops: [] };
 
-          mergedDocs.ops = data.reduce((acc, e) => {
-            return acc.concat(e.doc.ops);
-          }, []);
+            mergedDocs.ops = data.reduce((acc, e) => {
+              return acc.concat(e.doc.ops);
+            }, []);
 
-          docContent.value = {
-            content: data.length ? mergedDocs : [],
-            type: type,
-          };
-        });
+            docContent.value = {
+              content: data.length ? mergedDocs : [],
+              type: type,
+            };
+          }
+        );
       });
     };
 
@@ -155,6 +157,12 @@ export default {
         slugPartner.value,
         route.query.indicated_by
       );
+
+      if (formData.email_validated_at)
+        data.email_validated_at = formData.email_validated_at;
+
+      if (formData.celular_validated_at)
+        data.celular_validated_at = formData.celular_validated_at;
 
       root.emit("submitted", Object.assign(route.query, data));
     };

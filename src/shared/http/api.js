@@ -62,7 +62,9 @@ api.interceptors.response.use(
   },
   function(error) {
     if (error.response.status === 401) {
-      store.dispatch("auth/signOutAction").then(() => window.location.reload());
+      store.dispatch("auth/signOutAction").then(() => {
+        window.location.reload();
+      });
     }
 
     // Any status codes that falls outside the range of 2xx cause this function to trigger

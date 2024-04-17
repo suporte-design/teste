@@ -114,11 +114,13 @@ export default {
   getCompaniesList: () => ({
     method: "GET",
     url: "/api/v1/partner/list-parent-to-select",
+    noPersist: true,
   }),
 
   getCompaniesRegisteredList: () => ({
     method: "GET",
     url: "/api/v1/partner/list-parent-registered",
+    noPersist: true,
   }),
 
   getAlcadas: () => ({

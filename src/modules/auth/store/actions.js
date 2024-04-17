@@ -5,6 +5,7 @@ import {
 import services from "@/shared/http";
 import * as storage from "../storage";
 import * as types from "./mutation-types";
+import { useRoute } from "vue-router";
 
 /**
  * set user action
@@ -193,11 +194,12 @@ const redirectPartner = (path) => (window.location.href = path);
 /**
  * action to fetch sign up skeleton description
  * @param dispatch
- * @param rootGetters
  * @returns {Promise<unknown>}
  */
-export const fetchSignUpSkeleton = async ({ dispatch, rootGetters }) => {
-  const binds = { slug: rootGetters["partner/getPartnerSlug"] };
+export const fetchSignUpSkeleton = async ({ dispatch }) => {
+  const route = useRoute();
+
+  const binds = { slug: route.params.slug };
   await services.auth.signUpSkeleton(null, binds).then(async (response) => {
     await dispatch("setSignUpSkeleton", response.data || {});
   });
@@ -228,15 +230,21 @@ export const validateSignUp = (context, payload) => {
 };
 
 /**
- * @param rootGetters
  * @param type
  * @return {{method: string, url: string}}
  */
-export const fetchTerms = ({ rootGetters }, { type }) =>
-  services.auth.terms(null, {
-    partnerSlug: rootGetters["partner/getPartnerSlug"],
-    type,
+// eslint-disable-next-line no-empty-pattern
+export const fetchTerms = async ({}, { type, companySlug }) => {
+  return new Promise((resolve, reject) => {
+    services.auth
+      .terms(null, {
+        partnerSlug: companySlug,
+        type,
+      })
+      .then((response) => resolve(response))
+      .catch((error) => reject(error));
   });
+};
 
 export const fetchUserTerms = () => services.auth.userTerms();
 
