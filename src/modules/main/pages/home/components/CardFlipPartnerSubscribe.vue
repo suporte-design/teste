@@ -135,8 +135,10 @@ export default defineComponent({
       });
     };
 
-    const hasLinkStore = () =>
-      props.data.parameters.find((p) => p.varp == "link_store");
+    const hasLinkStore = () => {
+      if (!props.data.parameters) return false;
+      return props.data.parameters.find((p) => p.varp == "link_store");
+    };
 
     const redirectToStore = () => {
       const param = hasLinkStore();
