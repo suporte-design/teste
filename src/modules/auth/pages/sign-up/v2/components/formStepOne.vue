@@ -163,6 +163,7 @@ import {
   getMappedFields,
 } from "@/shared/form-presets";
 import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
+import { formatTimestamp } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { signUpStepOneConfig, getInitialValues } from "./setup";
 import { ref, nextTick, onMounted /* watch*/ } from "vue";
@@ -316,10 +317,14 @@ export default {
       }
 
       in_request.value = true;
+
       let data = {
         ...values,
         type_person: personType.value,
         facebook_id: route.query.id || null,
+        celular_validated_at: verifyHasSmsValidation()
+          ? formatTimestamp(new Date())
+          : null,
       };
 
       localStorage.setItem("signUpStepOne", JSON.stringify(data));
@@ -358,9 +363,6 @@ export default {
     onMounted(() => {
       verifySocialLogin();
       const stepOne = localStorage.getItem("signUpStepOne");
-      const validatedCelular = localStorage.getItem("validatedCelular");
-
-      if (validatedCelular) isSmsValidated.value = true;
 
       if (stepOne) {
         const { type_person, pj_cnaes } = JSON.parse(stepOne);

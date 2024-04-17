@@ -17,13 +17,13 @@
         skip-hijack
       />
       <q-card-section>
-        <q-item-label class="q-mt-lg text-weight-medium"
+        <q-item-label class="q-mt-md text-weight-medium"
           >Lamentamos profundamente que tenha que ir embora, vamos trabalhar
           mais para que no futuro você possa vir escolher ficar com a
           gente!</q-item-label
         >
-        <div class="default-rounded q-mt-lg q-pa-sm">
-          <p class="text-weight-medium text-uppercase text-red text-h5">
+        <div class="default-rounded q-mt-md q-pa-sm">
+          <p class="text-weight-medium text-uppercase text-red text-h6">
             Algumas considerações
           </p>
         </div>
@@ -55,10 +55,15 @@
             >
           </q-item>
         </q-list>
+
+        <div class="bg-grey-4 q-pa-md default-rounded q-mt-md">
+          Não lembra sua senha? entre em contato com o e-mail
+          <b>suporte@flip.net.br</b> e solicite a desativação da sua conta.
+        </div>
       </q-card-section>
       <q-card-section class="q-pa-none">
         <Form
-          class="q-gutter-md q-mt-lg"
+          class="q-gutter-md"
           :initial-values="initialValues"
           :validation-schema="schema"
           @submit="onSubmit"
@@ -86,24 +91,21 @@
                   :error-message="errorMessage"
                   :error="!!errorMessage"
                 >
-                  <template v-slot:before
-                    ><q-icon :name="structure.icon"
-                  /></template>
+                  <template v-slot:before>
+                    <q-icon :name="structure.icon" />
+                  </template>
                 </q-input>
               </Field>
             </div>
 
-            <div class="col-12">
-              <q-btn
-                outline
-                color="white"
-                type="submit"
-                class="full-width bg-black"
-                :label="$t('login.recover.submit')"
-                :loading="in_request"
-                :disable="in_request"
-              />
-            </div>
+            <q-btn
+              color="black"
+              type="submit"
+              class="full-width q-mt-md"
+              :label="$t('login.recover.submit')"
+              :loading="in_request"
+              :disable="in_request"
+            />
           </q-card-section>
         </Form>
       </q-card-section>
