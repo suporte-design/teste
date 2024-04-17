@@ -59,13 +59,33 @@
       </q-card>
     </q-dialog>
   </q-card>
-  <div class="q-pa-sm" style="margin-top:-55px;">
-    <q-btn
-      label="Inscrever-se"
-      class="full-width"
-      color="black"
-      @click="modal = true"
-    />
+  <div class="q-pa-sm" style="margin-top:-65px;">
+    <q-card-actions class="row q-col-gutter-sm">
+      <div class="col-6" v-if="hasLinkStore()">
+        <q-btn
+          color="blue-8"
+          v-close-popup
+          icon="store"
+          :label="$t('Ver Loja')"
+          class="full-width"
+          @click="redirectToStore"
+        />
+      </div>
+      <div
+        class="col-6"
+        :class="{
+          'col-12': !hasLinkStore(),
+          'col-6': hasLinkStore(),
+        }"
+      >
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
+        />
+      </div>
+    </q-card-actions>
   </div>
 </template>
 
@@ -84,7 +104,7 @@ export default defineComponent({
     },
   },
 
-  setup() {
+  setup(props) {
     const modal = ref(false),
       in_request = ref(false);
 
@@ -94,12 +114,12 @@ export default defineComponent({
       {
         subscribe,
         fetchCompaniesList,
-        fetchCompaniesRegisteredList,
         handleDashboardServices,
+        fetchCompaniesRegisteredList,
       } = useActions({
-        handleDashboardServices: "home/handleDashboardServices",
         subscribe: "home/fetchSubscribePartner",
         fetchCompaniesList: "home/fetchCompaniesList",
+        handleDashboardServices: "home/handleDashboardServices",
         fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
       });
 
@@ -115,7 +135,24 @@ export default defineComponent({
       });
     };
 
-    return { modal, partner, in_request, subscribePartner };
+    const hasLinkStore = () =>
+      props.data.parameters.find((p) => p.varp == "link_store");
+
+    const redirectToStore = () => {
+      const param = hasLinkStore();
+      const link = param.value.split("?")[0];
+
+      window.open(link, "_blank");
+    };
+
+    return {
+      modal,
+      partner,
+      in_request,
+      subscribePartner,
+      hasLinkStore,
+      redirectToStore,
+    };
   },
 });
 </script>
