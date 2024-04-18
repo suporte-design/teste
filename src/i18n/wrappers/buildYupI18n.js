@@ -1,12 +1,9 @@
 import { setLocale } from "yup";
 
 function formatValues(values, i18n) {
-  alert(true)
-  console.log('Values', values)
   return values
     .split(",")
     .map((v) => {
-      console.log('Value', v)
       if (v && v.length) {
         let name = "forms.labels." + v.replace(/[^a-zA-Z ]/g, "").trim();
         return i18n.t(name);
