@@ -47,6 +47,10 @@
             :key="i"
             :img-src="item.value"
             v-for="(item, i) in getPublicHeader"
+            :style="{
+              cursor: item.link_to_open ? 'pointer' : 'default',
+            }"
+            @click="openImageLink(item.link_to_open)"
           />
         </q-carousel>
       </div>
@@ -323,6 +327,10 @@ export default defineComponent({
       );
     };
 
+    const openImageLink = (link) => {
+      if (link) window.open(link, "_blank");
+    };
+
     watch(selectedCompany, (newVal) =>
       fetchDashboardData(newVal ? newVal.id : null)
     );
@@ -358,6 +366,7 @@ export default defineComponent({
       // refs
       selectedCompany,
       slide_header,
+      openImageLink,
     };
   },
 });
