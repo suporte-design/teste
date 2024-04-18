@@ -66,13 +66,11 @@ export default {
     city: "Cidade",
     state: "Estado",
     complement: "Complemento",
-
     bank: "Banco",
     agency: "Agencia",
     bank_type: "Conta",
     bank_number: "Número",
     bank_number_dv: "Digito",
-
     facebook: "Facebook",
     whatsapp: "Whatsapp",
     instagram: "Instagram (opcional)",
@@ -82,7 +80,6 @@ export default {
     tiktok: "Tiktok",
     twitter: "Twitter",
     site: "Site",
-
     Refpassword: "Senha",
     passwordConfirmation: "Confirmação de senha",
     code: "Código",
@@ -95,7 +92,6 @@ export default {
     email: "seuemail{'@'}email.com",
     passwordConfirmation: "Confirme a senha",
   },
-
   tips: {
     store_name:
       "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />O identificador irá compor o link que você vai divulgar e possíveis cupons. Exemplos: <br/>&rsaquo; www.lojaparceira.com.br/<b>anamaria</b><br/>&rsaquo; XPTO-<b>ANAMARIA</b>",
@@ -109,7 +105,6 @@ export default {
     type_to_add: "Digite para pesquisar e adicionar",
     whats_ur_main_social_network: "Qual a sua principal rede social?",
     network_link: "Link do perfil na rede ou site",
-
     select_network: "Selecione a rede social",
     case_site: "Caso você tenha um site, selecione a opção 'Site'",
   },
