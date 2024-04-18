@@ -14,14 +14,13 @@ module.exports = {
     }
   },
   configureWebpack: {
-    mode: "production",
+    mode: "development",
     plugins: [
       new webpack.DefinePlugin({
-        mode: "production",
+        mode: "development",
         __INTLIFY_PROD_DEVTOOLS__: false,
         __VUE_I18N_FULL_INSTALL__: true,
         __VUE_I18N_LEGACY_API__: false,
-        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true',
       })
     ]
   },
