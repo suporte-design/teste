@@ -231,8 +231,6 @@ export default {
     const verifyHasSmsValidation = () => {
       const existSmsLink = challengeCodes.value.find((e) => e.channel == "sms");
 
-      console.log("existSmsLink", existSmsLink);
-
       if (existSmsLink) return existSmsLink;
       else {
         isSmsValidated.value = true;
