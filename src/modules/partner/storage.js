@@ -43,7 +43,6 @@ export const setLoginRoute = (routeName) => {
     Cookies.set("route-to-redirect", routeData.shift(), {
       expires: 7,
     });
-    alert("Douglas");
     setCurrentTab(routeData.pop());
   } else {
     const routeData = routeName.split("#");

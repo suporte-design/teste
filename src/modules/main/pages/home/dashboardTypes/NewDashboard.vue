@@ -333,7 +333,9 @@ export default defineComponent({
       Promise.all([
         fetchPublicHeader({
           target:
-            $q.screen.width < 900 ? "mission_header_mobile" : "mission_header",
+            $q.screen.width < 900
+              ? "dashboard_slider_main_mobile"
+              : "dashboard_slider_main_desktop",
         }),
         fetchCompaniesList(),
         fetchDashboardData(),

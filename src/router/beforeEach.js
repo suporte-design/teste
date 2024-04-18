@@ -50,38 +50,30 @@ export default async (to, from, next) => {
   /**
    * If route slug need persisted, persist and return view 404 if not found
    */
-  if (to.meta.persistSlug && !(await checkPartnerSlug(to.params.slug))) {
+  if (to.meta.persistSlug && !(await checkPartnerSlug(to.params.slug)))
     return next({ name: NOT_FOUND_ROUTE_NAME });
-  }
 
-  const userLogged = await checkAuth();
+  if (!routeData.includes("sign-up")) {
+    const userLogged = await checkAuth();
+    const route_need_auth = !!to.meta.noAuth === false;
 
-  const route_need_auth = !!to.meta.noAuth === false;
-
-  /**
-   * If the route is not free, and the user is not logged in, redirect to login
-   */
-  if (route_need_auth && !userLogged) {
-    const slug = getLocalSlug();
-
-    // if (slug) {
-    //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
-    // } else {
-    //   return next({ name: NOT_FOUND_ROUTE_NAME });
-    // }
-
-    if (slug) {
-      return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
+    /**
+     * If the route is not free, and the user is not logged in, redirect to login
+     */
+    if (route_need_auth && !userLogged) {
+      const slug = getLocalSlug();
+      if (slug) {
+        return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
+      } else {
+        return next({ name: NOT_FOUND_ROUTE_NAME });
+      }
     }
 
-    return next({  name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
-  }
-
-  /**
-   * If the user is already logged in, redirect to home
-   */
-  if (to.name === LOGIN_ROUTE_NAME && userLogged) {
-    return next({ name: DASHBOARD_ROUTE_NAME });
+    /**
+     * If the user is already logged in, redirect to home
+     */
+    if (to.name === LOGIN_ROUTE_NAME && userLogged)
+      return next({ name: DASHBOARD_ROUTE_NAME });
   }
 
   return next();

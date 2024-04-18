@@ -135,7 +135,10 @@ export default {
       user.value ? user.value.nome.split(" ")[0] : "----"
     );
 
-    const signOut = () => signOutAction().finally(() => location.reload());
+    const signOut = () =>
+      signOutAction().finally(() => {
+        location.href = `/${partner.value.slug}/login`;
+      });
 
     const installPWA = async () => {
       try {

@@ -1,5 +1,8 @@
 <template>
-  <div v-if="getCompaniesRegisteredList.length < 6" class="q-mb-lg">
+  <div
+    v-if="getCompaniesRegisteredList.length < 6 && getCompaniesList.length"
+    class="q-mb-lg"
+  >
     <DashAreaComponent
       v-if="!in_request"
       :titleBorder="false"

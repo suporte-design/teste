@@ -138,7 +138,10 @@ export default defineComponent({
       getCustomerService,
       filterRoutes,
       showModalFunc: () => (showModal.value = !showModal.value),
-      signOut: () => signOutAction().finally(() => location.reload()),
+      signOut: () =>
+        signOutAction().finally(() => {
+          location.href = `/${partner.value.slug}/login`;
+        }),
     };
   },
 });
