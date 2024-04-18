@@ -123,8 +123,6 @@ export default {
 
   [types.SET_IN_REQUESTS_DASH](state, data) {
     let newData = { ...state.in_requests_dash, ...data };
-
-    console.log("newData", newData);
     state.in_requests_dash = newData;
   },
 };
