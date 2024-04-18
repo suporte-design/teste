@@ -216,9 +216,11 @@
   <!-- Modals -->
   <checklist-banner />
   <firstAcessTutorial />
+  <ShareFlipnetComponent />
 </template>
 
 <script>
+import ShareFlipnetComponent from "../components/ShareFlipnetComponent.vue";
 import AvaibleMissionsComponent from "../components/AvaibleMissionsComponent.vue";
 import AvaibleCompaniesComponent from "../components/AvaibleCompaniesComponent.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
@@ -255,6 +257,7 @@ export default defineComponent({
     MyLinksComponent,
     ChecklistBanner,
     Checklists,
+    ShareFlipnetComponent,
   },
 
   setup() {
