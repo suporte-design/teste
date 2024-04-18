@@ -7,7 +7,7 @@
   import { flipPWA } from './pwa/index.js';
   import { useStore } from 'vuex-composition-helpers';
 
-  console.log('FLIP PWA')
+  console.log('FLIP PWA');
 
   export default {
     setup() {
