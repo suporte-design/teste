@@ -618,7 +618,6 @@ export const fetchCompaniesList = ({ dispatch }) => {
     services.home
       .getCompaniesList()
       .then((data) => {
-        console.log(data);
         dispatch("setCompaniesList", data);
         resolve();
       })
