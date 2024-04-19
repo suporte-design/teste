@@ -15,11 +15,13 @@
       </span>
       <span
         v-if="!isOnCheckout(product) && getHasCheckout"
-        @click="addToCheckout(product)"
-        class="cursor-pointer add-store"
         :class="{ 'bg-white': favoriteInProcess }"
       >
-        <q-icon name="shopping_bag" class="card-icon-actions">
+        <q-icon
+          name="shopping_bag"
+          class="card-icon-actions cursor-pointer add-store"
+          @click="addToCheckout(product)"
+        >
           <q-tooltip class="bg-grey-8" :offset="[10, 10]">
             Adicionar ao carrinho
           </q-tooltip>
@@ -167,6 +169,7 @@ export default {
         : link;
 
     const addToCheckout = (prod) => {
+      console.log(prod);
       if (verifySubTotal()) {
         notifyBottom(
           getCheckoutParams.value.maxPurchaseAmount.label,
@@ -317,7 +320,7 @@ export default {
 @media (max-width: 620px) {
   .card-icon-actions {
     font-size: 25pt;
-  //  margin-top: 10px;
+    //  margin-top: 10px;
   }
 }
 </style>
