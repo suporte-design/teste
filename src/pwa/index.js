@@ -2,14 +2,21 @@ import { checkIfAppleSystem } from "../shared/helpers/checkIfIsAppleDevice"
 import infoPwa from "./components/infoPwa.vue"
 
 export class flipPWA {
-    static promptInstall = null
+    static promptInstall = null;
+    static slugCanInstallPwa = false;
 
-    constructor($q, store) {
+    constructor($q, store, platforms) {
         this.events = ['mousemove', 'touchmove']
         this.$q = $q
         this.store = store
+        this.platform = platforms
     }
-
+    
+    isApple() {
+       return this.platform.is.ios || this.platform.is.ipad || this.platform.is.iphone || 
+       this.platform.is.ipod || this.platform.is.mac
+    }
+ 
     static siteOpenedByPwa() {
         return window.navigator.standalone == true ||
         document.referrer.includes('android-app://') ||
