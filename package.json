@@ -1,5 +1,5 @@
 {
-  "name": "partners-frontend",
+  "name": "flipnet",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -16,12 +16,15 @@
     "chart.js": "^3.8.0",
     "clipboard": "^2.0.11",
     "core-js": "^3.6.5",
+    "D": "^1.0.0",
     "daterangepicker": "^3.1.0",
     "highcharts": "^9.1.2",
+    "i": "^0.3.7",
     "js-cookie": "^2.2.1",
     "lodash": "^4.17.21",
     "moment": "^2.29.1",
     "particles.vue3": "^1.13.4",
+    "pwa-asset-generator": "^6.3.1",
     "quasar": "^2.0.0",
     "rickshaw": "^1.7.1",
     "string-mask": "^0.3.0",
@@ -39,6 +42,7 @@
     "vue3-quill": "^0.2.6",
     "vuex": "^4.0.0-0",
     "vuex-composition-helpers": "^2.0.0",
+    "workbox-core": "^7.0.0",
     "yup": "^0.32.9"
   },
   "devDependencies": {
@@ -54,8 +58,8 @@
     "babel-eslint": "^10.1.0",
     "eslint": "^6.8.0",
     "eslint-plugin-vue": "^7.0.0",
-    "node-sass": "^6.0.1",
-    "sass": "^1.32.12",
+    "node-sass": "^9.0.0",
+    "sass": "^1.33.0",
     "sass-loader": "^10.1.0",
     "vue-cli-plugin-quasar": "~4.0.1",
     "vue-image-crop-upload": "^3.0.3"
