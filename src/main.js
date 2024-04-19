@@ -5,6 +5,7 @@ import store from "./store";
 import { Quasar } from "quasar";
 import quasarUserOptions from "./quasar-user-options";
 import i18n from "@/i18n";
+import './styles/utils/index.css'
 import moment from "moment";
 import { VueReCaptcha } from "vue-recaptcha-v3";
 
@@ -20,6 +21,7 @@ const reCaptchaConfigs = {
 import Particles from "particles.vue3";
 import Jquery from "jquery";
 
+
 /**
  * set jquery function
  * @type {(function(*=): *)|*}
@@ -27,10 +29,10 @@ import Jquery from "jquery";
 window.$ = Jquery;
 
 createApp(App)
-  .use(store)
-  .use(Particles)
-  .use(Quasar, quasarUserOptions)
-  .use(router)
-  .use(i18n)
-  .use(VueReCaptcha, reCaptchaConfigs)
-  .mount("#app");
+.use(store)
+.use(Particles)
+.use(Quasar, quasarUserOptions)
+.use(i18n)
+.use(router)
+.use(VueReCaptcha, reCaptchaConfigs)
+.mount("#app");

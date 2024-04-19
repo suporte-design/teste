@@ -1,7 +1,7 @@
 import state from './state'
 import mutations from './mutations'
 import * as actions from './actions'
-import * as getters from './getters'
+// import * as getters from './getters'
 
 /**
  * export all modules from store
@@ -9,7 +9,7 @@ import * as getters from './getters'
 export default {
     state,
     actions,
-    getters,
+    // getters,
     mutations,
     namespaced: true
 }

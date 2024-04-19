@@ -62,7 +62,6 @@ export default async (to, from, next) => {
      */
     if (route_need_auth && !userLogged) {
       const slug = getLocalSlug();
-
       if (slug) {
         return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
       } else {
