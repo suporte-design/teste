@@ -15,12 +15,11 @@
       </span>
       <span
         v-if="!isOnCheckout(product) && getHasCheckout"
-        class="cursor-pointer add-store"
         :class="{ 'bg-white': favoriteInProcess }"
       >
         <q-icon
           name="shopping_bag"
-          class="card-icon-actions"
+          class="card-icon-actions cursor-pointer add-store"
           @click="addToCheckout(product)"
         >
           <q-tooltip class="bg-grey-8" :offset="[10, 10]">
