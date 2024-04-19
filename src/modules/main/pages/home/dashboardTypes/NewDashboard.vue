@@ -47,6 +47,10 @@
             :key="i"
             :img-src="item.value"
             v-for="(item, i) in getPublicHeader"
+            :style="{
+              cursor: item.link_to_open ? 'pointer' : 'default',
+            }"
+            @click="openImageLink(item.link_to_open)"
           />
         </q-carousel>
       </div>
@@ -212,9 +216,11 @@
   <!-- Modals -->
   <checklist-banner />
   <firstAcessTutorial />
+  <ShareFlipnetComponent />
 </template>
 
 <script>
+import ShareFlipnetComponent from "../components/ShareFlipnetComponent.vue";
 import AvaibleMissionsComponent from "../components/AvaibleMissionsComponent.vue";
 import AvaibleCompaniesComponent from "../components/AvaibleCompaniesComponent.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
@@ -251,6 +257,7 @@ export default defineComponent({
     MyLinksComponent,
     ChecklistBanner,
     Checklists,
+    ShareFlipnetComponent,
   },
 
   setup() {
@@ -323,6 +330,10 @@ export default defineComponent({
       );
     };
 
+    const openImageLink = (link) => {
+      if (link) window.open(link, "_blank");
+    };
+
     watch(selectedCompany, (newVal) =>
       fetchDashboardData(newVal ? newVal.id : null)
     );
@@ -358,6 +369,7 @@ export default defineComponent({
       // refs
       selectedCompany,
       slide_header,
+      openImageLink,
     };
   },
 });

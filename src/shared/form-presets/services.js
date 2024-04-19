@@ -22,6 +22,7 @@ export default {
   cpf: () => ({
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/cpf/{cpf}",
+    noPersist: true,
   }),
 
   /**
@@ -32,6 +33,7 @@ export default {
   cnpj: () => ({
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/cnpj/{cnpj}",
+    noPersist: true,
   }),
 
   /**
@@ -42,6 +44,7 @@ export default {
   email: () => ({
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/email/{email}",
+    noPersist: true,
   }),
 
   /**
@@ -51,10 +54,12 @@ export default {
   phone: () => ({
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/phone/{phone}",
+    noPersist: true,
   }),
 
   cel: () => ({
     method: "GET",
     url: "api/v1/validate/{partnerSlug}/celular/{phone}",
+    noPersist: true,
   }),
 };

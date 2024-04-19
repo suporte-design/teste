@@ -191,7 +191,6 @@ export const setPointsSummary = ({ commit }, payload) => {
 };
 
 export const setInRequestDash = ({ commit }, payload) => {
-  console.log(payload);
   commit(types.SET_IN_REQUESTS_DASH, payload);
 };
 
@@ -626,7 +625,6 @@ export const fetchCompaniesList = ({ dispatch }) => {
     services.home
       .getCompaniesList()
       .then((data) => {
-        console.log(data);
         dispatch("setCompaniesList", data);
         resolve();
       })

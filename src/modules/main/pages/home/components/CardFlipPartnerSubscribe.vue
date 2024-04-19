@@ -1,7 +1,14 @@
 <template>
   <q-card flat class="default-rounded card-border" style="min-height: 300px;">
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" class="q-mt-xl" style="height: 4.5em;" />
+      <img
+        :src="data.logo_foto_link"
+        :class="{
+          'q-mt-xl': !isMobile,
+          'q-mt-md': isMobile,
+        }"
+        style="height: 4.5em;"
+      />
       <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">
         <div
           class="text-uppercase text-weight-bolder text-center"
@@ -60,7 +67,7 @@
     </q-dialog>
   </q-card>
   <div class="q-pa-sm" style="margin-top:-65px;">
-    <q-card-actions class="row q-col-gutter-sm">
+    <q-card-actions class="row q-col-gutter-sm" v-if="!isMobile">
       <div class="col-6" v-if="hasLinkStore()">
         <q-btn
           color="blue-8"
@@ -86,6 +93,30 @@
         />
       </div>
     </q-card-actions>
+    <q-card-actions
+      class="row q-col-gutter-sm"
+      style="margin-top:-50px;"
+      v-else
+    >
+      <div class="col-12" v-if="hasLinkStore()">
+        <q-btn
+          color="blue-8"
+          v-close-popup
+          icon="store"
+          :label="$t('Ver Loja')"
+          class="full-width"
+          @click="redirectToStore"
+        />
+      </div>
+      <div class="col-12">
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
+        />
+      </div>
+    </q-card-actions>
   </div>
 </template>
 
@@ -93,6 +124,7 @@
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { defineComponent, ref } from "vue";
+import { useQuasar } from "quasar";
 
 export default defineComponent({
   name: "CardFlipPartnerSubscribe",
@@ -107,6 +139,9 @@ export default defineComponent({
   setup(props) {
     const modal = ref(false),
       in_request = ref(false);
+
+    const $q = useQuasar();
+    const isMobile = $q.screen.width < 700;
 
     const { partner } = useGetters({
         partner: "partner/getPartner",
@@ -150,6 +185,7 @@ export default defineComponent({
     return {
       modal,
       partner,
+      isMobile,
       in_request,
       subscribePartner,
       hasLinkStore,

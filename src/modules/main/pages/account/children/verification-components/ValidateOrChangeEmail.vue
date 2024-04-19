@@ -24,8 +24,7 @@
           <q-form @submit="handleEmail()" greedy>
             <q-card-section class="q-pt-none q-mt-md">
               <div
-                class="bg-grey-4 q-pa-md text-justify q-mb-md"
-                style="border-radius: 5px;"
+                class="bg-grey-4 q-pa-md text-justify q-mb-md default-rounded"
                 v-html="$t('account.validate_or_change.email.label_step_1')"
               />
 
@@ -65,8 +64,7 @@
           <q-form @submit="submit()" greedy>
             <q-card-section class="q-pt-none q-mt-md">
               <div
-                class="bg-grey-3 q-pa-md text-justify"
-                style="border-radius: 5px;"
+                class="bg-grey-3 q-pa-md text-justify default-rounded"
                 v-html="
                   $t('account.validate_or_change.email.label_step_2', {
                     value: newEmail ? newEmail : data.data.value,
@@ -93,6 +91,12 @@
                   >Não recebeu o código? Clique aqui para reenviar.</span
                 >
                 {{ inTime ? `(${inTime}s)` : "" }}
+              </div>
+            </q-card-section>
+            <q-card-section class="bg-grey-3 q-ma-md default-rounded">
+              <div class="q-pa-xs text-justify" style="font-size: .95em;">
+                Está com dificuldades? Envie um email para
+                <b>suporte@flip.net.br</b> e ajudaremos você.
               </div>
             </q-card-section>
             <q-card-actions align="center">

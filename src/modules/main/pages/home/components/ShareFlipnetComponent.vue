@@ -5,14 +5,18 @@
     :offset="[18, 18]"
     v-if="in_request"
   >
-    <q-fab icon="thumb_up" direction="left" color="black">
+    <q-fab icon="add" direction="left" color="black">
       <q-fab-action
         :key="i"
         color="black"
         :icon="sn.icon"
-        v-for="(sn, i) in formatNetworks(partner.social_networks, links)"
+        v-for="(sn, i) in formatNetworks(links)"
         @click="redirect(sn.link)"
-      />
+      >
+        <q-tooltip class="bg-black">
+          {{ sn.message }}
+        </q-tooltip>
+      </q-fab-action>
     </q-fab>
   </q-page-sticky>
 </template>
@@ -20,14 +24,12 @@
 <script>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { defineComponent, onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
 export default defineComponent({
   name: "ShareFlipnetComponent",
 
   setup() {
-    const { t } = useI18n(),
-      in_request = ref(false);
+    const in_request = ref(false);
 
     const { fetchParametersByKeys } = useActions({
         fetchParametersByKeys: "views/fetchParametersByKeys",
@@ -37,24 +39,18 @@ export default defineComponent({
         links: "views/getCardLink",
       });
 
-    const formatNetworks = (partnerNetworks, groups) => {
+    const formatNetworks = (groups) => {
       let formatedNetworks = [];
-
-      partnerNetworks.forEach((sn) => {
-        formatedNetworks.push({
-          icon: `fab fa-${sn.network}`,
-          link: t(`dashboard.networks.${sn.network}`, { value: sn.content }),
-        });
-      });
 
       groups.forEach((group) => {
         formatedNetworks.push({
           icon: `fab fa-${group.icon.replace("_group", "")}`,
           link: group.value,
+          message: `Grupo do ${group.icon.replace("_group", "")}`,
         });
       });
 
-      return formatedNetworks;
+      return formatedNetworks.filter((e) => e.link);
     };
 
     onMounted(() => {
