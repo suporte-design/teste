@@ -1,0 +1,1 @@
+export const statePwa = ({ pwaPromptInstall }) => pwaPromptInstall;
