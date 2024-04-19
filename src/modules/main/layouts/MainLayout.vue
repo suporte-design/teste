@@ -25,7 +25,7 @@
             </template>
 
             <q-separator vertical />
-            <card-user />
+            <card-user :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"/>
           </div>
         </q-toolbar>
       </q-header>
@@ -42,14 +42,16 @@
         <footer-component />
       </q-page-container>
 
-      <q-page-sticky 
-      v-if="checkIfAppleSystem() && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage || 
-      pwaInstallationStatus && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage"
-      position="bottom-right" :offset="[18, 18]" id="floating-button-pwa">
-        <q-btn square padding="sm" fab class="flip-bg-secondary" @click="installPWA">
-          <img :src="iconPlatform" width="32px" alt="" />
-        </q-btn>
-      </q-page-sticky>
+      <div v-if="checkIfPartnerAllowsPWA">
+        <q-page-sticky 
+        v-if="isApple() && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage && !pwaInstalledApple || 
+        pwaInstallationStatus && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage"
+        position="bottom-right" :offset="[18, 18]" id="floating-button-pwa">
+          <q-btn square padding="sm" fab class="flip-bg-secondary" @click="installPWA">
+            <img :src="iconPlatform" width="32px" alt="" />
+          </q-btn>
+        </q-page-sticky>
+      </div>
     </q-layout>
     <user-terms-check />
   </div>
@@ -75,7 +77,8 @@ import appleIcon from '@/assets/icons/apple.svg';
 import downloadIcon from '@/assets/icons/download.svg';
 import { Platform, useQuasar } from "quasar";
 import { flipPWA } from "../../../pwa";
-import { checkIfAppleSystem } from "../../../shared/helpers/checkIfIsAppleDevice";
+import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
+import { checkPartnerSlugCanInstallPwa } from "../../../pwa/scripts/checkPartnerSlugCanInstallPwa";
 // import infoPwa from "../../../pwa/components/infoPwa.vue";
 
 const { getCustomLayout } = helpers.customLayout;
@@ -105,9 +108,11 @@ export default {
     const $q = useQuasar()
     const store = useStore();
     const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store)
+    const pwaActions = new flipPWA($q, store, Platform)
     const siteOpenedByPwa = flipPWA.siteOpenedByPwa()
     const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage()
+    const pwaInstalledApple = checkIfPwaInstalledApple();
+    const checkIfPartnerAllowsPWA = ref(null)
     const iconPlatform = ref(null)
 
     document.body.classList.add("theme-light-dark");
@@ -120,13 +125,12 @@ export default {
     const { user } = authNamespace.useState(["user"]);
 
     const iconAccordingToPlatform = () => {
-      console.log('PWA FLIP PLATFORM');
 
       if (Platform.is.win) {
         iconPlatform.value = windowsIcon
       } else if (Platform.is.android) {
         iconPlatform.value = androidIcon
-      } else if (Platform.is.ios || Platform.is.ipad || Platform.is.iphone || Platform.is.ipod || Platform.is.mac) {
+      } else if (pwaActions.isApple()) {
         iconPlatform.value = appleIcon
       } else {
         iconPlatform.value = downloadIcon
@@ -140,9 +144,23 @@ export default {
       layoutConfig.value = getCustomLayout();
     });
 
+    const isApple = () => pwaActions.isApple()
+
     const installPWA = async () => {
       pwaActions.install()
     }
+
+    checkPartnerSlugCanInstallPwa()
+    .then((output) => {
+      const { value } = output;
+      
+      if ( value == "true" ) {
+        checkIfPartnerAllowsPWA.value = true
+      }
+    })
+    .catch(error => {
+      console.log('checkPartnerSlugCanInstallPwa ERROR: ', error)
+    })
 
     const pwaInstallationStatus = computed(() => {
       console.log('PWA FLIP INSTALLATION STATUS')
@@ -162,8 +180,10 @@ export default {
       siteOpenedByPwa,
       installPWA,
       pwaInstallationStatus,
-      checkIfAppleSystem,
+      isApple,
       checkStatusIconInLocalStorage,
+      pwaInstalledApple,
+      checkIfPartnerAllowsPWA,
       myTweak: () => ({ minHeight: "65vh" }),
     };
   },

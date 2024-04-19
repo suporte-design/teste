@@ -1,6 +1,6 @@
 <template>
   <q-dialog id="dialog-pwa" :position="props.position ? `${props.position}` : undefined" ref="dialogRef" 
-  @hide="onDialogHide" persistent>
+  @hide="dialogClose" persistent>
     <q-card class="q-dialog-plugin">
       <q-btn class="q-dialog-close-button q-ma-xs text-capitalize" flat v-if="props.position" 
       @click="dialogClose">
@@ -9,11 +9,8 @@
       <q-card-section>
         <img :src="flipLogo" width="70px" class="flex q-my-0 q-mx-auto">
         <h6 class="text-h6 text-center q-my-sm">
-          <span v-if="props.position" class="text-weight-bolder">
+          <span class="text-weight-bolder">
             {{  $t("pwa.modal.title") }}
-          </span>
-          <span v-else class="text-weight-bolder">
-            Novidade
           </span>
         </h6>
         <h4 class="text-subtitle1 text-weight-light text-center q-mt-none q-mb-sm" v-if="props.position">
@@ -54,7 +51,7 @@
         <q-checkbox v-model="pwaCheckbox" dense label="Não exibir novamente" color="dark" />
       </q-card-section>
       <q-card-actions align="right" v-if="!props.position">
-        <q-btn no-caps unelevated class="no-shadow" label="Cancelar" @click="dialogClose" />
+        <q-btn no-caps unelevated class="no-shadow" label="Cancelar" @click="onDialogCancel" />
         <q-btn no-caps :ripple="{ center: true }" class="flip-bg-secondary q-px-md text-white" 
         label="Instalar" @click="installPWA" rounded/> 
       </q-card-actions>
@@ -87,7 +84,7 @@ defineEmits([
   ...useDialogPluginComponent.emits
 ])
 
-const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent();
+const { dialogRef, onDialogCancel } = useDialogPluginComponent();
 
 const statusDialogInLocalStorage = () => {
   const status = localStorage.getItem('not-display-pwa-icon')
@@ -123,7 +120,7 @@ const installPWA = () => {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: start;
+    justify-content: flex-start;
     gap: .4rem;
   }
 

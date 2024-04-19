@@ -6,28 +6,40 @@
   // import store from './pwa/store/index.js';
   import { flipPWA } from './pwa/index.js';
   import { useStore } from 'vuex-composition-helpers';
+  import { Cookies, useQuasar, Platform } from 'quasar';
 
-  console.log('FLIP PWA');
+  // alert('Teste 23')
 
   export default {
     setup() {
       const store = useStore();
+      const $q = useQuasar();
 
       const dispatchMutation = (event) => {
         store.commit('pwa/SET_INSTALLATION_STATUS', event)
       }
 
       return {
-        dispatchMutation
+        dispatchMutation,
+        store,
+        $q
       }
     },
+    
     mounted() {
+      const pwa = new flipPWA(this.$q, this.store, Platform);
+
       window.addEventListener('beforeinstallprompt', (event) => {
           event.preventDefault()
-          console.log('Before install event', event)
           flipPWA.promptInstall = event
           this.dispatchMutation(event)
+      })
+
+      if ( pwa.isApple() && flipPWA.siteOpenedByPwa() ) {
+        Cookies.set('pwa-installed', true, {
+          expires: 7
         })
+      }
     }
   }
 </script>
