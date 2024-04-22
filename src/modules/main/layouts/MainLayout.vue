@@ -47,8 +47,9 @@
         v-if="isApple() && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage && !pwaInstalledApple || 
         pwaInstallationStatus && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage"
         position="bottom-right" :offset="[18, 18]" id="floating-button-pwa">
-          <q-btn square padding="sm" fab class="flip-bg-secondary" @click="installPWA">
+          <q-btn square padding="sm" fab class="flip-bg-secondary row items-center" @click="installPWA">
             <img :src="iconPlatform" width="32px" alt="" />
+            <b class="gt-sm text-white text-capitalize q-pl-xs">Instalar aplicativo</b>
           </q-btn>
         </q-page-sticky>
       </div>
