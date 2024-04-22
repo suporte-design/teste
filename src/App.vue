@@ -27,10 +27,12 @@
     },
     
     mounted() {
+      alert('Teste 3')
       const pwa = new flipPWA(this.$q, this.store, Platform);
 
       window.addEventListener('beforeinstallprompt', (event) => {
           event.preventDefault()
+          alert('Before Install Dispatch')
           flipPWA.promptInstall = event
           this.dispatchMutation(event)
       })

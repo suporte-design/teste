@@ -43,7 +43,7 @@
             </q-item>
           </q-list>
         </p>
-        <p v-else class="q-mx-md q-mb-none q-pl-sm text-subtitle1 text-weight-light">
+        <p v-else class="q-mx-md q-mb-none text-center q-mb-sm text-subtitle1 text-weight-light">
           {{ $t("pwa.modal.windows_android.message") }}
         </p>
       </q-card-section>
