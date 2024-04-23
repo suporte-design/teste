@@ -65,8 +65,8 @@
               ></q-item-section>
             </q-item>
             <div v-if="checkIfPartnerAllowsPWA">
-              <div v-if="isApple() && !siteOpenedByPwa && !pwaInstalledApple || 
-              pwaInstallationStatus && !siteOpenedByPwa">
+              <div v-if="isApple() && !checkIfIsPWA && !pwaInstalledApple || 
+              pwaInstallationStatus && !checkIfIsPWA">
                 <q-separator/>
                 <q-item clickable @click="installPWA">
                   <q-item-section avatar>
@@ -161,16 +161,17 @@ export default {
       pwaInstalledApple,
     };
   },
-
   
   mounted() {
     this.totalPointsAction()
-    console.log('PROP checkIfPartnerAllowsPWA', this.checkIfPartnerAllowsPWA)
   },
 
   props: {
     checkIfPartnerAllowsPWA: {
       type: String,
+    },
+    checkIfIsPWA: {
+      type: String
     }
   },
 
