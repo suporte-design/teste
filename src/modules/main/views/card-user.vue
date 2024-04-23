@@ -1,11 +1,12 @@
 <template>
   <q-btn round dense flat :ripple="false">
-    <avatar size="24px" />
-    <div
-      v-if="!$q.platform.is.mobile"
-      class="text-weight-medium text-capitalize q-ml-sm"
-    >
-      {{ firstName }}
+    <avatar size="24px">
+      <span class="text-white">
+        {{ firstName.substring(0, 1).toUpperCase() }}
+      </span>
+    </avatar>
+    <div class="text-weight-medium text-capitalize q-ml-sm user-first-name">
+      <b>{{ firstName }}</b>
       <q-icon name="expand_more" />
     </div>
     <q-menu class="q-mt-lg full-width" max-width="300px" :offset="[5, 10]">
@@ -63,16 +64,36 @@
                   ></span></q-item-label
               ></q-item-section>
             </q-item>
+            <div v-if="checkIfPartnerAllowsPWA">
+              <div
+                v-if="
+                  (isApple() && !checkIfIsPWA && !pwaInstalledApple) ||
+                  (pwaInstallationStatus && !checkIfIsPWA)
+                "
+              >
+                <q-separator />
+                <q-item clickable @click="installPWA">
+                  <q-item-section avatar>
+                    <q-icon size="1.5em" name="download" />
+                  </q-item-section>
+                  <q-item-section>
+                    <span class="text-weight-light">
+                      {{ $t("dashboard.card_user.install_pwa") }}
+                    </span>
+                  </q-item-section>
+                </q-item>
+              </div>
+            </div>
             <q-separator />
             <q-item clickable v-close-popup @click="signOut">
-              <q-item-section avatar
-                ><q-icon size="1.5em" name="logout"
-              /></q-item-section>
-              <q-item-section
-                ><span class="text-weight-light">{{
-                  $t("dashboard.card_user.exit")
-                }}</span></q-item-section
-              >
+              <q-item-section avatar>
+                <q-icon size="1.5em" name="logout" />
+              </q-item-section>
+              <q-item-section>
+                <span class="text-weight-light">
+                  {{ $t("dashboard.card_user.exit") }}
+                </span>
+              </q-item-section>
             </q-item>
           </q-list>
         </div>
@@ -82,37 +103,70 @@
 </template>
 
 <script>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useActions, useGetters } from "vuex-composition-helpers";
+import {
+  useStore,
+  useActions,
+  useGetters,
+  createNamespacedHelpers,
+} from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
 import { computed, onMounted } from "vue";
-
-const { useState } = createNamespacedHelpers("auth");
+import { flipPWA } from "../../../pwa";
+import { useQuasar, Platform } from "quasar";
+import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
 
 export default {
   name: "card-user",
 
+  props: {
+    checkIfPartnerAllowsPWA: {
+      type: String,
+    },
+    checkIfIsPWA: {
+      type: String,
+    },
+  },
+
   components: { Avatar },
 
   setup() {
+    const $q = useQuasar();
+    const store = useStore();
+    const { pwa } = store.state;
+    const pwaActions = new flipPWA($q, store, Platform);
+    const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
+    const pwaInstalledApple = checkIfPwaInstalledApple();
+
+    const { useState } = createNamespacedHelpers("auth");
+
     const { totalPoints, partner } = useGetters({
-        totalPoints: "home/getRewardPoints",
-        partner: "partner/getPartner",
-      }),
-      { user } = useState(["user"]),
-      { signOutAction, totalPointsAction } = useActions({
-        signOutAction: "auth/signOutAction",
-        totalPointsAction: "home/fetchRewardBalance",
-      });
+      totalPoints: "home/getRewardPoints",
+      partner: "partner/getPartner",
+    });
+
+    const { user } = useState(["user"]);
+
+    const { signOutAction, totalPointsAction } = useActions({
+      signOutAction: "auth/signOutAction",
+      totalPointsAction: "home/fetchRewardBalance",
+    });
 
     const firstName = computed(() =>
       user.value ? user.value.nome.split(" ")[0] : "----"
     );
 
+    const pwaInstallationStatus = computed(() => {
+      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
+    });
+
+    const isApple = () => pwaActions.isApple();
+
     const signOut = () =>
       signOutAction().finally(() => {
         location.href = `/${partner.value.slug}/login`;
       });
+
+    const installPWA = () => pwaActions.install();
 
     onMounted(() => totalPointsAction());
 
@@ -123,7 +177,18 @@ export default {
       totalPoints,
       totalPointsAction,
       signOut,
+      installPWA,
+      pwaInstallationStatus,
+      siteOpenedByPwa,
+      isApple,
+      pwaInstalledApple,
     };
   },
 };
 </script>
+<style scoped>
+.user-first-name {
+  display: flex;
+  align-items: center;
+}
+</style>

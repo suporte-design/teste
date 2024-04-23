@@ -7,7 +7,7 @@ const t = i18n.global.t;
 
 const data = {};
 
-Object.keys(labels).map((name) => {
+Object.keys(labels).forEach((name) => {
   data[name] = t(`forms.labels.${name}`);
 });
 
