@@ -11,44 +11,62 @@
   </div>
 </template>
 <script>
-import { useGetters } from "vuex-composition-helpers";
-import { useRoute } from "vue-router";
-import { useQuasar } from "quasar";
-import { onMounted } from "vue";
-
 export default {
   name: "Auth",
+};
+</script>
+<script setup>
+  import { useGetters } from "vuex-composition-helpers";
+  import { useRoute } from "vue-router";
+  import { useQuasar } from "quasar";
+  import { onMounted } from 'vue'
+  // import { flipPWA } from "../../../pwa";
+  // import infoPwa from "../../../pwa/components/infoPwa.vue";
+  
+  const route = useRoute();
+  const $q = useQuasar();
+  // const pwa = new flipPWA()
 
-  setup() {
-    const { partner, logo } = useGetters({
-      partner: "partner/getPartner",
-      logo: "partner/getPartnerParentLogo",
-    });
+  const { partner, logo } = useGetters({
+    partner: "partner/getPartner",
+    logo: "partner/getPartnerParentLogo",
+  });
 
-    const route = useRoute(),
-      $q = useQuasar();
-
-    onMounted(() => {
-      if (route.query.message) {
-        $q.notify({
+  onMounted(() => {
+    // setTimeout( async () => {
+    //   if ( flipPWA.promptInstall ) {
+    //     try {
+    //       await pwa.addListeners();
+          
+    //       setTimeout(() => {
+    //         $q.dialog({
+    //           component: infoPwa,
+    //           persistent: true,
+    //           componentProps: {
+    //             install: async () => {
+    //               pwa.install()
+    //             }
+    //           }
+    //         })
+    //       })
+    //     } catch (error) {
+    //       console.log('Error PWA INIT', error)
+    //     }
+    //   }
+    // }, 2500)
+    
+    if (route.query.message) {
+      $q.notify({
           progress: true,
           position: "top",
           timeout: 10000,
           avatar: partner.logo_foto || partner.logo,
           type: "info",
           message: route.query.message,
-        });
-      }
-    });
-
-    return {
-      partner,
-      logo,
-    };
-  },
-};
+      });
+    }
+  })
 </script>
-
 <style lang="scss" scoped>
 .auth {
   width: 100%;
@@ -67,6 +85,7 @@ export default {
 }
 .mobile {
   .auth {
+    align-items: normal;
     background: #f0f0f0;
     .q-card {
       width: 100%;
@@ -78,8 +97,7 @@ export default {
 :root {
   --q-negative: #f16192;
 }
-</style>
-<style>
+
 html {
   overflow-x: hidden;
 }

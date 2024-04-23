@@ -7,6 +7,7 @@ import { removeAllOldData } from "../modules/auth/pages/sign-up/v2/components/se
 import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
 import { baseURL } from "@/shared/http/api";
 import axios from "axios";
+import { getParams } from "../shared/helpers/getParams";
 
 // import { useGtm } from "@/shared/helpers/gtmHelper";
 
@@ -60,14 +61,34 @@ export default async (to, from, next) => {
     /**
      * If the route is not free, and the user is not logged in, redirect to login
      */
-    if (route_need_auth && !userLogged) {
-      const slug = getLocalSlug();
+    // if (route_need_auth && !userLogged) {
+    //   const slug = getLocalSlug();
+    //   if (slug) {
+    //     return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
+    //   } else {
+    //     return next({ name: NOT_FOUND_ROUTE_NAME });
+    //   }
+    // }
 
+    if (route_need_auth && !userLogged) {
+      const slug = getLocalSlug(),
+      isPWA = getParams('pwa');
+
+      if ( isPWA ) {
+        return next({ name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
+      }
+ 
       if (slug) {
         return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
       } else {
         return next({ name: NOT_FOUND_ROUTE_NAME });
       }
+
+      // if (slug) {
+      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
+      // } else {
+      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
+      // }
     }
 
     /**

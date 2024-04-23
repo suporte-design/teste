@@ -210,3 +210,14 @@ export default defineComponent({
   },
 });
 </script>
+<style lang="scss" scoped>
+
+  .mobile {
+    .auth {
+      .q-item {
+        padding: 0px;
+      }
+    }
+  }
+
+</style>
