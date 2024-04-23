@@ -3,7 +3,7 @@
   "short_name": "FlipNet",
   "description": "FlipNet",
   "lang": "pt-BR",
-  "start_url": "/",
+  "start_url": "/?pwa=true",
   "display": "minimal-ui",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",

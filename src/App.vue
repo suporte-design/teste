@@ -2,52 +2,31 @@
   <router-view></router-view>
 </template>
 
-<script>
+<script setup>
   // import store from './pwa/store/index.js';
   import { flipPWA } from './pwa/index.js';
   import { useStore } from 'vuex-composition-helpers';
   import { Cookies, useQuasar, Platform } from 'quasar';
+  import { getParams } from './shared/helpers/getParams.js';
 
-  // alert('Teste 23')
+  const store = useStore();
+  const $q = useQuasar();
 
-  export default {
-    setup() {
-      const store = useStore();
-      const $q = useQuasar();
+  const pwa = new flipPWA($q, store, Platform);
 
-      const dispatchMutation = (event) => {
-        store.commit('pwa/SET_INSTALLATION_STATUS', event)
-      }
+  window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault()
+      flipPWA.promptInstall = event
+      store.commit('pwa/SET_INSTALLATION_STATUS', event)
+  })
 
-      return {
-        dispatchMutation,
-        store,
-        $q
-      }
-    },
-    
-    mounted() {
-      const pwa = new flipPWA(this.$q, this.store, Platform);
+  if ( getParams('pwa') ) {
+    store.commit('pwa/IS_PWA', true)
 
-      window.addEventListener('beforeinstallprompt', (event) => {
-          event.preventDefault()
-          flipPWA.promptInstall = event
-          this.dispatchMutation(event)
+    if ( pwa.isApple()) {
+      Cookies.set('pwa-installed', true, {
+        expires: 7
       })
-
-      if ( pwa.isApple() && flipPWA.siteOpenedByPwa() ) {
-        Cookies.set('pwa-installed', true, {
-          expires: 7
-        })
-      }
     }
   }
 </script>
-<style>
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 2s;
-}
-.fade-enter, .fade-leave-to {
-  opacity: 0;
-}
-</style>
