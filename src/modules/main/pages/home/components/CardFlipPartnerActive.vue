@@ -6,7 +6,7 @@
       </q-badge>
     </q-card-section>
     <div class="q-pr-md q-pl-md text-center">
-      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 4.5em;" />
+      <img :src="data.logo_foto_link" class="q-mt-md" style="height: 4.5em" />
       <q-item-label lines="3" class="text-justify q-mt-lg q-mb-lg">{{
         data.biography
           ? data.biography
@@ -15,13 +15,6 @@
     </div>
 
     <q-card-actions align="right">
-      <!--
-      <q-btn dense flat icon="delete" color="red">
-        <q-tooltip>
-          {{ $t("dashboard.flip.cards.exit") }}
-        </q-tooltip>
-      </q-btn>
-      -->
       <q-btn
         dense
         flat

@@ -163,7 +163,7 @@ export const generateSignUpPayload = (
           pj_nome_contato: formData.name_default_contact,
           pj_fantasia: formData.fantasy_name,
           pj_cnpj: formData.document_pj,
-          pf_cpf: removeCharsCpf(formData.document_cpf_contact),
+          pj_cpf_contato: removeCharsCpf(formData.document_cpf_contact),
           pj_cnaes: formData.pj_cnaes,
         }),
     ...(indicated_by ? { slug_indicated_by: indicated_by } : {}),

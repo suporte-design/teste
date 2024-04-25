@@ -15,10 +15,10 @@
           v-model="slide_header"
           :arrows="getPublicHeader.length > 1"
           :style="{
-            height: isMobile ? '200px' : '420px',
+            height: isMobile ? '500px' : '420px',
             borderRadius: '10px',
           }"
-          navigation
+          :navigation="isMobile ? false : true"
         >
           <template v-slot:navigation-icon="{ active, btnProps, onClick }">
             <q-btn
@@ -288,23 +288,16 @@ export default defineComponent({
     const { getPublicHeader } = missionNamespace.useGetters([
         "getPublicHeader",
       ]),
-      {
-        fetchAvaibleMissions,
-        fetchPublicHeader,
-      } = missionNamespace.useActions([
-        "fetchAvaibleMissions",
-        "fetchPublicHeader",
-      ]);
+      { fetchAvaibleMissions, fetchPublicHeader } = missionNamespace.useActions(
+        ["fetchAvaibleMissions", "fetchPublicHeader"]
+      );
 
-    const {
-      handleDashboardServices,
-      fetchCompaniesList,
-      fetchPointsSummary,
-    } = homeNamespace.useActions([
-      "handleDashboardServices",
-      "fetchCompaniesList",
-      "fetchPointsSummary",
-    ]);
+    const { handleDashboardServices, fetchCompaniesList, fetchPointsSummary } =
+      homeNamespace.useActions([
+        "handleDashboardServices",
+        "fetchCompaniesList",
+        "fetchPointsSummary",
+      ]);
 
     const getFilter = (id) => ({
       ["filter[company_id]"]: id,
