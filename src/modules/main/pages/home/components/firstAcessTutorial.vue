@@ -2,7 +2,7 @@
   <q-dialog persistent v-model="carousel" content-class="no-scrollbar">
     <q-card class="card">
       <q-bar class="bg-black q-mb-md" />
-      <q-card-section class="q-pt-none" style="min-height: 50vh;">
+      <q-card-section class="q-pt-none" style="min-height: 50vh">
         <template v-for="(item, i) in checklists" :key="i">
           <div v-if="currentItem == i">
             <div v-if="item.text_html" v-html="item.text_html" />
@@ -66,15 +66,11 @@ export default defineComponent({
     const carousel = ref(false),
       onRequest = ref(false);
 
-    const {
-      fetchChecklistsAction,
-      checkUpChecklistAction,
-      undoChecklistAction,
-    } = componentsNamespace.useActions({
-      fetchChecklistsAction: "fetchChecklistsAction",
-      checkUpChecklistAction: "checkUpChecklistAction",
-      undoChecklistAction: "undoChecklistAction",
-    });
+    const { fetchChecklistsAction, checkUpChecklistAction } =
+      componentsNamespace.useActions({
+        fetchChecklistsAction: "fetchChecklistsAction",
+        checkUpChecklistAction: "checkUpChecklistAction",
+      });
 
     const { checklists } = componentsNamespace.useGetters({
       checklists: "getChecklists",
@@ -84,13 +80,7 @@ export default defineComponent({
       onRequest.value = true;
 
       checklists.value.forEach((ck) => {
-        ck.checked = true;
-
-        let action = ck.checked
-          ? checkUpChecklistAction(ck)
-          : undoChecklistAction(ck);
-
-        action
+        checkUpChecklistAction(ck)
           .then(() => (carousel.value = false))
           .catch(() => notifyError())
           .finally(() => (onRequest.value = false));
