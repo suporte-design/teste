@@ -1,0 +1,10 @@
+:root {
+    --flip-color-primary: #ff56a1;
+    --flip-color-dark-1: #2f3235;
+    --flip-border-radius: 24px;
+}
+
+nav {
+    color: #eb006a;
+    background-image: linear-gradient(to right bottom, #ff56a1, #fb4893, #f63886, #f12478, #eb006a);
+}

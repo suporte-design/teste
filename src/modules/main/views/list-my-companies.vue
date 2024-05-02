@@ -7,15 +7,7 @@
         <q-icon name="expand_more" class="q-ml-sm" />
       </template>
     </div>
-    <q-menu
-      class="q-mt-lg full-width"
-      :max-width="
-        filterCompanies(getCompaniesRegisteredList).length > 1
-          ? '300px'
-          : '250px'
-      "
-      :offset="[5, 10]"
-    >
+    <q-menu class="q-mt-lg full-width" max-width="260px">
       <q-list
         bordered
         padding
@@ -57,13 +49,11 @@ export default defineComponent({
     const { getCompaniesRegisteredList } = homeNamespace.useGetters([
         "getCompaniesRegisteredList",
       ]),
-      {
-        fetchCompaniesRegisteredList,
-        setInRequestDash,
-      } = homeNamespace.useActions([
-        "fetchCompaniesRegisteredList",
-        "setInRequestDash",
-      ]),
+      { fetchCompaniesRegisteredList, setInRequestDash } =
+        homeNamespace.useActions([
+          "fetchCompaniesRegisteredList",
+          "setInRequestDash",
+        ]),
       { partner } = partnerNamespaced.useGetters({ partner: "getPartner" });
 
     const filterCompanies = (companies) =>

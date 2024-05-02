@@ -1,0 +1,17 @@
+@import url(./base.css);
+
+.flip-color-primary {
+    color: var(--flip-color-primary);
+}
+
+.flip-bg-primary {
+    background-color: var(--flip-color-primary);
+}
+
+.flip-bg-secondary {
+    background-color: var(--flip-color-dark-1);
+}
+
+.flip-border-radius-24 {
+    border-radius: var(--flip-border-radius)
+}
