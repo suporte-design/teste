@@ -1,14 +1,13 @@
 <template>
   <div>
     <dash-title class="q-mb-lg" />
-
     <q-carousel
       animated
       infinite
       v-model="slide_header"
       :arrows="getPublicHeader.length > 1"
       v-if="getPublicHeader.length"
-      style="height: 280px; "
+      style="height: 280px"
     >
       <q-carousel-slide
         :name="1"
@@ -30,8 +29,8 @@
       <div class="row">
         <div class="col-12 col-md-4 q-mt-xl">
           <div
-            class="q-mt-lg text-weight-bold "
-            style="font-size: 20pt;"
+            class="q-mt-lg text-weight-bold"
+            style="font-size: 20pt"
             v-html="$t('menu.missions')"
           />
           <div
@@ -55,7 +54,7 @@
         </div>
         <div v-else class="col-12 col-md-8 q-mb-lg q-ml-auto row dash-grid">
           <div
-            class="full-width full-height q-mt-md  text-center bg-white no_data_side"
+            class="full-width full-height q-mt-md text-center bg-white no_data_side"
             v-html="$t('dashboard.flip.missions_not_found')"
           />
         </div>
@@ -64,7 +63,7 @@
 
     <page-title
       v-if="getCompaniesList.length"
-      style="margin-top: 2vh;"
+      style="margin-top: 2vh"
       class="q-pl-lg dash-title"
       :title="$t('dashboard.flip.my_companies')"
     />
@@ -159,20 +158,12 @@ export default defineComponent({
       logo: "getPartnerParentLogo",
     });
 
-    const {
-        getAvaibleMissions,
-        getPublicHeader,
-      } = missionNamespace.useGetters([
-        "getAvaibleMissions",
-        "getPublicHeader",
-      ]),
-      {
-        fetchAvaibleMissions,
-        fetchPublicHeader,
-      } = missionNamespace.useActions([
-        "fetchAvaibleMissions",
-        "fetchPublicHeader",
-      ]);
+    const { getAvaibleMissions, getPublicHeader } = missionNamespace.useGetters(
+        ["getAvaibleMissions", "getPublicHeader"]
+      ),
+      { fetchAvaibleMissions, fetchPublicHeader } = missionNamespace.useActions(
+        ["fetchAvaibleMissions", "fetchPublicHeader"]
+      );
 
     const { getFlipThumb, getCompaniesList } = homeNamespace.useGetters([
         "getFlipThumb",

@@ -11,13 +11,17 @@
         <div class="q-pr-md q-pl-md text-center">
           <img :src="data.logo_foto_link" />
         </div>
+        <div class="terms-content scroll" v-if="data.biography">
+          <quill-editor
+            :value="{ ops: JSON.parse(data.biography) }"
+            :disabled="state.disabled"
+            :options="state.editorOption"
+          />
+        </div>
         <div
-          class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
-          v-html="
-            data.biography
-              ? data.biography
-              : $t('dashboard.flip.subscribe_msg', { name: data.nome })
-          "
+          v-else
+          class="text-justify q-mt-md q-mb-md q-pa-md"
+          v-html="$t('dashboard.flip.subscribe_msg', { name: data.nome })"
         />
       </q-card-section>
       <q-card-actions align="right" v-if="showActions">
@@ -34,12 +38,17 @@
 </template>
 
 <script>
+import quillEditor from "@/modules/main/components/quillEditor";
 import { useActions } from "vuex-composition-helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
-import { defineComponent, ref } from "vue";
+import { defineComponent, reactive, ref } from "vue";
 
 export default defineComponent({
   name: "ModalFlipPartnerSubscribe",
+
+  components: {
+    quillEditor,
+  },
 
   props: {
     data: {
@@ -84,10 +93,24 @@ export default defineComponent({
       });
     };
 
-    return {
-      in_request,
-      subscribePartner,
-    };
+    const state = reactive({
+      editorOption: {
+        readOnly: true,
+        theme: "snow",
+        modules: {
+          toolbar: false,
+        },
+      },
+      disabled: true,
+    });
+
+    return { state, in_request, subscribePartner };
   },
 });
 </script>
+<style lang="scss" scoped>
+.terms-content {
+  max-height: 90vh;
+  max-width: 900px;
+}
+</style>

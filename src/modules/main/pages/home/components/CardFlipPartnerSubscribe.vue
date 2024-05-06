@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="default-rounded card-border" style="min-height: 300px">
+  <q-card flat class="default-rounded card-border" style="min-height: 240px">
     <div class="q-pr-md q-pl-md text-center">
       <img
         :src="data.logo_foto_link"
@@ -15,14 +15,6 @@
           style="font-size: 14pt"
         >
           {{ data.nome }}
-        </div>
-
-        <div class="q-mt-md">
-          {{
-            data.biography
-              ? data.biography
-              : $t("dashboard.flip.cards.no_biography", { company: data.nome })
-          }}
         </div>
       </q-item-label>
     </div>
