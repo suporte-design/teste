@@ -11,14 +11,14 @@
     />
 
     <div
-      v-if="formatOptions(docTypes).length"
+      v-if="formatOptionsHelper(docTypes).length"
       class="q-pa-xs text-white bg-red-3 q-mb-md text-weight-medium text-justify"
     >
       <ul>
         <li
           :key="i"
           v-html="doc.label"
-          v-for="(doc, i) in formatOptions(docTypes)"
+          v-for="(doc, i) in formatOptionsHelper(docTypes)"
         />
       </ul>
     </div>
@@ -35,7 +35,7 @@
       />
     </div>
 
-    <q-card class="q-mx-md q-mb-lg " flat>
+    <q-card class="q-mx-md q-mb-lg" flat>
       <div class="q-pa-sm q-pl-md" v-html="$t('account.my_docs.docs')" />
       <q-separator />
       <div v-if="getUserDocuments.length">
@@ -45,7 +45,7 @@
             class="q-pr-md q-pl-md"
             :class="{ 'bg-grey-2': isOdd(i + 1) }"
           >
-            <div class="row no-wrap full-width items-center  q-pa-sm">
+            <div class="row no-wrap full-width items-center q-pa-sm">
               <div>
                 <b>{{ $t("account.my_docs.doc_type") }} </b>
                 {{ item.slug_doc }}
@@ -130,6 +130,18 @@ export default {
               )
           );
 
+    const formatOptionsHelper = (options) =>
+      options
+        .map((option) => ({
+          value: option.id,
+          label: option.helper,
+          slug: option.slug,
+        }))
+        .filter(
+          (option) =>
+            !getUserDocuments.value.some((doc) => doc.slug_doc === option.slug)
+        );
+
     onMounted(() => {
       fetchUserDocs();
       fetchDocsTypes();
@@ -143,6 +155,7 @@ export default {
       getUserDocuments,
       isOdd,
       formatOptions,
+      formatOptionsHelper,
       closeModal: () => (showModal.value = false),
     };
   },

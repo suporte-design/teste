@@ -15,3 +15,7 @@
 .flip-border-radius-24 {
     border-radius: var(--flip-border-radius)
 }
+
+.flip-hidden {
+    display: none;
+}

@@ -26,7 +26,7 @@ import Jquery from "jquery";
  * set jquery function
  * @type {(function(*=): *)|*}
  */
-window.$ = Jquery;
+window.$ = Jquery
 
 createApp(App)
 .use(store)
