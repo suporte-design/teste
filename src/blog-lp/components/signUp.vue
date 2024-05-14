@@ -25,8 +25,7 @@
     background-image: url('../../assets/background-blog-lp.png');
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: center;
-    border-radius: 24px;
+    border-radius: 18px;
     max-width: 1167px;
     max-height: 675px;
     padding: 49px 19px 30px 19px;
@@ -56,20 +55,21 @@
 }
 
 .sign-up-description div p:first-child {
-    color: var(--flip-color-primary);
+    color: #c270ab;
     font-weight: 900;
-    font-size: min(17.46px, max(2vw, 22px));
+    font-size: max(17.46px, min(2vw, 22px));
 }
 
 .sign-up-description > div p:last-child {
-    color: #000;
-    font-size: min(12px, max(2vw, 16.79px));
+    color: #000000;
+    font-size: max(12px, min(2vw, 16px));
     font-weight: normal;
 }
 
 @media ( min-width: 599.99px ) {
     .sign-up {
         padding: 49px;
+        border-radius: 32px;
     }
 
     .sign-up > div {
