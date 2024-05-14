@@ -50,7 +50,7 @@
     flex-wrap: wrap; 
     align-items: center;
     justify-content: center; 
-    gap: 38px;
+    gap: 40px;
     margin-top: 45px;
 }
 

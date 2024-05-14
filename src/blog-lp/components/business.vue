@@ -44,8 +44,21 @@ const steps = [
 
 .online-business h4 > div > span {
     text-align: center;
-    border-bottom: 2px solid var(--flip-color-primary)
+    position: relative;
 }
+
+
+.online-business h4 > div > span::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 94%;
+    height: 3px; /* adjust the border width as needed */
+    background-color: var(--flip-color-primary);
+    transform-origin: 0 100%;
+    transform: rotate(-2deg); /* adjust the rotation angle as needed */
+  }
 
 .online-business .online-business-steps {
     display: flex;
@@ -106,7 +119,7 @@ const steps = [
     }
 
     .online-business .online-business-step p {
-        width: 240px;
+        width: 250px;
         margin: 12px auto 0 auto;
         max-width: 67%;
     }
