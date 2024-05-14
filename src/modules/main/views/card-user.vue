@@ -176,7 +176,6 @@ export default {
   },
 
   components: { Avatar },
-
 };
 </script>
 <style scoped>

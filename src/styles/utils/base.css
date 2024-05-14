@@ -2,6 +2,22 @@
     --flip-color-primary: #ff56a1;
     --flip-color-dark-1: #2f3235;
     --flip-border-radius: 24px;
+    --flipnet-font-sm-mobile: 3.2vw;
+    --flipnet-font-md-medium-mobile: 4.5vw;
+    --flipnet-font-md-mobile: 6.5vw;
+    --flipnet-font-lg-mobile: 7.5vw;
+    --flipnet-font-xl-mobile: 9.3vw;
+    --flipnet-font-xs: 0.75rem;
+    --flipnet-font-sm: 0.875rem;
+    --flipnet-font-md: 1rem;
+    --flipnet-font-lg: 1.125rem;
+    --flipnet-font-xl: 1.25rem;
+    --flipnet-font-2xl: 1.5rem;
+    --flipnet-font-3xl: 2rem;
+    --flipnet-font-4xl: 2.375rem;
+    --flipnet-font-5xl: 3rem;
+    --flipnet-font-6xl: 3.75rem;
+    --flipnet-font-7xl: 4.063rem;
 }
 
 nav {
