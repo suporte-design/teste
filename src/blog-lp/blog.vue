@@ -9,7 +9,7 @@
 <script setup>
    import signUp from './components/signUp.vue';
    import partners from './components/partners.vue';
-   import onlineBusiness from './components/onlineBusiness.vue'
+   import onlineBusiness from './components/business.vue'
 //    import divulgation from './components/blogDivulgation.vue';
 </script>
 <style>
