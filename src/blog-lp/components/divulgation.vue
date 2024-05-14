@@ -1,7 +1,7 @@
 <template>
     <section class="divulgation">
         <h4>Não se preocupe com a divulgação, <span>nós te ajudamos</span></h4>
-        <div class="list-divulgation">
+        <!-- <div class="list-divulgation">
             <details>
                 <summary class="item-active">
                     <span>Revendedor</span>
@@ -15,7 +15,7 @@
                     </p>
                 </div>
             </details>
-        </div>
+        </div> -->
     </section>
 </template>
 <style scoped>

@@ -3,14 +3,14 @@
         <signUp />
         <partners />
         <onlineBusiness />
-        <!-- <divulgation /> -->
+        <divulgation />
     </div>
 </template>
 <script setup>
    import signUp from './components/signUp.vue';
    import partners from './components/partners.vue';
    import onlineBusiness from './components/business.vue'
-//    import divulgation from './components/blogDivulgation.vue';
+   import divulgation from './components/divulgation.vue';
 </script>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');

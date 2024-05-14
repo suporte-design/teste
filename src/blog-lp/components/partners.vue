@@ -48,8 +48,8 @@
 .brands-logos {
     display: flex;
     flex-wrap: wrap; 
-    justify-content: center;
-    align-items: center; 
+    align-items: center;
+    justify-content: center; 
     gap: 38px;
     margin-top: 45px;
 }
@@ -60,5 +60,11 @@
     align-items: center;
     width: 110px;
     max-height: 20px;
+}
+
+@media ( min-width: 920px ) {
+    .brands-logos {
+        justify-content: space-between;
+    }
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
     <section class="online-business">
         <h4>
-            <div>Seu negócio online</div>
+            <div>Seu negócio <em>online</em></div>
             <div>em <span>3 passos</span></div>
         </h4>
         <div class="online-business-steps">
@@ -32,6 +32,15 @@ const steps = [
     font-weight: bold;
     color: #5E5E5E;
 }
+
+.online-business div:first-child {
+    font-weight: 600;
+}
+
+.online-business div:last-child {
+    font-weight: 700;
+}
+
 
 .online-business h4 > div > span {
     text-align: center;
@@ -67,7 +76,9 @@ const steps = [
     max-width: 52%;
     text-align: center;
     margin: 12px auto 0 auto;
-    font-size: max(16px min(2vw, 18px));
+    font-size: max(16px, min(2vw, 18px));
+    font-weight: 500;
+    color: #5E5E5E;
 }
 
 @media (min-width: 599.99px) {
@@ -95,8 +106,9 @@ const steps = [
     }
 
     .online-business .online-business-step p {
-        width: max-content;
+        width: 240px;
         margin: 12px auto 0 auto;
+        max-width: 67%;
     }
 
     .online-business {
