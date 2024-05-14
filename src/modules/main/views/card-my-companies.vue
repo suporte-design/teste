@@ -1,11 +1,11 @@
 <template>
   <q-separator spaced v-if="i" />
-  <q-item>
-    <q-item-section>
-      <q-img :src="company.logo_foto_link" />
-    </q-item-section>
-    <q-item-section class="q-pl-md">
-      <div class="full-width text-right q-mb-sm">
+  <q-card flat>
+    <q-item>
+      <q-item-section avatar>
+        <img :src="company.logo_foto_link" style="width: 120px" />
+      </q-item-section>
+      <q-item-section>
         <q-badge
           rounded
           :color="company.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
@@ -15,32 +15,49 @@
             class="q-mr-sm"
             :name="company.partners[0].approved == 1 ? 'done' : 'pending'"
           />
-          {{ company.partners[0].approved == 1 ? "Aprovado" : "Em análise" }}
+          {{
+            company.partners[0].approved == 1
+              ? $t("dashboard.flip.cards.approved")
+              : $t("dashboard.flip.cards.pending")
+          }}
         </q-badge>
-      </div>
+      </q-item-section>
+    </q-item>
+    <q-card-actions align="around">
       <q-btn
-        dense
         color="black"
         class="full-width"
-        @click="login(company.slug)"
         :loading="in_request"
+        @click="login(company.slug)"
         :disabled="company.partners[0].approved != 1"
-        :label="$t($t('dashboard.flip.cards.access'))"
+        :label="$t('dashboard.flip.cards.access')"
       />
-    </q-item-section>
-  </q-item>
+      <q-btn
+        color="blue-8"
+        class="full-width q-mt-sm"
+        @click="modal = true"
+        :label="$t('dashboard.flip.cards.details')"
+      />
+    </q-card-actions>
+    <ModalFlipPartnerSubscribe
+      :data="company"
+      v-model="modal"
+      :showActions="false"
+    />
+  </q-card>
 </template>
 
 <script>
+import ModalFlipPartnerSubscribe from "../pages/home/components/ModalFlipPartnerSubscribe.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
-// import { useRouter } from "vue-router";
 
 const authNamespace = createNamespacedHelpers("auth");
-// viewsNamespace = createNamespacedHelpers("views");
 
 export default defineComponent({
   name: "card-my-companies",
+
+  components: { ModalFlipPartnerSubscribe },
 
   props: {
     company: {
@@ -50,7 +67,8 @@ export default defineComponent({
   },
 
   setup() {
-    const in_request = ref(false);
+    const modal = ref(false),
+      in_request = ref(false);
 
     const { signInByDashboard } = authNamespace.useActions([
       "signInByDashboard",
@@ -64,7 +82,7 @@ export default defineComponent({
       });
     };
 
-    return { in_request, login };
+    return { modal, in_request, login };
   },
 });
 </script>

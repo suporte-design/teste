@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="default-rounded card-border" style="min-height: 300px;">
+  <q-card flat class="default-rounded card-border" style="min-height: 300px">
     <div class="q-pr-md q-pl-md text-center">
       <img
         :src="data.logo_foto_link"
@@ -7,12 +7,12 @@
           'q-mt-xl': !isMobile,
           'q-mt-md': isMobile,
         }"
-        style="height: 4.5em;"
+        style="height: 4.5em"
       />
       <q-item-label lines="3" class="text-justify q-mt-lg q-mb-sm">
         <div
           class="text-uppercase text-weight-bolder text-center"
-          style="font-size: 14pt;"
+          style="font-size: 14pt"
         >
           {{ data.nome }}
         </div>
@@ -27,46 +27,13 @@
       </q-item-label>
     </div>
 
-    <!-- Modal -->
-    <q-dialog v-if="modal" v-model="modal" persistent>
-      <q-card>
-        <q-bar class="bg-black">
-          <q-space />
-          <q-btn dense flat color="white" icon="close" v-close-popup>
-            <q-tooltip>{{ $t("global.close") }}</q-tooltip>
-          </q-btn>
-        </q-bar>
-        <q-card-section>
-          <div class="q-pr-md q-pl-md text-center">
-            <img :src="data.logo_foto_link" />
-          </div>
-          <div
-            class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md"
-            v-html="
-              data.biography
-                ? data.biography
-                : $t('dashboard.flip.subscribe_msg', { name: data.nome })
-            "
-          />
-        </q-card-section>
-        <q-card-actions align="right">
-          <q-btn
-            flat
-            color="black"
-            v-close-popup
-            :label="$t('global.cancel')"
-          />
-          <q-btn
-            color="black"
-            :loading="in_request"
-            :label="$t('global.confirm')"
-            @click="subscribePartner(data.slug)"
-          />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
+    <ModalFlipPartnerSubscribe
+      :data="data"
+      @close="modal = false"
+      v-model="modal"
+    />
   </q-card>
-  <div class="q-pa-sm" style="margin-top:-65px;">
+  <div class="q-pa-sm" style="margin-top: -65px">
     <q-card-actions class="row q-col-gutter-sm" v-if="!isMobile">
       <div class="col-6" v-if="hasLinkStore()">
         <q-btn
@@ -95,7 +62,7 @@
     </q-card-actions>
     <q-card-actions
       class="row q-col-gutter-sm"
-      style="margin-top:-50px;"
+      style="margin-top: -50px"
       v-else
     >
       <div class="col-12" v-if="hasLinkStore()">
@@ -121,13 +88,17 @@
 </template>
 
 <script>
-import { useGetters, useActions } from "vuex-composition-helpers";
-import { notifySuccess } from "@/shared/helpers/notify";
+import ModalFlipPartnerSubscribe from "./ModalFlipPartnerSubscribe.vue";
+import { useGetters } from "vuex-composition-helpers";
 import { defineComponent, ref } from "vue";
 import { useQuasar } from "quasar";
 
 export default defineComponent({
   name: "CardFlipPartnerSubscribe",
+
+  components: {
+    ModalFlipPartnerSubscribe,
+  },
 
   props: {
     data: {
@@ -144,31 +115,8 @@ export default defineComponent({
     const isMobile = $q.screen.width < 700;
 
     const { partner } = useGetters({
-        partner: "partner/getPartner",
-      }),
-      {
-        subscribe,
-        fetchCompaniesList,
-        handleDashboardServices,
-        fetchCompaniesRegisteredList,
-      } = useActions({
-        subscribe: "home/fetchSubscribePartner",
-        fetchCompaniesList: "home/fetchCompaniesList",
-        handleDashboardServices: "home/handleDashboardServices",
-        fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
-      });
-
-    const subscribePartner = (slug_parent) => {
-      in_request.value = true;
-      subscribe({ slug_parent, utm_source: "flipnet" }).then(() => {
-        notifySuccess("Inscrição realizada com sucesso!");
-        modal.value = false;
-        in_request.value = false;
-        fetchCompaniesRegisteredList();
-        fetchCompaniesList();
-        handleDashboardServices();
-      });
-    };
+      partner: "partner/getPartner",
+    });
 
     const hasLinkStore = () => {
       if (!props.data.parameters) return false;
@@ -176,8 +124,8 @@ export default defineComponent({
     };
 
     const redirectToStore = () => {
-      const param = hasLinkStore();
-      const link = param.value.split("?")[0];
+      const param = hasLinkStore(),
+        link = param.value.split("?")[0];
 
       window.open(link, "_blank");
     };
@@ -187,7 +135,6 @@ export default defineComponent({
       partner,
       isMobile,
       in_request,
-      subscribePartner,
       hasLinkStore,
       redirectToStore,
     };

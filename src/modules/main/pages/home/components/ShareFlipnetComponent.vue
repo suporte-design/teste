@@ -3,7 +3,7 @@
     position="right"
     class="page-sticky"
     :offset="[18, 18]"
-    v-if="in_request"
+    v-if="in_request && showSticky"
   >
     <q-fab icon="add" direction="left" color="black">
       <q-fab-action
@@ -29,6 +29,7 @@ export default defineComponent({
   name: "ShareFlipnetComponent",
 
   setup() {
+    const showSticky = ref(true);
     const in_request = ref(false);
 
     const { fetchParametersByKeys } = useActions({
@@ -50,7 +51,10 @@ export default defineComponent({
         });
       });
 
-      return formatedNetworks.filter((e) => e.link);
+      const result = formatedNetworks.filter((e) => e.link);
+      showSticky.value = result.length > 0;
+
+      return result;
     };
 
     onMounted(() => {
@@ -60,9 +64,10 @@ export default defineComponent({
     });
 
     return {
-      partner,
       links,
+      partner,
       in_request,
+      showSticky,
       formatNetworks,
       redirect: (url) => window.open(url, "_blank"),
     };

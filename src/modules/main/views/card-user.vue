@@ -65,12 +65,16 @@
               ></q-item-section>
             </q-item>
             <div v-if="checkIfPartnerAllowsPWA">
-              <div v-if="isApple() && !checkIfIsPWA && !pwaInstalledApple || 
-              pwaInstallationStatus && !checkIfIsPWA">
-                <q-separator/>
+              <div
+                v-if="
+                  (isApple() && !checkIfIsPWA && !pwaInstalledApple) ||
+                  (pwaInstallationStatus && !checkIfIsPWA)
+                "
+              >
+                <q-separator />
                 <q-item clickable @click="installPWA">
                   <q-item-section avatar>
-                    <q-icon size="1.5em" name="download"/>
+                    <q-icon size="1.5em" name="download" />
                   </q-item-section>
                   <q-item-section>
                     <span class="text-weight-light">
@@ -83,7 +87,7 @@
             <q-separator />
             <q-item clickable v-close-popup @click="signOut">
               <q-item-section avatar>
-                <q-icon size="1.5em" name="logout"/>
+                <q-icon size="1.5em" name="logout" />
               </q-item-section>
               <q-item-section>
                 <span class="text-weight-light">
@@ -99,30 +103,47 @@
 </template>
 
 <script>
-import { useStore, useActions, useGetters, createNamespacedHelpers } from "vuex-composition-helpers";
+import {
+  useStore,
+  useActions,
+  useGetters,
+  createNamespacedHelpers,
+} from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 import { flipPWA } from "../../../pwa";
 import { useQuasar, Platform } from "quasar";
 import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
 
 export default {
   name: "card-user",
+
+  props: {
+    checkIfPartnerAllowsPWA: {
+      type: String,
+    },
+    checkIfIsPWA: {
+      type: String,
+    },
+  },
+
+  components: { Avatar },
+
   setup() {
     const $q = useQuasar();
     const store = useStore();
     const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store, Platform)
-    const siteOpenedByPwa = flipPWA.siteOpenedByPwa()
-    const pwaInstalledApple = checkIfPwaInstalledApple()
+    const pwaActions = new flipPWA($q, store, Platform);
+    const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
+    const pwaInstalledApple = checkIfPwaInstalledApple();
 
     const { useState } = createNamespacedHelpers("auth");
 
     const { totalPoints, partner } = useGetters({
-        totalPoints: "home/getRewardPoints",
-        partner: "partner/getPartner",
-      });
-      
+      totalPoints: "home/getRewardPoints",
+      partner: "partner/getPartner",
+    });
+
     const { user } = useState(["user"]);
 
     const { signOutAction, totalPointsAction } = useActions({
@@ -135,10 +156,10 @@ export default {
     );
 
     const pwaInstallationStatus = computed(() => {
-      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null
-    })
+      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
+    });
 
-    const isApple = () => pwaActions.isApple()
+    const isApple = () => pwaActions.isApple();
 
     const signOut = () =>
       signOutAction().finally(() => {
@@ -146,6 +167,8 @@ export default {
       });
 
     const installPWA = () => pwaActions.install();
+
+    onMounted(() => totalPointsAction());
 
     return {
       user,
@@ -161,26 +184,11 @@ export default {
       pwaInstalledApple,
     };
   },
-  
-  mounted() {
-    this.totalPointsAction()
-  },
-
-  props: {
-    checkIfPartnerAllowsPWA: {
-      type: String,
-    },
-    checkIfIsPWA: {
-      type: String
-    }
-  },
-
-  components: { Avatar },
 };
 </script>
 <style scoped>
-  .user-first-name {
-    display: flex;
-    align-items: center;
-  }
+.user-first-name {
+  display: flex;
+  align-items: center;
+}
 </style>
