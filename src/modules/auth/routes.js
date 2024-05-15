@@ -55,6 +55,15 @@ export default [
     ],
   },
   {
+    path: "/blog-sign-up",
+    name: "sign.blog",
+    component: () => import("./pages/sign-up/blog-flipnet/SignupBlogPage"),
+    meta: {
+      //persistSlug: true,
+      noAuth: true,
+    },
+  },
+  {
     path: "/:slug/redirect/:routeName",
     name: "redirect-login",
     component: () => import("./pages/ConfigRedirectComponent"),
