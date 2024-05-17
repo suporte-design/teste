@@ -57,7 +57,7 @@ export default [
   {
     path: "/blog-sign-up",
     name: "sign.blog",
-    component: () => import("./pages/sign-up/blog-flipnet/SignupBlogPage"),
+    component: () => import("./pages/signup-blog-flipnet/SignupBlogPage"),
     meta: {
       //persistSlug: true,
       noAuth: true,

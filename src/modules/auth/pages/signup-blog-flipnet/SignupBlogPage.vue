@@ -21,7 +21,7 @@ import FormComponent from "./components/FormComponent.vue";
     background: #f0f0f0;
     .q-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
     }
   }

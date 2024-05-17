@@ -1,0 +1,62 @@
+import {
+  validateCelular,
+  validateCPF,
+  validateEmail,
+  validateSlug,
+  validateCNPJ,
+} from "./services";
+import i18n from "@/i18n/wrappers/i18n";
+
+const t = i18n.global.t;
+
+// Função de validação genérica
+async function validateField(validator, value, slug = "flipnet") {
+  let success = true;
+  let failMessage = "";
+  await validator(value, slug)
+    .then(() => (success = true))
+    .catch(({ data, errors }) => {
+      success = false;
+      // Assume que a chave do erro é o nome da função sem 'validate'
+      const errorKey = validator.name.replace("validate", "").toLowerCase();
+
+      failMessage = errorKey == "slug" ? data.message : errors[errorKey][0];
+    });
+
+  return success || failMessage;
+}
+
+export function emailRule(value, slug) {
+  return validateField(validateEmail, value, slug);
+}
+
+export function celularRule(value, slug) {
+  return validateField(validateCelular, value, slug);
+}
+
+export function cpfRule(value, slug) {
+  return validateField(validateCPF, value, slug);
+}
+
+export function cnpjRule(value, slug) {
+  return validateField(validateCNPJ, value, slug);
+}
+
+export function slugRule(value, slug) {
+  return validateField(validateSlug, value, slug);
+}
+
+export function dateRule(value) {
+  const minAge = 18,
+    maxAge = 100;
+
+  return (
+    (value >= new Date().getFullYear() - minAge &&
+      value <= new Date().getFullYear() - maxAge) ||
+    `Idade inválida`
+  );
+}
+
+export function requiredRule(value, field) {
+  return (value && value.length > 0) || t("signup.required", { field });
+}
