@@ -11,6 +11,13 @@ export default [
     },
   },
   {
+    path: "/blog-lp",
+    component: () => import("../../blog-lp/blog.vue"),
+    meta: {
+      noAuth: true,
+    },
+  },
+  {
     path: "/certificate/course/:slug",
     name: "public.course.certificate",
     component: () => import("./pages/course/public.certificate"),

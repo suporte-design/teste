@@ -25,7 +25,7 @@
             </template>
 
             <q-separator vertical />
-            <card-user :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"/>
+            <card-user :checkIfIsPWA="checkIfIsPWA" :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"/>
           </div>
         </q-toolbar>
       </q-header>
@@ -44,11 +44,12 @@
 
       <div v-if="checkIfPartnerAllowsPWA">
         <q-page-sticky 
-        v-if="isApple() && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage && !pwaInstalledApple || 
-        pwaInstallationStatus && !siteOpenedByPwa && iconPlatform && !checkStatusIconInLocalStorage"
+        v-if="isApple() && !checkIfIsPWA && iconPlatform && !checkStatusIconInLocalStorage && !pwaInstalledApple || 
+        pwaInstallationStatus && !checkIfIsPWA && iconPlatform && !checkStatusIconInLocalStorage"
         position="bottom-right" :offset="[18, 18]" id="floating-button-pwa">
-          <q-btn square padding="sm" fab class="flip-bg-secondary" @click="installPWA">
+          <q-btn square padding="sm" fab class="flip-bg-secondary row items-center" @click="installPWA">
             <img :src="iconPlatform" width="32px" alt="" />
+            <b class="gt-sm text-white text-capitalize q-pl-xs">Instalar aplicativo</b>
           </q-btn>
         </q-page-sticky>
       </div>
@@ -109,7 +110,6 @@ export default {
     const store = useStore();
     const { pwa } = store.state;
     const pwaActions = new flipPWA($q, store, Platform)
-    const siteOpenedByPwa = flipPWA.siteOpenedByPwa()
     const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage()
     const pwaInstalledApple = checkIfPwaInstalledApple();
     const checkIfPartnerAllowsPWA = ref(null)
@@ -163,9 +163,12 @@ export default {
     })
 
     const pwaInstallationStatus = computed(() => {
-      console.log('PWA FLIP INSTALLATION STATUS')
       return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null
     });
+
+    const checkIfIsPWA = computed(() => {
+      return pwa.isPWA ? pwa.isPWA : null
+    })
 
     return {
       user,
@@ -177,7 +180,7 @@ export default {
       getSwitchCompanies,
       androidIcon,
       iconPlatform,
-      siteOpenedByPwa,
+      checkIfIsPWA,
       installPWA,
       pwaInstallationStatus,
       isApple,

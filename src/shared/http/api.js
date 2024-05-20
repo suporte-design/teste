@@ -42,7 +42,11 @@ const /**
    * base url from default
    * @type {string}
    */
-  baseURL = urls.baseURL;
+  baseURL = urls.baseURL,
+  /**
+   * base url from front
+   */
+  baseFrontUrl = urls.baseFrontUrl;
 
 /**
  * create api resource
@@ -54,13 +58,13 @@ const api = axios.create({
 });
 
 api.interceptors.response.use(
-  function(response) {
+  function (response) {
     // Any status code that lie within the range of 2xx cause this function to trigger
     // Do something with response data
 
     return response.data;
   },
-  function(error) {
+  function (error) {
     if (error.response.status === 401) {
       store.dispatch("auth/signOutAction").then(() => {
         window.location.reload();
@@ -78,6 +82,7 @@ export {
   baseUrlAdmin,
   baseUrlOMS,
   baseUrlCC,
+  baseFrontUrl,
   baseUrlXmailing,
   baseUrlReward,
   baseUrlLearning,

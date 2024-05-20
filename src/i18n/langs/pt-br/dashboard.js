@@ -2,7 +2,7 @@ export default {
   card_user: {
     my_account: "Meus dados",
     id: "ID: {id}",
-    install_pwa: 'Instalar aplicativo',
+    install_pwa: "Instalar aplicativo",
     how_to_earn: "Como Ganhar Mais Créditos",
     my_points: "Meus Créditos: <strong>{value}</strong>",
     exit: "Sair",
@@ -74,7 +74,11 @@ export default {
     cards: {
       exit: "Sair do programa",
       access: "Acessar",
+      details: "Detalhes",
       subscribe: "Inscrever-se",
+
+      approved: "Aprovado",
+      pending: "Em análise",
 
       no_biography:
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Meus Programas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',

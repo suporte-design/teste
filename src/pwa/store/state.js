@@ -1,5 +1,6 @@
 const state = {
-    pwaPromptInstall: null
+    pwaPromptInstall: null,
+    isPWA: null
 }
 
 export default state
