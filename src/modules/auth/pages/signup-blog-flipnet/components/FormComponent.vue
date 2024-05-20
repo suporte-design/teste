@@ -83,10 +83,14 @@ async function onSubmit() {
   if (step.value < 3) step.value++;
   else {
     await recaptchaLoaded();
-    let token = await executeRecaptcha("login");
+    let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
-    storeSignUp({ ...filteredData, pf_pj: selectedPartnerType.value, token })
+    storeSignUp({
+      ...filteredData,
+      pf_pj: selectedPartnerType.value,
+      recaptcha_response: recaptchaToken,
+    })
       .then(() => step.value++)
       .catch(() => notifyError("Erro ao cadastrar usuário."));
   }
