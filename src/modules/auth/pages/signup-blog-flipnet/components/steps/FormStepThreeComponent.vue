@@ -1,17 +1,19 @@
 <template>
-  <div class="q-gutter-md">
-    <div :key="index" v-for="(field, index) in stepFields">
-      <FormInputComponent
-        :stepInput="field"
-        @inputChange="(value) => handleInputChange(value, index)"
-      />
+  <div style="height: 500px">
+    <div class="q-gutter-md">
+      <div :key="index" v-for="(field, index) in stepFields">
+        <FormInputComponent
+          :stepInput="field"
+          @inputChange="(value) => handleInputChange(value, index)"
+        />
+      </div>
     </div>
-
-    <FormActionsComponent
-      @return-form="handleReturn"
-      @next-step="handleStepData"
-    />
   </div>
+  <FormActionsComponent
+    :step="3"
+    @return-form="handleReturn"
+    @next-step="handleStepData"
+  />
 </template>
 
 <script setup>

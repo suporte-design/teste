@@ -2,7 +2,7 @@
   <q-input
     dense
     filled
-    lazy-rules
+    lazy-rules="ondemand"
     v-model="input.value"
     :label="input.label"
     :hint="input.caption"

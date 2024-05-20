@@ -21,7 +21,7 @@ export const formFields = [
     step: 1,
     fields: [
       {
-        name: "name",
+        name: "nome",
         value: "",
         type: "text",
         label: t("signup.fields.complete_name"),

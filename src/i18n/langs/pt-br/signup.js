@@ -21,12 +21,29 @@ export default {
     cpf: "CPF",
     cnpj: "CNPJ",
     birth_date: "Data de nascimento",
+    invalid_birth_date: "Data de nascimento inválida",
     slug: "Digite o identificador para sua lojinha/cupom",
 
     captions: {
       email: "Um email com sua senha será enviado para o endereço.",
       slug: "Coloque uma palavra que faça lembrar você a seus seguidores e clientes.",
     },
+  },
+
+  top_messages: {
+    steps:
+      "<span class='text-weight-bolder'>Crie sua conta</span><br /><div class='text-weight-light'>Em apenas <span class='text-uppercase text-weight-bold text-pink-4'>3 passos</span></div>",
+    success:
+      "<span class='text-weight-bolder text-uppercase'>Parabéns!</span><br /><div class='text-weight-light'><span class='text-uppercase text-weight-bold text-pink-4'>Cadastro finalizado!</span></div>",
+  },
+
+  success_page: {
+    email:
+      "Suas informações de acesso foram enviadas para o seu email: <span class='text-blue'>{ email }</span>",
+    first_access:
+      "<p class='text-wight-bold'>Quando você entrar pela primeira vez, que tal dar uma olhada em nossos principais recursos?</p><p>Você pode criar e personalizar suas lojas online, acompanhar o que está rolando com as empresas, realizar missões e treinamentos profissionalizantes...</p><p>E acredite, estamos aqui para ajudar em <span class='text-weight-bold'>tudo!</span></p><p>Se precisar de uma mãozinha, é só chamar nossa equipe de suporte.</p>",
+    support: "Fale conosco",
+    action: "Acessar minha loja",
   },
 
   opt_in: "Autorizo o uso do meu email e celular para comunicados.",

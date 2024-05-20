@@ -1,39 +1,41 @@
 <template>
-  <div class="q-gutter-md">
-    <div style="margin-top: -20px">
-      <q-radio
-        v-for="(option, i) in partnerTypes"
-        :key="i"
-        v-model="partnerType"
-        :val="option.value"
-        :label="option.label"
-        color="pink-4"
-      />
-    </div>
+  <div style="height: 500px">
+    <div class="q-gutter-md">
+      <div>
+        <q-radio
+          v-for="(option, i) in partnerTypes"
+          :key="i"
+          v-model="partnerType"
+          :val="option.value"
+          :label="option.label"
+          color="pink-4"
+        />
+      </div>
 
-    <template v-for="option in partnerTypes">
-      <template v-if="partnerType == option.value">
-        <div
-          :key="z"
-          v-for="(field, z) in getFieldByType(stepFields, option.value)"
-        >
-          <FormInputComponent
-            :stepInput="field"
-            @inputChange="(value) => handleInputChange(value, field.index)"
-          />
-        </div>
+      <template v-for="option in partnerTypes">
+        <template v-if="partnerType == option.value">
+          <div
+            :key="z"
+            v-for="(field, z) in getFieldByType(stepFields, option.value)"
+          >
+            <FormInputComponent
+              :stepInput="field"
+              @inputChange="(value) => handleInputChange(value, field.index)"
+            />
+          </div>
+        </template>
       </template>
-    </template>
 
-    <template v-if="partnerType == 'pj'">
-      <FormCnaesComponent @getCnaes="setCnaes" />
-    </template>
-
-    <FormActionsComponent
-      @return-form="handleReturn"
-      @next-step="handleStepData"
-    />
+      <template v-if="partnerType == 'pj'">
+        <FormCnaesComponent @getCnaes="setCnaes" />
+      </template>
+    </div>
   </div>
+  <FormActionsComponent
+    :step="2"
+    @return-form="handleReturn"
+    @next-step="handleStepData"
+  />
 </template>
 
 <script setup>

@@ -1,23 +1,20 @@
 <template>
   <q-card-section class="text-center">
     <div style="margin-top: -30px">
-      <h6>
-        <span class="text-weight-bolder">Crie sua conta</span><br />
-        <div class="text-weight-light">
-          Em apenas
-          <span class="text-uppercase text-weight-bold color-pink"
-            >3 passos</span
-          >
-        </div>
-      </h6>
+      <h6
+        v-html="$t('signup.top_messages.' + (step <= 3 ? 'steps' : 'success'))"
+      />
       <img
         :src="getStepImage"
         alt="Flipnet Signup Steper"
-        class="full-width"
         style="margin-top: -30px"
+        :class="{
+          'img-success': step > 3,
+          'full-width': step <= 3,
+        }"
       />
     </div>
-    <hr />
+    <hr v-if="step <= 3" />
   </q-card-section>
 </template>
 
@@ -26,6 +23,7 @@ import { computed, defineProps } from "vue";
 import step1 from "@/assets/steps/1.png";
 import step2 from "@/assets/steps/2.png";
 import step3 from "@/assets/steps/3.png";
+import success from "@/assets/steps/success.png";
 
 const props = defineProps({
   step: {
@@ -43,7 +41,7 @@ const getStepImage = computed(() => {
     case 3:
       return step3;
     default:
-      return null;
+      return success;
   }
 });
 </script>
@@ -57,5 +55,9 @@ $pink: #f16192;
 
 .full-width {
   width: 100%;
+}
+
+.img-success {
+  width: 90px;
 }
 </style>

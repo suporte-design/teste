@@ -47,13 +47,20 @@ export function slugRule(value, slug) {
 }
 
 export function dateRule(value) {
-  const minAge = 18,
-    maxAge = 100;
+  const minAge = 18;
+  const maxAge = 100;
+  const birthDate = new Date(value);
+  const today = new Date();
+
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+    age--;
+  }
 
   return (
-    (value >= new Date().getFullYear() - minAge &&
-      value <= new Date().getFullYear() - maxAge) ||
-    `Idade inválida`
+    (age >= minAge && age <= maxAge) || t("signup.fields.invalid_birth_date")
   );
 }
 
