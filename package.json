@@ -29,6 +29,7 @@
     "rickshaw": "^1.7.1",
     "string-mask": "^0.3.0",
     "tsparticles": "^1.30.4",
+    "uuidv4": "^6.2.13",
     "validations-br": "^1.2.0",
     "vee-validate": "^4.4.6",
     "vue": "^3.0.0",
