@@ -1,13 +1,10 @@
 <template>
   <q-card-section class="text-center">
-    <div style="margin-top: -30px">
-      <h6
-        v-html="$t('signup.top_messages.' + (step <= 3 ? 'steps' : 'success'))"
-      />
+    <div>
+      <slot name="title"></slot>
       <img
         :src="getStepImage"
         alt="Flipnet Signup Steper"
-        style="margin-top: -30px"
         :class="{
           'img-success': step > 3,
           'full-width': step <= 3,

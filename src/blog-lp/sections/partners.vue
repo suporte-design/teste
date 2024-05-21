@@ -24,12 +24,12 @@
     </section>
 </template>
 <script setup>
-   import basicoLogo from '@/assets/brands/basico.png';
-   import simpleOrganicLogo from '@/assets/brands/simple-organic.png';
-   import boticarioLogo from '@/assets/brands/boticario.png';
-   import daveneLogo from '@/assets/brands/davene.png';
-   import souqLogo from '@/assets/brands/souq.png';
-   import idaLogo from '@/assets/brands/ida.png';
+   import basicoLogo from '@/blog-lp/assets/brands/basico.png';
+   import simpleOrganicLogo from '@/blog-lp/assets/brands/simple-organic.png';
+   import boticarioLogo from '@/blog-lp/assets/brands/boticario.png';
+   import daveneLogo from '@/blog-lp/assets/brands/davene.png';
+   import souqLogo from '@/blog-lp/assets/brands/souq.png';
+   import idaLogo from '@/blog-lp/assets/brands/ida.png';
 </script>
 <style scoped>
 .brands {
@@ -60,6 +60,11 @@
     align-items: center;
     width: 110px;
     max-height: 20px;
+}
+
+ul {
+    display: grid;
+    gap: 16px;
 }
 
 @media ( min-width: 920px ) {

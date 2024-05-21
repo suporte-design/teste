@@ -1,15 +1,6 @@
 <template>
   <q-card-section class="text-center">
     <div style="margin-top: -30px">
-      <h6>
-        <span class="text-weight-bolder">Crie sua conta</span><br />
-        <div class="text-weight-light">
-          Em apenas
-          <span class="text-uppercase text-weight-bold color-pink"
-            >3 passos</span
-          >
-        </div>
-      </h6>
       <img
         :src="getStepImage"
         alt="Flipnet Signup Steper"

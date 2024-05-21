@@ -82,7 +82,7 @@ const steps = [
     display: flex;
     color: #fff;
     font-weight: 900;
-    font-size: var(--flipnet-font-md-mobile);
+    font-size: max(32px, min(5vw, 40px));
 }
 
 .online-business .online-business-step p {
@@ -104,13 +104,9 @@ const steps = [
         text-align: center;
         margin: 12px auto 0 auto;
     }
-
-    .online-business .online-business-step-number {
-        font-size: var(--flipnet-font-3xl)
-    }
 }
 
-@media (min-width: 920px) {
+@media (min-width: 1180px) {
     .online-business h4 {
         text-align: left;
         margin: 0px;
