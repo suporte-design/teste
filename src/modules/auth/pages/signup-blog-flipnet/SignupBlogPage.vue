@@ -1,7 +1,11 @@
 <template>
   <div class="auth-content">
     <div class="auth window-width row justify-center items-center">
-      <FormComponent />
+      <FormComponent>
+        <template v-slot:title>
+          <slot name="title"></slot>
+        </template>
+      </FormComponent>
     </div>
   </div>
 </template>

@@ -1,6 +1,10 @@
 <template>
   <q-card class="form">
-    <FormTopComponent :step="step" />
+    <FormTopComponent :step="step">
+      <template v-slot:title>
+        <slot name="title"></slot>
+      </template>
+    </FormTopComponent>
     <q-form @submit="onSubmit" greedy>
       <q-card-section>
         <component
@@ -11,16 +15,17 @@
           :selectedPartnerType="selectedPartnerType"
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
-        <hr class="q-mt-md" />
-        <p>
-          Você já possui uma conta?
+        <!-- <hr class="q-mt-md" />
+        <p class="flex items-center">
+          <span>
+            Você já possui uma conta?
+          </span>
           <a
             :href="baseFrontUrl + '/flipnet/login'"
             rel="noopener noreferrer"
-            class="q-mt-md"
             >Entrar</a
           >
-        </p>
+        </p> -->
       </q-card-section>
     </q-form>
   </q-card>
@@ -35,7 +40,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
-import { baseFrontUrl } from "@/shared/http/api";
+// import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref } from "vue";
 
 const { useActions } = createNamespacedHelpers("auth");

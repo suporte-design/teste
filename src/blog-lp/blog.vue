@@ -1,15 +1,15 @@
 <template>
     <div class="blog-lp">
-        <div class="q-pa-md q-pt-md">
             <signUp />
-            <partners />
-            <onlineBusiness />
-            <divulgation />
-            <talkAboutUs class="gt-sm" />
-            <skills />
-            <solution />
-            <info />
-        </div>
+            <div class="centered">
+                <partners :class="isMobile ? 'q-px-sm' :''"/>
+                <onlineBusiness :class="isMobile ? 'q-px-sm' :''"/>
+                <divulgation :class="isMobile ? 'q-px-sm' :''"/>
+                <talkAboutUs class="gt-sm" :class="isMobile ? 'q-px-sm' :''"/>
+                <skills :class="isMobile ? 'q-px-sm' :''"/>
+                <solution :class="isMobile ? 'q-px-sm' :''"/>
+                <info :class="isMobile ? 'q-px-sm' :''"/>
+            </div>
         <plans />
     </div>
 </template>
@@ -23,6 +23,15 @@
    import solution from '@/blog-lp/sections/solution.vue';
    import info from './sections/info.vue';
    import plans from './sections/plans.vue';
+
+   import { useQuasar } from 'quasar';
+   import { computed } from 'vue';
+
+   const $q = useQuasar();
+
+   const isMobile = computed(() => {
+    return $q.screen.lt.sm
+   })
 </script>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
@@ -31,8 +40,18 @@
         margin: 0px;
     }
 
+    .max-width {
+        max-width: 1167px;
+    }
+
     .blog-lp a {
         text-decoration: none;
+    }
+
+    .blog-lp .centered {
+        max-width: 1167px;
+        padding: 0px 10px;
+        margin: 0 auto
     }
 
     li {
@@ -46,8 +65,6 @@
 
     .blog-lp {
         font-family: "Montserrat", sans-serif !important;
-        max-width: 1167px;
-        margin: 0 auto;
     }
 
     .brands > h4,
@@ -57,5 +74,19 @@
         color: #5E5E5E;
         text-align: center;
         max-width: 80%;
+    }
+
+    
+    .window-width {
+        width: fit-content !important;
+    }
+
+    .auth {
+        background: transparent !important;
+        min-height: 100%;
+    }
+
+    .form {
+        height: fit-content !important;
     }
 </style>

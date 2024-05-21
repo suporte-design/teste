@@ -1,6 +1,6 @@
 <template>
     <section class="plans">
-        <div class="plans-content">
+        <div class="plans-content max-width">
             <div class="plans-inner">
                 <h6>Deixe a tecnologia e o treinamento conosco.</h6>
                 <p>
@@ -51,6 +51,7 @@
     .plans-content {
         padding: 38px 20px;
         position: relative;
+        margin: 0 auto;
     }
 
     .plans-inner {
@@ -169,7 +170,7 @@
         }
 
         .plans-inner {
-            margin-left: 45px !important;
+            margin-left: 0px !important;
         }
 
         .plans-inner h6 {
