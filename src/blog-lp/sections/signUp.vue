@@ -2,24 +2,28 @@
     <section class="sign-up text-white">
         <div>
              <p>Simples e fácil</p>
-             <h4>Sua loja online em minutos:</h4>
+             <h4>Divulgue marcas e tenha uma renda extra</h4>
              <p class="gt-xs sign-up-text">
-                 Divulgue <strong>grandes marcas</strong> através do seu cupom ou link da loja e alcance mais vendas!
+                 Faça parte do <strong>Flip.net</strong> e receba comissões que podem ultrapassar 
+                 <strong>10.000 reais mensais.</strong>
              </p>
              <div class="sign-up-description">
+                 <q-separator vertical class="q-mr-md"/>
                  <div>
-                     <p>+ DE 1K</p>
-                     <p>De produtos</p>
-                 </div>
-                 <q-separator vertical class="q-mx-md"/>
-                 <div>
-                 <p>DIVERSIDADE</p>
-                 <p>De marcas para se afiliar</p>
+                     <p>A gente te ajuda a crescer</p>
+                     <p>
+                        Ao se cadastrar, você terá todo o suporte e
+                        conhecimento necessários para a alcançar suas metas!
+                    </p>
                  </div>
              </div>
         </div>
+   
      </section>
 </template>
+<script setup>
+  
+</script>
 <style scoped>
 .sign-up {
     background-image: url('../../assets/background-blog-lp.png');
@@ -27,21 +31,22 @@
     background-repeat: no-repeat;
     border-radius: 18px;
     max-width: 1167px;
-    max-height: 675px;
     padding: 49px 19px 30px 19px;
     position: relative;
+    display: flex;
 }
 
-
 .sign-up div p {
-    font-size: max(20px, min(3.5vw, 25px));
+    font-size: max(20px, min(4vw, 23px));
     font-weight: 300;
+    color: #FFFDFD;
 }
 
 .sign-up h4 {
     margin: 38px 0px 28px 0px;
-    font-size: max(36.98px, min(5vw, 65px));
+    font-size: max(36.98px, min(5vw, 62px));
     font-weight: bold;
+    color: #FFFCFC;
     line-height: 1.2;
 }
 
@@ -55,14 +60,17 @@
 }
 
 .sign-up-description div p:first-child {
-    color: #c270ab;
+    background: linear-gradient(90deg, rgba(211,105,168,1) 14%, rgba(113,147,185,1) 63%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
     font-weight: 900;
-    font-size: max(17.46px, min(2vw, 22px));
+    font-size: max(14px, min(3vw, 22px));
 }
 
 .sign-up-description > div p:last-child {
     color: #000000;
-    font-size: max(12px, min(2vw, 16px));
+    font-size: max(12px, min(3vw, 15px));
     font-weight: normal;
 }
 
@@ -86,7 +94,7 @@
     }
     
     .sign-up-description {
-        max-width: 427px;
+        max-width: 573px;
     }
 }
 

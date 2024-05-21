@@ -1,0 +1,110 @@
+<template>
+    <section class="talk-about-us">
+        <h4 class="">O que falam sobre nós</h4>
+        <div class="comments">
+            <div class="comment" v-for="( comment, index ) in comments" :key="index">
+                <div>
+                    <p>{{ comment.text }}</p>
+                    <div class="comment-content">
+                        <div class="comment-thumb">
+                            <img :src="comment.author.thumb" :alt="comment.author.name" />
+                        </div>
+                        <div class="comment-inner">
+                            <b>{{ comment.author.name }}</b>
+                            <p>{{ comment.author.office }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+<script setup>
+import eduardo from '@/blog-lp/assets/comments/eduardo.png';
+
+const comments = [
+    { 
+        text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
+        author: {
+            name: 'Eduardo Rosa',
+            office: 'Empresário',
+            thumb: eduardo
+        }
+    },
+    { 
+        text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
+        author: {
+            name: 'Eduardo Rosa',
+            office: 'Empresário',
+            thumb: eduardo
+        }
+    },
+    { 
+        text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
+        author: {
+            name: 'Eduardo Rosa',
+            office: 'Empresário',
+            thumb: eduardo
+        }
+    }
+]
+</script>
+<style scoped>
+.talk-about-us {
+    margin-top: 96px;
+}
+
+.talk-about-us h4 {
+    font-size: max(20px, min(5vw, 32px));
+    text-align: center;
+}
+
+.comments {
+    margin-top: 46px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-left: 1px solid #e6e6eb;
+}
+
+.comments .comment {
+    padding: 1.5rem 2rem;
+    width: calc(100% / 3);
+}
+
+.comments .comment > div > p {
+    text-align: justify;
+    font-size: 16px;
+    color: #6B7280;
+}
+
+.comment-content {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.comment-inner {
+    margin-left: 16px;
+}
+
+.comment-inner b {
+    font-size: 18px;
+    color: #111928;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.comment-inner p {
+    color: #6B7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media (min-width: 1180px) {
+    .comments .comment > div {
+        width: 322px;
+    }
+}
+</style>
