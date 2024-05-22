@@ -83,7 +83,11 @@
 
     .auth {
         background: transparent !important;
-        min-height: 100%;
+        min-height: 100% !important;
+    }
+
+    .sign-up .center .auth p.text-justify {
+        color: #5F6368;
     }
 
     .form {

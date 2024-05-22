@@ -15,7 +15,7 @@
           :selectedPartnerType="selectedPartnerType"
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
-        <!-- <hr class="q-mt-md" />
+        <hr class="q-mt-md" />
         <p class="flex items-center">
           <span>
             Você já possui uma conta?
@@ -25,7 +25,7 @@
             rel="noopener noreferrer"
             >Entrar</a
           >
-        </p> -->
+        </p>
       </q-card-section>
     </q-form>
   </q-card>

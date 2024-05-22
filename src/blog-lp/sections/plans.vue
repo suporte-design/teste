@@ -55,7 +55,6 @@
     }
 
     .plans-inner {
-        max-width: 503px;
         margin: 0 auto;
     }
 
@@ -164,6 +163,17 @@
       }
     }
 
+    /* Estilos para o modo landscape */
+    @media (max-width: 767px) and (orientation: landscape) {
+        .plans-cards {
+            margin-top: 0px;
+        }
+
+        .plans-content > div {
+            width: calc(100% / 2);
+        }
+    }
+
     @media ( min-width: 1080px ) {
         .plans {
             margin-top: 140px;
@@ -171,6 +181,7 @@
 
         .plans-inner {
             margin-left: 0px !important;
+            max-width: 503px;
         }
 
         .plans-inner h6 {

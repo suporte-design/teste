@@ -2,9 +2,9 @@
     <section class="sign-up text-white">
         <div class="center max-width">
             <div>
-                <p>Simples e fácil</p>
+                <p class="easy-text">Simples e fácil</p>
                 <h4>Divulgue marcas e tenha uma renda extra</h4>
-                <p class="gt-xs sign-up-text">
+                <p class="sign-up-text">
                     Faça parte do <strong>Flip.net</strong> e receba comissões que podem ultrapassar 
                     <strong>10.000 reais mensais.</strong>
                 </p>
@@ -65,14 +65,30 @@
     gap: 30px;
 }
 
-.sign-up .center > div:first-child p {
+.sign-up .center > div:first-child p.easy-text {
     font-size: max(20px, min(4vw, 23px));
+}
+
+.sign-up .center > div:first-child p {
+    font-size: max(14px, min(4vw, 23px));
     font-weight: 300;
     color: #FFFDFD;
 }
 
+.sign-up .center .q-card__section .q-gutter-md > div {
+    margin-top: 0px;
+}
+
+.sign-up .center .q-card__section a {
+    height: fit-content;
+}
+
+.sign-up .center .q-card__section .q-btn {
+    margin-top: 17px;
+}
+
 .sign-up h4 {
-    margin: 38px 0px 28px 0px;
+    margin: 25px 0px 15px 0px;
     font-size: max(36.98px, min(5vw, 62px));
     font-weight: bold;
     color: #FFFCFC;
@@ -88,16 +104,17 @@
     font-size: 12px;
 }
 
-.sign-up .title-sign-up, .sign-up h2.title-sign-up p {
+.sign-up .title-sign-up, .sign-up .center h2.title-sign-up p {
     font-size: max(20px, min(5vw, 22px));
     line-height: 1.5;
     font-weight: 500;
-    color: #000;
+    color: #000 !important;
 }
 
 .title-sign-up span {
     color: var(--flip-color-primary);
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 .center .sign-up-description {
@@ -121,11 +138,36 @@
     color: #000000;
     font-size: max(12px, min(3vw, 15px));
     font-weight: normal;
+    margin-top: 5px;
+}
+
+@media ( max-width: 599px ) {
+    .sign-up .center > div:first-child p.sign-up-text {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+    .sign-up .center > div:last-child {
+        width: 100%;
+    }
 }
 
 @media ( min-width: 599.99px ) {
+    .sign-up h4 {
+        margin: 38px 0px 28px 0px;
+    }
+
     .sign-up {
         padding: 49px;
+    }
+
+    .sign-up .auth-content {
+        margin-top: -2.5rem;
+    }
+
+    .center .sign-up-description {
+        margin-top: 75px;
     }
 
     .sign-up .center > div:first-child {
