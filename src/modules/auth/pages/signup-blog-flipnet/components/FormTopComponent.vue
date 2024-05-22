@@ -1,7 +1,16 @@
 <template>
   <q-card-section class="text-center">
     <div>
-      <slot name="title"></slot>
+      <div class="q-mb-md">
+        <span
+          style="font-size: 1.5rem"
+          v-html="
+            step <= 3
+              ? $t('signup.top_messages.steps')
+              : $t('signup.top_messages.success')
+          "
+        />
+      </div>
       <img
         :src="getStepImage"
         alt="Flipnet Signup Steper"

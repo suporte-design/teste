@@ -32,9 +32,9 @@ export default {
 
   top_messages: {
     steps:
-      "<span class='text-weight-bolder'>Crie sua conta</span><br /><div class='text-weight-light'>Em apenas <span class='text-uppercase text-weight-bold text-pink-4'>3 passos</span></div>",
+      "<span class='text-weight-bolder text-black'>Crie sua conta</span><br /><div class='text-weight-light'>Em apenas <span class='text-uppercase text-weight-bold text-pink-4'>3 passos</span></div>",
     success:
-      "<span class='text-weight-bolder text-uppercase'>Parabéns!</span><br /><div class='text-weight-light'><span class='text-uppercase text-weight-bold text-pink-4'>Cadastro finalizado!</span></div>",
+      "<span class='text-weight-bolder text-uppercase text-black'>Parabéns!</span><br /><div class='text-weight-light'><span class='text-uppercase text-weight-bold text-pink-4'>Cadastro finalizado!</span></div>",
   },
 
   success_page: {

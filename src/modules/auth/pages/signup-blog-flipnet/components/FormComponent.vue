@@ -1,10 +1,6 @@
 <template>
   <q-card class="form">
-    <FormTopComponent :step="step">
-      <template v-slot:title>
-        <slot name="title"></slot>
-      </template>
-    </FormTopComponent>
+    <FormTopComponent :step="step" />
     <q-form @submit="onSubmit" greedy>
       <q-card-section>
         <component
