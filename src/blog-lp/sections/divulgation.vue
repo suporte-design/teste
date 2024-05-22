@@ -10,12 +10,12 @@
 <script setup>
 // import revendedor from '@/blog-lp/assets/professionals/empreendedor.png'
 // import afiliado from '@/blog-lp/assets/professionals/afiliado.png'
-import empreendedor from '@/blog-lp/assets/professionals/empreendedor.webp'
-import revendedor from '@/blog-lp/assets/professionals/revendedor.webp'
-import afiliado from '@/blog-lp/assets/professionals/afiliado.webp'
-import criadorDeConteudo from '@/blog-lp/assets/professionals/criador-de-conteudo.webp'
-import influenciador from '@/blog-lp/assets/professionals/influenciador.webp'
-import profissionalLiberal from '@/blog-lp/assets/professionals/profissional-liberal.webp'
+import empreendedor from '@/blog-lp/assets/professionals/empreendedor.png'
+import revendedor from '@/blog-lp/assets/professionals/revendedor.png'
+import afiliado from '@/blog-lp/assets/professionals/afiliado.png'
+import criadorDeConteudo from '@/blog-lp/assets/professionals/criador-de-conteudo.png'
+import influenciador from '@/blog-lp/assets/professionals/influenciador.png'
+import profissionalLiberal from '@/blog-lp/assets/professionals/profissional-liberal.png'
 import { useQuasar } from 'quasar';
 import { defineAsyncComponent, computed } from 'vue'
 
