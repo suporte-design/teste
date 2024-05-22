@@ -6,7 +6,7 @@
         label="Voltar"
         @click="handleReturn"
         icon="arrow_back"
-        class="full-width default-rounded"
+        class="full-width default-rounded text-black"
       />
     </div>
     <div

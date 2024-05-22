@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="height: 500px">
     <div class="q-gutter-md">
       <p
         class="text-center"

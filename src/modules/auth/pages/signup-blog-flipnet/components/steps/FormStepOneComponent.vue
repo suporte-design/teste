@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="height: 500px">
     <div class="q-gutter-md">
       <div v-for="(field, index) in stepFields" :key="index">
         <FormInputComponent
