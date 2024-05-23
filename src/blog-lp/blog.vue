@@ -37,6 +37,11 @@
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 
+    body {
+        overflow: hidden;
+    }
+
+    
     p, h1, h2, h3, h4, h5, h6 {
         margin: 0px;
     }
