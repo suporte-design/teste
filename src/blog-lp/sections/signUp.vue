@@ -20,7 +20,7 @@
                     </div>
                 </div>
            </div>
-           <FormComponent v-if="!isMobile" :style="!isMobile ? 'margin-top: -2rem' : ''" 
+           <FormComponent v-if="!isMobile" :style="!isMobile ? 'margin-top: -1rem' : ''" 
            style="max-width: 364px; min-height: 600px" 
            class="custom-component" />
         </div>
