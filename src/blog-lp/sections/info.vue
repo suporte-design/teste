@@ -89,8 +89,10 @@ const secondColumn = [
     }
 
     .column img {
-        width: 54px;
-        height: 54px;
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        object-fit: top;
         margin-bottom: 15px;
     }
 
