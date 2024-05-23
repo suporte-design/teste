@@ -12,15 +12,13 @@
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
         <hr class="q-mt-md" />
-        <p class="flex items-center">
+        <p class="flex justify-start items-center">
           <span>
             Você já possui uma conta?
           </span>
-          <a
-            :href="baseFrontUrl + '/flipnet/login'"
-            rel="noopener noreferrer"
-            >Entrar</a
-          >
+          <a :href="baseFrontUrl + '/flipnet/login'"
+          rel="noopener noreferrer"
+          >Entrar</a>
         </p>
       </q-card-section>
     </q-form>

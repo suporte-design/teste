@@ -58,6 +58,5 @@ watch(cnaesGroups.value, (value) => {
 .option-group {
   font-size: 8pt !important;
   margin-top: -1px;
-  margin-left: -4px;
 }
 </style>
