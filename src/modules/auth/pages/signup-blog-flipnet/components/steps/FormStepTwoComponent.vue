@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="form-step form-step-two">
     <div class="q-gutter-md">
       <div>
         <q-radio
@@ -30,12 +30,13 @@
         <FormCnaesComponent @getCnaes="setCnaes" />
       </template>
     </div>
-  </div>
-  <FormActionsComponent
+    <FormActionsComponent
     :step="2"
+    class="form-actions"
     @return-form="handleReturn"
     @next-step="handleStepData"
   />
+  </div>
 </template>
 
 <script setup>

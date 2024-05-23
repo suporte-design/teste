@@ -34,14 +34,14 @@ export default {
     steps:
       "<span class='text-weight-bolder text-black'>Crie sua conta</span><br /><div class='text-weight-light text-black'>Em apenas <span class='text-uppercase text-weight-bold text-pink-4'>3 passos</span></div>",
     success:
-      "<span class='text-weight-bolder text-uppercase text-black'>Parabéns!</span><br /><div class='text-weight-light'><span class='text-uppercase text-weight-bold text-pink-4'>Cadastro finalizado!</span></div>",
+      "<span class='text-weight-bolder text-black'>Parabéns!</span><br /><div class='text-weight-light'><span class='text-weight-bold text-pink-4'>Cadastro finalizado!</span></div>",
   },
 
   success_page: {
     email:
       "Suas informações de acesso foram enviadas para o seu email: <span class='text-blue'>{ email }</span>",
     first_access:
-      "<p class='text-wight-bold'>Quando você entrar pela primeira vez, que tal dar uma olhada em nossos principais recursos?</p><p>Você pode criar e personalizar suas lojas online, acompanhar o que está rolando com as empresas, realizar missões e treinamentos profissionalizantes...</p><p>E acredite, estamos aqui para ajudar em <span class='text-weight-bold'>tudo!</span></p><p>Se precisar de uma mãozinha, é só chamar nossa equipe de suporte.</p>",
+      "<p class='text-weight-bold'>Quando você entrar pela primeira vez, que tal dar uma olhada em nossos principais recursos?</p><p>Você pode criar e personalizar suas lojas online, acompanhar o que está rolando com as empresas, realizar missões e treinamentos profissionalizantes...</p><p>E acredite, estamos aqui para ajudar em <span class='text-weight-bold'>tudo!</span></p><p>Se precisar de uma mãozinha, é só chamar nossa equipe de suporte.</p>",
     support: "Fale conosco",
     action: "Acessar minha loja",
   },

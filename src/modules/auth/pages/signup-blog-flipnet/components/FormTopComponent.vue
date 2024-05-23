@@ -64,6 +64,6 @@ $pink: #f16192;
 }
 
 .img-success {
-  width: 90px;
+  width: 71px;
 }
 </style>

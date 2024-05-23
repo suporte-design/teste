@@ -6,7 +6,7 @@
         label="Voltar"
         @click="handleReturn"
         icon="arrow_back"
-        class="full-width default-rounded text-black"
+        class="full-width default-rounded"
       />
     </div>
     <div
@@ -21,7 +21,7 @@
         label="Próximo"
         @click="handleGoNext"
         icon-right="arrow_forward"
-        class="bg-pink-4 text-white full-width default-rounded"
+        class="bg-pink-4 text-white full-width default-rounded next"
       />
     </div>
   </div>

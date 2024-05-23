@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="form-step form-step-one">
     <div class="q-gutter-md">
       <div v-for="(field, index) in stepFields" :key="index">
         <FormInputComponent
@@ -25,8 +25,8 @@
         />
       </div>
     </div>
+    <FormActionsComponent class="form-actions" :step="1" @next-step="handleStepData" />
   </div>
-  <FormActionsComponent :step="1" @next-step="handleStepData" />
 </template>
 
 <script setup>

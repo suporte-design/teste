@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="form-step-success">
     <div class="q-gutter-md">
       <p
         class="text-center"
@@ -7,7 +7,7 @@
       />
       <hr />
       <div class="text-center">
-        <span v-html="$t('signup.success_page.first_access')" />
+        <p class="text-first-access" v-html="$t('signup.success_page.first_access')"></p>
         <a href="#" class="text-weight-bold text-blue">{{
           $t("signup.success_page.support")
         }}</a>
