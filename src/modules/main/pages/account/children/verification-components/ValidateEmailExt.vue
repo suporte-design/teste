@@ -121,7 +121,8 @@ export default {
     const { fetchValidateChallengeExt } = useActions([
         "fetchValidateChallengeExt",
       ]),
-      { challenge_code } = useGetters({ challenge_code: "getChallengeCode" });
+      { challenge_code, getExtChallengeSecret} = useGetters({ challenge_code: "getChallengeCode", getExtChallengeSecret: "getExtChallengeSecret"});
+
 
     const submit = () => {
       in_request_validate.value = true;
@@ -129,6 +130,7 @@ export default {
         type: props.typeValidation == "email" ? "email" : "sms",
         code: code.value,
         hash: props.hash,
+        secret: getExtChallengeSecret.value
       })
         .then((res) => {
           if (res.validated == true) {
