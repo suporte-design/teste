@@ -43,11 +43,11 @@ const scrollToForm = () => {
 }
 
 const observerChangedHeight = () => {
-    alert('Observer height')
+    console.log('Size landing page', document.body.scrollHeight)
     const observer = new MutationObserver(function (mutations) {
         mutations.forEach(function () {
-            console.log('Height updated iframe OK')
-            window.parent.postMessage('updateHeightIframe', '*');
+            console.log('Size landing page', document.body.scrollHeight)
+            window.parent.postMessage(document.body.scrollHeight, '*');
         });
     });
 
@@ -67,11 +67,6 @@ onMounted(() => {
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-body {
-    overflow: hidden
-}
-
 p,
 h1,
 h2,
