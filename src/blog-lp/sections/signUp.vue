@@ -8,7 +8,7 @@
                     Faça parte do <strong>Flip.net</strong> e receba comissões que podem ultrapassar 
                     <strong>10.000 reais mensais.</strong>
                 </p>
-                <FormComponent v-if="isMobile" class="custom-component"/>
+                <FormComponent id="form-signup" v-if="isMobile" class="custom-component"/>
                 <div class="sign-up-description">
                     <q-separator vertical class="q-mr-md"/>
                     <div>
@@ -20,7 +20,7 @@
                     </div>
                 </div>
            </div>
-           <FormComponent v-if="!isMobile" :style="!isMobile ? 'margin-top: -1rem' : ''" 
+           <FormComponent id="form-signup" v-if="!isMobile" :style="!isMobile ? 'margin-top: -1rem' : ''" 
            style="max-width: 364px; min-height: 600px" 
            class="custom-component" />
         </div>
@@ -94,7 +94,8 @@
 }
 
 .sign-up .center .custom-component .q-field--error .q-field__bottom {
-    display: none;
+   padding-top: 10px;
+   padding-left: 0px;
 }
 
 .sign-up .center .custom-component .q-field--dense .q-field__label {
@@ -203,6 +204,19 @@
     font-size: 10px;
     font-weight: 600;
 }
+
+.sign-up .center .custom-component .q-gutter-md > div {
+    margin-top: 20px;
+}
+
+.sign-up .center .custom-component .q-gutter-md > div label.q-field--error {
+   padding-bottom: 20px;
+}
+
+.sign-up .center .custom-component .q-gutter-md > div:last-child {
+    margin-top: 20px;
+}
+
 
 .sign-up .q-gutter-md .q-anchor--skip .q-icon {
     font-size: 14px;
