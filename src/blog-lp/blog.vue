@@ -42,27 +42,12 @@ const scrollToForm = () => {
     form.scrollIntoView({ behavior: 'smooth' });
 }
 
-const observerChangedHeight = () => {
-    console.log('Size landing page', document.body.scrollHeight)
-    const observer = new MutationObserver(function (mutations) {
-        mutations.forEach(function () {
-            console.log('Size landing page', document.body.scrollHeight)
-            window.parent.postMessage(document.body.scrollHeight, '*');
-        });
-    });
-
-    const config = { attributes: true, childList: true, subtree: true };
-    observer.observe(document.body, config);
-}
-
 onMounted(() => {
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
         btn.addEventListener('click', () => scrollToForm())
     })
-
-    observerChangedHeight()
 })
 </script>
 <style>
@@ -75,6 +60,10 @@ h4,
 h5,
 h6 {
     margin: 0px;
+}
+
+body {
+    overflow: hidden
 }
 
 .max-width {
