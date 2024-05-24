@@ -18,7 +18,7 @@
                             <p>{{ item }}</p>
                         </li>
                     </ul>
-                    <a v-text="plan.second_button_text"></a>
+                    <a class="button-go-to-form" v-text="plan.second_button_text"></a>
                 </div>
             </div>
         </div>

@@ -11,6 +11,9 @@
                 <info :class="isMobile ? 'q-px-sm' :''"/>
             </div>
         <plans />
+            <div class="centered">
+                <faq :class="isMobile ? 'q-px-sm' :''"/>
+            </div>
     </div>
 </template>
 <script setup>
@@ -23,14 +26,28 @@
    import solution from '@/blog-lp/sections/solution.vue';
    import info from './sections/info.vue';
    import plans from './sections/plans.vue';
+   import faq from './sections/faq.vue';
 
    import { useQuasar } from 'quasar';
-   import { computed } from 'vue';
+   import { computed, onMounted } from 'vue';
 
    const $q = useQuasar();
 
    const isMobile = computed(() => {
     return $q.screen.lt.sm
+   })
+
+   const scrollToForm = () => {
+    const form = document.getElementById('form-signup');
+    form.scrollIntoView({ behavior: 'smooth' });
+   }
+
+   onMounted(() => {
+    const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
+
+    buttonsGoToForm.forEach(btn => {
+        btn.addEventListener('click', () => scrollToForm())
+    })
    })
 </script>
 <style>
@@ -39,7 +56,7 @@
     body {
         overflow: hidden;
     }
-    
+
     p, h1, h2, h3, h4, h5, h6 {
         margin: 0px;
     }

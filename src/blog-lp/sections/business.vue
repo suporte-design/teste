@@ -15,9 +15,9 @@
 </template>
 <script setup>
 const steps = [
-    { number: 1, text: `Faça seu cadastro na plataforma` },
-    { number: 2, text: `Selecione de <strong>1 a 5 categorias</strong>`},
-    { number: 3, text: `Confirmação do e-mail e <strong>pronto :)</strong>`}
+    { number: 1, text: `Insira seus dados de contato` },
+    { number: 2, text: `Selecione o tipo de pessoa (<strong>PF</strong> ou <strong>PJ</strong>)`},
+    { number: 3, text: `Insira as informações da sua <strong>lojinha</strong>`}
 ]
 </script>
 <style scoped>
@@ -89,7 +89,7 @@ const steps = [
     max-width: 52%;
     text-align: center;
     margin: 12px auto 0 auto;
-    font-size: max(16px, min(2vw, 18px));
+    font-size: max(15px, min(2vw, 16px));
     font-weight: 500;
     color: #5E5E5E;
 }

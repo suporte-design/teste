@@ -9,20 +9,13 @@
                 <h6>Domine as habilidades mais requisitadas do mercado com os cursos da Flip.net!</h6>
                 <p>Absorva as técnicas e conhecimentos mais eficazes para impulsionar seu negócio e alcançar resultados
                     extraordinários.</p>
-                <a href="#" @click="showDialog">Começar agora</a>
+                <a class="button-go-to-form">Começar agora</a>
             </div>
         </div>
     </section>
 </template>
 <script setup>
 import img from '@/blog-lp/assets/image.png';
-import { useQuasar } from 'quasar';
-
-const $q = useQuasar()
-
-import { showDialogLandingPage } from '../scripts/sheet';
-
-const showDialog = () => showDialogLandingPage($q)
 </script>
 <style scoped>
 .skills {
