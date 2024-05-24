@@ -58,6 +58,9 @@ export const getPartnerNetworks = (state, getters) => {
 
 export const getBanks = (state) => state.banks;
 
+export const getExtChallengeSecret = (state) => state.challenge_ext_secret || ''
+
+
 export const getBanksToOptions = (state) => {
   if (state.banks) {
     return state.banks
