@@ -43,9 +43,11 @@
             <template v-slot:before><q-icon :name="structure.icon" /></template>
           </q-input>
         </Field>
-        <div class="text-grey-9 q-ml-md" style="font-size:9pt" v-html="$t('account.social_account_alert')">
-
-        </div>
+        <div
+          class="text-grey-9 q-ml-md"
+          style="font-size: 9pt"
+          v-html="$t('account.social_account_alert')"
+        ></div>
       </q-card-section>
 
       <q-card-section class="row q-mt-none q-pt-none">
@@ -115,17 +117,12 @@ export default {
     let initialValues = networks.value;
 
     const onSubmit = (values) => {
-      if (formChanged(initialValues, values)) {
-        initialValues = values;
-        in_request.value = true;
-
-        updatePartnerNetworksAction(values)
-          .then(() => notifySuccess("actions.social_changed_success"))
-          .catch(() => notifyError("actions.social_on_changed_error"))
-          .finally(() => (in_request.value = false));
-      } else {
-        notifySuccess("actions.social_changed_success");
-      }
+      initialValues = values;
+      in_request.value = true;
+      updatePartnerNetworksAction(values)
+        .then(() => notifySuccess("actions.social_changed_success"))
+        .catch(() => notifyError("actions.social_on_changed_error"))
+        .finally(() => (in_request.value = false));
     };
 
     return {
