@@ -51,4 +51,7 @@ export default {
   [types.SET_CHALLENGE_CODE](state, payload) {
     state.challenge_hash = payload;
   },
+  [types.SET_CHALLENGE_EXT_SECRET](state, payload) {
+    state.challenge_ext_secret = payload;
+  },
 };

@@ -48,7 +48,7 @@ const urls = {
     baseUrlCC: "http://localhost:8110",
     baseUrlLearning: "http://localhost:8111",
     baseUrlMissions: "http://localhost:8050",
-    baseUrlXmailing: "",
+    baseUrlXmailing: "http://127.0.0.1:8070",
   },
 };
 

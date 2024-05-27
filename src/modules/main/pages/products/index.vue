@@ -6,14 +6,14 @@
       video_url="https://www.youtube.com/embed/UBRottamhfA"
     />
 
-    <div class="q-mr-md q-ml-md" v-if="getHasCheckout">
+    <div class="q-mr-sm q-ml-md" v-if="getHasCheckout">
       <div class="col-12 col-md-3">
         <q-btn
           dense
           round
           flat
           icon="shopping_bag"
-          style="font-size: 15pt; cursor: pointer;"
+          style="font-size: 15pt; cursor: pointer"
           @click="openCheckoutFn"
           :class="{
             'q-mt-sm': $q.screen.width < 800,
@@ -31,9 +31,27 @@
         </q-btn>
       </div>
     </div>
+
+    <div class="q-mr-sm q-ml-sm" v-if="getLandingPageLink">
+      <div class="col-12 col-md-3">
+        <q-btn
+          dense
+          flat
+          color="blue"
+          :label="$t('landing_page.seen_my_landing_page')"
+          @click="accesLink(`${getLandingPageLink + user_slug}`)"
+          style="font-size: 10pt; cursor: pointer"
+          :class="{
+            'q-mt-sm': $q.screen.width < 800,
+            'q-mt-lg': $q.screen.width > 800,
+          }"
+        />
+      </div>
+    </div>
   </div>
 
   <landing-page-editor />
+
   <q-tabs
     v-model="tab"
     dense
@@ -67,103 +85,55 @@
   </q-tab-panels>
 </template>
 
-<script>
+<script setup>
 import FavoritesProductsContainer from "@/modules/main/pages/products/components/FavoritesProductsContainer";
 import StoreProductsContainer from "@/modules/main/pages/products/components/storeProductsContainer";
 import LandingPageEditor from "@/modules/main/pages/landing-pages/components/landingPageEditor";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { useGetters, useActions } from "vuex-composition-helpers";
+import { useGetters, createNamespacedHelpers } from "vuex-composition-helpers";
 import pageTitle from "@/modules/main/components/page-title";
-import { ref, onMounted, defineComponent } from "vue";
+import { ref, onMounted } from "vue";
 
 const productsState = createNamespacedHelpers("products");
 
-export default defineComponent({
-  components: {
-    FavoritesProductsContainer,
-    StoreProductsContainer,
-    LandingPageEditor,
-    pageTitle,
-  },
+const tab = ref("favorites");
+const showCart = ref(false);
 
-  setup() {
-    const tab = ref("favorites"),
-      showCart = ref(false);
+const changeTabToProducts = () => {
+  tab.value = "products";
+};
 
-    const {
-      user_id,
-      user_slug,
-      slug,
-      products,
-      getLandingPageLink,
-    } = useGetters({
-      user_id: "auth/userId",
-      user_slug: "auth/userSlug",
-      slug: "partner/getPartnerSlug",
-      products: "products/getFavoritesProducts",
-      getLandingPageLink: "products/getLandingPageLink",
-    });
+const { user_slug } = useGetters({
+  user_slug: "auth/userSlug",
+});
 
-    const changeTabToProducts = () => {
-        tab.value = "products";
-      },
-      { fetchVerifyLandingPageLink } = useActions({
-        fetchVerifyLandingPageLink: "products/fetchVerifyLandingPageLink",
-      });
+const { getCheckoutData, getHasCheckout, getLandingPageLink } =
+  productsState.useGetters([
+    "getCheckoutData",
+    "getHasCheckout",
+    "getLandingPageLink",
+  ]);
 
-    const {
-      getCheckoutData,
-      getCheckoutParams,
-      getCheckoutRules,
-      getHasCheckout,
-    } = productsState.useGetters([
-      "getCheckoutData",
-      "getCheckoutParams",
-      "getCheckoutRules",
-      "getHasCheckout",
-    ]);
+const { openCheckoutSide, fetchCheckoutParam, fetchVerifyLandingPageLink } =
+  productsState.useActions([
+    "openCheckoutSide",
+    "fetchCheckoutParam",
+    "fetchVerifyLandingPageLink",
+  ]);
 
-    const {
-      openCheckoutSide,
-      closeCheckoutSide,
-      fetchCheckoutParam,
-    } = productsState.useActions([
-      "openCheckoutSide",
-      "closeCheckoutSide",
-      "fetchCheckoutParam",
-    ]);
+function openCheckoutFn() {
+  showCart.value = true;
+  openCheckoutSide();
+}
 
-    onMounted(() => {
-      fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] });
-      fetchCheckoutParam({
-        keys: ["checkout_rules", "generate_checkout_link"],
-      });
-    });
+function accesLink(url) {
+  window.open(url, "_blank");
+}
 
-    return {
-      tab,
-      slug,
-      user_id,
-      products,
-      user_slug,
-      showCart,
-      getHasCheckout,
-      getCheckoutRules,
-      getCheckoutParams,
-      getCheckoutData,
-      getLandingPageLink,
-      changeTabToProducts,
-      closeCheckoutFn: () => {
-        showCart.value = false;
-        closeCheckoutSide();
-      },
-      openCheckoutFn: () => {
-        showCart.value = true;
-        openCheckoutSide();
-      },
-      removeNullValues: (arr) => arr.filter((el) => el.value != null),
-    };
-  },
+onMounted(() => {
+  fetchVerifyLandingPageLink({ keys: ["partner_landing_page_link"] });
+  fetchCheckoutParam({
+    keys: ["checkout_rules", "generate_checkout_link"],
+  });
 });
 </script>
 
