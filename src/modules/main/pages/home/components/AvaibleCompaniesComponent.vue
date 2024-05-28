@@ -13,7 +13,7 @@
           class="bg-grey-4 full-width q-pa-md default-rounded"
           v-html="$t('dashboard.flip.my_companies_tooltip')"
         />
-        <div>
+        <div class="col-12">
           <carousel-multi-itens-component
             :isFullHeight="false"
             :data="getCompaniesList"
@@ -72,13 +72,11 @@ export default defineComponent({
     const $q = useQuasar();
     const isMobile = $q.screen.width < 700;
 
-    const {
-      getCompaniesList,
-      getCompaniesRegisteredList,
-    } = homeNamespace.useGetters([
-      "getCompaniesList",
-      "getCompaniesRegisteredList",
-    ]);
+    const { getCompaniesList, getCompaniesRegisteredList } =
+      homeNamespace.useGetters([
+        "getCompaniesList",
+        "getCompaniesRegisteredList",
+      ]);
 
     return {
       isMobile,
