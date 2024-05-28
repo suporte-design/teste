@@ -45,6 +45,7 @@ import { useActions } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
 import { useRouter, useRoute } from "vue-router";
+import { useReCaptcha } from "vue-recaptcha-v3";
 import { Field, Form } from "vee-validate";
 import { Notify } from "quasar";
 import * as yup from "yup";
@@ -75,12 +76,19 @@ export default {
         sendRecoveryCode: "auth/sendRecoveryCode",
       });
 
-    const sendRecover = (channel) => {
+    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
+
+    const sendRecover = async (channel) => {
         in_request.value = true;
+
+        await recaptchaLoaded();
+        let token = await executeRecaptcha("login");
+
         sendRecoveryCode({
           email: validation_email.value,
           channel: channel,
           slug: route.params.slug,
+          recaptcha_response: { token }.token,
         })
           .then(() => {
             router.push({
