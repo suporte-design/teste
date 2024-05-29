@@ -10,4 +10,5 @@ export default {
   partner_challenges: [],
   challenge_hash: "",
   challenge_ext_code: "",
+  challenge_ext_secret: ""
 };

@@ -26,11 +26,21 @@
             style="font-size: 10px"
             v-if="sale.canceleds.length"
           >
-            <q-icon name="warning" size="1.3em" class="q-mb-xs" ></q-icon>
+            <q-icon name="warning" size="1.3em" class="q-mb-xs"></q-icon>
             {{ $t("sales.canceled_order_message") }}
-            <q-btn flat dense color="red-8" size="sm" label="Visualizar" @click="showModalFunc()"/>
+            <q-btn
+              flat
+              dense
+              color="red-8"
+              size="sm"
+              label="Visualizar"
+              @click="showModalFunc()"
+            />
 
-            <canceled-items-component :items="sale.canceleds[0].itens" v-model="showModal" />
+            <canceled-items-component
+              :items="sale.canceleds[0].itens"
+              v-model="showModal"
+            />
           </div>
         </div>
         <div class="order-details-item">
@@ -96,9 +106,10 @@ export default {
 
   setup(props) {
     const showModal = ref(false);
-    const customer_name =  
+    const customer_name =
       get(props.sale, "customers.customer_p_f.name") ||
-      get(props.sale, "customers.customer_p_j.customer_p_j");
+      get(props.sale, "customers.customer_p_j.nome_fantasia");
+
     const show_products = ref(false),
       created_date = moment(get(props.sale, "created_at")).format("LL"),
       total = parseFloat(get(props.sale, "due_value") || 0),
@@ -107,6 +118,7 @@ export default {
       status_class = get(props.sale, "order_status.mnemonico") || "unp",
       subtotal = total - shipping_value,
       discount = parseFloat(get(props.sale, "discount_value") || 0);
+
     const icon =
       {
         FAT: "paid",
@@ -118,7 +130,7 @@ export default {
     };
 
     return {
-            showModalFunc: () => {
+      showModalFunc: () => {
         showModal.value = !showModal.value;
       },
       showModal,

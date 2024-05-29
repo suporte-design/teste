@@ -17,11 +17,11 @@
         class="column"
         v-for="(group, i) in formatData(data, groupSize)"
       >
-        <div class="row justify-start items-center" :class="'q-col-gutter-md'">
-          <div
+        <div class="row q-col-gutter-sm">
+          <div 
             :key="y"
-            class="col-12 q-mt-sm"
             :class="groupGrid"
+            class="col-12 q-mt-sm"
             v-for="(item, y) in group.items"
           >
             <component

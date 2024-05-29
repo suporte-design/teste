@@ -1,6 +1,9 @@
 <template>
   <div v-if="initialized">
-    <div>
+    <div> 
+
+      <shareMyStore class="q-mb-lg"/>
+
       <pending-docs />
 
       <carouselComponent />
@@ -58,9 +61,12 @@
       />
       <checklist-banner />
 
-      <div class="row dash-grid q-col-gutter-sm">
+      <div class="row dash-grid q-col-gutter-sm" id="dash-last-row">
         <div class="col-8">
           <checklists />
+        </div>
+        <div class="col-4 hidden">
+          <drive />
         </div>
         <div class="col-4">
           <visitors-box-component />
@@ -75,6 +81,8 @@
 import ChecklistBanner from "../../../components/checklistBanner";
 import Checklists from "../../../components/checklists";
 
+import shareMyStore from "../components/shareMyStore.vue";
+import drive from "../components/drive.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
@@ -113,6 +121,8 @@ export default defineComponent({
     carouselComponent,
     LastPointsReleased,
     visitorsBoxComponent,
+    drive,
+    shareMyStore
   },
 
   setup() {
