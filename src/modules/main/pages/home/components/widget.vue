@@ -99,7 +99,13 @@
             <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
           </div>
         </div>
-        <div class="row justify-center">
+        <div :class="link == 'sales' ? 'grid' : 'row justify-center'">
+          <p v-if="link === 'sales'" class="text-ds-grey">
+            <span class="text-center" v-if="total_orders === 0">Nenhum pedido até o momento</span>
+            <span v-else>
+              <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
+            </span>
+          </p>
           <q-btn
             v-if="showRescueButton(button_title, value) && button_title"
             :href="link"
@@ -141,6 +147,9 @@ export default {
     type: {
       type: String,
       default: "number",
+    },
+    total_orders: {
+      type: Number,
     },
     feeling: {
       type: String,

@@ -38,6 +38,7 @@ export default {
   more_info: "(Ver detalhes)",
   tooltip_message: {
     reward_points_received: "Histórico de créditos recebidos",
+    reward_total_sales: "Total de Vendas Faturadas. A venda que acabou de ser feita aparecerá aqui quando for faturada.",
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
     reward_points_balance:
@@ -45,10 +46,12 @@ export default {
     reward_points_expired: "Créditos que vão expirar nos próximos meses.",
   },
   reward_extract_button: "Ver Extrato",
+  reward_sales_button: "Ver vendas",
   reward_rescue_button: "Resgatar Créditos",
   reward_no_points_message:
     "Você não possui créditos disponíveis para resgate.",
   reward_points_received: "Créditos Recebidos",
+  reward_total_sales: 'Total de vendas',
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired: "Créditos a expirar",
   reward_points_balance: "Créditos disponíveis",
@@ -85,6 +88,14 @@ export default {
     },
     my_companies_tooltip:
       "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em até cinco programas.<br/>Acesse seus programas em <b>Meus Programas</b>.",
+  },
+
+  drive: {
+    title: 'Materias de divulgação',
+    description: `Navegue pelos diretórios dos materiais de divulgações
+    da marca e gere vendas e engajamento, os divulgando
+    nos seus canais de comunicação e redes sociais.`,
+    tooltip_text: 'Gere mais receita e engajamento divulgando os materiais da marca'
   },
 
   networks: {

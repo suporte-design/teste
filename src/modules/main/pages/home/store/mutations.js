@@ -53,6 +53,13 @@ export default {
     state.spread = payload;
   },
 
+  [types.SET_TOTAL_SALES](state, payload) {
+    const { data } = payload;
+
+    state.reward_total_sales = data.sum_order;
+    state.reward_total_orders = data.quantity;
+  },
+
   [types.SET_POINTS_RECEIVED](state, reward_points_received) {
     state.reward_points_received = reward_points_received;
   },

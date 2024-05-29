@@ -183,7 +183,7 @@
     </div>
 
     <div
-      class="col-12 row q-mt-md"
+      class="col-12 row q-mt-md" id="dash-last-row"
       :class="{
         'q-col-gutter-md': !isMobile,
       }"
@@ -191,6 +191,16 @@
       <div class="col-12 col-md-8">
         <checklists />
       </div>
+
+      <div 
+      class="col-12 col-md-4 hidden"
+        :class="{
+          'q-mt-md': isMobile,
+        }"
+      >
+        <drive />
+      </div>
+
       <div
         class="col-12 col-md-4"
         :class="{
@@ -233,6 +243,7 @@ import MyLinksComponent from "../components/MyLinksComponent";
 import Checklists from "../../../components/checklists";
 import PendingDocs from "../components/pending-docs";
 import Invite from "../components/invite";
+import drive from "../components/drive.vue";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref, defineComponent, onMounted, watch } from "vue";
@@ -258,6 +269,7 @@ export default defineComponent({
     ChecklistBanner,
     Checklists,
     ShareFlipnetComponent,
+    drive
   },
 
   setup() {
