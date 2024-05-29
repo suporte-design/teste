@@ -65,7 +65,7 @@ export const signInAction = ({ dispatch }, payload) => {
 // eslint-disable-next-line no-empty-pattern
 export const signInByDashboard = ({ dispatch }, payload) => {
   return services.auth
-    .loginWithoutPassword({ slug: payload.slug })
+    .loginWithoutPassword({ parent_slug: payload.slug })
     .then(async (res) => {
       await dispatch("setTokenAction", res.token);
       setSwitchCompanies();

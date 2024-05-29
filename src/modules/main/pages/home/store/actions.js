@@ -317,9 +317,7 @@ export const fetchGraphVisitor = ({ dispatch }) => {
     services.home
       .visitorsGraph({
         range: {
-          begin: moment()
-            .subtract(14, "days")
-            .format("YYYY-MM-DD"),
+          begin: moment().subtract(14, "days").format("YYYY-MM-DD"),
           end: moment().format("YYYY-MM-DD"),
         },
       })
@@ -687,11 +685,11 @@ export const fetchAllVouchers = ({ dispatch }, payload) => {
   });
 };
 
-export const handleDashboardServices = async ({ dispatch }, filter) => {
+export const handleDashboardServices = ({ dispatch }, filter) => {
   // await dispatch("fetchPointsSummary", filter);
-  await dispatch("fetchTotalOrders", filter);
-  await dispatch("fetchAllVouchers", filter);
-  await dispatch("fetchAllLinks", filter);
+  dispatch("fetchTotalOrders", filter);
+  dispatch("fetchAllVouchers", filter);
+  dispatch("fetchAllLinks", filter);
   dispatch("setInRequestDash", {
     pointsSummary: true,
   });
