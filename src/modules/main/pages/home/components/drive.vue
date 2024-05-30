@@ -1,5 +1,7 @@
 <template>
-    <div class="card-voucher full-height bg-white" v-if="driveList !== undefined">
+    <div class="card-voucher full-height bg-white" v-if="driveList"
+    :style="partner.slug == 'flipnet' ? 'border-top: 5px solid grey' : ''"
+    >
         <page-title
             :floating="false"
             :title-class="{ 'title-small': true }"
@@ -9,45 +11,53 @@
         />
         <div class="q-px-md">
             <ul v-if="driveList" class="q-px-lg q-py-none q-my-none">
-                <li class="row" v-for="( item, index ) in driveList" :key="index">
-                    <a :href="item.value" target="_blank" 
-                    v-if="item.value == null || typeof item.value === 'string'" >
+                <li class="row" v-for="({ value }, index ) in driveList" :key="index">
+                    <a v-if="typeof value === 'string'" :href="value" target="_blank">
                         <i style="font-size: 1.2rem" class="q-icon notranslate material-icons" role="img">open_in_new</i>
-                        <span v-text="item.desc"/>
+                        <span>Materiais para divulgação</span>
                     </a>
-                    <a v-else :href="item.value.link" :key="index">
-                        <i style="font-size: 1.2rem" class="q-icon notranslate material-icons" role="img">open_in_new</i>
-                        <span v-text="item.value.description" />
+                    <a v-else :href="value.link" :key="index" target="_blank">
+                        <i style="font-size: 1.2rem" class="q-icon notranslate material-icons" role="img">{{ value.icon }}</i>
+                        <span v-text="value.description" />
                     </a>
                 </li>
             </ul>
             <p class="q-mt-xl" v-text="$t('dashboard.drive.description')"/>
         </div>
     </div>
-    <div v-else>
-        <p>OK</p>
-    </div>
 </template>
 <script setup>
     import {
         useActions,
     } from "vuex-composition-helpers";
+    import { createNamespacedHelpers } from "vuex-composition-helpers";
+
     import { ref } from 'vue';
     import pageTitle from '../../../components/page-title.vue';
 
+
     const driveList = ref(undefined);
+    const partnerNamespace = createNamespacedHelpers("partner");
+
+    const { partner } = partnerNamespace.useGetters({
+      partner: "getPartner",
+    });
 
     const { fetchDrives } = useActions({
         fetchDrives: "home/fetchDrives",
     });
 
-
     const dashLastRow = () => {
+
+        /* Pega todos os cards que estão na mesma linha do Drive, 
+        * para alterar dinamicamente as class de responsividade
+        */
         const elements = Array.from(document.querySelectorAll('#dash-last-row > div'));
 
         if ( elements ) {
             elements.forEach(el => {
-                if ( el.classList.contains('hidden') ) el.classList.remove('hidden')
+                if ( el.classList.contains('hidden') ) el.classList.remove('hidden');
+
                 if ( el.classList.contains('col-8') ) {
                     el.classList.remove('col-8')
                     el.classList.add('col-4')
@@ -62,10 +72,24 @@
     fetchDrives({ keys:  ["link_drive_1", "link_drive_2", "link_drive_3"] })
     .then((output) => {
 
-        if ( typeof output === "object" ) {
-            driveList.value = output
+        if ( typeof output === "object" && Object.entries(output).length > 0 ) {
 
-            dashLastRow()
+            const arrDrives = []
+
+            for ( const drive in output ) {
+                arrDrives.push(output[drive])
+            }
+
+            /**Checa se existe ao menos 1 item com value. Se todos os items estiverem com value
+             * undefined ou null, o card de drives não é exibidio
+            */
+            const existsLinkWithValue = arrDrives.find(find => find.value)
+
+            if ( existsLinkWithValue ) {
+                driveList.value = arrDrives
+
+                dashLastRow()
+            }
         }   
     })
     .catch((err) => {
@@ -87,7 +111,7 @@ li {
 li a {
     width: 100%;
     border-radius: 4px;
-    border: 1px solid var(--flip-color-dark-1);
+    border: 1px solid #79899d;
     text-align: left;
     min-height: 50px;
     padding: 15px 15px;
@@ -97,4 +121,5 @@ li a {
     align-items: center;
     text-decoration: none;
 }
+
 </style>

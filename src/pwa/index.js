@@ -59,7 +59,7 @@ export class flipPWA {
 
   async install() {
     if (checkIfAppleSystem() || flipPWA.promptInstall) {
-      const isAppleSystem = checkIfAppleSystem() ? "bottom" : undefined;
+      const isAppleSystem = checkIfAppleSystem() && this.platform.is.mobile ? "bottom" : undefined;
 
       setTimeout(() => {
         this.$q.dialog({
