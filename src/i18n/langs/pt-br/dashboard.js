@@ -91,7 +91,7 @@ export default {
   },
 
   drive: {
-    title: 'Materias de divulgação',
+    title: 'Materiais de divulgação',
     description: `Navegue pelos diretórios dos materiais de divulgações
     da marca e gere vendas e engajamento, os divulgando
     nos seus canais de comunicação e redes sociais.`,

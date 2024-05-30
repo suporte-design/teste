@@ -2,7 +2,7 @@
   <div v-if="initialized">
     <div> 
 
-      <shareMyStore class="q-mb-lg"/>
+      <!-- <shareMyStore class="q-mb-lg"/> -->
 
       <pending-docs />
 
@@ -81,7 +81,7 @@
 import ChecklistBanner from "../../../components/checklistBanner";
 import Checklists from "../../../components/checklists";
 
-import shareMyStore from "../components/shareMyStore.vue";
+// import shareMyStore from "../components/shareMyStore.vue";
 import drive from "../components/drive.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import LastPointsReleased from "../components/lastPointsReleased";
@@ -122,7 +122,7 @@ export default defineComponent({
     LastPointsReleased,
     visitorsBoxComponent,
     drive,
-    shareMyStore
+    // shareMyStore
   },
 
   setup() {
