@@ -33,10 +33,10 @@
             first_button_text: 'Plano grátis',
             second_button_text: 'Eu quero',
             ul: [
-                'Tenha seu domínio personalizado.',
-                'Tenha seu link de cupons.',
-                'Suas marcas com o seu link.',
-                'Cursos e materiais com técnicas de vendas, marketing, ferramentas e estratégias  gratuitos.'
+                'Todas as funcionalidades liberadas.',
+                'Tenha seus links e cupons reunidos no mesmo lugar.',
+                'Acompanhe seus resultados e resgate a qualquer momento.',
+                'Acesso aos nossos cursos e materiais.'
             ]
         }
     ]
@@ -119,7 +119,7 @@
 
     .plan-card ul li {
         display: flex;
-        align-items: start;
+        align-items: center;
     }
 
     .plan-card ul li p {
@@ -156,11 +156,20 @@
         display: flex;
         gap: 20px;
       }
-
-      
+     
       .plans-inner h6, .plans-inner > p {
         text-align: left;
       }
+
+      .plans-cards {
+        margin-top: 0px;
+      }
+    }
+
+    @media (min-width: 768px) {
+        .plans-inner {
+            max-width: 400px
+        }
     }
 
     /* Estilos para o modo landscape */

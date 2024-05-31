@@ -2,14 +2,14 @@
     <section class="solution">
         <div class="solution-content">
             <div class="solution-inner">
-                <h6><span>Tudo</span> que o seu negócio precisa em <span>uma solução</span>.</h6>
+                <h6><span>Tudo</span> que você precisa em <span>uma solução</span>.</h6>
                 <div>
-                    <p>O <span>Flip.net</span> é uma plataforma inovadora que conecta afiliados a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas.</p>
+                    <p>O <span>Flip.net</span> é uma plataforma inovadora que conecta parceiros a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas.</p>
                     <p>Vamos simplificar o que oferecemos:</p>
                 </div>
             </div>
             <div class="solution-img">
-                <img :src="solution" alt="O FlipNet é uma plataforma inovadora que conecta afiliados a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas." loading="lazy"/>
+                <img :src="solution" alt="O FlipNet é uma plataforma inovadora que conecta parceiros a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas." loading="lazy"/>
             </div>
         </div>
     </section>
@@ -87,7 +87,7 @@
 
 @media ( min-width: 1180px ) {
     .solution {
-        margin-top: 200px;
+        margin-top: 116px;
     }
 
     .solution-content {

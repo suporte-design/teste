@@ -17,7 +17,7 @@
 const steps = [
     { number: 1, text: `Insira seus dados de contato` },
     { number: 2, text: `Selecione o tipo de pessoa (<strong>PF</strong> ou <strong>PJ</strong>)`},
-    { number: 3, text: `Insira as informações da sua <strong>lojinha</strong>`}
+    { number: 3, text: `Insira as informações do seu <strong>espaço</strong>`}
 ]
 </script>
 <style scoped>

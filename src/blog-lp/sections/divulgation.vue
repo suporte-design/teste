@@ -1,6 +1,6 @@
 <template>
     <section class="divulgation">
-        <h4>Não se preocupe com a divulgação, <span>nós te ajudamos</span></h4>
+        <h4>Não se preocupe, nós te ajudamos a <span>extrair o melhor da plataforma</span></h4>
         <div class="list">
             <component v-if="isMobile" :is="divulgationListMobile" :list="listAccordions" />
             <component v-else :is="divulgationListDesktop" :list="listAccordions" />
@@ -11,7 +11,7 @@
 // import revendedor from '@/blog-lp/assets/professionals/empreendedor.png'
 // import afiliado from '@/blog-lp/assets/professionals/afiliado.png'
 import empreendedor from '@/blog-lp/assets/professionals/empreendedor.png'
-import revendedor from '@/blog-lp/assets/professionals/revendedor.png'
+import consultora from '@/blog-lp/assets/professionals/consultora.png'
 import afiliado from '@/blog-lp/assets/professionals/afiliado.png'
 import criadorDeConteudo from '@/blog-lp/assets/professionals/criador-de-conteudo.png'
 import influenciador from '@/blog-lp/assets/professionals/influenciador.png'
@@ -30,34 +30,36 @@ const isMobile = computed(() => {
 
 const listAccordions = [
     {
-        title: 'Revendedor',
-        summary: "São empresas ou profissionais que revendem os produtos ou serviços da Flip.net para seus próprios clientes. Possuem uma rede de contatos estabelecida e expertise em vendas, o que os torna parceiros estratégicos para a expansão da base de clientes da Flip.net.",
+        title: 'Consultora',
+        summary: `Se você já teve experiência revendendo produtos de outras marcas, seja por catálogo de produtos, WhatsApp ou até nas redes sociais, o Flipnet é a solução perfeita para você!
+        Aqui, você usa sua rede de contatos estabelecida e expertise em vendas para divulgar mais marcas sem precisar investir um valor financeiro e ainda poder acompanhar seus resultados em um só lugar.
+        `,
         opened: true,
-        img: revendedor
+        img: consultora
     },
     {
         title: 'Empreendedor',
-        summary: "São indivíduos que buscam oportunidades de negócio e crescimento através da plataforma Flip.net. Podem utilizar a plataforma para criar suas próprias campanhas de marketing de influenciador, oferecer serviços de gerenciamento de campanhas ou revender os produtos e serviços da Flip.net.",
+        summary: `Se você busca por oportunidades de negócio e crescimento é possível usar a plataforma para criar suas próprias campanhas de marketing, oferecer produtos de terceiros e ainda <strong>monetizar com isso</strong>.`,
         img: empreendedor
     },
     {
         title: 'Afiliado',
-        summary: "São indivíduos ou empresas que promovem os produtos ou serviços da Flip.net em troca de uma comissão por cada venda realizada através de seu link de afiliado. Possuem um público engajado e expertise em marketing digital, o que os torna parceiros valiosos para a geração de leads e vendas.",
+        summary: `Se você trabalha fazendo campanhas pagas ou até tem um site onde divulga produtos e serviços de outras marcas em troca de comissão, aqui você vai encontrar excelentes benefícios nas parcerias além de um <strong>amplo leque de marcas</strong>.`,
         img: afiliado
     },
     {
         title: 'Criador de conteúdo',
-        summary: "São profissionais que produzem conteúdo original e de alta qualidade em diversas plataformas, como YouTube, Instagram, TikTok, blogs e podcasts. Possuem um público engajado e segmentado, o que os torna parceiros valiosos para marcas que desejam alcançar nichos específicos.",
+        summary: `Se você produz conteúdo original e de alta qualidade em diversas plataformas, como YouTube, Instagram, TikTok, blogs e podcasts, com o Flipnet você consegue uma maneira de monetizar suas redes. Use o poder de seu público engajado e segmentado, para fazer parceria com marcas que desejam alcançar nichos específicos.`,
         img: criadorDeConteudo
     },
     {
         title: 'Influenciador',
-        summary: "São indivíduos com grande poder de influência sobre seu público, geralmente em decorrência de sua expertise, carisma ou popularidade em redes sociais. Possuem a capacidade de gerar engajamento e conversões para as marcas com as quais se associam.",
+        summary: `Se você tem uma grande gama de seguidores e exerce influência sobre seu público, o Flipnet é uma ótima solução para você conseguir se aproximar de grandes marcas e trazer ainda mais relevância para o seu perfil, podendo fechar até contratos exclusivos.`,
         img: influenciador
     },
     {
-        title: 'Profissionais liberais',
-        summary: "Profissionais liberais oferecem serviços para outros colegas e pequenas empresas. Utilizam a plataforma Flip.net para encontrar colaboradores, gerenciar estratégias e medir resultados e realizar suas vendas.",
+        title: 'Profissionais em geral',
+        summary: `Se você é um profissional liberal e oferece serviços para outros colegas e pequenas empresas, você pode usar a plataforma do Flipnet para encontrar colaboradores, gerenciar estratégias, medir resultados e realizar suas vendas`,
         img: profissionalLiberal
     },
 ]

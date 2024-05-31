@@ -7,9 +7,7 @@
     <div class="accordion-item-content" :class="opened ? 'accordion-item-content-opened' : ''">
       <div class="lt-sm">
         <h4>{{ props.title }}</h4>
-        <p>
-          {{ props.summary }}
-        </p>
+        <p v-html="props.summary"/>
       </div>
     </div>
   </li>

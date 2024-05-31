@@ -1,5 +1,5 @@
 import { checkIfAppleSystem } from "../shared/helpers/checkIfIsAppleDevice";
-import infoPwa from "./components/infoPwa.vue";
+import dialog from "./dialog.vue";
 
 export class flipPWA {
   static promptInstall = null;
@@ -14,11 +14,9 @@ export class flipPWA {
 
   isApple() {
     return (
-      this.platform.is.ios ||
       this.platform.is.ipad ||
       this.platform.is.iphone ||
-      this.platform.is.ipod ||
-      this.platform.is.mac
+      this.platform.is.ipod
     );
   }
 
@@ -59,14 +57,15 @@ export class flipPWA {
 
   async install() {
     if (checkIfAppleSystem() || flipPWA.promptInstall) {
-      const isAppleSystem = checkIfAppleSystem() && this.platform.is.mobile ? "bottom" : undefined;
+      const position = checkIfAppleSystem() && this.platform.is.mobile ? "bottom" : undefined;
 
       setTimeout(() => {
         this.$q.dialog({
-          component: infoPwa,
+          component: dialog,
           persistent: true,
           componentProps: {
-            position: isAppleSystem,
+            position: position,
+            isAndroidOrWindows: position == "bottom" ? false : true,
             install: async () => {
               try {
                 const { outcome } = await this.nativeInstalation();
@@ -78,7 +77,7 @@ export class flipPWA {
                 console.log("FLIP PWA Error: ", error);
               }
             },
-          },
+          }
         });
       }, 10);
     }

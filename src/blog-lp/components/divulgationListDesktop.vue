@@ -11,7 +11,7 @@
         <div class="item-content">
             <div>
                 <h4>{{ itemActiveObject.title }}</h4>
-                <p>{{ itemActiveObject.summary }}</p>
+                <p v-html="itemActiveObject.summary" />
             </div>
             <div class="gt-sm">
                 <img v-if="itemActiveObject.img" :src="itemActiveObject.img"/>

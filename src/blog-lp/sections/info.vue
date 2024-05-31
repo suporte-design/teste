@@ -46,13 +46,13 @@
 const firstColumn = [
     {
         title: `Escolha de marcas:`,
-        text: `Você é o dono do seu shopping online! Selecione quais marcas ou segmentos de negócio deseja trabalhar.`,
+        text: `Você é o dono da sua loja online! Selecione quais marcas ou segmentos de negócio deseja trabalhar.`,
         button_text: `Conheça o painel`,
         icon: `https://flipnet-assets.s3.sa-east-1.amazonaws.com/blog-lp/icon-escolha-de-marcas.png`
     },
     {
         title: `Treinamento em vendas:`,
-        text: `Receba treinamento completo em estratégias de vendas. Além de conteúdo gravado,`,
+        text: `Tenha acesso a diversos treinamentos que te ajudam a obter resultados ainda melhores com nossa plataforma.`,
         button_text: `Acompanhar`,
         icon: `https://flipnet-assets.s3.sa-east-1.amazonaws.com/blog-lp/icon-treinamento-em-vendas.png`
     }
@@ -61,13 +61,13 @@ const firstColumn = [
 const secondColumn = [
     {
         title: `Controle total:`,
-        text: `Acompanhe suas vendas, comissões e datas de recebimento através de um painel administrativo completo.`,
+        text: `Acompanhe suas vendas, comissões e datas de recebimento através de um painel completo.`,
         button_text: `Configurar loja`,
         icon: `https://flipnet-assets.s3.sa-east-1.amazonaws.com/blog-lp/icon-controle-total.png`
     },
     {
         title: `Personalização:`,
-        text: `Através do painel administrativo, destaque as melhores ofertas das marcas que você escolheu vender.`,
+        text: `Você consegue destacar as melhores ofertas das marcas que escolheu vender pela tela inicial da plataforma.`,
         button_text: `Escolher marcas`,
         icon: `https://flipnet-assets.s3.sa-east-1.amazonaws.com/blog-lp/icon-escolha-de-marcas.png`
     }
