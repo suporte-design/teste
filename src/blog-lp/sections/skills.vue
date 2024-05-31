@@ -6,9 +6,8 @@
                     alt="Domine as habilidades mais requisitadas do mercado com os cursos da FlipNet!" />
             </div>
             <div class="skills-inner">
-                <h6>Domine as habilidades mais requisitadas do mercado com os cursos da Flip.net!</h6>
-                <p>Absorva as técnicas e conhecimentos mais eficazes para impulsionar seu negócio e alcançar resultados
-                    extraordinários.</p>
+                <h6>Domine as habilidades mais requisitadas do mercado com os cursos do Flipnet!</h6>
+                <p>Tenha acesso a diversos treinamentos rápidos e práticos feitos para impulsionar seu negócio e te ajudar a alcançar resultados extraordinários.</p>
                 <a class="button-go-to-form">Começar agora</a>
             </div>
         </div>
@@ -60,7 +59,7 @@ import img from '@/blog-lp/assets/image.png';
     justify-content: center;
     padding-left: 0px;
     max-width: 391px;
-    margin: 30px auto 0px auto;
+    margin: 20px auto 0px auto;
     font-size: max(12px, min(5vw, 17px));
     text-transform: uppercase;
     color: #fff;
@@ -68,6 +67,10 @@ import img from '@/blog-lp/assets/image.png';
 }
 
 @media (min-width: 1180px) {
+    .skills {
+        margin-top: 116px;
+    }
+    
     .skills-content {
         display: flex;
         justify-content: space-between;

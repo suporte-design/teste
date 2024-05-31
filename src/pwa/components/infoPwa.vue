@@ -112,22 +112,6 @@ const installPWA = () => {
     padding: 0px 24px !important;
   }
 
-  .q-list .q-item .q-item__section:first-child {
-    min-width: fit-content;
-  }
-
-  .q-list .q-item .q-item__section:last-child {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: .4rem;
-  }
-
-  .q-list .q-item .q-item__section--side {
-    padding-right: 8px;
-  }
-
   .q-dialog-close-button {
     display: flex;
     margin-left: auto;

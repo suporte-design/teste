@@ -122,4 +122,8 @@ li a {
     text-decoration: none;
 }
 
+li a .q-icon {
+    position: relative;
+    top: 0.02rem;
+}
 </style>

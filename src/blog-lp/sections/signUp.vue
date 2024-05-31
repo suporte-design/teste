@@ -217,7 +217,6 @@
     margin-top: 20px;
 }
 
-
 .sign-up .q-gutter-md .q-anchor--skip .q-icon {
     font-size: 14px;
     position: relative;
@@ -305,6 +304,12 @@
     
     .sign-up-description {
         max-width: 573px;
+    }
+}
+
+@media ( min-width: 768px ) {
+    .sign-up {
+        padding: 49px 19px 30px 19px;
     }
 }
 
