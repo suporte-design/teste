@@ -194,6 +194,10 @@ export const setInRequestDash = ({ commit }, payload) => {
   commit(types.SET_IN_REQUESTS_DASH, payload);
 };
 
+export const setAssociatedAccounts = ({ commit }, payload) => {
+  commit(types.SET_NOT_ASSOCIATED_ACCS, payload);
+};
+
 /**
  * fetch show up
  *
@@ -681,6 +685,39 @@ export const fetchAllVouchers = ({ dispatch }, payload) => {
         dispatch("setAllVouchers", data);
         resolve();
       })
+      .catch((error) => reject(error));
+  });
+};
+
+export const fetchNotAssociatedAcc = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .notAssociatedAccService()
+      .then((data) => {
+        console.log(data);
+        dispatch("setAssociatedAccounts", data);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchAssociateWithoutValidation = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .subscribeWithoutValidation(payload)
+      .then(() => resolve())
+      .catch((error) => reject(error));
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchAssociateWithValidation = ({}, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .subscribeWithValidation(payload)
+      .then(() => resolve())
       .catch((error) => reject(error));
   });
 };

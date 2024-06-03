@@ -133,6 +133,16 @@ export default {
     url: "api/v1/partner/copy-partner",
   }),
 
+  subscribeWithoutValidation: () => ({
+    method: "POST",
+    url: "/api/v1/partner/account-association",
+  }),
+
+  subscribeWithValidation: () => ({
+    method: "POST",
+    url: "/api/v1/partner/confirm-account-association",
+  }),
+
   getAllLinks: () => ({
     method: "GET",
     url: "/api/v1/dash/all-link-stores",
@@ -150,5 +160,11 @@ export default {
     url: "/v2/dashboard/totals/orders",
     data: data,
     baseURL: baseUrlOMS,
+  }),
+
+  notAssociatedAccService: () => ({
+    method: "GET",
+    url: "/api/v1/partner/not-associated-account",
+    noPersist: true,
   }),
 };

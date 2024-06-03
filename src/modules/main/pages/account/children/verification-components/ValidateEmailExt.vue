@@ -38,18 +38,16 @@
               >
                 <span
                   @click="resend"
-                  :style="
-                    `cursor: ${
-                      inTime > 0 ? 'wait' : 'pointer'
-                    }; font-size: 0.9em;`
-                  "
+                  :style="`cursor: ${
+                    inTime > 0 ? 'wait' : 'pointer'
+                  }; font-size: 0.9em;`"
                   >Não recebeu o código? Clique aqui para reenviar.</span
                 >
                 {{ inTime ? `(${inTime}s)` : "" }}
               </div>
             </q-card-section>
             <q-card-section class="bg-grey-3 q-ma-md default-rounded">
-              <div class="q-pa-xs text-justify" style="font-size: .95em;">
+              <div class="q-pa-xs text-justify" style="font-size: 0.95em">
                 Está com dificuldades? Envie um email para
                 <b>suporte@flip.net.br</b> e ajudaremos você.
               </div>
@@ -121,8 +119,10 @@ export default {
     const { fetchValidateChallengeExt } = useActions([
         "fetchValidateChallengeExt",
       ]),
-      { challenge_code, getExtChallengeSecret} = useGetters({ challenge_code: "getChallengeCode", getExtChallengeSecret: "getExtChallengeSecret"});
-
+      { challenge_code, getExtChallengeSecret } = useGetters({
+        challenge_code: "getChallengeCode",
+        getExtChallengeSecret: "getExtChallengeSecret",
+      });
 
     const submit = () => {
       in_request_validate.value = true;
@@ -130,7 +130,7 @@ export default {
         type: props.typeValidation == "email" ? "email" : "sms",
         code: code.value,
         hash: props.hash,
-        secret: getExtChallengeSecret.value
+        secret: getExtChallengeSecret.value,
       })
         .then((res) => {
           if (res.validated == true) {

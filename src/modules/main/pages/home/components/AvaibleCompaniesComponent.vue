@@ -44,45 +44,24 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import CarouselMultiItensComponent from "../components/CarouselMultiItensComponent.vue";
 import DashAreaComponent from "../components/DashAreaComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { defineComponent } from "vue";
+import { defineProps } from "vue";
 import { useQuasar } from "quasar";
 
 const homeNamespace = createNamespacedHelpers("home");
 
-export default defineComponent({
-  name: "AvaibleCompaniesComponent",
-
-  components: {
-    DashAreaComponent,
-    CarouselMultiItensComponent,
-  },
-
-  props: {
-    in_request: {
-      type: Boolean,
-      required: true,
-    },
-  },
-
-  setup() {
-    const $q = useQuasar();
-    const isMobile = $q.screen.width < 700;
-
-    const { getCompaniesList, getCompaniesRegisteredList } =
-      homeNamespace.useGetters([
-        "getCompaniesList",
-        "getCompaniesRegisteredList",
-      ]);
-
-    return {
-      isMobile,
-      getCompaniesList,
-      getCompaniesRegisteredList,
-    };
+defineProps({
+  in_request: {
+    type: Boolean,
+    required: true,
   },
 });
+
+const $q = useQuasar();
+
+const { getCompaniesList, getCompaniesRegisteredList } =
+  homeNamespace.useGetters(["getCompaniesList", "getCompaniesRegisteredList"]);
 </script>

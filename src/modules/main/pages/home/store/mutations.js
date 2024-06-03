@@ -125,4 +125,8 @@ export default {
     let newData = { ...state.in_requests_dash, ...data };
     state.in_requests_dash = newData;
   },
+
+  [types.SET_NOT_ASSOCIATED_ACCS](state, data) {
+    state.not_associated_accs = data;
+  },
 };

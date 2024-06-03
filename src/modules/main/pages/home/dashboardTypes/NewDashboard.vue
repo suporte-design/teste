@@ -269,12 +269,17 @@ const { getPublicHeader } = missionNamespace.useGetters(["getPublicHeader"]),
     "fetchPublicHeader",
   ]);
 
-const { handleDashboardServices, fetchCompaniesList, fetchPointsSummary } =
-  homeNamespace.useActions([
-    "handleDashboardServices",
-    "fetchCompaniesList",
-    "fetchPointsSummary",
-  ]);
+const {
+  handleDashboardServices,
+  fetchCompaniesList,
+  fetchPointsSummary,
+  fetchNotAssociatedAcc,
+} = homeNamespace.useActions([
+  "handleDashboardServices",
+  "fetchCompaniesList",
+  "fetchPointsSummary",
+  "fetchNotAssociatedAcc",
+]);
 
 const getFilter = (id) => ({
   ["filter[company_id]"]: id,
@@ -310,7 +315,7 @@ watch(selectedCompany, (newVal) =>
 
 onMounted(() => {
   $q.loading.show();
-  Promise.all([ 
+  Promise.all([
     fetchPublicHeader({
       target:
         $q.screen.width < 900
@@ -320,6 +325,7 @@ onMounted(() => {
     fetchCompaniesList(),
     fetchDashboardData(),
     fetchAvaibleMissions(),
+    fetchNotAssociatedAcc(),
   ]).then(() => $q.loading.hide());
 });
 </script>
