@@ -130,13 +130,6 @@ export default {
   components: { Avatar },
 
   setup() {
-    const $q = useQuasar();
-    const store = useStore();
-    const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store, Platform);
-    const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
-    const pwaInstalledApple = checkIfPwaInstalledApple();
-
     const { useState } = createNamespacedHelpers("auth");
 
     const { totalPoints, partner } = useGetters({
@@ -146,10 +139,18 @@ export default {
 
     const { user } = useState(["user"]);
 
-    const { signOutAction, totalPointsAction } = useActions({
+    const { signOutAction, totalPointsAction, fetchDownloadApp } = useActions({
       signOutAction: "auth/signOutAction",
       totalPointsAction: "home/fetchRewardBalance",
+      fetchDownloadApp: "pwa/fetchDownloadApp"
     });
+
+    const $q = useQuasar();
+    const store = useStore();
+    const { pwa } = store.state;
+    const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
+    const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
+    const pwaInstalledApple = checkIfPwaInstalledApple();
 
     const firstName = computed(() =>
       user.value ? user.value.nome.split(" ")[0] : "----"

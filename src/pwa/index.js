@@ -18,7 +18,8 @@ export class flipPWA {
     this.$q = $q;
     this.store = store;
     this.platform = platforms;
-    this.fetchDownloadApp = fetchDownloadApp
+    this.fetchDownloadApp = fetchDownloadApp;
+
   }
 
   isApple() {
@@ -36,8 +37,7 @@ export class flipPWA {
         event: "APP_DOWNLOAD"
       });
 
-
-      alert('Download contabilizado')
+      alert('APP DOWNLOAD OK')
       console.log('APP Download SUCCESS', output)
     } catch (error) {
       console.log('APP Download ERROR:', error)
