@@ -416,7 +416,8 @@ export const fetchInvites = ({ dispatch }) => {
 
 export const fetchDrives = ({ dispatch }, payload ) => {
   return new Promise((resolve, reject) => {
-    console.log('Dispatch fetchDrive', dispatch)
+    console.log(dispatch);
+
     services.home.drives(payload)
     .then(async(output) => {
       return resolve(output)

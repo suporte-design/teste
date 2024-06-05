@@ -10,8 +10,8 @@
             class="q-mb-lg"
         />
         <div class="q-px-md">
-            <ul v-if="driveList" class="q-px-lg q-py-none q-my-none">
-                <li class="row" v-for="({ value }, index ) in driveList" :key="index">
+            <ul class="q-px-lg q-py-none q-my-none">
+                <li v-for="({ value }, index ) in driveList" :key="index">
                     <a v-if="typeof value === 'string'" :href="value" target="_blank">
                         <i style="font-size: 1.2rem" class="q-icon notranslate material-icons" role="img">open_in_new</i>
                         <span>Materiais para divulgação</span>
@@ -80,20 +80,17 @@
                 arrDrives.push(output[drive])
             }
 
-            /**Checa se existe ao menos 1 item com value. Se todos os items estiverem com value
-             * undefined ou null, o card de drives não é exibidio
-            */
-            const existsLinkWithValue = arrDrives.find(find => find.value)
+            const linksWithValue = arrDrives.filter(find => find.value)
 
-            if ( existsLinkWithValue ) {
-                driveList.value = arrDrives
+            if ( linksWithValue.length > 0 ) {
+                driveList.value = linksWithValue
 
                 dashLastRow()
             }
         }   
     })
     .catch((err) => {
-        console.error('Houve um erro', err)
+        console.error('Houve um erro ao pegar Drives', err)
     })
 </script>
 <style scoped>

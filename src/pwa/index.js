@@ -1,15 +1,24 @@
-import { checkIfAppleSystem } from "../shared/helpers/checkIfIsAppleDevice";
+// import { checkIfAppleSystem } from "../shared/helpers/checkIfIsAppleDevice";
+// import {
+//   useActions,
+// } from "vuex-composition-helpers";
+
 import dialog from "./dialog.vue";
+
+// const { fetchDownloadApp } = useActions({
+//   fetchDownloadApp: "pwa/fetchDownloadApp",
+// });
 
 export class flipPWA {
   static promptInstall = null;
   static slugCanInstallPwa = false;
 
-  constructor($q, store, platforms) {
+  constructor($q, store, platforms, fetchDownloadApp) {
     this.events = ["mousemove", "touchmove"];
     this.$q = $q;
     this.store = store;
     this.platform = platforms;
+    this.fetchDownloadApp = fetchDownloadApp
   }
 
   isApple() {
@@ -18,6 +27,21 @@ export class flipPWA {
       this.platform.is.iphone ||
       this.platform.is.ipod
     );
+  }
+
+  async appDownload() {
+    try {
+      const output = await this.fetchDownloadApp({ 
+        system: "child",
+        event: "APP_DOWNLOAD"
+      });
+
+
+      alert('Download contabilizado')
+      console.log('APP Download SUCCESS', output)
+    } catch (error) {
+      console.log('APP Download ERROR:', error)
+    }
   }
 
   static siteOpenedByPwa() {
@@ -56,8 +80,8 @@ export class flipPWA {
   }
 
   async install() {
-    if (checkIfAppleSystem() || flipPWA.promptInstall) {
-      const position = checkIfAppleSystem() && this.platform.is.mobile ? "bottom" : undefined;
+    if (this.isApple() || flipPWA.promptInstall) {
+      const position = this.isApple() && this.platform.is.mobile ? "bottom" : undefined;
 
       setTimeout(() => {
         this.$q.dialog({
@@ -72,9 +96,10 @@ export class flipPWA {
 
                 if (outcome == "accepted") {
                   this.store.commit("pwa/SET_INSTALLATION_STATUS", null);
+                  this.appDownload()
                 }
               } catch (error) {
-                console.log("FLIP PWA Error: ", error);
+                console.log("INSTALL PWA Error: ", error);
               }
             },
           }
