@@ -98,6 +98,7 @@ import { showFailMessages } from "@/shared/helpers/notify";
 import { rules, labels } from "@/shared/form-presets";
 import { ref, onMounted, defineComponent } from "vue";
 import { useRouter, useRoute } from "vue-router";
+import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseURL } from "@/shared/http/api";
 import { Field, Form } from "vee-validate";
 import * as yup from "yup";
@@ -136,12 +137,18 @@ export default defineComponent({
         partner: "partner/getPartner",
       });
 
-    const onSubmit = ({ email, password }, actions) => {
+    const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
+
+    const onSubmit = async ({ email, password }, actions) => {
+      await recaptchaLoaded();
+      let token = await executeRecaptcha("login");
+
       in_request.value = true;
       signInAction({
         email,
         senha: password,
         slug: route.params.slug,
+        recaptcha_response: { token }.token,
       })
         .then(() => {
           deleteUtmParams();
@@ -211,13 +218,11 @@ export default defineComponent({
 });
 </script>
 <style lang="scss" scoped>
-
-  .mobile {
-    .auth {
-      .q-item {
-        padding: 0px;
-      }
+.mobile {
+  .auth {
+    .q-item {
+      padding: 0px;
     }
   }
-
+}
 </style>

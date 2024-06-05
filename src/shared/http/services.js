@@ -1,6 +1,7 @@
 import { services as auth } from "../../modules/auth";
 import { services as partner } from "../../modules/partner";
 import { services as main } from "../../modules/main";
+import pwa from '@/pwa/services';
 import validations from "@/shared/form-presets/services";
 import helpers from "@/shared/helpers";
 import api from "./api";
@@ -12,7 +13,7 @@ import store from "@/store";
  *
  * @type {{}}
  */
-let services = { auth, partner, ...main, validations };
+let services = { auth, pwa, partner, ...main, validations };
 
 /**
  * @Build-Request-From-Services
