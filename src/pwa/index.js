@@ -37,7 +37,6 @@ export class flipPWA {
         event: "APP_DOWNLOAD"
       });
 
-      alert('APP DOWNLOAD OK')
       console.log('APP Download SUCCESS', output)
     } catch (error) {
       console.log('APP Download ERROR:', error)
