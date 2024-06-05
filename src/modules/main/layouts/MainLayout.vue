@@ -107,6 +107,13 @@ export default {
       fetchDownloadApp: "pwa/fetchDownloadApp",
     });
 
+    const { partner, logo } = partnerNamespace.useGetters({
+      partner: "getPartner",
+      logo: "getPartnerParentLogo",
+    });
+
+    const { user } = authNamespace.useState(["user"]);
+
     const miniState = ref(true);
     const drawer = ref(false);
     const layoutConfig = ref(null);
@@ -120,13 +127,6 @@ export default {
     const iconPlatform = ref(null)
 
     document.body.classList.add("theme-light-dark");
-
-    const { partner, logo } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-    });
-
-    const { user } = authNamespace.useState(["user"]);
 
     const iconAccordingToPlatform = () => {
 
