@@ -205,6 +205,13 @@ export const fetchSignUpSkeleton = async ({ dispatch }) => {
   });
 };
 
+export const fetchBlogSignUpSkeleton = async ({ dispatch }, slug) => {
+  const binds = { slug };
+  await services.auth.signUpSkeleton(null, binds).then(async (response) => {
+    await dispatch("setSignUpSkeleton", response.data || {});
+  });
+};
+
 /**
  * store a new partner action
  * @param context

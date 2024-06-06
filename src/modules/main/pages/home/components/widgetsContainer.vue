@@ -12,6 +12,7 @@
         :details="v.details"
         :type="v.type"
         :value="v.value"
+        :total_orders="v.total_orders"
         :feeling="v.feeling"
         :series="v.series"
         :title="$t(v.title)"
@@ -41,11 +42,13 @@ export default {
       }),
       {
         fetchRewardBalance,
+        fetchRewardTotalSales,
         fetchRewardPointsReceived,
         fetchRewardPointsExpireSoon,
         fetchRewardPointsRescued,
       } = useActions([
         "fetchRewardBalance",
+        "fetchRewardTotalSales",
         "fetchRewardPointsReceived",
         "fetchRewardPointsExpireSoon",
         "fetchRewardPointsRescued",
@@ -53,6 +56,7 @@ export default {
 
     onMounted(() => {
       fetchRewardBalance();
+      fetchRewardTotalSales();
       fetchRewardPointsReceived();
       fetchRewardPointsExpireSoon();
       fetchRewardPointsRescued();

@@ -60,7 +60,7 @@
 
 <script>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
-import { createNamespacedHelpers, useStore } from "vuex-composition-helpers";
+import { createNamespacedHelpers, useStore, useActions } from "vuex-composition-helpers";
 import UserTermsCheck from "@/modules/main/views/userTermsCheck";
 import FooterComponent from "../components/FooterComponent.vue";
 import cardNotifications from "../views/card-notifications";
@@ -103,19 +103,9 @@ export default {
   },
 
   setup() {
-    const miniState = ref(true);
-    const drawer = ref(false);
-    const layoutConfig = ref(null);
-    const $q = useQuasar()
-    const store = useStore();
-    const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store, Platform)
-    const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage()
-    const pwaInstalledApple = checkIfPwaInstalledApple();
-    const checkIfPartnerAllowsPWA = ref(null)
-    const iconPlatform = ref(null)
-
-    document.body.classList.add("theme-light-dark");
+    const { fetchDownloadApp } = useActions({
+      fetchDownloadApp: "pwa/fetchDownloadApp",
+    });
 
     const { partner, logo } = partnerNamespace.useGetters({
       partner: "getPartner",
@@ -123,6 +113,20 @@ export default {
     });
 
     const { user } = authNamespace.useState(["user"]);
+
+    const miniState = ref(true);
+    const drawer = ref(false);
+    const layoutConfig = ref(null);
+    const $q = useQuasar()
+    const store = useStore();
+    const { pwa } = store.state;
+    const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp)
+    const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage()
+    const pwaInstalledApple = checkIfPwaInstalledApple();
+    const checkIfPartnerAllowsPWA = ref(null)
+    const iconPlatform = ref(null)
+
+    document.body.classList.add("theme-light-dark");
 
     const iconAccordingToPlatform = () => {
 

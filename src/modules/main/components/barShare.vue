@@ -142,6 +142,7 @@ export default {
       type: String,
     },
     color: {
+      type: String,
       default: "black",
     },
     hideOnlyLinkCopy: {

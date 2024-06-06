@@ -97,6 +97,16 @@ export const setInvites = ({ commit }, payload) => {
   commit(types.SET_INVITES, payload);
 };
 /**
+/**
+ * set Drives
+ *
+ * @param commit
+ * @param payload
+ */
+export const setDrives = ({ commit }, payload) => {
+  commit(types.SET_DRIVES, payload);
+};
+/**
  * set partner accepted totals
  *
  * @param commit
@@ -248,6 +258,7 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
 
   return Promise.all([
     dispatch("fetchRewardBalance"),
+    dispatch("fetchRewardTotalSales"),
     dispatch("fetchRewardPointsReceived"),
     dispatch("fetchRewardPointsExpireSoon"),
     dispatch("fetchRewardPointsRescued"),
@@ -401,6 +412,22 @@ export const fetchInvites = ({ dispatch }) => {
   });
 };
 
+
+
+export const fetchDrives = ({ dispatch }, payload ) => {
+  return new Promise((resolve, reject) => {
+    console.log(dispatch);
+
+    services.home.drives(payload)
+    .then(async(output) => {
+      return resolve(output)
+    })
+    .catch((err) => {
+      reject(err)
+    })
+  })
+}
+
 /**
  * @param dispatch
  * @return {*}
@@ -432,6 +459,20 @@ export const fetchSpread = ({ dispatch }) => {
       .catch((err) => reject(err));
   });
 };
+
+export const fetchRewardTotalSales = ({ commit }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardTotalSales()
+      .then(async (resource) => {
+        commit(types.SET_TOTAL_SALES, resource);
+        resolve();
+      })
+      .catch((error) => {
+        reject(error)
+      });
+  });
+}
 
 export const fetchRewardPointsReceived = ({ commit }) => {
   return new Promise((resolve, reject) => {
