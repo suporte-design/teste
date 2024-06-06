@@ -88,10 +88,15 @@
               :decimals="2"
               :autoinit="true"
             />
-            <div
-              class="text-small-info q-mt-sm"
-              :style="{ color: colorFeeling[feeling] }"
-            >
+            <div v-if="link === 'sales'" class="text-small-info q-mt-sm text-left" 
+            :style="{ color: colorFeeling[feeling] }">
+              <span class="text-center" v-if="total_orders === 0">Nenhum pedido até o momento</span>
+              <span v-else>
+                <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
+              </span>
+            </div>
+
+            <div v-else class="text-small-info q-mt-sm" :style="{ color: colorFeeling[feeling] }">
               <q-icon name="expand_less" />
               {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
               ( {{ toPercent(details.percent) }}% )
@@ -100,12 +105,6 @@
           </div>
         </div>
         <div :class="link == 'sales' ? 'grid' : 'row justify-center'">
-          <p v-if="link === 'sales'" class="text-ds-grey">
-            <span class="text-center" v-if="total_orders === 0">Nenhum pedido até o momento</span>
-            <span v-else>
-              <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
-            </span>
-          </p>
           <q-btn
             v-if="showRescueButton(button_title, value) && button_title"
             :href="link"

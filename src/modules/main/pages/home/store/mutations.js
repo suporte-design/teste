@@ -56,7 +56,7 @@ export default {
   [types.SET_TOTAL_SALES](state, payload) {
     const { data } = payload;
 
-    state.reward_total_sales = data.sum_order;
+    state.reward_total_sales = parseFloat(data.sum_order);
     state.reward_total_orders = data.quantity;
   },
 
