@@ -6,7 +6,7 @@
     />
     <div class="text-center">
       <q-item-label class="title text-grey-9">{{ layout.title }}</q-item-label>
-      <q-item-label class=" subtitle text-grey-9">{{
+      <q-item-label class="subtitle text-grey-9">{{
         layout.subtitle
       }}</q-item-label>
     </div>
@@ -14,10 +14,7 @@
     <social-sign-up />
     -->
 
-    <q-separator
-      class="q-mt-sm q-mr-lg q-ml-lg q-mb-md"
-      style="padding: 1px;"
-    />
+    <q-separator class="q-mt-sm q-mr-lg q-ml-lg q-mb-md" style="padding: 1px" />
 
     <SignupCounter :step="stepper" :totalSteps="3" />
 
@@ -29,6 +26,7 @@
       :type-person="person_types"
       :signup-cnaes="signup_cnaes"
       :partner-types="partner_types"
+      :doc-content="docContent"
       @changedPersonType="changedPersonType"
       @finished="onStepChange"
       @return="returnStep"

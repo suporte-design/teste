@@ -98,42 +98,37 @@
         <q-btn
           v-if="
             structure.name === 'email' &&
-              errorMessage == undefined &&
-              typeof value == 'string' &&
-              isEmailValidated == false &&
-              verifyHasEmailValidation()
+            errorMessage == undefined &&
+            typeof value == 'string' &&
+            isEmailValidated == false &&
+            verifyHasEmailValidation()
           "
           icon="email"
           color="white"
           class="q-mb-md bg-red"
-          style="margin-top: -20px;"
+          style="margin-top: -20px"
           label="Clique para validar o e-mail"
           @click="openValidateEmail(value)"
           :loading="in_request_email_validate"
         />
       </Field>
 
-      <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
+      <q-checkbox
+        v-model="opt_in"
+        class="text-grey-8"
+        :label="$t('global.opt_in_terms')"
+      />
 
-      <div class="q-mt-lg row">
-        <!---
-        <div class="col-12 col-sm-6">
-          <q-btn
-            flat
-            outline
-            class="width-100"
-            @click="returnForm"
-            :label="$t('login.signUp.return')"
-          />
-        </div>
-      -->
+      <UseTermsComponent :docContent="docContent" />
+
+      <div class="row">
         <div class="col-12">
           <q-btn
             outline
             color="white"
             type="submit"
             :loading="in_request"
-            :disable="in_request || !isEmailValidated"
+            :disable="in_request || !isEmailValidated || !accept_terms"
             class="width-100 bg-grey-10"
             :label="$t('global.register')"
           />
@@ -153,6 +148,7 @@
 
 <script>
 import ValidateEmailExt from "@/modules/main/pages/account/children/verification-components/ValidateEmailExt.vue";
+import UseTermsComponent from "./UseTermsComponent.vue";
 import { getStructure, build, getMappedFields } from "@/shared/form-presets";
 import { formatTimestamp } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
@@ -180,30 +176,34 @@ export default {
       required: false,
       type: Object,
     },
+    docContent: {
+      required: false,
+      type: Object,
+    },
   },
 
   components: {
     Field,
     Form,
     ValidateEmailExt,
+    UseTermsComponent,
   },
 
   setup(props, root) {
     const in_request = ref(false),
       in_request_email_validate = ref(false),
       opt_in = ref(true),
+      accept_terms = ref(true),
       emailField = ref(""),
       emailHash = ref(""),
       validateEmail = ref(false),
       isEmailValidated = ref(false);
 
-    const {
-        fetchSendChallengeExt,
-        fetchResendChallengeExt,
-      } = accountNamespace.useActions([
-        "fetchSendChallengeExt",
-        "fetchResendChallengeExt",
-      ]),
+    const { fetchSendChallengeExt, fetchResendChallengeExt } =
+        accountNamespace.useActions([
+          "fetchSendChallengeExt",
+          "fetchResendChallengeExt",
+        ]),
       { challengeCodes, getSignUpConfig } = authNamespace.useGetters({
         challengeCodes: "getSignUpSkeletonChallengeCodes",
         getSignUpConfig: "getSignUpConfig",
@@ -292,6 +292,7 @@ export default {
       schema,
       emailHash,
       in_request,
+      accept_terms,
       emailField,
       validateEmail,
       initialValues,
@@ -309,7 +310,7 @@ export default {
         isEmailValidated.value = true;
         validateEmail.value = false;
       },
-      togglePasswordVisibility: function(field) {
+      togglePasswordVisibility: function (field) {
         if (structureForm[field].type === "text")
           structureForm[field].type = "password";
         else structureForm[field].type = "text";
@@ -318,3 +319,17 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.text-sign-up-footer {
+  a {
+    text-decoration: none;
+    color: #222222;
+    font-weight: 600;
+  }
+}
+.terms-content {
+  max-height: 90vh;
+  max-width: 900px;
+}
+</style>
