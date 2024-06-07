@@ -1,0 +1,42 @@
+<template>
+  <div class="form-step-success">
+    <div class="q-gutter-md">
+      <p
+        class="text-center"
+        v-html="$t('signup.success_page.email', { email: userEmail })"
+      />
+      <hr />
+      <div class="text-center">
+        <p class="text-first-access" v-html="$t('signup.success_page.first_access')"></p>
+        <a href="#" class="text-weight-bold text-blue">{{
+          $t("signup.success_page.support")
+        }}</a>
+      </div>
+    </div>
+  </div>
+  <div>
+    <q-btn
+      flat
+      @click="handleGoNext"
+      icon-right="arrow_forward"
+      :label="$t('signup.success_page.action')"
+      class="bg-pink-4 text-white full-width default-rounded"
+    />
+  </div>
+</template>
+
+<script setup>
+import { baseFrontUrl } from "@/shared/http/api";
+import { defineProps } from "vue";
+
+defineProps({
+  userEmail: {
+    type: String,
+    default: "user@flip.net.br",
+  },
+});
+
+function handleGoNext() {
+  window.location.href = `${baseFrontUrl}/flipnet/login`;
+}
+</script>

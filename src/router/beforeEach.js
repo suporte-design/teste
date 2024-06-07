@@ -83,12 +83,6 @@ export default async (to, from, next) => {
       } else {
         return next({ name: NOT_FOUND_ROUTE_NAME });
       }
-
-      // if (slug) {
-      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
-      // } else {
-      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
-      // }
     }
 
     /**

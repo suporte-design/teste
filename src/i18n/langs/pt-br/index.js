@@ -23,10 +23,12 @@ import { default as notifications } from "./notifications";
 import { default as library_assets } from "./library_assets";
 import { default as card_store_menu } from "./card_store_menu";
 import { default as validations } from "./validations";
-import { default as pwa } from './pwa'
+import { default as pwa } from "./pwa";
+import { default as signup } from "./signup";
 
 export default {
   pwa,
+  signup,
   validations,
   faq,
   _404,

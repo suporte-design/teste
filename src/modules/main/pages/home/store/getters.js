@@ -115,6 +115,18 @@ export const rewardWidgets = (state) => {
   let data = [
     {
       ...conf,
+      title: "dashboard.reward_total_sales",
+      icon: "total_sales.png",
+      value: state.reward_total_sales || 0,
+      total_orders: state.reward_total_orders || 0,
+      type: "number",
+      link: "sales",
+      tooltip_message: "dashboard.tooltip_message.reward_total_sales",
+      button_title: "dashboard.reward_sales_button",
+      button_icon: "receipt_long",
+    },
+    {
+      ...conf,
       title: "dashboard.reward_points_received",
       icon: "available.png",
       value: state.reward_points_received || 0,
@@ -158,8 +170,12 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if (state.reward_points_expired === 0) {
-    data.splice(2, 1);
+  if (state.reward_points_expired === 0 || !state.reward_points_expired) {
+    const getIndexPointsExpired = data.findIndex(
+      find => find.title == "dashboard.reward_points_expired"
+    );
+
+    data.splice(getIndexPointsExpired, 1);
   }
   return data;
 };
