@@ -25,6 +25,7 @@ const urls = {
     baseUrlLearning: "https://homapi.flip.net.br/flip-learning",
     baseUrlMissions: "https://homapi.flip.net.br/missions",
     baseUrlXmailing: "https://homapi.flip.net.br/flip-xmailing",
+    baseFrontUrl: "https://develop.dixc7qaj2h2xn.amplifyapp.com",
   },
   production: {
     host: "https://api.flip.net.br",
@@ -36,6 +37,7 @@ const urls = {
     baseUrlLearning: "https://api.flip.net.br/flip-learning",
     baseUrlMissions: "https://api.flip.net.br/flip-missions",
     baseUrlXmailing: "https://api.flip.net.br/xmailing",
+    baseFrontUrl: "https://go.flip.net.br",
   },
   local: {
     host: "http://localhost:8090/",
