@@ -4,6 +4,11 @@
 import { baseUrlCC, baseUrlOMS, baseUrlReward } from "@/shared/http/api";
 
 export default {
+  companyScripts: () => ({
+    method: "GET",
+    url: "api/v1/scripts/parent-to-child",
+  }),
+
   showUp: () => ({ method: "GET", url: "api/v1/user/show-up" }),
 
   showUpWatched: () => ({ method: "PATCH", url: "api/v1/user/watched/1" }),

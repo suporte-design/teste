@@ -21,6 +21,8 @@ const MAP_SERIES = (series) => {
  */
 export const getVoucher = ({ voucher }) => voucher;
 
+export const getHasScripts = ({ has_scripts }) => has_scripts;
+
 /**
  *
  * @param {*} param0

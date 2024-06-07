@@ -125,4 +125,8 @@ export default {
     let newData = { ...state.in_requests_dash, ...data };
     state.in_requests_dash = newData;
   },
+
+  SET_HAS_SCRIPTS(state, data) {
+    state.has_scripts = data;
+  },
 };

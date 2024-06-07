@@ -61,34 +61,19 @@ export default async (to, from, next) => {
     /**
      * If the route is not free, and the user is not logged in, redirect to login
      */
-    // if (route_need_auth && !userLogged) {
-    //   const slug = getLocalSlug();
-    //   if (slug) {
-    //     return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
-    //   } else {
-    //     return next({ name: NOT_FOUND_ROUTE_NAME });
-    //   }
-    // }
-
     if (route_need_auth && !userLogged) {
       const slug = getLocalSlug(),
-      isPWA = getParams('pwa');
+        isPWA = getParams("pwa");
 
-      if ( isPWA ) {
-        return next({ name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
+      if (isPWA) {
+        return next({ name: LOGIN_ROUTE_NAME, params: { slug: "flipnet" } });
       }
- 
+
       if (slug) {
         return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
       } else {
         return next({ name: NOT_FOUND_ROUTE_NAME });
       }
-
-      // if (slug) {
-      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: slug } });
-      // } else {
-      //   return next({ name: LOGIN_ROUTE_NAME, params: { slug: 'flipnet' } });
-      // }
     }
 
     /**

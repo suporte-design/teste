@@ -238,6 +238,18 @@ export const changeDateRange = async ({ dispatch }, date_range) => {
   return dispatch("fetchAllWidgets");
 };
 
+// eslint-disable-next-line no-empty-pattern
+export const fetchCompanyScripts = ({}) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .companyScripts()
+      .then((response) => {
+        return resolve(response);
+      })
+      .catch((err) => reject(err));
+  });
+};
+
 /**
  * @param dispatch
  */
@@ -317,9 +329,7 @@ export const fetchGraphVisitor = ({ dispatch }) => {
     services.home
       .visitorsGraph({
         range: {
-          begin: moment()
-            .subtract(14, "days")
-            .format("YYYY-MM-DD"),
+          begin: moment().subtract(14, "days").format("YYYY-MM-DD"),
           end: moment().format("YYYY-MM-DD"),
         },
       })
