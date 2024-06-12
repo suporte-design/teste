@@ -9,14 +9,12 @@
                 </div>
             </div>
             <div class="solution-img">
-                <img :src="solution" alt="O FlipNet é uma plataforma inovadora que conecta parceiros a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas." loading="lazy"/>
+                <img src="https://flip.net.br/wp-content/uploads/2024/06/solution.png" 
+                alt="O FlipNet é uma plataforma inovadora que conecta parceiros a grandes marcas do mercado. Aqui, você pode criar sua própria loja online e ganhar renda extra vendendo produtos de marcas renomadas." loading="lazy"/>
             </div>
         </div>
     </section>
 </template>
-<script setup>
-     import solution from '@/blog-lp/assets/solution.png';
-</script>
 <style scoped>
 .solution {
     margin-top: 80px;
