@@ -20,15 +20,13 @@
     </section>
 </template>
 <script setup>
-import eduardo from '@/blog-lp/assets/comments/eduardo.png';
-
 const comments = [
     { 
         text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
         author: {
             name: 'Eduardo Rosa',
             office: 'Empresário',
-            thumb: eduardo
+            thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-1.png'
         }
     },
     { 
@@ -36,7 +34,7 @@ const comments = [
         author: {
             name: 'Eduardo Rosa',
             office: 'Empresário',
-            thumb: eduardo
+            thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-2.png'
         }
     },
     { 
@@ -44,7 +42,7 @@ const comments = [
         author: {
             name: 'Eduardo Rosa',
             office: 'Empresário',
-            thumb: eduardo
+            thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-3.png'
         }
     }
 ]

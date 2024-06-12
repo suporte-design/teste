@@ -2,34 +2,21 @@
     <section class="brands">
         <h4 class="text-center uppercase">Algumas marcas que confiam em nós</h4>
         <div class="brands-logos gap-10 grid sm:flex sm:justify-center">
-            <div class="brand-logo">
-                <img :src="simpleOrganicLogo" alt="" />
-            </div>
-            <div class="brand-logo">
-                <img :src="basicoLogo" alt="" />
-            </div>
-            <div class="brand-logo">
-                <img :src="boticarioLogo" alt="" />
-            </div>
-            <div class="brand-logo">
-                <img :src="daveneLogo" alt="" />
-            </div>
-            <div class="brand-logo">
-                <img :src="souqLogo" alt="" />
-            </div>
-            <div class="brand-logo">
-                <img :src="idaLogo" alt="" />
+            <div v-for="( logo, index ) in partners" :key="index" class="brand-logo">
+                <img :src="logo" />
             </div>
         </div>
     </section>
 </template>
 <script setup>
-   import basicoLogo from '@/blog-lp/assets/brands/basico.png';
-   import simpleOrganicLogo from '@/blog-lp/assets/brands/simple-organic.png';
-   import boticarioLogo from '@/blog-lp/assets/brands/boticario.png';
-   import daveneLogo from '@/blog-lp/assets/brands/davene.png';
-   import souqLogo from '@/blog-lp/assets/brands/souq.png';
-   import idaLogo from '@/blog-lp/assets/brands/ida.png';
+   const partners = [
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-1.png',
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-2.png',
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-3.png',
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-4.png',
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-5.png',
+    'https://flip.net.br/wp-content/uploads/2024/06/partner-6.png'
+   ]
 </script>
 <style scoped>
 .brands {
