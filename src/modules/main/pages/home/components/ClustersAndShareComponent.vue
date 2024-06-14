@@ -137,6 +137,7 @@
 <script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ClusterItemComponent from "./ClusterItemComponent.vue";
+import { notifySuccess } from "@/shared/helpers/notify";
 import { copyToClipboard } from "quasar";
 import { onMounted, ref } from "vue";
 
@@ -163,7 +164,10 @@ const openedOrClosed = ref(true);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
 
-const copy = (value) => copyToClipboard(value);
+const copy = (value) => {
+  notifySuccess("Copiado para a área de transferência");
+  copyToClipboard(value);
+};
 
 onMounted(() =>
   fetchClusterAndShare().finally(() => (in_request.value = false))
