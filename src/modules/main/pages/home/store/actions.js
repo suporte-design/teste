@@ -204,6 +204,22 @@ export const setInRequestDash = ({ commit }, payload) => {
   commit(types.SET_IN_REQUESTS_DASH, payload);
 };
 
+export const setClusterAndShare = ({ commit }, payload) => {
+  commit(types.SET_CLUSTER_AND_SHARE, payload);
+};
+
+export const fetchClusterAndShare = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getClustersAndShare()
+      .then((response) => {
+        dispatch("setClusterAndShare", response.data);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 /**
  * fetch show up
  *
@@ -328,9 +344,7 @@ export const fetchGraphVisitor = ({ dispatch }) => {
     services.home
       .visitorsGraph({
         range: {
-          begin: moment()
-            .subtract(14, "days")
-            .format("YYYY-MM-DD"),
+          begin: moment().subtract(14, "days").format("YYYY-MM-DD"),
           end: moment().format("YYYY-MM-DD"),
         },
       })
@@ -412,21 +426,20 @@ export const fetchInvites = ({ dispatch }) => {
   });
 };
 
-
-
-export const fetchDrives = ({ dispatch }, payload ) => {
+export const fetchDrives = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     console.log(dispatch);
 
-    services.home.drives(payload)
-    .then(async(output) => {
-      return resolve(output)
-    })
-    .catch((err) => {
-      reject(err)
-    })
-  })
-}
+    services.home
+      .drives(payload)
+      .then(async (output) => {
+        return resolve(output);
+      })
+      .catch((err) => {
+        reject(err);
+      });
+  });
+};
 
 /**
  * @param dispatch
@@ -469,10 +482,10 @@ export const fetchRewardTotalSales = ({ commit }) => {
         resolve();
       })
       .catch((error) => {
-        reject(error)
+        reject(error);
       });
   });
-}
+};
 
 export const fetchRewardPointsReceived = ({ commit }) => {
   return new Promise((resolve, reject) => {

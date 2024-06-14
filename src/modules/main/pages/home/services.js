@@ -1,7 +1,12 @@
 /**
  * @Home-services
  */
-import { baseUrlCC, baseUrlOMS, baseUrlReward, baseURL } from "@/shared/http/api";
+import {
+  baseUrlCC,
+  baseUrlOMS,
+  baseUrlReward,
+  baseURL,
+} from "@/shared/http/api";
 
 export default {
   showUp: () => ({ method: "GET", url: "api/v1/user/show-up" }),
@@ -44,11 +49,11 @@ export default {
   }),
 
   voucher: () => ({ method: "GET", url: "api/v1/dash/myvouchers" }),
-  
-  drives: () => ({ 
-    method: 'GET',
-    url: 'api/v1/parameters/byKeys',
-    baseUrl: baseURL
+
+  drives: () => ({
+    method: "GET",
+    url: "api/v1/parameters/byKeys",
+    baseUrl: baseURL,
   }),
 
   invites: () => ({ method: "GET", url: "api/v1/dash/inviteXofY" }),
@@ -161,6 +166,12 @@ export default {
     method: "POST",
     url: "/v2/dashboard/totals/orders",
     data: data,
+    baseURL: baseUrlOMS,
+  }),
+
+  getClustersAndShare: () => ({
+    method: "GET",
+    url: "/v1/reaching",
     baseURL: baseUrlOMS,
   }),
 };

@@ -56,7 +56,7 @@ export default {
   [types.SET_TOTAL_SALES](state, payload) {
     const { data } = payload;
 
-    state.reward_total_sales = data.sum_order;
+    state.reward_total_sales = parseFloat(data.sum_order);
     state.reward_total_orders = data.quantity;
   },
 
@@ -131,5 +131,9 @@ export default {
   [types.SET_IN_REQUESTS_DASH](state, data) {
     let newData = { ...state.in_requests_dash, ...data };
     state.in_requests_dash = newData;
+  },
+
+  [types.SET_CLUSTER_AND_SHARE](state, data) {
+    state.cluster_and_share = data;
   },
 };

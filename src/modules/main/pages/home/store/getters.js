@@ -14,6 +14,9 @@ const MAP_SERIES = (series) => {
   return series.map((v, i) => ({ x: i, y: parseFloat(v) }));
 };
 
+export const getClusterAndShareData = ({ cluster_and_share }) =>
+  cluster_and_share || {};
+
 /**
  *
  * @param {*} param0
@@ -119,7 +122,7 @@ export const rewardWidgets = (state) => {
       icon: "total_sales.png",
       value: state.reward_total_sales || 0,
       total_orders: state.reward_total_orders || 0,
-      type: "money",
+      type: "number",
       link: "sales",
       tooltip_message: "dashboard.tooltip_message.reward_total_sales",
       button_title: "dashboard.reward_sales_button",
@@ -170,9 +173,9 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if (state.reward_points_expired === 0) {
+  if (state.reward_points_expired === 0 || !state.reward_points_expired) {
     const getIndexPointsExpired = data.findIndex(
-      find => find.title == "dashboard.reward_points_expired"
+      (find) => find.title == "dashboard.reward_points_expired"
     );
 
     data.splice(getIndexPointsExpired, 1);
