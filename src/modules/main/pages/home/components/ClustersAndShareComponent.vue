@@ -160,7 +160,7 @@ const { partner_slug } = authStore.useGetters({
 });
 
 const in_request = ref(true);
-const openedOrClosed = ref(true);
+const openedOrClosed = ref(false);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
 
