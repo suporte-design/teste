@@ -132,4 +132,8 @@ export default {
     let newData = { ...state.in_requests_dash, ...data };
     state.in_requests_dash = newData;
   },
+
+  [types.SET_CLUSTER_AND_SHARE](state, data) {
+    state.cluster_and_share = data;
+  },
 };

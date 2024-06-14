@@ -3,6 +3,7 @@
  */
 export default {
   layout: {},
+  cluster_and_share: {},
   show_up: null,
   show_up_watched: false,
   order_totals: null,

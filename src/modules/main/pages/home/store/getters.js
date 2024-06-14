@@ -14,6 +14,9 @@ const MAP_SERIES = (series) => {
   return series.map((v, i) => ({ x: i, y: parseFloat(v) }));
 };
 
+export const getClusterAndShareData = ({ cluster_and_share }) =>
+  cluster_and_share || {};
+
 /**
  *
  * @param {*} param0
@@ -172,7 +175,7 @@ export const rewardWidgets = (state) => {
 
   if (state.reward_points_expired === 0 || !state.reward_points_expired) {
     const getIndexPointsExpired = data.findIndex(
-      find => find.title == "dashboard.reward_points_expired"
+      (find) => find.title == "dashboard.reward_points_expired"
     );
 
     data.splice(getIndexPointsExpired, 1);
