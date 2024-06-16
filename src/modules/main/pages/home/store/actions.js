@@ -208,11 +208,28 @@ export const setClusterAndShare = ({ commit }, payload) => {
   commit(types.SET_CLUSTER_AND_SHARE, payload);
 };
 
+export const setClusterPartnerInfo = ({ commit }, payload) => {
+  commit(types.SET_CLUSTER_PARTNER_INFO, payload);
+};
+
+export const fetchClusterPartnerInfo = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .getClusterPartnerInfo()
+      .then((response) => {
+        dispatch("setClusterPartnerInfo", response);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};
+
 export const fetchClusterAndShare = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.home
       .getClustersAndShare()
       .then((response) => {
+        dispatch("fetchClusterPartnerInfo");
         dispatch("setClusterAndShare", response.data);
         resolve(response);
       })

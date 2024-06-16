@@ -17,12 +17,44 @@ const MAP_SERIES = (series) => {
 export const getClusterAndShareData = ({ cluster_and_share }) =>
   cluster_and_share || {};
 
+export const getClusterPartnerInfo = ({ cluster_partner_info }) => {
+  const result =
+    Object.keys(cluster_partner_info)
+      .filter((key) => key !== "company_bio")
+      .map((key, index, array) => {
+        const {
+          description,
+          icon,
+          short_explain,
+          init_billing_range,
+          end_billing_range,
+          percent,
+        } = cluster_partner_info[key];
+
+        return {
+          description,
+          icon,
+          short_explain,
+          init_billing_range,
+          end_billing_range,
+          percent: percent / 100,
+          is_block: !(
+            index === 0 ||
+            (index > 0 &&
+              cluster_partner_info[array[index - 1]].percent === 100)
+          ),
+        };
+      }) || [];
+
+  return result;
+};
+
 /**
  *
  * @param {*} param0
  * @returns
  */
-export const getVoucher = ({ voucher }) => voucher;
+export const getVoucher = ({ voucher }) => voucher || {};
 
 /**
  *

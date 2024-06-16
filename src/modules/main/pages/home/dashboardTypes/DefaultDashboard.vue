@@ -79,14 +79,14 @@
 </template>
 
 <script setup>
-import ChecklistBanner from "../../../components/checklistBanner";
-import Checklists from "../../../components/checklists";
-import ClustersAndShareComponent from "../components/ClustersAndShareComponent";
+import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
+import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
 import WidgetsContainer from "../components/widgetsContainer";
+import Checklists from "../../../components/checklists";
 import PendingDocs from "../components/pending-docs";
 import drive from "../components/drive.vue";
 
