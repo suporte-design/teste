@@ -8,8 +8,10 @@
       }"
     >
       <div
-        class="col-12 col-md-5"
+        class="col-12"
         :class="{
+          'col-md-7': $q.screen.width > 1400,
+          'col-md-8': $q.screen.width <= 1400,
           'q-mb-md': $q.screen.width <= 800,
         }"
       >
@@ -19,37 +21,18 @@
             'q-mt-sm': $q.screen.width <= 800,
           }"
         >
-          <span v-if="$q.screen.width > 800">Compartilhe:</span>
-
-          <q-btn
-            dense
-            outline
-            color="black"
-            class="q-ml-sm q-mr-sm"
-            :label="getVoucher.number"
-            icon="sell"
-            icon-right="content_copy"
-            :class="{
-              'full-width': $q.screen.width <= 800,
-            }"
-            @click="copy(getVoucher.number)"
-          />
-          <q-btn
-            dense
-            outline
-            color="black"
-            class="q-ml-sm q-mr-sm"
-            :label="partner_slug"
-            icon="store"
-            icon-right="content_copy"
-            :class="{
-              'full-width q-mt-sm': $q.screen.width <= 800,
-            }"
-            @click="copy(link_store)"
-          />
+          <span v-if="$q.screen.width > 800" class="q-mr-sm">Compartilhe:</span>
+          <CopyActions />
         </div>
       </div>
-      <div class="col-12 col-md-7 text-right" @click="toggleOpen">
+      <div
+        class="col-12 text-right"
+        :class="{
+          'col-md-5': $q.screen.width > 1400,
+          'col-md-4': $q.screen.width <= 1400,
+        }"
+        @click="toggleOpen"
+      >
         Você está no nível:
         <q-img
           class="cluster-container-img"
@@ -80,7 +63,7 @@
           />
         </div>
         <div
-          class="col"
+          class="col progress-font-size"
           :class="{
             'q-mt-lg q-pr-md q-pl-md': $q.screen.width > 768,
             'q-mt-md q-pr-xs q-pl-xs': $q.screen.width <= 768,
@@ -99,7 +82,7 @@
             :value="getClusterAndShareData.cluster_reaching"
           />
           <div class="row q-mt-md" v-if="$q.screen.width > 768">
-            <div>
+            <div v-if="$q.screen.width > 1140">
               <b class="know-more-link"> Conheça mais sobre os níveis </b>
             </div>
             <div class="q-ml-auto" v-html="getClusterAndShareData.message_2" />
@@ -118,16 +101,17 @@
             :explain="getClusterAndShareData.next_cluster_explain"
           />
         </div>
-        <div v-if="$q.screen.width <= 768">
-          <div
-            class="text-justify q-mt-lg"
-            style="font-size: 12pt"
-            v-html="getClusterAndShareData.message_2"
-          />
+      </div>
+      <div v-if="$q.screen.width <= 1140">
+        <div
+          v-if="$q.screen.width <= 768"
+          class="text-justify q-mt-lg"
+          style="font-size: 12pt"
+          v-html="getClusterAndShareData.message_2"
+        />
 
-          <div class="q-mt-lg">
-            <b class="know-more-link"> Conheça mais sobre os níveis </b>
-          </div>
+        <div class="q-mt-lg">
+          <b class="know-more-link"> Conheça mais sobre os níveis </b>
         </div>
       </div>
     </div>
@@ -137,37 +121,18 @@
 <script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ClusterItemComponent from "./ClusterItemComponent.vue";
-import { notifySuccess } from "@/shared/helpers/notify";
-import { copyToClipboard } from "quasar";
+import CopyActions from "./CopyActions.vue";
 import { onMounted, ref } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("home");
-const partnerStore = createNamespacedHelpers("partner");
-const authStore = createNamespacedHelpers("auth");
 
 const { fetchClusterAndShare } = useActions(["fetchClusterAndShare"]);
-const { getClusterAndShareData, getVoucher } = useGetters([
-  "getClusterAndShareData",
-  "getVoucher",
-]);
-
-const { link_store } = partnerStore.useGetters({
-  link_store: "getStoreLink",
-});
-
-const { partner_slug } = authStore.useGetters({
-  partner_slug: "userSlug",
-});
+const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
 const in_request = ref(true);
 const openedOrClosed = ref(false);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
-
-const copy = (value) => {
-  notifySuccess("Copiado para a área de transferência");
-  copyToClipboard(value);
-};
 
 onMounted(() =>
   fetchClusterAndShare().finally(() => (in_request.value = false))
@@ -223,6 +188,16 @@ $black: #1d1e2c;
   width: 30px;
   height: 30px;
   padding: 10px;
+}
+
+.progress-font-size {
+  font-size: 13px;
+}
+
+@media (max-width: 1286px) {
+  .progress-font-size {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 767px) {

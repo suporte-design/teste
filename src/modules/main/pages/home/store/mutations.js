@@ -136,4 +136,8 @@ export default {
   [types.SET_CLUSTER_AND_SHARE](state, data) {
     state.cluster_and_share = data;
   },
+
+  [types.SET_CLUSTER_PARTNER_INFO](state, data) {
+    state.cluster_partner_info = data;
+  },
 };

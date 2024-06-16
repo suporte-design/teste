@@ -174,4 +174,10 @@ export default {
     url: "/v1/reaching",
     baseURL: baseUrlOMS,
   }),
+
+  getClusterPartnerInfo: () => ({
+    method: "GET",
+    url: "/v1/reaching/cluster-partner-info",
+    baseURL: baseUrlOMS,
+  }),
 };

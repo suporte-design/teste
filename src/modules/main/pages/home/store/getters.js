@@ -17,6 +17,9 @@ const MAP_SERIES = (series) => {
 export const getClusterAndShareData = ({ cluster_and_share }) =>
   cluster_and_share || {};
 
+export const getClusterPartnerInfo = ({ cluster_partner_info }) =>
+  cluster_partner_info || {};
+
 /**
  *
  * @param {*} param0

@@ -4,6 +4,7 @@
 export default {
   layout: {},
   cluster_and_share: {},
+  cluster_partner_info: {},
   show_up: null,
   show_up_watched: false,
   order_totals: null,
