@@ -217,8 +217,7 @@ export const fetchClusterPartnerInfo = ({ dispatch }) => {
     services.home
       .getClusterPartnerInfo()
       .then((response) => {
-        console.log(response);
-        dispatch("setClusterPartnerInfo", response.data);
+        dispatch("setClusterPartnerInfo", response);
         resolve(response);
       })
       .catch((error) => reject(error));

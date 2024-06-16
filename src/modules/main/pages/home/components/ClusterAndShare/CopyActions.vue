@@ -10,6 +10,7 @@
       'full-width': $q.screen.width <= 800,
     }"
     :label="getVoucher.number"
+    v-if="Object.keys(getVoucher).length"
     @click="copy(getVoucher.number)"
   />
   <q-btn

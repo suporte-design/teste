@@ -83,7 +83,9 @@
           />
           <div class="row q-mt-md" v-if="$q.screen.width > 768">
             <div v-if="$q.screen.width > 1140">
-              <b class="know-more-link"> Conheça mais sobre os níveis </b>
+              <b class="know-more-link" @click="openDialog = true">
+                Conheça mais sobre os níveis
+              </b>
             </div>
             <div class="q-ml-auto" v-html="getClusterAndShareData.message_2" />
           </div>
@@ -111,15 +113,19 @@
         />
 
         <div class="q-mt-lg">
-          <b class="know-more-link"> Conheça mais sobre os níveis </b>
+          <b class="know-more-link" @click="openDialog = true">
+            Conheça mais sobre os níveis
+          </b>
         </div>
       </div>
     </div>
   </div>
+  <ClusterPartnerInfoDialog v-model="openDialog" />
 </template>
 
 <script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import ClusterPartnerInfoDialog from "./ClusterPartnerInfoDialog.vue";
 import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
 import { onMounted, ref } from "vue";
@@ -130,6 +136,7 @@ const { fetchClusterAndShare } = useActions(["fetchClusterAndShare"]);
 const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
 const in_request = ref(true);
+const openDialog = ref(false);
 const openedOrClosed = ref(false);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
