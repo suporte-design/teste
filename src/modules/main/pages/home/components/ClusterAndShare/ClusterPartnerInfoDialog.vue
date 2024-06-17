@@ -22,7 +22,14 @@
           v-for="(cluster, i) in getClusterPartnerInfo"
           :key="i"
         >
-          <q-card flat class="full-height q-pa-md">
+          <q-card
+            flat
+            class="full-height"
+            :class="{
+              'q-pa-sm q-pt-lg': $q.screen.width <= 800,
+              'q-pa-md': $q.screen.width > 800,
+            }"
+          >
             <q-bar class="bg-white" style="margin-inline: -10px">
               <q-badge
                 color="pink-2"
