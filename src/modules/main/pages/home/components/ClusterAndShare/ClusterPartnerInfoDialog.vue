@@ -15,7 +15,11 @@
       <hr class="q-mb-lg q-mt-lg q-mr-lg q-ml-lg" />
 
       <div
-        class="q-ml-md bg-grey-8 text-white q-pa-md"
+        class="bg-grey-8 text-white"
+        :class="{
+          'q-pa-sm': $q.screen.width < 800,
+          'q-pa-md q-ml-md q-mr-md': $q.screen.width >= 800,
+        }"
         style="cursor: pointer"
         @click="openedOrClosed = !openedOrClosed"
       >
@@ -26,7 +30,14 @@
           class="arrow q-mr-auto q-ml-xs"
         />
       </div>
-      <div v-if="openedOrClosed">
+      <div
+        v-if="openedOrClosed"
+        class=""
+        :class="{
+          'q-pa-xs': $q.screen.width < 800,
+          'q-pr-md q-pl-md': $q.screen.width >= 800,
+        }"
+      >
         <ul
           :class="{
             'mobile-list': $q.screen.width <= 800,
@@ -46,8 +57,8 @@
             novo nível;
           </li>
           <li>
-            O período atual inicia em 14/06/2024 e termina em 13/08/2024. Seu nível sera
-            atualizado em 13/08/2024 + 1;
+            O período atual inicia em 14/06/2024 e termina em 13/08/2024. Seu
+            nível sera atualizado em 13/08/2024 + 1;
           </li>
           <li>As vendas serão zeradas ao final do ciclo;</li>
           <li>
