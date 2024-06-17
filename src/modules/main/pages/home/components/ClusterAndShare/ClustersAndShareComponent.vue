@@ -142,7 +142,7 @@ const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
 const in_request = ref(true);
 const openDialog = ref(false);
-const openedOrClosed = ref(true);
+const openedOrClosed = ref(false);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
 
