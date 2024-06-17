@@ -5,7 +5,6 @@
     class="q-pa-sm"
     icon="sell"
     icon-right="content_copy"
-    :size="$q.screen.width > 800 ? 'sm' : 'md'"
     :class="{
       'full-width': $q.screen.width <= 800,
     }"
@@ -19,7 +18,6 @@
     class="q-pa-sm"
     icon="store"
     icon-right="content_copy"
-    :size="$q.screen.width > 800 ? 'sm' : 'md'"
     :class="{
       'q-ml-sm': $q.screen.width > 800,
       'full-width q-mt-sm': $q.screen.width <= 800,

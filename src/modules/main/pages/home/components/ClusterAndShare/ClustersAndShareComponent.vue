@@ -52,7 +52,7 @@
       v-if="openedOrClosed"
     >
       <div class="q-mb-md" v-if="$q.screen.width <= 768">
-        <b>Realize vendas para ir ao próximo nível</b>
+        <b>Realize vendas para atingir o próximo nível</b>
       </div>
       <div
         class="row col-12"
@@ -76,7 +76,7 @@
         >
           <div class="row">
             <div v-if="$q.screen.width > 768">
-              <b>Realize vendas</b> para ir ao próximo nível
+              <b>Realize vendas</b> para atingir o próximo nível
             </div>
             <div class="q-ml-auto" v-html="getClusterAndShareData.message_1" />
           </div>

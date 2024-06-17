@@ -15,7 +15,7 @@
       <hr class="q-mb-lg q-mt-lg q-mr-lg q-ml-lg" />
 
       <div
-        class="q-ml-md"
+        class="q-ml-md bg-grey-8 text-white q-pa-md"
         style="cursor: pointer"
         @click="openedOrClosed = !openedOrClosed"
       >
@@ -25,23 +25,40 @@
           :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')"
           class="arrow q-mr-auto q-ml-xs"
         />
-        <div v-if="openedOrClosed">
-          <ul
-            :class="{
-              'mobile-list': $q.screen.width <= 800,
-            }"
-          >
-            <li>As vendas serão zeradas ao final do período;</li>
-            <li>
-              Somente na primeira vez que alcançar o período, você ganhará o
-              prêmio em cupom associado ao período;
-            </li>
-            <li>
-              O premio será enviado no seu e-mail cadastral um dia após a
-              finalização do período;
-            </li>
-          </ul>
-        </div>
+      </div>
+      <div v-if="openedOrClosed">
+        <ul
+          :class="{
+            'mobile-list': $q.screen.width <= 800,
+          }"
+        >
+          <li>
+            Seu nível somente será atualizado ao final do período e o percentual
+            de comissão será valido para próximo período. ;
+          </li>
+          <li>Seu nível somente será atualizado ao final do período;</li>
+          <li>
+            Seu nível somente será atualizado ao final do período (Este período
+            inicia em 14/06/2024 e termina em 13/08/2024);
+          </li>
+          <li>
+            O ciclo é um período no qual mensuramos suas vendas para definir seu
+            novo nível;
+          </li>
+          <li>
+            O período atual inicia em 14/06/2024 e termina em 13/08/2024. Seu nível sera
+            atualizado em 13/08/2024 + 1;
+          </li>
+          <li>As vendas serão zeradas ao final do ciclo;</li>
+          <li>
+            Ao alcançar um novo nível, você ganha um aumento em bonificação +
+            prêmio em voucher para usar em produtos;
+          </li>
+          <li>
+            O prêmio é enviado por e-mail e só é válido durante o novo ciclo.
+          </li>
+        </ul>
+        <hr class="q-mb-lg q-mt-md q-mr-md q-ml-md" />
       </div>
 
       <div class="row q-mt-lg">
