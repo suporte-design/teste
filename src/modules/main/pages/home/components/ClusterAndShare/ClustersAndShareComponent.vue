@@ -108,7 +108,6 @@
         <div
           v-if="$q.screen.width <= 768"
           class="text-justify q-mt-lg"
-          style="font-size: 12pt"
           v-html="getClusterAndShareData.message_2"
         />
 
@@ -195,16 +194,6 @@ $black: #1d1e2c;
   width: 30px;
   height: 30px;
   padding: 10px;
-}
-
-.progress-font-size {
-  font-size: 13px;
-}
-
-@media (max-width: 1286px) {
-  .progress-font-size {
-    font-size: 12px;
-  }
 }
 
 @media (max-width: 767px) {
