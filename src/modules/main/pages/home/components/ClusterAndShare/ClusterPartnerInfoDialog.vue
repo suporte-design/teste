@@ -46,7 +46,7 @@
                 dense
                 flat
                 size="md"
-                color="grey"
+                :color="cluster.is_block ? 'grey' : 'green'"
                 :name="cluster.is_block ? 'lock' : 'lock_open'"
               />
             </q-bar>
