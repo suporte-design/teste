@@ -52,4 +52,10 @@ defineProps({
 .cluster-explain {
   margin-top: 5px;
 }
+
+@media (max-width: 767px) {
+  .cluster-explain {
+    font-size: 15px;
+  }
+}
 </style>

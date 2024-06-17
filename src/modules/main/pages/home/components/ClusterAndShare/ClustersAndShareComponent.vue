@@ -15,13 +15,15 @@
           'q-mb-md': $q.screen.width <= 800,
         }"
       >
-        <span v-if="$q.screen.width <= 800">Compartilhe:</span>
+        <span v-if="$q.screen.width <= 800">Copie e Compartilhe:</span>
         <div
           :class="{
             'q-mt-sm': $q.screen.width <= 800,
           }"
         >
-          <span v-if="$q.screen.width > 800" class="q-mr-sm">Compartilhe:</span>
+          <span v-if="$q.screen.width > 800" class="q-mr-sm"
+            >Copie e Compartilhe:</span
+          >
           <CopyActions />
         </div>
       </div>
@@ -49,6 +51,9 @@
       class="row dropdown-container align-items-center"
       v-if="openedOrClosed"
     >
+      <div class="q-mb-md" v-if="$q.screen.width <= 768">
+        <b>Realize vendas para ir ao próximo nível</b>
+      </div>
       <div
         class="row col-12"
         :class="{
@@ -106,6 +111,7 @@
       </div>
       <div v-if="$q.screen.width <= 1140">
         <div
+          style="font-size: 9.5pt"
           v-if="$q.screen.width <= 768"
           class="text-justify q-mt-lg"
           v-html="getClusterAndShareData.message_2"
@@ -136,7 +142,7 @@ const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
 const in_request = ref(true);
 const openDialog = ref(false);
-const openedOrClosed = ref(false);
+const openedOrClosed = ref(true);
 
 const toggleOpen = () => (openedOrClosed.value = !openedOrClosed.value);
 

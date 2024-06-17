@@ -12,11 +12,39 @@
           }}</q-tooltip>
         </q-btn>
       </q-bar>
-      <hr class="q-mt-lg q-mb-md q-mr-xl q-ml-xl" />
-      <q-card-content>
-        <p class="q-ml-md q-mt-md">Seu progresso no período atual</p>
-      </q-card-content>
-      <div class="row q-mt-sm">
+      <hr class="q-mb-lg q-mt-lg q-mr-lg q-ml-lg" />
+
+      <div
+        class="q-ml-md"
+        style="cursor: pointer"
+        @click="openedOrClosed = !openedOrClosed"
+      >
+        <b class="text-uppercase">Conheça as regras </b>
+        <q-icon
+          style="font-size: 15pt; margin-top: -2px"
+          :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')"
+          class="arrow q-mr-auto q-ml-xs"
+        />
+        <div v-if="openedOrClosed">
+          <ul
+            :class="{
+              'mobile-list': $q.screen.width <= 800,
+            }"
+          >
+            <li>As vendas serão zeradas ao final do período;</li>
+            <li>
+              Somente na primeira vez que alcançar o período, você ganhará o
+              prêmio em cupom associado ao período;
+            </li>
+            <li>
+              O premio será enviado no seu e-mail cadastral um dia após a
+              finalização do período;
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row q-mt-lg">
         <div
           class="col-12 col-md-4"
           v-for="(cluster, i) in getClusterPartnerInfo"
@@ -51,7 +79,7 @@
               />
             </q-bar>
 
-            <p style="font-size: 10pt" class="q-mt-md">
+            <p style="font-size: 11.5pt" class="q-mt-md">
               {{ cluster.short_explain }}
             </p>
             <q-linear-progress
@@ -78,10 +106,12 @@
 
 <script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { ref } from "vue";
 
 const { useGetters } = createNamespacedHelpers("home");
 
 const { getClusterPartnerInfo } = useGetters(["getClusterPartnerInfo"]);
+const openedOrClosed = ref(false);
 
 function formatToRealBR(value) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -91,3 +121,14 @@ const formatRange = (init, end) => {
   return `${formatToRealBR(init)} até ${formatToRealBR(end)}`;
 };
 </script>
+
+<style scoped lang="scss">
+.mobile-list {
+  margin-left: -25px;
+  text-align: justify;
+}
+
+.mobile-list li {
+  margin-top: 5px;
+}
+</style>
