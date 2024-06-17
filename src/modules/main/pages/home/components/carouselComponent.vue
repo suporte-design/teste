@@ -28,59 +28,45 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { defineComponent, ref, onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
 
 const homeNamespaced = createNamespacedHelpers("home"),
   authNamespaced = createNamespacedHelpers("auth");
 
-export default defineComponent({
-  name: "carouselComponent",
+const $q = useQuasar(),
+  { userSlug } = authNamespaced.useGetters({
+    userSlug: "userSlug",
+  }),
+  { fetchBanner } = homeNamespaced.useActions(["fetchBanner"]),
+  { getBanner } = homeNamespaced.useGetters({
+    getBanner: "getBanner",
+  });
 
-  setup() {
-    const $q = useQuasar(),
-      { userSlug } = authNamespaced.useGetters({
-        userSlug: "userSlug",
-      }),
-      { fetchBanner } = homeNamespaced.useActions(["fetchBanner"]),
-      { getBanner } = homeNamespaced.useGetters({
-        getBanner: "getBanner",
-      });
+const slide = ref(1);
 
-    const slide = ref(1);
+const windowOpen = (item) =>
+  window.open(
+    item.link_to_open.replace(/{slug_parceiro}/g, userSlug.value),
+    item.link_to_open_target
+  );
 
-    const windowOpen = (item) =>
-      window.open(
-        item.link_to_open.replace(/{slug_parceiro}/g, userSlug.value),
-        item.link_to_open_target
-      );
+const prevSlide = () => {
+  slide.value = slide.value > 1 ? slide.value - 1 : getBanner.value.length;
+};
 
-    const prevSlide = () => {
-      slide.value = slide.value > 1 ? slide.value - 1 : getBanner.value.length;
-    };
+const nextSlide = () => {
+  slide.value = slide.value < getBanner.value.length ? slide.value + 1 : 1;
+};
 
-    const nextSlide = () => {
-      slide.value = slide.value < getBanner.value.length ? slide.value + 1 : 1;
-    };
-
-    onMounted(() => {
-      fetchBanner({
-        target: $q.platform.is.mobile
-          ? "dashboard_slider_main_mobile"
-          : "dashboard_slider_main_desktop",
-      });
-    });
-
-    return {
-      getBanner,
-      slide,
-      windowOpen,
-      prevSlide,
-      nextSlide,
-    };
-  },
+onMounted(() => {
+  fetchBanner({
+    target: $q.platform.is.mobile
+      ? "dashboard_slider_main_mobile"
+      : "dashboard_slider_main_desktop",
+  });
 });
 </script>
 

@@ -13,6 +13,9 @@
         </q-btn>
       </q-bar>
       <hr class="q-mt-lg q-mb-md q-mr-xl q-ml-xl" />
+      <q-card-content>
+        <p class="q-ml-md q-mt-md">Seu progresso no período atual</p>
+      </q-card-content>
       <div class="row q-mt-sm">
         <div
           class="col-12 col-md-4"
