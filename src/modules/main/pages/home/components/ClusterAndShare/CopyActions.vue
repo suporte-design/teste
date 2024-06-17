@@ -24,7 +24,7 @@
       'q-ml-sm': $q.screen.width > 800,
       'full-width q-mt-sm': $q.screen.width <= 800,
     }"
-    :label="partner_slug"
+    label="Sua loja"
     @click="copy(link_store)"
   />
 </template>
@@ -36,16 +36,11 @@ import { copyToClipboard } from "quasar";
 
 const { useGetters } = createNamespacedHelpers("home");
 const partnerStore = createNamespacedHelpers("partner");
-const authStore = createNamespacedHelpers("auth");
 
 const { getVoucher } = useGetters(["getVoucher"]);
 
 const { link_store } = partnerStore.useGetters({
   link_store: "getStoreLink",
-});
-
-const { partner_slug } = authStore.useGetters({
-  partner_slug: "userSlug",
 });
 
 const copy = (value) => {
