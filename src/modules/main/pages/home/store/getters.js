@@ -469,7 +469,6 @@ export const getCompaniesRegisteredList = (state) =>
   state.companies_registered_list || [];
 
 export const getCompaniesRegisteredSelect = (state) => {
-  console.log(state.companies_registered_list);
   return (
     state.companies_registered_list
       .filter((e) => e.slug !== "flipnet")

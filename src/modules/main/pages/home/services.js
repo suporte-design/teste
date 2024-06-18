@@ -153,6 +153,7 @@ export default {
   subscribePartner: () => ({
     method: "POST",
     url: "api/v1/partner/copy-partner",
+    noPersist: true,
   }),
 
   subscribeWithoutValidation: () => ({
