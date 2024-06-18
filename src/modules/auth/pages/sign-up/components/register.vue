@@ -26,6 +26,7 @@
       :type-person="person_types"
       :signup-cnaes="signup_cnaes"
       :partner-types="partner_types"
+      :doc-content="docContent"
       @changedPersonType="changedPersonType"
       @finished="onStepChange"
       @return="returnStep"

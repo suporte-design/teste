@@ -183,7 +183,8 @@
     </div>
 
     <div
-      class="col-12 row q-mt-md" id="dash-last-row"
+      class="col-12 row q-mt-md"
+      id="dash-last-row"
       :class="{
         'q-col-gutter-md': !isMobile,
       }"
@@ -192,8 +193,8 @@
         <checklists />
       </div>
 
-      <div 
-      class="col-12 col-md-4 hidden"
+      <div
+        class="col-12 col-md-4 hidden"
         :class="{
           'q-mt-md': isMobile,
         }"
@@ -229,7 +230,7 @@
   <ShareFlipnetComponent />
 </template>
 
-<script>
+<script setup>
 import ShareFlipnetComponent from "../components/ShareFlipnetComponent.vue";
 import AvaibleMissionsComponent from "../components/AvaibleMissionsComponent.vue";
 import AvaibleCompaniesComponent from "../components/AvaibleCompaniesComponent.vue";
@@ -246,136 +247,97 @@ import Invite from "../components/invite";
 import drive from "../components/drive.vue";
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref, defineComponent, onMounted, watch } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { useQuasar } from "quasar";
 
 const homeNamespace = createNamespacedHelpers("home"),
   missionNamespace = createNamespacedHelpers("missions");
 
-export default defineComponent({
-  name: "NewDashboard",
+const slide_header = ref(0);
+const selectedCompany = ref(null);
 
-  components: {
-    Invite,
-    PendingDocs,
-    AvaibleCompaniesComponent,
-    AvaibleMissionsComponent,
-    visitorsBoxComponent,
-    TotalSalesComponent,
-    CreditDataComponent,
-    MyVouchersComponent,
-    firstAcessTutorial,
-    MyLinksComponent,
-    ChecklistBanner,
-    Checklists,
-    ShareFlipnetComponent,
-    drive
-  },
+const $q = useQuasar();
+const isMobile = $q.screen.width < 700;
 
-  setup() {
-    const slide_header = ref(0);
-    const selectedCompany = ref(null);
+const {
+  getAllLinks,
+  getAllVouchers,
+  getPointsSummary,
+  getTotalOrderDash,
+  getInRequestsDash,
+  getCompaniesRegisteredSelect,
+} = homeNamespace.useGetters([
+  "getAllLinks",
+  "getAllVouchers",
+  "getPointsSummary",
+  "getTotalOrderDash",
+  "getInRequestsDash",
+  "getCompaniesRegisteredSelect",
+]);
 
-    const $q = useQuasar();
-    const isMobile = $q.screen.width < 700;
+const { getPublicHeader } = missionNamespace.useGetters(["getPublicHeader"]),
+  { fetchAvaibleMissions, fetchPublicHeader } = missionNamespace.useActions([
+    "fetchAvaibleMissions",
+    "fetchPublicHeader",
+  ]);
 
-    const {
-      getAllLinks,
-      getAllVouchers,
-      getCompaniesList,
-      getPointsSummary,
-      getTotalOrderDash,
-      getInRequestsDash,
-      getCompaniesRegisteredSelect,
-    } = homeNamespace.useGetters([
-      "getAllLinks",
-      "getAllVouchers",
-      "getCompaniesList",
-      "getPointsSummary",
-      "getTotalOrderDash",
-      "getInRequestsDash",
-      "getCompaniesRegisteredSelect",
-    ]);
+const {
+  handleDashboardServices,
+  fetchCompaniesList,
+  fetchPointsSummary,
+  fetchNotAssociatedAcc,
+} = homeNamespace.useActions([
+  "handleDashboardServices",
+  "fetchCompaniesList",
+  "fetchPointsSummary",
+  "fetchNotAssociatedAcc",
+]);
 
-    const { getPublicHeader } = missionNamespace.useGetters([
-        "getPublicHeader",
-      ]),
-      { fetchAvaibleMissions, fetchPublicHeader } = missionNamespace.useActions(
-        ["fetchAvaibleMissions", "fetchPublicHeader"]
-      );
+const getFilter = (id) => ({
+  ["filter[company_id]"]: id,
+});
 
-    const { handleDashboardServices, fetchCompaniesList, fetchPointsSummary } =
-      homeNamespace.useActions([
-        "handleDashboardServices",
-        "fetchCompaniesList",
-        "fetchPointsSummary",
-      ]);
+const fetchDashboardData = (id = null) => {
+  $q.loading.show();
+  if (id) {
+    const payload = getFilter(id);
 
-    const getFilter = (id) => ({
-      ["filter[company_id]"]: id,
-    });
+    handleDashboardServices(payload).finally(() => $q.loading.hide());
+  } else handleDashboardServices().finally(() => $q.loading.hide());
+};
 
-    const fetchDashboardData = (id = null) => {
-      $q.loading.show();
-      if (id) {
-        const payload = getFilter(id);
+const changeDataVisibility = (e) => {
+  const payload = selectedCompany.value
+    ? getFilter(selectedCompany.value.id)
+    : null;
 
-        handleDashboardServices(payload).finally(() => $q.loading.hide());
-      } else handleDashboardServices().finally(() => $q.loading.hide());
-    };
+  $q.loading.show();
+  fetchPointsSummary({ payload, visibility: e }).finally(() =>
+    $q.loading.hide()
+  );
+};
 
-    const changeDataVisibility = (e) => {
-      const payload = selectedCompany.value
-        ? getFilter(selectedCompany.value.id)
-        : null;
+const openImageLink = (link) => {
+  if (link) window.open(link, "_blank");
+};
 
-      $q.loading.show();
-      fetchPointsSummary({ payload, visibility: e }).finally(() =>
-        $q.loading.hide()
-      );
-    };
+watch(selectedCompany, (newVal) =>
+  fetchDashboardData(newVal ? newVal.id : null)
+);
 
-    const openImageLink = (link) => {
-      if (link) window.open(link, "_blank");
-    };
-
-    watch(selectedCompany, (newVal) =>
-      fetchDashboardData(newVal ? newVal.id : null)
-    );
-
-    onMounted(() => {
-      $q.loading.show();
-
-      Promise.all([
-        fetchPublicHeader({
-          target:
-            $q.screen.width < 900
-              ? "dashboard_slider_main_mobile"
-              : "dashboard_slider_main_desktop",
-        }),
-        fetchCompaniesList(),
-        fetchDashboardData(),
-        fetchAvaibleMissions(),
-      ]).then(() => $q.loading.hide());
-    });
-
-    return {
-      isMobile,
-      getAllLinks,
-      getAllVouchers,
-      getCompaniesList,
-      getPointsSummary,
-      getTotalOrderDash,
-      getInRequestsDash,
-      getPublicHeader,
-      changeDataVisibility,
-      getCompaniesRegisteredSelect,
-
-      // refs
-      selectedCompany,
-      slide_header,
-      openImageLink,
-    };
-  },
+onMounted(() => {
+  $q.loading.show();
+  Promise.all([
+    fetchPublicHeader({
+      target:
+        $q.screen.width < 900
+          ? "dashboard_slider_main_mobile"
+          : "dashboard_slider_main_desktop",
+    }),
+    fetchCompaniesList(),
+    fetchDashboardData(),
+    fetchAvaibleMissions(),
+    fetchNotAssociatedAcc(),
+  ]).then(() => $q.loading.hide());
 });
 </script>

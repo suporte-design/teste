@@ -342,7 +342,7 @@ export const setChallengeCode = ({ commit }, payload) => {
 };
 
 export const setChallengeExtSecret = ({ commit }, payload) => {
-    commit(types.SET_CHALLENGE_EXT_SECRET, payload.secret_key);
+  commit(types.SET_CHALLENGE_EXT_SECRET, payload.secret_key);
 };
 
 export const fetchPartnerChallenges = ({ dispatch }) => {
@@ -445,7 +445,7 @@ export const fetchSendChallengeExt = ({ dispatch }, payload) => {
       .sendChallengeExt({}, payload)
       .then((response) => {
         dispatch("setChallengeExtSecret", response);
-        resolve();
+        resolve(response);
       })
       .catch((error) => {
         showFailMessages(error.errors);

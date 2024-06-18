@@ -13,10 +13,7 @@
     <!--
     <social-sign-up />
     -->
-    <q-separator
-      class="q-mt-sm q-mr-lg q-ml-lg q-mb-md"
-      style="padding: 1px;"
-    />
+    <q-separator class="q-mt-sm q-mr-lg q-ml-lg q-mb-md" style="padding: 1px" />
 
     <SignupCounter :step="stepper" :totalSteps="5" />
 
@@ -27,6 +24,7 @@
       :type-person="person_types"
       :signup-cnaes="signup_cnaes"
       :partner-types="partner_types"
+      :docContent="docContent"
       @changedPersonType="changedPersonType"
       @finished="onStepChange"
       @return="returnStep"
@@ -38,7 +36,6 @@
 <script>
 import ConfirmDialog from "@/modules/auth/pages/sign-up/v2/components/confirmDialog";
 import FooterContent from "@/modules/auth/pages/sign-up/v2/components/footerContent";
-// import SocialSignUp from "@/modules/auth/pages/sign-up/v2/components/socialSignUp";
 import FormStepOne from "@/modules/auth/pages/sign-up/v2/components/formStepOne";
 import FormStepTwo from "@/modules/auth/pages/sign-up/v2/components/formStepTwo";
 import FormStepThree from "@/modules/auth/pages/sign-up/v2/components/formStepThree";
@@ -67,7 +64,6 @@ export default {
     FormStepFive,
     FooterContent,
     ConfirmDialog,
-    // SocialSignUp,
     SignupCounter,
   },
 
@@ -194,12 +190,10 @@ export default {
   font-size: 25px;
   font-weight: 500;
 }
-
 .subtitle {
   font-size: 1em;
   font-weight: 400;
 }
-
 .mobile {
   .title {
     font-size: 1.2em;

@@ -14,12 +14,49 @@ const MAP_SERIES = (series) => {
   return series.map((v, i) => ({ x: i, y: parseFloat(v) }));
 };
 
+export const getClusterAndShareData = ({ cluster_and_share }) =>
+  cluster_and_share || {};
+
+export const getClusterPartnerInfo = ({ cluster_partner_info }) => {
+  const result =
+    Object.keys(cluster_partner_info)
+      .filter((key) => key !== "company_bio")
+      .map((key, index, array) => {
+        const {
+          description,
+          icon,
+          short_explain,
+          init_billing_range,
+          end_billing_range,
+          percent,
+        } = cluster_partner_info[key];
+
+        return {
+          description,
+          icon,
+          short_explain,
+          init_billing_range,
+          end_billing_range,
+          percent: percent / 100,
+          is_block: !(
+            index === 0 ||
+            (index > 0 &&
+              cluster_partner_info[array[index - 1]].percent === 100)
+          ),
+        };
+      }) || [];
+
+  return result;
+};
+
 /**
  *
  * @param {*} param0
  * @returns
  */
-export const getVoucher = ({ voucher }) => voucher;
+export const getVoucher = ({ voucher }) => voucher || {};
+
+export const getHasScripts = ({ has_scripts }) => has_scripts;
 
 /**
  *
@@ -172,7 +209,7 @@ export const rewardWidgets = (state) => {
 
   if (state.reward_points_expired === 0 || !state.reward_points_expired) {
     const getIndexPointsExpired = data.findIndex(
-      find => find.title == "dashboard.reward_points_expired"
+      (find) => find.title == "dashboard.reward_points_expired"
     );
 
     data.splice(getIndexPointsExpired, 1);
@@ -432,7 +469,6 @@ export const getCompaniesRegisteredList = (state) =>
   state.companies_registered_list || [];
 
 export const getCompaniesRegisteredSelect = (state) => {
-  console.log(state.companies_registered_list);
   return (
     state.companies_registered_list
       .filter((e) => e.slug !== "flipnet")
@@ -465,6 +501,8 @@ export const getAllVouchers = (state) =>
   })) || [];
 
 export const getInRequestsDash = (state) => state.in_requests_dash;
+
+export const getNotAssociatedAccs = (state) => state.not_associated_accs || [];
 
 const formatVoucherDescription = (value, type) => {
   if (type === "percent") {
