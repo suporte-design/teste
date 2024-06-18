@@ -30,23 +30,15 @@
   </q-card>
 </template>
 
-<script>
-import { defineComponent } from "vue";
+<script setup>
+import { defineProps } from "vue";
 
-export default defineComponent({
-  name: "CardFlipPartnerActive",
-
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
-
-  setup() {
-    const redirect = (slug) => window.open(`/${slug}/login`, "_blank");
-
-    return { redirect };
+defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
 });
+
+const redirect = (slug) => window.open(`/${slug}/login`, "_blank");
 </script>

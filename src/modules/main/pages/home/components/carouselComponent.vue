@@ -32,6 +32,7 @@
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { ref, onMounted } from "vue";
 import { useQuasar } from "quasar";
+import { onMounted } from "vue";
 
 const homeNamespaced = createNamespacedHelpers("home"),
   authNamespaced = createNamespacedHelpers("auth");

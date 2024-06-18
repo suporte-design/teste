@@ -46,6 +46,6 @@ export default {
     totalSales: true,
     pointsSummary: true,
   },
-
   has_scripts: false,
+  not_associated_accs: [],
 };
