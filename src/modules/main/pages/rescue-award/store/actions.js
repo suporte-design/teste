@@ -155,8 +155,13 @@ export const fetchReward = ({ dispatch }) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
+          if (error.message){
+              notifyError(error.message, false);
+          }
+          if (error.errors){
+              showFailMessages(error.errors);
+              reject(error);
+          }
       })
       .finally(() => dispatch("setInRequest", false));
   });
