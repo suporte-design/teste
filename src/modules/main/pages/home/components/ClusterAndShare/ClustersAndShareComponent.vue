@@ -28,7 +28,7 @@
         </div>
       </div>
       <div
-        class="col-12 text-right"
+        class="col-12 text-right q-mt-xs"
         :class="{
           'col-md-5': $q.screen.width > 1400,
           'col-md-4': $q.screen.width <= 1400,
