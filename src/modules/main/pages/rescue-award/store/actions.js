@@ -1,6 +1,7 @@
 import services from "@/shared/http";
 import * as types from "./mutation-types";
 import {
+  showFailMessages,
   showNotifyFailToResponses,
   notifyError,
 } from "@/shared/helpers/notify";
@@ -155,8 +156,13 @@ export const fetchReward = ({ dispatch }) => {
         resolve();
       })
       .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
+          if (error.message){
+              notifyError(error.message, false);
+          }
+          if (error.errors){
+              showFailMessages(error.errors);
+              reject(error);
+          }
       })
       .finally(() => dispatch("setInRequest", false));
   });

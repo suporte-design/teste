@@ -1,5 +1,5 @@
 <template>
-    <!-- <div class="blog-lp">
+    <div class="blog-lp">
         <signUp />
         <div class="centered">
             <partners :class="isMobile ? 'q-px-sm' : ''" />
@@ -14,44 +14,41 @@
         <div class="centered">
             <faq :class="isMobile ? 'q-px-sm' : ''" />
         </div>
-    </div> -->
-    <div>
-        teste
     </div>
 </template>
 <script setup>
-// import signUp from '@/blog-lp/sections/signUp.vue';
-// import partners from '@/blog-lp/sections/partners.vue';
-// import onlineBusiness from '@/blog-lp/sections/business.vue';
-// import divulgation from '@/blog-lp/sections/divulgation.vue';
-// import talkAboutUs from '@/blog-lp/sections/talkAboutUs.vue';
-// import skills from '@/blog-lp/sections/skills.vue';
-// import solution from '@/blog-lp/sections/solution.vue';
-// import info from './sections/info.vue';
-// import plans from './sections/plans.vue';
-// import faq from './sections/faq.vue';
+import signUp from '@/blog-lp/sections/signUp.vue';
+import partners from '@/blog-lp/sections/partners.vue';
+import onlineBusiness from '@/blog-lp/sections/business.vue';
+import divulgation from '@/blog-lp/sections/divulgation.vue';
+import talkAboutUs from '@/blog-lp/sections/talkAboutUs.vue';
+import skills from '@/blog-lp/sections/skills.vue';
+import solution from '@/blog-lp/sections/solution.vue';
+import info from './sections/info.vue';
+import plans from './sections/plans.vue';
+import faq from './sections/faq.vue';
 
-// import { useQuasar } from 'quasar';
-// import { computed, onMounted } from 'vue';
+import { useQuasar } from 'quasar';
+import { computed, onMounted } from 'vue';
 
-// const $q = useQuasar();
+const $q = useQuasar();
 
-// const isMobile = computed(() => {
-//     return $q.screen.lt.sm
-// })
+const isMobile = computed(() => {
+    return $q.screen.lt.sm
+})
 
-// const scrollToForm = () => {
-//     const form = document.getElementById('form-signup');
-//     form.scrollIntoView({ behavior: 'smooth' });
-// }
+const scrollToForm = () => {
+    const form = document.getElementById('form-signup');
+    form.scrollIntoView({ behavior: 'smooth' });
+}
 
-// onMounted(() => {
-//     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
+onMounted(() => {
+    const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
-//     buttonsGoToForm.forEach(btn => {
-//         btn.addEventListener('click', () => scrollToForm())
-//     })
-// })
+    buttonsGoToForm.forEach(btn => {
+        btn.addEventListener('click', () => scrollToForm())
+    })
+})
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
@@ -66,7 +63,7 @@ h6 {
 }
 
 body {
-    overflow: hidden
+    overflow: hidden;
 }
 
 .max-width {

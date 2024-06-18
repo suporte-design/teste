@@ -2,7 +2,7 @@
     <section class="skills">
         <div class="skills-content">
             <div class="skills-img">
-                <img :src="img" loading="lazy"
+                <img src="https://flip.net.br/wp-content/uploads/2024/06/skills.png" loading="lazy"
                     alt="Domine as habilidades mais requisitadas do mercado com os cursos da FlipNet!" />
             </div>
             <div class="skills-inner">
@@ -13,9 +13,6 @@
         </div>
     </section>
 </template>
-<script setup>
-import img from '@/blog-lp/assets/image.png';
-</script>
 <style scoped>
 .skills {
     margin-top: 68px;
