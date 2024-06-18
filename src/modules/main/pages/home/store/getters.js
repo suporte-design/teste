@@ -503,6 +503,8 @@ export const getAllVouchers = (state) =>
 
 export const getInRequestsDash = (state) => state.in_requests_dash;
 
+export const getNotAssociatedAccs = (state) => state.not_associated_accs || [];
+
 const formatVoucherDescription = (value, type) => {
   if (type === "percent") {
     return `${value}% OFF`;

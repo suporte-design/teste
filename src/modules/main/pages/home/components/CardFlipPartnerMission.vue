@@ -2,7 +2,7 @@
   <q-card flat class="default-rounded full-height card-border">
     <q-item class="q-mt-sm">
       <q-item-section avatar>
-        <img style="width: 60px;" :src="data.partner.logo_foto_link" />
+        <img style="width: 60px" :src="data.partner.logo_foto_link" />
       </q-item-section>
 
       <q-item-section>
@@ -37,27 +37,15 @@
   </q-card>
 </template>
 
-<script>
-import CantSubsOnMission from "./CantSubsOnMission.vue";
+<script setup>
 import { formatDate } from "@/shared/helpers/numbersManipulation";
-import { defineComponent } from "vue";
+import CantSubsOnMission from "./CantSubsOnMission.vue";
+import { defineProps } from "vue";
 
-export default defineComponent({
-  name: "CardFlipPartnerMission",
-
-  components: { CantSubsOnMission },
-
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
-
-  setup() {
-    const redirect = (slug) => window.open(`/public/mission/${slug}`, "_blank");
-
-    return { redirect, formatDate };
+defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
 });
 </script>

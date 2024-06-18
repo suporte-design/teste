@@ -144,4 +144,8 @@ export default {
   SET_HAS_SCRIPTS(state, data) {
     state.has_scripts = data;
   },
+
+  [types.SET_NOT_ASSOCIATED_ACCS](state, data) {
+    state.not_associated_accs = data;
+  },
 };
