@@ -46,4 +46,6 @@ export default {
     totalSales: true,
     pointsSummary: true,
   },
+
+  has_scripts: false,
 };

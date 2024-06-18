@@ -140,4 +140,8 @@ export default {
   [types.SET_CLUSTER_PARTNER_INFO](state, data) {
     state.cluster_partner_info = data;
   },
+
+  SET_HAS_SCRIPTS(state, data) {
+    state.has_scripts = data;
+  },
 };

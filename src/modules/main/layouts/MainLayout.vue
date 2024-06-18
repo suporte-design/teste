@@ -1,18 +1,43 @@
 <template>
-  <div class="q-pa-md" v-if="layoutConfig" :style="`background-color: ${layoutConfig.body_background}`">
+  <div
+    class="q-pa-md"
+    v-if="layoutConfig"
+    :style="`background-color: ${layoutConfig.body_background}`"
+  >
     <q-layout view="lHh Lpr lff">
-      <q-header bordered :style="`background-color: ${layoutConfig.navbar_background}`">
+      <q-header
+        bordered
+        :style="`background-color: ${layoutConfig.navbar_background}`"
+      >
         <q-toolbar class="q-pr-lg row text-cs-black">
-          <q-btn flat round dense icon="menu" class="mobile-only" @click="
-            drawer = !drawer;
-          miniState = false;
-          " />
-          <q-btn dense flat round size="12px" color="grey-10" @click="miniState = !miniState"
+          <q-btn
+            flat
+            round
+            dense
+            icon="menu"
+            class="mobile-only"
+            @click="
+              drawer = !drawer;
+              miniState = false;
+            "
+          />
+          <q-btn
+            dense
+            flat
+            round
+            size="12px"
+            color="grey-10"
+            @click="miniState = !miniState"
             :icon="miniState ? 'chevron_right' : 'chevron_left'"
-            class="q-card--bordered mini-close-button-custom desktop-only bg-white" />
+            class="q-card--bordered mini-close-button-custom desktop-only bg-white"
+          />
           <div class="row justify-center width-fit-content-flex">
             <q-item :to="{ name: 'dashboard' }">
-              <q-img fit="contain" :width="$q.platform.is.mobile ? '60px' : '100px'" :src="logo" />
+              <q-img
+                fit="contain"
+                :width="$q.platform.is.mobile ? '60px' : '100px'"
+                :src="logo"
+              />
             </q-item>
           </div>
           <div class="q-gutter-sm row items-center no-wrap">
@@ -25,15 +50,32 @@
             </template>
 
             <q-separator vertical />
-            <card-user :checkIfIsPWA="checkIfIsPWA" :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"/>
+            <card-user
+              :checkIfIsPWA="checkIfIsPWA"
+              :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"
+            />
           </div>
         </q-toolbar>
       </q-header>
-      <q-drawer bordered :width="200" show-if-above v-model="drawer" :mini="miniState" :breakpoint="400"
-        :style="`background-color: ${layoutConfig.menu_itens_background}`">
-        <user-info :mini-state="miniState" style="z-index: 1;"
-          :style="`background-color: ${layoutConfig.menu_top_background}`" />
-        <menu-list :mini-state="miniState" style="z-index: 2;" :listColor="layoutConfig.menu_itens_text_color" />
+      <q-drawer
+        bordered
+        :width="200"
+        show-if-above
+        v-model="drawer"
+        :mini="miniState"
+        :breakpoint="400"
+        :style="`background-color: ${layoutConfig.menu_itens_background}`"
+      >
+        <user-info
+          :mini-state="miniState"
+          style="z-index: 1"
+          :style="`background-color: ${layoutConfig.menu_top_background}`"
+        />
+        <menu-list
+          :mini-state="miniState"
+          style="z-index: 2"
+          :listColor="layoutConfig.menu_itens_text_color"
+        />
       </q-drawer>
       <q-page-container>
         <q-page padding :style-fn="myTweak">
@@ -43,13 +85,33 @@
       </q-page-container>
 
       <div v-if="checkIfPartnerAllowsPWA">
-        <q-page-sticky 
-        v-if="isApple() && !checkIfIsPWA && iconPlatform && !checkStatusIconInLocalStorage && !pwaInstalledApple || 
-        pwaInstallationStatus && !checkIfIsPWA && iconPlatform && !checkStatusIconInLocalStorage"
-        position="bottom-right" :offset="[18, 18]" id="floating-button-pwa">
-          <q-btn square padding="sm" fab class="flip-bg-secondary row items-center" @click="installPWA">
+        <q-page-sticky
+          v-if="
+            (isApple() &&
+              !checkIfIsPWA &&
+              iconPlatform &&
+              !checkStatusIconInLocalStorage &&
+              !pwaInstalledApple) ||
+            (pwaInstallationStatus &&
+              !checkIfIsPWA &&
+              iconPlatform &&
+              !checkStatusIconInLocalStorage)
+          "
+          position="bottom-left"
+          :offset="[18, 18]"
+          id="floating-button-pwa"
+        >
+          <q-btn
+            square
+            padding="sm"
+            fab
+            class="flip-bg-secondary row items-center"
+            @click="installPWA"
+          >
             <img :src="iconPlatform" width="32px" alt="" />
-            <b class="gt-sm text-white text-capitalize q-pl-xs">Instalar aplicativo</b>
+            <b class="gt-sm text-white text-capitalize q-pl-xs"
+              >Instalar aplicativo</b
+            >
           </q-btn>
         </q-page-sticky>
       </div>
@@ -72,19 +134,22 @@ import cardUser from "../views/card-user";
 import menuList from "../views/menu-list";
 import { computed, onMounted, ref } from "vue";
 import helpers from "@/shared/helpers";
-import androidIcon from '@/assets/icons/android.svg';
-import windowsIcon from '@/assets/icons/windows.svg';
-import appleIcon from '@/assets/icons/apple.svg';
-import downloadIcon from '@/assets/icons/download.svg';
+
 import { Platform, useQuasar } from "quasar";
+
 import { flipPWA } from "../../../pwa";
 import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
 import { checkPartnerSlugCanInstallPwa } from "../../../pwa/scripts/checkPartnerSlugCanInstallPwa";
-// import infoPwa from "../../../pwa/components/infoPwa.vue";
+
+import downloadIcon from "@/assets/icons/download.svg";
+import androidIcon from "@/assets/icons/android.svg";
+import windowsIcon from "@/assets/icons/windows.svg";
+import appleIcon from "@/assets/icons/apple.svg";
 
 const { getCustomLayout } = helpers.customLayout;
 
 const partnerNamespace = createNamespacedHelpers("partner"),
+  homeNamespace = createNamespacedHelpers("home"),
   authNamespace = createNamespacedHelpers("auth");
 
 export default {
@@ -112,6 +177,10 @@ export default {
       logo: "getPartnerParentLogo",
     });
 
+    const { getHasScripts } = homeNamespace.useGetters({
+      getHasScripts: "getHasScripts",
+    });
+
     const { user } = authNamespace.useState(["user"]);
 
     const miniState = ref(true);
@@ -129,50 +198,49 @@ export default {
     document.body.classList.add("theme-light-dark");
 
     const iconAccordingToPlatform = () => {
-
       if (Platform.is.win) {
-        iconPlatform.value = windowsIcon
+        iconPlatform.value = windowsIcon;
       } else if (Platform.is.android) {
-        iconPlatform.value = androidIcon
+        iconPlatform.value = androidIcon;
       } else if (pwaActions.isApple()) {
-        iconPlatform.value = appleIcon
+        iconPlatform.value = appleIcon;
       } else {
-        iconPlatform.value = downloadIcon
+        iconPlatform.value = downloadIcon;
       }
 
-      return iconPlatform
-    }
+      return iconPlatform;
+    };
 
     onMounted(() => {
-      iconAccordingToPlatform()
+      iconAccordingToPlatform();
       layoutConfig.value = getCustomLayout();
     });
 
-    const isApple = () => pwaActions.isApple()
+    const isApple = () => pwaActions.isApple();
 
     const installPWA = async () => {
-      pwaActions.install()
-    }
+      pwaActions.install();
+    };
 
     checkPartnerSlugCanInstallPwa()
-    .then((output) => {
-      const { value } = output;
-      
-      if ( value == "true" ) {
-        checkIfPartnerAllowsPWA.value = true
-      }
-    })
-    .catch(error => {
-      console.log('checkPartnerSlugCanInstallPwa ERROR: ', error)
-    })
+      .then((output) => {
+        const { value } = output;
+
+        if (value == "true") {
+          checkIfPartnerAllowsPWA.value = true;
+        }
+      })
+      .catch((error) => {
+        console.log("checkPartnerSlugCanInstallPwa ERROR: ", error);
+      });
 
     const pwaInstallationStatus = computed(() => {
-      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null
+      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
     });
 
     const checkIfIsPWA = computed(() => {
-      return pwa.isPWA ? pwa.isPWA : null
-    })
+      return pwa.isPWA ? pwa.isPWA : null;
+    });
 
     return {
       user,
@@ -188,6 +256,7 @@ export default {
       installPWA,
       pwaInstallationStatus,
       isApple,
+      getHasScripts,
       checkStatusIconInLocalStorage,
       pwaInstalledApple,
       checkIfPartnerAllowsPWA,
@@ -218,6 +287,10 @@ export default {
 }
 
 .q-btn {
-  border-radius: 8px
+  border-radius: 8px;
+}
+
+.has_scripts {
+  margin-top: -20px !important;
 }
 </style>

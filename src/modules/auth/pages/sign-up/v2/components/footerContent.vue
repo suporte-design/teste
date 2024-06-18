@@ -1,11 +1,5 @@
 <template>
   <div class="q-mt-lg text-weight-medium text-grey">
-    <p class="text-sign-up-footer">
-      {{ $t("login.signUp.when_create_u_agree") }}
-      <a href="#" @click.prevent="dialog = true">{{
-        $t("login.signUp.client_services_terms")
-      }}</a>
-    </p>
     <q-separator class="q-ma-md" inset="" size="3px" />
     <q-item :to="{ name: 'login' }">
       <p class="text-sign-up-footer row  text-center">
