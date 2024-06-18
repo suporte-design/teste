@@ -1,5 +1,5 @@
 <template>
-  <q-list padding class="fat">
+  <q-list padding class="fat" style="z-index: 999999999999">
     <template v-if="hasRoutes">
       <template v-for="(route, key) in filterRoutes(routes)" :key="key">
         <menu-item
@@ -92,19 +92,14 @@ export default defineComponent({
         fetchCustomerServiceAction: "partner/fetchCustomerServiceAction",
         fetchAlcadas: "views/fetchAlcadas",
       }),
-      {
-        getCustomerService,
-        getCoursesTotal,
-        getMenuParam,
-        partner,
-        menus,
-      } = useGetters({
-        getCustomerService: "partner/getCustomerService",
-        getCoursesTotal: "courses/getCoursesTotal",
-        getMenuParam: "views/getMenuParam",
-        partner: "partner/getPartner",
-        menus: "views/getAlcadas",
-      });
+      { getCustomerService, getCoursesTotal, getMenuParam, partner, menus } =
+        useGetters({
+          getCustomerService: "partner/getCustomerService",
+          getCoursesTotal: "courses/getCoursesTotal",
+          getMenuParam: "views/getMenuParam",
+          partner: "partner/getPartner",
+          menus: "views/getAlcadas",
+        });
 
     let routes = sortBy(
       useRouter()

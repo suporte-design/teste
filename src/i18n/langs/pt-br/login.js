@@ -46,7 +46,7 @@ export default {
     unsuccessfully_try_latter: "Tente novamente mais tarde, pode ser ?",
     u_have_account: "Você já possui uma conta ?",
     when_create_u_agree: "Ao criar sua conta conta, você concorda com os",
-    client_services_terms: "Termos de uso",
+    client_services_terms: "Termos de uso.",
     physical: "Pessoa fisica",
     juridic: "Pessoa juridica",
     create_with_facebook: "Cadastre-se com o facebook",
