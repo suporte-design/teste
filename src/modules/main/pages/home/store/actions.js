@@ -1,6 +1,10 @@
 import services from "@/shared/http";
 import * as types from "./mutation-types";
 import moment from "moment";
+import {
+  showNotifyFailToResponses,
+  showFailMessages,
+} from "@/shared/helpers/notify";
 
 /**
  * set assets action
@@ -459,13 +463,12 @@ export const fetchInvites = ({ dispatch }) => {
   });
 };
 
-export const fetchDrives = ({ dispatch }, payload) => {
+// eslint-disable-next-line no-empty-pattern
+export const fetchDrives = ({}, payload) => {
   return new Promise((resolve, reject) => {
-    console.log(dispatch);
-
     services.home
       .drives(payload)
-      .then(async (output) => {
+      .then((output) => {
         return resolve(output);
       })
       .catch((err) => {
@@ -552,7 +555,10 @@ export const fetchRewardPointsRescued = ({ commit }) => {
         commit(types.SET_POINTS_RESCUE, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -564,7 +570,10 @@ export const fetchRewardBalance = ({ commit }) => {
         commit(types.SET_POINTS_BALANCE, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -576,7 +585,10 @@ export const fetchRewardRanking = ({ commit }) => {
         commit(types.SET_POINTS_RANKING, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -592,7 +604,10 @@ export const fetchRewardPointsRange = ({ commit }) => {
         commit(types.SET_POINTS_RANGE, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -604,7 +619,10 @@ export const fetchRewardLayout = ({ commit }) => {
         commit(types.SET_DASHBOARD_LAYOUT, resource);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -632,7 +650,10 @@ export const fetchPointsSummary = ({ dispatch }, { payload, visibility }) => {
           dispatch("setPointsSummary", data);
           resolve();
         })
-        .catch((error) => reject(error))
+        .catch((error) => {
+          showNotifyFailToResponses(error);
+          reject(error);
+        })
         .finally(() => {
           dispatch("setInRequestDash", {
             pointsSummary: false,
@@ -655,7 +676,10 @@ export const fetchVisitors = ({ dispatch }, payload) => {
         dispatch("setVisitorsData", resource.data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -667,7 +691,10 @@ export const fetchBanner = ({ dispatch }, payload) => {
         dispatch("setBanner", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -679,7 +706,10 @@ export const fetchDashImage = ({ dispatch }, payload) => {
         dispatch("setDashImage", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -691,7 +721,10 @@ export const fetchFlipThumb = ({ dispatch }, payload) => {
         dispatch("setFlipThumb", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -703,7 +736,10 @@ export const fetchDocsPendingDash = ({ dispatch }) => {
         dispatch("setDocsPending", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -715,7 +751,10 @@ export const fetchCompaniesList = ({ dispatch }) => {
         dispatch("setCompaniesList", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -731,7 +770,10 @@ export const fetchCompaniesRegisteredList = async ({ dispatch }) => {
         dispatch("setCompaniesRegisteredList", data);
         resolve();
       })
-      .catch((error) => reject(error))
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      })
       .finally(() => {
         dispatch("setInRequestDash", {
           companies: false,
@@ -746,7 +788,10 @@ export const fetchSubscribePartner = ({}, payload) => {
     services.home
       .subscribePartner(payload)
       .then(() => resolve())
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showFailMessages(error.errors);
+        reject(error);
+      });
   });
 };
 
@@ -758,7 +803,10 @@ export const fetchAllLinks = ({ dispatch }, payload) => {
         dispatch("setAllLinks", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -770,7 +818,10 @@ export const fetchAllVouchers = ({ dispatch }, payload) => {
         dispatch("setAllVouchers", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -779,11 +830,13 @@ export const fetchNotAssociatedAcc = ({ dispatch }) => {
     services.home
       .notAssociatedAccService()
       .then((data) => {
-        console.log(data);
         dispatch("setAssociatedAccounts", data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -793,7 +846,10 @@ export const fetchAssociateWithoutValidation = ({}, payload) => {
     services.home
       .subscribeWithoutValidation(payload)
       .then(() => resolve())
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
@@ -803,7 +859,10 @@ export const fetchAssociateWithValidation = ({}, payload) => {
     services.home
       .subscribeWithValidation(payload)
       .then(() => resolve())
-      .catch((error) => reject(error));
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
   });
 };
 
