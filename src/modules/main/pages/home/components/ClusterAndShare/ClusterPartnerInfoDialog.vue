@@ -112,7 +112,7 @@
             </p>
             <q-linear-progress
               size="20px"
-              color="green"
+              color="grey"
               :value="cluster.percent"
               class="q-mt-md"
               style="border-radius: 10px"
