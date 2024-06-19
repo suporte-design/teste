@@ -1,9 +1,19 @@
 /**
  * @Home-services
  */
-import { baseUrlCC, baseUrlOMS, baseUrlReward, baseURL } from "@/shared/http/api";
+import {
+  baseUrlCC,
+  baseUrlOMS,
+  baseUrlReward,
+  baseURL,
+} from "@/shared/http/api";
 
 export default {
+  companyScripts: () => ({
+    method: "GET",
+    url: "api/v1/scripts/parent-to-child",
+  }),
+
   showUp: () => ({ method: "GET", url: "api/v1/user/show-up" }),
 
   showUpWatched: () => ({ method: "PATCH", url: "api/v1/user/watched/1" }),
@@ -44,11 +54,11 @@ export default {
   }),
 
   voucher: () => ({ method: "GET", url: "api/v1/dash/myvouchers" }),
-  
-  drives: () => ({ 
-    method: 'GET',
-    url: 'api/v1/parameters/byKeys',
-    baseUrl: baseURL
+
+  drives: () => ({
+    method: "GET",
+    url: "api/v1/parameters/byKeys",
+    baseUrl: baseURL,
   }),
 
   invites: () => ({ method: "GET", url: "api/v1/dash/inviteXofY" }),
@@ -143,6 +153,17 @@ export default {
   subscribePartner: () => ({
     method: "POST",
     url: "api/v1/partner/copy-partner",
+    noPersist: true,
+  }),
+
+  subscribeWithoutValidation: () => ({
+    method: "POST",
+    url: "/api/v1/partner/account-association",
+  }),
+
+  subscribeWithValidation: () => ({
+    method: "POST",
+    url: "/api/v1/partner/confirm-account-association",
   }),
 
   getAllLinks: () => ({
@@ -162,5 +183,23 @@ export default {
     url: "/v2/dashboard/totals/orders",
     data: data,
     baseURL: baseUrlOMS,
+  }),
+
+  getClustersAndShare: () => ({
+    method: "GET",
+    url: "/v1/reaching",
+    baseURL: baseUrlOMS,
+  }),
+
+  getClusterPartnerInfo: () => ({
+    method: "GET",
+    url: "/v1/reaching/cluster-partner-info",
+    baseURL: baseUrlOMS,
+  }),
+
+  notAssociatedAccService: () => ({
+    method: "GET",
+    url: "/api/v1/partner/not-associated-account",
+    noPersist: true,
   }),
 };

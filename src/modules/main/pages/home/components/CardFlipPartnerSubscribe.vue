@@ -79,59 +79,33 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import ModalFlipPartnerSubscribe from "./ModalFlipPartnerSubscribe.vue";
-import { useGetters } from "vuex-composition-helpers";
-import { defineComponent, ref } from "vue";
+import { ref, defineProps } from "vue";
 import { useQuasar } from "quasar";
 
-export default defineComponent({
-  name: "CardFlipPartnerSubscribe",
-
-  components: {
-    ModalFlipPartnerSubscribe,
-  },
-
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
-
-  setup(props) {
-    const modal = ref(false),
-      in_request = ref(false);
-
-    const $q = useQuasar();
-    const isMobile = $q.screen.width < 700;
-
-    const { partner } = useGetters({
-      partner: "partner/getPartner",
-    });
-
-    const hasLinkStore = () => {
-      if (!props.data.parameters) return false;
-      return props.data.parameters.find((p) => p.varp == "link_store");
-    };
-
-    const redirectToStore = () => {
-      const param = hasLinkStore(),
-        link = param.value.split("?")[0];
-
-      window.open(link, "_blank");
-    };
-
-    return {
-      modal,
-      partner,
-      isMobile,
-      in_request,
-      hasLinkStore,
-      redirectToStore,
-    };
+const props = defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
 });
+
+const modal = ref(false);
+const $q = useQuasar();
+const isMobile = $q.screen.width < 700;
+
+const hasLinkStore = () => {
+  if (!props.data.parameters) return false;
+  return props.data.parameters.find((p) => p.varp == "link_store");
+};
+
+const redirectToStore = () => {
+  const param = hasLinkStore(),
+    link = param.value.split("?")[0];
+
+  window.open(link, "_blank");
+};
 </script>
 
 <style lang="scss" scoped>

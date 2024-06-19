@@ -84,4 +84,6 @@ export default {
     invalid_code: "Código inválido.",
     resended_code: "Código reenviado com sucesso!",
   },
+
+  association_success: "Inscrição realizada com sucesso!",
 };

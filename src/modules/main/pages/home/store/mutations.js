@@ -132,4 +132,20 @@ export default {
     let newData = { ...state.in_requests_dash, ...data };
     state.in_requests_dash = newData;
   },
+
+  [types.SET_CLUSTER_AND_SHARE](state, data) {
+    state.cluster_and_share = data;
+  },
+
+  [types.SET_CLUSTER_PARTNER_INFO](state, data) {
+    state.cluster_partner_info = data;
+  },
+
+  SET_HAS_SCRIPTS(state, data) {
+    state.has_scripts = data;
+  },
+
+  [types.SET_NOT_ASSOCIATED_ACCS](state, data) {
+    state.not_associated_accs = data;
+  },
 };

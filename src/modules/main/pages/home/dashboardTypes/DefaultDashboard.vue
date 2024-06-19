@@ -1,8 +1,9 @@
 <template>
   <div v-if="initialized">
-    <div> 
-
-      <!-- <shareMyStore class="q-mb-lg"/> -->
+    <div>
+      <div class="q-mb-lg" v-if="partner.slug == 'zzmall'">
+        <ClustersAndShareComponent />
+      </div>
 
       <pending-docs />
 
@@ -77,18 +78,20 @@
   <firstAcessTutorial />
 </template>
 
-<script>
-import ChecklistBanner from "../../../components/checklistBanner";
-import Checklists from "../../../components/checklists";
-
-// import shareMyStore from "../components/shareMyStore.vue";
-import drive from "../components/drive.vue";
+<script setup>
+import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
+import ChecklistBanner from "../../../components/checklistBanner";
+import firstAcessTutorial from "../components/firstAcessTutorial";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
 import WidgetsContainer from "../components/widgetsContainer";
+import Checklists from "../../../components/checklists";
 import PendingDocs from "../components/pending-docs";
-import firstAcessTutorial from "../components/firstAcessTutorial";
+import drive from "../components/drive.vue";
+
+import { useActions, useGetters } from "vuex-composition-helpers";
+import { onMounted, ref } from "vue";
 
 import Products from "../components/products";
 import ShareNow from "../components/shareNow";
@@ -98,63 +101,21 @@ import Invite from "../components/invite";
 import ShowUp from "../components/showUp";
 import Graph from "../components/graph";
 
-import { useActions, useGetters } from "vuex-composition-helpers";
-import { defineComponent, onMounted, ref } from "vue";
-import moment from "moment";
+const initialized = ref(false);
 
-export default defineComponent({
-  name: "DefaultDashboard",
+const { hasSpread, dashboard_mode, partner } = useGetters({
+    hasSpread: "home/hasSpread",
+    dashboard_mode: "home/getDashboardMode",
+    partner: "partner/getPartner",
+  }),
+  { fetchSpread, fetchRewardLayout } = useActions({
+    fetchSpread: "home/fetchSpread",
+    fetchRewardLayout: "home/fetchRewardLayout",
+  });
 
-  components: {
-    firstAcessTutorial,
-    Checklists,
-    ShowUp,
-    Graph,
-    Invite,
-    Products,
-    Voucher,
-    MyStore,
-    ShareNow,
-    PendingDocs,
-    ChecklistBanner,
-    WidgetsContainer,
-    carouselComponent,
-    LastPointsReleased,
-    visitorsBoxComponent,
-    drive,
-    // shareMyStore
-  },
-
-  setup() {
-    const initialized = ref(false),
-      initial_date = {
-        start: moment().subtract(1, "days"),
-        end: moment().endOf("day"),
-      };
-
-    const { hasSpread, dashboard_mode, partner } = useGetters({
-        hasSpread: "home/hasSpread",
-        dashboard_mode: "home/getDashboardMode",
-        partner: "partner/getPartner",
-      }),
-      { fetchSpread, fetchRewardLayout } = useActions({
-        fetchSpread: "home/fetchSpread",
-        fetchRewardLayout: "home/fetchRewardLayout",
-      });
-
-    onMounted(async () => {
-      fetchSpread();
-      fetchRewardLayout().finally(() => (initialized.value = true));
-    });
-
-    return {
-      initialized,
-      initial_date,
-      dashboard_mode,
-      hasSpread,
-      partner,
-    };
-  },
+onMounted(() => {
+  fetchSpread();
+  fetchRewardLayout().finally(() => (initialized.value = true));
 });
 </script>
 

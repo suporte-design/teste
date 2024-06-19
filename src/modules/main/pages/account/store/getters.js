@@ -58,8 +58,8 @@ export const getPartnerNetworks = (state, getters) => {
 
 export const getBanks = (state) => state.banks;
 
-export const getExtChallengeSecret = (state) => state.challenge_ext_secret || ''
-
+export const getExtChallengeSecret = (state) =>
+  state.challenge_ext_secret || "";
 
 export const getBanksToOptions = (state) => {
   if (state.banks) {
@@ -103,6 +103,11 @@ export const getDocTypes = (state) => state.doc_types;
 
 export const getParams = (state) => state.params;
 
+export const getPartnerChallengesHash = ({ partner_challenges }) =>
+  partner_challenges.link_challenges
+    .filter((e) => e.channel == "email")
+    .map((e) => ({ email_hash: e.hash }))[0].email_hash || [];
+
 export const getPartnerChallenges = ({ partner_challenges }) => {
   const cha = partner_challenges.link_challenges;
 
@@ -122,7 +127,7 @@ export const getPartnerChallenges = ({ partner_challenges }) => {
             validated: partner_challenges.email_validated_at ? true : false,
             validated_at: partner_challenges.email_validated_at
               ? "Verificado em " +
-              formatDate(partner_challenges.email_validated_at)
+                formatDate(partner_challenges.email_validated_at)
               : "Não verificado",
           }
         : {}),
