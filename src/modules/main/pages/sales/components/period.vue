@@ -43,7 +43,6 @@
       getLabel(periodData)
     }}</q-badge>
   </div>
-  {{ selectedCompany }}
 </template>
 
 <script setup>
@@ -134,6 +133,9 @@ watch(model, (newValue) => {
     periodData.value = formatPeriod(newValue.value);
     periodChanged(newValue);
   }
+});
+watch(selectedCompany, () => {
+  periodChanged(model.value);
 });
 
 onMounted(() => {
