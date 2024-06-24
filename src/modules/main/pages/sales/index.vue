@@ -14,6 +14,7 @@
       </li>
     </ul>
   </div>
+
   <div
     class="bg-yellow default-rounded q-pa-md"
     v-html="$t('sales.period_alert')"
