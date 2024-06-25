@@ -35,6 +35,7 @@
                   <q-tooltip
                     transition-show="scale"
                     transition-hide="scale"
+                    class="desktop-only"
                   >
                     {{ buttonCopyUserIdDisable ? 'ID copiado' : 'Copiar meu ID' }}
                   </q-tooltip>
