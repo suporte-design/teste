@@ -335,7 +335,10 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
     if (payload) {
       payloadToSend = {
         ...payloadToSend,
-        ...payload,
+        // O filtro para POST envia o filtro como Objeto
+        filter: {
+          company_id: Object.values(payload)[0],
+        },
       };
     }
 

@@ -2,7 +2,7 @@
   <div
     class="card-invite justify-between bg-white"
     :class="{
-      'card-border': partner.slug == 'flipnet',
+      'card-border': isFlipnetCompany,
     }"
   >
     <div class="q-pa-md">
@@ -17,42 +17,31 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import SideTitleComponent from "@/modules/main/components/SideTitleComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { defineProps } from "vue";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-export default {
-  name: "DashAreaComponent",
-
-  components: { SideTitleComponent },
-
-  props: {
-    title: {
-      type: String,
-      required: true,
-    },
-    titleBorder: {
-      type: Boolean,
-      default: true,
-    },
-    tooltipText: {
-      type: String,
-      default: "",
-    },
+defineProps({
+  title: {
+    type: String,
+    required: true,
   },
-
-  setup() {
-    const { partner } = partnerNamespace.useGetters({
-      partner: "getPartner",
-    });
-
-    return {
-      partner,
-    };
+  titleBorder: {
+    type: Boolean,
+    default: true,
   },
-};
+  tooltipText: {
+    type: String,
+    default: "",
+  },
+});
+
+const { isFlipnetCompany } = partnerNamespace.useGetters({
+  isFlipnetCompany: "isFlipnetCompany",
+});
 </script>
 
 <style scoped>
