@@ -31,7 +31,13 @@
               </q-item>
               <q-item-section class="col">
                 <q-btn flat @click="copyAction(user.parceiro)" :disable="buttonCopyUserIdDisable"
-                class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer">
+                class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer btn-clipboard-user-id">
+                  <q-tooltip
+                    transition-show="scale"
+                    transition-hide="scale"
+                  >
+                    {{ buttonCopyUserIdDisable ? 'ID copiado' : 'Copiar meu ID' }}
+                  </q-tooltip>
                   <i class="fas" :class="iconCopyUserId"></i>
                   <div class="q-ml-xs">
                     {{ $t("dashboard.card_user.id", { id: user.parceiro }) }}
@@ -220,5 +226,9 @@ export default {
 .user-first-name {
   display: flex;
   align-items: center;
+}
+
+.btn-clipboard-user-id:hover {
+  background: #e0dede !important
 }
 </style>
