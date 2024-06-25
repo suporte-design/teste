@@ -19,17 +19,15 @@
     const faq = [
         {
             question: 'O que é o Flip.net?',
-            answer: `O Flip.net é uma plataforma de venda e divulgação por parceiros. Trabalhamos com marcas de médio e grande porte. Normalmente a marca provê um cupom para o parceiro, a cada venda gerada, o parceiro ganha uma bonificação.`
+            answer: ` O Flip.net é uma plataforma de venda e divulgação por parceiros. Trabalhamos com marcas de médio e grande porte. Normalmente a marca provê um link e cupom únicos para o parceiro, a cada venda gerada, o parceiro ganha uma bonificação.`
         },
         {
-            question: 'O que é um programa?',
-            answer: `Um programa é o nome dado à parceria que é estabelecida entre marca e parceiro. Por exemplo, todos os parceiros do Flipnet (pessoas que estão cadastradas na nossa plataforma) fazem parte do Flip Squad (programa).`
+            question: 'Como funciona?',
+            answer: `Você indica produtos por meio do seu link e cupom e marcas da plataforma. À medida que as vendas ocorrem você acompanha tudo no seu painel. Ao final de um período pré-estabelecido, seu valor financeiro é apurado e você recebe um PIX, crédito em conta ou cupom de premiação.`
         },
         {
-            question: 'O que é um parceiro?',
-            answer: `Um parceiro é um usuário da plataforma que pode ser criador de conteúdo, afiliado, influenciador, empreendedor, revendedor e até mesmo estudante/profissional de marketing. 
-O parceiro se cadastra na plataforma e, quando aprovado, ganha um link e/ou cupom de desconto para divulgar e gerar vendas.
-`
+            question: `Preciso ser um influenciador?`,
+            answer: `Na verdade não, na plataforma são bem vindos criadores de conteúdo, afiliados, influenciadores, empreendedores, revendedores, estudantes e profissionais de marketing. Quem se cadastrada é chamado de parceiro. O parceiro se cadastra na plataforma e, quando aprovado, está apto a iniciar a divulgação.`
         },
         {
             question: 'Eu preciso pagar alguma coisa para usar a plataforma?',
@@ -40,8 +38,8 @@ O parceiro se cadastra na plataforma e, quando aprovado, ganha um link e/ou cupo
             answer: `Missões são campanhas que são criadas pelas marcas com a finalidade de incentivar a criação de conteúdo, venda e indicação de novos parceiros.`
         },
         {
-            question: 'Como saber o percentual de bonificação que eu ganho?',
-            answer: 'O percentual de bonificação pode variar de marca para marca. Você poderá verificar no momento em que se cadastra e clicando em detalhes, no momento em que alterna entre as marcas.'
+            question: 'Não fui aprovado na missão, e agora?',
+            answer: 'É importante dizer que você não precisa ser aprovado em uma missão específica para divulgar o seu link ou cupom da marca. Muito pelo contrário, as marcas tendem à aprovar nas missões os parceiros que já possuem algum nível de divulgação e engajamento prévio.'
         },
         {
             question: 'Todos os pedidos geram bonificação na plataforma Flip.net?',
@@ -67,6 +65,11 @@ O parceiro se cadastra na plataforma e, quando aprovado, ganha um link e/ou cupo
         {
             question: 'Todas as marcas do Flip.net estão disponíveis no dashboard centralizado?',
             answer: `Não, nesta fase beta estão disponíveis apenas 5 marcas e posteriormente somente as marcas que têm programa abertos (algumas marcas possuem programas fechados, específicos para um público determinado).`
+        },
+        {
+            question: `Onde eu tenho os links dos programas?`,
+            answer: `Você se cadastrando em nossa plataforma agora, terá acesso a um painel com os programas das marcas que estão disponiveis para cadastro. 
+Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links serão centralizados em único lugar para que você possa ter acesso à essas informações de maneira simplificada.`
         },
         {
             question: 'Estou com um problema ou dúvida, como posso proceder?',
