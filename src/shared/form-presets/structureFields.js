@@ -196,6 +196,7 @@ const data = {
     icon: "phone",
     maxlength: "15",
   },
+  /*
   pf_pis_pasep: {
     type: "text",
     mask: "###.#####.##-#",
@@ -203,7 +204,7 @@ const data = {
     label: labels.pf_pis_pasep,
     icon: "radio_button_checked",
     maxlength: "15",
-  },
+  },*/
   sex: {
     options: genderOption(),
     icon: "fas fa-venus-mars",
