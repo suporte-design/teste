@@ -13,25 +13,32 @@
       <div class="row no-wrap q-pa-md">
         <div class="column">
           <q-list>
-            <q-item
-              clickable
-              v-close-popup
-              :to="{ name: 'account.personal-info' }"
-            >
-              <q-item-section avatar
-                ><q-icon size="1.5em" name="account_circle"
-              /></q-item-section>
-              <q-item-section
-                ><span class="text-weight-light relative-position">{{
-                  $t("dashboard.card_user.my_account")
-                }}</span></q-item-section
+            <div class="row">
+              <q-item
+                class="col-auto"
+                clickable
+                v-close-popup
+                :to="{ name: 'account.personal-info' }"
               >
-              <q-item-section side
-                ><q-item-label class="bg-grey-2 q-pa-sm" caption>{{
-                  $t("dashboard.card_user.id", { id: user.parceiro })
-                }}</q-item-label></q-item-section
-              >
-            </q-item>
+                <q-item-section avatar
+                  ><q-icon size="1.5em" name="account_circle"
+                /></q-item-section>
+                <q-item-section
+                  ><span class="text-weight-light relative-position">{{
+                    $t("dashboard.card_user.my_account")
+                  }}</span></q-item-section
+                >
+              </q-item>
+              <q-item-section class="col">
+                <q-btn flat @click="copyAction(user.parceiro)" :disable="buttonCopyUserIdDisable"
+                class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer">
+                  <i class="fas" :class="iconCopyUserId"></i>
+                  <div class="q-ml-xs">
+                    {{ $t("dashboard.card_user.id", { id: user.parceiro }) }}
+                  </div>
+                </q-btn>
+              </q-item-section>
+            </div>
             <q-item
               clickable
               v-close-popup
@@ -110,10 +117,12 @@ import {
   createNamespacedHelpers,
 } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { flipPWA } from "../../../pwa";
 import { useQuasar, Platform } from "quasar";
 import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
+import { notifyError, notifyInfo } from "@/shared/helpers/notify";
+import { copyToClipboard } from "quasar";
 
 export default {
   name: "card-user",
@@ -152,10 +161,12 @@ export default {
     const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
     const pwaInstalledApple = checkIfPwaInstalledApple();
 
+    const iconCopyUserId = ref('fa-copy');
+    const buttonCopyUserIdDisable = ref(false);
+
     const firstName = computed(() =>
       user.value ? user.value.nome.split(" ")[0] : "----"
     );
-
     const pwaInstallationStatus = computed(() => {
       return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
     });
@@ -168,6 +179,21 @@ export default {
       });
 
     const installPWA = () => pwaActions.install();
+
+    const copyAction = (text) => {
+        copyToClipboard(text).then(() => {
+          iconCopyUserId.value = 'fa-check'
+          buttonCopyUserIdDisable.value = true;
+          notifyInfo("global.copied.success");
+        }).catch(() => {
+          notifyError("global.copied.error");
+        }).finally(() => {
+          setTimeout(() => {
+            iconCopyUserId.value = 'fa-copy'
+            buttonCopyUserIdDisable.value = false
+          }, 1500);
+        })
+    };
 
     onMounted(() => totalPointsAction());
 
@@ -183,6 +209,9 @@ export default {
       siteOpenedByPwa,
       isApple,
       pwaInstalledApple,
+      iconCopyUserId,
+      copyAction,
+      buttonCopyUserIdDisable
     };
   },
 };
