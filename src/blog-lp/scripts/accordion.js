@@ -1,5 +1,5 @@
 export const accordion = () => {
-    const accordionItems = Array.from(document.querySelectorAll('a'));
+    const accordionItems = Array.from(document.querySelectorAll('.divulgation a'));
 
     accordionItems.forEach(accordion => {
         accordion.addEventListener('click', function () {

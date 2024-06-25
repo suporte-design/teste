@@ -8,9 +8,6 @@
       <hr />
       <div class="text-center">
         <p class="text-first-access" v-html="$t('signup.success_page.first_access')"></p>
-        <a href="#" class="text-weight-bold text-blue">{{
-          $t("signup.success_page.support")
-        }}</a>
       </div>
     </div>
   </div>
@@ -37,6 +34,6 @@ defineProps({
 });
 
 function handleGoNext() {
-  window.location.href = `${baseFrontUrl}/flipnet/login`;
+  window.open(`${baseFrontUrl}/flipnet/login`, '_blank')
 }
 </script>
