@@ -6,7 +6,12 @@
     class="q-pa-sm default-rounded btn-details"
     @click="modal = true"
   />
-  <q-dialog v-if="modal" v-model="modal" persistent style="min-width: 500px;">
+  <q-dialog
+    v-if="modal"
+    v-model="modal"
+    persistent
+    style="min-width: 700px !important"
+  >
     <q-card>
       <q-bar class="bg-black">
         <q-space />
@@ -21,12 +26,32 @@
           v-html="$t('dashboard.redirect_alert')"
         />
         <div v-else class="text-justify bg-grey-3 q-mt-md q-mb-md q-pa-md">
-          <div class="text-red text-center q-mb-sm" style="font-size: 2.5em">
-            <q-icon name="warning" />
+          <div
+            class="text-center q-mb-sm"
+            style="font-size: 2.5em"
+            :class="{
+              'text-red': verifyIfIsSubscribed(data.partner.slug) == false,
+              'text-blue': verifyIfIsSubscribed(data.partner.slug) == null,
+            }"
+          >
+            <q-icon
+              :name="
+                verifyIfIsSubscribed(data.partner.slug) == false
+                  ? 'warning'
+                  : 'pending'
+              "
+            />
           </div>
           <span
             v-html="
-              $t('dashboard.cant_subs_alert', { programa: data.partner.nome })
+              $t(
+                `dashboard.${
+                  verifyIfIsSubscribed(data.partner.slug) == false
+                    ? 'cant_subs_alert'
+                    : 'subs_progress_alert'
+                }`,
+                { programa: data.partner.nome }
+              )
             "
           />
         </div>
@@ -54,54 +79,42 @@
   </q-dialog>
 </template>
 
-<script>
+<script setup>
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
-import { defineComponent, ref } from "vue";
+import { defineProps, ref } from "vue";
 
 const authNamespace = createNamespacedHelpers("auth");
-export default defineComponent({
-  name: "CantSubsOnMission",
 
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
-
-  setup() {
-    const modal = ref(false),
-      in_request = ref(false);
-
-    const { partner, getCompaniesRegisteredList } = useGetters({
-      partner: "partner/getPartner",
-      getCompaniesRegisteredList: "home/getCompaniesRegisteredList",
-    });
-
-    const { signInByDashboard } = authNamespace.useActions([
-      "signInByDashboard",
-    ]);
-
-    const login = (slug, missionSlug) => {
-      signInByDashboard({
-        slug,
-        path: `/${slug}/redirect/mission#${missionSlug}`,
-      });
-    };
-
-    const verifyIfIsSubscribed = (slug) =>
-      getCompaniesRegisteredList.value.filter((el) => el.slug == slug).length;
-
-    return {
-      modal,
-      partner,
-      in_request,
-      getCompaniesRegisteredList,
-      login,
-      verifyIfIsSubscribed,
-    };
+defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
 });
+
+const modal = ref(false),
+  in_request = ref(false);
+
+const { getCompaniesRegisteredList } = useGetters({
+  getCompaniesRegisteredList: "home/getCompaniesRegisteredList",
+});
+
+const { signInByDashboard } = authNamespace.useActions(["signInByDashboard"]);
+
+const login = (slug, missionSlug) => {
+  signInByDashboard({
+    slug,
+    path: `/${slug}/redirect/mission#${missionSlug}`,
+  });
+};
+
+const verifyIfIsSubscribed = (slug) => {
+  const subs = getCompaniesRegisteredList.value.filter((el) => el.slug == slug);
+
+  if (subs.length) {
+    return subs.pop().partners.pop().approved || null;
+  } else return false;
+};
 </script>
 
 <style lang="scss">

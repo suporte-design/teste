@@ -51,7 +51,7 @@ export default {
   reward_no_points_message:
     "Você não possui créditos disponíveis para resgate.",
   reward_points_received: "Créditos Recebidos",
-  reward_total_sales: 'Total de vendas',
+  reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired: "Créditos a expirar",
   reward_points_balance: "Créditos disponíveis",
@@ -91,11 +91,12 @@ export default {
   },
 
   drive: {
-    title: 'Materiais de divulgação',
+    title: "Materiais de divulgação",
     description: `Navegue pelos diretórios dos materiais de divulgações
     da marca e gere vendas e engajamento, os divulgando
     nos seus canais de comunicação e redes sociais.`,
-    tooltip_text: 'Gere mais receita e engajamento divulgando os materiais da marca'
+    tooltip_text:
+      "Gere mais receita e engajamento divulgando os materiais da marca",
   },
 
   networks: {
@@ -109,5 +110,6 @@ export default {
   img_no_content: "Imagem não disponível",
 
   cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Programas"</b>.`,
+  subs_progress_alert: `Verificamos que seu cadastro está <b>Em análise</b> na marca <b>{ programa }</b>. Fique atento(a), assim que for aprovado(a) poderá visualizar mais informações sobre as missões da marca.`,
   redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };
