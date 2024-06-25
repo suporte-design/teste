@@ -1,4 +1,4 @@
-  a:not('.anchor-link-external') {
+  a:not(.anchor-link-external) {
     height: 70px;
     cursor: pointer;
     border-radius: 40px;
