@@ -1,12 +1,17 @@
 <template>
   <div class="sale" :class="status_class">
     <div
-      class="sale-item no-wrap default-rounded default-shadow row justify-between"
+      class="sale-item no-wrap default-rounded default-shadow row justify-between q-mb-sm"
     >
       <div class="sale-badge row justify-center flex-center">
-        <div class="container">
+        <div class="container q-pa-md">
+          <q-img
+            :src="sale.parent.logo_foto_link"
+            width="100px"
+            class="q-mb-sm"
+          />
           <div class="q-mb-sm">{{ sale["external_order_id"] }}</div>
-          <q-separator color="white" :inset="true" />
+          <q-separator :inset="true" />
           <div class="q-mt-sm">{{ getDate(sale["created_at"]) }}</div>
         </div>
       </div>
@@ -16,11 +21,12 @@
       >
         <div class="order-details-item">
           <div class="text-weight-medium text-uppercase p-title">
-            <q-icon :name="icon" size="1.8em" />
-            {{ customer_name }}
+            <div class="">
+              <q-icon :name="icon" size="1.8em" />
+              {{ customer_name }}
+            </div>
           </div>
           <div class="p-status">{{ status }}</div>
-
           <div
             class="p-title q-mt-sm text-red-8"
             style="font-size: 10px"
@@ -43,8 +49,9 @@
             />
           </div>
         </div>
+
         <div class="order-details-item">
-          <div class="text-weight-medium text-grey-7">
+          <div class="text-weight-medium">
             {{ toMoneyLabel(total) }}
           </div>
         </div>
@@ -171,12 +178,11 @@ export default {
     .sale-badge {
       max-width: 180px;
       width: 100%;
-      background: #2f3235;
+      background: #ffffff;
       border-radius: 10px;
       font-weight: 400;
       min-width: 134px;
       text-align: center;
-      color: aliceblue;
     }
   }
   .sale-item-info {
@@ -185,7 +191,7 @@ export default {
     }
     .p-status {
       font-weight: 500;
-      font-size: 13px;
+      font-size: 15px;
       margin-top: 10px;
       color: #666666;
     }
@@ -217,6 +223,11 @@ export default {
     }
   }
 }
+
+.order-details-item {
+  font-size: 15px;
+}
+
 .mobile {
   .sale {
     .sale-item {
@@ -226,7 +237,7 @@ export default {
       }
     }
     .order-details-item {
-      font-size: 12px;
+      font-size: 13px;
     }
     .details {
       .content {

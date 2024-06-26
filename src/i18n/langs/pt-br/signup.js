@@ -48,7 +48,7 @@ export default {
 
   opt_in: "Autorizo o uso do meu email e celular para comunicados.",
   use_terms: "Concordo com os termos de uso.",
-  help_message: `Ao clicar no botão 'próximo', você concorda com os <span class="text-weight-bolder">Termos e Condições de Uso</span> e <span class="text-weight-bolder">Política de Privacidade da Plataforma</span>.`,
+  help_message: `Ao clicar no botão 'próximo', você concorda com os <a class="anchor-link-external" href="https://flip.net.br/termos_de_uso/" target="_blank"><span class="text-weight-bolder">Termos e Condições de Uso</span></a> e <a class="anchor-link-external" href="https://flip.net.br/privacidade/" target="_blank"><span class="text-weight-bolder">Política de Privacidade da Plataforma</span></a>.`,
 
   required: "O campo {field} é obrigatório",
 };

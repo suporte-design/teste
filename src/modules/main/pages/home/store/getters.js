@@ -29,12 +29,16 @@ export const getClusterPartnerInfo = ({ cluster_partner_info }) => {
           init_billing_range,
           end_billing_range,
           percent,
+          color_background_icon,
+          text_color_icon,
         } = cluster_partner_info[key];
 
         return {
           description,
           icon,
           short_explain,
+          color_background_icon,
+          text_color_icon,
           init_billing_range,
           end_billing_range,
           percent: percent / 100,

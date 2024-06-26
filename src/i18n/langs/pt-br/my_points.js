@@ -100,12 +100,12 @@ export default {
     page_title: "Como eu ganho meus créditos?",
     title_1: "Ganhe vendendo nossos produtos!",
     text_1:
-      "É só vender através dos seus links para juntar créditos e usar como quiser!",
+      "É só vender para juntar créditos e usar como quiser",
     title_2: "Percentual na venda.",
     text_label_1: "Seu percentual é de { value }%",
     text_label_2: "Seu percentual de indicação é de { value }%",
     text_2:
-      "Receba uma porcentagem do valor do pedido a cada venda realizada no seu link ou voucher.",
+      "Receba uma porcentagem do valor do pedido a cada venda realizada.",
     text_3:
       "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
     title_3: "Confira os benefícios de cada nível.",

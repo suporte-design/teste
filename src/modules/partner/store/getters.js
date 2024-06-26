@@ -46,6 +46,12 @@ export const getPartnerParentLogo = (
 export const getPartnerSlug = ({ partner }) => partner.slug;
 
 /**
+ * @param partner
+ * @returns {*}
+ */
+export const isFlipnetCompany = ({ partner }) => partner.slug == "flipnet";
+
+/**               
  * @return {string}
  */
 export const getPartnerSuffixParam = () => {

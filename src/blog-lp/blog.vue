@@ -93,6 +93,10 @@ ul {
     font-family: "Montserrat", sans-serif !important;
 }
 
+.blog-lp .anchor-link-external {
+    color: #5F6368;
+}
+
 .brands>h4,
 .online-business>h4,
 .divulgation>h4 {

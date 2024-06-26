@@ -30,19 +30,21 @@ const comments = [
         }
     },
     { 
-        text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
+        text: `“Eu sempre elogio e indico o Flip para minhas amigas que criam conteúdo. 
+É uma plataforma que não se importa sobre os números de nós criadores, e sim, pelo nosso conteúdo, o que dá mais oportunidade para quem está iniciando.
+As empresas parceiras de vocês também são excelentes, sou fã da plataforma e grata pela oportunidade. Só gratidão e contem comigo 🫶.”`,
         author: {
-            name: 'Eduardo Rosa',
-            office: 'Empresário',
+            name: 'Adriana Lima',
+            office: 'Criadora de conteúdo',
             thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-2.png'
         }
     },
     { 
-        text: '“Eu já tenho alguns meses trabalhando com a Flip, e a plataforma é incrível, o manuseio é muito intuitivo, as empresas inseridas são muito boas, as missões ajudam muito na melhora de nosso desempenho nas vendas, o suporte sempre me atendeu e me ajudou de forma rápida.”',
+        text: '“Bom eu iniciei mesmo na criação de conteúdo através de vocês, então vocês foram simplesmente o início de tudo. Tive a oportunidade de trabalhar com marcas incríveis e que sempre gostei, por exemplo: Simple Orgânic, Amend, Sou básico e tantas outras. [...] Gostaria até de agradecer por terem me apresentado esse mundo, onde hoje, consigo ter meu salário. 💗”',
         author: {
-            name: 'Eduardo Rosa',
-            office: 'Empresário',
-            thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-3.png'
+            name: 'Duda Giachetto',
+            office: 'Influencer',
+            thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-3_.png'
         }
     }
 ]
@@ -73,6 +75,7 @@ const comments = [
 .comments .comment > div > p {
     text-align: justify;
     font-size: 16px;
+    min-height: 240px;
     color: #6B7280;
 }
 
