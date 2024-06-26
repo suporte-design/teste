@@ -8,11 +8,11 @@ import i18n from "@/i18n/wrappers/i18n";
 import axios from "axios";
 const t = i18n.global.t;
 import { dataHelper } from "../helpers/dataHelper";
-yup.addMethod(yup.string, "checkPassword", function(errorMessage) {
+yup.addMethod(yup.string, "checkPassword", function (errorMessage) {
   let testPasswordInProgress = null;
   let testable = {};
 
-  return this.test(`test-password-check`, errorMessage, function(value) {
+  return this.test(`test-password-check`, errorMessage, function (value) {
     if (Object.prototype.hasOwnProperty.call(testable, value))
       return testable[value];
     if (testPasswordInProgress) return testPasswordInProgress;
@@ -30,11 +30,11 @@ yup.addMethod(yup.string, "checkPassword", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "emailExists", function(errorMessage) {
+yup.addMethod(yup.string, "emailExists", function (errorMessage) {
   let testEmailInProgress = null;
   let testable = {};
 
-  return this.test(`test-email-exists`, errorMessage, function(value) {
+  return this.test(`test-email-exists`, errorMessage, function (value) {
     if (Object.prototype.hasOwnProperty.call(testable, value))
       return testable[value];
     if (testEmailInProgress) return testEmailInProgress;
@@ -54,11 +54,11 @@ yup.addMethod(yup.string, "emailExists", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "slug", function(errorMessage) {
+yup.addMethod(yup.string, "slug", function (errorMessage) {
   let testStoreSlugInProgress = null;
   let testable = {};
 
-  return this.test(`test-store-slug`, errorMessage, function(value) {
+  return this.test(`test-store-slug`, errorMessage, function (value) {
     if (Object.prototype.hasOwnProperty.call(testable, value))
       return testable[value];
     if (testStoreSlugInProgress) return testStoreSlugInProgress;
@@ -89,11 +89,11 @@ yup.addMethod(yup.string, "slug", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "phone", function(errorMessage) {
+yup.addMethod(yup.string, "phone", function (errorMessage) {
   let testPhoneInProgress = null;
   let testable = {};
 
-  return this.test(`test-phone-check`, errorMessage, function(value) {
+  return this.test(`test-phone-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
@@ -129,11 +129,11 @@ yup.addMethod(yup.string, "phone", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "celular", function(errorMessage) {
+yup.addMethod(yup.string, "celular", function (errorMessage) {
   let testPhoneInProgress = null;
   let testable = {};
 
-  return this.test(`test-celular-check`, errorMessage, function(value) {
+  return this.test(`test-celular-check`, errorMessage, function (value) {
     if (!value) return true;
 
     if (value.length < 15) return true;
@@ -171,8 +171,8 @@ yup.addMethod(yup.string, "celular", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testPhone", function(errorMessage) {
-  return this.test(`test-phone-format-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "testPhone", function (errorMessage) {
+  return this.test(`test-phone-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
@@ -184,8 +184,8 @@ yup.addMethod(yup.string, "testPhone", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testCel", function(errorMessage) {
-  return this.test(`test-phone-format-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "testCel", function (errorMessage) {
+  return this.test(`test-phone-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
@@ -197,8 +197,8 @@ yup.addMethod(yup.string, "testCel", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testCPF", function(errorMessage) {
-  return this.test(`test-cpf-format-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "testCPF", function (errorMessage) {
+  return this.test(`test-cpf-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cpf", value);
@@ -207,8 +207,8 @@ yup.addMethod(yup.string, "testCPF", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testCNPJ", function(errorMessage) {
-  return this.test(`test-cnpj-format-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "testCNPJ", function (errorMessage) {
+  return this.test(`test-cnpj-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cnpj", value);
@@ -220,11 +220,11 @@ yup.addMethod(yup.string, "testCNPJ", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "cpf", function(errorMessage) {
+yup.addMethod(yup.string, "cpf", function (errorMessage) {
   let testCpfInProgress = null;
   let testable = {};
 
-  return this.test(`test-cpf-check`, errorMessage, function(value) {
+  return this.test(`test-cpf-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
 
@@ -278,11 +278,11 @@ yup.addMethod(yup.string, "cpf", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "cnpj", function(errorMessage) {
+yup.addMethod(yup.string, "cnpj", function (errorMessage) {
   let testCnpjInProgress = null;
   let testable = {};
 
-  return this.test(`test-cnpj-check`, errorMessage, function(value) {
+  return this.test(`test-cnpj-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cnpj", value);
@@ -319,8 +319,8 @@ yup.addMethod(yup.string, "cnpj", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "minAge", function(errorMessage) {
-  return this.test(`test-age-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "minAge", function (errorMessage) {
+  return this.test(`test-age-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
 
@@ -331,8 +331,8 @@ yup.addMethod(yup.string, "minAge", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "maxAge", function(errorMessage) {
-  return this.test(`test-age-check`, errorMessage, function(value) {
+yup.addMethod(yup.string, "maxAge", function (errorMessage) {
+  return this.test(`test-age-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
 
@@ -346,10 +346,10 @@ yup.addMethod(yup.string, "maxAge", function(errorMessage) {
 /**
  * VALIDAÇÕES PARA PIX
  */
-yup.addMethod(yup.string, "testCNPJPix", function(errorMessage) {
+yup.addMethod(yup.string, "testCNPJPix", function (errorMessage) {
   let testInProgress = null;
 
-  return this.test(`test-cnpj-format-check`, errorMessage, function(value) {
+  return this.test(`test-cnpj-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cnpj", value);
@@ -362,10 +362,10 @@ yup.addMethod(yup.string, "testCNPJPix", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testCPFPix", function(errorMessage) {
+yup.addMethod(yup.string, "testCPFPix", function (errorMessage) {
   let testInProgress = null;
 
-  return this.test(`test-cpf-format-check`, errorMessage, function(value) {
+  return this.test(`test-cpf-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("cpf", value);
@@ -378,10 +378,10 @@ yup.addMethod(yup.string, "testCPFPix", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testPhonePix", function(errorMessage) {
+yup.addMethod(yup.string, "testPhonePix", function (errorMessage) {
   let testInProgress = null;
 
-  return this.test(`test-phone-format-check`, errorMessage, function(value) {
+  return this.test(`test-phone-format-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("phone", value);
@@ -398,10 +398,10 @@ yup.addMethod(yup.string, "testPhonePix", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testEmailPix", function(errorMessage) {
+yup.addMethod(yup.string, "testEmailPix", function (errorMessage) {
   let testInProgress = null;
 
-  return this.test(`test-email-pix-check`, errorMessage, function(value) {
+  return this.test(`test-email-pix-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
     let result = useValidationsBR("email", value);
@@ -413,10 +413,10 @@ yup.addMethod(yup.string, "testEmailPix", function(errorMessage) {
   });
 });
 
-yup.addMethod(yup.string, "testRadomKey", function(errorMessage) {
+yup.addMethod(yup.string, "testRadomKey", function (errorMessage) {
   let testInProgress = null;
 
-  return this.test(`test-radom-key-check`, errorMessage, function(value) {
+  return this.test(`test-radom-key-check`, errorMessage, function (value) {
     if (!value) return true;
     const { path, createError } = this;
 
@@ -469,11 +469,11 @@ const fetchIdValidation = ({ idExterno }, { cpf }) => {
   return axios(conf);
 };
 
-yup.addMethod(yup.string, "testIdExterno", function(errorMessage) {
+yup.addMethod(yup.string, "testIdExterno", function (errorMessage) {
   let testInProgress = null;
   let testable = {};
 
-  return this.test(`test-id-externo-check`, errorMessage, function(value) {
+  return this.test(`test-id-externo-check`, errorMessage, function (value) {
     const { path, createError } = this;
 
     if (!value) {

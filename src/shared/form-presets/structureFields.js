@@ -4,6 +4,7 @@ import {
   educationLevels,
   typesAsValues,
   genderOption,
+  ethnicityOption,
 } from "@/shared/form-presets/data";
 
 /**
@@ -196,6 +197,7 @@ const data = {
     icon: "phone",
     maxlength: "15",
   },
+  /*
   pf_pis_pasep: {
     type: "text",
     mask: "###.#####.##-#",
@@ -203,13 +205,22 @@ const data = {
     label: labels.pf_pis_pasep,
     icon: "radio_button_checked",
     maxlength: "15",
-  },
+  },*/
   sex: {
     options: genderOption(),
     icon: "fas fa-venus-mars",
     type: "select",
     name: "sex",
     label: labels.sex,
+    maxlength: null,
+  },
+  ethnicity: {
+    options: ethnicityOption(),
+    icon: "group",
+    type: "select",
+    name: "ethnicity",
+    label: labels.ethnicity,
+    field_message: labels.ethnicity_help,
     maxlength: null,
   },
   race: {
@@ -462,7 +473,7 @@ const data = {
  * @param names
  * @returns {*}
  */
-export default function(names) {
+export default function (names) {
   let object = {};
   names.map((name) => {
     if (data[name]) {

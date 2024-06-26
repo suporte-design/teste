@@ -15,6 +15,6 @@ export default {
     method: "POST",
     url: "v2/orders/getOrders",
     baseURL: baseUrlOMS,
-    persistRequest: true,
+    persistRequest: false,
   }),
 };

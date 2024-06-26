@@ -335,7 +335,10 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
     if (payload) {
       payloadToSend = {
         ...payloadToSend,
-        ...payload,
+        // O filtro para POST envia o filtro como Objeto
+        filter: {
+          company_id: Object.values(payload)[0],
+        },
       };
     }
 
@@ -628,24 +631,13 @@ export const fetchRewardLayout = ({ commit }) => {
 
 export const fetchPointsSummary = ({ dispatch }, { payload, visibility }) => {
   return new Promise((resolve, reject) => {
-    let payloadToSend = {
-      ["filter[inNexMonths]"]: 3,
-    };
-
-    if (payload) {
-      payloadToSend = {
-        ...payloadToSend,
-        ...payload,
-      };
-    }
-
     dispatch("setInRequestDash", {
       pointsSummary: true,
     });
 
     if (!visibility)
       services.home
-        .dashPointsSummary(payloadToSend)
+        .dashPointsSummary({ ...payload })
         .then((data) => {
           dispatch("setPointsSummary", data);
           resolve();

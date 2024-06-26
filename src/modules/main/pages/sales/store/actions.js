@@ -59,11 +59,13 @@ export const fetchOrdersAction = (
           page: payload.page,
         };
 
+    if (payload.company_id) params.company_id = payload.company_id;
+
     services.sales
       .orders(params)
       .then((resources) => {
         dispatch("setOrderData", resources);
-        resolve();
+        resolve(resources);
       })
       .catch((error) => reject(error))
       .finally(() => dispatch("setInRequest", false));

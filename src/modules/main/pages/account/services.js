@@ -15,6 +15,17 @@ export default {
     baseURL: baseUrlCC,
   }),
 
+  /**
+   * api get list of partner ethnicity
+   * @api-version 1
+   * @returns {{method: string, url: string}}
+   */
+  getEthnicity: () => ({
+    method: "GET",
+    url: "api/v1/ethnicity/list",
+    noPersist: true,
+  }),
+
   updateUser: () => ({ method: "POST", url: "api/v1/user" }),
 
   deletePhoto: () => ({ method: "POST", url: "api/v1/partner/delete-photo" }),

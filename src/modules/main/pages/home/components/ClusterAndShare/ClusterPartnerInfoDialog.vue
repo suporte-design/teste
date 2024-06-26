@@ -89,13 +89,17 @@
             <q-bar class="bg-white" style="margin-inline: -10px">
               <q-badge
                 color="pink-2"
-                class="q-pr-md q-pl-md q-pt-sm q-pb-sm"
                 style="border-radius: 20px"
+                class="q-pr-md q-pl-md q-pt-sm q-pb-sm"
+                :style="{ backgroundColor: cluster.color_background_icon }"
               >
                 <q-img :src="cluster.icon" style="width: 20px; height: 20px" />
-                <span class="text-weight-bold text-black q-ml-xs">{{
-                  cluster.description
-                }}</span>
+                <span
+                  class="text-weight-bold q-ml-xs"
+                  :style="{ color: cluster.text_color_icon }"
+                >
+                  {{ cluster.description }}
+                </span>
               </q-badge>
               <q-space />
               <q-icon
@@ -112,7 +116,7 @@
             </p>
             <q-linear-progress
               size="20px"
-              color="green"
+              color="grey"
               :value="cluster.percent"
               class="q-mt-md"
               style="border-radius: 10px"

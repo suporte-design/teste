@@ -44,7 +44,7 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
-            <template v-if="partner.slug == 'flipnet' || getSwitchCompanies()">
+            <template v-if="isFlipnetCompany || getSwitchCompanies()">
               <q-separator vertical />
               <list-my-companies />
             </template>
@@ -120,9 +120,13 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
-import { createNamespacedHelpers, useStore, useActions } from "vuex-composition-helpers";
+import {
+  createNamespacedHelpers,
+  useStore,
+  useActions,
+} from "vuex-composition-helpers";
 import UserTermsCheck from "@/modules/main/views/userTermsCheck";
 import FooterComponent from "../components/FooterComponent.vue";
 import cardNotifications from "../views/card-notifications";
@@ -148,122 +152,75 @@ import appleIcon from "@/assets/icons/apple.svg";
 
 const { getCustomLayout } = helpers.customLayout;
 
-const partnerNamespace = createNamespacedHelpers("partner"),
-  homeNamespace = createNamespacedHelpers("home"),
-  authNamespace = createNamespacedHelpers("auth");
+const partnerNamespace = createNamespacedHelpers("partner");
 
-export default {
-  name: "MainLayout",
+const { fetchDownloadApp } = useActions({
+  fetchDownloadApp: "pwa/fetchDownloadApp",
+});
 
-  components: {
-    menuList,
-    cardUser,
-    UserInfo,
-    CardStores,
-    CardCluster,
-    UserTermsCheck,
-    cardNotifications,
-    FooterComponent,
-    ListMyCompanies,
-  },
+const { logo, isFlipnetCompany } = partnerNamespace.useGetters({
+  logo: "getPartnerParentLogo",
+  isFlipnetCompany: "isFlipnetCompany",
+});
 
-  setup() {
-    const { fetchDownloadApp } = useActions({
-      fetchDownloadApp: "pwa/fetchDownloadApp",
-    });
+const miniState = ref(true);
+const drawer = ref(false);
+const layoutConfig = ref(null);
+const $q = useQuasar();
+const store = useStore();
+const { pwa } = store.state;
+const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
+const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage();
+const pwaInstalledApple = checkIfPwaInstalledApple();
+const checkIfPartnerAllowsPWA = ref(null);
+const iconPlatform = ref(null);
 
-    const { partner, logo } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-    });
+document.body.classList.add("theme-light-dark");
 
-    const { getHasScripts } = homeNamespace.useGetters({
-      getHasScripts: "getHasScripts",
-    });
+const iconAccordingToPlatform = () => {
+  if (Platform.is.win) {
+    iconPlatform.value = windowsIcon;
+  } else if (Platform.is.android) {
+    iconPlatform.value = androidIcon;
+  } else if (pwaActions.isApple()) {
+    iconPlatform.value = appleIcon;
+  } else {
+    iconPlatform.value = downloadIcon;
+  }
 
-    const { user } = authNamespace.useState(["user"]);
-
-    const miniState = ref(true);
-    const drawer = ref(false);
-    const layoutConfig = ref(null);
-    const $q = useQuasar()
-    const store = useStore();
-    const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp)
-    const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage()
-    const pwaInstalledApple = checkIfPwaInstalledApple();
-    const checkIfPartnerAllowsPWA = ref(null)
-    const iconPlatform = ref(null)
-
-    document.body.classList.add("theme-light-dark");
-
-    const iconAccordingToPlatform = () => {
-      if (Platform.is.win) {
-        iconPlatform.value = windowsIcon;
-      } else if (Platform.is.android) {
-        iconPlatform.value = androidIcon;
-      } else if (pwaActions.isApple()) {
-        iconPlatform.value = appleIcon;
-      } else {
-        iconPlatform.value = downloadIcon;
-      }
-
-      return iconPlatform;
-    };
-
-    onMounted(() => {
-      iconAccordingToPlatform();
-      layoutConfig.value = getCustomLayout();
-    });
-
-    const isApple = () => pwaActions.isApple();
-
-    const installPWA = async () => {
-      pwaActions.install();
-    };
-
-    checkPartnerSlugCanInstallPwa()
-      .then((output) => {
-        const { value } = output;
-
-        if (value == "true") {
-          checkIfPartnerAllowsPWA.value = true;
-        }
-      })
-      .catch((error) => {
-        console.log("checkPartnerSlugCanInstallPwa ERROR: ", error);
-      });
-
-    const pwaInstallationStatus = computed(() => {
-      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
-    });
-
-    const checkIfIsPWA = computed(() => {
-      return pwa.isPWA ? pwa.isPWA : null;
-    });
-
-    return {
-      user,
-      logo,
-      drawer,
-      partner,
-      miniState,
-      layoutConfig,
-      getSwitchCompanies,
-      androidIcon,
-      iconPlatform,
-      checkIfIsPWA,
-      installPWA,
-      pwaInstallationStatus,
-      isApple,
-      getHasScripts,
-      checkStatusIconInLocalStorage,
-      pwaInstalledApple,
-      checkIfPartnerAllowsPWA,
-      myTweak: () => ({ minHeight: "65vh" }),
-    };
-  },
+  return iconPlatform;
 };
+
+onMounted(() => {
+  iconAccordingToPlatform();
+  layoutConfig.value = getCustomLayout();
+});
+
+const isApple = () => pwaActions.isApple();
+
+const installPWA = async () => {
+  pwaActions.install();
+};
+
+checkPartnerSlugCanInstallPwa()
+  .then((output) => {
+    const { value } = output;
+
+    if (value == "true") {
+      checkIfPartnerAllowsPWA.value = true;
+    }
+  })
+  .catch((error) => {
+    console.log("checkPartnerSlugCanInstallPwa ERROR: ", error);
+  });
+
+const pwaInstallationStatus = computed(() => {
+  return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
+});
+
+const checkIfIsPWA = computed(() => {
+  return pwa.isPWA ? pwa.isPWA : null;
+});
 </script>
 
 <style scoped>

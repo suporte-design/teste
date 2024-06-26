@@ -1,23 +1,31 @@
 <template>
   <me-store-skeleton v-if="in_request" />
   <div v-else-if="getDashImage.length" class="bg-white full-height">
-    <q-carousel
-      animated
-      infinite
-      autoplay
-      v-model="slide"
-      style="cursor: pointer"
-      :arrows="getDashImage.length > 1"
-      :navigation="getDashImage.length > 1"
-    >
-      <q-carousel-slide
-        :key="i"
+    <template v-for="(item, i) in getDashImage" :key="i">
+      <q-img
         :name="i + 1"
-        :img-src="item.value"
-        v-for="(item, i) in getDashImage"
+        :src="item.value"
+        v-if="i + 1 == slide"
         @click="windowOpen(item)"
+        style="width: 100%; object-fit: cover; cursor: pointer"
       />
-    </q-carousel>
+    </template>
+    <q-btn
+      v-if="getDashImage.length > 1"
+      @click="prevSlide"
+      icon="arrow_left"
+      class="slide-button left"
+      round
+      dense
+    />
+    <q-btn
+      v-if="getDashImage.length > 1"
+      @click="nextSlide"
+      icon="arrow_right"
+      class="slide-button right"
+      round
+      dense
+    />
   </div>
   <router-link v-else :to="{ name: 'me.store' }">
     <div class="bg-white self-center row items-center full-height">
@@ -28,56 +36,61 @@
   </router-link>
 </template>
 
-<script>
+<script setup>
 import meStoreSkeleton from "../skeleton/myStoreSkeleton.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { defineComponent, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useQuasar } from "quasar";
 
 const { useGetters, useActions } = createNamespacedHelpers("home"),
   UseAssents = createNamespacedHelpers("assents");
 
-export default defineComponent({
-  name: "myStore",
+const slide = ref(1);
+const in_request = ref(false),
+  $q = useQuasar();
 
-  components: {
-    meStoreSkeleton,
-  },
+const { fetchDashImage } = useActions(["fetchDashImage"]),
+  { getDashImage } = useGetters(["getDashImage"]),
+  { storeNotFound, storeNotFoundMobile } = UseAssents.useGetters([
+    "storeNotFound",
+    "storeNotFoundMobile",
+  ]);
 
-  setup() {
-    const in_request = ref(false),
-      $q = useQuasar();
+const windowOpen = (item) => {
+  if (item.link_to_open_target)
+    window.open(item.link_to_open, item.link_to_open_target);
+  return;
+};
 
-    const { fetchDashImage } = useActions(["fetchDashImage"]),
-      { getDashImage } = useGetters(["getDashImage"]),
-      { storeNotFound, storeNotFoundMobile } = UseAssents.useGetters([
-        "storeNotFound",
-        "storeNotFoundMobile",
-      ]);
+const prevSlide = () => {
+  slide.value = slide.value > 1 ? slide.value - 1 : getDashImage.value.length;
+};
 
-    const windowOpen = (item) => {
-      if (item.link_to_open_target)
-        window.open(item.link_to_open, item.link_to_open_target);
-      return;
-    };
+const nextSlide = () => {
+  slide.value = slide.value < getDashImage.value.length ? slide.value + 1 : 1;
+};
 
-    onMounted(() => {
-      in_request.value = true;
-      fetchDashImage({
-        target: $q.platform.is.mobile
-          ? "dashboard_image_center_mobile"
-          : "dashboard_image_center",
-      }).finally(() => (in_request.value = false));
-    });
-
-    return {
-      slide: ref(1),
-      getDashImage,
-      in_request,
-      storeNotFound,
-      storeNotFoundMobile,
-      windowOpen,
-    };
-  },
+onMounted(() => {
+  in_request.value = true;
+  fetchDashImage({
+    target: $q.platform.is.mobile
+      ? "dashboard_image_center_mobile"
+      : "dashboard_image_center",
+  }).finally(() => (in_request.value = false));
 });
 </script>
+
+<style>
+.slide-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.slide-button.left {
+  left: 10px;
+}
+.slide-button.right {
+  right: 10px;
+}
+</style>

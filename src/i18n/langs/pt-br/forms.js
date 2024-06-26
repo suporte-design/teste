@@ -52,6 +52,9 @@ export default {
     random_key: "Chave Aleatoria",
     pf_pis_pasep: "PIS/PASEP",
     sex: "Sexo",
+    ethnicity: "Etnia",
+    ethnicity_help:
+      "Conforme Portaria do Ministério do Trabalho <b>nº 3784/2023</b>, em cumprimento da <b>Lei 14.553/2023</b>, torna-se obrigatório o preenchimento étnico - racial.",
     birthdate: "Data de Nascimento",
     office: "Cargo",
     parent_name: "Nome do Pai",
