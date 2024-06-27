@@ -37,7 +37,6 @@ import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref, defineProps } from "vue";
-import { getParams } from "../../../../../shared/helpers/getParams";
 
 const { useActions } = createNamespacedHelpers("auth");
 const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
