@@ -38,8 +38,7 @@ const isMobile = computed(() => {
 })
 
 const scrollToForm = () => {
-    const form = document.getElementById('form-signup');
-    form.scrollIntoView({ behavior: 'smooth' });
+    window.parent.postMessage('scrollToTop', 'https://flip.net.br');
 }
 
 onMounted(() => {
