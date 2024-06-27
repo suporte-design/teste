@@ -42,7 +42,28 @@ const scrollToForm = () => {
     form.scrollIntoView({ behavior: 'smooth' });
 }
 
+const receiveUrlParams = () => {
+  // Ouve as mensagens da janela principal
+  window.addEventListener('message', (event) => {
+    // Verifica a origem da mensagem
+    if (event.origin !== 'https://flip.net.br') {
+        console.log('URL diferente')
+        return
+    }
+
+    // Verifica o tipo de mensagem e atualiza os parâmetros
+    console.log('Post message recebido');
+    if (event.data.type === 'urlParamsSignUp') {
+      const utmParams = event.data.params;
+
+      console.log('UTM params received', utmParams);
+    }
+  });
+};
+
 onMounted(() => {
+    receiveUrlParams();
+
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
@@ -60,10 +81,6 @@ h4,
 h5,
 h6 {
     margin: 0px;
-}
-
-body {
-    overflow: hidden;
 }
 
 .max-width {
@@ -95,6 +112,17 @@ ul {
 
 .blog-lp .anchor-link-external {
     color: #5F6368;
+}
+
+.blog-lp .button-scale-animation {
+    -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+    transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+}
+
+.blog-lp .button-scale-animation:hover {
+    transform: translateY(-0.25em);
+    box-shadow: 0 0 0.5em 0em var(--flip-color-primary);
+    border-color: var(--flip-color-primary);
 }
 
 .brands>h4,
