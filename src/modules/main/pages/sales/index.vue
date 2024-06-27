@@ -1,21 +1,30 @@
 <template>
-  <q-expansion-item
-    label="Veja mais detalhes sobre os status dos pedidos"
-    class="q-mb-sm bg-white default-rounded"
-    v-if="order_cycle.length"
-  >
-    <q-card>
-      <q-card-section>
-        <ul>
-          <li v-for="(status, i) in order_cycle" :key="i" class="q-mb-sm">
-            <span v-html="status.status" /> {{ status.description }}
-          </li>
-        </ul>
-      </q-card-section>
-    </q-card>
-  </q-expansion-item>
+  <div class="row q-col-gutter-md">
+    <div class="col-12 col-md-6">
+      <page-title class="q-mb-lg" :title="$t('Minhas vendas')" />
+    </div>
+    <div class="col-12 col-md-6">
+      <q-expansion-item
+        label="Veja mais detalhes sobre os status dos pedidos"
+        class="q-mb-sm bg-white default-rounded q-pa-sm"
+        header-class="text-uppercase text-grey-8"
+        style="padding: 8.5px"
+        v-if="order_cycle.length"
+      >
+        <q-card>
+          <q-card-section>
+            <ul>
+              <li v-for="(status, i) in order_cycle" :key="i" class="q-mb-sm">
+                <span v-html="status.status" /> {{ status.description }}
+              </li>
+            </ul>
+          </q-card-section>
+        </q-card>
+      </q-expansion-item>
+    </div>
+  </div>
 
-  <div class="q-mt-md">
+  <div>
     <period :disabled="in_request" />
   </div>
 
@@ -58,7 +67,7 @@
 import SaleItemSkeleton from "@/modules/main/pages/sales/components/sale-item-skeleton";
 import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-//import pageTitle from "@/modules/main/components/page-title";
+import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
 import { onMounted, ref, watch } from "vue";
 import period from "./components/period";
@@ -72,7 +81,7 @@ export default {
     period,
     NoSales,
     saleItem,
-  //  pageTitle,
+    pageTitle,
     SaleItemSkeleton,
   },
 
