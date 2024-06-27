@@ -4,21 +4,27 @@
     title="sales.title"
     video_url="https://www.youtube.com/embed/KiF4pyDHciQ"
   />
-  <div
-    class="q-pa-xs default-rounded q-mt-lg bg-yellow"
-    v-if="order_cycle.length"
-  >
-    <ul>
-      <li v-for="(status, i) in order_cycle" :key="i">
-        <span v-html="status.status" /> {{ status.description }}
-      </li>
-    </ul>
-  </div>
 
   <div
     class="bg-yellow default-rounded q-pa-md"
     v-html="$t('sales.period_alert')"
   />
+
+  <q-expansion-item
+    label="Veja mais detalhes sobre os status dos pedidos"
+    class="q-mb-sm q-mt-md bg-white default-rounded"
+    v-if="order_cycle.length"
+  >
+    <q-card>
+      <q-card-section>
+        <ul>
+          <li v-for="(status, i) in order_cycle" :key="i" class="q-mb-sm">
+            <span v-html="status.status" /> {{ status.description }}
+          </li>
+        </ul>
+      </q-card-section>
+    </q-card>
+  </q-expansion-item>
 
   <period :disabled="in_request" />
 
