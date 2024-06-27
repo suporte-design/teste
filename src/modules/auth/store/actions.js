@@ -140,7 +140,25 @@ export const persistTokenAction = ({ dispatch, state }) => {
   }
 
   dispatch("setTokenAction", token);
+  dispatch("fetchEthnicity");
   return dispatch("fetchUserAction");
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchEthnicity = ({}) => {
+  new Promise(() => {
+    services.account
+      .getEthnicity()
+      .then((response) => {
+        let options = response.map((item) => ({
+          label: item.title,
+          value: item.id,
+        }));
+
+        localStorage.setItem("ethnicity_options", JSON.stringify(options));
+      })
+      .catch((error) => console.log(error));
+  });
 };
 
 /**
