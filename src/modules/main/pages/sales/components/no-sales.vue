@@ -20,7 +20,7 @@
           >
             Ops, ainda não encontramos nenhuma venda
           </div>
-          <div class="text-center text-weight-medium">
+          <div class="text-center text-weight-medium q-mt-md">
             Tente talvez um periodo maior
           </div>
         </div>
