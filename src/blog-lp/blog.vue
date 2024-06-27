@@ -62,10 +62,6 @@ h6 {
     margin: 0px;
 }
 
-body {
-    overflow: hidden;
-}
-
 .max-width {
     max-width: 1167px;
 }
@@ -95,6 +91,17 @@ ul {
 
 .blog-lp .anchor-link-external {
     color: #5F6368;
+}
+
+.blog-lp .button-scale-animation {
+    -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+    transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+}
+
+.blog-lp .button-scale-animation:hover {
+    transform: translateY(-0.25em);
+    box-shadow: 0 0 0.5em 0em var(--flip-color-primary);
+    border-color: var(--flip-color-primary);
 }
 
 .brands>h4,
