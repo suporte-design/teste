@@ -46,11 +46,8 @@ const receiveUrlParams = () => {
   // Ouve as mensagens da janela principal
   window.addEventListener('message', (event) => {
     // Verifica a origem da mensagem
-    if (event.origin !== 'https://flip.net.br') {
-        console.log('URL diferente')
-        return
-    }
 
+    console.log('Event origin', event.origin)
     // Verifica o tipo de mensagem e atualiza os parâmetros
     console.log('Post message recebido');
     if (event.data.type === 'urlParamsSignUp') {
