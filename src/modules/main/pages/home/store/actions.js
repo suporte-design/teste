@@ -326,6 +326,7 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     let payloadToSend = {
       period: "all",
+      status: ["apv", "fat"]
     };
 
     dispatch("setInRequestDash", {
