@@ -56,7 +56,7 @@ const receiveUrlParams = () => {
     if (event.data.type === 'urlParamsSignUp') {
       const utmParams = event.data.params;
 
-      console.log('UTM params', utmParams);
+      console.log('UTM params received', utmParams);
     }
   });
 };
