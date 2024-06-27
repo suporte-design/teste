@@ -50,6 +50,8 @@
             if (event.data.type === 'urlParamsSignUp') {
                 const getUtmParams = event.data.params;
 
+                console.log('Recebeu os UTMS de', event.origin)
+
                 utmsParams.value = getUtmParams
             }
         }
