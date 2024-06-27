@@ -42,25 +42,7 @@ const scrollToForm = () => {
     form.scrollIntoView({ behavior: 'smooth' });
 }
 
-const receiveUrlParams = () => {
-  // Ouve as mensagens da janela principal
-  window.addEventListener('message', (event) => {
-    // Verifica a origem da mensagem
-
-    console.log('Event origin', event.origin)
-    // Verifica o tipo de mensagem e atualiza os parâmetros
-    console.log('Post message recebido');
-    if (event.data.type === 'urlParamsSignUp') {
-      const utmParams = event.data.params;
-
-      console.log('UTM params received', utmParams);
-    }
-  });
-};
-
 onMounted(() => {
-    receiveUrlParams();
-
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
