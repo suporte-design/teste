@@ -1,18 +1,7 @@
 <template>
-  <page-title
-    :skeleton="in_request"
-    title="sales.title"
-    video_url="https://www.youtube.com/embed/KiF4pyDHciQ"
-  />
-
-  <div
-    class="bg-yellow default-rounded q-pa-md"
-    v-html="$t('sales.period_alert')"
-  />
-
   <q-expansion-item
     label="Veja mais detalhes sobre os status dos pedidos"
-    class="q-mb-sm q-mt-md bg-white default-rounded"
+    class="q-mb-sm bg-white default-rounded"
     v-if="order_cycle.length"
   >
     <q-card>
@@ -26,7 +15,15 @@
     </q-card>
   </q-expansion-item>
 
-  <period :disabled="in_request" />
+  <div class="q-mt-md">
+    <period :disabled="in_request" />
+  </div>
+
+  <div
+    class="q-pl-sm q-pb-sm q-pr-sm"
+    style="font-size: 9pt"
+    v-html="'* ' + $t('sales.period_alert')"
+  />
 
   <div class="column" v-if="!in_request">
     <no-sales v-if="sales.length === 0" />
@@ -61,7 +58,7 @@
 import SaleItemSkeleton from "@/modules/main/pages/sales/components/sale-item-skeleton";
 import NoSales from "@/modules/main/pages/sales/components/no-sales";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import pageTitle from "@/modules/main/components/page-title";
+//import pageTitle from "@/modules/main/components/page-title";
 import saleItem from "./components/sale-item";
 import { onMounted, ref, watch } from "vue";
 import period from "./components/period";
@@ -75,7 +72,7 @@ export default {
     period,
     NoSales,
     saleItem,
-    pageTitle,
+  //  pageTitle,
     SaleItemSkeleton,
   },
 

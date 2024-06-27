@@ -1,5 +1,5 @@
 <template>
-  <div class="q-mt-xs row q-col-gutter-md">
+  <div class="row q-col-gutter-md">
     <div
       class="col-12"
       :class="{
