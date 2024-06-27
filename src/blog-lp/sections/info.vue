@@ -10,12 +10,12 @@
                             <p>
                                 {{ item.text }}
                             </p>
-                            <a class="button-go-to-form">
+                            <!-- <a class="button-go-to-form">
                                 <span>{{ item.button_text }}</span>
                                 <span>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ><path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"></path></svg>
                                 </span>
-                            </a>
+                            </a> -->
                         </div>
                    </div>
                 </div>
@@ -29,17 +29,23 @@
                         <p>
                             {{ item.text }}
                         </p>
-                        <a class="button-go-to-form">
+                        <!-- <a class="button-go-to-form">
                             <span>{{ item.button_text }}</span>
                             <span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ><path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"></path></svg>
                             </span>
-                        </a>
+                        </a> -->
                     </div>
                    </div>
                 </div>
             </div>
         </div>
+        <a class="button-go-to-form button-scale-animation">
+            <span>Comece agora</span>
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ><path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"></path></svg>
+            </span>
+        </a>
     </section>
 </template>
 <script setup>
@@ -110,66 +116,30 @@ const secondColumn = [
         max-width: 350px;
     }
 
-    .column a {
-        background-color: transparent;
-        color: var(--flip-color-primary);
-        font-weight: 600;
-        margin-top: 10px;
-        padding-left: 0px;
+    a {
+        color: #fff !important;
+        background-color: var(--flip-color-primary) !important;
+        font-weight: 600 !important;
+        margin-top: 0px;
+        margin-bottom: 50px;
         text-align: left;
+        padding: 12px 35px !important;
         position: relative;
-        align-items: center;
+        height: fit-content !important;
+        align-items: center !important;
         border: 1px solid transparent; 
-        -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
-       transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
-       width: fit-content
+        width: fit-content;
+        margin-left: 18px;
     }
-
-    .column a::hover {
-        border-left:1px solid var(--flip-color-primary);
-        border-right:1px solid var(--flip-color-primary);
-      }
-
-    .column a::before {
-        content: '';
-        position: absolute;
-        left: 0px;
-        bottom:0px;
-        z-index:-1;
-        width: 0%;
-        height:1px;
-        background: var(--flip-color-primary);
-        box-shadow: inset 0px 0px 0px var(--flip-color-primary);
-        display: block;
-        -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
-        transition: all 0.4s cubic-bezier(.5, .24, 0, 1)
-      }
-
-      .column a::after {
-        content: '';
-        position: absolute;
-        right: 0px;
-        top:0px;
-        z-index:-1;
-        width: 0%;
-        height:1px;
-        background: var(--flip-color-primary);
-        -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
-        transition: all 0.4s cubic-bezier(.5, .24, 0, 1)
-      }
-
-      .column a:hover::after, .column a:hover::before {
-        width:100%;
-      }
-
-    .column a span:last-child {
+  
+    a span:last-child {
         padding-left: 46px;
     }
 
-    .column a svg {
+    a svg {
         position: relative;
         top: 0.2rem;
-        fill: var(--flip-color-primary);
+        fill: #fff
     }
 
     @media ( min-width: 599.99px ) {
@@ -178,6 +148,11 @@ const secondColumn = [
             align-items: center;
             justify-content: center;
             gap: 20px;
+        }
+
+        a {
+            margin-top: 20px;
+            margin-left: auto
         }
     }
 
@@ -201,7 +176,7 @@ const secondColumn = [
 
         .column > div:first-child {
             border-bottom: 1px solid var(--flip-color-primary);
-            padding-bottom: 30px;
+            padding-bottom: 55px;
         }
 
         .column:last-child {

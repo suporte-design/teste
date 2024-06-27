@@ -37,6 +37,7 @@ import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref } from "vue";
+import { getParams } from "../../../../../shared/helpers/getParams";
 
 const { useActions } = createNamespacedHelpers("auth");
 const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
@@ -86,10 +87,15 @@ async function onSubmit() {
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
+    console.log('SIGNUP: utm_source', getParams('utm_source'));
+
     storeSignUp({
       ...filteredData,
       pf_pj: selectedPartnerType.value,
       recaptcha_response: recaptchaToken,
+      utm_source: getParams('utm_source'),
+      utm_medium: getParams('utm_medium'),
+      utm_campaign: getParams('utm_campaign')
     })
       .then(() => step.value++)
       .catch(() => notifyError("Erro ao cadastrar usuário."));
