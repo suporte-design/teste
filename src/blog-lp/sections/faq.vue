@@ -9,13 +9,6 @@
               <q-card>
                 <q-card-section>
                     <div v-html="item.answer"/>
-                    <q-tooltip v-if="item.info" anchor="bottom middle" self="top middle" :offset="[5, 10]">
-                        <div style="display: grid; gap: 0.8rem">
-                            <img style="width: 200px; height: 200px; margin: 0 auto;" 
-                            :src="item.info.img" />
-                            <p v-text="item.info.text" /> 
-                        </div>
-                    </q-tooltip>
                 </q-card-section>
               </q-card>
             </q-expansion-item>
@@ -23,9 +16,7 @@
     </section>
 </template>
 <script setup>
-    // import divulgationListMobile from '../components/divulgationListMobile.vue';
     import { onMounted } from 'vue'
-    // import { QBtn, QPopupProxy, QBanner, QIcon } from 'quasar';
 
     const faq = [
         {
@@ -125,7 +116,7 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
         {
             question: 'Me cadastrei e preciso de ajuda, o que eu faço?',
             answer: `Teremos prazer em te ajudar! Entre em contato pelo email <a href="mailto:suporte@flip.net.br" class="anchor-link-external text-dark"><strong>suporte@flip.net.br</strong></a> ou no WhatsApp do suporte <strong>(11) 93466-2703</strong>. Informe sempre seu 
-            <button class="custom-trigger">ID de parceiro</button>, para agilizar seu atendimento`,
+            <strong>ID de parceiro</strong>, para agilizar seu atendimento`,
             info: {
                 text: `Seu ID pode ser localizado no topo superior direito, clicando em seu nome.`,
                 img: `https://firebasestorage.googleapis.com/v0/b/andre-projetos.appspot.com/o/copy-my-id.png?alt=media&token=797d6b6a-5721-429d-9e10-f55cb9d3e529`

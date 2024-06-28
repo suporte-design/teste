@@ -38,19 +38,20 @@ const isMobile = computed(() => {
 })
 
 const sendHeight = () => {
-    const height = document.documentElement.scrollHeight;
-    window.parent.postMessage({
-        type: 'signUpUpdateHeight',
-        height: height 
-    }, 
-    'https://flip.net.br');
+    setTimeout(() => {
+        const height = document.documentElement.scrollHeight;
 
-    console.log('Houve alteracao no DOM')
+        window.parent.postMessage({
+            type: 'signUpUpdateHeight',
+            height: height 
+        }, 
+        'https://flip.net.br');
+
+        console.log('Houve alteracao no DOM', height)
+    }, 50)
 }
 
-// Chame a função sendHeight sempre que houver uma mudança no conteúdo
-window.onload = sendHeight;
-window.onresize = sendHeight;
+window.addEventListener('resize', () => sendHeight())
 
 // Monitora mudanças no DOM, por exemplo, quando um componente collapse é aberto
 const observer = new MutationObserver(sendHeight);
@@ -83,7 +84,7 @@ h6 {
 }
 
 body {
-    overflow: hidden;
+    overflow: hidden
 }
 
 .max-width {
