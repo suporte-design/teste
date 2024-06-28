@@ -14,8 +14,6 @@ export * from "./schema";
 export function buildInitialValues(presets, formSchema, data) {
   let result = {};
 
-  console.log(formSchema);
-
   Object.keys(presets).forEach((field) => {
     if (data[presets[field]]) {
       result[field] = data[presets[field]];
