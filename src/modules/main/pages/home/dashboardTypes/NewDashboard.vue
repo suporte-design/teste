@@ -1,61 +1,9 @@
 <template>
-  <div class="row">
-    <div
-      class="col-12 row q-mb-lg"
-      :class="{
-        'q-col-gutter-md': !isMobile,
-      }"
-      v-if="getPublicHeader.length"
-    >
-      <div class="col-12">
-        <q-carousel
-          animated
-          infinite
-          control-color="black"
-          v-model="slide_header"
-          :arrows="getPublicHeader.length > 1"
-          :style="{
-            height: isMobile ? '500px' : '420px',
-            borderRadius: '10px',
-          }"
-          :navigation="isMobile ? false : true"
-        >
-          <template v-slot:navigation-icon="{ active, btnProps, onClick }">
-            <q-btn
-              v-if="active"
-              size="lg"
-              icon="adjust"
-              color="black"
-              flat
-              round
-              dense
-              @click="onClick"
-            />
-            <q-btn
-              v-else
-              size="sm"
-              :icon="btnProps.icon"
-              color="black"
-              flat
-              round
-              dense
-              @click="onClick"
-            />
-          </template>
-          <q-carousel-slide
-            :name="i"
-            :key="i"
-            :img-src="item.value"
-            v-for="(item, i) in getPublicHeader"
-            :style="{
-              cursor: item.link_to_open ? 'pointer' : 'default',
-            }"
-            @click="openImageLink(item.link_to_open)"
-          />
-        </q-carousel>
-      </div>
-    </div>
+  <div class="q-mr-md q-mb-lg">
+    <carouselFlipComponent />
+  </div>
 
+  <div class="row">
     <div
       class="col-12 row q-mb-lg"
       :class="{
@@ -241,6 +189,7 @@ import MyVouchersComponent from "../components/MyVouchersComponent";
 import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import MyLinksComponent from "../components/MyLinksComponent";
+import carouselFlipComponent from "../components/carouselFlipComponent";
 import Checklists from "../../../components/checklists";
 import PendingDocs from "../components/pending-docs";
 import Invite from "../components/invite";
@@ -253,7 +202,6 @@ import { useQuasar } from "quasar";
 const homeNamespace = createNamespacedHelpers("home"),
   missionNamespace = createNamespacedHelpers("missions");
 
-const slide_header = ref(0);
 const selectedCompany = ref(null);
 
 const $q = useQuasar();
@@ -275,11 +223,9 @@ const {
   "getCompaniesRegisteredSelect",
 ]);
 
-const { getPublicHeader } = missionNamespace.useGetters(["getPublicHeader"]),
-  { fetchAvaibleMissions, fetchPublicHeader } = missionNamespace.useActions([
-    "fetchAvaibleMissions",
-    "fetchPublicHeader",
-  ]);
+const { fetchAvaibleMissions } = missionNamespace.useActions([
+  "fetchAvaibleMissions",
+]);
 
 const {
   handleDashboardServices,
@@ -317,10 +263,6 @@ const changeDataVisibility = (e) => {
   );
 };
 
-const openImageLink = (link) => {
-  if (link) window.open(link, "_blank");
-};
-
 watch(selectedCompany, (newVal) =>
   fetchDashboardData(newVal ? newVal.id : null)
 );
@@ -328,12 +270,6 @@ watch(selectedCompany, (newVal) =>
 onMounted(() => {
   $q.loading.show();
   Promise.all([
-    fetchPublicHeader({
-      target:
-        $q.screen.width < 900
-          ? "dashboard_slider_main_mobile"
-          : "dashboard_slider_main_desktop",
-    }),
     fetchCompaniesList(),
     fetchDashboardData(),
     fetchAvaibleMissions(),

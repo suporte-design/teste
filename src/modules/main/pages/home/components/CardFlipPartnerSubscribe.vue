@@ -21,7 +21,7 @@
 
     <ModalFlipPartnerSubscribe
       :data="data"
-      @close="modal = false"
+      @closeModal="modal = false"
       v-model="modal"
     />
   </q-card>

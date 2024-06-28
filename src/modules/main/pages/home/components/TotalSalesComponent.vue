@@ -1,10 +1,12 @@
 <template>
-  <DashAreaComponent title="Vendas Totais" :titleBorder="false">
+  <DashAreaComponent title="Vendas Aprovadas/Faturadas"
+                      :titleBorder="false">
     <div
       class="text-subtitle2 text-red text-uppercase"
       style="font-size:8pt; margin-top: -15px;"
+
     >
-      Vendas faturadas
+      Os crédito podem levar até 7 dias para serem disponibilizados.
     </div>
     <div class="q-mt-sm">
       <vue3-autocounter
