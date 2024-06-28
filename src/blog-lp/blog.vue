@@ -37,12 +37,33 @@ const isMobile = computed(() => {
     return $q.screen.lt.sm
 })
 
+const sendHeight = () => {
+    setTimeout(() => {
+        const height = document.documentElement.scrollHeight;
+
+        window.parent.postMessage({
+            type: 'signUpUpdateHeight',
+            height: height 
+        }, 
+        'https://flip.net.br');
+
+        console.log('Houve alteracao no DOM', height)
+    }, 80)
+}
+
+window.addEventListener('resize', () => sendHeight())
+
+// Monitora mudanças no DOM, por exemplo, quando um componente collapse é aberto
+const observer = new MutationObserver(sendHeight);
+observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+
 const scrollToForm = () => {
-    const form = document.getElementById('form-signup');
-    form.scrollIntoView({ behavior: 'smooth' });
+    window.parent.postMessage('scrollToTop', 'https://flip.net.br');
 }
 
 onMounted(() => {
+    sendHeight();
+    
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
@@ -63,7 +84,7 @@ h6 {
 }
 
 body {
-    overflow: hidden;
+    overflow: hidden
 }
 
 .max-width {
