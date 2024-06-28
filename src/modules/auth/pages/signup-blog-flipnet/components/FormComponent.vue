@@ -13,13 +13,15 @@
         />
         <hr class="q-mt-md" />
         <p class="flex justify-start items-center">
-          <span>
-            Você já possui uma conta?
-          </span>
-          <a style="color: #000" class="anchor-link-external" target="_blank" 
-          :href="baseFrontUrl + '/flipnet/login'"
-          rel="noopener noreferrer"
-          >Entrar</a>
+          <span> Você já possui uma conta? </span>
+          <a
+            style="color: #000"
+            class="anchor-link-external"
+            target="_blank"
+            :href="baseFrontUrl + '/flipnet/login'"
+            rel="noopener noreferrer"
+            >Entrar</a
+          >
         </p>
       </q-card-section>
     </q-form>
@@ -52,9 +54,9 @@ const payload = ref({});
 const props = defineProps({
   utmParams: {
     type: Object,
-    required: true
-  }
-})
+    required: true,
+  },
+});
 
 function handlePayload(stepData) {
   payload.value = { ...payload.value, ...stepData };
@@ -93,15 +95,14 @@ async function onSubmit() {
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
-    console.log('SIGNUP: save utms', props.utmParams);
-
     storeSignUp({
       ...filteredData,
+      password_recovery: true,
       pf_pj: selectedPartnerType.value,
       recaptcha_response: recaptchaToken,
       utm_source: props.utmParams.utm_source,
       utm_medium: props.utmParams.utm_medium,
-      utm_campaign: props.utmParams.utm_campaign
+      utm_campaign: props.utmParams.utm_campaign,
     })
       .then(() => step.value++)
       .catch(() => notifyError("Erro ao cadastrar usuário."));
