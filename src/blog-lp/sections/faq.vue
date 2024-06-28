@@ -16,7 +16,6 @@
     </section>
 </template>
 <script setup>
-    import { onMounted } from 'vue'
 
     const faq = [
         {
@@ -124,33 +123,6 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
         },
     ]
 
-    // const getComponent = () => {
-    //     return {
-    //       render() {
-    //         return h(QBtn, {
-    //           push: true,
-    //           color: 'primary',
-    //           label: 'Handles click'
-    //         }, [
-    //           h(QPopupProxy, null, [
-    //             h(QBanner, null, {
-    //               avatar: () => h(QIcon, {
-    //                 name: 'signal_wifi_off',
-    //                 color: 'primary'
-    //               }),
-    //               default: () => 'You have lost connection to the internet. This app is offline.'
-    //             })
-    //           ])
-    //         ]);
-    //       }
-    //     };
-    // }
-
-    onMounted(() => {
-        // setTimeout(() => {
-        //     faqDisplayQuestionInfo()
-        // }, 5000)
-    })
 </script>
 <style>
     .faq {
