@@ -9,17 +9,6 @@
               <q-card>
                 <q-card-section>
                     <div v-html="item.answer"/>
-                    <q-popup-proxy v-if="item.info" 
-                    transition-show="scale" 
-                    transition-hide="scale">
-                        <q-banner>
-                            <div style="display: grid; gap: 0.8rem">
-                                <img style="width: 200px; height: 200px; margin: 0 auto;" 
-                                :src="item.info.img" />
-                                <p v-text="item.info.text" /> 
-                            </div>
-                        </q-banner>
-                    </q-popup-proxy>
                 </q-card-section>
               </q-card>
             </q-expansion-item>
@@ -27,6 +16,8 @@
     </section>
 </template>
 <script setup>
+    import { onMounted } from 'vue'
+
     const faq = [
         {
             question: 'O que é o Flip.net?',
@@ -125,13 +116,41 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
         {
             question: 'Me cadastrei e preciso de ajuda, o que eu faço?',
             answer: `Teremos prazer em te ajudar! Entre em contato pelo email <a href="mailto:suporte@flip.net.br" class="anchor-link-external text-dark"><strong>suporte@flip.net.br</strong></a> ou no WhatsApp do suporte <strong>(11) 93466-2703</strong>. Informe sempre seu 
-            <button class="custom-trigger">ID de parceiro</button>, para agilizar seu atendimento`,
+            <strong>ID de parceiro</strong>, para agilizar seu atendimento`,
             info: {
-                text: `Seu ID pode ser localizado no canto superior direito, clicando em seu nome.`,
-                img: `https://flip.net.br/wp-content/uploads/2024/06/copy-my-id.png`
+                text: `Seu ID pode ser localizado no topo superior direito, clicando em seu nome.`,
+                img: `https://firebasestorage.googleapis.com/v0/b/andre-projetos.appspot.com/o/copy-my-id.png?alt=media&token=797d6b6a-5721-429d-9e10-f55cb9d3e529`
             }
         },
     ]
+
+    // const getComponent = () => {
+    //     return {
+    //       render() {
+    //         return h(QBtn, {
+    //           push: true,
+    //           color: 'primary',
+    //           label: 'Handles click'
+    //         }, [
+    //           h(QPopupProxy, null, [
+    //             h(QBanner, null, {
+    //               avatar: () => h(QIcon, {
+    //                 name: 'signal_wifi_off',
+    //                 color: 'primary'
+    //               }),
+    //               default: () => 'You have lost connection to the internet. This app is offline.'
+    //             })
+    //           ])
+    //         ]);
+    //       }
+    //     };
+    // }
+
+    onMounted(() => {
+        // setTimeout(() => {
+        //     faqDisplayQuestionInfo()
+        // }, 5000)
+    })
 </script>
 <style>
     .faq {
@@ -174,15 +193,16 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
         max-width: 100% !important;
     }
 
-    .faq button.custom-trigger {
+    .faq button {
         border: none;
         background-color: transparent;
         outline: none;
-        padding: 0px;
         text-decoration: underline;
-        font-weight: 700;
+        padding: 0px;
+        font-weight: bold;
         cursor: pointer;
     }
+    
 
     @media ( min-width: 599.99px ) {
         .faq {
