@@ -9,17 +9,13 @@
               <q-card>
                 <q-card-section>
                     <div v-html="item.answer"/>
-                    <q-popup-proxy v-if="item.info" 
-                    transition-show="scale" 
-                    transition-hide="scale">
-                        <q-banner>
-                          <div style="display: grid; gap: 0.8rem">
+                    <q-tooltip v-if="item.info" anchor="bottom middle" self="top middle" :offset="[5, 10]">
+                        <div style="display: grid; gap: 0.8rem">
                             <img style="width: 200px; height: 200px; margin: 0 auto;" 
                             :src="item.info.img" />
                             <p v-text="item.info.text" /> 
-                          </div>
-                        </q-banner>
-                    </q-popup-proxy>
+                        </div>
+                    </q-tooltip>
                 </q-card-section>
               </q-card>
             </q-expansion-item>
