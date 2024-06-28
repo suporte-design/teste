@@ -52,7 +52,7 @@ const sendHeight = () => {
 window.onload = sendHeight;
 window.onresize = sendHeight;
 
-// Também monitore mudanças no DOM, por exemplo, quando um componente collapse é aberto
+// Monitora mudanças no DOM, por exemplo, quando um componente collapse é aberto
 const observer = new MutationObserver(sendHeight);
 observer.observe(document.body, { attributes: true, childList: true, subtree: true });
 
