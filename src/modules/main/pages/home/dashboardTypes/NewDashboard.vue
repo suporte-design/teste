@@ -1,5 +1,10 @@
 <template>
-  <div class="q-mr-md q-mb-lg">
+  <div
+    class="q-mb-lg"
+    :class="{
+      'q-mr-md': !isMobile,
+    }"
+  >
     <carouselFlipComponent />
   </div>
 
@@ -175,7 +180,7 @@
   <!-- Modals -->
   <checklist-banner />
   <firstAcessTutorial />
-  <ShareFlipnetComponent />
+  <ShareFlipnetComponent v-if="in_request_groups" />
 </template>
 
 <script setup>
@@ -200,9 +205,11 @@ import { ref, onMounted, watch } from "vue";
 import { useQuasar } from "quasar";
 
 const homeNamespace = createNamespacedHelpers("home"),
-  missionNamespace = createNamespacedHelpers("missions");
+  missionNamespace = createNamespacedHelpers("missions"),
+  viewsNamespace = createNamespacedHelpers("views");
 
-const selectedCompany = ref(null);
+const selectedCompany = ref(null),
+  in_request_groups = ref(false);
 
 const $q = useQuasar();
 const isMobile = $q.screen.width < 700;
@@ -226,6 +233,11 @@ const {
 const { fetchAvaibleMissions } = missionNamespace.useActions([
   "fetchAvaibleMissions",
 ]);
+
+const { fetchParametersByKeys } = viewsNamespace.useActions([
+  "fetchParametersByKeys",
+]);
+fetchParametersByKeys;
 
 const {
   handleDashboardServices,
@@ -274,6 +286,17 @@ onMounted(() => {
     fetchDashboardData(),
     fetchAvaibleMissions(),
     fetchNotAssociatedAcc(),
+    fetchParametersByKeys({
+      keys: [
+        "whatsapp_group",
+        "telegram_group",
+        /*
+        "youtube_link",
+        "mag_link",
+        "tiktok_link",
+        */
+      ],
+    }).finally(() => (in_request_groups.value = true)),
   ]).then(() => $q.loading.hide());
 });
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <q-btn dense flat class="no-wrap" v-if="partner.slug !== 'flipnet'">
+  <q-btn dense flat class="no-wrap" v-if="!isFlipnetCompany">
     <div class="row no-wrap items-center">
       <q-icon name="shopping_bag" />
       <template v-if="$q.screen.width > 900">
@@ -12,6 +12,7 @@
         <q-icon name="expand_more" />
       </template>
     </div>
+
     <q-menu class="q-mt-lg" :offset="[10, 10]">
       <card-store
         v-if="links.length === 1"
@@ -67,49 +68,32 @@
   </q-btn>
 </template>
 
-<script>
+<script setup>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
-import { ref, onMounted } from "vue";
+import { onMounted } from "vue";
 
-export default {
-  name: "card-stores",
+const { links, menu_params, isFlipnetCompany } = useGetters({
+    links: "partner/getStoreLinks",
+    menu_params: "views/getCardLink",
+    isFlipnetCompany: "partner/isFlipnetCompany",
+  }),
+  { fetchParametersByKeys } = useActions({
+    fetchParametersByKeys: "views/fetchParametersByKeys",
+  });
 
-  components: { CardStore },
-
-  setup() {
-    const { links, menu_params, partner } = useGetters({
-        links: "partner/getStoreLinks",
-        menu_params: "views/getCardLink",
-        partner: "partner/getPartner",
-      }),
-      { fetchParametersByKeys } = useActions({
-        fetchParametersByKeys: "views/fetchParametersByKeys",
-      });
-
-    const getName = (link) => {
-        if (typeof link === "string") {
-          const url = new URL(link),
-            host = url.host.replace("www.", "");
-          return host.split(".")[0];
-        } else return link.name;
-      },
-      getLink = (link) => (typeof link === "string" ? link : link.content);
-
-    onMounted(async () => {
-      await fetchParametersByKeys({
-        keys: ["whatsapp_group", "telegram_group"],
-      });
-    });
-
-    return {
-      partner,
-      links,
-      tab: ref("store_0"),
-      menu_params,
-      getName,
-      getLink,
-    };
+const getName = (link) => {
+    if (typeof link === "string") {
+      const url = new URL(link),
+        host = url.host.replace("www.", "");
+      return host.split(".")[0];
+    } else return link.name;
   },
-};
+  getLink = (link) => (typeof link === "string" ? link : link.content);
+
+onMounted(async () => {
+  await fetchParametersByKeys({
+    keys: ["whatsapp_group", "telegram_group"],
+  });
+});
 </script>
