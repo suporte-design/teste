@@ -84,7 +84,7 @@ export default {
     .label(labels.sex)
     .nullable(),
   race: yup.string().label(labels.race),
-  birthdate: yup
+  pf_nascimento: yup
     .string()
     .maxAge()
     .minAge()
