@@ -1,28 +1,5 @@
 <template>
-  <div class="row q-col-gutter-md">
-    <div class="col-12 col-md-6">
-      <page-title class="q-mb-lg" :title="$t('Minhas vendas')" />
-    </div>
-    <div class="col-12 col-md-6">
-      <q-expansion-item
-        label="Veja mais detalhes sobre os status dos pedidos"
-        class="q-mb-sm bg-white default-rounded q-pa-sm"
-        header-class="text-uppercase text-grey-8"
-        style="padding: 8.5px"
-        v-if="order_cycle.length"
-      >
-        <q-card>
-          <q-card-section>
-            <ul>
-              <li v-for="(status, i) in order_cycle" :key="i" class="q-mb-sm">
-                <span v-html="status.status" /> {{ status.description }}
-              </li>
-            </ul>
-          </q-card-section>
-        </q-card>
-      </q-expansion-item>
-    </div>
-  </div>
+  <page-title class="q-mb-lg" :title="$t('Minhas vendas')" />
 
   <div>
     <period :disabled="in_request" />
