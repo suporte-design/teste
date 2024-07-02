@@ -237,7 +237,6 @@ const { fetchAvaibleMissions } = missionNamespace.useActions([
 const { fetchParametersByKeys } = viewsNamespace.useActions([
   "fetchParametersByKeys",
 ]);
-fetchParametersByKeys;
 
 const {
   handleDashboardServices,

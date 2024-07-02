@@ -44,9 +44,11 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
-            <template v-if="isFlipnetCompany || getSwitchCompanies()">
+            <template v-if="isFlipnetCompany">
               <q-separator vertical />
               <listDashUnifiedGroups />
+            </template>
+            <template v-if="isFlipnetCompany || getSwitchCompanies()">
               <q-separator vertical />
               <list-my-companies />
             </template>
