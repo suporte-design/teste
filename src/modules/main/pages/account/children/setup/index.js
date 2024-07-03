@@ -67,6 +67,7 @@ export const getPersonalInfoFields = () => ({
     city_birth: "pf_cidade_nascimento",
     education: "pf_nasc_escolaridade",
     sex: "sexo",
+    ethnicity: "ethnicity_id",
   },
   juridic_type: {
     fantasy_name: "pj_fantasia",
@@ -76,6 +77,7 @@ export const getPersonalInfoFields = () => ({
     phone: "fone",
     celular: "celular",
     sex: "sexo",
+    ethnicity: "ethnicity_id",
     nome: "pj_nome_contato",
     email_contact: "pj_email_contato",
     document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
