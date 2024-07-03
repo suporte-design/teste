@@ -7,10 +7,19 @@
         <q-icon name="expand_more" class="q-ml-sm" />
       </template>
     </div>
-    <q-menu class="q-mt-lg full-width" max-width="260px">
+    <q-menu
+      class="q-mt-lg full-width"
+      transition-show="jump-down"
+      transition-hide="jump-up"
+      min-width="260px"
+      max-width="260px"
+      anchor="bottom middle"
+      self="top middle"
+    >
       <q-list
         bordered
         padding
+        class="q-mb-md"
         v-if="filterCompanies(getCompaniesRegisteredList).length > 0"
       >
         <template

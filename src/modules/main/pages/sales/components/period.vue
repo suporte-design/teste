@@ -1,5 +1,5 @@
 <template>
-  <div class="q-mt-xs row q-col-gutter-md">
+  <div class="row q-col-gutter-md">
     <div
       class="col-12"
       :class="{
@@ -36,6 +36,39 @@
         v-model="selectedCompany"
         :options="getCompaniesRegisteredSelect"
       />
+    </div>
+
+    <div class="col text-right">
+      <q-btn
+        class="q-mb-md bg-yellow-4 full-height"
+        v-if="order_cycle.length"
+        :class="{
+          'full-width': $q.screen.width < 900,
+        }"
+      >
+        <div class="row no-wrap items-center">
+          <div class="col text-left">
+            Saiba mais sobre os status dos pedidos
+          </div>
+          <q-icon name="arrow_drop_down" class="col-auto" />
+        </div>
+        <q-menu
+          class="q-mt-lg"
+          :class="{
+            'q-pr-md': $q.screen.width > 900,
+          }"
+          transition-show="jump-down"
+          transition-hide="jump-up"
+          :anchor="$q.screen.width < 900 ? 'bottom middle' : 'bottom left'"
+          :self="$q.screen.width < 900 ? 'top middle' : 'top left'"
+        >
+          <ul>
+            <li v-for="(status, i) in order_cycle" :key="i" class="q-mb-sm">
+              <span v-html="status.status" /> {{ status.description }}
+            </li>
+          </ul>
+        </q-menu>
+      </q-btn>
     </div>
   </div>
   <div class="q-mt-md q-mb-md" v-if="periodData">
@@ -91,10 +124,12 @@ const { setPeriodValue, fetchOrdersAction } = useActions({
   fetchOrdersAction: "sales/fetchOrdersAction",
 });
 
-const { isFlipnetCompany, getCompaniesRegisteredSelect } = useGetters({
-  isFlipnetCompany: "partner/isFlipnetCompany",
-  getCompaniesRegisteredSelect: "home/getCompaniesRegisteredSelect",
-});
+const { isFlipnetCompany, getCompaniesRegisteredSelect, order_cycle } =
+  useGetters({
+    order_cycle: "sales/getOrderCycle",
+    isFlipnetCompany: "partner/isFlipnetCompany",
+    getCompaniesRegisteredSelect: "home/getCompaniesRegisteredSelect",
+  });
 
 const getLabel = (period) => {
   if (period) {

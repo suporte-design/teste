@@ -13,13 +13,15 @@
         />
         <hr class="q-mt-md" />
         <p class="flex justify-start items-center">
-          <span>
-            Você já possui uma conta?
-          </span>
-          <a style="color: #000" class="anchor-link-external" target="_blank" 
-          :href="baseFrontUrl + '/flipnet/login'"
-          rel="noopener noreferrer"
-          >Entrar</a>
+          <span> Você já possui uma conta? </span>
+          <a
+            style="color: #000"
+            class="anchor-link-external"
+            target="_blank"
+            :href="baseFrontUrl + '/flipnet/login'"
+            rel="noopener noreferrer"
+            >Entrar</a
+          >
         </p>
       </q-card-section>
     </q-form>
@@ -36,7 +38,7 @@ import { notifyError } from "@/shared/helpers/notify";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, defineProps } from "vue";
 
 const { useActions } = createNamespacedHelpers("auth");
 const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
@@ -48,6 +50,13 @@ const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 const step = ref(1);
 const selectedPartnerType = ref("pf");
 const payload = ref({});
+
+const props = defineProps({
+  utmParams: {
+    type: Object,
+    required: true,
+  },
+});
 
 function handlePayload(stepData) {
   payload.value = { ...payload.value, ...stepData };
@@ -88,8 +97,12 @@ async function onSubmit() {
 
     storeSignUp({
       ...filteredData,
+      password_recovery: true,
       pf_pj: selectedPartnerType.value,
       recaptcha_response: recaptchaToken,
+      utm_source: props.utmParams.utm_source,
+      utm_medium: props.utmParams.utm_medium,
+      utm_campaign: props.utmParams.utm_campaign,
     })
       .then(() => step.value++)
       .catch(() => notifyError("Erro ao cadastrar usuário."));

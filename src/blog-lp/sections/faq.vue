@@ -7,14 +7,15 @@
             group="somegroup" :label="item.question" :key="index"
             >
               <q-card>
-                <q-card-section v-html=item.answer />
+                <q-card-section>
+                    <div v-html="item.answer"/>
+                </q-card-section>
               </q-card>
             </q-expansion-item>
-          </q-list>
+        </q-list>
     </section>
 </template>
 <script setup>
-    // import divulgationListMobile from '../components/divulgationListMobile.vue';
 
     const faq = [
         {
@@ -22,8 +23,18 @@
             answer: ` O Flip.net é uma plataforma de venda e divulgação por parceiros. Trabalhamos com marcas de médio e grande porte. Normalmente a marca provê um link e cupom únicos para o parceiro, a cada venda gerada, o parceiro ganha uma bonificação.`
         },
         {
+            question: 'O que é um parceiro?',
+            answer: `Um parceiro é um usuário da plataforma que pode ser criador de conteúdo, afiliado, influenciador, empreendedor, revendedor e até mesmo estudante/profissional de marketing. 
+            O parceiro se cadastra na plataforma e, quando aprovado, ganha um link e/ou cupom de desconto para divulgar e gerar vendas.
+            `
+        },
+        {
+            question: `O que é um programa?`,
+            answer: `Um programa é o nome dado à parceria que é estabelecida entre marca e parceiro. Por exemplo, todos os parceiros do Flipnet (pessoas que estão cadastradas na nossa plataforma) fazem parte do Flip Squad (programa).`
+        },
+        {
             question: 'Como funciona?',
-            answer: `Você indica produtos por meio do seu link e cupom e marcas da plataforma. À medida que as vendas ocorrem você acompanha tudo no seu painel. Ao final de um período pré-estabelecido, seu valor financeiro é apurado e você recebe um PIX, crédito em conta ou cupom de premiação.`
+            answer: `Você indica produtos por meio de seu link ou cupom das marcas na plataforma. À medida que as vendas ocorrem você acompanha tudo no seu painel. Ao final de um período pré-estabelecido, seu valor financeiro é apurado e você recebe um PIX, crédito em conta ou cupom de premiação.`
         },
         {
             question: `Preciso ser um influenciador?`,
@@ -31,11 +42,11 @@
         },
         {
             question: 'Eu preciso pagar alguma coisa para usar a plataforma?',
-            answer: `Não! O Flip.net é uma plataforma gratuita, não sendo necessário nenhum tipo de aporte financeiro para usá-la.`
+            answer: `Não! O Flip.net é uma plataforma gratuita, não sendo necessário nenhum tipo de investimento financeiro para usá-la.`
         },
         {
             question: 'O que são missões?',
-            answer: `Missões são campanhas que são criadas pelas marcas com a finalidade de incentivar a criação de conteúdo, venda e indicação de novos parceiros.`
+            answer: `Missões são campanhas criadas pelas marcas com a finalidade de incentivar a criação de conteúdo, venda e indicação de novos parceiros.`
         },
         {
             question: 'Não fui aprovado na missão, e agora?',
@@ -43,7 +54,7 @@
         },
         {
             question: 'Todos os pedidos geram bonificação na plataforma Flip.net?',
-            answer: 'Somente os pedidos pagos, faturados, não cancelados e não devolvidos(ainda que parcialmente) geram bonificação. As marcas costumam esperar o prazo de arrependimento do e-commerce (7 dias), antes de creditar a bonificação ao parceiro.'
+            answer: 'Somente os pedidos pagos, faturados, não cancelados e não devolvidos (ainda que parcialmente) geram bonificação. As marcas costumam esperar o prazo de arrependimento do e-commerce (7 dias), antes de creditar a bonificação ao parceiro.'
         },
         {
             question: 'Qual é a data de recebimento da bonificação?',
@@ -51,31 +62,67 @@
         },
         {
             question: 'Como eu solicito um resgate?',
-            answer: `Você precisa acessar o dashboard da marca onde tem créditos para resgatar e ir no menu lateral esquerdo “resgatar créditos”<p>Aqui é importante ressaltar que se você se cadastrou como Pessoa Física, na hora de solicitar seu resgate, serão recolhidos impostos para evitar que você tenha problemas com a receita federal. 
-</p><p>Agora, se você se cadastrou como Pessoa Jurídica, é necessário emitir uma nota e nos enviar para que possamos fazer o seu pagamento.</p>`
+            answer: `Você precisa acessar o dashboard da marca onde tem créditos para resgatar e ir no menu lateral esquerdo “resgatar créditos”.
+            <p>
+                 Aqui é importante ressaltar que se você se cadastrou como Pessoa Física, na hora de solicitar seu resgate, serão recolhidos impostos para evitar que você tenha problemas com a receita federal. 
+            </p>
+            <p>
+                Agora, se você se cadastrou como Pessoa Jurídica, é necessário emitir uma nota e nos enviar para que possamos fazer o seu pagamento.
+            </p>
+            `
         },
         {
-            question: 'O que é tempo de cookie do e-commerce?',
-            answer: `Quando um seguidor ou cliente potencial que acessa seu link personalizado, mesmo se ele acessar após determinada quantidade de dias, essa venda pode ser creditada a você. Esse modelo não se aplica a marcas que bonificam parceiros com base em cupom e não em links.`
+            question: 'Posso me cadastrar como pessoa física ou jurídica?',
+            answer: `Sim, você pode se cadastrar como pessoa física ou jurídica. Para pessoas físicas a carga de imposto é bem maior, de forma que encorajamos bastante você a se cadastrar como pessoa jurídica. Como pessoa jurídica, os CNAES aceitos para emissão de nota fiscal usualmente são os seguintes: 
+            <p>
+                <ul>
+                    <li>
+                    7319-0/02 - Promoção de vendas
+                    </li>
+                    <li>
+                    7319-0/99 - Outras atividades de publicidade não especificadas anteriormente
+                    </li>
+                    <li>
+                    7420-0/021 - Atividades de produção de fotografia exceto aérea e submarina
+                    Válidos para parceiro ME
+                    </li>
+                     <li>
+                    7311-4/00 - Agências de publicidade (não incluso no MEI)
+                    </li>
+                    <li>
+                    7319-0/03 - Marketing direto (não incluso no MEI)
+                    </li>
+                    <li>
+                     7319-0/04 - Consultoria em publicidade (não incluso no MEI)
+                    </li>
+                </ul>
+            </p>       
+            `
         },
-        {
-            question: 'O que é o Dashboard centralizado Flip.net?',
-            answer: `O Dashboard centralizado é um pedido de alguns parceiros que usam a plataforma do Flip.net há algum tempo. O objetivo é reunir as informações, cupons e links das marcas em um único lugar  para que você parceiro possa ter acesso à essas informações de uma maneira simplificada. No entanto, somente os programas abertos são listados no dashboard centralizado.`
-        },
-        {
-            question: 'Todas as marcas do Flip.net estão disponíveis no dashboard centralizado?',
-            answer: `Não, nesta fase beta estão disponíveis apenas 5 marcas e posteriormente somente as marcas que têm programa abertos (algumas marcas possuem programas fechados, específicos para um público determinado).`
-        },
+        // {
+        //     question: 'O que é o Dashboard centralizado Flip.net?',
+        //     answer: `O Dashboard centralizado é um pedido de alguns parceiros que usam a plataforma do Flip.net há algum tempo. O objetivo é reunir as informações, cupons e links das marcas em um único lugar  para que você parceiro possa ter acesso à essas informações de uma maneira simplificada. No entanto, somente os programas abertos são listados no dashboard centralizado.`
+        // },
+        // {
+        //     question: 'Todas as marcas do Flip.net estão disponíveis no dashboard centralizado?',
+        //     answer: `Não, nesta fase beta estão disponíveis apenas 5 marcas e posteriormente somente as marcas que têm programa abertos (algumas marcas possuem programas fechados, específicos para um público determinado).`
+        // },
         {
             question: `Onde eu tenho os links dos programas?`,
             answer: `Você se cadastrando em nossa plataforma agora, terá acesso a um painel com os programas das marcas que estão disponiveis para cadastro. 
 Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links serão centralizados em único lugar para que você possa ter acesso à essas informações de maneira simplificada.`
         },
         {
-            question: 'Estou com um problema ou dúvida, como posso proceder?',
-            answer: `Teremos prazer em te ajudar! Entre em contato pelo email <strong>suporte@flip.net.br</strong> ou no WhatsApp do suporte <strong>(11) 93466-2703</strong>. Informe sempre seu ID de parceiro que pode ser localizado no topo superior direito, ao lado do seu nome.`
+            question: 'Me cadastrei e preciso de ajuda, o que eu faço?',
+            answer: `Teremos prazer em te ajudar! Entre em contato pelo email <a href="mailto:suporte@flip.net.br" class="anchor-link-external text-dark"><strong>suporte@flip.net.br</strong></a> ou no WhatsApp do suporte <strong>(11) 93466-2703</strong>. Informe sempre seu 
+            <strong>ID de parceiro</strong>, para agilizar seu atendimento`,
+            info: {
+                text: `Seu ID pode ser localizado no topo superior direito, clicando em seu nome.`,
+                img: `https://firebasestorage.googleapis.com/v0/b/andre-projetos.appspot.com/o/copy-my-id.png?alt=media&token=797d6b6a-5721-429d-9e10-f55cb9d3e529`
+            }
         },
     ]
+
 </script>
 <style>
     .faq {
@@ -117,6 +164,17 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
     .q-list {
         max-width: 100% !important;
     }
+
+    .faq button {
+        border: none;
+        background-color: transparent;
+        outline: none;
+        text-decoration: underline;
+        padding: 0px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    
 
     @media ( min-width: 599.99px ) {
         .faq {

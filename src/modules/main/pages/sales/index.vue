@@ -1,26 +1,15 @@
 <template>
-  <page-title
-    :skeleton="in_request"
-    title="sales.title"
-    video_url="https://www.youtube.com/embed/KiF4pyDHciQ"
-  />
-  <div
-    class="q-pa-xs default-rounded q-mt-lg bg-yellow"
-    v-if="order_cycle.length"
-  >
-    <ul>
-      <li v-for="(status, i) in order_cycle" :key="i">
-        <span v-html="status.status" /> {{ status.description }}
-      </li>
-    </ul>
+  <page-title class="q-mb-lg" :title="$t('Minhas vendas')" />
+
+  <div>
+    <period :disabled="in_request" />
   </div>
 
   <div
-    class="bg-yellow default-rounded q-pa-md"
-    v-html="$t('sales.period_alert')"
+    class="q-pl-sm q-pb-sm q-pr-sm"
+    style="font-size: 9pt"
+    v-html="'* ' + $t('sales.period_alert')"
   />
-
-  <period :disabled="in_request" />
 
   <div class="column" v-if="!in_request">
     <no-sales v-if="sales.length === 0" />
