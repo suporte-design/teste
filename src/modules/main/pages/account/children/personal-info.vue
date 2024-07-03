@@ -22,7 +22,11 @@
           :key="key"
           :name="structure.name"
           v-slot="{ errorMessage, value, field }"
-        >
+          ><div
+            class="q-pa-md bg-grey-4 default-rounded q-mt-sm q-mb-md full-width"
+            v-if="structure.field_message"
+            v-html="structure.field_message"
+          />
           <q-select
             v-if="structure.type === 'select'"
             style="width: 100%"
@@ -153,6 +157,8 @@ export default {
       });
 
     const onSubmit = (values) => {
+      console.log(values);
+
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
@@ -193,6 +199,7 @@ export default {
       structureForm,
       onSubmit,
       getPhoneMask,
+      fieldsDefinitions,
     };
   },
 };

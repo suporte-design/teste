@@ -37,12 +37,33 @@ const isMobile = computed(() => {
     return $q.screen.lt.sm
 })
 
+const sendHeight = () => {
+    setTimeout(() => {
+        const height = document.documentElement.scrollHeight;
+
+        window.parent.postMessage({
+            type: 'signUpUpdateHeight',
+            height: height 
+        }, 
+        'https://flip.net.br');
+
+        console.log('Houve alteracao no DOM', height)
+    }, 50)
+}
+
+window.addEventListener('resize', () => sendHeight())
+
+// Monitora mudanças no DOM, por exemplo, quando um componente collapse é aberto
+const observer = new MutationObserver(sendHeight);
+observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+
 const scrollToForm = () => {
-    const form = document.getElementById('form-signup');
-    form.scrollIntoView({ behavior: 'smooth' });
+    window.parent.postMessage('scrollToTop', 'https://flip.net.br');
 }
 
 onMounted(() => {
+    sendHeight();
+    
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
@@ -63,7 +84,7 @@ h6 {
 }
 
 body {
-    overflow: hidden;
+    overflow: hidden
 }
 
 .max-width {
@@ -95,6 +116,17 @@ ul {
 
 .blog-lp .anchor-link-external {
     color: #5F6368;
+}
+
+.blog-lp .button-scale-animation {
+    -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+    transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+}
+
+.blog-lp .button-scale-animation:hover {
+    transform: translateY(-0.25em);
+    box-shadow: 0 0 0.5em 0em var(--flip-color-primary);
+    border-color: var(--flip-color-primary);
 }
 
 .brands>h4,

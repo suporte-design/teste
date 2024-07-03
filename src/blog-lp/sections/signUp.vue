@@ -8,7 +8,8 @@
                     Faça parte do <strong>Flip.net</strong> e receba comissões que podem ultrapassar 
                     <strong>10.000 reais mensais.</strong>
                 </p>
-                <FormComponent id="form-signup" v-if="isMobile" class="custom-component"/>
+                <FormComponent :utmParams="utmsParams" id="form-signup" 
+                v-if="isMobile" class="custom-component"/>
                 <div class="sign-up-description">
                     <q-separator vertical class="q-mr-md"/>
                     <div>
@@ -20,7 +21,8 @@
                     </div>
                 </div>
            </div>
-           <FormComponent id="form-signup" v-if="!isMobile" :style="!isMobile ? 'margin-top: -1rem' : ''" 
+           <FormComponent :utmParams="utmsParams" id="form-signup" v-if="!isMobile" 
+           :style="!isMobile ? 'margin-top: -1rem' : ''" 
            style="max-width: 364px; min-height: 600px" 
            class="custom-component" />
         </div>
@@ -29,13 +31,36 @@
 <script setup>
   import FormComponent from '../../modules/auth/pages/signup-blog-flipnet/components/FormComponent.vue';
   import { useQuasar } from 'quasar';
-  import { computed } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
+
+  const utmsParams = ref({});
 
   const $q = useQuasar();
 
   const isMobile = computed(() => {
     return $q.screen.lt.sm
   })
+
+  const receiveUrlParams = () => {
+    // Ouve as mensagens da janela principal
+    window.addEventListener('message', (event) => {
+        // Verifica a origem da mensagem
+
+        if ( event.origin == "https://flip.net.br" ) {
+            if (event.data.type === 'urlParamsSignUp') {
+                const getUtmParams = event.data.params;
+
+                console.log('Recebeu os UTMS de', event.origin)
+
+                utmsParams.value = getUtmParams
+            }
+        }
+    });
+ };
+
+ onMounted(() => {
+    receiveUrlParams();
+ })
 </script>
 <style>
 .sign-up {

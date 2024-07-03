@@ -4,6 +4,7 @@ import {
   educationLevels,
   typesAsValues,
   genderOption,
+  ethnicityOption,
 } from "@/shared/form-presets/data";
 
 /**
@@ -211,6 +212,15 @@ const data = {
     type: "select",
     name: "sex",
     label: labels.sex,
+    maxlength: null,
+  },
+  ethnicity: {
+    options: ethnicityOption(),
+    icon: "group",
+    type: "select",
+    name: "ethnicity",
+    label: labels.ethnicity,
+    field_message: labels.ethnicity_help,
     maxlength: null,
   },
   race: {
@@ -463,7 +473,7 @@ const data = {
  * @param names
  * @returns {*}
  */
-export default function(names) {
+export default function (names) {
   let object = {};
   names.map((name) => {
     if (data[name]) {
