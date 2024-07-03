@@ -14,47 +14,47 @@
         <mission-item-component :tab="tab" :mission="mission" />
       </div>
     </div>
-    <pagination-component :max="getNotSubsLast" :current="1" />
+    <pagination-component
+      :max="getNotSubsLast"
+      :current="current"
+      @changeCurrent="setCurrent"
+    />
   </div>
   <div v-else class="q-mt-lg">
     <no-content-component />
   </div>
 </template>
 
-<script>
+<script setup>
 import MissionItemComponent from "./item-components/MissionItemComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
+import { ref, defineProps, watch } from "vue";
 
-const { useGetters } = createNamespacedHelpers("missions");
+const { useGetters, useActions } = createNamespacedHelpers("missions");
 
-export default {
-  name: "MissionsNotEnrolledComponent",
-
-  components: {
-    noContentComponent,
-    PaginationComponent,
-    MissionItemComponent,
+defineProps({
+  tab: {
+    type: String,
+    required: true,
   },
-
-  props: {
-    tab: {
-      type: String,
-      required: true,
-    },
-    mission_not_enrolled: {
-      type: Array,
-      default: () => [],
-    },
+  mission_not_enrolled: {
+    type: Array,
+    default: () => [],
   },
+});
 
-  setup() {
-    const { getNotSubsLast } = useGetters(["getNotSubsLast"]);
+const { getNotSubsLast } = useGetters(["getNotSubsLast"]);
+const { fetchNotSubMissions } = useActions(["fetchNotSubMissions"]);
 
-    return {
-      getNotSubsLast,
-    };
-  },
-};
+const current = ref(1);
+
+const setCurrent = (val) => (current.value = val);
+
+watch(current, (newVal) => {
+  fetchNotSubMissions({
+    page: newVal,
+  });
+});
 </script>
