@@ -63,4 +63,8 @@ export default {
   [types.SET_TEMPORARY_UPLOAD_LINKS](state, payload) {
     state.temporary_upload_links = payload;
   },
+
+  [types.SET_FINISHED_LAST](state, payload) {
+    state.finished_last = payload;
+  }
 };

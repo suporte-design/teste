@@ -20,45 +20,50 @@
         <mission-item-component :tab="tab" :mission="mission" />
       </div>
     </div>
-    <pagination-component :max="1" :current="1" />
+    <pagination-component
+      :max="getFinishedLast"
+      :current="current"
+      @changeCurrent="setCurrent"
+    />
   </div>
   <div v-else class="q-mt-lg">
     <no-content-component />
   </div>
 </template>
 
-<script>
+<script setup>
 import MissionItemComponent from "./item-components/MissionItemComponent";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
+import { ref, defineProps, watch } from "vue";
 
-const { useGetters } = createNamespacedHelpers("missions");
+const { useGetters, useActions } = createNamespacedHelpers("missions");
 
-export default {
-  name: "MissionsFinishedComponent",
-
-  components: {
-    noContentComponent,
-    PaginationComponent,
-    MissionItemComponent,
+defineProps({
+  tab: {
+    type: String,
+    required: true,
   },
+  missions_finished: {
+    type: Array,
+    required: true,
+  },
+});
 
-  props: {
-    tab: {
-      type: String,
-      required: true,
+const { getFinishedLast } = useGetters(["getFinishedLast"]);
+const { fetchFinishedMissions } = useActions(["fetchFinishedMissions"]);
+
+const current = ref(1);
+
+const setCurrent = (val) => (current.value = val);
+
+watch(current, (newVal) => {
+  fetchFinishedMissions({
+    ...{
+      status: ["finished", "paid", "awarded", "disapproved"],
     },
-    missions_finished: {
-      type: Array,
-      required: true,
-    },
-  },
-
-  setup() {
-    const { getSubsLast } = useGetters(["getSubsLast"]);
-
-    return { getSubsLast };
-  },
-};
+    page: newVal,
+  });
+});
 </script>

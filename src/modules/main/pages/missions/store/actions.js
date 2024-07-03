@@ -25,6 +25,10 @@ export const setNotSubLast = ({ commit }, payload) => {
   commit(types.SET_NOT_SUB_LAST, payload);
 };
 
+export const setFinishedLast = ({ commit }, payload) => {
+  commit(types.SET_FINISHED_LAST, payload);
+};
+
 export const setShowMission = ({ commit }, payload) => {
   commit(types.SET_SHOW_MISSION, payload);
 };
@@ -111,6 +115,7 @@ export const fetchFinishedMissions = ({ dispatch }, payload) => {
       .getMissionsFinished(payload)
       .then((res) => {
         dispatch("setFinishedMissions", res.data);
+        dispatch("setFinishedLast", res.last_page);
         resolve();
       })
       .catch((error) => {
