@@ -76,9 +76,6 @@
       </div>
     </div>
   </div>
-<pre>  
-  {{ mission }}
-</pre>
 </template>
 
 <script>
