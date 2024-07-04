@@ -4,6 +4,7 @@ import {
   educationLevels,
   typesAsValues,
   genderOption,
+  ethnicityOption,
 } from "@/shared/form-presets/data";
 
 /**
@@ -213,6 +214,15 @@ const data = {
     label: labels.sex,
     maxlength: null,
   },
+  ethnicity: {
+    options: ethnicityOption(),
+    icon: "group",
+    type: "select",
+    name: "ethnicity",
+    label: labels.ethnicity,
+    field_message: labels.ethnicity_help,
+    maxlength: null,
+  },
   race: {
     icon: "invert_colors",
     type: "text",
@@ -220,11 +230,11 @@ const data = {
     label: labels.race,
     maxlength: null,
   },
-  birthdate: {
+  pf_nascimento: {
     icon: "event",
     "stack-label": true,
     type: "date",
-    name: "birthdate",
+    name: "pf_nascimento",
     label: labels.birthdate,
     maxlength: "10",
   },
@@ -463,7 +473,7 @@ const data = {
  * @param names
  * @returns {*}
  */
-export default function(names) {
+export default function (names) {
   let object = {};
   names.map((name) => {
     if (data[name]) {

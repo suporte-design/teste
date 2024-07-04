@@ -60,7 +60,7 @@ As empresas parceiras de vocês também são excelentes, sou fã da plataforma e
 }
 
 .comments {
-    margin-top: 46px;
+    margin-top: 25px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

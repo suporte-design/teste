@@ -1,78 +1,80 @@
 <template>
   <q-page-sticky
+    :key="i"
+    color="black"
     position="right"
     class="page-sticky"
-    :offset="[18, 18]"
-    v-if="in_request && showSticky"
+    :offset="[18, 18 + i * 100]"
+    @click="redirect(sn.link)"
+    v-for="(sn, i) in formatGroup(links)"
   >
-    <q-fab icon="add" direction="left" color="black">
-      <q-fab-action
-        :key="i"
-        color="black"
-        :icon="sn.icon"
-        v-for="(sn, i) in formatNetworks(links)"
-        @click="redirect(sn.link)"
-      >
-        <q-tooltip class="bg-black">
-          {{ sn.message }}
-        </q-tooltip>
-      </q-fab-action>
-    </q-fab>
+    <q-btn :icon="sn.icon" round color="black" @click="handleAction(sn)">
+      <q-tooltip class="bg-black">
+        {{ sn.message }}
+      </q-tooltip>
+    </q-btn>
   </q-page-sticky>
+
+  <q-dialog v-model="messageDialog">
+    <q-card>
+      <q-card-section
+        class="q-pt-none q-ma-sm q-pa-md default-rounded bg-grey-4"
+      >
+        <div v-html="selectedGroup.label" class="text-justify" />
+      </q-card-section>
+      <q-card-actions align="right">
+        <q-btn
+          :icon="selectedGroup.icon"
+          label="Acessar"
+          class="full-width"
+          color="black"
+          v-close-popup
+        />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
 </template>
 
-<script>
-import { useGetters, useActions } from "vuex-composition-helpers";
-import { defineComponent, onMounted, ref } from "vue";
+<script setup>
+import { useGetters } from "vuex-composition-helpers";
+import { useQuasar } from "quasar";
+import { useI18n } from "vue-i18n";
+import { ref } from "vue";
 
-export default defineComponent({
-  name: "ShareFlipnetComponent",
-
-  setup() {
-    const showSticky = ref(true);
-    const in_request = ref(false);
-
-    const { fetchParametersByKeys } = useActions({
-        fetchParametersByKeys: "views/fetchParametersByKeys",
-      }),
-      { partner, links } = useGetters({
-        partner: "partner/getPartner",
-        links: "views/getCardLink",
-      });
-
-    const formatNetworks = (groups) => {
-      let formatedNetworks = [];
-
-      groups.forEach((group) => {
-        formatedNetworks.push({
-          icon: `fab fa-${group.icon.replace("_group", "")}`,
-          link: group.value,
-          message: `Grupo do ${group.icon.replace("_group", "")}`,
-        });
-      });
-
-      const result = formatedNetworks.filter((e) => e.link);
-      showSticky.value = result.length > 0;
-
-      return result;
-    };
-
-    onMounted(() => {
-      fetchParametersByKeys({
-        keys: ["whatsapp_group", "telegram_group"],
-      }).finally(() => (in_request.value = true));
-    });
-
-    return {
-      links,
-      partner,
-      in_request,
-      showSticky,
-      formatNetworks,
-      redirect: (url) => window.open(url, "_blank"),
-    };
-  },
+const { links } = useGetters({
+  links: "views/getCardLink",
 });
+
+const $q = useQuasar();
+const { t } = useI18n();
+
+const selectedGroup = ref(null);
+const messageDialog = ref(false);
+
+const formatGroup = (groups) => {
+  let formatedNetworks = [];
+
+  groups.forEach((group) => {
+    formatedNetworks.push({
+      icon: `fab fa-${group.icon.replace("_group", "")}`,
+      link: group.value,
+      message: `Grupo do ${group.icon.replace("_group", "")}`,
+      label: t("new_dashboard.groups." + group.icon),
+    });
+  });
+
+  const result = formatedNetworks.filter((e) => e.link);
+  return result;
+};
+
+const handleAction = (group) => {
+  if ($q.screen.width < 900) {
+    selectedGroup.value = group;
+    messageDialog.value = true;
+  } else {
+    if (group.link) window.open(group.link, "_blank");
+  }
+};
 </script>
 
 <style lang="scss" scoped>

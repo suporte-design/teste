@@ -1,28 +1,26 @@
 <template>
-  <DashAreaComponent title="Vendas Aprovadas/Faturadas"
-                      :titleBorder="false">
+  <DashAreaComponent title="Vendas Aprovadas/Faturadas" :titleBorder="false">
     <div
       class="text-subtitle2 text-red text-uppercase"
-      style="font-size:8pt; margin-top: -15px;"
-
+      style="font-size: 8pt; margin-top: -15px"
     >
       Os crédito podem levar até 7 dias para serem disponibilizados.
     </div>
     <div class="q-mt-sm">
       <vue3-autocounter
-        :duration="1"
-        separator="."
-        :decimals="2"
-        ref="counter"
-        :autoinit="true"
-        :startAmount="0"
-        :endAmount="totalOrders"
-        decimalSeparator=","
-        class="text-counter-size"
-        :prefix="$t('global.moneyTypeLabel') + ' '"
         v-if="!in_request"
+        class="text-counter-size"
+        ref="counter"
+        :startAmount="0"
+        :endAmount="parseFloat(totalOrders)"
+        :duration="1"
+        :prefix="$t('global.moneyTypeLabel') + ' '"
+        separator="."
+        decimalSeparator=","
+        :decimals="2"
+        :autoinit="true"
       />
-      <q-skeleton v-else name="text" class="q-pa-xs" style="width: 100px;" />
+      <q-skeleton v-else name="text" class="q-pa-xs" style="width: 100px" />
     </div>
     <q-btn
       dense

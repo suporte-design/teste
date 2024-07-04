@@ -14,47 +14,47 @@
         />
       </div>
     </div>
-    <pagination-component :max="getSubsLast" :current="1" />
+    <pagination-component
+      :max="getSubsLast"
+      :current="current"
+      @changeCurrent="setCurrent"
+    />
   </div>
   <div v-else class="q-mt-lg">
     <no-content-component />
   </div>
 </template>
 
-<script>
+<script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import MissionProgressComponent from "./MissionProgressComponent";
 import PaginationComponent from "./PaginationComponent";
 import noContentComponent from "./noContentComponent";
+import { ref, defineProps, watch } from "vue";
 
-const { useGetters } = createNamespacedHelpers("missions");
+const { useGetters, useActions } = createNamespacedHelpers("missions");
 
-export default {
-  name: "MissionsEnrolledComponent",
-
-  components: {
-    noContentComponent,
-    PaginationComponent,
-    MissionProgressComponent,
+defineProps({
+  tab: {
+    type: String,
+    required: true,
   },
-
-  props: {
-    tab: {
-      type: String,
-      required: true,
-    },
-    mission_enrolled: {
-      type: Array,
-      default: () => [],
-    },
+  mission_enrolled: {
+    type: Array,
+    default: () => [],
   },
+});
 
-  setup() {
-    const { getSubsLast } = useGetters(["getSubsLast"]);
+const { getSubsLast } = useGetters(["getSubsLast"]);
+const { fetchMissions } = useActions(["fetchMissions"]);
 
-    return {
-      getSubsLast,
-    };
-  },
-};
+const current = ref(1);
+
+const setCurrent = (val) => (current.value = val);
+
+watch(current, (newVal) => {
+  fetchMissions({
+    page: newVal,
+  });
+});
 </script>

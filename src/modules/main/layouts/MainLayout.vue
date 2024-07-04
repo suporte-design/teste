@@ -44,6 +44,10 @@
             <card-stores />
             <card-cluster v-if="false" />
             <card-notifications />
+            <template v-if="isFlipnetCompany">
+              <q-separator vertical />
+              <listDashUnifiedGroups />
+            </template>
             <template v-if="isFlipnetCompany || getSwitchCompanies()">
               <q-separator vertical />
               <list-my-companies />
@@ -135,6 +139,7 @@ import CardCluster from "@/modules/main/views/card-cluster";
 import CardStores from "@/modules/main/views/card-stores";
 import UserInfo from "@/modules/main/views/user-info";
 import ListMyCompanies from "../views/list-my-companies";
+import listDashUnifiedGroups from "../views/listDashUnifiedGroups.vue";
 import cardUser from "../views/card-user";
 import menuList from "../views/menu-list";
 import { computed, onMounted, ref } from "vue";
