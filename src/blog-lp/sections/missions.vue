@@ -41,8 +41,7 @@ landingPageGetMissions()
     addSwiper()
 })
 .catch(error => {
-    console.log(error)
-    alert('error')
+    console.log('Houve um erro ao pegar missões', error)
 })
 
 const addSwiper = () => {
