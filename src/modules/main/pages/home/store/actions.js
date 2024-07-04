@@ -326,7 +326,7 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     let payloadToSend = {
       period: "all",
-      status: ["apv", "fat"]
+      status: ["apv", "fat"],
     };
 
     dispatch("setInRequestDash", {
@@ -564,6 +564,18 @@ export const fetchRewardPointsRescued = ({ commit }) => {
         reject(error);
       });
   });
+};
+
+export const fetchWidgetsServices = ({ dispatch }, payload) => {
+  console.log(payload);
+
+  return Promise.all([
+    dispatch("fetchRewardBalance"),
+    dispatch("fetchRewardTotalSales"),
+    dispatch("fetchRewardPointsReceived"),
+    dispatch("fetchRewardPointsExpireSoon"),
+    dispatch("fetchRewardPointsRescued"),
+  ]);
 };
 
 export const fetchRewardBalance = ({ commit }) => {
