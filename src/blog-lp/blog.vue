@@ -4,6 +4,7 @@
         <div class="centered">
             <partners :class="isMobile ? 'q-px-sm' : ''" />
             <onlineBusiness :class="isMobile ? 'q-px-sm' : ''" />
+            <missions :class="isMobile ? 'q-px-sm' : ''" />
             <divulgation :class="isMobile ? 'q-px-sm' : ''" />
             <talkAboutUs class="gt-sm" :class="isMobile ? 'q-px-sm' : ''" />
             <skills :class="isMobile ? 'q-px-sm' : ''" />
@@ -19,6 +20,7 @@
 <script setup>
 import signUp from '@/blog-lp/sections/signUp.vue';
 import partners from '@/blog-lp/sections/partners.vue';
+import missions from '@/blog-lp/sections/missions.vue';
 import onlineBusiness from '@/blog-lp/sections/business.vue';
 import divulgation from '@/blog-lp/sections/divulgation.vue';
 import talkAboutUs from '@/blog-lp/sections/talkAboutUs.vue';
@@ -46,8 +48,6 @@ const sendHeight = () => {
             height: height 
         }, 
         'https://flip.net.br');
-
-        console.log('Houve alteracao no DOM', height)
     }, 80)
 }
 
@@ -81,10 +81,6 @@ h4,
 h5,
 h6 {
     margin: 0px;
-}
-
-body {
-    overflow: hidden
 }
 
 .max-width {
@@ -127,6 +123,18 @@ ul {
     transform: translateY(-0.25em);
     box-shadow: 0 0 0.5em 0em var(--flip-color-primary);
     border-color: var(--flip-color-primary);
+}
+
+.blog-lp .swiper-pagination {
+   bottom: var(--swiper-pagination-bottom, 1px) !important;
+}
+
+.blog-lp .swiper-button-next, .swiper-button-prev {
+    color: var(--flip-color-primary) !important;
+}
+
+.blog-lp .swiper-pagination-bullet-active {
+    background: var(--flip-color-primary);
 }
 
 .brands>h4,

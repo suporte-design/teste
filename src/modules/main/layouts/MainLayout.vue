@@ -52,6 +52,7 @@
             <q-separator vertical />
             <card-user
               :checkIfIsPWA="checkIfIsPWA"
+              :isMobile="isMobile"
               :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"
             />
           </div>
@@ -84,7 +85,7 @@
         <footer-component />
       </q-page-container>
 
-      <div v-if="checkIfPartnerAllowsPWA">
+      <div v-if="checkIfPartnerAllowsPWA && isMobile">
         <q-page-sticky
           v-if="
             (isApple() &&
@@ -173,6 +174,7 @@ const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
 const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage();
 const pwaInstalledApple = checkIfPwaInstalledApple();
 const checkIfPartnerAllowsPWA = ref(null);
+const isMobile = ref(Platform.is.mobile)
 const iconPlatform = ref(null);
 
 document.body.classList.add("theme-light-dark");
@@ -190,6 +192,7 @@ const iconAccordingToPlatform = () => {
 
   return iconPlatform;
 };
+
 
 onMounted(() => {
   iconAccordingToPlatform();

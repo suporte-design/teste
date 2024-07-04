@@ -156,6 +156,10 @@ Além disso, ao ser aprovado nos programas escolhidos, os seus cupons e links se
         color: var(--flip-color-primary)
     }
 
+    .faq .q-card {
+        background-color: transparent;
+    }
+
     .q-card__section--vert {
         color: #000;
         padding-top: 8px;
