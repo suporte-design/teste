@@ -114,7 +114,7 @@ import { defineProps, defineEmits, reactive, ref } from "vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { useI18n } from "vue-i18n";
 
-defineEmits(["close"]);
+const emit = defineEmits(["closeModal"]);
 
 const props = defineProps({
   data: {
@@ -264,17 +264,15 @@ const resend = (email) => {
 };
 
 function successSubscription() {
-  Promise.all([
-    fetchCompaniesRegisteredList(),
-    handleDashboardServices(),
-    fetchCompaniesList(),
-  ]);
+  fetchCompaniesRegisteredList();
+  handleDashboardServices();
+  fetchCompaniesList();
 
   notifySuccess(t("account.association_success"));
   code.value = "";
   secret.value = "";
   step.value = 0;
-  close();
+  emit.closeModal();
 }
 
 function setCode(e) {

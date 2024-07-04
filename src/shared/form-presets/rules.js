@@ -36,7 +36,12 @@ export default {
   sex: yup.object().label(labels.sex).nullable(),
   ethnicity: yup.object().required().label(labels.ethnicity).nullable(),
   race: yup.string().label(labels.race),
-  birthdate: yup.string().maxAge().minAge().nullable().label(labels.birthdate),
+  pf_nascimento: yup
+    .string()
+    .maxAge()
+    .minAge()
+    .nullable()
+    .label(labels.birthdate),
   office: yup.string().label(labels.office),
   parent_name: yup.string().label(labels.parent_name),
   mother_name: yup.string().label(labels.mother_name),

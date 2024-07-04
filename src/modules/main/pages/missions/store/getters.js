@@ -29,6 +29,8 @@ export const getFinishedMissions = ({ finished_missions }) =>
  */
 export const getNotSubsLast = ({ not_subs_last }) => not_subs_last || 1;
 
+export const getFinishedLast = ({ finished_last }) => finished_last || 1;
+
 /**
  * @param mission
  */

@@ -13,10 +13,16 @@ export * from "./schema";
  */
 export function buildInitialValues(presets, formSchema, data) {
   let result = {};
+
   Object.keys(presets).forEach((field) => {
     if (data[presets[field]]) {
-      result[field] = data[presets[field]];
-      if (formSchema[field].type === "select") {
+      if (field == "pf_nascimento") {
+        result[field] = data[presets[field]].substring(0, 10);
+      } else {
+        result[field] = data[presets[field]];
+      }
+
+      if (formSchema[field] && formSchema[field].type == "select") {
         formSchema[field].options.forEach((op) => {
           let v = typeof op == "string" ? op : op.value.toString();
           if (v == result[field]) result[field] = op;

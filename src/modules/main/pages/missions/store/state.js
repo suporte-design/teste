@@ -6,6 +6,7 @@ export default {
   subs_last: 1,
   not_subs_missions: [],
   not_subs_last: 1,
+  finished_last: 1,
   mission: {},
   subs_questions: {},
   finished_missions: [],

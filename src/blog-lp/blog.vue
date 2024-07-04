@@ -48,7 +48,7 @@ const sendHeight = () => {
         'https://flip.net.br');
 
         console.log('Houve alteracao no DOM', height)
-    }, 50)
+    }, 80)
 }
 
 window.addEventListener('resize', () => sendHeight())

@@ -230,11 +230,11 @@ const data = {
     label: labels.race,
     maxlength: null,
   },
-  birthdate: {
+  pf_nascimento: {
     icon: "event",
     "stack-label": true,
     type: "date",
-    name: "birthdate",
+    name: "pf_nascimento",
     label: labels.birthdate,
     maxlength: "10",
   },

@@ -26,47 +26,18 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Widget from "@/modules/main/pages/home/components/widget";
 import { onMounted } from "vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 
-export default {
-  components: { Widget },
+const { widgets } = useGetters({ widgets: "getWidgets" });
 
-  setup() {
-    const { widgets } = useGetters({
-        widgets: "getWidgets",
-      }),
-      {
-        fetchRewardBalance,
-        fetchRewardTotalSales,
-        fetchRewardPointsReceived,
-        fetchRewardPointsExpireSoon,
-        fetchRewardPointsRescued,
-      } = useActions([
-        "fetchRewardBalance",
-        "fetchRewardTotalSales",
-        "fetchRewardPointsReceived",
-        "fetchRewardPointsExpireSoon",
-        "fetchRewardPointsRescued",
-      ]);
+const { fetchWidgetsServices } = useActions(["fetchWidgetsServices"]);
 
-    onMounted(() => {
-      fetchRewardBalance();
-      fetchRewardTotalSales();
-      fetchRewardPointsReceived();
-      fetchRewardPointsExpireSoon();
-      fetchRewardPointsRescued();
-    });
-
-    return {
-      widgets,
-    };
-  },
-};
+onMounted(() => fetchWidgetsServices({ teste: "teste" }));
 </script>
 
 <style lang="scss" scoped>
@@ -79,6 +50,7 @@ export default {
   top: 10%;
   left: 0;
 }
+
 .widget-containers {
   .wc {
     max-width: 300px;

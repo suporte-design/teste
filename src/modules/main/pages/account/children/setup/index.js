@@ -60,7 +60,7 @@ export const getPersonalInfoFields = () => ({
     document_cpf_no_required: "pf_cpf",
     document_rg: "pf_rg",
     pf_pis_pasep: "pf_pis_pasep",
-    birthdate: "pf_nascimento",
+    pf_nascimento: "pf_nascimento",
     parent_name: "pf_nome_pai",
     mother_name: "pf_nome_mae",
     uf_birth: "pf_nasc_uf",
