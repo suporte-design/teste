@@ -78,7 +78,7 @@
                   ></span></q-item-label
               ></q-item-section>
             </q-item>
-            <div v-if="checkIfPartnerAllowsPWA">
+            <div v-if="checkIfPartnerAllowsPWA && isMobile">
               <div
                 v-if="
                   (isApple() && !checkIfIsPWA && !pwaInstalledApple) ||
@@ -137,6 +137,9 @@ export default {
   props: {
     checkIfPartnerAllowsPWA: {
       type: String,
+    },
+    isMobile: {
+      type: [Boolean, null]
     },
     checkIfIsPWA: {
       type: String,
