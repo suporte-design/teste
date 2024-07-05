@@ -169,6 +169,7 @@ watch(model, (newValue) => {
     periodChanged(newValue);
   }
 });
+
 watch(selectedCompany, () => {
   periodChanged(model.value);
 });
