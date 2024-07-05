@@ -77,7 +77,6 @@ export const getPersonalInfoFields = () => ({
     phone: "fone",
     celular: "celular",
     sex: "sexo",
-    ethnicity: "ethnicity_id",
     nome: "pj_nome_contato",
     email_contact: "pj_email_contato",
     document_cpf_contact: "pf_cpf", // "pj_cpf_contato",
