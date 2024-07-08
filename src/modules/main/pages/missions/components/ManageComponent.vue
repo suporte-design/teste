@@ -81,7 +81,7 @@
   />
 </template>
 
-<script>
+<script setup>
 import {
   showDeadlineBadge,
   getBadgePaticipantColor,
@@ -90,143 +90,134 @@ import ExitMissionComponent from "./internal-components/ExitMissionComponent.vue
 import UploadComponent from "./internal-components/UploadComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
-import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
+
+import { computed, onMounted, ref, defineProps, defineEmits } from "vue";
 
 const { useActions } = createNamespacedHelpers("missions");
 
-export default {
-  name: "ManageComponent",
+const emit = defineEmits(["reload"]);
 
-  components: {
-    ExitMissionComponent,
-    ShowStepsComponent,
-    UploadComponent,
+const props = defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
+});
 
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
+const { t } = useI18n();
+// eslint-disable-next-line vue/no-setup-props-destructure
+const {
+    status,
+    mission,
+    total_mission_steps,
+    current_mission_steps,
+    total_partner_contents,
+  } = props.data,
+  { fetchMissions } = useActions(["fetchMissions"]);
 
-  emits: ["reload"],
+const stepsModal = ref(false),
+  exitMission = ref(false),
+  uploadLinks = ref(false);
 
-  setup(props, { emit }) {
-    const { t } = useI18n();
-    // eslint-disable-next-line vue/no-setup-props-destructure
-    const {
-        status,
-        mission,
-        total_mission_steps,
-        current_mission_steps,
-        total_partner_contents,
-      } = props.data,
-      { fetchMissions } = useActions(["fetchMissions"]);
+const progress = computed(() =>
+  total_partner_contents == 0
+    ? 0
+    : (total_partner_contents / total_mission_steps) * 100
+);
 
-    const stepsModal = ref(false),
-      exitMission = ref(false),
-      uploadLinks = ref(false);
+const progressLabel = computed(() => progress.value.toFixed(0) + "%");
 
-    const progress = computed(() =>
-        total_partner_contents == 0
-          ? 0
-          : (total_partner_contents / total_mission_steps) * 100
-      ),
-      showModal = (type) => {
-        switch (type) {
-          case "show":
-            stepsModal.value = true;
-            break;
-          case "exit":
-            exitMission.value = true;
-            break;
-          case "upload":
-            uploadLinks.value = true;
-            break;
-        }
-      };
-
-    const getCurrentStep = () =>
-      current_mission_steps
-        ? mission.steps.find((e) => e.id == current_mission_steps)
-        : mission.steps[0];
-
-    const isContentReceivedOrApproved = (currentStep) =>
-      currentStep.content[0].status === "Content_received" ||
-      currentStep.content[0].status === "Content_approved";
-
-    const uploadBtn = () => {
-      const currentStep = getCurrentStep();
-      if (status.status !== "approved") return false;
-      if (!Object.keys(currentStep).length) return true;
-      return (
-        !currentStep.content.length || !isContentReceivedOrApproved(currentStep)
-      );
-    };
-
-    const actionsConfig = () => [
-      {
-        icon: "menu_open",
-        color: "black",
-        tooltip: t("missions.progress_actions.progress_tooltip"),
-        action: () => showModal("show"),
-        condition:
-          status.status !== "analyzing" && status.status !== "disapproved",
-      },
-      {
-        icon: "upload",
-        color: "primary",
-        tooltip: t("missions.progress_actions.content_tooltip"),
-        action: () => showModal("upload"),
-        condition: uploadBtn(),
-      },
-      {
-        icon: "exit_to_app",
-        color: "red",
-        tooltip: t("missions.progress_actions.exit_tooltip"),
-        action: () => showModal("exit"),
-        condition:
-          status.status !== "analyzing" && status.status !== "disapproved",
-      },
-    ];
-
-    const closeModalAndSendContent = () => {
-      stepsModal.value = false;
+const showModal = (type) => {
+  switch (type) {
+    case "show":
+      stepsModal.value = true;
+      break;
+    case "exit":
+      exitMission.value = true;
+      break;
+    case "upload":
       uploadLinks.value = true;
-    };
-
-    onMounted(() => {
-      const isShowFeedback = localStorage.getItem("showFeedBack");
-      if (isShowFeedback) {
-        const { slug } = JSON.parse(isShowFeedback);
-        if (slug == mission.slug) showModal("show");
-        localStorage.removeItem("showFeedBack");
-      }
-    });
-
-    return {
-      progress,
-      stepsModal,
-      uploadLinks,
-      exitMission,
-      showModal,
-      uploadBtn,
-      actionsConfig,
-      getCurrentStep,
-      showDeadlineBadge,
-      getBadgePaticipantColor,
-      closeModalAndSendContent,
-      closeModal: async () => {
-        emit("reload", false);
-        uploadLinks.value = false;
-        await fetchMissions().then(() => emit("reload", true));
-      },
-      progressLabel: computed(() => progress.value.toFixed(0) + "%"),
-    };
-  },
+      break;
+  }
 };
+
+const getCurrentStep = () =>
+  current_mission_steps
+    ? mission.steps.find((e) => e.id == current_mission_steps)
+    : mission.steps[0];
+
+const isContentReceivedOrApproved = (currentStep) =>
+  currentStep.content[0].status === "Content_received" ||
+  currentStep.content[0].status === "Content_approved";
+
+const uploadBtn = () => {
+  const currentStep = getCurrentStep();
+
+  if (status.status !== "approved") return false;
+  if (!Object.keys(currentStep).length) return true;
+  if (isExpired(currentStep.when_date)) return false;
+
+  return (
+    !currentStep.content.length || !isContentReceivedOrApproved(currentStep)
+  );
+};
+
+function isExpired(inputDate) {
+  // Verifica se a data de entrada é null ou undefined
+  if (!inputDate) return false;
+
+  const inputDateTime = new Date(inputDate);
+
+  if (isNaN(inputDateTime)) return false;
+
+  const currentDateTime = new Date();
+  return inputDateTime < currentDateTime;
+}
+
+const actionsConfig = () => [
+  {
+    icon: "menu_open",
+    color: "black",
+    tooltip: t("missions.progress_actions.progress_tooltip"),
+    action: () => showModal("show"),
+    condition: status.status !== "analyzing" && status.status !== "disapproved",
+  },
+  {
+    icon: "upload",
+    color: "primary",
+    tooltip: t("missions.progress_actions.content_tooltip"),
+    action: () => showModal("upload"),
+    condition: uploadBtn(),
+  },
+  {
+    icon: "exit_to_app",
+    color: "red",
+    tooltip: t("missions.progress_actions.exit_tooltip"),
+    action: () => showModal("exit"),
+    condition: status.status !== "analyzing" && status.status !== "disapproved",
+  },
+];
+
+const closeModalAndSendContent = () => {
+  stepsModal.value = false;
+  uploadLinks.value = true;
+};
+
+const closeModal = async () => {
+  emit("reload", false);
+  uploadLinks.value = false;
+  await fetchMissions().then(() => emit("reload", true));
+};
+
+onMounted(() => {
+  const isShowFeedback = localStorage.getItem("showFeedBack");
+  if (isShowFeedback) {
+    const { slug } = JSON.parse(isShowFeedback);
+    if (slug == mission.slug) showModal("show");
+    localStorage.removeItem("showFeedBack");
+  }
+});
 </script>
 
 <style scoped lang="scss">
