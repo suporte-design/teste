@@ -18,8 +18,8 @@
           class="q-pt-none q-mt-md bg-orange default-rounded q-ma-md q-pa-sm"
           v-if="
             currentStep(current, data).content.length &&
-              currentStep(current, data).content[0].status ==
-                'Content_to_be_improved'
+            currentStep(current, data).content[0].status ==
+              'Content_to_be_improved'
           "
         >
           <div class="q-ma-sm q-mb-md bg-white q-pa-md default-rounded">
@@ -39,7 +39,7 @@
           </div>
         </q-card-section>
         <q-card-section class="q-pt-none q-mt-md bg-grey-2 q-ma-md q-pa-md">
-          <div class="q-pa-sm text-justify ">
+          <div class="q-pa-sm text-justify">
             <span
               ><q-icon name="info" size="20px" class="q-mr-sm" />
               {{ $t("missions.progress_message") }}</span
@@ -95,7 +95,7 @@
                   >
                     <span v-html="d.todo" />
                   </div>
-                  <div class="row q-mb-md" style="margin-top: -20px;">
+                  <div class="row q-mb-md" style="margin-top: -20px">
                     <div
                       class="col-12 col-md-4 q-mt-md"
                       v-for="(t, i) in d.targets"
@@ -145,6 +145,7 @@
                 >
                   <p>{{ $t("missions.no_contents") }}</p>
                   <q-btn
+                    v-if="!isExpired(d.when_date)"
                     :icon="'upload'"
                     color="primary"
                     label="Enviar Conteúdo"
@@ -161,61 +162,59 @@
   </q-dialog>
 </template>
 
-<script>
+<script setup>
 import { getTargetIcon, getFinishDate } from "../helpers/script_helpers";
 import UploadedContentComponent from "./UploadedContentComponent.vue";
+import { defineProps, defineEmits } from "vue";
 
-export default {
-  name: "ShowStepsComponent",
-
-  components: {
-    UploadedContentComponent,
+defineProps({
+  data: {
+    type: Array,
+    required: true,
   },
-
-  props: {
-    data: {
-      type: Array,
-      required: true,
-    },
-    progress: {
-      type: Number,
-      required: true,
-    },
-    progressLabel: {
-      type: String,
-      required: true,
-    },
-    current: {
-      type: Number,
-      required: true,
-    },
-    start_current_step: {
-      type: Number,
-      required: true,
-    },
+  progress: {
+    type: Number,
+    required: true,
   },
-
-  emits: ["sendContent"],
-
-  setup(props, { emit }) {
-    const getIcon = (id, current) => {
-      if (!current) return "more_horiz";
-      return id < current
-        ? "done"
-        : id === current
-        ? "account_circle"
-        : "more_horiz";
-    };
-
-    const currentStep = (id, data) => {
-      return data.find((d) => d.id === id);
-    };
-
-    const sendContent = () => emit("sendContent");
-
-    return { getIcon, getTargetIcon, getFinishDate, currentStep, sendContent };
+  progressLabel: {
+    type: String,
+    required: true,
   },
+  current: {
+    type: Number,
+    required: true,
+  },
+  start_current_step: {
+    type: Number,
+    required: true,
+  },
+});
+
+const emit = defineEmits(["sendContent"]);
+
+const getIcon = (id, current) => {
+  if (!current) return "more_horiz";
+  return id < current
+    ? "done"
+    : id === current
+    ? "account_circle"
+    : "more_horiz";
 };
+
+const currentStep = (id, data) => data.find((d) => d.id === id);
+const sendContent = () => emit("sendContent");
+
+function isExpired(inputDate) {
+  // Verifica se a data de entrada é null ou undefined
+  if (!inputDate) return false;
+
+  const inputDateTime = new Date(inputDate);
+
+  if (isNaN(inputDateTime)) return false;
+
+  const currentDateTime = new Date();
+  return inputDateTime < currentDateTime;
+}
 </script>
 
 <style lang="scss" scoped>
