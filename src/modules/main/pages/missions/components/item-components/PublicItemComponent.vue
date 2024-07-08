@@ -1,6 +1,6 @@
 <template>
   <div
-    class="q-mt-md default-shadow default-card-border  q-pa-md default-rounded"
+    class="q-mt-md default-shadow default-card-border q-pa-md default-rounded"
     :class="tab == 'finished' ? 'bg-grey-3' : 'bg-white'"
   >
     <div class="row">
@@ -43,7 +43,7 @@
           <q-space />
           <div>
             <q-img
-              style="width: 60px; margin-top: -10px;"
+              style="width: 60px; margin-top: -10px"
               v-if="$q.platform.is.desktop"
               :src="mission.partner.logo_foto_link"
             />
