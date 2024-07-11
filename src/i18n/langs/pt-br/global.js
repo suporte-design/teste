@@ -3,6 +3,7 @@ export default {
   products: "Produtos",
   total: "Total",
   quantity: "Quantidade",
+  ethnicity_id: "Etnia",
   quantity_canceled: "Quantidade Cancelada",
   canceled_exchanged_products: "Produtos Cancelados ou Trocados",
   subtotal: "Subtotal",

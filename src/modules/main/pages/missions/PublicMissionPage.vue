@@ -76,15 +76,12 @@ export default {
       tab = ref("notEnrolled"),
       q = useQuasar();
 
-    const {
-        getPublicMissions,
-        getPublicFinished,
-        getPublicHeader,
-      } = useGetters([
-        "getPublicMissions",
-        "getPublicFinished",
-        "getPublicHeader",
-      ]),
+    const { getPublicMissions, getPublicFinished, getPublicHeader } =
+        useGetters([
+          "getPublicMissions",
+          "getPublicFinished",
+          "getPublicHeader",
+        ]),
       {
         fetchPublicMissions,
         fetchPublicFinished,
@@ -111,7 +108,10 @@ export default {
           : { slug: slug.value, page: value, vigente: true };
 
       if (tab === "notEnrolled") fetchPublicMissions(routeParams);
-      else fetchPublicFinished(routeParams);
+      else {
+        delete routeParams.vigente;
+        fetchPublicFinished(routeParams);
+      }
     };
 
     onMounted(async () => {
