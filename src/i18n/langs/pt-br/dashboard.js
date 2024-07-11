@@ -87,7 +87,7 @@ export default {
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Meus Programas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
     },
     my_companies_tooltip:
-      "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em até cinco programas.<br/>Acesse seus programas em <b>Meus Programas</b>.",
+      "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em até seis programas.<br/>Acesse seus programas em <b>Meus Programas</b>.",
   },
 
   drive: {
