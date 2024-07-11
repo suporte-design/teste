@@ -34,7 +34,7 @@ export default {
   celular: yup.string().celular().required().label(labels.cel),
   celular_pj: yup.string().celular().required().label(labels.cel),
   sex: yup.object().label(labels.sex).nullable(),
-  ethnicity: yup.object().required().label(labels.ethnicity).nullable(),
+  ethnicity: yup.object().label(labels.ethnicity).nullable(),
   race: yup.string().label(labels.race),
   pf_nascimento: yup
     .string()

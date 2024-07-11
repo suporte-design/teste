@@ -24,7 +24,7 @@
 
         <q-card-section class="q-pt-none q-mt-md">
           <div
-            style="border-radius: 5px;"
+            style="border-radius: 5px"
             class="bg-grey-4 q-pa-md text-justify q-mb-lg"
           >
             <div
@@ -66,7 +66,7 @@
               <span v-html="step.todo" />
             </div>
 
-            <div class="row q-mb-md " style="margin-top: -20px;">
+            <div class="row q-mb-md" style="margin-top: -20px">
               <div
                 class="col-12 col-md-4 q-mt-md"
                 v-for="(t, i) in step.targets"
@@ -153,10 +153,10 @@
                   <div class="text-center q-pa-lg">
                     <q-img
                       src="/missions-icons/upload.png"
-                      style="width: 100px;"
+                      style="width: 100px"
                     />
                   </div>
-                  <div class="text-center ">
+                  <div class="text-center">
                     <div
                       class="text-weight-bolder"
                       v-html="$t('missions.upload_title')"
@@ -322,13 +322,13 @@ export default {
     const handleUploadFile = () => {
       const fileAttributes = getFileAttributes(file.value);
 
-      return fetchTemporaryUploadLinks(fileAttributes).then(() => {
+      return fetchTemporaryUploadLinks(fileAttributes).then(() =>
         fetchUploadFileToS3(
           getTemporaryUploadLinks.value.url_pre_signed,
           file.value,
           fileAttributes
-        );
-      });
+        )
+      );
     };
 
     const handlePayload = () => {
@@ -367,23 +367,34 @@ export default {
         // Subida de arquivos na AWS
         if (tab_labels.value.includes("upload")) {
           console.log("uploading file");
-          await handleUploadFile();
+          await handleUploadFile()
+            .then(() => createContentAction())
+            .catch(() => {
+              notifyError(
+                "Falha ao realizar upload do conteúdo. <br/>Entre em contado com o suporte <b>suporte@flip.net.br</b>"
+              );
+              in_request.value = false;
+            });
+        } else {
+          createContentAction();
         }
-
-        let payloadCreateContent = handlePayload();
-
-        fetchCreateContent({
-          mission_todo_id: props.step.id,
-          mission_id: props.step.mission_id,
-          content_posted: JSON.stringify(payloadCreateContent),
-        })
-          .then(() => {
-            notifySuccess(t("missions.validations.success"));
-            emit("close");
-            clearData();
-          })
-          .finally(() => (in_request.value = false));
       }
+    };
+
+    const createContentAction = () => {
+      let payloadCreateContent = handlePayload();
+
+      fetchCreateContent({
+        mission_todo_id: props.step.id,
+        mission_id: props.step.mission_id,
+        content_posted: JSON.stringify(payloadCreateContent),
+      })
+        .then(() => {
+          notifySuccess(t("missions.validations.success"));
+          emit("close");
+          clearData();
+        })
+        .finally(() => (in_request.value = false));
     };
 
     const getFileAttributes = (file) => {
