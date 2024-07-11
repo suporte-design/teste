@@ -513,10 +513,10 @@ export const fetchSpread = ({ dispatch }) => {
   });
 };
 
-export const fetchRewardTotalSales = ({ commit }) => {
+export const fetchRewardTotalSales = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .rewardTotalSales()
+      .rewardTotalSales({ ...payload })
       .then(async (resource) => {
         commit(types.SET_TOTAL_SALES, resource);
         resolve();
@@ -527,10 +527,10 @@ export const fetchRewardTotalSales = ({ commit }) => {
   });
 };
 
-export const fetchRewardPointsReceived = ({ commit }) => {
+export const fetchRewardPointsReceived = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .rewardPointsReceived()
+      .rewardPointsReceived({ ...payload })
       .then(async (resource) => {
         commit(types.SET_POINTS_RECEIVED, resource);
         resolve();
@@ -539,10 +539,10 @@ export const fetchRewardPointsReceived = ({ commit }) => {
   });
 };
 
-export const fetchRewardPointsExpireSoon = ({ commit }) => {
+export const fetchRewardPointsExpireSoon = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .rewardPointsExpireSoon(null, { inNexMonths: 3 })
+      .rewardPointsExpireSoon({ ...payload }, { inNexMonths: 3 })
       .then(async (resource) => {
         commit(types.SET_POINTS_EXPIRED, resource);
         resolve();
@@ -551,10 +551,10 @@ export const fetchRewardPointsExpireSoon = ({ commit }) => {
   });
 };
 
-export const fetchRewardPointsRescued = ({ commit }) => {
+export const fetchRewardPointsRescued = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
-      .rewardPointsRescued()
+      .rewardPointsRescued({ ...payload })
       .then(async (resource) => {
         commit(types.SET_POINTS_RESCUE, resource);
         resolve();
@@ -567,14 +567,15 @@ export const fetchRewardPointsRescued = ({ commit }) => {
 };
 
 export const fetchWidgetsServices = ({ dispatch }, payload) => {
-  console.log(payload);
+  const payloadGet = payload ? payload.getServices : {};
+  const payloadPost = payload ? payload.postServices : {};
 
   return Promise.all([
-    dispatch("fetchRewardBalance"),
-    dispatch("fetchRewardTotalSales"),
-    dispatch("fetchRewardPointsReceived"),
-    dispatch("fetchRewardPointsExpireSoon"),
-    dispatch("fetchRewardPointsRescued"),
+    dispatch("fetchRewardBalance", payloadGet || {}),
+    dispatch("fetchRewardTotalSales", payloadPost || {}),
+    dispatch("fetchRewardPointsReceived", payloadGet || {}),
+    dispatch("fetchRewardPointsExpireSoon", payloadGet || {}),
+    dispatch("fetchRewardPointsRescued", payloadGet || {}),
   ]);
 };
 
