@@ -1,5 +1,8 @@
 <template>
-  <div v-if="getCompaniesList.length" class="q-mb-lg">
+  <div
+    v-if="getCompaniesRegisteredList.length <= 7 && getCompaniesList.length"
+    class="q-mb-lg"
+  >
     <DashAreaComponent
       v-if="!in_request"
       :titleBorder="false"
@@ -59,5 +62,6 @@ defineProps({
 
 const $q = useQuasar();
 
-const { getCompaniesList } = homeNamespace.useGetters(["getCompaniesList"]);
+const { getCompaniesList, getCompaniesRegisteredList } =
+  homeNamespace.useGetters(["getCompaniesList", "getCompaniesRegisteredList"]);
 </script>
