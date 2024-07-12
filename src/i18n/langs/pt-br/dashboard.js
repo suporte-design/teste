@@ -88,6 +88,8 @@ export default {
     },
     my_companies_tooltip:
       "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em até sete programas.<br/>Acesse seus programas em <b>Meus Programas</b>.",
+
+    my_companies_help: `Caso você já tenha cadastro em uma das marcas abaixo, clique em "inscrever-se" para que o sistema traga suas informações para esse espaço.`,
   },
 
   drive: {

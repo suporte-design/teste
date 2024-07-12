@@ -7,6 +7,7 @@
       v-if="!in_request"
       :titleBorder="false"
       :title="$t('dashboard.flip.my_companies')"
+      :tooltipText="$t('dashboard.flip.my_companies_help')"
     >
       <div class="row">
         <div
