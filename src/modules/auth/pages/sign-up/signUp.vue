@@ -143,6 +143,8 @@ const fetchParam = (slug, param) => {
 };
 
 onMounted(() => {
+  if (route.params.slug == "flipnet") router.push({ name: "login" });
+
   bar.value.start();
   fetchSignUpSkeleton().then(() => {
     inRequest.value = false;

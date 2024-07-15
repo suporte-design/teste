@@ -42,7 +42,7 @@ import Register from "@/modules/auth/pages/sign-up/v2/components/register";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import { useReCaptcha } from "vue-recaptcha-v3";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import { ref, onMounted } from "vue";
 import Cookies from "js-cookie";
 
@@ -50,6 +50,7 @@ const { useActions, useGetters } = createNamespacedHelpers("auth");
 
 const bar = ref(null),
   router = useRouter(),
+  route = useRoute(),
   inRequest = ref(true),
   blacklistedData = ref({}),
   blacklisted_register = ref(false),
@@ -123,6 +124,8 @@ const whenValidatedBlacklisted = (values) => {
 };
 
 onMounted(() => {
+  if (route.params.slug == "flipnet") router.push({ name: "login" });
+
   bar.value.start();
   fetchSignUpSkeleton().then(() => {
     inRequest.value = false;
