@@ -22,6 +22,30 @@ export const formatPeriod = (period) => {
   return { created_at_end, created_at_begin };
 };
 
+export const formatPeriodByMonths = (period) => {
+  const startDate = moment();
+  const dateFormat = "YYYY-MM-DD";
+
+  let created_at_begin, created_at_end;
+
+  if (period === "current_month") {
+    created_at_end = startDate.format(dateFormat);
+    created_at_begin = startDate.startOf("month").format(dateFormat);
+  } else if (period === "last_month") {
+    created_at_begin = startDate
+      .subtract(1, "month")
+      .startOf("month")
+      .format(dateFormat);
+    created_at_end = moment(created_at_begin).endOf("month").format(dateFormat);
+  } else {
+    throw new Error(
+      'Invalid period type. Supported values are "current_month" or "last_month".'
+    );
+  }
+
+  return { created_at_end, created_at_begin };
+};
+
 export const formatTimestamp = (date) =>
   moment(date).format("YYYY-MM-DD HH:mm:ss");
 
