@@ -4,6 +4,7 @@ import moment from "moment";
 import {
   showNotifyFailToResponses,
   showFailMessages,
+  showFailMessagesTeste,
 } from "@/shared/helpers/notify";
 
 /**
@@ -326,7 +327,7 @@ export const fetchTotalOrders = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     let payloadToSend = {
       period: "all",
-      status: ["apv", "fat"]
+      status: ["apv", "fat"],
     };
 
     dispatch("setInRequestDash", {
@@ -840,7 +841,7 @@ export const fetchAssociateWithoutValidation = ({}, payload) => {
       .subscribeWithoutValidation(payload)
       .then(() => resolve())
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        showFailMessagesTeste(error);
         reject(error);
       });
   });
