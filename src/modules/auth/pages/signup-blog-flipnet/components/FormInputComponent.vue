@@ -3,6 +3,7 @@
   <q-input
     dense
     filled
+    ref="inputRef"
     lazy-rules="ondemand"
     v-model="input.value"
     :rules="input.rules"
@@ -15,6 +16,7 @@
 
 <script setup>
 import { defineProps, ref, watch, defineEmits } from "vue";
+import { isValidFullName } from "../../../../../shared/helpers/isValid/isValidFullName";
 
 const emit = defineEmits(["input-change"]);
 
@@ -26,6 +28,26 @@ const props = defineProps({
 });
 
 const input = ref({ ...props.stepInput });
+const inputRef = ref(null)
 
-watch(input.value, (newValue) => emit("input-change", newValue));
+// Watch para monitorar mudanças no input e validar
+watch(input.value, (newValue) => {
+ const inputName = input.value.name;
+
+ inputValidation(inputName, newValue.value)
+
+ emit("input-change", newValue)
+});
+
+
+// Função de validação do input
+function inputValidation(inputName, value) {
+
+  if ( inputName === "nome" && isValidFullName(value) ) {
+    inputRef.value.resetValidation()
+  } else if ( inputName !== "nome" ) {
+    inputRef.value.resetValidation()
+  }
+
+}
 </script>

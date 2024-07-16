@@ -83,9 +83,6 @@ h6 {
     margin: 0px;
 }
 
-body {
-    overflow: hidden;
-}
 
 .max-width {
     max-width: 1167px;

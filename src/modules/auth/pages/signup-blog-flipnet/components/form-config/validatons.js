@@ -1,3 +1,4 @@
+import { isValidFullName } from "../../../../../../shared/helpers/isValid/isValidFullName";
 import {
   validateCelular,
   validateCPF,
@@ -24,6 +25,12 @@ async function validateField(validator, value, slug = "flipnet") {
     });
 
   return success || failMessage;
+}
+
+export function fullNameRule(value) {
+  if ( !isValidFullName(value) ) {
+    return t("signup.fields.invalid_fullname")
+  }
 }
 
 export function emailRule(value, slug) {
