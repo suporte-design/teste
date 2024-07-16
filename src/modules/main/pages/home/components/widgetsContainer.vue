@@ -50,7 +50,11 @@
 </template>
 
 <script setup>
-import { formatPeriod, formatDate } from "@/shared/helpers/numbersManipulation";
+import {
+  formatPeriod,
+  formatPeriodByMonths,
+  formatDate,
+} from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Widget from "@/modules/main/pages/home/components/widget";
 import { useI18n } from "vue-i18n";
@@ -75,6 +79,14 @@ const options = reactive([
   {
     label: t("sales.yesterday"),
     value: 1,
+  },
+  {
+    label: t("Mês atual"),
+    value: "current_month",
+  },
+  {
+    label: t("Mês passado"),
+    value: "last_month",
   },
   ...[7, 15, 30, 60, 90].map((n) => ({
     label: t("sales.lasted_n_days", { n }),
@@ -119,7 +131,12 @@ const getPeriods = (formattedPeriod) => {
 };
 
 watch(modelPeriod, (newValue) => {
-  periodData.value = newValue != null ? formatPeriod(newValue.value) : null;
+  periodData.value =
+    newValue != null
+      ? newValue.value == "current_month" || newValue.value == "last_month"
+        ? formatPeriodByMonths(newValue.value)
+        : formatPeriod(newValue.value)
+      : null;
   fetchWidgetsServices(getPeriods(periodData.value));
 });
 
