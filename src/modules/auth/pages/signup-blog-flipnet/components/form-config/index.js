@@ -4,6 +4,7 @@ import {
   cpfRule,
   dateRule,
   emailRule,
+  fullNameRule,
   requiredRule,
   slugRule,
 } from "./validatons";
@@ -28,7 +29,10 @@ export const formFields = [
         mask: undefined,
         caption: undefined,
         placeholder: undefined,
-        rules: [(val) => requiredRule(val, t("signup.fields.complete_name"))],
+        rules: [
+          (val) => requiredRule(val, t("signup.fields.complete_name")),
+          (val) => fullNameRule(val)
+        ],
       },
       {
         name: "email",
