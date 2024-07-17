@@ -4,6 +4,7 @@ import moment from "moment";
 import {
   showNotifyFailToResponses,
   showFailMessages,
+  showFailMessagesTeste,
 } from "@/shared/helpers/notify";
 
 /**
@@ -853,7 +854,7 @@ export const fetchAssociateWithoutValidation = ({}, payload) => {
       .subscribeWithoutValidation(payload)
       .then(() => resolve())
       .catch((error) => {
-        showNotifyFailToResponses(error);
+        showFailMessagesTeste(error);
         reject(error);
       });
   });

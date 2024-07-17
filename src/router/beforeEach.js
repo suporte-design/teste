@@ -8,6 +8,7 @@ import { setCustomLayout } from "@/shared/helpers/customLayoutHelper";
 import { baseURL } from "@/shared/http/api";
 import axios from "axios";
 import { getParams } from "../shared/helpers/getParams";
+import { deleteLocalToken } from "../modules/auth/storage";
 
 // import { useGtm } from "@/shared/helpers/gtmHelper";
 
@@ -26,12 +27,21 @@ const SET_TOKEN_ROUTE_NAME = "save.token";
  * @returns {Promise<*>}
  */
 export default async (to, from, next) => {
-  let routeData = to.fullPath.split("/"),
-    lastRoute = from.fullPath.split("/");
+  let currentFullPath = to.fullPath,
+  routeData = currentFullPath.split("/"),
+  lastRoute = from.fullPath.split("/");
 
-  if (routeData.includes("login") && routeData[2] != lastRoute[2]) {
+  if ( routeData.includes("login") && routeData[2] != lastRoute[2] ) {
     deleteSwitchCompanies();
     await checkPartnerSlug(to.params.slug);
+    return next();
+  }
+
+  if ( currentFullPath.includes('/recover/confirm') ) {
+    deleteSwitchCompanies();
+    deleteLocalToken()
+    await checkPartnerSlug(to.params.slug);
+
     return next();
   }
 

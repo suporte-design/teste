@@ -68,3 +68,11 @@ export const showFailMessages = (messages) => {
     notifyError(message, false);
   });
 };
+
+export const showFailMessagesTeste = (errors) => {
+  Object.values(errors).forEach((messagesArray) => {
+    Object.values(messagesArray).forEach((message) => {
+      notifyError(message[0], false);
+    });
+  });
+};

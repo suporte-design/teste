@@ -33,28 +33,6 @@ export default {
   });
 
   onMounted(() => {
-    // setTimeout( async () => {
-    //   if ( flipPWA.promptInstall ) {
-    //     try {
-    //       await pwa.addListeners();
-          
-    //       setTimeout(() => {
-    //         $q.dialog({
-    //           component: infoPwa,
-    //           persistent: true,
-    //           componentProps: {
-    //             install: async () => {
-    //               pwa.install()
-    //             }
-    //           }
-    //         })
-    //       })
-    //     } catch (error) {
-    //       console.log('Error PWA INIT', error)
-    //     }
-    //   }
-    // }, 2500)
-    
     if (route.query.message) {
       $q.notify({
           progress: true,

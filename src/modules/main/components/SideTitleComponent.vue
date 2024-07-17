@@ -24,7 +24,12 @@
             color="dark"
           >
             <show-up-video :clicked-count="clicked_count" :url="video_url" />
-            <q-tooltip v-if="tooltip" class="bg-dark" :offset="[10, 10]">
+            <q-tooltip
+              v-if="tooltip"
+              class="bg-dark"
+              :offset="[10, 10]"
+              style="width: 350px; text-align: justify"
+            >
               {{ tooltip }}
             </q-tooltip>
           </q-btn>
