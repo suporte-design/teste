@@ -42,7 +42,7 @@
     :data="dataToValidateOrVerify"
     @changeOrVerify="showEmailModal = false"
   />
-  
+
   <ValidateOrChangeCelular
     v-if="showCelularModal"
     v-model="showCelularModal"

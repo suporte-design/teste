@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="getCompaniesRegisteredList.length <= 7 && getCompaniesList.length"
+    v-if="getCompaniesRegisteredList.length <= 15 && getCompaniesList.length"
     class="q-mb-lg"
   >
     <DashAreaComponent
