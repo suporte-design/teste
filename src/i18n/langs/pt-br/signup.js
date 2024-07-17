@@ -16,6 +16,7 @@ export default {
   fields: {
     email: "Email",
     complete_name: "Nome completo",
+    invalid_fullname: "Insira seu Nome completo",
     fantasy_name: "Nome fantasia",
     celular: "Celular",
     cpf: "CPF",
