@@ -59,7 +59,7 @@
             <q-card-section class="q-pt-none q-mt-md">
               <div
                 class="bg-grey-4 q-pa-md text-justify q-mb-md"
-                style="border-radius: 5px;"
+                style="border-radius: 5px"
                 v-html="
                   $t(`account.validate_or_change.${field.type}.label_step_1`)
                 "
@@ -82,7 +82,7 @@
             <q-card-section class="q-pt-none" v-if="!isValid">
               <div
                 class="bg-red-2 q-pa-md text-justify q-mb-md"
-                style="border-radius: 5px;"
+                style="border-radius: 5px"
                 v-html="$t(errorMessage)"
               />
             </q-card-section>
@@ -137,7 +137,7 @@ export default defineComponent({
     ]);
 
     const submit = () => {
-      (props.field.value == "email"
+      (props.field.type == "email"
         ? validateEmail(newValue.value)
         : validateCelular(newValue.value)
       )
@@ -145,7 +145,7 @@ export default defineComponent({
           isValid.value = true;
           in_request.value = true;
           updateUserPartnerAction(
-            props.field.value == "email"
+            props.field.type == "email"
               ? { email: newValue.value }
               : { celular: newValue.value }
           )
@@ -162,8 +162,12 @@ export default defineComponent({
             .finally(() => (in_request.value = false));
         })
         .catch(({ errors }) => {
+          alert(props.field.type);
           errorMessage.value =
-            props.field.value == "email" ? errors.email[0] : errors.celular[0];
+            props.field.type == "email" ? errors.email[0] : errors.celular[0];
+
+          console.log(errorMessage.value);
+
           isValid.value = false;
         });
     };
