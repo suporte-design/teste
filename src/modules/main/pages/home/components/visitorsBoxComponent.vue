@@ -73,9 +73,11 @@
         :animateOnUpdate="true"
       />
     </q-card>
+    <!--    
     <div class="text-grey-7" style="font-size: 8pt">
       {{ $t("dashboard.explaining_text") }}
     </div>
+  -->
   </div>
 </template>
 
