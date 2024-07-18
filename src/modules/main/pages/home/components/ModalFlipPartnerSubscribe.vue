@@ -9,7 +9,7 @@
       </q-bar>
       <q-card-section v-if="step == 0">
         <div class="q-pr-md q-pl-md text-center">
-          <img :src="data.logo_foto_link" />
+          <img :src="data.logo_foto_link" style="width: 220px" />
         </div>
         <div class="terms-content scroll" v-if="data.biography">
           <quill-editor
@@ -20,7 +20,7 @@
         </div>
         <div
           v-else
-          class="text-justify q-mt-md q-mb-md q-pa-md"
+          class="text-justify q-mb-md q-pa-md"
           v-html="$t('dashboard.flip.subscribe_msg', { name: data.nome })"
         />
         <div
