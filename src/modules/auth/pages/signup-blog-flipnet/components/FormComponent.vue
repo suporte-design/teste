@@ -1,5 +1,17 @@
 <template>
   <q-card class="form">
+    <p class="flex justify-start items-center btn-my-account">
+      <span> Você já possui uma conta? </span>
+      <a
+        style="color: #000"
+        class="anchor-link-external"
+        target="_blank"
+        :href="baseFrontUrl + '/flipnet/login'"
+        rel="noopener noreferrer"
+        >Entrar</a
+      >
+    </p>
+    <hr class="q-my-md" />
     <FormTopComponent :step="step" />
     <q-form @submit="onSubmit" greedy>
       <q-card-section>
@@ -11,18 +23,6 @@
           :selectedPartnerType="selectedPartnerType"
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
-        <hr class="q-mt-md" />
-        <p class="flex justify-start items-center">
-          <span> Você já possui uma conta? </span>
-          <a
-            style="color: #000"
-            class="anchor-link-external"
-            target="_blank"
-            :href="baseFrontUrl + '/flipnet/login'"
-            rel="noopener noreferrer"
-            >Entrar</a
-          >
-        </p>
       </q-card-section>
     </q-form>
   </q-card>
