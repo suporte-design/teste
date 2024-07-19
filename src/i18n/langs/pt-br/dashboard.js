@@ -38,7 +38,8 @@ export default {
   more_info: "(Ver detalhes)",
   tooltip_message: {
     reward_points_received: "Histórico de créditos recebidos",
-    reward_total_sales: "Total geral de vendas faturadas.",
+    reward_total_sales:
+      "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
     reward_points_balance:
