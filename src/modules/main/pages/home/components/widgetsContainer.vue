@@ -1,4 +1,27 @@
 <template>
+  <div class="q-mb-md q-mt-md row q-col-gutter-md">
+    <div class="col-12 col-md-2">
+      <q-select
+        outlined
+        clearable
+        color="black"
+        class="bg-white"
+        v-model="modelPeriod"
+        :options="options"
+        :disable="disabled"
+        :label="$t('global.period')"
+      />
+    </div>
+    <div class="col-12 col-md-10">
+      <q-badge
+        color="grey-7"
+        class="q-pl-md q-pr-md full-height"
+        v-if="periodData"
+      >
+        {{ getLabel(periodData) }}
+      </q-badge>
+    </div>
+  </div>
   <div class="row q-col-gutter-none justify-between bg-white widget-containers">
     <div
       class="column wc items-center relative-position"
@@ -26,47 +49,98 @@
   </div>
 </template>
 
-<script>
-import Widget from "@/modules/main/pages/home/components/widget";
-import { onMounted } from "vue";
+<script setup>
+import {
+  formatPeriod,
+  formatPeriodByMonths,
+  formatDate,
+} from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import Widget from "@/modules/main/pages/home/components/widget";
+import { useI18n } from "vue-i18n";
+import { onMounted, reactive, ref, watch } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 
-export default {
-  components: { Widget },
+const { widgets } = useGetters({ widgets: "getWidgets" });
 
-  setup() {
-    const { widgets } = useGetters({
-        widgets: "getWidgets",
-      }),
-      {
-        fetchRewardBalance,
-        fetchRewardTotalSales,
-        fetchRewardPointsReceived,
-        fetchRewardPointsExpireSoon,
-        fetchRewardPointsRescued,
-      } = useActions([
-        "fetchRewardBalance",
-        "fetchRewardTotalSales",
-        "fetchRewardPointsReceived",
-        "fetchRewardPointsExpireSoon",
-        "fetchRewardPointsRescued",
-      ]);
+const { fetchWidgetsServices } = useActions(["fetchWidgetsServices"]);
 
-    onMounted(() => {
-      fetchRewardBalance();
-      fetchRewardTotalSales();
-      fetchRewardPointsReceived();
-      fetchRewardPointsExpireSoon();
-      fetchRewardPointsRescued();
-    });
+const { t } = useI18n();
 
-    return {
-      widgets,
-    };
+const periodData = ref(null);
+const modelPeriod = ref(null);
+
+const options = reactive([
+  {
+    label: t("sales.today"),
+    value: 0,
   },
+  {
+    label: t("sales.yesterday"),
+    value: 1,
+  },
+  {
+    label: t("Mês atual"),
+    value: "current_month",
+  },
+  {
+    label: t("Mês passado"),
+    value: "last_month",
+  },
+  ...[7, 15, 30, 60, 90].map((n) => ({
+    label: t("sales.lasted_n_days", { n }),
+    value: n,
+  })),
+]);
+
+const getLabel = (period) => {
+  if (period) {
+    const hoje = new Date();
+    const ano = hoje.getFullYear().toString().slice(-2);
+    const mes = `${hoje.getMonth() + 1}`.padStart(2, "0");
+    const dia = `${hoje.getDate()}`.padStart(2, "0");
+    const dataFormatada = `${ano}-${mes}-${dia}`;
+
+    const equalDates = period.created_at_end == period.created_at_begin;
+
+    return equalDates && period.created_at_end == dataFormatada
+      ? t("sales.today")
+      : equalDates && period.created_at_end != dataFormatada
+      ? `Data: ${formatDate(period.created_at_begin)}`
+      : `De ${formatDate(period.created_at_begin)} até ${formatDate(
+          period.created_at_end
+        )}`;
+  }
 };
+
+const getPeriods = (formattedPeriod) => {
+  if (formattedPeriod == null) return {};
+
+  const getServices = {
+    start_date: formattedPeriod.created_at_begin,
+    end_date: formattedPeriod.created_at_end,
+  };
+
+  const postServices = {
+    begin_at: formattedPeriod.created_at_begin,
+    end_at: formattedPeriod.created_at_end,
+  };
+
+  return { getServices, postServices };
+};
+
+watch(modelPeriod, (newValue) => {
+  periodData.value =
+    newValue != null
+      ? newValue.value == "current_month" || newValue.value == "last_month"
+        ? formatPeriodByMonths(newValue.value)
+        : formatPeriod(newValue.value)
+      : null;
+  fetchWidgetsServices(getPeriods(periodData.value));
+});
+
+onMounted(() => fetchWidgetsServices());
 </script>
 
 <style lang="scss" scoped>
@@ -79,6 +153,7 @@ export default {
   top: 10%;
   left: 0;
 }
+
 .widget-containers {
   .wc {
     max-width: 300px;
