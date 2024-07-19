@@ -1,12 +1,13 @@
 <template>
   <div
-    v-if="getCompaniesRegisteredList.length < 6 && getCompaniesList.length"
+    v-if="getCompaniesRegisteredList.length <= 7 && getCompaniesList.length"
     class="q-mb-lg"
   >
     <DashAreaComponent
       v-if="!in_request"
       :titleBorder="false"
       :title="$t('dashboard.flip.my_companies')"
+      :tooltipText="$t('dashboard.flip.my_companies_help')"
     >
       <div class="row">
         <div
