@@ -81,7 +81,7 @@
             <div v-if="checkIfPartnerAllowsPWA && isMobile">
               <div
                 v-if="
-                  (isApple() && !checkIfIsPWA && !pwaInstalledApple) ||
+                  (isApple() && isSafari && !checkIfIsPWA && !pwaInstalledApple) ||
                   (pwaInstallationStatus && !checkIfIsPWA)
                 "
               >
@@ -144,6 +144,10 @@ export default {
     checkIfIsPWA: {
       type: String,
     },
+    isSafari: {
+      type: Boolean,
+      required: true
+    }
   },
 
   components: { Avatar },

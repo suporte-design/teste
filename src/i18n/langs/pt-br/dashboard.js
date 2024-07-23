@@ -59,7 +59,7 @@ export default {
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
-    my_companies: "Programas",
+    my_companies: "Marcas",
     opportunities: "Missões ativas",
     last_missions: "Últimas missões",
     missions_msg:
@@ -88,7 +88,7 @@ export default {
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Minhas marcas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
     },
     my_companies_tooltip:
-      "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em alguns programas.<br/>Acesse seus programas em <b>Minhas marcas</b>.",
+      "Encontre marcas para se tornar parceiro. Nesta fase BETA, você poderá inscrever-se em apenas algumas marcas. <br/>Acesse clicando em <b>Minhas marcas</b>.",
 
     my_companies_help: `Caso você já tenha cadastro em uma das marcas abaixo, clique em "inscrever-se" para que o sistema traga suas informações para esse espaço.`,
   },
@@ -112,7 +112,7 @@ export default {
 
   img_no_content: "Imagem não disponível",
 
-  cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Programas"</b>.`,
+  cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Marcas"</b>.`,
   subs_progress_alert: `Verificamos que seu cadastro está <b>Em análise</b> na marca <b>{ programa }</b>. Fique atento(a), assim que for aprovado(a) poderá visualizar mais informações sobre as missões da marca.`,
   redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };
