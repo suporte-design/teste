@@ -18,21 +18,14 @@
             :ripple="false"
             flat
             round
-            v-if="tooltip || video_url"
+            v-if="video_url"
             @click="onTooltipClick"
             icon="helper"
             color="dark"
           >
             <show-up-video :clicked-count="clicked_count" :url="video_url" />
-            <q-tooltip
-              v-if="tooltip"
-              class="bg-dark"
-              :offset="[10, 10]"
-              style="width: 350px; text-align: justify"
-            >
-              {{ tooltip }}
-            </q-tooltip>
           </q-btn>
+          <tooltip v-else-if="tooltip" :tooltip_message="tooltip" />
         </span>
       </span>
       <slot></slot>
@@ -43,11 +36,12 @@
 <script>
 import ShowUpVideo from "@/modules/main/components/showUpVideo";
 import { ref } from "vue";
+import tooltip from "./tooltip.vue";
 
 export default {
   name: "SideTitleComponent",
 
-  components: { ShowUpVideo },
+  components: { ShowUpVideo, tooltip },
 
   props: {
     titleClass: {
