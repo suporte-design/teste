@@ -4,6 +4,7 @@ export default {
   connect_with: "Conecte-se com: ",
   create_with: "Cadastre-se com: ",
   forgetPassword: "Esqueci Minha Senha",
+  problemLoggingAccount: "Problemas para entrar na sua conta?",
   createAccount: "Criar uma conta",
   recover: {
     error: {
