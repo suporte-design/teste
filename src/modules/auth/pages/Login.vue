@@ -37,6 +37,12 @@
           />
         </Field>
       </div>
+      <div v-if="recaptchaErrorMessage">
+        <p class="q-py-sm q-mt-lg q-mb-none">
+          Problemas para entrar na sua conta? 
+          <a @click="refreshThePage" style="cursor: pointer; text-decoration: underline">Tente atualizar a página</a>.
+        </p>
+      </div>
       <q-btn
         class="q-mt-md full-width no-shadow"
         color="dark"
@@ -120,7 +126,10 @@ export default defineComponent({
       disapprovedModal = ref(false),
       disapprovedMsg = ref(""),
       hasLoginRoute = ref(""),
+      recaptchaErrorMessage = ref(false),
       hasOtherSignUp = ref("application");
+
+    const refreshThePage = () => location.reload()
 
     const schema = (() => {
       const { emailLogin, password } = rules;
@@ -161,8 +170,15 @@ export default defineComponent({
           if ("disapproved" in error.errors) {
             disapprovedMsg.value = error.errors.disapproved.pop();
             disapprovedModal.value = true;
-          } else showFailMessages(error.errors);
-          actions.setFieldValue("password", "");
+          } else {
+            showFailMessages(error.errors);
+            actions.setFieldValue("password", "");
+
+            const isRecaptchaError = error.errors?.recaptcha_response
+
+            recaptchaErrorMessage.value = isRecaptchaError.length > 0 && isRecaptchaError[0].includes('Recaptcha') ? true : false
+
+          }
         })
         .finally(() => (in_request.value = false));
     };
@@ -203,6 +219,8 @@ export default defineComponent({
     });
 
     return {
+      refreshThePage,
+      recaptchaErrorMessage,
       labels,
       schema,
       partner,
