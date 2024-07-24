@@ -39,8 +39,8 @@
       </div>
       <div v-if="recaptchaErrorMessage">
         <p class="q-py-sm q-mt-lg q-mb-none">
-          <span v-html="$t('login.recaptchaErrorMessage')" />
-          <a @click="refreshThePage" style="cursor: pointer; text-decoration: underline"> Tente atualizar a página</a>.
+          <span v-html="$t('login.problemLoggingAccount')" />
+          <a @click="refreshThePage" style="cursor: pointer; text-decoration: underline; margin-left: 5px">Tente atualizar a página</a>.
         </p>
       </div>
       <q-btn

@@ -4,7 +4,7 @@ export default {
   connect_with: "Conecte-se com: ",
   create_with: "Cadastre-se com: ",
   forgetPassword: "Esqueci Minha Senha",
-  recaptchaErrorMessage: "Problemas para entrar na sua conta?",
+  problemLoggingAccount: "Problemas para entrar na sua conta?",
   createAccount: "Criar uma conta",
   recover: {
     error: {
