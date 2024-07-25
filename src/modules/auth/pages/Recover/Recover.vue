@@ -28,6 +28,8 @@
           :error="!!errorMessage"
         />
       </Field>
+     <div class="row justify-between items-center">
+      <q-btn flat label='Voltar' @click="goBack"/>
       <q-btn
         class="q-mt-md q-mb-lg bg-custom-color"
         type="submit"
@@ -35,6 +37,7 @@
         :loading="in_request"
         :disable="in_request"
       />
+     </div>
     </q-card-section>
   </Form>
 </template>
@@ -77,6 +80,10 @@ export default {
       });
 
     const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
+
+    const goBack = () => {
+      router.go(-1)
+    }
 
     const sendRecover = async (channel) => {
         in_request.value = true;
@@ -139,6 +146,7 @@ export default {
       };
 
     return {
+      goBack,
       in_request,
       selectChannel,
       labels,
