@@ -1,11 +1,8 @@
 <template>
-  <DashAreaComponent title="Vendas Aprovadas/Faturadas" :titleBorder="false">
-    <div
-      class="text-subtitle2 text-red text-uppercase"
-      style="font-size: 8pt; margin-top: -15px"
-    >
-      Os crédito podem levar até 7 dias para serem disponibilizados.
-    </div>
+  <DashAreaComponent title="Vendas Aprovadas/Faturadas" 
+  :titleBorder="false"
+  :tooltipText="$t('dashboard.tooltip_message.approved_sales')"
+  >
     <div class="q-mt-sm">
       <vue3-autocounter
         v-if="!in_request"
