@@ -33,7 +33,6 @@
 import Vue3autocounter from "vue3-autocounter";
 import DashAreaComponent from "./DashAreaComponent.vue";
 import { useRouter } from "vue-router";
-// import tooltip from "@/modules/main/components/tooltip";
 
 export default {
   name: "TotalSalesComponent",
