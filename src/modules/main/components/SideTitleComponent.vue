@@ -13,7 +13,7 @@
           {{ $t(title) }}
         </span>
 
-        <span class="q-ml-md">
+        <span class="q-ml-xs">
           <q-btn
             :ripple="false"
             flat
