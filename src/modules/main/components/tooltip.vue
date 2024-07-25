@@ -1,5 +1,5 @@
 <template>
-    <q-btn flat round icon="helper" color="dark" v-if="tooltip_message" class="tooltip-dash"
+    <q-btn :ripple="false" flat round icon="helper" color="dark" v-if="tooltip_message" class="tooltip-dash"
         @touchstart.stop="tooltipEvents.handleTouchStart" @mouseenter="tooltipEvents.handleMouseEnter"
         @mouseleave="tooltipEvents.handleMouseLeave" ref="tooltipTarget">
         <q-tooltip v-model="tooltipVisible" class="bg-dark" persistent :offset="[5, 5]">
