@@ -57,6 +57,7 @@
             <card-user
               :checkIfIsPWA="checkIfIsPWA"
               :isMobile="isMobile"
+              :isSafari="isSafari"
               :checkIfPartnerAllowsPWA="checkIfPartnerAllowsPWA"
             />
           </div>
@@ -93,6 +94,7 @@
         <q-page-sticky
           v-if="
             (isApple() &&
+              isSafari &&
               !checkIfIsPWA &&
               iconPlatform &&
               !checkStatusIconInLocalStorage &&
@@ -180,6 +182,7 @@ const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage();
 const pwaInstalledApple = checkIfPwaInstalledApple();
 const checkIfPartnerAllowsPWA = ref(null);
 const isMobile = ref(Platform.is.mobile)
+const isSafari = ref(Platform.is.safari)
 const iconPlatform = ref(null);
 
 document.body.classList.add("theme-light-dark");
