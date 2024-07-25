@@ -68,10 +68,3 @@ onBeforeUnmount(() => {
 });
 
 </script>
-<style>
-    .tooltip-flipnet .icon-helper, .tooltip-flipnet .q-icon {
-       
-    }
-
-
-</style>
