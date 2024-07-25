@@ -70,10 +70,7 @@ onBeforeUnmount(() => {
 </script>
 <style>
     .tooltip-flipnet .icon-helper, .tooltip-flipnet .q-icon {
-        width: 12px  !important; /* Set a fixed width for the icon */
-        height: 12px  !important; /* Set a fixed height for the icon */
-        display: inline-block !important; /* Ensure the icon doesn't expand the button */
-        line-height: 12px  !important; /* Align the icon vertically */
+       
     }
 
 
