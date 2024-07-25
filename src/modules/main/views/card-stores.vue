@@ -22,7 +22,7 @@
 
       <q-tabs
         dense
-        v-model="tab"
+        v-model="tabs"
         align="center"
         narrow-indicator
         active-color="dark"
@@ -51,15 +51,15 @@
       </div>
       <q-tab-panels
         animated
-        v-model="tab"
+        v-model="tabs"
         v-if="links.length > 1"
         class="bg-transparent"
       >
         <q-tab-panel
-          v-for="(link, key) in links"
-          :key="key"
+          v-for="(link, index) in links"
+          :key="index"
           class="no-scroll"
-          :name="'store_' + key"
+          :name="'store_' + index"
         >
           <card-store :link_store="getLink(link)" />
         </q-tab-panel>
@@ -71,7 +71,9 @@
 <script setup>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
+
+const tabs = ref('store_0');
 
 const { links, menu_params, isFlipnetCompany } = useGetters({
     links: "partner/getStoreLinks",

@@ -3,7 +3,7 @@
     <div class="text-weight-medium text-capitalize q-ml-sm q-mr-sm">
       <q-icon name="dashboard_customize" class="q-mr-sm" />
       <template v-if="$q.screen.width > 900">
-        {{ $t("Meus programas") }}
+        {{ $t("Minhas marcas") }}
         <q-icon name="expand_more" class="q-ml-sm" />
       </template>
     </div>

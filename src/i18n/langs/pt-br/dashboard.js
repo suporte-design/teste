@@ -29,7 +29,7 @@ export default {
   campaigns_insta: "Companhas no Instagram",
   how_to_share: "Como divulgar",
   tooltip_text:
-    "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
+    "Esses são os visitantes recebidos na sua loja comparado com o período anterior.",
   explaining_text:
     "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
 
@@ -38,7 +38,8 @@ export default {
   more_info: "(Ver detalhes)",
   tooltip_message: {
     reward_points_received: "Histórico de créditos recebidos",
-    reward_total_sales: "Total geral de vendas faturadas.",
+    reward_total_sales:
+      "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
     reward_points_balance:
@@ -58,7 +59,7 @@ export default {
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
-    my_companies: "Programas",
+    my_companies: "Marcas",
     opportunities: "Missões ativas",
     last_missions: "Últimas missões",
     missions_msg:
@@ -69,10 +70,10 @@ export default {
     no_opportunities: "Não há oportunidades disponíveis no momento.",
 
     subscribe_msg:
-      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Meus Programas"</b>.',
+      'Você está prestes a inscrever-se no programa "{name}". Após a inscrição, seu perfil será avaliado e, se aprovado, você receberá um e-mail de confirmação. Você pode acompanhar o status da sua inscrição em <b>"Minhas marcas"</b>.',
 
     subscribe_msg_confirm:
-      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Meus Programas</b>",
+      "Seu cadastro foi realizado com sucesso! Agora você pode acompanhar o status da sua inscrição em <b>Minhas marcas</b>",
 
     cards: {
       exit: "Sair do programa",
@@ -84,10 +85,10 @@ export default {
       pending: "Em análise",
 
       no_biography:
-        'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Meus Programas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
+        'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Minhas marcas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
     },
     my_companies_tooltip:
-      "Esta funcionalidade é dedicada aos programas parceiros Flip.net. Nesta fase BETA, você poderá inscrever-se em até sete programas.<br/>Acesse seus programas em <b>Meus Programas</b>.",
+      "Encontre marcas para se tornar parceiro. Nesta fase BETA, você poderá inscrever-se em apenas algumas marcas. <br/>Acesse clicando em <b>Minhas marcas</b>.",
 
     my_companies_help: `Caso você já tenha cadastro em uma das marcas abaixo, clique em "inscrever-se" para que o sistema traga suas informações para esse espaço.`,
   },
@@ -111,7 +112,7 @@ export default {
 
   img_no_content: "Imagem não disponível",
 
-  cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Programas"</b>.`,
+  cant_subs_alert: `Verificamos que você não está participando do programa <b>{ programa }</b>. Mas não se preocupe! Você poderá prosseguir após a inscrição. Inscreva-se na área <b>"Marcas"</b>.`,
   subs_progress_alert: `Verificamos que seu cadastro está <b>Em análise</b> na marca <b>{ programa }</b>. Fique atento(a), assim que for aprovado(a) poderá visualizar mais informações sobre as missões da marca.`,
   redirect_alert: `Você será redirecionado para a página de detalhes dessa missão, para isso realizaremos seu login no programa na qual ela pertence.`,
 };

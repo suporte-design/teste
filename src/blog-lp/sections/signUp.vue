@@ -151,13 +151,24 @@
     text-transform: normal
 }
 
-.sign-up .center .q-card__section > p, .sign-up .center .q-card__section > p > a {
+.q-card > p, .q-card > p > a {
     font-size: 14px;
 }
 
-.sign-up .center .q-card__section > p > a {
+.q-card > p > span {
+    color: #000 !important;
+}
+
+.q-card .btn-my-account {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.q-card .btn-my-account > a {
     text-decoration: underline;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--flip-color-primary) !important;
     padding-left: 5px;
 }
 

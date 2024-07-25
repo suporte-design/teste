@@ -36,18 +36,7 @@
               <div><br /></div>
             </div>
             <div class="col">
-              <q-btn
-                flat
-                round
-                icon="helper"
-                color="dark"
-                v-if="tooltip_message"
-                class="tooltip-dash"
-              >
-                <q-tooltip class="bg-dark" :offset="[10, 10]">
-                  {{ $t(tooltip_message) }}
-                </q-tooltip>
-              </q-btn>
+              <q-tooltip :tooltip_message="tooltip_message"/>
             </div>
           </div>
 
@@ -129,6 +118,7 @@
 import RickshawChart from "@/modules/main/pages/home/components/rickshawChart";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import Vue3autocounter from "vue3-autocounter";
+import qTooltip from "../../../components/tooltip.vue";
 
 export default {
   name: "Widget",
@@ -136,6 +126,7 @@ export default {
   components: {
     RickshawChart,
     "vue3-autocounter": Vue3autocounter,
+    "q-tooltip": qTooltip
   },
 
   props: {
@@ -195,7 +186,9 @@ export default {
   },
 
   setup() {
+
     return {
+      toMoneyLabel,
       fakeSeries() {
         let series = [];
         while (series.length < 5) {
@@ -207,7 +200,6 @@ export default {
 
         return series;
       },
-      toMoneyLabel,
       toPercent(v) {
         let value = parseFloat(parseFloat(v).toFixed(2));
         if (value > 100) {

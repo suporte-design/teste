@@ -77,6 +77,11 @@ export const genderOption = () => {
 };
 
 export const ethnicityOption = () => {
-  let resp = localStorage.getItem("ethnicity_options");
-  return JSON.parse(resp);
+  return [
+    { label: "Branco", value: 1 },
+    { label: "Preto", value: 2 },
+    { label: "Pardo", value: 3 },
+    { label: "Amarelo", value: 4 },
+    { label: "Indígena", value: 5 },
+  ];
 };
