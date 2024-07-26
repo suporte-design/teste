@@ -28,16 +28,22 @@ const SET_TOKEN_ROUTE_NAME = "save.token";
  */
 export default async (to, from, next) => {
   let currentFullPath = to.fullPath,
-  routeData = currentFullPath.split("/"),
-  lastRoute = from.fullPath.split("/");
+  currentRouteName = to.name,
+  routeData = currentFullPath.split("/");
 
-  if ( routeData.includes("login") && routeData[2] != lastRoute[2] ) {
+  
+  if ( currentRouteName === "login" ) {
+    deleteLocalToken()
+
     deleteSwitchCompanies();
+
     await checkPartnerSlug(to.params.slug);
+
     return next();
   }
 
-  if ( currentFullPath.includes('/recover/confirm') ) {
+
+  if ( currentFullPath.includes('/recover/confirm')  ) {
     deleteSwitchCompanies();
     deleteLocalToken()
     await checkPartnerSlug(to.params.slug);
