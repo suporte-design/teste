@@ -8,18 +8,30 @@
       <q-item-section>
         <q-badge
           rounded
-          :color="company.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
+          :color="
+            company.partners[0].approved == 1
+              ? 'green-4'
+              : company.partners[0].approved == null &&
+                company.partners[0].parent.parameters.length
+              ? 'yellow-7'
+              : 'blue-4'
+          "
           class="q-pa-sm"
         >
           <q-icon
             class="q-mr-sm"
             :name="company.partners[0].approved == 1 ? 'done' : 'pending'"
           />
-          {{
-            company.partners[0].approved == 1
-              ? $t("dashboard.flip.cards.approved")
-              : $t("dashboard.flip.cards.pending")
-          }}
+          <span
+            v-html="
+              company.partners[0].approved == 1
+                ? $t('dashboard.flip.cards.approved')
+                : company.partners[0].approved == null &&
+                  company.partners[0].parent.parameters.length
+                ? $t('dashboard.flip.cards.send_docs')
+                : $t('dashboard.flip.cards.pending')
+            "
+          />
         </q-badge>
       </q-item-section>
     </q-item>
@@ -29,7 +41,10 @@
         class="full-width"
         :loading="in_request"
         @click="login(company.slug)"
-        :disabled="company.partners[0].approved != 1"
+        :disabled="
+          company.partners[0].approved != 1 &&
+          !company.partners[0].parent.parameters.length
+        "
         :label="$t('dashboard.flip.cards.access')"
       />
       <q-btn
