@@ -27,13 +27,11 @@
     <div class="width-fit-content-flex dash-widget" v-else>
       <div class="widget-header">
         <div
-          class="title-widget text-ds-grey text-uppercase text-weight-medium"
+          class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none"
         >
-          <div class="row">
+          <div class="row items-center" style="margin-top: -10px">
             <div class="col-md-6">
               {{ title }}
-
-              <div><br /></div>
             </div>
             <div class="col">
               <tooltip :tooltip_message="tooltip_message"/>
