@@ -83,6 +83,7 @@ export default {
 
       approved: "Aprovado",
       pending: "Em análise",
+      send_docs: "Enviar <br/> documentos",
 
       no_biography:
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Minhas marcas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',
