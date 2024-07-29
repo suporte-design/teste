@@ -6,16 +6,13 @@
     }"
   >
     <div class="row">
-      <div class="col-12 col-md-7">
+      <div class="col-12 col-md-7 q-pt-none">
         <page-title
           :floating="false"
           :title-class="{ 'title-small': true }"
           :tooltip="$t('dashboard.tooltip_text')"
           :title="$t('dashboard.visitors')"
-          class="q-mb-md"
-          :class="{
-            'margin-top-flip': partner.slug == 'flipnet',
-          }"
+          class="q-mb-md margin-top-flip"
         />
       </div>
       <div class="col-12 col-md-5">
