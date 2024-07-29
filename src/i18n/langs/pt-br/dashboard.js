@@ -45,6 +45,7 @@ export default {
     reward_points_balance:
       "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
     reward_points_expired: "Créditos que vão expirar nos próximos meses.",
+    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados."
   },
   reward_extract_button: "Ver Extrato",
   reward_sales_button: "Ver vendas",
