@@ -46,6 +46,10 @@ export const formatPeriodByMonths = (period) => {
   return { created_at_end, created_at_begin };
 };
 
+export const americanFormat = (date) => moment(date).format('YYYY-MM-DD');
+
+export const isDateValid = ( date, format ) => moment(date, format, true).isValid();
+
 export const formatTimestamp = (date) =>
   moment(date).format("YYYY-MM-DD HH:mm:ss");
 

@@ -1,9 +1,9 @@
 <template>
-    <q-btn flat round icon="helper" color="dark" v-if="tooltip_message" class="tooltip-dash"
+    <q-btn flat round :ripple="false" color="dark" icon="help" v-if="tooltip_message" class="tooltip-flipnet"
         @touchstart.stop="tooltipEvents.handleTouchStart" @mouseenter="tooltipEvents.handleMouseEnter"
         @mouseleave="tooltipEvents.handleMouseLeave" ref="tooltipTarget">
-        <q-tooltip v-model="tooltipVisible" class="bg-dark" persistent :offset="[5, 5]">
-            {{ $t(tooltip_message) }}
+        <q-tooltip max-width="400px" v-model="tooltipVisible" class="bg-dark" persistent :offset="[5, 5]">
+            <span v-text="$t(tooltip_message)" :style="$q.screen.lt.md ? 'font-size: 0.9rem' : 'font-size: 0.8rem'" />
         </q-tooltip>
     </q-btn>
 </template>
