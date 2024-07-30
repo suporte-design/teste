@@ -3,7 +3,7 @@
         <q-card class="q-dialog-plugin">
             <q-card-section>
                 <h6 class="q-mt-none q-mb-lg q-mx-none">Selecione o período</h6>
-                <q-date class="q-date-in-dialog" v-model="model" range :options="calendarOptions" />
+                <q-date class="q-date-in-dialog" :title="titleDateHeader" :minimal="hideDateHeader" v-model="model" range :options="calendarOptions" />
             </q-card-section>
             <q-card-actions align="right">
                 <q-btn flat label="Cancelar" @click="dialogHide" />
@@ -14,9 +14,9 @@
 </template>
 <script setup>
 import { useDialogPluginComponent, useQuasar } from 'quasar'
-import { ref, defineEmits, defineProps } from 'vue';
+import { ref, defineEmits, defineProps, watch } from 'vue';
 import moment from 'moment'
-import { americanFormat, isDateValid } from '../../../../../shared/helpers/numbersManipulation';
+import { americanFormat, calculateDaysBetweenDates, isDateValid } from '../../../../../shared/helpers/numbersManipulation';
 
 const $q = useQuasar();
 
@@ -37,6 +37,21 @@ const props = defineProps({
 const model = ref({ 
     from: '', 
     to: ''
+});
+
+const hideDateHeader = ref(true);
+const titleDateHeader = ref('');
+
+watch(model, (newValue) => {
+    if ( !newValue ) return hideDateHeader.value = true
+
+    const from = newValue.from,
+    to = newValue.to;
+
+    if ( !from || !to ) return hideDateHeader.value = true
+    
+    hideDateHeader.value = false
+    titleDateHeader.value = `${calculateDaysBetweenDates(from, to)} dias`
 });
 
 const currentDate = moment().format('YYYY/MM/DD'),
@@ -111,6 +126,7 @@ const checkDateIsValid = () => {
     .q-date {
         margin: 0 auto !important;
         width: auto !important;
+        box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px !important;
     }
 
     .q-date__range-from .q-btn, .q-date__range-to .q-btn {
