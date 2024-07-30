@@ -25,6 +25,7 @@ export default {
   order_sum: "Total de vendas",
   products_title: "Meus Produtos",
   graph_title: "Gráfico de visitas na sua loja",
+  no_orders_in_the_period: "Nenhum pedido no período",
   campaigns_wpp: "Companhas no whatsapp",
   campaigns_insta: "Companhas no Instagram",
   how_to_share: "Como divulgar",

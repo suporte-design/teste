@@ -17,8 +17,8 @@
     </div>
   </div>
   <div class="row q-col-gutter-none justify-between bg-white widget-containers" 
-  :class="preloader ? 'flipnet-opacity' : ''">
-    <q-linear-progress color="dark" indeterminate v-if="preloader" />
+  :class="progress ? 'flipnet-opacity' : ''">
+    <q-linear-progress color="dark" indeterminate v-if="progress" />
     <div class="column wc items-center relative-position" v-for="(v, n) in widgets" :key="`none-${n}`">
       <span class="widget-separator" />
       <widget :button_title="v.button_title" :skeleton="v.on_request" :details="v.details" :type="v.type"
@@ -54,7 +54,7 @@ const $q = useQuasar();
 const periodData = ref(null);
 const modelPeriod = ref(null);
 const previousDate = ref('');
-const preloader = ref(false);
+const progress = ref(false);
 
 const options = reactive([
   {
@@ -97,10 +97,10 @@ const clickSelectOption = (optionSelected) => {
             return;
           }
 
-          preloader.value = true;
+          progress.value = true;
           fetchWidgetsServices(getPeriods(newPeriod))
           .finally(() => {
-            preloader.value = false;
+            progress.value = false;
           });
 
           periodData.value = newPeriod;
@@ -160,11 +160,11 @@ watch(modelPeriod, (newValue, oldValue) => {
         : formatPeriod(newValue.value)
       : null;
 
-  preloader.value = true;
+  progress.value = true;
 
   fetchWidgetsServices(getPeriods(periodData.value))
     .finally(() => {
-      preloader.value = false;
+      progress.value = false;
     })
 });
 

@@ -107,9 +107,6 @@ const checkDateIsValid = () => {
 
     return true
 }
-
-
-
 </script>
 <style>
     .q-date__header,
@@ -140,8 +137,4 @@ const checkDateIsValid = () => {
         background-color: var(--primary-custom-color) !important;
         color: #ffffff !important;
     };
-
-    .q-date-header-hidden {
-        display: none !important;
-    }
 </style>
