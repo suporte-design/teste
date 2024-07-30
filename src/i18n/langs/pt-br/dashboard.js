@@ -32,7 +32,7 @@ export default {
     "Esses são os visitantes recebidos na sua loja comparado com o período anterior.",
   explaining_text:
     "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
-
+  credits_analysis: "Os créditos em análise são aqueles que aguardam confirmação. Algumas empresas esperam alguns dias para garantir que não haja cancelamento ou outros problemas com o pedido.",
   no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
   no_voucher_number: "Sem cupom",
   more_info: "(Ver detalhes)",
@@ -44,8 +44,9 @@ export default {
       "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
     reward_points_balance:
       "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
-    reward_points_expired: "Créditos que vão expirar nos próximos meses.",
-    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados."
+    reward_points_expired_soon: "Créditos que vão expirar nos próximos meses.",
+    reward_points_expired: 'Créditos expirados',
+    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
   reward_extract_button: "Ver Extrato",
   reward_sales_button: "Ver vendas",
@@ -55,7 +56,8 @@ export default {
   reward_points_received: "Créditos Recebidos",
   reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
-  reward_points_expired: "Créditos a expirar",
+  reward_points_expired_soon: "Créditos a expirar",
+  reward_points_expired: 'Créditos expirados',
   reward_points_balance: "Créditos disponíveis",
   graph_points_title: "Gráfico de créditos diário",
 

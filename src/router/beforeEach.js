@@ -31,7 +31,6 @@ export default async (to, from, next) => {
   currentRouteName = to.name,
   routeData = currentFullPath.split("/");
 
-
   if ( currentRouteName === "login" || currentFullPath.includes('/recover/confirm') ) {
     deleteSwitchCompanies();
     deleteLocalToken()
