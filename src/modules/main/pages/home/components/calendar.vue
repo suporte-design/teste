@@ -3,11 +3,11 @@
         <q-card class="q-dialog-plugin">
             <q-card-section>
                 <h6 class="q-mt-none q-mb-lg q-mx-none">Selecione o período</h6>
-                <q-date v-model="model" range :options="calendarOptions" />
+                <q-date class="q-date-in-dialog" v-model="model" range :options="calendarOptions" />
             </q-card-section>
             <q-card-actions align="right">
                 <q-btn flat label="Cancelar" @click="dialogHide" />
-                <q-btn class="button-ok" label="Ok" @click="onOKClick" />
+                <q-btn class="button-date-in-dialog-ok" label="Ok" @click="onOKClick" />
             </q-card-actions>
         </q-card>
     </q-dialog>
@@ -93,34 +93,32 @@ const checkDateIsValid = () => {
     return true
 }
 </script>
-<style scoped>
-.button-ok {
-    background-color: var(--primary-custom-color) !important;
-    color: #fff
-};
-
-</style>
 <style>
-    .dialog-date .q-date__header,
+    .q-date__header,
     .q-date__calendar-item--in > button.bg-primary {
         background-color: var(--primary-custom-color) !important;
     }
     
-    .dialog-date .q-date__range.text-primary,
-    .dialog-date .q-date__range-from.text-primary, 
-    .dialog-date .q-date__range-to.text-primary,
+    .q-date__range.text-primary,
+    .q-date__range-from.text-primary, 
+    .q-date__range-to.text-primary,
     .q-date__calendar-item.text-primary,
     .q-date__calendar-item--in > button.text-primary
     {
         color: var(--primary-custom-color) !important;
     }
 
-    .dialog-date .q-date {
+    .q-date {
         margin: 0 auto !important;
         width: auto !important;
     }
 
-    .dialog-date .q-date__range-from .q-btn, .dialog-date .q-date__range-to .q-btn {
+    .q-date__range-from .q-btn, .q-date__range-to .q-btn {
         background-color: var(--primary-custom-color) !important;
     }
+
+    .button-date-in-dialog-ok {
+        background-color: var(--primary-custom-color) !important;
+        color: #fff
+    };
 </style>
