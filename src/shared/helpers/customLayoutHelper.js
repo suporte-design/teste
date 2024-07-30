@@ -8,11 +8,18 @@ export const setCustomLayout = (layout) => {
     path: "/",
     sameSite: "strict",
   });
+
+  defineCSSVariables(layout)
 };
 
+export const defineCSSVariables = (layout) => {
+  document.documentElement.style.setProperty('--primary-custom-color', layout.menu_itens_background);
+}
+
 export const getCustomLayout = () => {
-  const data = Cookies.get(CUSTOM_LAYOUT);
-  return data
+  let data = Cookies.get(CUSTOM_LAYOUT);
+
+  data = data
     ? JSON.parse(data)
     : {
         body_background: "#E0E0E0",
@@ -21,4 +28,8 @@ export const getCustomLayout = () => {
         menu_itens_background: "#222222",
         menu_itens_text_color: "#FFFFFF",
       };
+
+  defineCSSVariables(data) 
+
+  return data;
 };
