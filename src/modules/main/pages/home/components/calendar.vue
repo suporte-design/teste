@@ -119,6 +119,6 @@ const checkDateIsValid = () => {
 
     .button-date-in-dialog-ok {
         background-color: var(--primary-custom-color) !important;
-        color: #fff
+        color: #ffffff !important;
     };
 </style>
