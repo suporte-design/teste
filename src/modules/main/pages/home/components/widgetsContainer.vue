@@ -11,7 +11,7 @@
       </q-select>
     </div>
     <div class="col-12 col-md-10" style="align-self: flex-end;">
-      <q-badge color="grey-7" class="q-pl-md q-py-sm q-pr-md" v-if="periodData">
+      <q-badge color="dark" class="q-pl-md q-py-sm q-pr-md flip-border-radius-24" v-if="periodData">
         {{ getLabel(periodData) }}
       </q-badge>
     </div>
