@@ -18,7 +18,7 @@
   </div>
   <div class="row q-col-gutter-none justify-between bg-white widget-containers" 
   :class="preloader ? 'flipnet-opacity' : ''">
-    <q-linear-progress indeterminate v-if="preloader" />
+    <q-linear-progress color="dark" indeterminate v-if="preloader" />
     <div class="column wc items-center relative-position" v-for="(v, n) in widgets" :key="`none-${n}`">
       <span class="widget-separator" />
       <widget :button_title="v.button_title" :skeleton="v.on_request" :details="v.details" :type="v.type"

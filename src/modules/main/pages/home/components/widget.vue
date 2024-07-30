@@ -46,7 +46,7 @@
 
         <div class="col-9">
           <div class="widget-content q-mt-sm column items-start" 
-          :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 4px'" >
+          :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 8px'" >
             <Vue3autocounter v-if="type === 'money'" class="text-counter-size" ref="counter" :startAmount="0"
               :endAmount="value" :duration="1" :prefix="$t('global.moneyTypeLabel') + ' '" separator="."
               decimalSeparator="," :decimals="2" :autoinit="true" />
@@ -211,7 +211,7 @@ export default {
 
 <style lang="scss">
 .dash-widget {
-  padding: 10px;
+  padding: 8px;
 
   .title-widget {
     font-size: 0.8em;
@@ -251,7 +251,7 @@ export default {
 
 .mobile {
   .dash-widget {
-    padding: 10px;
+    padding: 8px;
 
     .widget-content {
       text-align: center;
