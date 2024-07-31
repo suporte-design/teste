@@ -34,7 +34,7 @@
               {{ title }}
             </div>
             <div class="col">
-              <tooltip :tooltip_message="tooltip_message"/>
+              <tooltip :tooltip_message="tooltip_message" />
             </div>
           </div>
 
@@ -75,15 +75,25 @@
               :decimals="2"
               :autoinit="true"
             />
-            <div v-if="link === 'sales'" class="text-small-info q-mt-sm text-left" 
-            :style="{ color: colorFeeling[feeling] }">
-              <span class="text-center" v-if="total_orders === 0">Nenhum pedido até o momento</span>
+            <div
+              v-if="link === 'sales'"
+              class="text-small-info q-mt-sm text-left"
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <span class="text-center" v-if="total_orders === 0"
+                >Nenhum pedido até o momento</span
+              >
               <span v-else>
-                <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
+                <strong>{{ total_orders }}</strong>
+                <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
               </span>
             </div>
 
-            <div v-else class="text-small-info q-mt-sm" :style="{ color: colorFeeling[feeling] }">
+            <div
+              v-else
+              class="text-small-info q-mt-sm"
+              :style="{ color: colorFeeling[feeling] }"
+            >
               <q-icon name="expand_less" />
               {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
               ( {{ toPercent(details.percent) }}% )
@@ -104,7 +114,8 @@
           <span
             v-if="!showRescueButton(button_title, value)"
             class="text-center text-ds-grey"
-            > {{ $t("dashboard.reward_no_points_message") }}
+          >
+            {{ $t("dashboard.reward_no_points_message") }}
           </span>
         </div>
       </div>
@@ -124,7 +135,7 @@ export default {
   components: {
     RickshawChart,
     "vue3-autocounter": Vue3autocounter,
-    tooltip
+    tooltip,
   },
 
   props: {
@@ -184,7 +195,6 @@ export default {
   },
 
   setup() {
-
     return {
       toMoneyLabel,
       fakeSeries() {
