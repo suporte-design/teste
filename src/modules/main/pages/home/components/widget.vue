@@ -258,7 +258,7 @@ export default {
     }
 
     .title-widget {
-      font-size: 0.6em;
+      font-size: 0.65em;
       margin-top: 5px;
       margin-bottom: 5px;
     }
@@ -290,6 +290,10 @@ export default {
   text-align: left;
 }
 
+.btn-action {
+  padding: 4px 14px !important;
+}
+
 .container-btn-action,
 .btn-action
 {
@@ -298,13 +302,13 @@ export default {
 
 .btn-action .q-btn__content{
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   display: flex;
   justify-content: center;
 }
 
 .btn-action span {
-  font-size: clamp(9px, 1vw, 12px) !important;
+  font-size: clamp(10px, 1vw, 12px) !important;
   text-transform: capitalize;
 }
 
