@@ -21,7 +21,6 @@
             <q-btn color="black" :loading="loading" class="text-normal row justify-center align-center" @click="downloadQrCode">
               <q-icon name="download" size="1rem" />
               <span class="q-pl-xs">Baixar QRCode</span>
-
             </q-btn>
           </div>
           <hr class="q-my-lg">
@@ -56,7 +55,7 @@ defineEmits([
 const qrcodeConfig = {
   value: props.linkStore,
   level: 'L',
-  size: 150
+  size: 140
 }
 
 const loading = ref(false);

@@ -70,13 +70,7 @@ const qrcodeMyStore = () => {
     componentProps: {
       linkStore: props.link_store
     }
-  }).onOk(() => {
-    console.log('OK');
-  }).onCancel(() => {
-    console.log('Cancel');
-  }).onDismiss(() => {
-    console.log('Called on OK or Cancel');
-  });
+  })
 };
 </script>
 
@@ -89,7 +83,7 @@ const qrcodeMyStore = () => {
   background: #2a2a2a;
   color: #9e9e9e;
   overflow: hidden;
-  max-width: 270px;
+  max-width: 300px;
 }
 
 .card-link span {
