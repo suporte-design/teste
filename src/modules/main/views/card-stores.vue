@@ -13,8 +13,7 @@
       </template>
     </div>
 
-    <q-menu class="q-mt-lg"   
-    :offset="[80, 5]" fit>
+    <q-menu class="q-mt-lg" :offset="[80, 5]" fit>
      <div style="min-width: 260px">
       <card-store
         v-if="links.length === 1"
