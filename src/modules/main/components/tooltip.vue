@@ -46,7 +46,7 @@ const tooltipEvents = {
             tooltipVisible.value = false;
         }
     },
-    handleClickOutside(event) {
+    handleClickOutside(event) { // Clicar em qualquer lugar da tela ( exceto no próprio tooltip ), fecha o tooltip
         const tooltipElement = tooltipTarget.value?.$el || tooltipTarget.value;
 
         if (
