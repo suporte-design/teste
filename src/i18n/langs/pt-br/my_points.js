@@ -99,13 +99,11 @@ export default {
   faq: {
     page_title: "Como eu ganho meus créditos?",
     title_1: "Ganhe vendendo nossos produtos!",
-    text_1:
-      "É só vender para juntar créditos e usar como quiser",
+    text_1: "É só vender para juntar créditos e usar como quiser",
     title_2: "Percentual na venda.",
     text_label_1: "Seu percentual é de { value }%",
     text_label_2: "Seu percentual de indicação é de { value }%",
-    text_2:
-      "Receba uma porcentagem do valor do pedido a cada venda realizada.",
+    text_2: "Receba uma porcentagem do valor do pedido a cada venda realizada.",
     text_3:
       "Indique e ganhe uma porcentagem de créditos por cada venda do seu indicado.",
     title_3: "Confira os benefícios de cada nível.",
@@ -125,7 +123,7 @@ export default {
     cannotRescueLabel: "Continue tentando",
     title: "Resgate de créditos",
     conversion_widget: "{conversion} créditos = R$ ",
-    widget_total_title: "Total de créditos",
+    widget_total_title: "Total de créditos ",
     widget_conversion_title: "Fator de conversão",
     widget_bonus_title: "Bonificação",
     voucher_title: "Voucher",
@@ -198,12 +196,14 @@ export default {
   filter: "Filtro",
   no_categories: "Não há categorias para exibir.",
   credits_by_category: "Créditos ganhos por categoria",
+
   card_extract: {
     creadit: "Créditos",
-    available: "disponíveis",
+    available: "disponíveis para resgate",
     to_expire: "a expirar",
     in_analysis: "em análise",
     total: "Total de",
   },
+
   no_gift: "Não há giftcards disponíveis.",
 };

@@ -37,15 +37,17 @@ export default {
   no_voucher_number: "Sem cupom",
   more_info: "(Ver detalhes)",
   tooltip_message: {
-    reward_points_received: "Histórico de créditos recebidos",
+    reward_points_received:
+      "Histórico de créditos recebidos (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
     reward_total_sales:
       "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
     reward_points_rescue:
-      "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
+      "Total de créditos que você solicitou o resgate por meio de dinheiro, voucher ou vale presente (gift card)",
     reward_points_balance:
-      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
+      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
     reward_points_expired: "Créditos que vão expirar nos próximos meses.",
-    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados."
+    approved_sales:
+      "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
   reward_extract_button: "Ver Extrato",
   reward_sales_button: "Ver vendas",
@@ -56,7 +58,7 @@ export default {
   reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired: "Créditos a expirar",
-  reward_points_balance: "Créditos disponíveis",
+  reward_points_balance: "Créditos disponíveis para resgate",
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
