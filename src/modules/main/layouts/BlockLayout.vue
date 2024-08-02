@@ -13,7 +13,10 @@
             </q-item>
           </div>
           <div class="q-gutter-sm row items-center no-wrap">
-            <q-separator vertical />
+            <template v-if="isFlipnetCompany || getSwitchCompanies()">
+              <list-my-companies />
+              <q-separator vertical />
+            </template>
             <card-user-block />
           </div>
         </q-toolbar>
@@ -29,8 +32,10 @@
 </template>
 
 <script>
+import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../components/FooterComponent.vue";
+import ListMyCompanies from "../views/list-my-companies";
 import cardUserBlock from "../views/card-user-blocked";
 
 const partnerNamespace = createNamespacedHelpers("partner");
@@ -38,23 +43,22 @@ const partnerNamespace = createNamespacedHelpers("partner");
 export default {
   name: "BlockLayout",
 
-  components: {
-    cardUserBlock,
-    FooterComponent,
-  },
+  components: { ListMyCompanies, cardUserBlock, FooterComponent },
 
   setup() {
     document.body.classList.add("theme-light-dark");
 
-    const { partner, logo } = partnerNamespace.useGetters({
+    const { partner, logo, isFlipnetCompany } = partnerNamespace.useGetters({
       partner: "getPartner",
       logo: "getPartnerParentLogo",
+      isFlipnetCompany: "isFlipnetCompany",
     });
 
     return {
       logo,
       partner,
-
+      getSwitchCompanies,
+      isFlipnetCompany,
       myTweak: () => ({ minHeight: "65vh" }),
     };
   },
