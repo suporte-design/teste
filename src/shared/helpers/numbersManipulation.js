@@ -50,6 +50,19 @@ export const americanFormat = (date) => moment(date).format('YYYY-MM-DD');
 
 export const isDateValid = ( date, format ) => moment(date, format, true).isValid();
 
+/**
+ * Calcula a diferença em dias entre duas datas.
+ *
+ * @param {string} date1 - A primeira data no formato 'YYYY-MM-DD'.
+ * @param {string} date2 - A segunda data no formato 'YYYY-MM-DD'.
+ * @returns {number} - A diferença em dias entre as duas datas.
+*/
+export const calculateDaysBetweenDates = (date1, date2) => {
+  const momentDate1 = moment(date1);
+  const momentDate2 = moment(date2);
+  return momentDate2.diff(momentDate1, 'days') + 1 // +1 para incluir o dia inicial
+}
+
 export const formatTimestamp = (date) =>
   moment(date).format("YYYY-MM-DD HH:mm:ss");
 

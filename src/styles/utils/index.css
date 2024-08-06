@@ -1,7 +1,5 @@
 @import url(./base.css);
 
-
-
 .flip-color-primary {
     color: var(--flip-color-primary);
 }
@@ -16,6 +14,10 @@
 
 .flip-border-radius-24 {
     border-radius: var(--flip-border-radius)
+}
+
+.flip-border-radius-40 {
+    border-radius: var(--flip-border-radius-40)
 }
 
 .flip-hidden {
