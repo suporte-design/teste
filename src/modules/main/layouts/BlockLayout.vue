@@ -31,7 +31,7 @@
   </div>
 </template>
 
-<script setup>
+<script>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../components/FooterComponent.vue";
@@ -40,12 +40,27 @@ import cardUserBlock from "../views/card-user-blocked";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-document.body.classList.add("theme-light-dark");
+export default {
+  name: "BlockLayout",
 
-const { logo, isFlipnetCompany } = partnerNamespace.useGetters({
-  logo: "getPartnerParentLogo",
-  isFlipnetCompany: "isFlipnetCompany",
-});
+  components: { ListMyCompanies, cardUserBlock, FooterComponent },
 
-const myTweak = () => ({ minHeight: "65vh" });
+  setup() {
+    document.body.classList.add("theme-light-dark");
+
+    const { partner, logo, isFlipnetCompany } = partnerNamespace.useGetters({
+      partner: "getPartner",
+      logo: "getPartnerParentLogo",
+      isFlipnetCompany: "isFlipnetCompany",
+    });
+
+    return {
+      logo,
+      partner,
+      getSwitchCompanies,
+      isFlipnetCompany,
+      myTweak: () => ({ minHeight: "65vh" }),
+    };
+  },
+};
 </script>

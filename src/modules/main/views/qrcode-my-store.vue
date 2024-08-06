@@ -18,7 +18,8 @@
           <qrcode-vue class="qrcode" :value="qrcodeConfig.value" :size="qrcodeConfig.size"
             :level="qrcodeConfig.level" />
           <div class="buttons row q-gutter-xs justify-center">
-            <q-btn color="black" :loading="loading" class="text-normal row justify-center align-center" @click="downloadQrCode">
+            <q-btn color="black" :loading="loading" class="text-normal row justify-center align-center"
+              @click="downloadQrCode">
               <q-icon name="download" size="1rem" />
               <span class="q-pl-xs">Baixar QRCode</span>
             </q-btn>
@@ -68,6 +69,7 @@ const downloadQrCode = () => {
   const qrcode = document.querySelector('.qrcode');
   const imageUrl = qrcode.toDataURL('image/png'); // Converte o canvas para URL de dados
   const link = document.createElement('a');
+
   link.href = imageUrl;
   link.download = 'qrcode-my-store.jpg';
   document.body.appendChild(link);

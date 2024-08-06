@@ -15,7 +15,7 @@
           <q-icon name="person" size="20px" class="q-pa-sm q-pr-sm" />
           <span
             v-html="$t('account.pending_docs_message')"
-            style="font-size: 11pt"
+            style="font-size: 11pt;"
           />
         </div>
         <q-stepper
@@ -36,7 +36,7 @@
             v-for="(step, i) in stepsConfig(step)"
           />
         </q-stepper>
-        <div style="margin-top: -40px">
+        <div style="margin-top: -40px;">
           <div v-if="step == 1">
             <edit />
           </div>
