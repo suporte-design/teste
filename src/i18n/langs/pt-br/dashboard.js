@@ -37,16 +37,17 @@ export default {
   no_voucher_number: "Sem cupom",
   more_info: "(Ver detalhes)",
   tooltip_message: {
-    reward_points_received: "Histórico de créditos recebidos",
+    reward_points_received:
+      "Histórico de créditos recebidos (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
     reward_total_sales:
       "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
     reward_points_rescue:
-      "Total de créditos que você solicitou o resgate por meio de dinheiro,voucher ou vale presente(gift card)",
+      "Total de créditos que você solicitou o resgate por meio de dinheiro, voucher ou vale presente (gift card)",
     reward_points_balance:
-      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
-    reward_points_expired_soon: "Créditos que vão expirar nos próximos meses.",
-    reward_points_expired: 'Créditos expirados',
-    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados.",
+      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
+    reward_points_expired: "Créditos que vão expirar nos próximos meses.",
+    approved_sales:
+      "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
   reward_extract_button: "Ver Extrato",
   reward_sales_button: "Ver vendas",
@@ -58,7 +59,7 @@ export default {
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired_soon: "Créditos a expirar",
   reward_points_expired: 'Créditos expirados',
-  reward_points_balance: "Créditos disponíveis",
+  reward_points_balance: "Créditos disponíveis para resgate",
   graph_points_title: "Gráfico de créditos diário",
 
   flip: {
@@ -86,6 +87,7 @@ export default {
 
       approved: "Aprovado",
       pending: "Em análise",
+      send_docs: "Enviar <br/> documentos",
 
       no_biography:
         'Você está prestes a participar do programa "{company}". Após realizar a inscrição, seu perfil passará por um processo de análise e aprovação. Fique tranquilo, pois você poderá acompanhar o status em "Minhas marcas". Se a aprovação NÃO for imediata, você será notificado por e-mail quando a sua participação for liberada.',

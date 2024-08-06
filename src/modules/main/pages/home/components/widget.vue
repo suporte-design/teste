@@ -26,10 +26,10 @@
       <div class="widget-header">
         <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
           <div class="row items-center" style="margin-top: -10px">
-            <div class="col-md-6">
+            <div class="col-10 col-md-6">
               {{ title }}
             </div>
-            <div class="col">
+            <div class="col-2">
               <tooltip :tooltip_message="tooltip_message" size="0.8rem"/>
             </div>
           </div>
@@ -39,33 +39,33 @@
           </div>
         </div>
       </div>
-      <div class="row">
+      <div class="row widget-item-inner">
         <div class="col-3 q-align-center q-mt-sm">
           <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
 
         <div class="col-9">
           <div class="widget-content q-mt-sm column items-start" 
-          :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 18px'" >
+          :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 8px'" >
             <Vue3autocounter v-if="type === 'money'" class="text-counter-size" ref="counter" :startAmount="0"
               :endAmount="value" :duration="1" :prefix="$t('global.moneyTypeLabel') + ' '" separator="."
               decimalSeparator="," :decimals="2" :autoinit="true" />
             <Vue3autocounter v-if="type === 'number'" class="text-counter-size" ref="counter" :startAmount="0"
               :endAmount="value" :duration="1" separator="." decimalSeparator="," :decimals="2" :autoinit="true" />
 
-            <div v-if="credits_under_analysis" :class="$q.screen.lt.md ? 'q-mt-sm' : ''"
-            class="q-py-none aligm-center text-small-info section-credits-under-analysis" 
+            <div v-if="credits_under_analysis"
+            class="q-py-none q-mt-sm aligm-center text-small-info section-credits-under-analysis" 
             :style="{ color: colorFeeling[feeling] }">
               <span style="line-height: 1.2"> 
                 <span v-text="toMoney(credits_under_analysis)"/>
-                <span> estão em análise</span>
+                <span> créditos em análise</span>
                 <tooltip :tooltip_message="$t('dashboard.credits_analysis')" size="0.5rem" />
               </span>
             </div>
 
             <div v-if="link === 'sales'" class="text-small-info q-mt-sm text-left"
               :style="{ color: colorFeeling[feeling] }">
-              <span class="text-center" v-if="total_orders === 0">Nenhum pedido até o momento</span>
+              <span class="text-center" v-if="total_orders === 0" v-text="$t('dashboard.no_orders_in_the_period')"/>
               <span v-else>
                 <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
               </span>
@@ -80,10 +80,11 @@
             <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
           </div>
         </div>
-        <div :class="link == 'sales' ? 'grid' : 'row justify-center'">
+        <div class="container-btn-action" :class="link == 'sales' ? 'grid' : 'row justify-center'">
           <q-btn v-if="showRescueButton(button_title, value) && button_title" :href="link" color="ds-grey" outline
-          size="sm" class="q-mt-xs">
-          <q-icon :name="button_icon" class="q-px-sm" />{{ $t(button_title) }}
+          size="sm" class="q-mt-xs btn-action">
+            <q-icon :name="button_icon" />
+            <span>{{ $t(button_title) }}</span>
           </q-btn>
           <span v-if="!showRescueButton(button_title, value)" class="text-center text-ds-grey"> {{
             $t("dashboard.reward_no_points_message") }}
@@ -210,7 +211,7 @@ export default {
 
 <style lang="scss">
 .dash-widget {
-  padding: 10px;
+  padding: 8px;
 
   .title-widget {
     font-size: 0.8em;
@@ -250,14 +251,14 @@ export default {
 
 .mobile {
   .dash-widget {
-    padding: 10px;
+    padding: 8px;
 
     .widget-content {
       text-align: center;
     }
 
     .title-widget {
-      font-size: 0.6em;
+      font-size: 0.65em;
       margin-top: 5px;
       margin-bottom: 5px;
     }
@@ -287,5 +288,43 @@ export default {
 .section-credits-under-analysis, .section-credits-under-analysis .text-counter-size{
   font-size: clamp(10px, 3vw, 14px) !important;
   text-align: left;
+}
+
+.btn-action {
+  padding: 4px 14px !important;
+}
+
+.container-btn-action,
+.btn-action
+{
+  width: 100%;
+}
+
+.btn-action .q-btn__content{
+  align-items: center;
+  gap: 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-action span {
+  font-size: clamp(10px, 1vw, 12px) !important;
+  text-transform: initial;
+}
+
+@media ( min-width: 599.99px ) {
+  .container-btn-action,
+  .btn-action
+  {
+    width: fit-content;
+  };
+
+  .btn-action {
+    width: 100%;
+  };
+  
+  .btn-action .q-btn__content{
+    gap: 5px;
+  }
 }
 </style>

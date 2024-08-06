@@ -8,18 +8,28 @@
       <q-item-section>
         <q-badge
           rounded
-          :color="company.partners[0].approved == 1 ? 'green-4' : 'blue-4'"
+          :color="
+            company.partners[0].approved == 1
+              ? 'green-4'
+              : verifyAccessToSendDocs(company.partners[0])
+              ? 'yellow-7'
+              : 'blue-4'
+          "
           class="q-pa-sm"
         >
           <q-icon
             class="q-mr-sm"
             :name="company.partners[0].approved == 1 ? 'done' : 'pending'"
           />
-          {{
-            company.partners[0].approved == 1
-              ? $t("dashboard.flip.cards.approved")
-              : $t("dashboard.flip.cards.pending")
-          }}
+          <span
+            v-html="
+              company.partners[0].approved == 1
+                ? $t('dashboard.flip.cards.approved')
+                : verifyAccessToSendDocs(company.partners[0])
+                ? $t('dashboard.flip.cards.send_docs')
+                : $t('dashboard.flip.cards.pending')
+            "
+          />
         </q-badge>
       </q-item-section>
     </q-item>
@@ -29,7 +39,7 @@
         class="full-width"
         :loading="in_request"
         @click="login(company.slug)"
-        :disabled="company.partners[0].approved != 1"
+        :disabled="verifyAbbleAccess(company.partners[0])"
         :label="$t('dashboard.flip.cards.access')"
       />
       <q-btn
@@ -82,7 +92,29 @@ export default defineComponent({
       });
     };
 
-    return { modal, in_request, login };
+    const verifyAbbleAccess = (partner) => {
+      if (partner.parent.parameters.length) {
+        if (partner.approved == 1) return false;
+        return !(partner.has_pend == null || partner.has_pend == 1);
+      } else return partner.approved == 1 ? false : true;
+    };
+    const verifyAccessToSendDocs = (partner) => {
+      if (partner.has_pend == null || partner.has_pend == 1)
+        return (
+          partner.approved == null &&
+          (partner.has_pend == null || partner.has_pend == 1) &&
+          partner.parent.parameters.length
+        );
+      else return false;
+    };
+
+    return {
+      modal,
+      in_request,
+      login,
+      verifyAbbleAccess,
+      verifyAccessToSendDocs,
+    };
   },
 });
 </script>
