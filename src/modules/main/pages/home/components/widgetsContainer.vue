@@ -16,7 +16,7 @@
       </q-badge>
     </div>
   </div>
-  <div class="row q-col-gutter-none justify-between bg-white widget-containers" 
+  <div class="row q-col-gutter-none justify-start bg-white widget-containers" 
   :class="progress ? 'flipnet-opacity' : ''">
     <q-linear-progress color="dark" indeterminate v-if="progress" />
     <div class="column wc items-center relative-position" v-for="(v, n) in widgets" :key="`none-${n}`">
