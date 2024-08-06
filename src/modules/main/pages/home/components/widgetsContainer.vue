@@ -16,15 +16,30 @@
       </q-badge>
     </div>
   </div>
-  <div class="row q-col-gutter-none justify-start bg-white widget-containers" 
+  <div class="row q-col-gutter-none justify-between bg-white widget-containers" 
   :class="progress ? 'flipnet-opacity' : ''">
     <q-linear-progress color="dark" indeterminate v-if="progress" />
     <div class="column wc items-center relative-position" v-for="(v, n) in widgets" :key="`none-${n}`">
       <span class="widget-separator" />
-      <widget :button_title="v.button_title" :skeleton="v.on_request" :details="v.details" :type="v.type"
-        :value="v.value" :credits_under_analysis="v.credits_under_analysis" :total_orders="v.total_orders"
-        :feeling="v.feeling" :series="v.series" :title="$t(v.title)" :link="v.link" :icon="v.icon"
-        :sub_label="v.sub_label || null" :tooltip_message="v.tooltip_message" :button_icon="v.button_icon" />
+      <widget 
+        :button_title="v.button_title" 
+        :skeleton="v.on_request" 
+        :details="v.details" 
+        :type="v.type"
+        :value="v.value" 
+        :reward_points_expired_soon="v.reward_points_expired_soon"
+        :credits_under_analysis="v.credits_under_analysis" 
+        :total_orders="v.total_orders"
+        :feeling="v.feeling" 
+        :series="v.series" 
+        :title="$t(v.title)" 
+        :link="v.link" 
+        :identifier="v.identifier"
+        :classes="v.classes"
+        :icon="v.icon"
+        :sub_label="v.sub_label || null" 
+        :tooltip_message="v.tooltip_message" 
+        :button_icon="v.button_icon" />
     </div>
   </div>
 </template>

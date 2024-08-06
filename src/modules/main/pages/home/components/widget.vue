@@ -22,7 +22,7 @@
         <rickshaw-chart color="#9e9e9e" :series="fakeSeries()" />
       </div>
     </div>
-    <div class="width-fit-content-flex dash-widget" v-else>
+    <div class="width-fit-content-flex dash-widget" :class="classes" v-else>
       <div class="widget-header">
         <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
           <div class="row items-center" style="margin-top: -10px">
@@ -53,13 +53,19 @@
             <Vue3autocounter v-if="type === 'number'" class="text-counter-size" ref="counter" :startAmount="0"
               :endAmount="value" :duration="1" separator="." decimalSeparator="," :decimals="2" :autoinit="true" />
 
-            <div v-if="credits_under_analysis"
+            <div v-if="credits_under_analysis || identifier === 'points_expired_or_expires'"
             class="q-py-none q-mt-sm aligm-center text-small-info section-credits-under-analysis" 
             :style="{ color: colorFeeling[feeling] }">
               <span style="line-height: 1.2"> 
-                <span v-text="toMoney(credits_under_analysis)"/>
-                <span> créditos em análise</span>
-                <tooltip :tooltip_message="$t('dashboard.credits_analysis')" size="0.5rem" />
+                <span v-text="toMoney(credits_under_analysis || reward_points_expired_soon)"/>
+                <span 
+                v-text="identifier === 'points_expired_or_expires' 
+                ? ' créditos à expirar' 
+                : ' créditos em análise' " />
+                <tooltip :tooltip_message="identifier === 'points_expired_or_expires' 
+                  ? $t('dashboard.tooltip_message.reward_points_expired_soon')
+                  : $t('dashboard.credits_analysis')
+                " size="0.5rem" />
               </span>
             </div>
 
@@ -71,12 +77,15 @@
               </span>
             </div>
 
-            <div v-else-if="link != 'sales' && !credits_under_analysis" class="text-small-info q-mt-sm" 
-            :style="{ color: colorFeeling[feeling] }">
-              <q-icon name="expand_less" />
-              {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
-              ( {{ toPercent(details.percent) }}% )
-            </div>
+              <div class="text-small-info q-mt-sm" 
+                v-if="link !== 'sales' && !credits_under_analysis 
+                && identifier !== 'points_expired_or_expires'" 
+                :style="{ color: colorFeeling[feeling] }"
+              >
+                <q-icon name="expand_less" />
+                {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
+                ( {{ toPercent(details.percent) }}% )
+             </div>
             <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
           </div>
         </div>
@@ -152,6 +161,18 @@ defineProps({
   },
   icon: {
     type: String,
+  },
+  identifier: {
+    type: String,
+    default: null
+  },
+  reward_points_expired_soon: {
+    type: Number,
+    default: null
+  },
+  classes: {
+    type: Array,
+    default: () => []
   },
   button_title: {
     required: false,
@@ -310,6 +331,12 @@ export default {
 .btn-action span {
   font-size: clamp(10px, 1vw, 12px) !important;
   text-transform: initial;
+}
+
+.widget-points-expired {
+  .text-small-info {
+    color: #d63031 !important
+  }
 }
 
 @media ( min-width: 599.99px ) {

@@ -190,17 +190,6 @@ export const rewardWidgets = (state) => {
     },
     {
       ...conf,
-      title: "dashboard.reward_points_expired_soon",
-      icon: "expired.png",
-      value: state.reward_points_expired_soon || 0,
-      type: "number",
-      sub_label: "(nos próximos 3 meses)",
-      tooltip_message: "dashboard.tooltip_message.reward_points_expired_soon",
-      button_title: "",
-      button_icon: "",
-    },
-    {
-      ...conf,
       title: "dashboard.reward_points_balance",
       icon: "total.png",
       value: state.reward_points_balance || 0,
@@ -214,7 +203,10 @@ export const rewardWidgets = (state) => {
       ...conf,
       title: "dashboard.reward_points_expired",
       icon: "expired.png",
+      identifier: "points_expired_or_expires",
+      classes: ['widget-points-expired-or-expires'],
       value: state.reward_points_expired || 0,
+      reward_points_expired_soon: state.reward_points_expired_soon || 0,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_expired",
       button_title: "",
@@ -222,20 +214,15 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if (state.reward_points_expired_soon === 0 || !state.reward_points_expired_soon) {
-    const getIndexPointsExpiredSoon = data.findIndex(
-      (find) => find.title == "dashboard.reward_points_expired_soon"
+  if ( 
+    !state.reward_points_expired &&
+    !state.reward_points_expired_soon
+  ) {
+    const getIndexPointsExpiredOrExpires = data.findIndex(
+      (find) => find.identifier === "points_expired_or_expires"
     );
 
-    data.splice(getIndexPointsExpiredSoon, 1);
-  }
-
-  if (state.reward_points_expired === 0 || !state.reward_points_expired) {
-    const getIndexPointsExpired = data.findIndex(
-      (find) => find.title == "dashboard.reward_points_expired"
-    );
-
-    data.splice(getIndexPointsExpired, 1);
+    data.splice(getIndexPointsExpiredOrExpires, 1);
   }
 
   return data;

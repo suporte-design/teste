@@ -46,7 +46,7 @@ export default {
     reward_points_balance:
       "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
     reward_points_expired_soon: "Créditos que vão expirar nos próximos meses.",
-    reward_points_expired: 'Créditos expirados',
+    reward_points_expired: 'Créditos já expirados ou que podem expirar nos próximos meses',
     approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
   reward_extract_button: "Ver extrato",
@@ -58,7 +58,7 @@ export default {
   reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired_soon: "Créditos a expirar",
-  reward_points_expired: "Créditos expirados",
+  reward_points_expired: "Créditos Expirados",
   reward_points_balance: "Créditos disponíveis para resgate",
   graph_points_title: "Gráfico de créditos diário",
 
