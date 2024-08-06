@@ -18,10 +18,7 @@
           <qrcode-vue class="qrcode" :value="qrcodeConfig.value" :size="qrcodeConfig.size"
             :level="qrcodeConfig.level" />
           <div class="buttons row q-gutter-xs justify-center">
-            <q-btn flat @click="digitalCard" class="text-normal">
-              <span>Minha loja virtual</span>
-            </q-btn>
-            <q-btn color="black" class="text-normal row justify-center align-center" @click="downloadQrCode">
+            <q-btn color="black" :loading="loading" class="text-normal row justify-center align-center" @click="downloadQrCode">
               <q-icon name="download" size="1rem" />
               <span class="q-pl-xs">Baixar QRCode</span>
             </q-btn>
@@ -38,7 +35,51 @@
     </div>
   </q-dialog>
 </template>
+<script setup>
+import { defineEmits, defineProps, ref } from 'vue';
+import { useDialogPluginComponent } from 'quasar'
+import Avatar from "@/modules/main/components/avatar";
+import QrcodeVue from 'qrcode.vue'
 
+const props = defineProps({
+  linkStore: {
+    type: String,
+    required: true
+  }
+})
+
+defineEmits([
+  ...useDialogPluginComponent.emits
+])
+
+const qrcodeConfig = {
+  value: props.linkStore,
+  level: 'L',
+  size: 140
+}
+
+const loading = ref(false);
+
+const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent()
+
+const downloadQrCode = () => {
+  loading.value = true;
+
+  const qrcode = document.querySelector('.qrcode');
+  const imageUrl = qrcode.toDataURL('image/png'); // Converte o canvas para URL de dados
+  const link = document.createElement('a');
+  link.href = imageUrl;
+  link.download = 'qrcode-my-store.jpg';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => {
+    loading.value = false;
+  }, 1000)
+}
+
+</script>
 <style scoped>
 .dialog-container {
   position: relative;
@@ -102,53 +143,3 @@
   }
 }
 </style>
-<script setup>
-import { defineEmits, defineProps } from 'vue';
-import { useDialogPluginComponent } from 'quasar'
-import { useQuasar } from 'quasar';
-import Avatar from "@/modules/main/components/avatar";
-import QrcodeVue from 'qrcode.vue'
-import QrcodeDigitalCard from './qrcode-digital-card.vue';
-
-const $q = useQuasar();
-
-const props = defineProps({
-  linkStore: {
-    type: String,
-    required: true
-  }
-})
-
-const qrcodeConfig = {
-  value: props.linkStore,
-  level: 'L',
-  size: 150
-}
-
-defineEmits([
-  ...useDialogPluginComponent.emits
-])
-
-const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent()
-
-const downloadQrCode = () => {
-  const qrcode = document.querySelector('.qrcode');
-  const imageUrl = qrcode.toDataURL('image/png'); // Converte o canvas para URL de dados
-  const link = document.createElement('a');
-  link.href = imageUrl;
-  link.download = 'qrcode-my-store.jpg';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
-const digitalCard = () => {
-  $q.dialog({
-    component: QrcodeDigitalCard,
-    componentProps: {
-      linkStore: props.linkStore
-    }
-  })
-}
-
-</script>

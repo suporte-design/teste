@@ -71,9 +71,9 @@ export default {
   [types.SET_POINTS_RESCUE](state, reward_points_rescue) {
     state.reward_points_rescue = reward_points_rescue;
   },
-
-  [types.SET_POINTS_EXPIRED_SOON](state, reward_points_expired) {
-    state.reward_points_expired = reward_points_expired;
+  
+  [types.SET_POINTS_EXPIRED_SOON](state, reward_points_expired_soon) {
+    state.reward_points_expired_soon = reward_points_expired_soon
   },
 
   [types.SET_POINTS_EXPIRED](state, reward_points_expired) {

@@ -538,7 +538,6 @@ export const fetchRewardCreditsUnderAnalysis = ({ commit }, payload ) => {
         resolve()
       })
       .catch((error) => {
-        console.log('fetchRewardCreditsUnderAnalysis', error)
         reject(error);
       });
   });
@@ -598,8 +597,6 @@ export const fetchRewardPointsRescued = ({ commit }, payload) => {
 export const fetchWidgetsServices = ({ dispatch }, payload) => {
   const payloadGet = payload ? payload.getServices : {};
   const payloadPost = payload ? payload.postServices : {};
-
-  console.log('Payload fetch', payload)
 
   return Promise.all([
     dispatch("fetchRewardBalance", payloadGet || {}),

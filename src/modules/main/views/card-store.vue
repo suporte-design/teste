@@ -2,7 +2,7 @@
   <div class="card-link">
     <span> {{ link_store }}</span>
   </div>
-  <q-list style="min-width: 100px">
+  <q-list style="min-width: 150px">
 
     <q-separator />
 
@@ -15,10 +15,10 @@
       :href="link_store"
       active-class="menu-item-active"
     >
-      <q-item-section>
+      <q-item-section no-wrap>
         {{ $t("card_store_menu.open_on_new_window") }}
       </q-item-section>
-      <q-item-section avatar>
+      <q-item-section avatar no-wrap>
         <q-icon name="open_in_new" size="1.2rem"/>
       </q-item-section>
     </q-item>
@@ -31,7 +31,7 @@
       active-class="menu-item-active"
     >
       <q-item-section>
-        Qrcode da minha loja
+        {{ $t("card_store_menu.qrcode_my_store") }}
       </q-item-section>
       <q-item-section avatar>
         <q-icon name="qr_code" size="1.2rem" />
@@ -70,13 +70,7 @@ const qrcodeMyStore = () => {
     componentProps: {
       linkStore: props.link_store
     }
-  }).onOk(() => {
-    console.log('OK');
-  }).onCancel(() => {
-    console.log('Cancel');
-  }).onDismiss(() => {
-    console.log('Called on OK or Cancel');
-  });
+  })
 };
 </script>
 
@@ -89,14 +83,14 @@ const qrcodeMyStore = () => {
   background: #2a2a2a;
   color: #9e9e9e;
   overflow: hidden;
-  max-width: 270px;
+  max-width: 300px;
 }
 
 .card-link span {
   white-space: nowrap; /* Impede que o texto quebre para a próxima linha */
   overflow-x: auto;
   display: inline-block;
-
+  padding: 5px 0px
 }
 
 .card-link span::-webkit-scrollbar {
@@ -105,8 +99,8 @@ const qrcodeMyStore = () => {
 
 .card-link .btn-qrcode {
   right: 0px;
-  width: 3rem; /* Define a largura do botão */
-  height: 2rem; /* Define a altura do botão */
+  width: 3rem;
+  height: 2rem;
   background: #2a2a2a;
   border-radius: 0px !important;
   position: absolute;

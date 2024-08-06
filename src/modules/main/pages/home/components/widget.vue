@@ -26,10 +26,10 @@
       <div class="widget-header">
         <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
           <div class="row items-center" style="margin-top: -10px">
-            <div class="col-md-6">
+            <div class="col-10 col-md-6">
               {{ title }}
             </div>
-            <div class="col">
+            <div class="col-2">
               <tooltip :tooltip_message="tooltip_message" size="0.8rem"/>
             </div>
           </div>
@@ -39,7 +39,7 @@
           </div>
         </div>
       </div>
-      <div class="row">
+      <div class="row widget-item-inner">
         <div class="col-3 q-align-center q-mt-sm">
           <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
@@ -309,7 +309,7 @@ export default {
 
 .btn-action span {
   font-size: clamp(10px, 1vw, 12px) !important;
-  text-transform: capitalize;
+  text-transform: initial;
 }
 
 @media ( min-width: 599.99px ) {

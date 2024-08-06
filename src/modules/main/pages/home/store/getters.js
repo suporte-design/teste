@@ -201,16 +201,6 @@ export const rewardWidgets = (state) => {
     },
     {
       ...conf,
-      title: "dashboard.reward_points_expired",
-      icon: "expired.png",
-      value: state.reward_points_expired || 0,
-      type: "number",
-      tooltip_message: "dashboard.tooltip_message.reward_points_expired",
-      button_title: "",
-      button_icon: "",
-    },
-    {
-      ...conf,
       title: "dashboard.reward_points_balance",
       icon: "total.png",
       value: state.reward_points_balance || 0,
@@ -219,6 +209,16 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
       button_title: "dashboard.reward_rescue_button",
       button_icon: "payments",
+    },
+    {
+      ...conf,
+      title: "dashboard.reward_points_expired",
+      icon: "expired.png",
+      value: state.reward_points_expired || 0,
+      type: "number",
+      tooltip_message: "dashboard.tooltip_message.reward_points_expired",
+      button_title: "",
+      button_icon: "",
     },
   ];
 
