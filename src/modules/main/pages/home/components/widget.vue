@@ -111,7 +111,7 @@ import Vue3autocounter from "vue3-autocounter";
 import tooltip from "../../../components/tooltip.vue";
 import { defineProps } from 'vue';
 import { toMoney } from "../../../../../shared/helpers/numbersManipulation";
-import { useQuasar } from "quasar";
+import { useQuasar } from "quasar"
 
 defineProps({
   skeleton: {
