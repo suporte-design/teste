@@ -25,6 +25,7 @@ export default {
   order_sum: "Total de vendas",
   products_title: "Meus Produtos",
   graph_title: "Gráfico de visitas na sua loja",
+  no_orders_in_the_period: "Nenhum pedido no período",
   campaigns_wpp: "Companhas no whatsapp",
   campaigns_insta: "Companhas no Instagram",
   how_to_share: "Como divulgar",
@@ -44,10 +45,10 @@ export default {
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro, voucher ou vale presente (gift card)",
     reward_points_balance:
-      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
-    reward_points_expired: "Créditos que vão expirar nos próximos meses.",
-    approved_sales:
-      "Os créditos podem levar até 7 dias para serem disponibilizados.",
+      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
+    reward_points_expired_soon: "Créditos que vão expirar nos próximos meses.",
+    reward_points_expired: 'Créditos expirados',
+    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
   reward_extract_button: "Ver Extrato",
   reward_sales_button: "Ver vendas",
@@ -58,7 +59,7 @@ export default {
   reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
   reward_points_expired_soon: "Créditos a expirar",
-  reward_points_expired: 'Créditos expirados',
+  reward_points_expired: "Créditos expirados",
   reward_points_balance: "Créditos disponíveis para resgate",
   graph_points_title: "Gráfico de créditos diário",
 
