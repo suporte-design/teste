@@ -185,39 +185,30 @@ watch(modelPeriod, (newValue, oldValue) => {
 
 onMounted(() => fetchWidgetsServices());
 </script>
+<style scoped>
+.widget-containers .wc {
+  max-width: 300px;
+  width: 100%;
+}
 
-<style lang="scss" scoped>
-
-.widget-containers {
-  .wc {
-    max-width: 300px;
-    width: 100%;
-  }
+.flex-container .q-field__native span {
+  font-size: 12px !important;
 }
 
 @media screen and (max-width: 800px) {
-  .widget-containers {
-    .wc {
-      max-width: 300px;
-      width: 50%;
-    }
+  .widget-containers .wc {
+    max-width: 300px;
+    width: 50%;
   }
 }
-</style>
-<style>
-  .flex-container .q-field__native span {
-    font-size: 12px !important;
-  }  
-</style>
-<style>
-  .widget-containers 
-  .wc:not(:first-child) .widget-separator {
-    width: 1px;
-    background-color: #ecedee;
-    height: 80%;
-    display: flex;
-    position: absolute;
-    top: 10%;
-    left: 0;
-  }
+
+.widget-containers .wc:not(:first-child) .widget-separator {
+  width: 1px;
+  background-color: #ecedee;
+  height: 80%;
+  display: flex;
+  position: absolute;
+  top: 10%;
+  left: 0;
+}
 </style>
