@@ -188,11 +188,6 @@ onMounted(() => fetchWidgetsServices());
 
 <style lang="scss" scoped>
 
-.flipnet-opacity {
-  opacity: 0.8;
-  pointer-events: none;
-}
-
 .widget-containers {
   .wc {
     max-width: 300px;
@@ -215,7 +210,8 @@ onMounted(() => fetchWidgetsServices());
   }  
 </style>
 <style>
-  .widget-containers .wc:not(:first-child) .widget-separator {
+  .widget-containers 
+  .wc:not(:first-child) .widget-separator {
     width: 1px;
     background-color: #ecedee;
     height: 80%;
