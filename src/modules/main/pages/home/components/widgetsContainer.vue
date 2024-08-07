@@ -185,7 +185,7 @@ watch(modelPeriod, (newValue, oldValue) => {
 
 onMounted(() => fetchWidgetsServices());
 </script>
-<style lang="scss" scoped>
+<style lang="scss">
 .wc:not(:first-child) .widget-separator {
   width: 1px;
   background-color: #ecedee;
