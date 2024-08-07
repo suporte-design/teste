@@ -187,15 +187,6 @@ onMounted(() => fetchWidgetsServices());
 </script>
 
 <style lang="scss" scoped>
-.wc:not(:first-child) .widget-separator {
-  width: 1px;
-  background-color: #ecedee;
-  height: 80%;
-  display: flex;
-  position: absolute;
-  top: 10%;
-  left: 0;
-}
 
 .flipnet-opacity {
   opacity: 0.8;
@@ -222,4 +213,15 @@ onMounted(() => fetchWidgetsServices());
   .flex-container .q-field__native span {
     font-size: 12px !important;
   }  
+</style>
+<style>
+  .widget-containers .wc:not(:first-child) .widget-separator {
+    width: 1px;
+    background-color: #ecedee;
+    height: 80%;
+    display: flex;
+    position: absolute;
+    top: 10%;
+    left: 0;
+  }
 </style>

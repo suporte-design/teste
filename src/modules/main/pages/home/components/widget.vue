@@ -343,11 +343,12 @@ export default {
   .container-btn-action,
   .btn-action
   {
-    width: fit-content;
+    width: fit-content
   };
 
   .btn-action {
     width: 100%;
+    padding: 4px 16px !important
   };
   
   .btn-action .q-btn__content{
