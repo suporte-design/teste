@@ -26,10 +26,10 @@
       <div class="widget-header">
         <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
           <div class="row items-center" style="margin-top: -10px">
-            <div class="col-10 col-md-6">
+            <div :class="isMobile() ? 'col-10 col-md-6' : ''">
               {{ title }}
             </div>
-            <div class="col-2">
+            <div :class="isMobile() ? 'col-2' : ''">
               <tooltip :tooltip_message="tooltip_message" size="0.8rem"/>
             </div>
           </div>
@@ -185,6 +185,8 @@ defineProps({
 });
 
 const $q = useQuasar();
+
+const isMobile = () => $q.screen.lt.md;
 
 const fakeSeries = () => {
   let series = [];
