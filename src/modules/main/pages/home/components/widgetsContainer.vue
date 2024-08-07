@@ -185,7 +185,7 @@ watch(modelPeriod, (newValue, oldValue) => {
 
 onMounted(() => fetchWidgetsServices());
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .widget-containers .wc {
   max-width: 300px;
   width: 100%;
