@@ -87,7 +87,6 @@ const qrcodeMyStore = () => {
 }
 
 .card-link span {
-  white-space: nowrap; /* Impede que o texto quebre para a próxima linha */
   overflow-x: auto;
   display: inline-block;
   padding: 5px 0px

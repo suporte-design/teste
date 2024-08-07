@@ -319,6 +319,7 @@ export default {
 .btn-action
 {
   width: 100%;
+  font-size: clamp(10px, 3vw, 14px);
 }
 
 .btn-action .q-btn__content{
@@ -343,11 +344,12 @@ export default {
   .container-btn-action,
   .btn-action
   {
-    width: fit-content;
+    width: fit-content
   };
 
   .btn-action {
     width: 100%;
+    padding: 4px 16px !important
   };
   
   .btn-action .q-btn__content{
