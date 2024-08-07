@@ -26,10 +26,10 @@
       <div class="widget-header">
         <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
           <div class="row items-center" style="margin-top: -10px">
-            <div :class="isMobile() ? 'col-10 col-md-6' : ''">
+            <div :class="$q.screen.lt.md ? 'col-10 col-md-6' : ''">
               {{ title }}
             </div>
-            <div :class="isMobile() ? 'col-2' : ''">
+            <div :class="$q.screen.lt.md ? 'col-2' : ''">
               <tooltip :tooltip_message="tooltip_message" size="0.8rem"/>
             </div>
           </div>
@@ -186,8 +186,6 @@ defineProps({
 
 const $q = useQuasar();
 
-const isMobile = () => $q.screen.lt.md;
-
 const fakeSeries = () => {
   let series = [];
   while (series.length < 5) {
@@ -272,6 +270,23 @@ export default {
   font-size: clamp(10px, 3vw, 14px) !important;
 }
 
+.desktop {
+  .container-btn-action,
+  .btn-action
+  {
+    width: fit-content
+  };
+
+  .btn-action {
+    width: 100%;
+    padding: 4px 16px !important
+  };
+  
+  .btn-action .q-btn__content{
+    gap: 5px;
+  }
+}
+
 .mobile {
   .dash-widget {
     padding: 8px;
@@ -342,20 +357,4 @@ export default {
   }
 }
 
-@media ( min-width: 599.99px ) {
-  .container-btn-action,
-  .btn-action
-  {
-    width: fit-content
-  };
-
-  .btn-action {
-    width: 100%;
-    padding: 4px 16px !important
-  };
-  
-  .btn-action .q-btn__content{
-    gap: 5px;
-  }
-}
 </style>
