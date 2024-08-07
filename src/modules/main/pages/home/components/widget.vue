@@ -319,6 +319,7 @@ export default {
 .btn-action
 {
   width: 100%;
+  font-size: clamp(10px, 3vw, 14px);
 }
 
 .btn-action .q-btn__content{
