@@ -137,5 +137,5 @@ const checkDateIsValid = () => {
         background-color: var(--primary-custom-color) !important;
         background: var(--primary-custom-color) !important;
         color: #fff !important
-    };
+    }
 </style>
