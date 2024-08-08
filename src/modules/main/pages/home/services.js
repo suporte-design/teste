@@ -73,6 +73,12 @@ export default {
     baseURL: baseUrlOMS,
   }),
 
+  rewardCreditsUnderAnalysis: () => ({
+    method: "GET",
+    url: "/api/v1/points/to-be-released",
+    baseURL: baseUrlReward,
+  }),
+
   rewardPointsReceived: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-received",
@@ -94,6 +100,12 @@ export default {
   rewardPointsExpireSoon: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-expire-soon/{inNexMonths}",
+    baseURL: baseUrlReward,
+  }),
+
+  rewardPointsExpired: () => ({
+    method: "GET",
+    url: "/api/v1/points/expired",
     baseURL: baseUrlReward,
   }),
 

@@ -25,6 +25,7 @@ export default {
   order_sum: "Total de vendas",
   products_title: "Meus Produtos",
   graph_title: "Gráfico de visitas na sua loja",
+  no_orders_in_the_period: "Nenhum pedido no período",
   campaigns_wpp: "Companhas no whatsapp",
   campaigns_insta: "Companhas no Instagram",
   how_to_share: "Como divulgar",
@@ -32,32 +33,32 @@ export default {
     "Esses são os visitantes recebidos na sua loja comparado com o período anterior.",
   explaining_text:
     "Visitantes recebidos na sua área de loja. Gráfico compara com o período anterior das visitas na sua loja.",
-
+  credits_analysis: "Os créditos em análise são aqueles que aguardam confirmação. Algumas empresas esperam alguns dias para garantir que não haja cancelamento ou outros problemas com o pedido.",
   no_voucher_for_show: "Nenhum cupom para mostrar por enquanto",
   no_voucher_number: "Sem cupom",
   more_info: "(Ver detalhes)",
   tooltip_message: {
-    reward_points_received:
-      "Histórico de créditos recebidos (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
+    reward_points_received: "Histórico de créditos recebidos (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
     reward_total_sales:
       "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro, voucher ou vale presente (gift card)",
     reward_points_balance:
-      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
-    reward_points_expired: "Créditos que vão expirar nos próximos meses.",
-    approved_sales:
-      "Os créditos podem levar até 7 dias para serem disponibilizados.",
+      "Total de créditos disponíveis para você resgatar, referente as suas vendas e ações na plataforma",
+    reward_points_expired_soon: "Créditos que vão expirar nos próximos meses.",
+    reward_points_expired: 'Créditos já expirados ou que podem expirar nos próximos meses',
+    approved_sales: "Os créditos podem levar até 7 dias para serem disponibilizados.",
   },
-  reward_extract_button: "Ver Extrato",
+  reward_extract_button: "Ver extrato",
   reward_sales_button: "Ver vendas",
-  reward_rescue_button: "Resgatar Créditos",
+  reward_rescue_button: "Resgatar créditos",
   reward_no_points_message:
     "Você não possui créditos disponíveis para resgate.",
   reward_points_received: "Créditos Recebidos",
   reward_total_sales: "Total de vendas",
   reward_points_rescue: "Créditos Resgatados",
-  reward_points_expired: "Créditos a expirar",
+  reward_points_expired_soon: "Créditos a expirar",
+  reward_points_expired: "Créditos Expirados",
   reward_points_balance: "Créditos disponíveis para resgate",
   graph_points_title: "Gráfico de créditos diário",
 

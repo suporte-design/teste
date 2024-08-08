@@ -286,6 +286,7 @@ export const showUpWatched = async ({ dispatch }) => {
  * @return {Promise<*>}
  */
 export const changeDateRange = async ({ dispatch }, date_range) => {
+  console.log('dateRanged', date_range)
   await dispatch("setDateRange", date_range);
   return dispatch("fetchAllWidgets");
 };
@@ -528,6 +529,20 @@ export const fetchRewardTotalSales = ({ commit }, payload) => {
   });
 };
 
+export const fetchRewardCreditsUnderAnalysis = ({ commit }, payload ) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardCreditsUnderAnalysis({ ...payload })
+      .then(async (resource) => {
+        commit(types.SET_CREDITS_UNDER_ANALYSIS, resource);
+        resolve()
+      })
+      .catch((error) => {
+        reject(error);
+      });
+  });
+}
+
 export const fetchRewardPointsReceived = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
@@ -545,12 +560,24 @@ export const fetchRewardPointsExpireSoon = ({ commit }, payload) => {
     services.home
       .rewardPointsExpireSoon({ ...payload }, { inNexMonths: 3 })
       .then(async (resource) => {
-        commit(types.SET_POINTS_EXPIRED, resource);
+        commit(types.SET_POINTS_EXPIRED_SOON, resource);
         resolve();
       })
       .catch((error) => reject(error));
   });
 };
+
+export const fetchRewardPointsExpired = ({ commit }, payload ) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .rewardPointsExpired({ ...payload })
+      .then(async (resource) => {
+        commit(types.SET_POINTS_EXPIRED, resource);
+        resolve();
+      })
+      .catch((error) => reject(error));
+  });
+}
 
 export const fetchRewardPointsRescued = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
@@ -577,6 +604,8 @@ export const fetchWidgetsServices = ({ dispatch }, payload) => {
     dispatch("fetchRewardPointsReceived", payloadGet || {}),
     dispatch("fetchRewardPointsExpireSoon", payloadGet || {}),
     dispatch("fetchRewardPointsRescued", payloadGet || {}),
+    dispatch("fetchRewardCreditsUnderAnalysis", payloadGet || {}),
+    dispatch("fetchRewardPointsExpired", payloadGet || {})
   ]);
 };
 
