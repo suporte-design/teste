@@ -2,8 +2,19 @@
   <div class="card-link">
     <span> {{ link_store }}</span>
   </div>
-  <q-list style="min-width: 150px">
-
+  <q-list style="min-width: 100px">
+    <div v-for="(item, i) in me_store_params" :key="i">
+      <q-item v-if="item.value" :key="i" target="_blank" :href="item.value">
+        <q-item-section avatar>
+          <q-avatar>
+            <q-icon :name="$t(`card_store_menu.social.${item.icon}`)" />
+          </q-avatar>
+        </q-item-section>
+        <q-item-section class="text-uppercase">
+          {{ item.description }}
+        </q-item-section>
+      </q-item>
+    </div>
     <q-separator />
 
     <q-item
@@ -15,26 +26,11 @@
       :href="link_store"
       active-class="menu-item-active"
     >
-      <q-item-section no-wrap>
+      <q-item-section>
         {{ $t("card_store_menu.open_on_new_window") }}
       </q-item-section>
-      <q-item-section avatar no-wrap>
-        <q-icon name="open_in_new" size="1.2rem"/>
-      </q-item-section>
-    </q-item>
-    <q-item
-      tag="a"
-      v-ripple
-      clickable
-      target="_blank"
-      @click="qrcodeMyStore"
-      active-class="menu-item-active"
-    >
-      <q-item-section>
-        {{ $t("card_store_menu.qrcode_my_store") }}
-      </q-item-section>
       <q-item-section avatar>
-        <q-icon name="qr_code" size="1.2rem" />
+        <q-icon name="open_in_new" />
       </q-item-section>
     </q-item>
   </q-list>
@@ -46,31 +42,25 @@
   </q-item-section>
 </template>
 
-<script setup>
-import { defineProps } from 'vue'
-import { useQuasar } from 'quasar';
+<script>
 import BarShare from "@/modules/main/components/barShare";
-import QrcodeMyStore from "./qrcode-my-store.vue";
 
-const props = defineProps({
-  link_store: {
-    required: true,
+export default {
+  name: "card-store",
+
+  components: {
+    BarShare,
   },
-  me_store_params: {
-    type: Array,
-    required: true,
+
+  props: {
+    link_store: {
+      required: true,
+    },
+    me_store_params: {
+      type: Array,
+      required: true,
+    },
   },
-});
-
-const $q = useQuasar();
-
-const qrcodeMyStore = () => {
-  $q.dialog({
-    component: QrcodeMyStore,
-    componentProps: {
-      linkStore: props.link_store
-    }
-  })
 };
 </script>
 
@@ -82,30 +72,10 @@ const qrcodeMyStore = () => {
   flex-wrap: nowrap;
   background: #2a2a2a;
   color: #9e9e9e;
-  overflow: hidden;
-  max-width: 300px;
-}
-
-.card-link span {
-  white-space: nowrap; /* Impede que o texto quebre para a próxima linha */
-  overflow-x: auto;
-  display: inline-block;
-  padding: 5px 0px
-}
-
-.card-link span::-webkit-scrollbar {
-  height: 6px;
-}
-
-.card-link .btn-qrcode {
-  right: 0px;
-  width: 3rem;
-  height: 2rem;
-  background: #2a2a2a;
-  border-radius: 0px !important;
-  position: absolute;
-  top: 0.28rem;
-  color: #bdc3c7;
-  border-left: 1px solid #878a8b;
+  overflow: auto;
+  max-width: 270px;
+  span {
+    min-width: 300px;
+  }
 }
 </style>
