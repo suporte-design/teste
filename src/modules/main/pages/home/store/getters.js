@@ -206,6 +206,7 @@ export const rewardWidgets = (state) => {
       identifier: "points_expired_or_expires",
       classes: ['widget-points-expired-or-expires'],
       value: state.reward_points_expired || 0,
+      sub_label: "(nos próximos 3 meses)",
       reward_points_expired_soon: state.reward_points_expired_soon || 0,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_expired",
