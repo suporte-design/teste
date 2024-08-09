@@ -77,36 +77,42 @@ export default {
     method: "GET",
     url: "/api/v1/points/to-be-released",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardPointsReceived: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-received",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardPointsRescued: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-rescued",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardBalance: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/balance",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardPointsExpireSoon: () => ({
     method: "GET",
     url: "/api/v1/partner-dash/points-expire-soon/{inNexMonths}",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardPointsExpired: () => ({
     method: "GET",
     url: "/api/v1/points/expired",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardRanking: () => ({
