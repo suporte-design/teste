@@ -10,36 +10,59 @@
             :color="getBadgeColor(mission.status.status)"
             v-if="tab == 'finished'"
             class="text-uppercase text-weight-bolder q-mt-xs card-badge"
-            style="border-radius: 10px; cursor: pointer;"
+            style="border-radius: 10px; cursor: pointer"
           >
             {{ mission.status.description }}
           </q-badge>
         </div>
         <q-img :src="getImage()" position="cover" :ratio="16 / 9" />
-        <q-card-action class="row">
+        <q-card-action>
+          <div class="row q-col-gutter-sm">
+            <div class="col-12 col-md-6">
+              <q-btn
+                dense
+                unelevated
+                color="blue-8"
+                v-if="tab == 'finished'"
+                icon="switch_access_shortcut"
+                :label="$t('missions.details')"
+                class="default-rounded text-white full-width q-mt-sm"
+                @click="getDetails(mission.mission.slug, mission.partner_id)"
+              />
+            </div>
+            <div
+              class="col-12"
+              :class="{
+                'col-md-6': tab == 'finished',
+              }"
+            >
+              <q-btn
+                dense
+                unelevated
+                color="dark"
+                v-if="tab !== 'inProgress'"
+                :label="$t('missions.show_more_mission')"
+                @click.prevent="
+                  redirect(
+                    tab == 'notEnrolled' ? mission.slug : mission.mission.slug
+                  )
+                "
+                class="default-rounded text-white full-width q-mt-sm"
+              />
+            </div>
+          </div>
           <q-btn
             dense
+            flat
             unelevated
-            color="dark"
-            v-if="tab !== 'inProgress'"
-            :label="$t('missions.show_more_mission')"
-            @click.prevent="
-              redirect(
-                tab == 'notEnrolled' ? mission.slug : mission.mission.slug
-              )
-            "
-            class="default-rounded text-white full-width q-mt-sm"
-          />
-
-          <q-btn
-            dense
-            unelevated
-            color="blue-8"
+            color="blue"
             v-if="tab == 'finished'"
-            icon="switch_access_shortcut"
-            :label="$t('missions.details')"
-            class="default-rounded text-white full-width q-mt-sm"
-            @click="getDetails(mission.mission.slug, mission.partner_id)"
+            icon="sim_card_download"
+            :loading="in_request_download"
+            :label="$t('missions.download_signed_term')"
+            class="default-rounded q-mt-sm"
+            style="font-size: 10px"
+            @click="downloadTerm()"
           />
         </q-card-action>
       </div>
@@ -70,7 +93,7 @@
               :color="getBadgeColor(mission.status.status)"
               v-if="tab == 'finished'"
               class="text-uppercase text-weight-bolder q-mt-xs card-badge"
-              style="border-radius: 10px; cursor: pointer;"
+              style="border-radius: 10px; cursor: pointer"
             >
               {{ mission.status.description }}
             </q-badge>
@@ -118,7 +141,7 @@
 
 <script>
 import FinishedDetailsComponent from "../internal-components/FinishedDetailsComponent.vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
 import BasicInfoComponent from "../BasicInfoComponent.vue";
 import ManageComponent from "../ManageComponent.vue";
 import { useRouter } from "vue-router";
@@ -151,12 +174,24 @@ export default {
     const router = useRouter(),
       finishedModal = ref(false);
 
-    const { fetchShowMission, fetchFinishedDetails } = useMissions.useActions([
-        "fetchShowMission",
-        "fetchFinishedDetails",
-      ]),
-      { getFinishedDetails } = useMissions.useGetters(["getFinishedDetails"]),
-      { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
+    const in_request_download = ref(false);
+
+    const { fetchShowMission, fetchFinishedDetails, fetchDownloadSignedTerm } =
+        useMissions.useActions([
+          "fetchShowMission",
+          "fetchFinishedDetails",
+          "fetchDownloadSignedTerm",
+        ]),
+      { getFinishedDetails, getDownloadMissionTermConf } =
+        useMissions.useGetters([
+          "getFinishedDetails",
+          "getDownloadMissionTermConf",
+        ]);
+
+    const { partnerId } = useGetters({
+      partnerId: "home/getPartnerId",
+    });
+    const { ImgNotFound } = useAssents.useGetters(["ImgNotFound"]),
       // eslint-disable-next-line vue/no-setup-props-destructure
       { asset, mission } = props.mission;
 
@@ -199,6 +234,17 @@ export default {
 
     const getBadgeColor = (status) => colorMapping[status] || "primary";
 
+    const downloadTerm = () => {
+      in_request_download.value = true;
+      fetchDownloadSignedTerm({
+        data: {
+          payload: { mission_id: props.mission.mission_id },
+          partner_id: partnerId.value,
+        },
+        conf: getDownloadMissionTermConf.value,
+      }).finally(() => (in_request_download.value = false));
+    };
+
     return {
       finishedModal,
       getFinishedDetails,
@@ -207,6 +253,8 @@ export default {
       getDetails,
       hasDescription,
       getBadgeColor,
+      downloadTerm,
+      in_request_download,
     };
   },
 };
