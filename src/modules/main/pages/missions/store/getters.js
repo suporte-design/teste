@@ -1,6 +1,4 @@
-/**
- Export all getters from state
-*/
+import { baseUrlMissions } from "@/shared/http/api";
 
 /**
  * @param missions
@@ -92,3 +90,14 @@ export const getAvaibleMissions = ({ avaible_missions }) =>
  */
 export const getTemporaryUploadLinks = ({ temporary_upload_links }) =>
   temporary_upload_links || {};
+
+export const getDownloadMissionTermConf = (state, getters, rootState) => {
+  return {
+    headers: {
+      Authorization: `Bearer ${rootState.auth.token}`,
+      responseType: "blob",
+    },
+    url: `${baseUrlMissions}/api/v1/terms/download-signed-term`,
+    method: "POST",
+  };
+};

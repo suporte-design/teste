@@ -38,7 +38,7 @@
     </q-linear-progress>
   </div>
 
-  <q-card-actions class="row q-mt-sm q-pa-none">
+  <q-card-actions class="row q-mt-md q-pa-none">
     <q-badge
       rounded
       color="red-7"
@@ -55,6 +55,7 @@
         :icon="action.icon"
         :color="action.color"
         @click="action.action"
+        :loading="action.loading"
         v-if="action.condition"
       >
         <q-tooltip class="bg-black">{{ $t(action.tooltip) }}</q-tooltip>
@@ -88,13 +89,13 @@ import {
 } from "../helpers/script_helpers";
 import ExitMissionComponent from "./internal-components/ExitMissionComponent.vue";
 import UploadComponent from "./internal-components/UploadComponent.vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
 import ShowStepsComponent from "./ShowStepsComponent.vue";
 import { useI18n } from "vue-i18n";
 
 import { computed, onMounted, ref, defineProps, defineEmits } from "vue";
 
-const { useActions } = createNamespacedHelpers("missions");
+const missionsNamespace = createNamespacedHelpers("missions");
 
 const emit = defineEmits(["reload"]);
 
@@ -108,13 +109,22 @@ const props = defineProps({
 const { t } = useI18n();
 // eslint-disable-next-line vue/no-setup-props-destructure
 const {
-    status,
-    mission,
-    total_mission_steps,
-    current_mission_steps,
-    total_partner_contents,
-  } = props.data,
-  { fetchMissions } = useActions(["fetchMissions"]);
+  status,
+  mission,
+  total_mission_steps,
+  current_mission_steps,
+  total_partner_contents,
+} = props.data;
+
+const { fetchMissions, fetchDownloadSignedTerm } = missionsNamespace.useActions(
+  ["fetchMissions", "fetchDownloadSignedTerm"]
+);
+const { getDownloadMissionTermConf } = missionsNamespace.useGetters([
+  "getDownloadMissionTermConf",
+]);
+const { partnerId } = useGetters({
+  partnerId: "home/getPartnerId",
+});
 
 const stepsModal = ref(false),
   exitMission = ref(false),
@@ -175,13 +185,33 @@ function isExpired(inputDate) {
   return inputDateTime < currentDateTime;
 }
 
+const download_signed_term = ref(false);
+
 const actionsConfig = () => [
+  {
+    icon: "sim_card_download",
+    color: "gray",
+    tooltip: t("missions.progress_actions.download_signed_term"),
+    action: () => {
+      download_signed_term.value = true;
+      return fetchDownloadSignedTerm({
+        data: {
+          payload: { mission_id: props.data.mission.id },
+          partner_id: partnerId.value,
+        },
+        conf: getDownloadMissionTermConf.value,
+      }).finally(() => (download_signed_term.value = false));
+    },
+    condition: true,
+    loading: download_signed_term.value,
+  },
   {
     icon: "menu_open",
     color: "black",
     tooltip: t("missions.progress_actions.progress_tooltip"),
     action: () => showModal("show"),
     condition: status.status !== "analyzing" && status.status !== "disapproved",
+    loading: false,
   },
   {
     icon: "upload",
@@ -189,6 +219,7 @@ const actionsConfig = () => [
     tooltip: t("missions.progress_actions.content_tooltip"),
     action: () => showModal("upload"),
     condition: uploadBtn(),
+    loading: false,
   },
   {
     icon: "exit_to_app",
@@ -196,6 +227,7 @@ const actionsConfig = () => [
     tooltip: t("missions.progress_actions.exit_tooltip"),
     action: () => showModal("exit"),
     condition: status.status !== "analyzing" && status.status !== "disapproved",
+    loading: false,
   },
 ];
 
