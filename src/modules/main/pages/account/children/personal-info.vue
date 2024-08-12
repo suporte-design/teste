@@ -12,11 +12,14 @@
   >
     <div class="text-right q-pr-md q-pt-md">
       <q-btn
-        color="black"
+        dense
+        flat
+        color="blue"
         @click="donloadLastTerm"
         icon="sim_card_download"
         label="Baixar termo assinado"
         :loading="in_request_download"
+        style="font-size: 11px"
       />
     </div>
     <Form
