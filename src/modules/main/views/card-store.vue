@@ -5,7 +5,7 @@
   <q-list style="min-width: 150px">
 
     <q-separator />
-    <q-item @click="copyCliboard" tag="a" v-ripple clickable target="_blank">
+    <q-item @click="copyLinkStore" tag="a" v-ripple clickable target="_blank">
       <q-item-section no-wrap>
         Copiar link
       </q-item-section>
@@ -76,7 +76,7 @@ const qrcodeMyStore = () => {
   })
 };
 
-const copyCliboard = () => {
+const copyLinkStore = () => {
   copyToClipboard(props.link_store)
     .then(() => {
       notifyInfo("global.copied.success");
