@@ -68,7 +68,6 @@ const qrcodeMyStore = () => {
 };
 
 </script>
-
 <style lang="scss" scoped>
 .card-link {
   padding: 10px;
@@ -77,31 +76,10 @@ const qrcodeMyStore = () => {
   flex-wrap: nowrap;
   background: #2a2a2a;
   color: #9e9e9e;
-  overflow: hidden;
-  max-width: 300px;
-}
-
-.card-link span {
-  white-space: nowrap;
-  /* Impede que o texto quebre para a próxima linha */
-  overflow-x: auto;
-  display: inline-block;
-  padding: 5px 0px
-}
-
-.card-link span::-webkit-scrollbar {
-  height: 6px;
-}
-
-.card-link .btn-qrcode {
-  right: 0px;
-  width: 3rem;
-  height: 2rem;
-  background: #2a2a2a;
-  border-radius: 0px !important;
-  position: absolute;
-  top: 0.28rem;
-  color: #bdc3c7;
-  border-left: 1px solid #878a8b;
+  overflow: auto;
+  max-width: 270px;
+  span {
+    min-width: 300px;
+  }
 }
 </style>
