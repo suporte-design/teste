@@ -17,7 +17,7 @@
           <CopyActions :displaysClusteredParts="displaysClusteredParts" />
         </div>
       </div>
-      <div class="col-12 text-right q-mt-xs" :class="{
+      <div class="col-12 text-right q-mt-xs row" :class="{
         'col-md-5': $q.screen.width > 1400 && isCopyActionsEnabled,
         'col-md-4 width-fit': $q.screen.width <= 1400 && isCopyActionsEnabled,
       }" @click="toggleOpen">
