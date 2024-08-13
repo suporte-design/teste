@@ -9,28 +9,59 @@
       'full-width': $q.screen.width <= 800,
     }"
     :label="getVoucher.number"
-    v-if="Object.keys(getVoucher).length"
+    v-if="displaysClusteredParts?.show_cupom && Object.keys(getVoucher).length"
     @click="copy(getVoucher.number)"
   />
   <q-btn
+   v-if="displaysClusteredParts?.show_store"
     outline
     color="black"
     class="q-pa-sm"
     icon="store"
-    icon-right="content_copy"
+    icon-right="more_vert"
     :class="{
       'q-ml-sm': $q.screen.width > 800,
       'full-width q-mt-sm': $q.screen.width <= 800,
     }"
     label="Sua loja"
-    @click="copy(link_store)"
-  />
+  >
+  <q-menu>
+    <card-store 
+      v-if="link_store" 
+      :is_cluster="true" 
+      :show_qrcode="displaysClusteredParts?.show_qrcode" 
+      :link_store="link_store" 
+      offe
+    />
+  </q-menu>
+</q-btn>
 </template>
 
 <script setup>
+
 import { createNamespacedHelpers } from "vuex-composition-helpers";
+import CardStore from "@/modules/main/views/card-store";
+// import QrcodeMyStore from "./qrcode-my-store.vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { copyToClipboard } from "quasar";
+import { defineProps } from "vue";
+
+
+// const qrcodeMyStore = () => {
+//   $q.dialog({
+//     component: QrcodeMyStore,
+//     componentProps: {
+//       linkStore: props.link_store
+//     }
+//   })
+// };
+
+defineProps({
+  displaysClusteredParts: {
+    type: Object,
+    required: true
+  }
+})
 
 const { useGetters } = createNamespacedHelpers("home");
 const partnerStore = createNamespacedHelpers("partner");
