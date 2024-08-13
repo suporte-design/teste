@@ -41,20 +41,9 @@
 
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
-// import QrcodeMyStore from "./qrcode-my-store.vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { copyToClipboard } from "quasar";
 import { defineProps } from "vue";
-
-
-// const qrcodeMyStore = () => {
-//   $q.dialog({
-//     component: QrcodeMyStore,
-//     componentProps: {
-//       linkStore: props.link_store
-//     }
-//   })
-// };
 
 defineProps({
   displaysClusteredParts: {
