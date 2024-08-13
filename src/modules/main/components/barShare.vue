@@ -51,31 +51,31 @@
     <button
       @click="shareOnFacebook"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-facebook"></i>
+      <i class="fab fa-facebook" style="font-size: 20px"></i>
     </button>
     <button
       @click="shareOnWhatsapp"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-whatsapp"></i>
+    <whatsappIcon :fill="'#000'" :size="'26px'"/>
     </button>
     <button
       @click="shareOnTwitter"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-twitter"></i>
+      <twitterIcon :fill="'#000'" :size="'20px'"/>
     </button>
     <q-btn-dropdown
       v-if="canShowLinkAndDescription()"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :text-color="color"
       icon="fas fa-link"
     >
@@ -100,7 +100,7 @@
         </q-item>
       </q-list>
     </q-btn-dropdown>
-    <button
+    <!-- <button
       v-else
       @click="
         () => (hideOnlyLinkCopy ? copyInClipboard() : copyOnlyLinkInClipboard())
@@ -110,7 +110,7 @@
       :style="{ color: color }"
     >
       <i class="fas fa-copy"></i>
-    </button>
+    </button> -->
   </div>
 </template>
 
@@ -123,9 +123,13 @@ import {
 import { notifyError, notifyInfo } from "@/shared/helpers/notify";
 import { copyToClipboard } from "quasar";
 import { filter } from "lodash";
+import whatsappIcon from '@/assets/icons/components/whatsapp.vue'
+import twitterIcon from '@/assets/icons/components/twitter.vue'
 
 export default {
   name: "BarShare",
+
+  components: { whatsappIcon, twitterIcon },
 
   props: {
     dropDownMode: {

@@ -3,29 +3,30 @@
     outline
     color="black"
     class="q-pa-sm"
-    icon="sell"
-    icon-right="content_copy"
     :class="{
       'full-width': $q.screen.width <= 800,
     }"
-    :label="getVoucher.number"
     v-if="displaysClusteredParts?.show_cupom && Object.keys(getVoucher).length"
     @click="copy(getVoucher.number)"
-  />
+  >
+  <q-icon name="sell" />
+  <span v-text="getVoucher.number" />
+  <i class="fas fa-copy" style="font-size: 1.2rem"></i>
+  </q-btn>
   <q-btn
    v-if="displaysClusteredParts?.show_store"
     outline
     color="black"
     class="q-pa-sm"
-    icon="store"
-    icon-right="more_vert"
     :class="{
       'q-ml-sm': $q.screen.width > 800,
       'full-width q-mt-sm': $q.screen.width <= 800,
     }"
-    label="Sua loja"
   >
-  <q-menu>
+  <q-icon name="store" />
+  <span>Sua loja</span>
+  <q-icon name="more_vert" />
+  <q-menu fit>
     <card-store 
       v-if="link_store" 
       :is_cluster="true" 
@@ -66,3 +67,20 @@ const copy = (value) => {
   copyToClipboard(value);
 };
 </script>
+<style lang="scss" scoped>
+  :deep(.q-btn__content) {
+    display: flex;
+    justify-content: space-evenly;
+    width: 200px;
+    margin: 0 auto
+  }
+
+  :deep(.q-btn__content > span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 95px;
+    width: 95px;
+  }
+
+</style>

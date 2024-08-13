@@ -1,7 +1,7 @@
 <template>
   <div v-if="initialized">
     <div>
-      <div class="q-mb-lg" v-if="partner.slug == 'zzmall'">
+      <div class="q-mb-lg">
         <ClustersAndShareComponent />
       </div>
 
