@@ -156,3 +156,14 @@ export const getPartnerChallenges = ({ partner_challenges }) => {
 };
 
 export const getChallengeCode = (state) => state.challenge_hash;
+
+export const getDownloadLastTermConf = (state, getters, rootState) => {
+  return {
+    headers: {
+      Authorization: `Bearer ${rootState.auth.token}`,
+      responseType: "blob",
+    },
+    url: `${baseURL}/api/v1/terms/lastest-signed-term-download`,
+    method: "POST",
+  };
+};

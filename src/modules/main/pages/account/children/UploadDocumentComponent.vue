@@ -60,7 +60,7 @@
                 class="q-mt-md q-pa-md default-rounded bg-grey-3"
                 v-if="
                   message.validation &&
-                    formatMessage(message.validation[1]).length
+                  formatMessage(message.validation[1]).length
                 "
               >
                 {{ message.validation && formatMessage(message.validation[1]) }}
@@ -140,15 +140,12 @@ export default {
         userId: "auth/userPartnerId",
         getTemporaryUploadLinks: "missions/getTemporaryUploadLinks",
       }),
-      {
-        fetchUploadDoc,
-        fetchUserAction,
-        fetchTemporaryUploadLinks,
-      } = useActions({
-        fetchUploadDoc: "account/fetchUploadDoc",
-        fetchUserAction: "auth/fetchUserAction",
-        fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
-      });
+      { fetchUploadDoc, fetchUserAction, fetchTemporaryUploadLinks } =
+        useActions({
+          fetchUploadDoc: "account/fetchUploadDoc",
+          fetchUserAction: "auth/fetchUserAction",
+          fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
+        });
 
     const validExtensions = (validationStr) => {
       if (validationStr) {
@@ -186,17 +183,26 @@ export default {
       };
 
       in_request.value = true;
+      const fileAttributes = getFileAttributes(file.value);
 
-      handleUploadFileToS3().then(() => {
-        payload.doc_url = getTemporaryUploadLinks.value.url;
-        fetchUploadDoc(payload)
-          .then(async () => {
-            notifySuccess(t("account.my_docs.success"));
-            await fetchUserAction();
-            clearData();
-          })
-          .finally(() => (in_request.value = false));
-      });
+      fetchTemporaryUploadLinks(fileAttributes)
+        .then(() => {
+          fetchUploadFileToS3(
+            getTemporaryUploadLinks.value.url_pre_signed,
+            file.value,
+            fileAttributes
+          ).then(() => {
+            payload.doc_url = getTemporaryUploadLinks.value.url;
+            fetchUploadDoc(payload)
+              .then(async () => {
+                notifySuccess(t("account.my_docs.success"));
+                await fetchUserAction();
+                clearData();
+              })
+              .finally(() => (in_request.value = false));
+          });
+        })
+        .catch((error) => console.log(error));
     };
 
     const clearData = () => {
@@ -207,20 +213,6 @@ export default {
       mimes.value = "";
       message.value = "";
       emit("uploaded");
-    };
-
-    const handleUploadFileToS3 = () => {
-      const fileAttributes = getFileAttributes(file.value);
-
-      return fetchTemporaryUploadLinks(fileAttributes)
-        .then(() => {
-          fetchUploadFileToS3(
-            getTemporaryUploadLinks.value.url_pre_signed,
-            file.value,
-            fileAttributes
-          );
-        })
-        .catch((error) => console.log(error));
     };
 
     const defineFileType = (file) => {

@@ -201,6 +201,32 @@ onMounted(() => fetchWidgetsServices());
   left: 0;
 }
 
+.widget-containers {
+  .wc {
+    max-width: 300px;
+    width: 100%;
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+.wc:not(:first-child) .widget-separator {
+  width: 1px;
+  background-color: #ecedee;
+  height: 80%;
+  display: flex;
+  position: absolute;
+  top: 10%;
+  left: 0;
+}
+
+.widget-containers {
+  .wc {
+    max-width: 300px;
+    width: 100%;
+  }
+}
+
 @media screen and (max-width: 800px) {
   .widget-containers {
     .wc {
@@ -209,4 +235,9 @@ onMounted(() => fetchWidgetsServices());
     }
   }
 }
+</style>
+<style>
+  .flex-container .q-field__native span {
+    font-size: 12px !important;
+  }  
 </style>

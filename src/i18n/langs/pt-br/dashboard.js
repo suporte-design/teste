@@ -40,7 +40,7 @@ export default {
   tooltip_message: {
     reward_points_received: "Histórico de créditos recebidos (a comissão é calculada sobre o valor dos produtos menos o valor do frete)",
     reward_total_sales:
-      "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado.",
+      "Total de vendas que foram atualizadas como faturadas ou aprovadas na sua loja no período selecionado (O total considera o valor das vendas após deduzir o frete)",
     reward_points_rescue:
       "Total de créditos que você solicitou o resgate por meio de dinheiro, voucher ou vale presente (gift card)",
     reward_points_balance:

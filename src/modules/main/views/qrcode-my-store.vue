@@ -69,7 +69,6 @@ const downloadQrCode = () => {
   const qrcode = document.querySelector('.qrcode');
   const imageUrl = qrcode.toDataURL('image/png'); // Converte o canvas para URL de dados
   const link = document.createElement('a');
-
   link.href = imageUrl;
   link.download = 'qrcode-my-store.jpg';
   document.body.appendChild(link);

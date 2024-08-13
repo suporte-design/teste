@@ -34,7 +34,7 @@ const comments = [
 É uma plataforma que não se importa sobre os números de nós criadores, e sim, pelo nosso conteúdo, o que dá mais oportunidade para quem está iniciando.
 As empresas parceiras de vocês também são excelentes, sou fã da plataforma e grata pela oportunidade. Só gratidão e contem comigo 🫶.”`,
         author: {
-            name: 'Adriana Lima',
+            name: 'Amanda Lima',
             office: 'Criadora de conteúdo',
             thumb: 'https://flip.net.br/wp-content/uploads/2024/06/comment-2.png'
         }
