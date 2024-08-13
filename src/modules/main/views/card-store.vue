@@ -5,7 +5,14 @@
   <q-list style="min-width: 150px">
 
     <q-separator />
-
+    <q-item @click="copyLinkStore" tag="a" v-ripple clickable target="_blank">
+      <q-item-section no-wrap>
+        Copiar link
+      </q-item-section>
+      <q-item-section avatar no-wrap>
+        <q-icon name="content_copy" size="1.2rem" />
+      </q-item-section>
+    </q-item>
     <q-item tag="a" v-ripple clickable target="_blank" v-if="link_store" :href="link_store"
       active-class="menu-item-active">
       <q-item-section no-wrap>
@@ -15,8 +22,8 @@
         <q-icon name="open_in_new" size="1.2rem" />
       </q-item-section>
     </q-item>
-    <q-item v-if="show_qrcode" @click="qrcodeMyStore" tag="a" v-ripple 
-    clickable target="_blank" active-class="menu-item-active">
+    <q-item v-if="show_qrcode" @click="qrcodeMyStore" tag="a" v-ripple clickable target="_blank"
+      active-class="menu-item-active">
       <q-item-section>
         {{ $t("card_store_menu.qrcode_my_store") }}
       </q-item-section>
@@ -25,8 +32,9 @@
       </q-item-section>
     </q-item>
   </q-list>
+  <q-separator />
   <q-item-section class="q-pa-md">
-    <q-item-label class="q-mb-lg">
+    <q-item-label class="q-mb-lg" style="font-weight: 500">
       {{ $t("card_store_menu.share") }}
     </q-item-label>
     <bar-share title="" description="" :link="link_store" />
@@ -35,7 +43,8 @@
 
 <script setup>
 import { defineProps } from 'vue'
-import { useQuasar } from 'quasar';
+import { copyToClipboard, useQuasar } from 'quasar';
+import { notifyError, notifyInfo } from "@/shared/helpers/notify";
 import BarShare from "@/modules/main/components/barShare";
 import QrcodeMyStore from "./qrcode-my-store.vue";
 
@@ -67,6 +76,17 @@ const qrcodeMyStore = () => {
   })
 };
 
+const copyLinkStore = () => {
+  copyToClipboard(props.link_store)
+    .then(() => {
+      notifyInfo("global.copied.success");
+    })
+    .catch(() => {
+      notifyError("global.copied.error");
+    });
+}
+
+
 </script>
 <style lang="scss" scoped>
 .card-link {
@@ -78,6 +98,7 @@ const qrcodeMyStore = () => {
   color: #9e9e9e;
   overflow: auto;
   max-width: 270px;
+
   span {
     min-width: 300px;
   }
