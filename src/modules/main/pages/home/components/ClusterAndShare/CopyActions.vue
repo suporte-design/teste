@@ -32,7 +32,7 @@
       :is_cluster="true" 
       :show_qrcode="displaysClusteredParts?.show_qrcode" 
       :link_store="link_store" 
-      offe
+      :hideCopyLink="true"
     />
   </q-menu>
 </q-btn>

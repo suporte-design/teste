@@ -62,7 +62,7 @@
       class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-    <whatsappIcon :fill="'#000'" :size="'26px'"/>
+    <whatsappIcon :fill="color" size="26px"/>
     </button>
     <button
       @click="shareOnTwitter"
@@ -70,7 +70,7 @@
       class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <twitterIcon :fill="'#000'" :size="'20px'"/>
+      <twitterIcon :fill="color" size="20px"/>
     </button>
     <q-btn-dropdown
       v-if="canShowLinkAndDescription()"
@@ -100,8 +100,8 @@
         </q-item>
       </q-list>
     </q-btn-dropdown>
-    <!-- <button
-      v-else
+    <button
+      v-else-if="!hideCopyLink"
       @click="
         () => (hideOnlyLinkCopy ? copyInClipboard() : copyOnlyLinkInClipboard())
       "
@@ -110,7 +110,7 @@
       :style="{ color: color }"
     >
       <i class="fas fa-copy"></i>
-    </button> -->
+    </button>
   </div>
 </template>
 
@@ -152,6 +152,9 @@ export default {
     hideOnlyLinkCopy: {
       default: false,
     },
+    hideCopyLink: {
+      default: false
+    }
   },
 
   setup(props) {
