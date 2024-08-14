@@ -37,7 +37,7 @@
     <q-item-label class="q-mb-lg" style="font-weight: 500">
       {{ $t("card_store_menu.share") }}
     </q-item-label>
-    <bar-share title="" description="" :link="link_store" />
+    <bar-share title="" description="" :link="link_store" :hideCopyLink="true" />
   </q-item-section>
 </template>
 
