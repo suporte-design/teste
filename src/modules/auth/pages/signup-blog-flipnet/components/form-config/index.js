@@ -31,7 +31,7 @@ export const formFields = [
         placeholder: undefined,
         rules: [
           (val) => requiredRule(val, t("signup.fields.complete_name")),
-          (val) => fullNameRule(val)
+          (val) => fullNameRule(val),
         ],
       },
       {
@@ -112,6 +112,21 @@ export const formFields = [
       },
       {
         index: 3,
+        group: "pj",
+        name: "document_cpf_contact",
+        value: "",
+        type: "text",
+        label: t("signup.fields.document_cpf_contact"),
+        mask: "###.###.###-##",
+        caption: undefined,
+        placeholder: "XXX.XXX.XXX-XX",
+        rules: [
+          (val) => requiredRule(val, t("signup.fields.document_cpf_contact")),
+          (val) => cpfRule(val),
+        ],
+      },
+      {
+        index: 4,
         group: "pj",
         name: "pj_fantasia",
         value: "",

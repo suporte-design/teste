@@ -26,4 +26,12 @@ export default {
   [types.SET_SIGN_UP_SKELETON](state, payload) {
     state.sign_up_skeleton = payload;
   },
+
+  /**
+   * @param state
+   * @param payload
+   */
+  [types.SET_SIGN_UP_FLIP_PARTNER_TYPE](state, payload) {
+    state.partner_type_flip_signup = payload;
+  },
 };

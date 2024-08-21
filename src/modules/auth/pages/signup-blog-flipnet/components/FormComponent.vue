@@ -1,5 +1,10 @@
 <template>
-  <q-card class="form">
+  <q-card
+    :class="{
+      'form-step-two': step == 2 && getSignupFlipPartnerType == 'pj',
+      form: step != 2 || getSignupFlipPartnerType == 'pf',
+    }"
+  >
     <p class="flex justify-start items-center btn-my-account">
       <span> Você já possui uma conta? </span>
       <a
@@ -40,11 +45,14 @@ import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref, defineProps } from "vue";
 
-const { useActions } = createNamespacedHelpers("auth");
+const { useActions, useGetters } = createNamespacedHelpers("auth");
 const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
   "fetchBlogSignUpSkeleton",
   "storeSignUp",
 ]);
+
+const { getSignupFlipPartnerType } = useGetters(["getSignupFlipPartnerType"]);
+
 const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
 const step = ref(1);
@@ -126,8 +134,14 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 </script>
 
 <style lang="scss" scoped>
-.form {
+.form,
+.form-step-two {
   border-radius: 20px;
-  height: 850px;
+}
+.form {
+  max-height: 850px;
+}
+.form-step-two {
+  max-height: 1050px;
 }
 </style>
