@@ -20,6 +20,7 @@ export default {
     fantasy_name: "Nome fantasia",
     celular: "Celular",
     cpf: "CPF",
+    document_cpf_contact: "CPF do contato principal",
     cnpj: "CNPJ",
     birth_date: "Data de nascimento",
     invalid_birth_date: "Data de nascimento inválida",
