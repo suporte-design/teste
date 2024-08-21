@@ -1,7 +1,7 @@
 import yup from "./yup";
 import labels from "./labels";
 import customMessagesTest from "./custom-messages-test";
-import { validateCep, validatePIS } from "validations-br";
+import { validateCep /*, validatePIS*/ } from "validations-br";
 
 export default {
   complete_name: yup.string().required().label(labels.complete_name),
@@ -50,13 +50,12 @@ export default {
   education: yup.object().label(labels.education).nullable(),
   type_as: yup.object().required().label(labels.type_as),
 
-  pf_pis_pasep: yup
-    .string()
-    .label(labels.pf_pis_pasep)
+  pf_pis_pasep: yup.string().label(labels.pf_pis_pasep),
+  /*
     .test("isPIS", customMessagesTest.isPIS, (value) =>
       value ? validatePIS(value) : true
     ),
-
+    */
   zip_code: yup
     .string()
     .test("isCep", customMessagesTest.isCep, (value) => validateCep(value))
