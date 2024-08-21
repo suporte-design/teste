@@ -1,6 +1,5 @@
 <template>
   <q-card
-    class="form"
     :class="{
       'form-step-two': step == 2 && getSignupFlipPartnerType == 'pj',
       form: step != 2 || getSignupFlipPartnerType == 'pf',
@@ -31,7 +30,7 @@
         />
       </q-card-section>
     </q-form>
-  </q-card>       
+  </q-card>
 </template>
 
 <script setup>
@@ -140,9 +139,9 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
   border-radius: 20px;
 }
 .form {
-  height: 850px;
+  max-height: 850px;
 }
 .form-step-two {
-  height: 1050px;
+  max-height: 1050px;
 }
 </style>
