@@ -33,6 +33,10 @@ export const setSignUpSkeleton = ({ commit }, payload) => {
   commit(types.SET_SIGN_UP_SKELETON, payload);
 };
 
+export const setFlipSignupPartnerType = ({ commit }, payload) => {
+  commit(types.SET_SIGN_UP_FLIP_PARTNER_TYPE, payload);
+};
+
 /**
  * action to set token
  *
@@ -46,6 +50,13 @@ export const setTokenAction = ({ commit }, payload) => {
   storage.setLocalToken(payload);
   storage.setHeaderToken(payload);
   commit(types.SET_TOKEN, payload);
+};
+
+/**
+ * set sign up flip partner type
+ */
+export const signUpFlipPartnerTypeAction = ({ dispatch }, payload) => {
+  dispatch("setFlipSignupPartnerType", payload);
 };
 
 /**

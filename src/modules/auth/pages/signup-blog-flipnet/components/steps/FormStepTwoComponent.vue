@@ -31,11 +31,11 @@
       </template>
     </div>
     <FormActionsComponent
-    :step="2"
-    class="form-actions"
-    @return-form="handleReturn"
-    @next-step="handleStepData"
-  />
+      :step="2"
+      class="form-actions"
+      @return-form="handleReturn"
+      @next-step="handleStepData"
+    />
   </div>
 </template>
 
@@ -48,8 +48,11 @@ import {
 import FormInputComponent from "../FormInputComponent.vue";
 import FormCnaesComponent from "../FormCnaesComponent.vue";
 import FormActionsComponent from "../FormActionsComponent.vue";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError } from "@/shared/helpers/notify";
 import { onMounted, defineProps, watch, ref, defineEmits } from "vue";
+
+const { useActions } = createNamespacedHelpers("auth");
 
 const emit = defineEmits([
   "save-form",
@@ -63,6 +66,10 @@ const props = defineProps({
     default: "pf",
   },
 });
+
+const { signUpFlipPartnerTypeAction } = useActions([
+  "signUpFlipPartnerTypeAction",
+]);
 
 const cnaes = ref([]);
 const partnerType = ref("pf");
@@ -98,7 +105,10 @@ function handleReturn() {
   emit("return-form");
 }
 
-watch(partnerType, (value) => emit("set-selected-partner-type", value));
+watch(partnerType, (value) => {
+  signUpFlipPartnerTypeAction(value);
+  emit("set-selected-partner-type", value);
+});
 
 onMounted(() => {
   partnerType.value = props.selectedPartnerType;
