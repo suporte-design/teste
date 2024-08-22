@@ -18,6 +18,17 @@ export const getPhoto = ({ user }) => user.partner.logo_foto;
  */
 export const getFirstLatter = ({ user }) => user.nome[0] || "?";
 
+
+
+/**
+ *
+ * @param user
+ * @return {Object|undefined}
+ */
+export const getCluster = ({ user }) => user?.partner?.cluster;
+
+
+
 /**
  *
  * @param user

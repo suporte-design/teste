@@ -21,11 +21,13 @@
         'col-md-5': $q.screen.width > 1400 && isCopyActionsEnabled,
         'col-md-4 width-fit q-ml-auto': $q.screen.width <= 1400 && isCopyActionsEnabled,
       }" @click="toggleOpen">
-        <div v-if="displaysClusteredParts?.show_level" >
+
+        <div v-if="displaysClusteredParts?.show_level && clusterLevel" >
           Você está no nível:
           <q-img class="cluster-container-img" :src="getClusterAndShareData.current_cluster_icon" />
-          <b>{{ getClusterAndShareData.current_cluster_label }}</b>
+          <b v-text="clusterLevel" />
         </div>
+
         <q-icon v-if="displaysClusteredParts?.show_level_detail" :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')" class="arrow q-ml-md" />
       </div>
     </div>
@@ -96,8 +98,9 @@ import { computed, onMounted, ref, watch } from "vue";
 // const { fetchClusterAndShare } = useActions(["fetchClusterAndShare"]);
 // const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
-const { params, getClusterAndShareData } = useGetters({
+const { params, getCluster, getClusterAndShareData } = useGetters({
   params: "account/getParams",
+  getCluster: "auth/getCluster",
   getClusterAndShareData: "home/getClusterAndShareData",
 });
 
@@ -110,13 +113,16 @@ const openDialog = ref(false);
 const openedOrClosed = ref(false);
 const displaysClusteredParts = ref(null);
 
-displaysClusteredParts.value = params?.displays_clustered_parts?.value
-
 // Watch para atualizar displaysClusteredParts sempre que params mudar
-watch(() => params.value?.displays_clustered_parts?.value, (newValue) => {
-  displaysClusteredParts.value = newValue;
-  console.log('DisplayindClustered', newValue)
+watch(() => params.value, (newValue) => {
+  displaysClusteredParts.value = newValue?.displays_clustered_parts?.value;
 }, { deep: true, immediate: true });
+
+
+const clusterLevel = computed(() => {
+  return getClusterAndShareData.value?.current_cluster_label ?? 
+  getCluster.value?.description
+})
 
 const isCopyActionsEnabled = computed(() => {
   return Boolean(
@@ -130,6 +136,7 @@ const toggleOpen = () => {
     openedOrClosed.value = !openedOrClosed.value
   }
 };
+
 
 onMounted(() => {
   fetchClusterAndShare()
