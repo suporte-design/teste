@@ -72,7 +72,7 @@ function handlePayload(stepData) {
 
 function filterByType(obj, type) {
   const pfFields = ["pf_cpf", "pf_nascimento"];
-  const pjFields = ["pj_cnpj", "pj_fantasia", "pj_cpf_contato", "pj_cnaes"];
+  const pjFields = ["pj_cnpj", "pj_fantasia", "pf_cpf", "pj_cnaes"];
 
   let allowedFields;
 
@@ -102,6 +102,7 @@ async function onSubmit() {
     await recaptchaLoaded();
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
+    console.log(recaptchaToken);
 
     console.log("SIGNUP: save utms", props.utmParams);
 
