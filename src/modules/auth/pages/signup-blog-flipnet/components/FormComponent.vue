@@ -72,7 +72,7 @@ function handlePayload(stepData) {
 
 function filterByType(obj, type) {
   const pfFields = ["pf_cpf", "pf_nascimento"];
-  const pjFields = ["pj_cnpj", "pj_fantasia", "pj_cpf_contato", "pj_cnaes"];
+  const pjFields = ["pj_cnpj", "pj_fantasia", "pf_cpf", "pj_cnaes"];
 
   let allowedFields;
 
