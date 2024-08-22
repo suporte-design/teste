@@ -39,14 +39,14 @@ import FormStepTwoComponent from "./steps/FormStepTwoComponent.vue";
 import FormStepOneComponent from "./steps/FormStepOneComponent.vue";
 import FormSuccessComponent from "./steps/FormSuccessComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-// import { notifyError } from "@/shared/helpers/notify";
+import { notifyError } from "@/shared/helpers/notify";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref, defineProps } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("auth");
-const { fetchBlogSignUpSkeleton /*, storeSignUp*/ } = useActions([
+const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
   "fetchBlogSignUpSkeleton",
   "storeSignUp",
 ]);
@@ -106,9 +106,6 @@ async function onSubmit() {
 
     console.log("SIGNUP: save utms", props.utmParams);
 
-    console.log(filteredData);
-
-    /*
     storeSignUp({
       ...filteredData,
       password_recovery: true,
@@ -120,7 +117,6 @@ async function onSubmit() {
     })
       .then(() => step.value++)
       .catch(() => notifyError("Erro ao cadastrar usuário."));
-    */
   }
 }
 
