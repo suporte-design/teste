@@ -30,6 +30,7 @@
           @verifyOrChange="setAction($event)"
         />
       </div>
+      <q-checkbox v-model="opt_in" :label="$t('global.opt_in_terms')" />
     </div>
     <div class="q-mr-md q-ml-md" v-else>
       <contact-details-skeleton />
@@ -59,7 +60,7 @@ import ValidateOrChangeCelular from "./verification-components/ValidateOrChangeC
 import ContactDetailsSkeleton from "./skeletons/ContactDetailsSkeleton.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
-import { defineComponent, onMounted, ref } from "vue";
+import { defineComponent, onMounted, ref, watch } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("account");
 
@@ -81,21 +82,36 @@ export default defineComponent({
       showEmailModal = ref(false),
       showCelularModal = ref(false);
 
-    const { fetchPartnerChallenges } = useActions(["fetchPartnerChallenges"]),
-      { partnerData } = useGetters({
+    const opt_in = ref(false);
+    const { fetchPartnerChallenges, updateUserPartnerAction } = useActions([
+        "fetchPartnerChallenges",
+        "updateUserPartnerAction",
+      ]),
+      { partnerData, getUserAccount } = useGetters({
         partnerData: "getPartnerChallenges",
+        getUserAccount: "getUserAccount",
       });
 
     onMounted(() => {
       fetchPartnerChallenges().finally(() => (in_request.value = true));
+      if (getUserAccount.value)
+        opt_in.value = getUserAccount.value.partner.opt_in == 1;
+    });
+
+    watch(opt_in, (value) => {
+      updateUserPartnerAction({
+        opt_in: value ? 1 : 0,
+      });
     });
 
     return {
+      opt_in,
       in_request,
       partnerData,
       showEmailModal,
       showCelularModal,
       dataToValidateOrVerify,
+      getUserAccount,
       setAction: (data) => {
         dataToValidateOrVerify.value = data;
         if (data.data.type === "celular") showCelularModal.value = true;

@@ -173,7 +173,7 @@ export default {
     const { pwa } = store.state;
     const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
     const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
-    const pwaInstalledApple = checkIfPwaInstalledApple();
+    const pwaInstalledApple = checkIfPwaInstalledApple()
 
     const iconCopyUserId = ref('fa-copy');
     const buttonCopyUserIdDisable = ref(false);

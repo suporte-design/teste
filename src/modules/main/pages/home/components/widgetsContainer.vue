@@ -1,50 +1,45 @@
 <template>
-  <div class="q-mb-md q-mt-md row q-col-gutter-md">
+  <div class="q-mb-md q-mt-md row q-col-gutter-md items-center flex-container">
     <div class="col-12 col-md-2">
-      <q-select
-        outlined
-        clearable
-        color="black"
-        class="bg-white"
-        v-model="modelPeriod"
-        :options="options"
-        :disable="disabled"
-        :label="$t('global.period')"
-      />
+      <q-select outlined clearable color="black" class="bg-white" v-model="modelPeriod" :options="options"
+        :disable="disabled" :label="$t('global.period')">
+        <template v-slot:option="scope">
+          <q-item v-bind="scope.itemProps" @click="clickSelectOption(scope.opt)">
+            {{ scope.opt.label }}
+          </q-item>
+        </template>
+      </q-select>
     </div>
-    <div class="col-12 col-md-10">
-      <q-badge
-        color="grey-7"
-        class="q-pl-md q-pr-md full-height"
-        v-if="periodData"
-      >
+    <div class="col-12 col-md-10" style="align-self: flex-end;">
+      <q-badge color="dark" class="q-pl-md q-py-sm q-pr-md flip-border-radius-24" v-if="periodData">
         {{ getLabel(periodData) }}
       </q-badge>
     </div>
   </div>
-  <div class="row q-col-gutter-none justify-between bg-white widget-containers">
-    <div
-      class="column wc items-center relative-position"
-      v-for="(v, n) in widgets"
-      :key="`none-${n}`"
-    >
+  <div class="row q-col-gutter-none justify-between bg-white widget-containers" 
+  :class="progress ? 'flipnet-opacity' : ''">
+    <q-linear-progress color="dark" indeterminate v-if="progress" />
+    <div class="column wc items-center relative-position" v-for="(v, n) in widgets" :key="`none-${n}`">
       <span class="widget-separator" />
-      <widget
-        :button_title="v.button_title"
-        :skeleton="v.on_request"
-        :details="v.details"
+      <widget 
+        :button_title="v.button_title" 
+        :skeleton="v.on_request" 
+        :details="v.details" 
         :type="v.type"
-        :value="v.value"
+        :value="v.value" 
+        :reward_points_expired_soon="v.reward_points_expired_soon"
+        :credits_under_analysis="v.credits_under_analysis" 
         :total_orders="v.total_orders"
-        :feeling="v.feeling"
-        :series="v.series"
-        :title="$t(v.title)"
-        :link="v.link"
+        :feeling="v.feeling" 
+        :series="v.series" 
+        :title="$t(v.title)" 
+        :link="v.link" 
+        :identifier="v.identifier"
+        :classes="v.classes"
         :icon="v.icon"
-        :sub_label="v.sub_label || null"
-        :tooltip_message="v.tooltip_message"
-        :button_icon="v.button_icon"
-      />
+        :sub_label="v.sub_label || null" 
+        :tooltip_message="v.tooltip_message" 
+        :button_icon="v.button_icon" />
     </div>
   </div>
 </template>
@@ -59,6 +54,8 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import Widget from "@/modules/main/pages/home/components/widget";
 import { useI18n } from "vue-i18n";
 import { onMounted, reactive, ref, watch } from "vue";
+import { useQuasar } from "quasar";
+import Calendar from "./calendar.vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("home");
 
@@ -67,9 +64,12 @@ const { widgets } = useGetters({ widgets: "getWidgets" });
 const { fetchWidgetsServices } = useActions(["fetchWidgetsServices"]);
 
 const { t } = useI18n();
+const $q = useQuasar();
 
 const periodData = ref(null);
 const modelPeriod = ref(null);
+const previousDate = ref('');
+const progress = ref(false);
 
 const options = reactive([
   {
@@ -88,11 +88,42 @@ const options = reactive([
     label: t("Mês passado"),
     value: "last_month",
   },
-  ...[7, 15, 30, 60, 90].map((n) => ({
+  ...[7, 15, 30].map((n) => ({
     label: t("sales.lasted_n_days", { n }),
     value: n,
   })),
+  {
+    label: 'Personalizado',
+    value: "period_custom",
+  },
 ]);
+
+const clickSelectOption = (optionSelected) => {
+  if (optionSelected.value === 'period_custom') {
+    return $q.dialog({
+      component: Calendar,
+      componentProps: {
+        listeningCustomDate: (newPeriod) => {
+
+          if ( newPeriod === null ) {
+            if ( !previousDate?.value ) modelPeriod.value = null
+            else modelPeriod.value = options.find((option) => option.value === previousDate.value); 
+
+            return;
+          }
+
+          progress.value = true;
+          fetchWidgetsServices(getPeriods(newPeriod))
+          .finally(() => {
+            progress.value = false;
+          });
+
+          periodData.value = newPeriod;
+        }
+      }
+    })
+  }
+}
 
 const getLabel = (period) => {
   if (period) {
@@ -107,8 +138,8 @@ const getLabel = (period) => {
     return equalDates && period.created_at_end == dataFormatada
       ? t("sales.today")
       : equalDates && period.created_at_end != dataFormatada
-      ? `Data: ${formatDate(period.created_at_begin)}`
-      : `De ${formatDate(period.created_at_begin)} até ${formatDate(
+        ? `Data: ${formatDate(period.created_at_begin)}`
+        : `De ${formatDate(period.created_at_begin)} até ${formatDate(
           period.created_at_end
         )}`;
   }
@@ -130,14 +161,26 @@ const getPeriods = (formattedPeriod) => {
   return { getServices, postServices };
 };
 
-watch(modelPeriod, (newValue) => {
+watch(modelPeriod, (newValue, oldValue) => {
+  if ( newValue && newValue.value === 'period_custom') {
+    previousDate.value = oldValue ? oldValue.value : null;
+
+    return;
+  }
+
   periodData.value =
     newValue != null
       ? newValue.value == "current_month" || newValue.value == "last_month"
         ? formatPeriodByMonths(newValue.value)
         : formatPeriod(newValue.value)
       : null;
-  fetchWidgetsServices(getPeriods(periodData.value));
+
+  progress.value = true;
+
+  fetchWidgetsServices(getPeriods(periodData.value))
+    .finally(() => {
+      progress.value = false;
+    })
 });
 
 onMounted(() => fetchWidgetsServices());
@@ -169,4 +212,9 @@ onMounted(() => fetchWidgetsServices());
     }
   }
 }
+</style>
+<style>
+  .flex-container .q-field__native span {
+    font-size: 12px !important;
+  }  
 </style>

@@ -13,7 +13,8 @@
       </template>
     </div>
 
-    <q-menu class="q-mt-lg" :offset="[10, 10]">
+    <q-menu max-width="270px" class="q-mt-lg" :offset="[50, 10]" fit>
+     <div>
       <card-store
         v-if="links.length === 1"
         :link_store="getLink(links[0])"
@@ -64,6 +65,7 @@
           <card-store :link_store="getLink(link)" />
         </q-tab-panel>
       </q-tab-panels>
+     </div>
     </q-menu>
   </q-btn>
 </template>
@@ -72,6 +74,9 @@
 import { useGetters, useActions } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
 import { onMounted, ref } from "vue";
+import { useQuasar } from "quasar";
+
+const $q = useQuasar();
 
 const tabs = ref('store_0');
 

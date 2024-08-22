@@ -4,6 +4,7 @@ export default {
     whatsapp_group: "fab fa-whatsapp",
   },
 
+  qrcode_my_store: "Qrcode da minha loja",
   open_on_new_window: "Abrir em nova guia",
   share: "Compartilhar em",
 };

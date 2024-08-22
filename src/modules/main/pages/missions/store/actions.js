@@ -4,6 +4,8 @@ import {
   showFailMessages,
 } from "@/shared/helpers/notify";
 import services from "@/shared/http";
+import { downloadBlob } from "@/shared/helpers/fileDownloadHelper";
+import axios from "axios";
 
 export const setMissions = ({ commit }, payload) => {
   commit(types.SET_MISSIONS, payload);
@@ -315,6 +317,28 @@ export const fetchTemporaryUploadLinks = ({ dispatch }, payload) => {
       .then((response) => {
         dispatch("setTemporaryUploadLinks", response);
         resolve();
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchDownloadSignedTerm = ({}, payload) => {
+  if (!payload || !payload.conf || !payload.data)
+    throw new Error("Payload, conf, and data are required");
+  return new Promise((resolve, reject) => {
+    axios({
+      ...payload.conf,
+      data: payload.data.payload,
+      responseType: "blob",
+    })
+      .then((response) => {
+        downloadBlob(
+          response.data,
+          `parceiro_${payload.data.partner_id}_termo_da_missao`,
+          "pdf"
+        );
+        resolve(response.data);
       })
       .catch((error) => reject(error));
   });

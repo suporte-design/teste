@@ -10,8 +10,20 @@
     class="full-height default-shadow default-rounded bg-white full-height-intersection"
     transition="slide-up"
   >
+    <div class="text-right q-pr-md q-pt-md">
+      <q-btn
+        dense
+        flat
+        color="blue"
+        @click="donloadLastTerm"
+        icon="sim_card_download"
+        label="Baixar termo assinado"
+        :loading="in_request_download"
+        style="font-size: 11px"
+      />
+    </div>
     <Form
-      class="q-gutter-md q-mt-lg"
+      class="q-gutter-md"
       :initial-values="initialValues"
       :validation-schema="schema"
       @submit="onSubmit"
@@ -125,10 +137,12 @@ export default {
   },
 
   setup() {
-    const in_request = ref(false),
-      { partner } = useGetters({
-        partner: "account/getPartnerAccount",
-      });
+    const in_request = ref(false);
+    const { partner, getDownloadLastTermConf, partnerId } = useGetters({
+      partner: "account/getPartnerAccount",
+      getDownloadLastTermConf: "account/getDownloadLastTermConf",
+      partnerId: "home/getPartnerId",
+    });
 
     const { physic_type, juridic_type } = getPersonalInfoFields();
 
@@ -149,21 +163,25 @@ export default {
       partner.value
     );
 
-    const { updateUserPartnerAction } = useActions({
-        updateUserPartnerAction: "account/updateUserPartnerAction",
-      }),
-      { fetchUserAction } = useActions({
-        fetchUserAction: "auth/fetchUserAction",
-      });
+    const {
+      updateUserPartnerAction,
+      fetchDownloadLastSignedTerm,
+      fetchUserAction,
+    } = useActions({
+      updateUserPartnerAction: "account/updateUserPartnerAction",
+      fetchDownloadLastSignedTerm: "account/fetchDownloadLastSignedTerm",
+      fetchUserAction: "auth/fetchUserAction",
+    });
 
     const onSubmit = (values) => {
-      console.log(values);
-
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
         values
       );
+
+      // TODO: Verificar se existe a necessidade de tornar o campo obrigatório
+      console.log(values.ethnicity == null);
 
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
@@ -191,6 +209,17 @@ export default {
       }
     };
 
+    const in_request_download = ref(false);
+    const donloadLastTerm = () => {
+      in_request_download.value = true;
+      fetchDownloadLastSignedTerm({
+        data: {
+          partner_id: partnerId.value,
+        },
+        conf: getDownloadLastTermConf.value,
+      }).finally(() => (in_request_download.value = false));
+    };
+
     return {
       labels,
       schema,
@@ -200,6 +229,8 @@ export default {
       onSubmit,
       getPhoneMask,
       fieldsDefinitions,
+      donloadLastTerm,
+      in_request_download,
     };
   },
 };
