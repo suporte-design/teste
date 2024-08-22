@@ -113,7 +113,7 @@ export const formFields = [
       {
         index: 3,
         group: "pj",
-        name: "pj_cpf_contato",
+        name: "pf_cpf",
         value: "",
         type: "text",
         label: t("signup.fields.document_cpf_contact"),
