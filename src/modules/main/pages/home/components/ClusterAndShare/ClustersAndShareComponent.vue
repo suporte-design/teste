@@ -1,5 +1,5 @@
 <template>
-  <div v-if="displaysClusteredParts?.show_cluster">
+  <div>
     <div class="row container align-items-center" :class="{
       'container-opened': openedOrClosed,
       'container-closed': !openedOrClosed,
@@ -93,10 +93,6 @@ import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
 import { computed, onMounted, ref, watch } from "vue";
 
-// const { useActions, useGetters } = createNamespacedHelpers("home");
-
-// const { fetchClusterAndShare } = useActions(["fetchClusterAndShare"]);
-// const { getClusterAndShareData } = useGetters(["getClusterAndShareData"]);
 
 const { params, getCluster, getClusterAndShareData } = useGetters({
   params: "account/getParams",
@@ -104,9 +100,9 @@ const { params, getCluster, getClusterAndShareData } = useGetters({
   getClusterAndShareData: "home/getClusterAndShareData",
 });
 
-const { fetchParametersByKeys, fetchClusterAndShare } = useActions({
-  fetchParametersByKeys: "account/fetchParametersByKeys",
-  fetchClusterAndShare: "home/fetchClusterAndShare"
+const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
+  fetchClusterAndShare: "home/fetchClusterAndShare",
+  fetchClusterPartnerInfo: "home/fetchClusterPartnerInfo",
 });
 
 const openDialog = ref(false);
@@ -116,6 +112,11 @@ const displaysClusteredParts = ref(null);
 // Watch para atualizar displaysClusteredParts sempre que params mudar
 watch(() => params.value, (newValue) => {
   displaysClusteredParts.value = newValue?.displays_clustered_parts?.value;
+
+  if ( displaysClusteredParts.value?.show_level_detail ) {
+    fetchClusterPartnerInfo()
+  }
+
 }, { deep: true, immediate: true });
 
 
@@ -137,13 +138,8 @@ const toggleOpen = () => {
   }
 };
 
-
 onMounted(() => {
   fetchClusterAndShare()
-  
-  fetchParametersByKeys({
-    keys: ["displays_clustered_parts"]
-  })
 })
 </script>
 
