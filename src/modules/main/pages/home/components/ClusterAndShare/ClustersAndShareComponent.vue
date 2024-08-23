@@ -138,6 +138,7 @@ const toggleOpen = () => {
   }
 };
 
+
 onMounted(() => {
   fetchClusterAndShare()
 })

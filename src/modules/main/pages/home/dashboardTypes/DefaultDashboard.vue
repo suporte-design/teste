@@ -2,7 +2,7 @@
   <div v-if="initialized">
     <div>
       <div class="q-mb-lg">
-        <ClustersAndShareComponent v-if="showCluster" />
+        <ClustersAndShareComponent v-if="showCluster && oneOrMoreEnabledPartiesCluster" />
       </div>
 
       <pending-docs />
@@ -103,6 +103,7 @@ import Graph from "../components/graph";
 
 const initialized = ref(false);
 const showCluster = ref(undefined);
+const oneOrMoreEnabledPartiesCluster = ref(false);
 
 const { params, hasSpread, dashboard_mode, partner } = useGetters({
   params: "account/getParams",
@@ -118,7 +119,12 @@ const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } = useActions({
 });
 
 watch(() => params.value, (newValue) => {
-  showCluster.value = newValue?.displays_clustered_parts?.value?.show_cluster
+  const cluster = newValue?.displays_clustered_parts?.value;
+
+  showCluster.value = cluster?.show_cluster;
+
+  oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom ?? 
+  cluster?.show_store ?? cluster?.show_level ?? cluster?.show_level_detail;
 })
 
 onMounted(() => {
