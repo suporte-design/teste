@@ -2,7 +2,7 @@
   <div v-if="initialized">
     <div>
       <div class="q-mb-lg">
-        <ClustersAndShareComponent />
+        <ClustersAndShareComponent v-if="showCluster" />
       </div>
 
       <pending-docs />
@@ -91,7 +91,7 @@ import PendingDocs from "../components/pending-docs";
 import drive from "../components/drive.vue";
 
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 
 import Products from "../components/products";
 import ShareNow from "../components/shareNow";
@@ -102,20 +102,31 @@ import ShowUp from "../components/showUp";
 import Graph from "../components/graph";
 
 const initialized = ref(false);
+const showCluster = ref(undefined);
 
-const { hasSpread, dashboard_mode, partner } = useGetters({
-    hasSpread: "home/hasSpread",
-    dashboard_mode: "home/getDashboardMode",
-    partner: "partner/getPartner",
-  }),
-  { fetchSpread, fetchRewardLayout } = useActions({
-    fetchSpread: "home/fetchSpread",
-    fetchRewardLayout: "home/fetchRewardLayout",
-  });
+const { params, hasSpread, dashboard_mode, partner } = useGetters({
+  params: "account/getParams",
+  hasSpread: "home/hasSpread",
+  dashboard_mode: "home/getDashboardMode",
+  partner: "partner/getPartner",
+});
+
+const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } = useActions({
+  fetchSpread: "home/fetchSpread",
+  fetchRewardLayout: "home/fetchRewardLayout",
+  fetchParametersByKeys: "account/fetchParametersByKeys"
+});
+
+watch(() => params.value, (newValue) => {
+  showCluster.value = newValue?.displays_clustered_parts?.value?.show_cluster
+})
 
 onMounted(() => {
   fetchSpread();
   fetchRewardLayout().finally(() => (initialized.value = true));
+  fetchParametersByKeys({
+    keys: ["displays_clustered_parts"]
+  })
 });
 </script>
 
