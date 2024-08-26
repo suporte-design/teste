@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="hasOnlyCoupon">
     <div class="row container align-items-center" :class="{
       'container-opened': openedOrClosed,
       'container-closed': !openedOrClosed,
@@ -24,11 +24,15 @@
 
         <div v-if="displaysClusteredParts?.show_level && clusterLevel" >
           Você está no nível:
-          <q-img class="cluster-container-img" :src="getClusterAndShareData.current_cluster_icon" />
+          <q-img class="cluster-container-img" :src="getCluster.icon_asset_or_url" />
           <b v-text="clusterLevel" />
         </div>
 
-        <q-icon v-if="displaysClusteredParts?.show_level_detail" :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')" class="arrow q-ml-md" />
+        <q-icon 
+          v-if="displaysClusteredParts?.show_level_detail && hasClusterInfoData" 
+          :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')" 
+          class="arrow q-ml-md" 
+        />
       </div>
     </div>
     <div class="row dropdown-container align-items-center" v-if="openedOrClosed">
@@ -67,7 +71,7 @@
         <div class="col-12 col-md-2 text-center" :class="{
           'q-mt-md': $q.screen.width <= 768,
         }">
-          <ClusterItemComponent :type="'next'" :icon="getClusterAndShareData.next_cluster_icon"
+          <ClusterItemComponent :type="'next'" :icon="getCluster?.icon_asset_or_url"
             :label="getClusterAndShareData.next_cluster_label" :explain="getClusterAndShareData.next_cluster_explain" />
         </div>
       </div>
@@ -91,13 +95,14 @@ import { useGetters, useActions } from "vuex-composition-helpers";
 import ClusterPartnerInfoDialog from "./ClusterPartnerInfoDialog.vue";
 import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 
 
-const { params, getCluster, getClusterAndShareData } = useGetters({
+const { params, getCluster, getClusterAndShareData, getVoucher } = useGetters({
   params: "account/getParams",
   getCluster: "auth/getCluster",
   getClusterAndShareData: "home/getClusterAndShareData",
+  getVoucher: "home/getVoucher"
 });
 
 const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
@@ -108,40 +113,60 @@ const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
 const openDialog = ref(false);
 const openedOrClosed = ref(false);
 const displaysClusteredParts = ref(null);
+const hasClusterInfoData = ref(false)
 
-// Watch para atualizar displaysClusteredParts sempre que params mudar
-watch(() => params.value, (newValue) => {
+const clusterLevel = computed(() => getCluster.value?.description)
+
+/**
+ * Verifica se apenas o cluster e o cupom devem ser exibido.
+*/
+const isExclusiveClusterAndCouponEnabled = computed(() => {
+  const cluster = displaysClusteredParts.value;
+
+  return cluster?.show_cluster && cluster?.show_cupom && 
+  !cluster?.show_store && !cluster?.show_level_detail && !cluster?.show_level;
+})
+
+
+/**
+ * Se o cluster e o cupom estiverem habilitados, verifica se há um número de voucher disponível.
+ * caso não tenha um voucher disponivel, nao exibe o Cluster
+ * 
+*/
+const hasOnlyCoupon = computed(() => {
+  if ( !isExclusiveClusterAndCouponEnabled.value ) return true;
+
+  return isExclusiveClusterAndCouponEnabled.value && getVoucher.value?.number
+})
+
+const isCopyActionsEnabled = computed(() => 
+  displaysClusteredParts.value?.show_cupom ||
+  displaysClusteredParts.value?.show_store
+)
+
+
+watch(params, (newValue) => {
   displaysClusteredParts.value = newValue?.displays_clustered_parts?.value;
 
-  if ( displaysClusteredParts.value?.show_level_detail ) {
-    fetchClusterPartnerInfo()
+  // Chama os endpoints apenas quando show_level_detail está habilitado
+  if ( 
+    displaysClusteredParts.value?.show_cluster &&  
+    displaysClusteredParts.value?.show_level_detail
+  ) {
+    fetchClusterPartnerInfo().then(() => hasClusterInfoData.value = true)
+    fetchClusterAndShare();
   }
 
 }, { deep: true, immediate: true });
 
 
-const clusterLevel = computed(() => {
-  return getClusterAndShareData.value?.current_cluster_label ?? 
-  getCluster.value?.description
-})
-
-const isCopyActionsEnabled = computed(() => {
-  return Boolean(
-    displaysClusteredParts.value?.show_cupom ||
-    displaysClusteredParts.value?.show_store
-  );
-})
-
+//METHODS
 const toggleOpen = () => {
   if ( displaysClusteredParts.value?.show_level_detail ) {
     openedOrClosed.value = !openedOrClosed.value
   }
 };
 
-
-onMounted(() => {
-  fetchClusterAndShare()
-})
 </script>
 
 <style scoped lang="scss">

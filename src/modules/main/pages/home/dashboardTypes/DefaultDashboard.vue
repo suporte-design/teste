@@ -123,8 +123,8 @@ watch(() => params.value, (newValue) => {
 
   showCluster.value = cluster?.show_cluster;
 
-  oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom ?? 
-  cluster?.show_store ?? cluster?.show_level ?? cluster?.show_level_detail;
+  oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom || 
+  cluster?.show_store || cluster?.show_level || cluster?.show_level_detail;
 })
 
 onMounted(() => {
