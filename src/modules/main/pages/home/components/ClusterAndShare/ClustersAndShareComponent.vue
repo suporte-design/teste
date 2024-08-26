@@ -117,6 +117,9 @@ const hasClusterInfoData = ref(false)
 
 const clusterLevel = computed(() => getCluster.value?.description)
 
+/**
+ * Verifica se apenas o cluster e o cupom devem ser exibido.
+*/
 const isExclusiveClusterAndCouponEnabled = computed(() => {
   const cluster = displaysClusteredParts.value;
 
@@ -124,6 +127,12 @@ const isExclusiveClusterAndCouponEnabled = computed(() => {
   !cluster?.show_store && !cluster?.show_level_detail && !cluster?.show_level;
 })
 
+
+/**
+ * Se o cluster e o cupom estiverem habilitados, verifica se há um número de voucher disponível.
+ * caso não tenha um voucher disponivel, nao exibe o Cluster
+ * 
+*/
 const hasOnlyCoupon = computed(() => {
   if ( !isExclusiveClusterAndCouponEnabled.value ) return true;
 
@@ -135,10 +144,11 @@ const isCopyActionsEnabled = computed(() =>
   displaysClusteredParts.value?.show_store
 )
 
-// Watch para atualizar displaysClusteredParts sempre que params mudar
+
 watch(params, (newValue) => {
   displaysClusteredParts.value = newValue?.displays_clustered_parts?.value;
 
+  // Chama os endpoints apenas quando show_level_detail está habilitado
   if ( 
     displaysClusteredParts.value?.show_cluster &&  
     displaysClusteredParts.value?.show_level_detail
@@ -150,7 +160,7 @@ watch(params, (newValue) => {
 }, { deep: true, immediate: true });
 
 
-//Methods
+//METHODS
 const toggleOpen = () => {
   if ( displaysClusteredParts.value?.show_level_detail ) {
     openedOrClosed.value = !openedOrClosed.value
