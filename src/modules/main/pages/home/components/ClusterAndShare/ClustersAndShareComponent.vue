@@ -123,7 +123,7 @@ const clusterLevel = computed(() => getCluster.value?.description)
 const isExclusiveClusterAndCouponEnabled = computed(() => {
   const cluster = displaysClusteredParts.value;
 
-  return cluster?.show_cluster && cluster?.show_cupom && 
+  return cluster?.show_bar && cluster?.show_cupom && 
   !cluster?.show_store && !cluster?.show_level_detail && !cluster?.show_level;
 })
 
@@ -139,6 +139,16 @@ const hasOnlyCoupon = computed(() => {
   return isExclusiveClusterAndCouponEnabled.value && getVoucher.value?.number
 })
 
+
+/**
+ * Determina se as ações de cópia devem ser habilitadas.
+ * 
+ * Esta propriedade verifica se `show_cupom` ou `show_store` 
+ * estão ativados dentro de `displaysClusteredParts`.
+ *
+ * @returns {boolean} Retorna `true` se pelo menos uma das opções 
+ * (`show_cupom` ou `show_store`) estiver ativada; caso contrário, retorna `false`.
+ */
 const isCopyActionsEnabled = computed(() => 
   displaysClusteredParts.value?.show_cupom ||
   displaysClusteredParts.value?.show_store
@@ -146,11 +156,11 @@ const isCopyActionsEnabled = computed(() =>
 
 
 watch(params, (newValue) => {
-  displaysClusteredParts.value = newValue?.displays_clustered_parts?.value;
+  displaysClusteredParts.value = newValue?.show_dash_bar?.value;
 
   // Chama os endpoints apenas quando show_level_detail está habilitado
   if ( 
-    displaysClusteredParts.value?.show_cluster &&  
+    displaysClusteredParts.value?.show_bar &&  
     displaysClusteredParts.value?.show_level_detail
   ) {
     fetchClusterPartnerInfo().then(() => hasClusterInfoData.value = true)
