@@ -67,9 +67,11 @@
             :disable="
               (structure.label == 'CNPJ' || structure.label == 'CPF') &&
               value &&
-              value.length >= 14
-                ? true
-                : false
+              (structure.label == 'CPF'
+                ? formatCpfWithCaracters(value).length >= 14 // TODO: Revisar
+                  ? true
+                  : false
+                : true)
             "
             style="width: 100%"
             class="q-mb-sm"
@@ -87,7 +89,9 @@
             "
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
-            :model-value="value"
+            :model-value="
+              structure.label == 'CPF' ? formatCpfWithCaracters(value) : value
+            "
             :label="structure.label"
             :error-message="errorMessage"
             :error="!!errorMessage"
@@ -96,11 +100,12 @@
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
+          {{ value && formatCpfWithCaracters(value).length }}
         </Field>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
-          color="grey"
+          color="white"
           outline
           class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
           type="submit"
@@ -124,7 +129,11 @@ import {
 } from "@/shared/form-presets";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
-import { getPersonalInfoFields, getPhoneMask } from "./setup";
+import {
+  getPersonalInfoFields,
+  getPhoneMask,
+  formatCpfWithCaracters,
+} from "./setup";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
 import { ref } from "vue";
@@ -230,6 +239,7 @@ export default {
       structureForm,
       onSubmit,
       getPhoneMask,
+      formatCpfWithCaracters,
       fieldsDefinitions,
       donloadLastTerm,
       in_request_download,
