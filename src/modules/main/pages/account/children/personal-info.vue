@@ -100,7 +100,6 @@
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
-          {{ value && formatCpfWithCaracters(value).length }}
         </Field>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
