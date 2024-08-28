@@ -92,6 +92,7 @@
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
+          {{ cpfPrevErrorMessage }}
         </Field>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
@@ -128,6 +129,8 @@ import {
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
 import { ref } from "vue";
+
+import { cpfRule } from "../../../../auth/pages/signup-blog-flipnet/components/form-config/validatons";
 
 export default {
   name: "PersonalInfo",
@@ -182,9 +185,6 @@ export default {
         values
       );
 
-      // TODO: Verificar se existe a necessidade de tornar o campo obrigatório
-      console.log(values.ethnicity == null);
-
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
 
@@ -222,6 +222,31 @@ export default {
       }).finally(() => (in_request_download.value = false));
     };
 
+    const cpfPrevErrorMessage = ref(null);
+
+    const isFieldDisabled = async (structure, value, errorMessage) => {
+      // Se houver uma mensagem de erro, o campo não deve ser desabilitado
+      if (errorMessage) return false;
+
+      // Lógica original para desabilitar o campo
+      if (structure.label === "CNPJ" || structure.label === "CPF") {
+        if (value) {
+          if (structure.label === "CPF") {
+            const result = await cpfRule(value);
+
+            if (result) {
+              if (result) cpfPrevErrorMessage.value = result;
+              else cpfPrevErrorMessage.value = null;
+              return false;
+            }
+            return formatCpfWithCaracters(value).length >= 14;
+          }
+          return true;
+        }
+      }
+      return false;
+    };
+
     return {
       labels,
       schema,
@@ -230,28 +255,12 @@ export default {
       structureForm,
       onSubmit,
       getPhoneMask,
+      cpfPrevErrorMessage,
       formatCpfWithCaracters,
       fieldsDefinitions,
       donloadLastTerm,
       in_request_download,
-
-      isFieldDisabled(structure, value, errorMessage) {
-        // Se houver uma mensagem de erro, o campo não deve ser desabilitado
-        if (errorMessage) {
-          return false;
-        }
-
-        // Lógica original para desabilitar o campo
-        if (structure.label === "CNPJ" || structure.label === "CPF") {
-          if (value) {
-            if (structure.label === "CPF") {
-              return formatCpfWithCaracters(value).length >= 14;
-            }
-            return true;
-          }
-        }
-        return false;
-      },
+      isFieldDisabled,
     };
   },
 };
