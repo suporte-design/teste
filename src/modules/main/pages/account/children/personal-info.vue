@@ -67,7 +67,7 @@
             :disable="
               (structure.label == 'CNPJ' || structure.label == 'CPF') &&
               value &&
-              value.length >= 14
+              value.length == 14
                 ? true
                 : false
             "
@@ -96,11 +96,12 @@
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
+          {{ value && value.length }}
         </Field>
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
-          color="grey"
+          color="white"
           outline
           class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
           type="submit"
