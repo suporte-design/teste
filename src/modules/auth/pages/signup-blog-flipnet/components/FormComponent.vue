@@ -72,7 +72,7 @@ function handlePayload(stepData) {
 
 function filterByType(obj, type) {
   const pfFields = ["pf_cpf", "pf_nascimento"];
-  const pjFields = ["pj_cnpj", "pj_fantasia", "pf_cpf", "pj_cnaes"];
+  const pjFields = ["pj_cnpj", "pj_fantasia", "pj_pf_cpf", "pj_cnaes"];
 
   let allowedFields;
 
@@ -85,7 +85,7 @@ function filterByType(obj, type) {
   }
 
   // Keep all non-specific fields and filter out the unwanted specific fields
-  return Object.fromEntries(
+  const filteredObj = Object.fromEntries(
     Object.entries(obj).filter(([key, value]) => {
       console.log(value);
       return (
@@ -94,6 +94,13 @@ function filterByType(obj, type) {
       );
     })
   );
+
+  if (type === "pj") {
+    filteredObj.pf_cpf = filteredObj.pj_pf_cpf;
+    delete filteredObj.pj_pf_cpf;
+  }
+
+  return filteredObj;
 }
 
 async function onSubmit() {
