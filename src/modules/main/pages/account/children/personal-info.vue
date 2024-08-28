@@ -64,15 +64,7 @@
           </q-select>
           <q-input
             v-else
-            :disable="
-              (structure.label == 'CNPJ' || structure.label == 'CPF') &&
-              value &&
-              (structure.label == 'CPF'
-                ? formatCpfWithCaracters(value).length >= 14 // TODO: Revisar
-                  ? true
-                  : false
-                : true)
-            "
+            :disable="isFieldDisabled(structure, value, errorMessage)"
             style="width: 100%"
             class="q-mb-sm"
             filled
@@ -242,6 +234,24 @@ export default {
       fieldsDefinitions,
       donloadLastTerm,
       in_request_download,
+
+      isFieldDisabled(structure, value, errorMessage) {
+        // Se houver uma mensagem de erro, o campo não deve ser desabilitado
+        if (errorMessage) {
+          return false;
+        }
+
+        // Lógica original para desabilitar o campo
+        if (structure.label === "CNPJ" || structure.label === "CPF") {
+          if (value) {
+            if (structure.label === "CPF") {
+              return formatCpfWithCaracters(value).length >= 14;
+            }
+            return true;
+          }
+        }
+        return false;
+      },
     };
   },
 };
