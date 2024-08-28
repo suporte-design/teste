@@ -65,7 +65,9 @@
           <q-input
             v-else
             :disable="
-              structure.label == 'CNPJ' || structure.label == 'CPF'
+              (structure.label == 'CNPJ' || structure.label == 'CPF') &&
+              value &&
+              value.length >= 14
                 ? true
                 : false
             "
