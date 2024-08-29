@@ -115,14 +115,4 @@ const copyLinkStore = () => {
     min-width: 280px;
   }
 }
-
-.desktop {
-  .card-link {
-    max-width: 270px;
-
-    span {
-      min-width: 300px;
-    }
-  }
-}
 </style>
