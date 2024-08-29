@@ -91,7 +91,7 @@ const { links, menu_params, isFlipnetCompany } = useGetters({
 
  // Define o offset do Menu com base no tamanho da tela
 const menuOffset = computed(() => {
-  return $q.screen.lt.md ? [50, 10] : [0, 10]; // Defina os offsets conforme necessário
+  return $q.screen.lt.md ? [50, 10] : [0, 10];
 });
 
 const getName = (link) => {
