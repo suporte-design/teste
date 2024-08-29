@@ -71,8 +71,12 @@
         <div class="col-12 col-md-2 text-center" :class="{
           'q-mt-md': $q.screen.width <= 768,
         }">
-          <ClusterItemComponent :type="'next'" :icon="getCluster?.icon_asset_or_url"
-            :label="getClusterAndShareData.next_cluster_label" :explain="getClusterAndShareData.next_cluster_explain" />
+          <ClusterItemComponent 
+            :type="'next'"
+            :icon="getClusterAndShareData.next_cluster_icon"
+            :label="getClusterAndShareData.next_cluster_label"
+            :explain="getClusterAndShareData.next_cluster_explain"
+          />
         </div>
       </div>
       <div v-if="$q.screen.width <= 1140">
@@ -127,7 +131,6 @@ const isExclusiveClusterAndCouponEnabled = computed(() => {
   !cluster?.show_store && !cluster?.show_level_detail && !cluster?.show_level;
 })
 
-
 /**
  * Se o cluster e o cupom estiverem habilitados, verifica se há um número de voucher disponível.
  * caso não tenha um voucher disponivel, nao exibe o Cluster
@@ -141,7 +144,7 @@ const hasOnlyCoupon = computed(() => {
 
 
 /**
- * Determina se as ações de cópia devem ser habilitadas.
+ * Determina se as ações de cópia e loja devem ser habilitadas.
  * 
  * Esta propriedade verifica se `show_cupom` ou `show_store` 
  * estão ativados dentro de `displaysClusteredParts`.

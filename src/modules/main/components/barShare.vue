@@ -54,7 +54,7 @@
       class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-facebook" style="font-size: 20px"></i>
+      <i class="fab fa-facebook" style="font-size: 19px"></i>
     </button>
     <button
       @click="shareOnWhatsapp"
@@ -70,7 +70,7 @@
       class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <twitterIcon :fill="color" size="20px"/>
+      <twitterIcon :fill="color" size="19.35px"/>
     </button>
     <q-btn-dropdown
       v-if="canShowLinkAndDescription()"
@@ -109,7 +109,7 @@
       class="width-fit-content-flex"
       :style="{ color: color }"
     >
-      <i class="fas fa-copy"></i>
+      <i class="fas fa-copy" style="font-size: 19px"></i>
     </button>
   </div>
 </template>
