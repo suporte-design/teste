@@ -243,8 +243,7 @@ export default {
           validateCPF(value) &&
           formatCpfWithCaracters(value).length === 14;
 
-        if (condition) isCpfInvalid.value = false;
-        else isCpfInvalid.value = true;
+        isCpfInvalid.value = condition ? false : true;
 
         return condition;
       }
