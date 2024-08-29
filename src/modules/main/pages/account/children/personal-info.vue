@@ -34,7 +34,8 @@
           :key="key"
           :name="structure.name"
           v-slot="{ errorMessage, value, field }"
-          ><div
+        >
+          <div
             class="q-pa-md bg-grey-4 default-rounded q-mt-sm q-mb-md full-width"
             v-if="structure.field_message"
             v-html="structure.field_message"
@@ -64,15 +65,7 @@
           </q-select>
           <q-input
             v-else
-            :disable="
-              (structure.label == 'CNPJ' || structure.label == 'CPF') &&
-              value &&
-              (structure.label == 'CPF'
-                ? formatCpfWithCaracters(value).length >= 14 // TODO: Revisar
-                  ? true
-                  : false
-                : true)
-            "
+            :disable="isFieldDisabled(key, value, errorMessage)"
             style="width: 100%"
             class="q-mb-sm"
             filled
@@ -93,8 +86,16 @@
               structure.label == 'CPF' ? formatCpfWithCaracters(value) : value
             "
             :label="structure.label"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
+            :error-message="
+              structure.label == 'CPF'
+                ? verifyCpfInvalid(errorMessage, value)
+                : errorMessage
+            "
+            :error="
+              structure.label == 'CPF'
+                ? !!verifyCpfInvalid(errorMessage, value)
+                : !!errorMessage
+            "
           >
             <template v-slot:before>
               <q-icon :name="structure.icon" />
@@ -126,6 +127,7 @@ import {
   buildInitialValues,
   getFormValuesChanged,
 } from "@/shared/form-presets";
+import { validateCPF } from "validations-br";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import {
@@ -135,6 +137,7 @@ import {
 } from "./setup";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
+import { useI18n } from "vue-i18n";
 import { ref } from "vue";
 
 export default {
@@ -147,6 +150,8 @@ export default {
   },
 
   setup() {
+    const { t } = useI18n();
+
     const in_request = ref(false);
     const { partner, getDownloadLastTermConf, partnerId } = useGetters({
       partner: "account/getPartnerAccount",
@@ -190,9 +195,6 @@ export default {
         values
       );
 
-      // TODO: Verificar se existe a necessidade de tornar o campo obrigatório
-      console.log(values.ethnicity == null);
-
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
 
@@ -230,6 +232,33 @@ export default {
       }).finally(() => (in_request_download.value = false));
     };
 
+    let isCpfInvalid = ref(false);
+
+    const isFieldDisabled = (key, value, errorMessage) => {
+      if (key === "document_cpf_no_required") {
+        if (errorMessage) return false;
+
+        let condition =
+          value &&
+          validateCPF(value) &&
+          formatCpfWithCaracters(value).length === 14;
+
+        isCpfInvalid.value = condition ? false : true;
+
+        return condition;
+      }
+    };
+
+    const verifyCpfInvalid = (errorMessage, value) => {
+      if (isCpfInvalid.value)
+        return errorMessage
+          ? errorMessage
+          : value
+          ? t("account.cpf_is_invalid")
+          : t("account.cpf_is_required");
+      return errorMessage;
+    };
+
     return {
       labels,
       schema,
@@ -238,10 +267,13 @@ export default {
       structureForm,
       onSubmit,
       getPhoneMask,
+      isCpfInvalid,
+      verifyCpfInvalid,
       formatCpfWithCaracters,
       fieldsDefinitions,
       donloadLastTerm,
       in_request_download,
+      isFieldDisabled,
     };
   },
 };
