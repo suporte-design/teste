@@ -51,31 +51,31 @@
     <button
       @click="shareOnFacebook"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-facebook"></i>
+      <i class="fab fa-facebook" style="font-size: 19px"></i>
     </button>
     <button
       @click="shareOnWhatsapp"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-whatsapp"></i>
+    <whatsappIcon :fill="color" size="26px"/>
     </button>
     <button
       @click="shareOnTwitter"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :style="{ color: color }"
     >
-      <i class="fab fa-twitter"></i>
+      <twitterIcon :fill="color" size="19.35px"/>
     </button>
     <q-btn-dropdown
       v-if="canShowLinkAndDescription()"
       v-ripple.center:purple
-      class="width-fit-content-flex"
+      class="width-fit-content-flex row items-center justify-center"
       :text-color="color"
       icon="fas fa-link"
     >
@@ -101,7 +101,7 @@
       </q-list>
     </q-btn-dropdown>
     <button
-      v-else
+      v-else-if="!hideCopyLink"
       @click="
         () => (hideOnlyLinkCopy ? copyInClipboard() : copyOnlyLinkInClipboard())
       "
@@ -109,7 +109,7 @@
       class="width-fit-content-flex"
       :style="{ color: color }"
     >
-      <i class="fas fa-copy"></i>
+      <i class="fas fa-copy" style="font-size: 19px"></i>
     </button>
   </div>
 </template>
@@ -123,9 +123,13 @@ import {
 import { notifyError, notifyInfo } from "@/shared/helpers/notify";
 import { copyToClipboard } from "quasar";
 import { filter } from "lodash";
+import whatsappIcon from '@/assets/icons/components/whatsapp.vue'
+import twitterIcon from '@/assets/icons/components/twitter.vue'
 
 export default {
   name: "BarShare",
+
+  components: { whatsappIcon, twitterIcon },
 
   props: {
     dropDownMode: {
@@ -148,6 +152,9 @@ export default {
     hideOnlyLinkCopy: {
       default: false,
     },
+    hideCopyLink: {
+      default: false
+    }
   },
 
   setup(props) {

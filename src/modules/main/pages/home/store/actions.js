@@ -234,7 +234,6 @@ export const fetchClusterAndShare = ({ dispatch }) => {
     services.home
       .getClustersAndShare()
       .then((response) => {
-        dispatch("fetchClusterPartnerInfo");
         dispatch("setClusterAndShare", response.data);
         resolve(response);
       })

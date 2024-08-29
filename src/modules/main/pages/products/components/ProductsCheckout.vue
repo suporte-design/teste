@@ -19,7 +19,7 @@
           icon="close"
           color="red"
           @click="closeCheckout()"
-          style="margin-top;: -10pt"
+          style="margin-top: -10pt"
         />
       </div>
       <q-separator />
