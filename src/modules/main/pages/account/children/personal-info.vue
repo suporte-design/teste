@@ -180,6 +180,9 @@ export default {
         values
       );
 
+      // TODO: Verificar se existe a necessidade de tornar o campo obrigatório
+      console.log(values.ethnicity == null);
+
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
 

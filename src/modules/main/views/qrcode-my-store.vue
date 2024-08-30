@@ -12,7 +12,7 @@
           <h4 class="text-center q-my-none text-h6">QRCode</h4>
           <p class="text-center">
             <small>
-              Este QRCode direciona para o link principal da usa loja
+              Este QRCode direciona para o link principal da sua loja
             </small>
           </p>
           <qrcode-vue class="qrcode" :value="qrcodeConfig.value" :size="qrcodeConfig.size"

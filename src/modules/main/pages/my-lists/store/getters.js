@@ -1,0 +1,28 @@
+export const getFilters = ({ filters }) => filters;
+
+export const getProducts = ({ products }) => products;
+
+export const getPayloadProducts = ({ payloadProducts }) => payloadProducts;
+
+export const getSearchText = ({ text_search }) => text_search;
+
+export const getSelectedFilters = ({ selectedFilters }) => selectedFilters;
+
+export const getParentsID = ({ parent_ids }) => parent_ids;
+
+export const getInfluencerID = ({ influencer_id }) => influencer_id;
+
+export const getFilterLikes = ({ filter_likes }) => filter_likes
+
+export const getOrderBy = ({ order_by }) => order_by
+
+export const getLoading = ({ loading_searching }) => loading_searching
+
+export const getCurrentPage = ({ current_page }) => current_page
+
+export const getPagination = ({ products }) => {
+    let pagination = Object.assign({ current_page: 1 }, products);
+    
+    delete pagination.data;
+    return pagination;
+};

@@ -1,0 +1,123 @@
+<template>
+    <div class="header">
+        <q-linear-progress color="primary" indeterminate v-if="getLoading" />
+        <div class="header-content">
+            <div class="header-inner">
+                <div class="left">
+                    <q-img :src="logo" width="80px"/>
+                </div>
+                <div class="center">
+                    <h4>Adicione produtos à sua coleção Favoritos</h4>
+                </div>
+                <div class="right">
+                    <a href="#" @click="dialogClose"> 
+                        <q-icon name="close" size="1.6rem" />
+                    </a>
+                </div>
+            </div>
+    
+            <div class="searchbar">
+                <q-form 
+                    @submit="submitSearch"
+                >
+                    <q-input
+                        outlined 
+                         v-model="searchText" 
+                        :dense="dense" 
+                        placeholder="Busque por produtos"
+                    >
+                    <q-btn type="submit" flat>
+                        <q-icon name="search" />
+                    </q-btn>
+                    </q-input>
+                </q-form>
+            </div>
+        </div>
+    </div>
+</template>
+<script setup>
+import { ref, defineProps } from 'vue';
+import { useActions, useGetters } from 'vuex-composition-helpers';
+
+defineProps({
+    dialogClose: Function
+})
+
+const searchText = ref('');
+
+const { logo, getLoading } = useGetters({
+    // partner: "partner/getPartner",
+    getLoading: 'my_lists/getLoading',
+    logo: 'partner/getPartnerParentLogo',
+})
+
+const { 
+    fetchProductsAndFilters, setTextSearch, setSelectedFilters,
+    setFilterLikes, setOrderBy, setLoading
+} = useActions({
+    fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
+    setTextSearch: 'my_lists/setTextSearch',
+    setSelectedFilters: 'my_lists/setSelectedFilters',
+    setFilterLikes: 'my_lists/setFilterLikes',
+    setOrderBy: 'my_lists/setOrderBy',
+    setLoading: 'my_lists/setLoading'
+    // setPayloadProducts: 'my_lists/setPayloadProducts',
+})
+
+//METHODS
+const submitSearch = async () => {
+    setLoading(true)
+
+    const filterLikes = { 
+        name: searchText.value
+    }
+
+    setFilterLikes(filterLikes)
+    setTextSearch(searchText.value)
+    setSelectedFilters({})
+    setOrderBy({})
+
+    try {
+        await fetchProductsAndFilters()
+    } catch (error) {
+        console.error('Erro ao busca produto', error)
+    } finally {
+        setLoading(false)
+    }
+}
+
+</script>
+<style scoped>
+
+    .header-content {
+        padding: 0.5rem 16px
+    }
+
+    .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .searchbar {
+        margin-top: 10px;
+    }
+
+    h4 {
+        margin: 0px;
+        font-size: clamp(12px, 4vw, 16px);
+        font-weight: 500
+    }
+
+    .q-field {
+        width: 100%
+    }
+
+    :deep(i), 
+    :deep(.q-icon.text-primary)
+    {
+        color: var(--primary-custom-color) !important;
+    }
+    
+</style>
+<style scoped src="../../styles/q-input.css" ></style>
