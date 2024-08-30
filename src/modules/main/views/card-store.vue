@@ -2,7 +2,8 @@
   <div class="card-link">
     <span> {{ link_store }}</span>
   </div>
-  <q-list style="min-width: 100px">
+
+  <q-list>
     <div v-for="(item, i) in me_store_params" :key="i">
       <q-item v-if="item.value" :key="i" target="_blank" :href="item.value">
         <q-item-section avatar>

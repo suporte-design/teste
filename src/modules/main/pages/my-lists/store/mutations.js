@@ -1,0 +1,47 @@
+import * as types from "./mutations-types";
+
+export default {
+  [types.SET_LOADING](state, payload) {
+    state.loading_searching = payload;
+  },
+
+  [types.SET_CURRENT_PAGE](state, payload) {
+    state.current_page = payload;
+  },
+
+  [types.SET_PRODUCTS](state, payload) {
+    state.products = payload;
+  },
+
+  [types.SET_FILTERS](state, payload) {
+    state.filters = payload;
+  },
+  
+  [types.SET_SELECTED_FILTERS](state, payload) {
+    state.selectedFilters = payload;
+  },
+
+  [types.SET_PARENTS_ID](state, payload) {
+    state.parent_ids = payload;
+  },
+
+  [types.SET_INFLUENCER_ID](state, payload) {
+    state.influencer_id = payload;
+  },
+
+  [types.SET_FILTER_LIKES](state, payload) {
+    state.filter_likes = payload;
+  },
+
+  [types.SET_ORDER_BY](state, payload) {
+    state.order_by = payload;
+  },
+
+  [types.SET_SEARCH_TEXT](state, payload) {
+    state.text_search = payload;
+  },
+
+  [types.SET_PAYLOAD_PRODUCTS](state, payload) {
+    state.payloadProducts = payload;
+  },
+}

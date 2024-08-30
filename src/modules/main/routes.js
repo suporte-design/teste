@@ -5,6 +5,7 @@ import { default as notificationsRoutes } from "./pages/notifications/routes";
 import { default as homeRoutes } from "./pages/home/routes";
 import { default as salesRoutes } from "./pages/sales/routes";
 import { default as productsRoutes } from "./pages/products/routes";
+import { default as myListsRoutes } from './pages/my-lists/routes';
 import { accountRoutes, pendingRoutes } from "./pages/account/routes";
 import { default as hierarchyRoutes } from "./pages/hierarchy/routes";
 import { default as commissionRoutes } from "./pages/commission/routes";
@@ -30,6 +31,7 @@ export default [
     children: [
       ...meStoreRoutes,
       ...productsRoutes,
+      ...myListsRoutes,
       ...accountRoutes,
       ...hierarchyRoutes,
       ...commissionRoutes,
