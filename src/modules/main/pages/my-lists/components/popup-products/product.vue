@@ -13,7 +13,7 @@
     </div>
 </template>
 <script setup>
-import { defineProps, ref } from 'vue';
+import { defineProps, ref, watch } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 
@@ -26,14 +26,28 @@ const props = defineProps({
 
 const iconName = ref('favorite_border')
 
-const { getProducts } = useGetters({
+const { getProducts, getSelectedAllProducts } = useGetters({
     getProducts: 'my_lists/getProducts',
+    getSelectedAllProducts: 'my_lists/getSelectedAllProducts'
 })
 
-const { setProductsAsFavorite, setProducts } = useActions({
+const { setProductsAsFavorite, setProducts, setSelectedAllProducts } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setProducts: 'my_lists/setProducts',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts'
 })
+
+watch(getSelectedAllProducts, (newValue) => {
+    if ( newValue.length ) {
+        const theProductHasBeenSelected =  newValue.find(
+            productID => productID == props.product.product_id
+        )
+
+        if ( theProductHasBeenSelected ) iconName.value = 'favorite';
+    } else {
+        iconName.value = 'favorite_border';
+    }
+}, { deep: true })
 
 //METHODS
 const price = (price) => {
@@ -60,7 +74,30 @@ const removeProductFromStore = () => {
     setProducts({ data: updatedData });
 }
 
+const hasProductInAllSelected = () => {
+    if ( getSelectedAllProducts.value.length == 0 ) return false;
+
+    const productIndex = getSelectedAllProducts.value.findIndex(
+        productID => productID == props.product.product_id
+    )
+
+    if ( productIndex === -1 ) return false; // Verifica se o produto não está selecionado
+
+    // Remove o produto do array de produtos selecionados
+    const updatedSelectedProducts = [...getSelectedAllProducts.value];
+    updatedSelectedProducts.splice(productIndex, 1); // Remove dos favoritos
+
+    setSelectedAllProducts(updatedSelectedProducts);
+
+    console.log('Oprodutoestaemtodososselecionaods', hasProductInAllSelected)
+    console.log('Oprodutorefresh', getSelectedAllProducts.value)
+    
+    return true
+}
+
 const addToFavorite = () => {
+    if ( hasProductInAllSelected() ) return;
+
     iconName.value = 'favorite';
 
     setProductsAsFavorite({ prod_id: props.product.product_id })

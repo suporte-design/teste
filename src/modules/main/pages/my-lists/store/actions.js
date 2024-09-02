@@ -14,6 +14,24 @@ export const setProducts = ({ commit }, payload) => {
     commit(types.SET_PRODUCTS, payload);
 };
 
+export const setSelectedAllProducts = ({ commit, state }) => {
+    const products = state?.products?.data;
+    
+    if ( !products ) return console.warn('Não foi possível selecionar todos os produtos');
+
+    if ( state?.select_all_products.length ) {
+
+     commit(types.SET_SELECTED_ALL_PRODUCTS, [])
+     
+    } else {
+
+        // Obter apenas os product_id dos produtos selecionados
+        const getOnlyIDs = products.map(product => product.product_id)
+
+        commit(types.SET_SELECTED_ALL_PRODUCTS, getOnlyIDs);
+    }
+}
+
 export const setFilters = ({ commit }, payload) => {
     commit(types.SET_FILTERS, payload);
 };
