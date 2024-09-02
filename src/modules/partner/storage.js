@@ -21,6 +21,23 @@ export const deleteLocalSlug = () => Cookies.remove("slug");
  */
 export const setLocalSlug = (slug) => Cookies.set("slug", slug, { expires: 7 });
 
+/**
+ * get user id in localStorage
+ */
+export const getLocalUserId = () => Cookies.get("user_id");
+
+/**
+ * Deleting user id from localStorage
+ */
+
+export const deleteLocalUserId = () => Cookies.remove("user_id");
+/**
+ * putting user id in localStorage
+ * @param id
+ */
+export const setLocalUserId = (id) =>
+  Cookies.set("user_id", id, { expires: 7 });
+
 // *****************************************************************************
 
 /**

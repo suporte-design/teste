@@ -119,9 +119,9 @@ const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } = useActions({
 });
 
 watch(() => params.value, (newValue) => {
-  const cluster = newValue?.displays_clustered_parts?.value;
+  const cluster = newValue?.show_dash_bar?.value;
 
-  showCluster.value = cluster?.show_cluster;
+  showCluster.value = cluster?.show_bar;
 
   oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom || 
   cluster?.show_store || cluster?.show_level || cluster?.show_level_detail;
@@ -131,7 +131,7 @@ onMounted(() => {
   fetchSpread();
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["displays_clustered_parts"]
+    keys: ["show_dash_bar"]
   })
 });
 </script>
