@@ -310,15 +310,9 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
 
   dispatch("setOnRequest", true);
 
-  return Promise.all([
-    dispatch("fetchRewardTotalSales"),
-    /*
-    dispatch("fetchRewardBalance"),
-    dispatch("fetchRewardPointsReceived"),
-    dispatch("fetchRewardPointsExpireSoon"),
-    dispatch("fetchRewardPointsRescued"),
-    */
-  ]).finally(() => dispatch("setOnRequest", false));
+  return Promise.all([dispatch("fetchRewardTotalSales")]).finally(() =>
+    dispatch("setOnRequest", false)
+  );
 };
 
 /**

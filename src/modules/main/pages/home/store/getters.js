@@ -58,7 +58,11 @@ export const getClusterPartnerInfo = ({ cluster_partner_info }) => {
  * @param {*} param0
  * @returns
  */
-export const getVoucher = ({ voucher }) => voucher || {};
+export const getVoucher = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.vouchers[0] || {};
+  else return {};
+};
 
 export const getHasScripts = ({ has_scripts }) => has_scripts;
 

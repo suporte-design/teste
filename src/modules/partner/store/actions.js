@@ -78,7 +78,7 @@ export const fetchPartnerBySlugAction = ({ dispatch }, payload) => {
 
 import {
   cacheHandler,
-  setCache,
+  // setCache,
 } from "@/shared/helpers/cache/sessionCacheHelper";
 
 /**
@@ -114,7 +114,7 @@ export const fetchPartnerAction = ({ dispatch }) => {
             .then(async (response) => {
               try {
                 // Armazenar o resultado no cache
-                setCache(prefix, response);
+                // setCache(prefix, response);
                 // Despachar as ações com os dados obtidos da API
                 await dispatch("setPartnerAction", response);
                 await dispatch("fetchParametersToPartnerAction", {

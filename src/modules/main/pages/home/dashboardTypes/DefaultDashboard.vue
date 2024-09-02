@@ -82,6 +82,7 @@
 
 <script setup>
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
+import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
@@ -126,9 +127,7 @@ watch(
   () => params.value,
   (newValue) => {
     const cluster = newValue?.show_dash_bar?.value;
-
     showCluster.value = cluster?.show_bar;
-
     oneOrMoreEnabledPartiesCluster.value =
       cluster?.show_cupom ||
       cluster?.show_store ||
@@ -139,7 +138,11 @@ watch(
 
 onMounted(() => {
   fetchSpread();
-  fetchOverview();
+  fetchOverview({
+    ["filter[fields]"]:
+      "vouchers,linkStores," +
+      (getSwitchCompanies() ? "listCompaniesPartnerRegistered" : ""),
+  });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
     keys: ["show_dash_bar"],
