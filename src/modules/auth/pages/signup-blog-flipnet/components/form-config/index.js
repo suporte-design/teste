@@ -7,6 +7,7 @@ import {
   fullNameRule,
   requiredRule,
   slugRule,
+  validateAlphaNumericInput,
 } from "./validatons";
 import i18n from "@/i18n/wrappers/i18n";
 
@@ -153,6 +154,7 @@ export const formFields = [
         rules: [
           (val) => requiredRule(val, "identificador"),
           (val) => slugRule(val),
+          (val) => validateAlphaNumericInput(val)
         ],
       },
     ],
