@@ -152,18 +152,14 @@ const state = reactive({
 
 const {
   subscribe,
-  fetchCompaniesList,
   handleDashboardServices,
-  fetchCompaniesRegisteredList,
   fetchAssociateWithoutValidation,
   fetchAssociateWithValidation,
   fetchPartnerChallenges,
   fetchSendChallengeExt,
 } = useActions({
   subscribe: "home/fetchSubscribePartner",
-  fetchCompaniesList: "home/fetchCompaniesList",
   handleDashboardServices: "home/handleDashboardServices",
-  fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
   fetchAssociateWithoutValidation: "home/fetchAssociateWithoutValidation",
   fetchAssociateWithValidation: "home/fetchAssociateWithValidation",
   fetchPartnerChallenges: "account/fetchPartnerChallenges",
@@ -264,9 +260,7 @@ const resend = (email) => {
 };
 
 function successSubscription() {
-  fetchCompaniesRegisteredList();
   handleDashboardServices();
-  fetchCompaniesList();
 
   notifySuccess(t("account.association_success"));
   code.value = "";

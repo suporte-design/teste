@@ -14,58 +14,58 @@
     </div>
 
     <q-menu max-width="270px" class="q-mt-lg" :offset="menuOffset" fit>
-     <div>
-      <card-store
-        v-if="links.length === 1"
-        :link_store="getLink(links[0])"
-        :me_store_params="menu_params"
-      />
-
-      <q-tabs
-        dense
-        v-model="tabs"
-        align="center"
-        narrow-indicator
-        active-color="dark"
-        indicator-color="grey-6"
-        class="text-grey q-mt-sm"
-        v-else-if="links.length > 1"
-      >
-        <q-tab
-          class="text-capitalize"
-          v-for="(link, key) in links"
-          :key="key"
-          :name="'store_' + key"
-          :label="getName(link)"
+      <div>
+        <card-store
+          v-if="links.length === 1"
+          :link_store="getLink(links[0])"
+          :me_store_params="menu_params"
         />
-      </q-tabs>
-      <div v-else>
-        <div class="row" style="max-width: 300px">
-          <q-spinner-gears class="q-ma-lg" color="grey" size="2.5em" />
-          <div
-            class="q-mr-lg text-weight-light text-subtitle2 width-fit-content-flex self-center text-grey"
-          >
-            {{ $t("partner.store_on_process") }}
-          </div>
-        </div>
-        <q-linear-progress color="grey" indeterminate />
-      </div>
-      <q-tab-panels
-        animated
-        v-model="tabs"
-        v-if="links.length > 1"
-        class="bg-transparent"
-      >
-        <q-tab-panel
-          v-for="(link, index) in links"
-          :key="index"
-          class="no-scroll"
-          :name="'store_' + index"
+
+        <q-tabs
+          dense
+          v-model="tabs"
+          align="center"
+          narrow-indicator
+          active-color="dark"
+          indicator-color="grey-6"
+          class="text-grey q-mt-sm"
+          v-else-if="links.length > 1"
         >
-          <card-store :link_store="getLink(link)" />
-        </q-tab-panel>
-      </q-tab-panels>
-     </div>
+          <q-tab
+            class="text-capitalize"
+            v-for="(link, key) in links"
+            :key="key"
+            :name="'store_' + key"
+            :label="getName(link)"
+          />
+        </q-tabs>
+        <div v-else>
+          <div class="row" style="max-width: 300px">
+            <q-spinner-gears class="q-ma-lg" color="grey" size="2.5em" />
+            <div
+              class="q-mr-lg text-weight-light text-subtitle2 width-fit-content-flex self-center text-grey"
+            >
+              {{ $t("partner.store_on_process") }}
+            </div>
+          </div>
+          <q-linear-progress color="grey" indeterminate />
+        </div>
+        <q-tab-panels
+          animated
+          v-model="tabs"
+          v-if="links.length > 1"
+          class="bg-transparent"
+        >
+          <q-tab-panel
+            v-for="(link, index) in links"
+            :key="index"
+            class="no-scroll"
+            :name="'store_' + index"
+          >
+            <card-store :link_store="getLink(link)" />
+          </q-tab-panel>
+        </q-tab-panels>
+      </div>
     </q-menu>
   </q-btn>
 </template>
@@ -78,7 +78,7 @@ import { useQuasar } from "quasar";
 
 const $q = useQuasar();
 
-const tabs = ref('store_0');
+const tabs = ref("store_0");
 
 const { links, menu_params, isFlipnetCompany } = useGetters({
     links: "partner/getStoreLinks",
@@ -89,8 +89,7 @@ const { links, menu_params, isFlipnetCompany } = useGetters({
     fetchParametersByKeys: "views/fetchParametersByKeys",
   });
 
-
- // Define o offset do Menu com base no tamanho da tela
+// Define o offset do Menu com base no tamanho da tela
 const menuOffset = computed(() => {
   return $q.screen.lt.md ? [50, 10] : [0, 10];
 });

@@ -40,7 +40,7 @@
 <script>
 import cardMyCompanies from "./card-my-companies.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { defineComponent, onMounted, ref } from "vue";
+import { defineComponent, ref } from "vue";
 
 const homeNamespace = createNamespacedHelpers("home"),
   partnerNamespaced = createNamespacedHelpers("partner");
@@ -58,23 +58,10 @@ export default defineComponent({
     const { getCompaniesRegisteredList } = homeNamespace.useGetters([
         "getCompaniesRegisteredList",
       ]),
-      { fetchCompaniesRegisteredList, setInRequestDash } =
-        homeNamespace.useActions([
-          "fetchCompaniesRegisteredList",
-          "setInRequestDash",
-        ]),
       { partner } = partnerNamespaced.useGetters({ partner: "getPartner" });
 
     const filterCompanies = (companies) =>
       companies.filter((company) => company.slug != partner.value.slug);
-
-    onMounted(() =>
-      fetchCompaniesRegisteredList().finally(() =>
-        setInRequestDash({
-          companies: false,
-        })
-      )
-    );
 
     return {
       getCompaniesRegisteredList,
