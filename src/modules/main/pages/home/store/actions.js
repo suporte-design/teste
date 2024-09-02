@@ -311,11 +311,13 @@ export const fetchAllWidgets = ({ dispatch, state }) => {
   dispatch("setOnRequest", true);
 
   return Promise.all([
-    dispatch("fetchRewardBalance"),
     dispatch("fetchRewardTotalSales"),
+    /*
+    dispatch("fetchRewardBalance"),
     dispatch("fetchRewardPointsReceived"),
     dispatch("fetchRewardPointsExpireSoon"),
     dispatch("fetchRewardPointsRescued"),
+    */
   ]).finally(() => dispatch("setOnRequest", false));
 };
 
@@ -598,19 +600,20 @@ export const fetchWidgetsServices = ({ dispatch }, payload) => {
   const payloadPost = payload ? payload.postServices : {};
 
   return Promise.all([
-    dispatch("fetchRewardBalance", payloadGet || {}),
+    dispatch(
+      "fetchPointsSummary",
+      {
+        payload: payloadGet || {},
+        visibility: false,
+      } || {}
+    ),
     dispatch("fetchRewardTotalSales", payloadPost || {}),
-    dispatch("fetchRewardPointsReceived", payloadGet || {}),
-    dispatch("fetchRewardPointsExpireSoon", payloadGet || {}),
-    dispatch("fetchRewardPointsRescued", payloadGet || {}),
-    dispatch("fetchRewardCreditsUnderAnalysis", payloadGet || {}),
-    dispatch("fetchRewardPointsExpired", payloadGet || {}),
   ]);
 };
 
 export const fetchRewardBalance = ({ commit }) => {
   return new Promise((resolve, reject) => {
-    services.home
+    services.homeshow
       .rewardBalance()
       .then(async (resource) => {
         commit(types.SET_POINTS_BALANCE, resource);
@@ -672,6 +675,10 @@ export const fetchRewardLayout = ({ commit }) => {
   });
 };
 
+/**
+ * Para o dashboard centralizado visibility pode alterar a visibilidade, mas para o dashboard das marcas deve
+ * sempre vir com visibility = false, para que sempre chame o serviço
+ */
 export const fetchPointsSummary = ({ dispatch }, { payload, visibility }) => {
   return new Promise((resolve, reject) => {
     dispatch("setInRequestDash", {

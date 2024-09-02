@@ -170,8 +170,8 @@ export const rewardWidgets = (state) => {
       ...conf,
       title: "dashboard.reward_points_received",
       icon: "available.png",
-      value: state.reward_points_received || 0,
-      credits_under_analysis: state.reward_credits_under_analysis || 0,
+      value: state.points_sumary.points_received || 0,
+      credits_under_analysis: state.points_sumary.points_to_be_released || 0,
       type: "number",
       link: "my-points/extracts",
       tooltip_message: "dashboard.tooltip_message.reward_points_received",
@@ -182,7 +182,7 @@ export const rewardWidgets = (state) => {
       ...conf,
       title: "dashboard.reward_points_rescue",
       icon: "rescued.png",
-      value: state.reward_points_rescue || 0,
+      value: state.points_sumary.points_rescued || 0,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_rescue",
       button_title: "",
@@ -192,7 +192,7 @@ export const rewardWidgets = (state) => {
       ...conf,
       title: "dashboard.reward_points_balance",
       icon: "total.png",
-      value: state.reward_points_balance || 0,
+      value: state.points_sumary.balance || 0,
       type: "number",
       link: "my-points/award",
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
@@ -205,9 +205,9 @@ export const rewardWidgets = (state) => {
       icon: "expired.png",
       identifier: "points_expired_or_expires",
       classes: ["widget-points-expired-or-expires"],
-      value: state.reward_points_expired || 0,
+      value: state.points_sumary.points_expired || 0,
       sub_label: "(nos próximos 3 meses)",
-      reward_points_expired_soon: state.reward_points_expired_soon || 0,
+      reward_points_expired_soon: state.points_sumary.points_expire_soon || 0,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_expired",
       button_title: "",
@@ -215,7 +215,10 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if (!state.reward_points_expired && !state.reward_points_expired_soon) {
+  if (
+    !state.points_sumary.points_expired &&
+    !state.points_sumary.points_expire_soon
+  ) {
     const getIndexPointsExpiredOrExpires = data.findIndex(
       (find) => find.identifier === "points_expired_or_expires"
     );

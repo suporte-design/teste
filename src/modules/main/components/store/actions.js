@@ -33,7 +33,6 @@ export const setShowLatterChecklistAction = ({ commit }, payload) => {
  * @returns {Promise<unknown>}
  */
 export const fetchChecklistsAction = ({ dispatch }, isCached) => {
-  alert(isCached);
   return new Promise((resolve, reject) => {
     const prefix = "checklist"; // Prefixo que será usado para o cache
 
