@@ -131,6 +131,7 @@ export default {
     method: "GET",
     url: "/api/v1/partner-dash/points-summary",
     baseURL: baseUrlReward,
+    noPersist: true,
   }),
 
   rewardPointsRange: () => ({
