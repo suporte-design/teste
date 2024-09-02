@@ -13,7 +13,6 @@
       </template>
     </div>
 
-
     <q-menu max-width="270px" class="q-mt-lg" :offset="menuOffset" fit>
      <div>
       <card-store
@@ -74,7 +73,7 @@
 <script setup>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import CardStore from "@/modules/main/views/card-store";
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
 import { useQuasar } from "quasar";
 
 const $q = useQuasar();
@@ -91,11 +90,10 @@ const { links, menu_params, isFlipnetCompany } = useGetters({
   });
 
 
-// Define o offset do Menu da Store com base no tamanho da tela
+ // Define o offset do Menu com base no tamanho da tela
 const menuOffset = computed(() => {
   return $q.screen.lt.md ? [50, 10] : [0, 10];
 });
-  
 
 const getName = (link) => {
     if (typeof link === "string") {

@@ -62,6 +62,15 @@
     receiveUrlParams();
  })
 </script>
+<style scoped>
+    :deep(.form-step-three .q-field--error .q-field__bottom) {
+        padding-top: 7px !important;
+    }
+
+    :deep(.form-step-three .input-caption) {
+        padding-top: 13px !important;
+    }
+</style>
 <style>
 .sign-up {
     background-image: url('../../assets/background-blog-lp-mobile.png');
@@ -108,8 +117,10 @@
 
 .sign-up .center .custom-component .input-caption {
     color: #6B7280;
+    line-height: 1.3;
     padding-top: 7px;
 }
+
 .sign-up .center .custom-component .q-field--with-bottom {
     padding-bottom: 0px;
 }

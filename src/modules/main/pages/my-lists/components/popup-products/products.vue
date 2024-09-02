@@ -3,9 +3,22 @@
         <div class="section-inner">
             <h6 v-if="searchTextMessage" v-html="searchTextMessage" />
             <div class="checkbox-container">
+                <q-checkbox 
+                    v-model="modelSelectedAllProducts" 
+                    size="xs" val="xs" label="Selecionar todos" 
+                    @update:model-value="setSelectedAllProducts"
+                />
                 <OrderBy />
-                <!-- <q-checkbox v-model="selectedAll" size="xs" val="xs" label="Selecionar todos" /> -->
             </div>
+        </div>
+        <div 
+        v-if="getSelectedAllProducts.length" 
+        class="select-all-products"
+        >
+            <span>
+                {{ getSelectedAllProducts.length }} produtos selecionados
+            </span>
+            <q-btn flat size="md" class="btn-select-all-products q-ml-md" label="Salvar selecionados"/>
         </div>
         <div class="products-container">
             <div class="products" v-if="products && products.length">
@@ -27,32 +40,37 @@ import OrderBy from './order-by.vue';
 import Pagination from "@/modules/main/components/pagination";
 // import Header from './header.vue';
 
-// const selectedAll = ref(['line'])
+
 const products = ref([]);
 const searchTextMessage = ref(false)
+const modelSelectedAllProducts = ref([])
 
 const { 
-    partner, getProducts, getSearchText, getPagination, influencer, getCurrentPage
+    partner, getProducts, getSearchText, getPagination, influencer, getCurrentPage,
+    getSelectedAllProducts
  } = useGetters({
-    partner: "partner/getPartner",
+    partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
     getSearchText: 'my_lists/getSearchText',
     getPagination: 'my_lists/getPagination',
-    influencer: "account/getPartnerAccount",
-    getCurrentPage: "my_lists/getCurrentPage",
+    influencer: 'account/getPartnerAccount',
+    getCurrentPage: 'my_lists/getCurrentPage',
+    getSelectedAllProducts: 'my_lists/getSelectedAllProducts'
 })
 
 const { 
     fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID
+    setInfluencerID, setSelectedAllProducts
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
     setParentsIDs: 'my_lists/setParentsIDs',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID'
+    setInfluencerID: 'my_lists/setInfluencerID',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts'
 })
+
 
 watch(() => getProducts.value, (newValue) => {
     if (newValue && newValue.data) {
@@ -82,6 +100,18 @@ const handlePageChange = async ( currentPage ) => {
     }
 }
 
+
+// const selectAllProducts = () => {
+//     if ( ! getProducts.value ) return;
+
+//     const { data } = getProducts.value;
+
+//     console.loh(setSelectedAllProducts)
+
+//     console.log('TodosProdutosSelecioados', modelSelectedAllProducts.value)
+// }
+
+
 try {
     setParentsIDs([ partner.value?.id ])
     setInfluencerID([ influencer.value?.id ])
@@ -100,7 +130,26 @@ try {
 </script>
 <style scoped>
 .checkbox-container {
-   margin-left: auto
+   margin-left: auto;
+   display: flex
+}
+
+.select-all-products {
+    background-color: #F5F6F8;
+    border-radius: 6px;
+    padding: 0.7rem 4rem;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin: 0.5rem auto;
+}
+
+.btn-select-all-products {
+    background-color: var(--primary-custom-color);
+    color: #fff;
+    text-transform: initial;
+    border-radius: 40px;
+    font-weight: 400;
 }
 
 .products-container {

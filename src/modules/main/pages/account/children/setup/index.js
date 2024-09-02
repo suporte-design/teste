@@ -52,6 +52,13 @@ export const getPhoneMask = (value) => {
   } else return "(##) #####-####";
 };
 
+export const formatCpfWithCaracters = (value) => {
+  if (value) {
+    return value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+  }
+  return value;
+};
+
 export const getPersonalInfoFields = () => ({
   physic_type: {
     complete_name: "nome",

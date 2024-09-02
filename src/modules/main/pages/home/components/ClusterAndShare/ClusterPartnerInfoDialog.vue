@@ -15,7 +15,7 @@
       <hr class="q-mb-lg q-mt-lg q-mr-lg q-ml-lg" />
 
       <div
-        class="bg-grey-8 text-white"
+        class="text-white know-rules-side"
         :class="{
           'q-pa-sm': $q.screen.width < 800,
           'q-pa-md q-ml-md q-mr-md': $q.screen.width >= 800,
@@ -23,7 +23,7 @@
         style="cursor: pointer"
         @click="openedOrClosed = !openedOrClosed"
       >
-        <b class="text-uppercase">Conheça as regras </b>
+        <b class="text-uppercase know-rules">Conheça as regras </b>
         <q-icon
           style="font-size: 15pt; margin-top: -2px"
           :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')"
@@ -38,37 +38,12 @@
           'q-pr-md q-pl-md': $q.screen.width >= 800,
         }"
       >
-        <ul
+        <div
+          v-html="rules"
           :class="{
             'mobile-list': $q.screen.width <= 800,
           }"
-        >
-          <li>
-            Seu nível somente será atualizado ao final do período e o percentual
-            de comissão será valido para próximo período. ;
-          </li>
-          <li>Seu nível somente será atualizado ao final do período;</li>
-          <li>
-            Seu nível somente será atualizado ao final do período (Este período
-            inicia em 14/06/2024 e termina em 13/08/2024);
-          </li>
-          <li>
-            O ciclo é um período no qual mensuramos suas vendas para definir seu
-            novo nível;
-          </li>
-          <li>
-            O período atual inicia em 14/06/2024 e termina em 13/08/2024. Seu
-            nível sera atualizado em 13/08/2024 + 1;
-          </li>
-          <li>As vendas serão zeradas ao final do ciclo;</li>
-          <li>
-            Ao alcançar um novo nível, você ganha um aumento em bonificação +
-            prêmio em voucher para usar em produtos;
-          </li>
-          <li>
-            O prêmio é enviado por e-mail e só é válido durante o novo ciclo.
-          </li>
-        </ul>
+        />
         <hr class="q-mb-lg q-mt-md q-mr-md q-ml-md" />
       </div>
 
@@ -138,7 +113,14 @@
 
 <script setup>
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { ref, defineProps } from "vue";
+
+defineProps({
+  rules: {
+    type: String,
+    default: "",
+  },
+});
 
 const { useGetters } = createNamespacedHelpers("home");
 
@@ -162,5 +144,15 @@ const formatRange = (init, end) => {
 
 .mobile-list li {
   margin-top: 5px;
+}
+.know-rules:hover {
+  text-decoration: underline;
+}
+.know-rules-side {
+  background-color: rgb(99, 99, 99);
+}
+.know-rules-side:hover {
+  background-color: rgb(56, 56, 56);
+  transition: 0.4s;
 }
 </style>
