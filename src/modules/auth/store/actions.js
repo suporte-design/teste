@@ -6,6 +6,7 @@ import services from "@/shared/http";
 import * as storage from "../storage";
 import * as types from "./mutation-types";
 import { useRoute } from "vue-router";
+import { setLocalUserId } from "@/modules/partner/storage";
 
 /**
  * set user action
@@ -173,6 +174,7 @@ export const fetchUserAction = ({ dispatch }) => {
     services.auth
       .me()
       .then(async (response) => {
+        setLocalUserId(response.parceiro);
         await dispatch("setUserAction", response);
         await dispatch("partner/fetchPartnerAction", null, { root: true });
         dispatch("notifications/fetchNotificationsAction", null, {
