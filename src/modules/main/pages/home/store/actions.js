@@ -285,7 +285,7 @@ export const showUpWatched = async ({ dispatch }) => {
  * @return {Promise<*>}
  */
 export const changeDateRange = async ({ dispatch }, date_range) => {
-  console.log('dateRanged', date_range)
+  console.log("dateRanged", date_range);
   await dispatch("setDateRange", date_range);
   return dispatch("fetchAllWidgets");
 };
@@ -528,19 +528,19 @@ export const fetchRewardTotalSales = ({ commit }, payload) => {
   });
 };
 
-export const fetchRewardCreditsUnderAnalysis = ({ commit }, payload ) => {
+export const fetchRewardCreditsUnderAnalysis = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
       .rewardCreditsUnderAnalysis({ ...payload })
       .then(async (resource) => {
         commit(types.SET_CREDITS_UNDER_ANALYSIS, resource);
-        resolve()
+        resolve();
       })
       .catch((error) => {
         reject(error);
       });
   });
-}
+};
 
 export const fetchRewardPointsReceived = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
@@ -566,7 +566,7 @@ export const fetchRewardPointsExpireSoon = ({ commit }, payload) => {
   });
 };
 
-export const fetchRewardPointsExpired = ({ commit }, payload ) => {
+export const fetchRewardPointsExpired = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
     services.home
       .rewardPointsExpired({ ...payload })
@@ -576,7 +576,7 @@ export const fetchRewardPointsExpired = ({ commit }, payload ) => {
       })
       .catch((error) => reject(error));
   });
-}
+};
 
 export const fetchRewardPointsRescued = ({ commit }, payload) => {
   return new Promise((resolve, reject) => {
@@ -604,7 +604,7 @@ export const fetchWidgetsServices = ({ dispatch }, payload) => {
     dispatch("fetchRewardPointsExpireSoon", payloadGet || {}),
     dispatch("fetchRewardPointsRescued", payloadGet || {}),
     dispatch("fetchRewardCreditsUnderAnalysis", payloadGet || {}),
-    dispatch("fetchRewardPointsExpired", payloadGet || {})
+    dispatch("fetchRewardPointsExpired", payloadGet || {}),
   ]);
 };
 
@@ -778,21 +778,6 @@ export const fetchDocsPendingDash = ({ dispatch }) => {
   });
 };
 
-export const fetchCompaniesList = ({ dispatch }) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .getCompaniesList()
-      .then((data) => {
-        dispatch("setCompaniesList", data);
-        resolve();
-      })
-      .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
-      });
-  });
-};
-
 export const fetchCompaniesRegisteredList = async ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     dispatch("setInRequestDash", {
@@ -830,51 +815,6 @@ export const fetchSubscribePartner = ({}, payload) => {
   });
 };
 
-export const fetchAllLinks = ({ dispatch }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .getAllLinks(payload ? payload : {})
-      .then((data) => {
-        dispatch("setAllLinks", data);
-        resolve();
-      })
-      .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
-      });
-  });
-};
-
-export const fetchAllVouchers = ({ dispatch }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .getAllVouchers(payload ? payload : {})
-      .then((data) => {
-        dispatch("setAllVouchers", data);
-        resolve();
-      })
-      .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
-      });
-  });
-};
-
-export const fetchNotAssociatedAcc = ({ dispatch }) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .notAssociatedAccService()
-      .then((data) => {
-        dispatch("setAssociatedAccounts", data);
-        resolve();
-      })
-      .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
-      });
-  });
-};
-
 // eslint-disable-next-line no-empty-pattern
 export const fetchAssociateWithoutValidation = ({}, payload) => {
   return new Promise((resolve, reject) => {
@@ -901,12 +841,38 @@ export const fetchAssociateWithValidation = ({}, payload) => {
   });
 };
 
+/**
+ * UNIFIED SERVICES - dashboard centralizado
+ */
+
 export const handleDashboardServices = ({ dispatch }, filter) => {
-  // await dispatch("fetchPointsSummary", filter);
+  dispatch("fetchOverview", filter);
   dispatch("fetchTotalOrders", filter);
-  dispatch("fetchAllVouchers", filter);
-  dispatch("fetchAllLinks", filter);
   dispatch("setInRequestDash", {
     pointsSummary: true,
+  });
+};
+
+/**
+ * UNIFIED SERVICES
+ */
+export const setOverview = ({ commit }, payload) => {
+  commit(types.SET_OVERVIEW, payload);
+};
+
+export const fetchOverview = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.home
+      .overview(payload ? payload : {})
+      .then((response) => {
+        dispatch("setOverview", response);
+        resolve(response);
+        dispatch("setInRequestDash", {
+          companies: false,
+          pointsSummary: false,
+          points: false,
+        });
+      })
+      .catch((error) => reject(error));
   });
 };

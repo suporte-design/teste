@@ -94,7 +94,8 @@ export default defineComponent({
     };
 
     onMounted(
-      async () => await fetchChecklistsAction().then(() => verifyChecklist())
+      async () =>
+        await fetchChecklistsAction(true).then(() => verifyChecklist())
     );
 
     return {

@@ -170,7 +170,7 @@ export default {
       }
     };
 
-    fetchChecklistsAction().finally(setChecklist);
+    fetchChecklistsAction(true).finally(setChecklist);
 
     return {
       seamless,

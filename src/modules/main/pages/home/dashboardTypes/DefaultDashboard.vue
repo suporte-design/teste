@@ -2,7 +2,9 @@
   <div v-if="initialized">
     <div>
       <div class="q-mb-lg">
-        <ClustersAndShareComponent v-if="showCluster && oneOrMoreEnabledPartiesCluster" />
+        <ClustersAndShareComponent
+          v-if="showCluster && oneOrMoreEnabledPartiesCluster"
+        />
       </div>
 
       <pending-docs />
@@ -112,27 +114,36 @@ const { params, hasSpread, dashboard_mode, partner } = useGetters({
   partner: "partner/getPartner",
 });
 
-const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } = useActions({
-  fetchSpread: "home/fetchSpread",
-  fetchRewardLayout: "home/fetchRewardLayout",
-  fetchParametersByKeys: "account/fetchParametersByKeys"
-});
+const { fetchSpread, fetchRewardLayout, fetchParametersByKeys, fetchOverview } =
+  useActions({
+    fetchSpread: "home/fetchSpread",
+    fetchRewardLayout: "home/fetchRewardLayout",
+    fetchParametersByKeys: "account/fetchParametersByKeys",
+    fetchOverview: "home/fetchOverview",
+  });
 
-watch(() => params.value, (newValue) => {
-  const cluster = newValue?.show_dash_bar?.value;
+watch(
+  () => params.value,
+  (newValue) => {
+    const cluster = newValue?.show_dash_bar?.value;
 
-  showCluster.value = cluster?.show_bar;
+    showCluster.value = cluster?.show_bar;
 
-  oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom || 
-  cluster?.show_store || cluster?.show_level || cluster?.show_level_detail;
-})
+    oneOrMoreEnabledPartiesCluster.value =
+      cluster?.show_cupom ||
+      cluster?.show_store ||
+      cluster?.show_level ||
+      cluster?.show_level_detail;
+  }
+);
 
 onMounted(() => {
   fetchSpread();
+  fetchOverview();
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["show_dash_bar"]
-  })
+    keys: ["show_dash_bar"],
+  });
 });
 </script>
 

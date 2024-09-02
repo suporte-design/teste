@@ -9,6 +9,12 @@ import {
 } from "@/shared/http/api";
 
 export default {
+  overview: () => ({
+    method: "GET",
+    url: "api/v1/dash/overview",
+    noPersist: true,
+  }),
+
   companyScripts: () => ({
     method: "GET",
     url: "api/v1/scripts/parent-to-child",

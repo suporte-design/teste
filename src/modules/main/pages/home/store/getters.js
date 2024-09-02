@@ -204,7 +204,7 @@ export const rewardWidgets = (state) => {
       title: "dashboard.reward_points_expired",
       icon: "expired.png",
       identifier: "points_expired_or_expires",
-      classes: ['widget-points-expired-or-expires'],
+      classes: ["widget-points-expired-or-expires"],
       value: state.reward_points_expired || 0,
       sub_label: "(nos próximos 3 meses)",
       reward_points_expired_soon: state.reward_points_expired_soon || 0,
@@ -215,10 +215,7 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if ( 
-    !state.reward_points_expired &&
-    !state.reward_points_expired_soon
-  ) {
+  if (!state.reward_points_expired && !state.reward_points_expired_soon) {
     const getIndexPointsExpiredOrExpires = data.findIndex(
       (find) => find.identifier === "points_expired_or_expires"
     );
@@ -473,48 +470,9 @@ function transformObjectToArray(obj) {
   return newArray;
 }
 
-export const getCompaniesList = (state) => state.companies_list || [];
-
 export const getFlipThumb = (state) => state.flip_thumb[0] || { value: false };
 
-export const getCompaniesRegisteredList = (state) =>
-  state.companies_registered_list || [];
-
-export const getCompaniesRegisteredSelect = (state) => {
-  return (
-    state.companies_registered_list
-      .filter((e) => e.slug !== "flipnet")
-      .map((e) => ({
-        id: e.id,
-        image: e.logo_foto_link,
-        label: capitalize(e.nome),
-      })) || []
-  );
-};
-
 export const getDashImage = (state) => state.dash_image || [];
-
-export const getAllLinks = (state) =>
-  state.all_links.map((e) => ({
-    link_store: e.link_store,
-    link_company_image: e.link_company_image,
-    parent_name: capitalize(e.parent_name),
-  })) || [];
-
-export const getAllVouchers = (state) =>
-  state.all_vouchers.map((e) => ({
-    ...e,
-    label: `${capitalize(
-      e.parceiro.friendly_name
-    )} - ${formatVoucherDescription(
-      e.discount,
-      e.type_discount
-    )} | CÓD: ${e.number.toUpperCase()}`,
-  })) || [];
-
-export const getInRequestsDash = (state) => state.in_requests_dash;
-
-export const getNotAssociatedAccs = (state) => state.not_associated_accs || [];
 
 const formatVoucherDescription = (value, type) => {
   if (type === "percent") {
@@ -524,3 +482,69 @@ const formatVoucherDescription = (value, type) => {
 };
 
 const capitalize = (str) => str && str.charAt(0).toUpperCase() + str.slice(1);
+
+// UNIFIED GETTERS - dashboard centralizado
+
+export const getOverview = (state) => state.overview;
+
+export const getCompaniesList = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listCompaniesAvailableForRegister || [];
+  else return [];
+};
+
+export const getCompaniesRegisteredList = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listCompaniesPartnerRegistered || [];
+  else return [];
+};
+
+export const getCompaniesRegisteredSelect = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.listCompaniesPartnerRegistered
+        .filter((e) => e.slug !== "flipnet")
+        .map((e) => ({
+          id: e.id,
+          image: e.logo_foto_link,
+          label: capitalize(e.nome),
+        })) || []
+    );
+  else return [];
+};
+
+export const getAllLinks = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.linkStores.map((e) => ({
+        link_store: e.link_store,
+        link_company_image: e.link_company_image,
+        parent_name: capitalize(e.parent_name),
+      })) || []
+    );
+  return [];
+};
+
+export const getInRequestsDash = (state) => state.in_requests_dash;
+
+export const getNotAssociatedAccs = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listNotAssociatePartnerAccount || [];
+  else return [];
+};
+
+export const getAllVouchers = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.vouchers.map((e) => ({
+        ...e,
+        label: `${capitalize(
+          e.parceiro.friendly_name
+        )} - ${formatVoucherDescription(
+          e.discount,
+          e.type_discount
+        )} | CÓD: ${e.number.toUpperCase()}`,
+      })) || []
+    );
+  else return [];
+};
