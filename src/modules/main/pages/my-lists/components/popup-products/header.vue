@@ -6,7 +6,7 @@
                 <div class="left">
                     <q-img :src="logo" width="80px"/>
                 </div>
-                <div class="center">
+                <div class="center" v-if="$q.screen.gt.sm">
                     <h4>Adicione produtos à sua coleção Favoritos</h4>
                 </div>
                 <div class="right">
@@ -36,12 +36,15 @@
     </div>
 </template>
 <script setup>
+import { useQuasar } from 'quasar';
 import { ref, defineProps } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 
 defineProps({
     dialogClose: Function
 })
+
+const $q = useQuasar();
 
 const searchText = ref('');
 
@@ -53,14 +56,15 @@ const { logo, getLoading } = useGetters({
 
 const { 
     fetchProductsAndFilters, setTextSearch, setSelectedFilters,
-    setFilterLikes, setOrderBy, setLoading
+    setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
     setSelectedFilters: 'my_lists/setSelectedFilters',
     setFilterLikes: 'my_lists/setFilterLikes',
     setOrderBy: 'my_lists/setOrderBy',
-    setLoading: 'my_lists/setLoading'
+    setLoading: 'my_lists/setLoading',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     // setPayloadProducts: 'my_lists/setPayloadProducts',
 })
 
@@ -69,13 +73,16 @@ const submitSearch = async () => {
     setLoading(true)
 
     const filterLikes = { 
-        name: searchText.value
+        name: searchText.value,
+        description: searchText.value,
+        short_description: searchText.value
     }
 
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
     setSelectedFilters({})
     setOrderBy({})
+    setSelectedAllProducts([])
 
     try {
         await fetchProductsAndFilters()
@@ -106,7 +113,8 @@ const submitSearch = async () => {
     h4 {
         margin: 0px;
         font-size: clamp(12px, 4vw, 16px);
-        font-weight: 500
+        font-weight: 500;
+        line-height: 1.3
     }
 
     .q-field {

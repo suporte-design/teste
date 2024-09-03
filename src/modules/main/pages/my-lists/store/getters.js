@@ -1,5 +1,7 @@
 export const getFilters = ({ filters }) => filters;
 
+export const getDrawer = ({ drawer }) => drawer;
+
 export const getProducts = ({ products }) => products;
 
 export const getSelectedAllProducts = ({ select_all_products }) => select_all_products;

@@ -5,6 +5,10 @@ export default {
     state.loading_searching = payload;
   },
 
+  [types.SET_DRAWER](state, payload) {
+    state.drawer = payload;
+  },
+
   [types.SET_CURRENT_PAGE](state, payload) {
     state.current_page = payload;
   },

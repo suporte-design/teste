@@ -1,5 +1,5 @@
 <template>
-    <div class="q-pa-md">
+    <div>
       <q-btn-dropdown
         color="primary"
         flat
@@ -32,12 +32,13 @@
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { computed } from 'vue';
 
-
-const { setOrderBy, fetchProductsAndFilters, setLoading } = useActions({
+const { 
+  setOrderBy, fetchProductsAndFilters, setLoading, setSelectedAllProducts 
+} = useActions({
     setOrderBy: 'my_lists/setOrderBy',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setLoading: 'my_lists/setLoading'
-    // fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
+    setLoading: 'my_lists/setLoading',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
 })
 
 const { getOrderBy } = useGetters({
@@ -46,17 +47,16 @@ const { getOrderBy } = useGetters({
 
 const orderByText = computed(() => {
     const text = getOrderBy.value;
-    return Object.entries(text).length == 0 ? 'Ordenar por' : 
+    return Object.entries(text).length == 0 ? 'Ordenar' : 
     ( text.asc_desc == 'asc' ? 'Menor preço' : 'Maior preço' )
 })
 
 const handleOrderBy = async ( type ) => {
     setLoading(true)
+
+    setSelectedAllProducts([])
     
-    setOrderBy({ 
-        field: "price", 
-		asc_desc: type
-    });
+    setOrderBy({ field: "price", asc_desc: type });
 
     console.log('ValorAtualizado', getOrderBy.value)
 
@@ -72,12 +72,22 @@ const handleOrderBy = async ( type ) => {
 <style scoped>
     .q-btn {
         border: 1px solid rgba(0, 0, 0, 0.24);
-        border-radius: 6px
+        border-radius: 100px;
+        min-height: fit-content;
+        font-weight: normal;
     }
 
     :deep(.text-primary),
     :deep(.q-item:hover)
     {
       color: var(--primary-custom-color) !important;
+    }
+
+    :deep(.q-item .q-item__label) {
+      font-weight: normal
+    }
+
+    :deep(.q-btn__content) {
+      font-size: clamp(12.5px, 2.5vw, 14px);
     }
 </style>

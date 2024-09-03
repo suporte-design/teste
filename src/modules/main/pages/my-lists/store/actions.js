@@ -6,6 +6,10 @@ export const setLoading = ({ commit }, payload) => {
     commit(types.SET_LOADING, payload);
 };
 
+export const setDrawer = ({ commit }, payload) => {
+    commit(types.SET_DRAWER, payload);
+};
+
 export const setCurrentPage = ({ commit }, payload) => {
     commit(types.SET_CURRENT_PAGE, payload);
 };
@@ -14,22 +18,9 @@ export const setProducts = ({ commit }, payload) => {
     commit(types.SET_PRODUCTS, payload);
 };
 
-export const setSelectedAllProducts = ({ commit, state }) => {
-    const products = state?.products?.data;
-    
-    if ( !products ) return console.warn('Não foi possível selecionar todos os produtos');
-
-    if ( state?.select_all_products.length ) {
-
-     commit(types.SET_SELECTED_ALL_PRODUCTS, [])
-     
-    } else {
-
-        // Obter apenas os product_id dos produtos selecionados
-        const getOnlyIDs = products.map(product => product.product_id)
-
-        commit(types.SET_SELECTED_ALL_PRODUCTS, getOnlyIDs);
-    }
+export const setSelectedAllProducts = ({ commit }, payload) => {
+    console.log('SetandoProdutosSelecionados', payload)
+    commit(types.SET_SELECTED_ALL_PRODUCTS, payload);
 }
 
 export const setFilters = ({ commit }, payload) => {
@@ -71,6 +62,7 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_FILTERS, {});
     commit(types.SET_ORDER_BY, {});
     commit(types.SET_CURRENT_PAGE, 1);
+    commit(types.SET_SELECTED_ALL_PRODUCTS, []);
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
@@ -101,8 +93,6 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
         page: current_page,
         favorites: 0,
     };
-
-    console.log('PayloadProducts', updatedPayloadProducts)
 
     await fetchProducts({ dispatch }, updatedPayloadProducts)
 

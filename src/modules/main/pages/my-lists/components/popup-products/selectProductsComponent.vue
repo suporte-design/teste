@@ -6,85 +6,59 @@
             @scroll="handleScroll"
         >
             <Header class="header-component" :dialogClose="onDialogCancel" />
-            <section class="q-px-md q-pb-md">
-                <div class="container">
-                    <Suspense>
-                        <template #default>
-                            <Sidebar class="col-md-4" 
-                                :price_range="getFilters?.price_range" 
-                            />
-                        </template>
-                        <template #fallback>
-                            <SidebarSkeleton class="col-md-4"/>
-                        </template>
-                    </Suspense>
-
-                    <Suspense>
-                        <template #default>
-                            <Products class="col-md-8" />
-                        </template>
-                        <template #fallback>
-                            <ProductsSkeleton class="col-md-8" />
-                        </template>
-                    </Suspense>
-                </div>
-            </section>
+            <q-layout>
+                <section class="q-px-md q-pb-md">
+                    <div class="container">
+                        <Suspense>
+                            <template #default>
+                                <Sidebar 
+                                    class="col-md-4"
+                                    v-if="$q.screen.gt.sm" 
+                                    :price_range="getFilters?.price_range" 
+                                />
+                                <q-drawer
+                                    v-else
+                                    v-model="drawer"
+                                    show-if-above
+                                    :width="300"
+                                    @hide="drawerHide"
+                                >   
+                                    <div class="drawer-header q-px-md">
+                                        <h2>Filtros</h2>
+                                        <button class="btn-close-drawer" @click="drawerHide">
+                                            <q-icon name="close" size="1.2rem" />
+                                        </button>
+                                    </div>
+                                    <div class="q-px-md q-pb-md q-pt-none">
+                                        <Sidebar :price_range="getFilters?.price_range" />
+                                    </div>
+                                </q-drawer>
+                            </template>
+                            <template #fallback v-if="$q.screen.gt.sm">
+                                <SidebarSkeleton class="col-md-4"/>
+                            </template>
+                        </Suspense>
+           
+                       
+                        <Suspense>
+                            <template #default>
+                                <Products class="col-md-8" />
+                            </template>
+                            <template #fallback>
+                                <ProductsSkeleton class="col-md-8" />
+                            </template>
+                        </Suspense>
+                    </div>
+                </section>
+            </q-layout>
         </q-card>
     </q-dialog>
 </template>
-<style scoped>
-    .q-card {
-        max-height: 90vh;
-        overflow: auto;
-        position: relative;
-    }
-    
-    .header-component {
-        position: sticky;
-        top: 0;
-        background: white;
-        z-index: 10;
-    }
-
-    .header-shadow {
-        box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px !important;
-    }
-  
-    .container {
-        gap: 30px;
-        margin-top: 25px;
-        display: flex;
-    }
-
-    .container .col-md-4 {
-        flex-basis: 30%;
-        flex-shrink: 0;
-    }
-    
-    .container .col-md-8 {
-        flex-basis: 68%;
-        flex-grow: 1;
-    }
-
-    .loading-opacity {
-        opacity: 0.5;
-        pointer-events: none;
-    }
-
-    @media ( min-width: 800px ) {
-        :deep(.q-dialog__inner--minimized > div),
-        .q-card
-        {
-            width: 90vw !important;
-            max-width: 80vw;
-            min-height: 95vh
-        }
-    }
-</style>
 <script setup>
 import { useDialogPluginComponent } from 'quasar'
-import { defineEmits, watch } from 'vue';
+import { defineEmits, watch, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
+import { useQuasar } from 'quasar';
 
 import Sidebar from './sidebar.vue';
 import Products from './products.vue';
@@ -96,17 +70,26 @@ defineEmits([
     ...useDialogPluginComponent.emits
 ])
 
+const $q = useQuasar();
+
+const drawer = ref(false);
+
 const { dialogRef, onDialogCancel } = useDialogPluginComponent()
 
-const { getFilters, getLoading } = useGetters({
+const { getFilters, getLoading, getDrawer } = useGetters({
     getFilters: 'my_lists/getFilters',
-    getLoading: 'my_lists/getLoading'
+    getLoading: 'my_lists/getLoading',
+    getDrawer: 'my_lists/getDrawer'
 })
 
-const { resetFiltersPayloads } = useActions({
-    resetFiltersPayloads: 'my_lists/resetFiltersPayloads'
+const { resetFiltersPayloads, setDrawer } = useActions({
+    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
+    setDrawer: 'my_lists/setDrawer'
 })
 
+watch(getDrawer, (newValue) => {
+    drawer.value = newValue
+})
 
 watch(getLoading, (newValue) => {
     const section = document.querySelector('section');
@@ -126,4 +109,96 @@ const handleScroll = (event) => {
 const dialogHide = () => {
     resetFiltersPayloads()
 };
+
+const drawerHide = () => setDrawer(!getDrawer)
 </script>
+<style scoped>
+    .q-dialog__inner--minimized .q-card {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: auto;
+        position: relative;
+    }
+
+    .btn-close-drawer {
+        margin-left: auto;
+        display: flex;
+        outline: none;
+        background: none;
+        border: none
+    }
+
+    :deep(.theme-light-dark .q-drawer) {
+        background: #fff;
+    }
+
+    :deep(.q-dialog__inner--minimized) {
+        padding: 0px
+    }
+    
+    .header-component {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .header-shadow {
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px !important;
+    }
+
+    .container .col-md-4 {
+        flex-basis: 30%;
+        flex-shrink: 0;
+    }
+    
+    .container .col-md-8 {
+        flex-basis: 68%;
+        flex-grow: 1;
+    }
+
+    .loading-opacity {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px
+    }
+
+    .drawer-header h2 {
+        font-size: clamp(16px, 4vw, 17px);
+        font-weight: 400
+    }
+
+    :deep(.q-drawer) {
+        background: #fff !important;
+    }
+
+    @media ( min-width: 640px ) {
+        :deep(.q-dialog__inner--minimized) {
+            padding: 24px
+        }
+         
+        .container {
+            gap: 30px;
+            margin-top: 25px;
+            display: flex;
+        }
+
+        :deep(.q-dialog__inner--minimized > div),
+        .q-card
+        {
+            width: 90vw !important;
+            max-width: 80vw;
+            height: 95vh !important;
+        }
+
+        :deep(.q-dialog__inner) {
+            padding: 0px
+        }
+    }
+</style>

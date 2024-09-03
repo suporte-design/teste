@@ -31,10 +31,13 @@ const { getProducts, getSelectedAllProducts } = useGetters({
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts'
 })
 
-const { setProductsAsFavorite, setProducts, setSelectedAllProducts } = useActions({
+const { 
+    setProductsAsFavorite, setProducts, setSelectedAllProducts, fetchProductsAndFilters
+ } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setProducts: 'my_lists/setProducts',
-    setSelectedAllProducts: 'my_lists/setSelectedAllProducts'
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
+    fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
 })
 
 watch(getSelectedAllProducts, (newValue) => {
@@ -74,46 +77,58 @@ const removeProductFromStore = () => {
     setProducts({ data: updatedData });
 }
 
-const hasProductInAllSelected = () => {
-    if ( getSelectedAllProducts.value.length == 0 ) return false;
+// Função para adicionar o produto ao array de produtos selecionados
+const addProductInAllSelected = () => {
+    const updatedSelectedProducts = [...getSelectedAllProducts.value, props.product.product_id];
+    setSelectedAllProducts(updatedSelectedProducts);
+
+    iconName.value = 'favorite';
+};
+
+// Função para remover o produto do array de produtos selecionados
+const removeProductInAllSelected = ( index ) => {
+
+    const updatedSelectedProducts = [...getSelectedAllProducts.value];
+    updatedSelectedProducts.splice(index, 1);
+    setSelectedAllProducts(updatedSelectedProducts);
+
+    iconName.value = 'favorite_border';
+};
+
+// Função para verificar se a seleção múltipla está habilitada
+const multipleSelectionIsEnabled = () => {
+    if (getSelectedAllProducts.value.length === 0) return false;
 
     const productIndex = getSelectedAllProducts.value.findIndex(
         productID => productID == props.product.product_id
-    )
+    );
 
-    if ( productIndex === -1 ) return false; // Verifica se o produto não está selecionado
+    // Alterna entre adicionar ou remover o produto da lista de selecionados
+    productIndex === -1 ? addProductInAllSelected() : removeProductInAllSelected(productIndex);
 
-    // Remove o produto do array de produtos selecionados
-    const updatedSelectedProducts = [...getSelectedAllProducts.value];
-    updatedSelectedProducts.splice(productIndex, 1); // Remove dos favoritos
+    return true;
+};
 
-    setSelectedAllProducts(updatedSelectedProducts);
-
-    console.log('Oprodutoestaemtodososselecionaods', hasProductInAllSelected)
-    console.log('Oprodutorefresh', getSelectedAllProducts.value)
-    
-    return true
-}
-
-const addToFavorite = () => {
-    if ( hasProductInAllSelected() ) return;
+const addToFavorite = async () => {
+    if ( multipleSelectionIsEnabled() ) return;
 
     iconName.value = 'favorite';
 
-    setProductsAsFavorite({ prod_id: props.product.product_id })
-    .then(() => {
+    try {
+        await setProductsAsFavorite({ prod_ids: [ props.product.product_id ] });
+
         removeProductFromStore()
         notifyInfo("products.product_marked_as_favorite")
-    })
-    .catch(error => {
-        console.error(error)
-        alert('Houve um erro')
-    })
-    .finally(() => {
+        
+        await fetchProductsAndFilters()
+
+    } catch (error) {
+        console.error('Houve um erro ao salvar favorito', error)
+    } finally {
         setTimeout(() => {
             iconName.value = 'favorite_border'
         }, 500);
-    })
+    }
 }
 </script>
 <style scoped>
@@ -136,6 +151,7 @@ const addToFavorite = () => {
     position: absolute;
     right: 0.35rem;
     top: 0.3rem;
+    z-index: 5;
     transition: transform 0.3s ease;
 }
 
