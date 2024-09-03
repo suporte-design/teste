@@ -1,18 +1,25 @@
 <template>
     <div class="filter" v-if="Object.keys(getFilters).length">
-        <div v-for="( filter, key ) in getFilters" :key="key">
-            <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="key" default-opened>
-                <div v-if="Array.isArray(filter)" class="column">
-                    <q-input outlined :dense="dense" :placeholder="`Busque por ${key}`">
+        <div v-for="({ data, label }, key ) in getFilters" :key="key">
+            <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label" default-opened>
+                <div v-if="Array.isArray(data)" class="column">
+                    <q-input outlined  :placeholder="`Busque por ${label}`">
                         <template v-slot:append>
                             <q-icon name="search" />
                         </template>
                     </q-input>
 
-                    <q-checkbox v-for="item in getVisibleItems(key, filter)" :key="item"
-                        :name="item?.title || item?.name" :val="item.id" v-model="filtersModel[key]" size="sm"
-                        :label="item?.title || item?.name" />
-                    <q-btn flat color="primary" v-if="filter.length > 7" @click="toggleShowAll(key)">
+                    <q-checkbox 
+                        v-for="item in getVisibleItems(key, data)" 
+                        :key="getCheckboxProps(item).key"
+                        :name="getCheckboxProps(item).name" 
+                        :val="getCheckboxProps(item).key"
+                        v-model="filtersModel[key]" 
+                        size="sm"
+                        :label="getCheckboxProps(item).label"  
+                    />
+                    
+                    <q-btn flat color="primary" v-if="data.length > 7" @click="toggleShowAll(key)">
                         {{ showAll[key] ? 'Ver menos' : 'Ver mais' }}
                     </q-btn>
 
@@ -36,19 +43,22 @@
     </div>
 </template>
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import { isEmptyObject } from '../../functions/isEmptyObject';
+import { useQuasar } from 'quasar';
 
+const $q = useQuasar();
 
 const { 
-    fetchFilters, setSelectedFilters, fetchProductsAndFilters, setLoading, setOrderBy
+    fetchFilters, setSelectedFilters, fetchProductsAndFilters, setLoading, setOrderBy,
+    setDrawer
  } = useActions({
     fetchFilters: 'my_lists/fetchFilters',
     setSelectedFilters: 'my_lists/setSelectedFilters',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setLoading: 'my_lists/setLoading',
-    setOrderBy: 'my_lists/setOrderBy'
+    setOrderBy: 'my_lists/setOrderBy',
+    setDrawer: 'my_lists/setDrawer'
 })
 
 const { partner, getFilters, getSelectedFilters } = useGetters({
@@ -92,16 +102,21 @@ watch(filtersModel, (newValue) => {
 }, { deep: true });
 
 
-watch(() => getFilters.value, (newValue) => {
-    if (newValue)
-        for (const key in newValue) {
-            if (Array.isArray(newValue[key])) {
+watch(() => getFilters.value, (filters) => {
+
+    if (filters)
+    
+        for (const key in filters) {
+     
+            if (Array.isArray(filters[key].data)) {
                 filtersModel.value[key] = filtersModel.value[key] || []; // Inicializa se não existir
             }
 
             if (key === 'price_range') {
-                minPrice.value = newValue[key].min_price;
-                maxPrice.value = newValue[key].max_price;
+                const { data } = filters[key];
+
+                minPrice.value = data.min_price;
+                maxPrice.value = data.max_price;
 
                 modelRangePrice.value = {
                     min: minPrice.value,
@@ -110,7 +125,7 @@ watch(() => getFilters.value, (newValue) => {
             }
         }
 
-}, { deep: true, immediate: true });
+}, { deep: true });
 
 //WATCHS
 
@@ -129,9 +144,9 @@ const getVisibleItems = (key, filter) => {
 }
 
 const buttonFiltered = async () => {
-    if (isEmptyObject(getSelectedFilters.value)) {
-        alert('Você nao aplicou nenhum filtro')
-        return
+    // Em telas menores, fecha o menu após clicar em filtrar
+    if ( $q.screen.lt.md ) {
+        setDrawer(false)
     }
 
     setOrderBy({})
@@ -146,6 +161,17 @@ const buttonFiltered = async () => {
     }
 }
 
+const getCheckboxProps = (item) => {
+    
+    const isString = typeof item === 'string';
+
+    return {
+        key: isString ? item : item.id,
+        name: isString ? item : ( item.title || item.name ),
+        label: isString ? item : ( item.title || item.name ),
+    };
+};
+
 //METHODS
 await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -159,6 +185,14 @@ try {
 } catch (error) {
     console.log('Houve um error', error)
 }
+
+onMounted(() => {
+    document.body.classList.remove('theme-light-dark')
+})
+
+onBeforeUnmount(() => {
+    document.body.classList.add('theme-light-dark')
+})
 </script>
 <style scoped>
 .filter {

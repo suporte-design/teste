@@ -9,5 +9,6 @@ export default {
     order_by: {},
     selectedFilters: {},
     loading_searching: false,
+    select_all_products: [],
     current_page: 1
 }

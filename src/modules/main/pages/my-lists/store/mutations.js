@@ -5,6 +5,10 @@ export default {
     state.loading_searching = payload;
   },
 
+  [types.SET_DRAWER](state, payload) {
+    state.drawer = payload;
+  },
+
   [types.SET_CURRENT_PAGE](state, payload) {
     state.current_page = payload;
   },
@@ -13,6 +17,10 @@ export default {
     state.products = payload;
   },
 
+  [types.SET_SELECTED_ALL_PRODUCTS](state, payload) {
+    state.select_all_products = payload;
+  },
+  
   [types.SET_FILTERS](state, payload) {
     state.filters = payload;
   },
