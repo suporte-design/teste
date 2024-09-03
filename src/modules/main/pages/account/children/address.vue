@@ -16,7 +16,6 @@
           v-for="(structure, key) in structureForm"
           :key="key"
           :name="structure.name"
-          @change="actions[structure.name]"
           v-slot="{ errorMessage, value, field }"
         >
           <q-select
@@ -38,7 +37,7 @@
             :error="!!errorMessage"
             :options="structure.options"
           >
-            <template v-slot:before><q-icon :name="structure.icon"/></template>
+            <template v-slot:before><q-icon :name="structure.icon" /></template>
           </q-select>
           <q-input
             v-else
@@ -62,8 +61,9 @@
             :label="structure.label"
             :error-message="errorMessage"
             :error="!!errorMessage"
+            @change="actions[structure.name]"
           >
-            <template v-slot:before><q-icon :name="structure.icon"/></template>
+            <template v-slot:before><q-icon :name="structure.icon" /></template>
           </q-input>
         </Field>
       </q-card-section>
@@ -95,7 +95,7 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
-import cepPromise from "cep-promise";
+import cep from "cep-promise";
 import { ref } from "vue";
 
 const { useGetters, useActions } = createNamespacedHelpers("account");
@@ -162,20 +162,18 @@ export default {
     };
 
     const onZipCodeChanged = (value) => {
-      rootForm.value.validationSchema.fields.zip_code
-        .isValid(value)
-        .then((result) => {
-          const setFields = (fields) => {
-            rootForm.value.setFieldValue("city", fields.city || "");
-            rootForm.value.setFieldValue("state", fields.state || "");
-            rootForm.value.setFieldValue("address", fields.street || "");
-            rootForm.value.setFieldValue("district", fields.neighborhood || "");
-            rootForm.value.setFieldValue("complement", "");
-          };
-
-          if (result) cepPromise(value.replace(/\D/g, ""), {}).then(setFields);
-          else setFields({});
-        });
+      const setFields = (fields) => {
+        rootForm.value.setFieldValue("city", fields.city || "");
+        rootForm.value.setFieldValue("state", fields.state || "");
+        rootForm.value.setFieldValue("address", fields.street || "");
+        rootForm.value.setFieldValue("district", fields.neighborhood || "");
+        rootForm.value.setFieldValue("complement", "");
+      };
+      if (!value) {
+        setFields({});
+        return;
+      }
+      cep(value.replace(/\D/g, ""), {}).then(setFields);
     };
 
     return {
