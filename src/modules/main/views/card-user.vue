@@ -30,14 +30,20 @@
                 >
               </q-item>
               <q-item-section class="col">
-                <q-btn flat @click="copyAction(user.parceiro)" :disable="buttonCopyUserIdDisable"
-                class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer btn-clipboard-user-id">
+                <q-btn
+                  flat
+                  @click="copyAction(user.parceiro)"
+                  :disable="buttonCopyUserIdDisable"
+                  class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer btn-clipboard-user-id"
+                >
                   <q-tooltip
                     transition-show="scale"
                     transition-hide="scale"
                     class="desktop-only"
                   >
-                    {{ buttonCopyUserIdDisable ? 'ID copiado' : 'Copiar meu ID' }}
+                    {{
+                      buttonCopyUserIdDisable ? "ID copiado" : "Copiar meu ID"
+                    }}
                   </q-tooltip>
                   <i class="fas" :class="iconCopyUserId"></i>
                   <div class="q-ml-xs">
@@ -81,7 +87,10 @@
             <div v-if="checkIfPartnerAllowsPWA && isMobile">
               <div
                 v-if="
-                  (isApple() && isSafari && !checkIfIsPWA && !pwaInstalledApple) ||
+                  (isApple() &&
+                    isSafari &&
+                    !checkIfIsPWA &&
+                    !pwaInstalledApple) ||
                   (pwaInstallationStatus && !checkIfIsPWA)
                 "
               >
@@ -124,7 +133,7 @@ import {
   createNamespacedHelpers,
 } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { flipPWA } from "../../../pwa";
 import { useQuasar, Platform } from "quasar";
 import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
@@ -139,15 +148,15 @@ export default {
       type: String,
     },
     isMobile: {
-      type: [Boolean, null]
+      type: [Boolean, null],
     },
     checkIfIsPWA: {
       type: String,
     },
     isSafari: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
 
   components: { Avatar },
@@ -165,7 +174,7 @@ export default {
     const { signOutAction, totalPointsAction, fetchDownloadApp } = useActions({
       signOutAction: "auth/signOutAction",
       totalPointsAction: "home/fetchRewardBalance",
-      fetchDownloadApp: "pwa/fetchDownloadApp"
+      fetchDownloadApp: "pwa/fetchDownloadApp",
     });
 
     const $q = useQuasar();
@@ -173,9 +182,9 @@ export default {
     const { pwa } = store.state;
     const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
     const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
-    const pwaInstalledApple = checkIfPwaInstalledApple()
+    const pwaInstalledApple = checkIfPwaInstalledApple();
 
-    const iconCopyUserId = ref('fa-copy');
+    const iconCopyUserId = ref("fa-copy");
     const buttonCopyUserIdDisable = ref(false);
 
     const firstName = computed(() =>
@@ -195,21 +204,24 @@ export default {
     const installPWA = () => pwaActions.install();
 
     const copyAction = (text) => {
-        copyToClipboard(text).then(() => {
-          iconCopyUserId.value = 'fa-check'
+      copyToClipboard(text)
+        .then(() => {
+          iconCopyUserId.value = "fa-check";
           buttonCopyUserIdDisable.value = true;
           notifyInfo("global.copied.success");
-        }).catch(() => {
-          notifyError("global.copied.error");
-        }).finally(() => {
-          setTimeout(() => {
-            iconCopyUserId.value = 'fa-copy'
-            buttonCopyUserIdDisable.value = false
-          }, 1500);
         })
+        .catch(() => {
+          notifyError("global.copied.error");
+        })
+        .finally(() => {
+          setTimeout(() => {
+            iconCopyUserId.value = "fa-copy";
+            buttonCopyUserIdDisable.value = false;
+          }, 1500);
+        });
     };
 
-    onMounted(() => totalPointsAction());
+    // onMounted(() => totalPointsAction());
 
     return {
       user,
@@ -225,7 +237,7 @@ export default {
       pwaInstalledApple,
       iconCopyUserId,
       copyAction,
-      buttonCopyUserIdDisable
+      buttonCopyUserIdDisable,
     };
   },
 };
@@ -237,6 +249,6 @@ export default {
 }
 
 .btn-clipboard-user-id:hover {
-  background: #e0dede !important
+  background: #e0dede !important;
 }
 </style>

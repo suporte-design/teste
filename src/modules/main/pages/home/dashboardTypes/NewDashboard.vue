@@ -176,7 +176,6 @@
       </div>
     </div>
   </div>
-
   <!-- Modals -->
   <checklist-banner />
   <firstAcessTutorial />
@@ -211,8 +210,8 @@ const homeNamespace = createNamespacedHelpers("home"),
 const selectedCompany = ref(null),
   in_request_groups = ref(false);
 
-const $q = useQuasar();
-const isMobile = $q.screen.width < 700;
+const $q = useQuasar(),
+  isMobile = $q.screen.width < 700;
 
 const {
   getAllLinks,
@@ -233,22 +232,12 @@ const {
 const { fetchAvaibleMissions } = missionNamespace.useActions([
   "fetchAvaibleMissions",
 ]);
-
 const { fetchParametersByKeys } = viewsNamespace.useActions([
   "fetchParametersByKeys",
 ]);
 
-const {
-  handleDashboardServices,
-  fetchCompaniesList,
-  fetchPointsSummary,
-  fetchNotAssociatedAcc,
-} = homeNamespace.useActions([
-  "handleDashboardServices",
-  "fetchCompaniesList",
-  "fetchPointsSummary",
-  "fetchNotAssociatedAcc",
-]);
+const { handleDashboardServices, fetchPointsSummary } =
+  homeNamespace.useActions(["handleDashboardServices", "fetchPointsSummary"]);
 
 const getFilter = (id) => ({
   ["filter[company_id]"]: id,
@@ -256,12 +245,11 @@ const getFilter = (id) => ({
 
 const fetchDashboardData = (id = null) => {
   $q.loading.show();
-  if (id) {
-    const payload = getFilter(id);
-
-    handleDashboardServices(payload).finally(() => $q.loading.hide());
-  } else handleDashboardServices().finally(() => $q.loading.hide());
+  if (id) handleDashboardServices(getFilter(id)).finally(() => onLoad());
+  else handleDashboardServices().finally(() => onLoad());
 };
+
+const onLoad = () => setTimeout(() => $q.loading.hide(), 1000);
 
 const changeDataVisibility = (e) => {
   const payload = selectedCompany.value
@@ -281,20 +269,10 @@ watch(selectedCompany, (newVal) =>
 onMounted(() => {
   $q.loading.show();
   Promise.all([
-    fetchCompaniesList(),
     fetchDashboardData(),
     fetchAvaibleMissions(),
-    fetchNotAssociatedAcc(),
     fetchParametersByKeys({
-      keys: [
-        "whatsapp_group",
-        "telegram_group",
-        /*
-        "youtube_link",
-        "mag_link",
-        "tiktok_link",
-        */
-      ],
+      keys: ["whatsapp_group", "telegram_group"],
     }).finally(() => (in_request_groups.value = true)),
   ]).then(() => $q.loading.hide());
 });
