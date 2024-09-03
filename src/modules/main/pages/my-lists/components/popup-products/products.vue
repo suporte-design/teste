@@ -1,10 +1,34 @@
 <template>
     <div class="section-products">
         <div class="section-inner">
-            <h6 v-if="searchTextMessage" v-html="searchTextMessage" />
-            <div class="checkbox-container">
-                <OrderBy />
-                <!-- <q-checkbox v-model="selectedAll" size="xs" val="xs" label="Selecionar todos" /> -->
+            <div class="toolbar">
+                <q-btn 
+                    v-if="$q.screen.lt.md"
+                    class="btn-filters q-pa-none"
+                    @click="setDrawer(!getDrawer)"
+                    flat
+                >
+                    <q-icon name="filter_list" size="0.95rem" />
+                    <span>Filtrar</span>
+                </q-btn>
+                <q-btn 
+                    flat
+                    size="md"
+                    @click="saveMultipleSelected" 
+                    v-if="getSelectedAllProducts.length"
+                    class="btn-select-all-products"
+                >
+                    <span> {{ getSelectedAllProducts.length }} Produtos</span>
+                    <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
+                </q-btn>
+               <div class="toolbar-inner">   
+                    <OrderBy />   
+                    <q-checkbox 
+                        v-model="modelMultipleSelected" 
+                        size="xs" val="xs" :label="labelMultipleSelected" 
+                        @update:model-value="setSelectedAllProducts"
+                    />
+               </div>
             </div>
         </div>
         <div 
@@ -38,31 +62,60 @@ import OrderBy from './order-by.vue';
 import Pagination from "@/modules/main/components/pagination";
 // import Header from './header.vue';
 
-// const selectedAll = ref(['line'])
+const $q = useQuasar();
+
 const products = ref([]);
-const searchTextMessage = ref(false)
+const modelMultipleSelected = ref(false)
+const labelMultipleSelected = ref('Selecionar todos');
 
 const { 
-    partner, getProducts, getSearchText, getPagination, influencer, getCurrentPage
+    partner, getProducts, getPagination, influencer, getCurrentPage,
+    getSelectedAllProducts, getDrawer
  } = useGetters({
     partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
     getPagination: 'my_lists/getPagination',
-    influencer: "account/getPartnerAccount",
-    getCurrentPage: "my_lists/getCurrentPage",
+    influencer: 'account/getPartnerAccount',
+    getCurrentPage: 'my_lists/getCurrentPage',
+    getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
+    getDrawer: 'my_lists/getDrawer'
 })
 
 const { 
     fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID
+    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
     setParentsIDs: 'my_lists/setParentsIDs',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID'
+    setInfluencerID: 'my_lists/setInfluencerID',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
+    setProductsAsFavorite: 'products/setProductsAsFavorite',
+    setDrawer: 'my_lists/setDrawer'
 })
+
+watch(modelMultipleSelected, (newValue) => {
+    if ( newValue ) {
+        const { data } = getProducts.value
+
+        const getOnlyProductsID = data.map(product => product?.product_id)
+
+        setSelectedAllProducts(getOnlyProductsID)
+
+         labelMultipleSelected.value = 'Desmarcar'
+    } else {
+        setSelectedAllProducts([])
+        labelMultipleSelected.value = 'Selecionar todos'
+    }
+})
+
+watch(getSelectedAllProducts, (newValue) => {
+    if ( newValue.length ) modelMultipleSelected.value = true;
+    else modelMultipleSelected.value = false
+})
+
 
 watch(() => getProducts.value, (newValue) => {
     if (newValue && newValue.data) {
@@ -93,6 +146,7 @@ const handlePageChange = async ( currentPage ) => {
     }
 }
 
+
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
     setSelectedAllProducts([])
@@ -120,17 +174,6 @@ const saveMultipleSelected = async () => {
 }
 
 
-// const selectAllProducts = () => {
-//     if ( ! getProducts.value ) return;
-
-//     const { data } = getProducts.value;
-
-//     console.loh(setSelectedAllProducts)
-
-//     console.log('TodosProdutosSelecioados', modelSelectedAllProducts.value)
-// }
-
-
 try {
     setParentsIDs([ partner.value?.id ])
     setInfluencerID([ influencer.value?.id ])
@@ -148,10 +191,6 @@ try {
 }
 </script>
 <style scoped>
-.checkbox-container {
-   margin-left: auto
-}
-
 .products-container {
     margin-top: 20px;
 }
