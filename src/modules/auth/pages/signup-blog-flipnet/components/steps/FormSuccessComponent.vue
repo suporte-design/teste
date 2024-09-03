@@ -7,7 +7,10 @@
       />
       <hr />
       <div class="text-center">
-        <p class="text-first-access" v-html="$t('signup.success_page.first_access')"></p>
+        <p
+          class="text-first-access"
+          v-html="$t('signup.success_page.first_access')"
+        ></p>
       </div>
     </div>
   </div>
@@ -34,6 +37,6 @@ defineProps({
 });
 
 function handleGoNext() {
-  window.open(`${baseFrontUrl}/flipnet/login`, '_blank')
+  window.open(`${baseFrontUrl}/flipnet/login`, "_blank");
 }
 </script>
