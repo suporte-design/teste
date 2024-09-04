@@ -145,7 +145,7 @@ onMounted(() => {
   });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["show_dash_bar"],
+    keys: ["show_dash_bar", "widgets_control"],
   });
 });
 </script>

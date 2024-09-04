@@ -141,10 +141,22 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
 };
 
 /**
- * @param state
- * @return {null|{series, value}}
+ *
+ * @param {*} state
+ * @param {*} getters
+ * @param {*} rootState
+ * @param {*} rootGetter
  */
-export const rewardWidgets = (state) => {
+export const rewardWidgets = (state, getters, rootState, rootGetter) => {
+  const params = rootGetter["account/getParams"];
+
+  const widgetsControl = params.widgets_control?.value || {
+    dash_card_tot_sales: 0,
+    dash_card_credits_received: 0,
+    dash_card_credits_redeem: 0,
+    dash_card_available: 0,
+  };
+
   let conf = {
     on_request: state.on_request,
     tooltip_message: "",
@@ -169,6 +181,7 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_total_sales",
       button_title: "dashboard.reward_sales_button",
       button_icon: "receipt_long",
+      show: widgetsControl.dash_card_tot_sales,
     },
     {
       ...conf,
@@ -181,6 +194,7 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_points_received",
       button_title: "dashboard.reward_extract_button",
       button_icon: "receipt_long",
+      show: widgetsControl.dash_card_credits_received,
     },
     {
       ...conf,
@@ -191,6 +205,7 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_points_rescue",
       button_title: "",
       button_icon: "",
+      show: widgetsControl.dash_card_credits_redeem,
     },
     {
       ...conf,
@@ -202,6 +217,7 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
       button_title: "dashboard.reward_rescue_button",
       button_icon: "payments",
+      show: widgetsControl.dash_card_available,
     },
     {
       ...conf,
@@ -229,6 +245,8 @@ export const rewardWidgets = (state) => {
 
     data.splice(getIndexPointsExpiredOrExpires, 1);
   }
+
+  data = data.filter((filter) => filter.show);
 
   return data;
 };
