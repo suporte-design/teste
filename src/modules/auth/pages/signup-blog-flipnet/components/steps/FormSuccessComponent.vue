@@ -5,10 +5,10 @@
         class="text-center"
         v-html="$t('signup.success_page.email', { email: userEmail })"
       />
-      <p
-        class="text-center"
-        v-html="$t('signup.success_page.if_token_is_expired')"
-      />
+      <p class="text-center">
+        Caso o token expire, solicite um novo token no seu e-mail para o
+        <span style="color: #00b0ff">suporte@flip.net.br</span>
+      </p>
       <hr />
       <div class="text-center">
         <p
