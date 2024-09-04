@@ -1,37 +1,37 @@
 <template>
     <div class="filter" v-if="Object.keys(getFilters).length">
         <div v-for="({ data, label }, key ) in getFilters" :key="key">
-            <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label" default-opened>
+            <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label"
+                default-opened>
                 <div v-if="Array.isArray(data)" class="column">
-                    <q-input outlined  :placeholder="`Busque por ${label}`">
+                    <q-input outlined :placeholder="`Busque por ${label}`" v-model="searchQueries[key]">
                         <template v-slot:append>
                             <q-icon name="search" />
                         </template>
                     </q-input>
 
+                    <!-- Renderiza itens filtrados dinamicamente -->
                     <q-checkbox 
-                        v-for="item in getVisibleItems(key, data)" 
+                        v-for="item in getVisibleItems(key)" 
                         :key="getCheckboxProps(item).key"
                         :name="getCheckboxProps(item).name" 
                         :val="getCheckboxProps(item).key"
                         v-model="filtersModel[key]" 
-                        size="sm"
-                        :label="getCheckboxProps(item).label"  
+                        size="sm" 
+                        :label="getCheckboxProps(item).label" 
                     />
-                    
-                    <q-btn flat color="primary" v-if="data.length > 7" @click="toggleShowAll(key)">
-                        {{ showAll[key] ? 'Ver menos' : 'Ver mais' }}
-                    </q-btn>
+
+                   <!-- Botão para alternar entre 'Ver menos' e 'Ver mais' -->
+                   <q-btn flat color="primary" v-if="filteredItems[key].length > 7" @click="toggleShowAll(key)">
+                    {{ showAll[key] ? 'Ver menos' : 'Ver mais' }}
+                   </q-btn>
 
                 </div>
 
                 <div v-else class="column">
-                    <q-range name="price_range" 
-                        @change="changedPriceRange"
-                        v-model="modelRangePrice" :min="minPrice" :max="maxPrice" label-always 
-                        :right-label-value="'R$ ' + modelRangePrice.max" 
-                        :left-label-value="'R$ ' + modelRangePrice.min"
-                    />
+                    <q-range name="price_range" @change="changedPriceRange" v-model="modelRangePrice" :min="minPrice"
+                        :max="maxPrice" label-always :right-label-value="'R$ ' + modelRangePrice.max"
+                        :left-label-value="'R$ ' + modelRangePrice.min" />
                 </div>
 
             </q-expansion-item>
@@ -43,16 +43,16 @@
     </div>
 </template>
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { useQuasar } from 'quasar';
 
 const $q = useQuasar();
 
-const { 
+const {
     fetchFilters, setSelectedFilters, fetchProductsAndFilters, setLoading, setOrderBy,
     setDrawer
- } = useActions({
+} = useActions({
     fetchFilters: 'my_lists/fetchFilters',
     setSelectedFilters: 'my_lists/setSelectedFilters',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
@@ -72,9 +72,9 @@ const { partner, getFilters, getSelectedFilters, getResearchingProduct } = useGe
 const changedPriceRange = () => {
     const updatedFilters = { ...getSelectedFilters.value };
 
-    updatedFilters.price_range = { 
-        min_price: modelRangePrice.value.min, 
-        max_price: modelRangePrice.value.max 
+    updatedFilters.price_range = {
+        min_price: modelRangePrice.value.min,
+        max_price: modelRangePrice.value.max
     };
 
     setSelectedFilters(updatedFilters);
@@ -84,27 +84,30 @@ const filtersModel = ref({})
 const minPrice = ref(null);
 const maxPrice = ref(null);
 const modelRangePrice = ref({ min: 0, max: 0 });
+const searchQueries = ref({}); // Estado reativo para consultas de pesquisa
 
 // Armazena o estado de "Ver mais" ou "Ver menos" para cada filtro
 const showAll = ref({});
 
-//WATCHS
+
+// Ouve os checkbox para adicionar/remover sua categoria 
 watch(filtersModel, (newValue) => {
 
     setSelectedFilters(newValue);
 
 }, { deep: true });
 
-
+// Se o usuário pesquisar usando o q-input 'Busque por', remove os checkbox ativos
 watch(getResearchingProduct, (newValue) => {
     if (newValue) clearActiveCheckboxes();
 })
 
 
+// Cria um model para cada chave de filtro (como categories, brands, price_range)
 watch(() => getFilters.value, (filters) => {
     if (filters)
         for (const key in filters) {
-     
+
             if (Array.isArray(filters[key].data)) {
                 filtersModel.value[key] = filtersModel.value[key] || []; // Inicializa se não existir
             }
@@ -124,7 +127,36 @@ watch(() => getFilters.value, (filters) => {
 
 }, { deep: true });
 
-//WATCHS
+
+
+// Filtra itens com base na pesquisa
+const filteredItems = computed(() => {
+    const result = {};
+    for (const key in getFilters.value) {
+        const { data } = getFilters.value[key];
+        if (Array.isArray(data)) {
+            const query = searchQueries.value[key]?.toLowerCase() || '';
+            result[key] = data.filter((item) =>
+                getCheckboxProps(item).label.toLowerCase().includes(query)
+            );
+        }
+    }
+    return result;
+});
+
+//  Determina os itens visíveis com base na pesquisa e no estado de "Ver mais"
+const getVisibleItems = (key) => {
+    const items = filteredItems.value[key] || [];
+    
+    // Se houver uma pesquisa ativa, mostra todos os itens correspondentes.
+    if (searchQueries.value[key]?.trim()) {
+        return items;
+    }
+
+    // Se "Ver mais" estiver ativo, mostra todos os itens filtrados.
+    return showAll.value[key] ? items : items.slice(0, 7);
+};
+
 
 
 //METHODS
@@ -134,15 +166,9 @@ const toggleShowAll = (key) => {
     showAll.value[key] = !showAll.value[key];
 }
 
-// Obtém os itens visíveis de um filtro com base no estado "Ver mais" / "Ver menos"
-const getVisibleItems = (key, filter) => {
-    // Se o estado showAll[key] for true, mostrar todos os itens, caso contrário, mostrar apenas os primeiros 7
-    return showAll.value[key] ? filter : filter.slice(0, 5);
-}
-
 const buttonFiltered = async () => {
     // Em telas menores, fecha o menu após clicar em filtrar
-    if ( $q.screen.lt.md ) {
+    if ($q.screen.lt.md) {
         setDrawer(false)
     }
 
@@ -159,18 +185,17 @@ const buttonFiltered = async () => {
 }
 
 const getCheckboxProps = (item) => {
-    
     const isString = typeof item === 'string';
 
     return {
         key: isString ? item : item.id,
-        name: isString ? item : ( item.title || item.name ),
-        label: isString ? item : ( item.title || item.name ),
+        name: isString ? item : (item.title || item.name),
+        label: isString ? item : (item.title || item.name),
     };
 };
 
- // Método para desmarcar todos os checkboxes
- const clearActiveCheckboxes = () => {
+// Método para desmarcar todos os checkboxes
+const clearActiveCheckboxes = () => {
     for (const key in filtersModel.value) {
         if (Array.isArray(filtersModel.value[key])) {
             filtersModel.value[key] = []; // Limpa todos os checkboxes selecionados para este filtro
@@ -178,7 +203,7 @@ const getCheckboxProps = (item) => {
     }
 };
 
-//METHODS
+
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
@@ -279,8 +304,7 @@ onBeforeUnmount(() => {
 :deep(.q-slider__track),
 :deep(.q-slider__thumb),
 :deep(.q-btn.text-primary),
-:deep(.q-checkbox__inner--truthy)
-{
+:deep(.q-checkbox__inner--truthy) {
     color: var(--primary-custom-color) !important;
 }
 

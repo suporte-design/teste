@@ -111,10 +111,11 @@ const dialogHide = () => {
 };
 
 const drawerHide = () => setDrawer(!getDrawer)
+
 </script>
 <style scoped>
-    .platform-ios .q-card {
-        overflow-y: auto !important;
+    .platform-ios .section {
+        padding-bottom: 50px;
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     }
 
