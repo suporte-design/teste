@@ -61,10 +61,11 @@ const {
     setDrawer: 'my_lists/setDrawer'
 })
 
-const { partner, getFilters, getSelectedFilters } = useGetters({
+const { partner, getFilters, getSelectedFilters, getResearchingProduct } = useGetters({
     partner: "partner/getPartner",
     getFilters: 'my_lists/getFilters',
-    getSelectedFilters: 'my_lists/getSelectedFilters'
+    getSelectedFilters: 'my_lists/getSelectedFilters',
+    getResearchingProduct: 'my_lists/getResearchingProduct'
 })
 
 
@@ -95,10 +96,13 @@ watch(filtersModel, (newValue) => {
 }, { deep: true });
 
 
-watch(() => getFilters.value, (filters) => {
+watch(getResearchingProduct, (newValue) => {
+    if (newValue) clearActiveCheckboxes();
+})
 
+
+watch(() => getFilters.value, (filters) => {
     if (filters)
-    
         for (const key in filters) {
      
             if (Array.isArray(filters[key].data)) {
@@ -163,6 +167,15 @@ const getCheckboxProps = (item) => {
         name: isString ? item : ( item.title || item.name ),
         label: isString ? item : ( item.title || item.name ),
     };
+};
+
+ // Método para desmarcar todos os checkboxes
+ const clearActiveCheckboxes = () => {
+    for (const key in filtersModel.value) {
+        if (Array.isArray(filtersModel.value[key])) {
+            filtersModel.value[key] = []; // Limpa todos os checkboxes selecionados para este filtro
+        }
+    }
 };
 
 //METHODS

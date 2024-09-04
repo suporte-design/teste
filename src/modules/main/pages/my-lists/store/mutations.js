@@ -9,6 +9,10 @@ export default {
     state.drawer = payload;
   },
 
+  [types.SET_RESEARCHING_PRODUCT](state, payload) {
+    state.researching_product = payload;
+  },
+
   [types.SET_CURRENT_PAGE](state, payload) {
     state.current_page = payload;
   },

@@ -205,13 +205,7 @@ try {
 }
 
 .toolbar .q-btn:first-child {
-    top: 0.1rem;
     align-self: baseline
-}
-
-.toolbar .q-btn:first-child :deep(i) {
-    top: 0.01rem;
-    position: relative;
 }
 
 .toolbar-inner {
@@ -246,7 +240,8 @@ try {
 
 :deep(.q-checkbox__label) {
     font-size: clamp(13px, 2.5vw, 14px);
-    line-height: 1;
+    position: relative;
+    top: 0.05rem;
 }
 
 .btn-select-all-products {
@@ -267,6 +262,10 @@ try {
 
 .btn-select-all-products span {
     font-size: clamp(12.5px, 2.5vw, 14px);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 76%;
+    white-space: nowrap;
 }
 
 .select-all-products > div {
@@ -334,6 +333,10 @@ h6 {
         display: flex;
         width: fit-content;
         margin: 0.5rem auto;
+    }
+
+    .btn-select-all-products span {
+        max-width: 100%;
     }
 }
 

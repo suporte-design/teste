@@ -8,6 +8,10 @@ export const setLoading = ({ commit }, payload) => {
     commit(types.SET_LOADING, payload);
 };
 
+export const setResearchingProduct = ({ commit }, payload) => {
+    commit(types.SET_RESEARCHING_PRODUCT, payload);
+};
+
 export const setDrawer = ({ commit }, payload) => {
     commit(types.SET_DRAWER, payload);
 };

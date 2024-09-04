@@ -55,7 +55,7 @@ export default {
     padding-left: 0;
     .q-pagination {
       .q-btn-item {
-        font-size: 13px;
+        font-size: 12px;
       }
     }
   }

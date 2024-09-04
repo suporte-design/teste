@@ -1,14 +1,28 @@
 <template>
     <div class="product" :data-category-id="product.category_id">
-        <div class="product-header">
-            <a href="#" class="add-favorite" @click="addToFavorite">
-                <q-icon color="primary" :name="iconName" size="1.4rem" />
-            </a>
-            <q-img :src="product.full_url" loading="lazy" />
-        </div>
-        <div class="product-body">
-            <h4 v-text="product.name" />
-            <p v-text="price(product.price_ref)" />
+        <q-linear-progress color="primary" indeterminate v-if="isLoadingAddingToFavorites" />
+        <div class="product-content" ref="refProductContent">
+            <div class="product-header">
+                <a href="#" class="add-favorite" @click="addToFavorite">
+                    <q-icon color="primary" :name="iconName" size="1.4rem" />
+                </a>
+                <q-img :src="product.full_url" loading="lazy" />
+            </div>
+            <div class="product-body">
+                <h4 v-text="product.name" />
+                <p 
+                    :class="product.sale_price ? 'sale-price-exists' : ''" 
+                    class="price_ref"
+                >
+                    {{ price(product.price_ref) }}
+                </p>
+                <p 
+                    v-if="product.sale_price"
+                    class="sale-price"
+                >
+                {{ price(product.sale_price) }}
+                </p>
+            </div>
         </div>
     </div>
 </template>
@@ -25,17 +39,17 @@ const props = defineProps({
 })
 
 const iconName = ref('favorite_border')
+const isLoadingAddingToFavorites = ref(false);
+const refProductContent = ref(null)
 
-const { getProducts, getSelectedAllProducts } = useGetters({
-    getProducts: 'my_lists/getProducts',
+const { getSelectedAllProducts } = useGetters({
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts'
 })
 
 const { 
-    setProductsAsFavorite, setProducts, setSelectedAllProducts, fetchProductsAndFilters
+    setProductsAsFavorite, setSelectedAllProducts, fetchProductsAndFilters
  } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
-    setProducts: 'my_lists/setProducts',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
 })
@@ -57,25 +71,6 @@ const price = (price) => {
     return `R$ ${Number(price).toFixed(2)}`
 }
 
-const removeProductFromStore = () => {
-   // Verifica se getProducts.value existe e contém a propriedade data
-   if (!getProducts.value || !getProducts.value.data) {
-        console.error('Os produtos não foram carregados corretamente.');
-        return;
-    }
-
-    // Obtém os produtos atuais do estado Vuex
-    const { data } = getProducts.value;
-
-    // Identifica o ID do produto que deve ser removido
-    const productID = props.product.product_id;
-
-    // Filtra os produtos, removendo aquele que possui o productID especificado
-    const updatedData = data.filter(product => product.product_id !== productID);
-
-    // Atualiza apenas a propriedade 'data' do estado Vuex
-    setProducts({ data: updatedData });
-}
 
 // Função para adicionar o produto ao array de produtos selecionados
 const addProductInAllSelected = () => {
@@ -114,10 +109,13 @@ const addToFavorite = async () => {
 
     iconName.value = 'favorite';
 
+    isLoadingAddingToFavorites.value = true
+
+    refProductContent.value.classList.add('flipnet-opacity')
+
     try {
         await setProductsAsFavorite({ prod_ids: [ props.product.product_id ] });
 
-        removeProductFromStore()
         notifyInfo("products.product_marked_as_favorite")
         
         await fetchProductsAndFilters()
@@ -125,9 +123,9 @@ const addToFavorite = async () => {
     } catch (error) {
         console.error('Houve um erro ao salvar favorito', error)
     } finally {
-        setTimeout(() => {
-            iconName.value = 'favorite_border'
-        }, 500);
+        isLoadingAddingToFavorites.value = false
+        iconName.value = 'favorite_border'
+        refProductContent.value.classList.remove('flipnet-opacity')
     }
 }
 </script>
@@ -161,6 +159,7 @@ const addToFavorite = async () => {
 
 .q-img {
     width: 120px;
+    height: 150px;
     margin: 0px auto 8px auto;
     display: flex;
 }
@@ -175,12 +174,34 @@ small {
 h4 {
     font-size: clamp(12px, 3.5vw, 14px);
     font-weight: 400;
-    line-height: 1.3
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    text-overflow: ellipsis;
+    height: calc(3 * 1.35em);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2rem;
 }
 
 p {
-    font-size: clamp(12px, 3.5vw, 14px);
     font-weight: 500;
+}
+
+p {
+    font-size: clamp(14px, 3.5vw, 14.5px);
+}
+
+p.sale-price {
+    margin-top: 0.3rem;
+}
+
+.sale-price-exists {
+    font-size: clamp(11px, 3.1vw, 13px) !important;
+    text-decoration: line-through;
+    color: #999;
+    margin-top: 0rem;
+    margin-bottom: 0.5rem
 }
 
 .q-btn {
