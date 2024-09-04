@@ -21,6 +21,7 @@
                                     v-model="drawer"
                                     show-if-above
                                     :width="300"
+                                    ref="refDrawer"
                                     @hide="drawerHide"
                                 >   
                                     <div class="drawer-header q-px-md">
@@ -73,6 +74,7 @@ defineEmits([
 const $q = useQuasar();
 
 const drawer = ref(false);
+const refDrawer = ref(null);
 
 const { dialogRef, onDialogCancel } = useDialogPluginComponent()
 
@@ -111,10 +113,11 @@ const dialogHide = () => {
 };
 
 const drawerHide = () => setDrawer(!getDrawer)
+
 </script>
 <style scoped>
-    .platform-ios .q-card {
-        overflow-y: auto !important;
+    .platform-ios .section {
+        padding-bottom: 50px;
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     }
 

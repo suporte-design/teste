@@ -116,17 +116,8 @@ watch(getSelectedAllProducts, (newValue) => {
 watch(() => getProducts.value, (newValue) => {
     if (newValue && newValue.data) {
         products.value = newValue.data;
-
-    //    // Atualiza a mensagem de texto de pesquisa com base nos resultados e texto de pesquisa
-    //     searchTextMessage.value = getSearchText.value
-    //     ? products.value.length > 0
-    //         ? `Você pesquisou por <em>${getSearchText.value}</em>`
-    //         : `Nenhum resultado para <em>${getSearchText.value}</em>`
-    //     : ''; // Retorna uma string vazia se não houver texto de pesquisa
     }
 }, { deep: true })
-
-await new Promise(resolve => setTimeout(resolve, 1000));
 
 const handlePageChange = async ( currentPage ) => {
     setSelectedAllProducts([])
@@ -147,8 +138,6 @@ const cancelMultipleSelected = () => {
     setSelectedAllProducts([])
 }
 
-console.log(cancelMultipleSelected)
-
 const saveMultipleSelected = async () => {
     const getMultipleSelectedProducts = getSelectedAllProducts.value;
 
@@ -168,6 +157,7 @@ const saveMultipleSelected = async () => {
     }
 }
 
+await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
     setParentsIDs([ partner.value?.id ])
