@@ -94,8 +94,8 @@ watch(getDrawer, (newValue) => {
 watch(getLoading, (newValue) => {
     const section = document.querySelector('section');
 
-    if ( newValue ) section.classList.add('loading-opacity')
-    else section.classList.remove('loading-opacity')
+    if ( newValue ) section.classList.add('flipnet-opacity')
+    else section.classList.remove('flipnet-opacity')
 })
 
 const handleScroll = (event) => {
@@ -114,7 +114,8 @@ const drawerHide = () => setDrawer(!getDrawer)
 </script>
 <style scoped>
     .platform-ios .q-card {
-        padding-bottom: 50px;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     }
 
     .q-dialog__inner--minimized .q-card {
@@ -165,11 +166,6 @@ const drawerHide = () => setDrawer(!getDrawer)
     .container .col-md-8 {
         flex-basis: 68%;
         flex-grow: 1;
-    }
-
-    .loading-opacity {
-        opacity: 0.5;
-        pointer-events: none;
     }
 
     .drawer-header {

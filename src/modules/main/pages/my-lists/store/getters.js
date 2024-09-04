@@ -1,5 +1,7 @@
 export const getFilters = ({ filters }) => filters;
 
+export const getResearchingProduct = ({ researching_product }) => researching_product;
+
 export const getDrawer = ({ drawer }) => drawer;
 
 export const getProducts = ({ products }) => products;

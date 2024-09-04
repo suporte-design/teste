@@ -57,7 +57,7 @@ const { logo, getLoading } = useGetters({
 const { 
     fetchProductsAndFilters, setTextSearch, setSelectedFilters,
     setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts,
-    setFilterKeys
+    setFilterKeys, setResearchingProduct
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
@@ -67,12 +67,14 @@ const {
     setLoading: 'my_lists/setLoading',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setFilterKeys: 'my_lists/setFilterKeys'
+    setFilterKeys: 'my_lists/setFilterKeys',
+    setResearchingProduct: 'my_lists/setResearchingProduct'
 })
 
 //METHODS
 const submitSearch = async () => {
     setLoading(true)
+    setResearchingProduct(true)
 
     const filterLikes = { 
         name: searchText.value,
@@ -82,6 +84,7 @@ const submitSearch = async () => {
 
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
+
     setSelectedFilters({})
     setOrderBy({})
     setSelectedAllProducts([])
@@ -93,6 +96,7 @@ const submitSearch = async () => {
         console.error('Erro ao busca produto', error)
     } finally {
         setLoading(false)
+        setResearchingProduct(false)
     }
 }
 

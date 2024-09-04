@@ -13,4 +13,5 @@ export default {
     select_all_products: [],
     current_page: 1,
     drawer: false,
+    researching_product: false,
 }
