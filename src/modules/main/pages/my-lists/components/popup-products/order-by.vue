@@ -12,15 +12,21 @@
         </template>
   
         <q-list>
-          <q-item clickable v-close-popup @click="handleOrderBy('asc')">
+          <q-item clickable v-close-popup @click="handleOrderBy('price', 'asc')">
             <q-item-section>
               <q-item-label>Menor preço</q-item-label>
             </q-item-section>
           </q-item>
   
-          <q-item clickable v-close-popup @click="handleOrderBy('desc')">
+          <q-item clickable v-close-popup @click="handleOrderBy('price', 'desc')">
             <q-item-section>
               <q-item-label>Maior preço</q-item-label>
+            </q-item-section>
+          </q-item>
+
+          <q-item clickable v-close-popup @click="handleOrderBy('discount', 'desc')">
+            <q-item-section>
+              <q-item-label>Maior desconto</q-item-label>
             </q-item-section>
           </q-item>
   
@@ -47,16 +53,17 @@ const { getOrderBy } = useGetters({
 
 const orderByText = computed(() => {
     const text = getOrderBy.value;
+    console.log('Texting', text)
     return Object.entries(text).length == 0 ? 'Ordenar' : 
-    ( text.asc_desc == 'asc' ? 'Menor preço' : 'Maior preço' )
+    ( text.field == 'discount' ? 'Maior desconto' : ( text.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
 })
 
-const handleOrderBy = async ( type ) => {
+const handleOrderBy = async ( field, type ) => {
     setLoading(true)
 
     setSelectedAllProducts([])
     
-    setOrderBy({ field: "price", asc_desc: type });
+    setOrderBy({ field: field, asc_desc: type });
 
     console.log('ValorAtualizado', getOrderBy.value)
 

@@ -1,5 +1,5 @@
 <template>
-    <div class="section-products">
+    <section class="section-products">
         <div class="section-inner">
             <div class="toolbar">
                 <q-btn 
@@ -44,7 +44,7 @@
             </div>
             <NoProducts v-else />
         </div>
-    </div>
+    </section>
 </template>
 <script setup>
 import { ref, watch } from 'vue';
@@ -176,7 +176,13 @@ try {
 }
 </script>
 <style scoped>
+.section-products {
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    padding-bottom: 50px;
+}
+
 .products-container {
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     margin-top: 20px;
 }
 

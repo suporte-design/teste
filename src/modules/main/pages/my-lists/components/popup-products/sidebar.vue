@@ -51,14 +51,15 @@ const $q = useQuasar();
 
 const {
     fetchFilters, setSelectedFilters, fetchProductsAndFilters, setLoading, setOrderBy,
-    setDrawer
+    setDrawer, setSelectedAllProducts
 } = useActions({
     fetchFilters: 'my_lists/fetchFilters',
     setSelectedFilters: 'my_lists/setSelectedFilters',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setLoading: 'my_lists/setLoading',
     setOrderBy: 'my_lists/setOrderBy',
-    setDrawer: 'my_lists/setDrawer'
+    setDrawer: 'my_lists/setDrawer',
+    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
 })
 
 const { partner, getFilters, getSelectedFilters, getResearchingProduct } = useGetters({
@@ -173,6 +174,7 @@ const buttonFiltered = async () => {
     }
 
     setOrderBy({})
+    setSelectedAllProducts([])
     setLoading(true)
 
     try {
