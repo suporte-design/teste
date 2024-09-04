@@ -89,16 +89,9 @@ const showAll = ref({});
 
 //WATCHS
 watch(filtersModel, (newValue) => {
-    // Verifica se há pelo menos uma propriedade com conteúdo
-    const hasContent = Object.values(newValue).some(value => {
-        // Verifica se o valor é um array ou um objeto não vazio
-        return (Array.isArray(value) && value.length > 0) ||
-            (typeof value === 'object' && value !== null && Object.keys(value).length > 0);
-    });
 
-    if (hasContent) {
-        setSelectedFilters(newValue);
-    }
+    setSelectedFilters(newValue);
+
 }, { deep: true });
 
 

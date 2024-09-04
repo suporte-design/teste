@@ -1,10 +1,10 @@
 <template>
     <div class="row">
-        <q-btn color="primary">
+        <q-btn color="primary" size="md">
             <q-icon name="open_in_new" size="1rem" />
             <span class="q-ml-xs">Ver minha página</span>
         </q-btn>
-        <q-btn color="primary" @click="addFavorites">
+        <q-btn color="primary" size="md" @click="addFavorites">
             <q-icon name="favorite" size="1rem" />
             <span class="q-ml-xs">Adicionar favoritos</span>
         </q-btn>

@@ -41,6 +41,10 @@ export default {
     state.filter_likes = payload;
   },
 
+  [types.SET_FILTER_KEYS](state, payload) {
+    state.filter_keys = payload;
+  },
+
   [types.SET_ORDER_BY](state, payload) {
     state.order_by = payload;
   },

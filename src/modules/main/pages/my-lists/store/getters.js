@@ -18,6 +18,8 @@ export const getInfluencerID = ({ influencer_id }) => influencer_id;
 
 export const getFilterLikes = ({ filter_likes }) => filter_likes
 
+export const getFilterKeys = ({ filter_keys }) => filter_keys;
+
 export const getOrderBy = ({ order_by }) => order_by
 
 export const getLoading = ({ loading_searching }) => loading_searching
