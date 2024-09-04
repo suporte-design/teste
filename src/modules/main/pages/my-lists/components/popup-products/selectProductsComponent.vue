@@ -21,7 +21,6 @@
                                     v-model="drawer"
                                     show-if-above
                                     :width="300"
-                                    ref="refDrawer"
                                     @hide="drawerHide"
                                 >   
                                     <div class="drawer-header q-px-md">
@@ -74,7 +73,6 @@ defineEmits([
 const $q = useQuasar();
 
 const drawer = ref(false);
-const refDrawer = ref(null);
 
 const { dialogRef, onDialogCancel } = useDialogPluginComponent()
 
