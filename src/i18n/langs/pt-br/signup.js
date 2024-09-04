@@ -43,7 +43,7 @@ export default {
 
   success_page: {
     email:
-      "Suas informações de acesso foram enviadas para o seu email: <span class='text-blue'>{ email }</span><br/><br/><b>ATENÇÃO! VOCÊ TERÁ ATÉ 24H PARA CONFIRMAR SEU CADASTRO E CRIAR SUA SENHA.</b>",
+      "Suas informações de acesso foram enviadas para o seu email: <span class='text-blue'>{ email }</span><br/><br/><b>ATENÇÃO! VOCÊ TERÁ ATÉ 24H PARA CONFIRMAR SEU CADASTRO E CRIAR SUA SENHA.</b><br/>Caso o token expire, solicite um novo token no seu e-mail para o <a href='mailto:suporte@flip.net.br' style='text-decoration: none;'><strong style='color: #00b0ff;'>suporte@flip.net.br</strong></a>",
     first_access:
       "<p class='text-weight-bold'>Quando você entrar pela primeira vez, que tal dar uma olhada em nossos principais recursos?</p><p>Você pode criar e personalizar suas lojas online, acompanhar o que está rolando com as empresas, realizar missões e treinamentos profissionalizantes...</p><p>E acredite, estamos aqui para ajudar em <span class='text-weight-bold'>tudo!</span></p><p>Se precisar de uma mãozinha, é só chamar nossa equipe de suporte.</p>",
     support: "Fale conosco",
