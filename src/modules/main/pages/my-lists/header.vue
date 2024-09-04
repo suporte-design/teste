@@ -7,7 +7,7 @@
         <div class="header-center">
             <p>
                 Os produtos abaixo serão exibidos na sua lojinha. Você pode adicionar novos produtos clicando em
-                ‘Adicionar favoritos, ou caso desejar remover, clique em ‘Remover, localizado acima do item.
+                <strong>Adicionar favoritos</strong>, ou caso deseje remover, clique no coração, localizado acima do item.
             </p>
         </div>
     </div>
