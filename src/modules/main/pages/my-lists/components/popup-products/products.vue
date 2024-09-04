@@ -31,7 +31,7 @@
                </div>
             </div>
         </div>
-        
+
         <div class="products-container">
             <div v-if="products.length">
                 <div class="products">
@@ -142,7 +142,6 @@ const handlePageChange = async ( currentPage ) => {
     }
 }
 
-
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
     setSelectedAllProducts([])
@@ -211,7 +210,7 @@ try {
 }
 
 .toolbar .q-btn:first-child :deep(i) {
-    top: 0.02rem;
+    top: 0.01rem;
     position: relative;
 }
 
