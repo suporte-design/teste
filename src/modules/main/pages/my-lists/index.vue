@@ -1,33 +1,30 @@
 <template>
-    <div class="q-pa-md">
-        <div class="q-gutter-y-md container">
-            <q-card class="q-pa-lg">
-                <Header />
-            </q-card>
-            <q-card>
-                <q-tabs
-                  v-model="tab"
-                  dense
-                  class="text-grey"
-                  active-color="primary"
-                  indicator-color="primary"
-                  align="left"
-                  narrow-indicator
-                >
-                  <q-tab name="mails" label="Favoritos" class="q-pt-md" />
-                </q-tabs>
-        
-                <q-separator />
-        
-                <q-tab-panels v-model="tab" animated>
-                  <q-tab-panel name="mails">
-                    <ActionButtons />
-                    <FavoritesProducts :my_lists_component="true" class="favorites" />
-                  </q-tab-panel>
-                </q-tab-panels>
-              </q-card>
-
-        </div>
+    <div class="q-gutter-y-md container">
+        <q-card class="q-pa-lg">
+            <Header />
+        </q-card>
+        <q-card>
+            <q-tabs
+              v-model="tab"
+              dense
+              class="text-grey"
+              active-color="primary"
+              indicator-color="primary"
+              align="left"
+              narrow-indicator
+            >
+              <q-tab name="mails" label="Favoritos" class="q-pt-md" />
+            </q-tabs>
+    
+            <q-separator />
+    
+            <q-tab-panels v-model="tab" animated>
+              <q-tab-panel name="mails">
+                <ActionButtons />
+                <FavoritesProducts :my_lists_component="true" class="favorites" />
+              </q-tab-panel>
+            </q-tab-panels>
+          </q-card>
     </div>
 </template>
 <script setup>

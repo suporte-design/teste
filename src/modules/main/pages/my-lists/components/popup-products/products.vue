@@ -21,7 +21,7 @@
                     <span> {{ getSelectedAllProducts.length }} Produtos</span>
                     <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
                 </q-btn>
-               <div class="toolbar-inner">   
+               <div class="toolbar-inner" v-if="products.length">   
                     <OrderBy />   
                     <q-checkbox 
                         v-model="modelMultipleSelected" 
@@ -31,23 +31,18 @@
                </div>
             </div>
         </div>
-        <div 
-        v-if="getSelectedAllProducts.length" 
-        class="select-all-products"
-        >
-            <span>
-                {{ getSelectedAllProducts.length }} produtos selecionados
-            </span>
-            <q-btn flat size="md" class="btn-select-all-products q-ml-md" label="Salvar selecionados"/>
-        </div>
+        
         <div class="products-container">
-            <div class="products" v-if="products && products.length">
-                <Product v-for="( product, index ) in products" :key="index" :product="product" />
+            <div v-if="products.length">
+                <div class="products">
+                    <Product v-for="( product, index ) in products" :key="index" :product="product" />
+                </div>
+                <pagination
+                    :resource="getPagination"
+                    :repository="handlePageChange"
+                />
             </div>
-            <pagination
-                :resource="getPagination"
-                :repository="handlePageChange"
-            />
+            <NoProducts v-else />
         </div>
     </div>
 </template>
@@ -60,6 +55,7 @@ import { useQuasar } from 'quasar';
 import Product from './product.vue';
 import OrderBy from './order-by.vue';
 import Pagination from "@/modules/main/components/pagination";
+import NoProducts from './no-products.vue';
 // import Header from './header.vue';
 
 const $q = useQuasar();

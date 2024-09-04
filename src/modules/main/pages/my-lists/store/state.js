@@ -6,9 +6,11 @@ export default {
     parent_ids: [],
     influencer_id: [],
     filter_likes: {},
+    filter_keys: {},
     order_by: {},
     selectedFilters: {},
     loading_searching: false,
     select_all_products: [],
-    current_page: 1
+    current_page: 1,
+    drawer: false,
 }

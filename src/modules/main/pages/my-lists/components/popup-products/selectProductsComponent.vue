@@ -116,6 +116,7 @@ const drawerHide = () => setDrawer(!getDrawer)
     .q-dialog__inner--minimized .q-card {
         height: 100vh;
         max-height: 100vh;
+        width: 100vw;
         overflow: auto;
         position: relative;
     }
