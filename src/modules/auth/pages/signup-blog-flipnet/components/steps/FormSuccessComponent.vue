@@ -5,6 +5,10 @@
         class="text-center"
         v-html="$t('signup.success_page.email', { email: userEmail })"
       />
+      <p
+        class="text-center"
+        v-html="$t('signup.success_page.if_token_is_expired')"
+      />
       <hr />
       <div class="text-center">
         <p
