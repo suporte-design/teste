@@ -113,9 +113,13 @@ const dialogHide = () => {
 const drawerHide = () => setDrawer(!getDrawer)
 </script>
 <style scoped>
+    .platform-ios .q-card {
+        padding-bottom: 50px;
+    }
+
     .q-dialog__inner--minimized .q-card {
         height: 100vh;
-        max-height: 100vh;
+        max-height: 100vh !important;
         width: 100vw;
         overflow: auto;
         position: relative;
@@ -126,7 +130,12 @@ const drawerHide = () => setDrawer(!getDrawer)
         display: flex;
         outline: none;
         background: none;
-        border: none
+        border: none;
+        padding-right: 0px;
+    }
+
+    .btn-close-drawer .q-icon {
+        color: var(--primary-custom-color);
     }
 
     :deep(.theme-light-dark .q-drawer) {
