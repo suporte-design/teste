@@ -10,9 +10,9 @@
                     <h4>Adicione produtos à sua coleção Favoritos</h4>
                 </div>
                 <div class="right">
-                    <a href="#" @click="dialogClose"> 
+                    <button @click="dialogClose"> 
                         <q-icon name="close" size="1.6rem" />
-                    </a>
+                    </button>
                 </div>
             </div>
     
@@ -55,13 +55,13 @@ const { logo, getLoading } = useGetters({
 })
 
 const { 
-    fetchProductsAndFilters, setTextSearch, setSelectedFilters,
+    fetchProductsAndFilters, setTextSearch, setIndividualFilters,
     setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts,
     setFilterKeys, setResearchingProduct
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
-    setSelectedFilters: 'my_lists/setSelectedFilters',
+    setIndividualFilters: 'my_lists/setIndividualFilters',
     setFilterLikes: 'my_lists/setFilterLikes',
     setOrderBy: 'my_lists/setOrderBy',
     setLoading: 'my_lists/setLoading',
@@ -85,7 +85,7 @@ const submitSearch = async () => {
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
 
-    setSelectedFilters({})
+    setIndividualFilters({})
     setOrderBy({})
     setSelectedAllProducts([])
     setFilterKeys({})
@@ -132,6 +132,13 @@ const submitSearch = async () => {
     :deep(.q-icon.text-primary)
     {
         color: var(--primary-custom-color) !important;
+    }
+
+    button {
+        outline: none;
+        border: none;
+        background: none;
+        cursor: pointer;
     }
     
 </style>
