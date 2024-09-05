@@ -181,9 +181,9 @@ try {
 }
 </script>
 <style scoped>
-.section-products {
+.platform-ios .section-products {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-    padding-bottom: 50px;
+    padding-bottom: 150px;
 }
 
 .products-container {
