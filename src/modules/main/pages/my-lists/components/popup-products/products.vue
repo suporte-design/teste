@@ -186,7 +186,8 @@ try {
 }
 
 .platform-ios .products-container {
-    margin-bottom: 50px;
+    margin-bottom: 100px;
+    padding-bottom: 100px;
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 
