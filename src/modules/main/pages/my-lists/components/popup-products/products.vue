@@ -183,14 +183,15 @@ try {
 <style scoped>
 .platform-ios .section-products {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-    padding-bottom: 150px;
+}
+
+.platform-ios .products-container {
+    margin-bottom: 50px;
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 
 .products-container {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     margin-top: 20px;
-    margin-bottom: 120px;
-    padding-bottom: 120px;
 }
 
 .section-inner {
