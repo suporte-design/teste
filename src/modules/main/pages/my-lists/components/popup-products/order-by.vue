@@ -53,7 +53,7 @@ const { getOrderBy } = useGetters({
 
 const orderByText = computed(() => {
     const text = getOrderBy.value;
-    console.log('Texting', text)
+
     return Object.entries(text).length == 0 ? 'Ordenar' : 
     ( text.field == 'discount' ? 'Maior desconto' : ( text.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
 })
@@ -64,8 +64,6 @@ const handleOrderBy = async ( field, type ) => {
     setSelectedAllProducts([])
     
     setOrderBy({ field: field, asc_desc: type });
-
-    console.log('ValorAtualizado', getOrderBy.value)
 
     try {
         await fetchProductsAndFilters()

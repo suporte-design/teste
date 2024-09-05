@@ -9,6 +9,7 @@
             <q-layout>
                 <section class="q-px-md q-pb-md">
                     <div class="container">
+                        
                         <Suspense>
                             <template #default>
                                 <Sidebar 
@@ -200,7 +201,7 @@ const drawerHide = () => setDrawer(!getDrawer)
         .q-card
         {
             width: 90vw !important;
-            max-width: 80vw;
+            max-width: 1100px;
             height: 95vh !important;
         }
 

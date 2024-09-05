@@ -5,6 +5,23 @@ export default {
     state.loading_searching = payload;
   },
 
+  [types.SET_LOADING_ADDING_ONE_PRODUCT](state, payload) {
+    if (payload) {
+      // Iniciar uma nova operação de carregamento
+      state.loading_adding_one_product.activeOperationsCount++;
+      state.loading_adding_one_product.status = true;
+    } else {
+      // Concluir uma operação de carregamento
+      if (state.loading_adding_one_product.activeOperationsCount > 0) {
+        state.loading_adding_one_product.activeOperationsCount--;
+      }
+      // Se não houver mais operações em andamento, definir como não carregando
+      if (state.loading_adding_one_product.activeOperationsCount === 0) {
+        state.loading_adding_one_product.status = false;
+      }
+    }
+  },
+
   [types.SET_DRAWER](state, payload) {
     state.drawer = payload;
   },

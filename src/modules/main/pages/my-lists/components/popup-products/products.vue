@@ -21,7 +21,11 @@
                     <span> {{ getSelectedAllProducts.length }} Produtos</span>
                     <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
                 </q-btn>
-               <div class="toolbar-inner" v-if="products.length">   
+               <div 
+                class="toolbar-inner" 
+                :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
+                v-if="products.length"
+               >   
                     <OrderBy />   
                     <q-checkbox 
                         v-model="modelMultipleSelected" 
@@ -66,7 +70,7 @@ const labelMultipleSelected = ref('Selecionar todos');
 
 const { 
     partner, getProducts, getPagination, influencer, getCurrentPage,
-    getSelectedAllProducts, getDrawer
+    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct
  } = useGetters({
     partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
@@ -74,7 +78,8 @@ const {
     influencer: 'account/getPartnerAccount',
     getCurrentPage: 'my_lists/getCurrentPage',
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
-    getDrawer: 'my_lists/getDrawer'
+    getDrawer: 'my_lists/getDrawer',
+    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct'
 })
 
 const { 

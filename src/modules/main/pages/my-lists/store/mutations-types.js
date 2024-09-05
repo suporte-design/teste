@@ -23,6 +23,8 @@ export const SET_PAYLOAD_PRODUCTS = "my_lists/SET_PAYLOAD_PRODUCTS"
 
 export const SET_LOADING = "my_lists/SET_LOADING"
 
+export const SET_LOADING_ADDING_ONE_PRODUCT = "my_lists/SET_LOADING_ADDING_ONE_PRODUCT"
+
 export const SET_CURRENT_PAGE = "my_lists/SET_CURRENT_PAGE"
 
 export const SET_SELECTED_ALL_PRODUCTS = "my_lists/SET_SELECTED_ALL_PRODUCTS"

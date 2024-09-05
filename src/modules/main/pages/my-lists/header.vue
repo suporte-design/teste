@@ -48,45 +48,8 @@ h1 {
     margin: 13px 0px;
 }
 
-.favourite-item-svg {
-    width: 120px;
-    height: 120px;
-    top: -5vh;
-    left: -7rem;
-    position: relative;
-}
-
 .header-bottom {
     margin-top: 28px;
-}
-
-.message {
-    width: fit-content;
-    border: 1px solid #f39c12;
-    border-left: 9px solid #f39c12;
-    background-color: rgba(243, 156, 18, 5%);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 30px
-}
-
-.message .message-inner {
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.message p {
-   margin: 0px;
-   font-size: 12px
-}
-
-.message .q-btn {
-    background-color: #1F2A37;
-    color: #fff;
-    text-transform: initial !important;
 }
 
 @media ( min-width: 599.99px ) {

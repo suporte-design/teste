@@ -9,9 +9,13 @@ export default {
     filter_keys: {},
     order_by: {},
     selectedFilters: {},
-    loading_searching: false,
     select_all_products: [],
     current_page: 1,
     drawer: false,
     researching_product: false,
+    loading_adding_one_product: {
+        status: false,
+        activeOperationsCount: 0
+    },
+    loading_searching: false
 }
