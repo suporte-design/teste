@@ -6,7 +6,7 @@
           <q-icon name="local_activity" />
         </q-item-section>
 
-        <q-item-section style="margin-left: -20px;">
+        <q-item-section style="margin-left: -20px">
           <q-item-label lines="1">{{ cupon.label }}</q-item-label>
         </q-item-section>
 
@@ -48,15 +48,14 @@
       v-if="allCupons.length == 0"
     >
       <voucher-icon :value="'--'" :type="''" />
-      <p class="q-ma-lg full-width voucher-code">
-        Não há cupons disponíveis.
-      </p>
+      <p class="q-ma-lg full-width voucher-code">Não há cupons disponíveis.</p>
     </div>
   </DashAreaComponent>
 </template>
 
 <script>
-import { copyLink } from "../../../../../shared/helpers/checkoutHelpers";
+// import { copyLink } from "../../../../../shared/helpers/checkoutHelpers";
+import { notifySuccess, notifyError } from "@/shared/helpers/notify";
 import VoucherIcon from "@/modules/main/components/voucherIcon";
 import DashAreaComponent from "./DashAreaComponent.vue";
 import ShareComponent from "./ShareComponent.vue";
@@ -71,6 +70,25 @@ export default {
   },
 
   setup() {
+    function copyLink(link) {
+      if (!link) {
+        console.error("Nenhum voucher fornecido para cópia.");
+        notifyError("Nenhum voucher fornecido para cópia.");
+        return;
+      }
+
+      // Usando a API Clipboard para copiar o texto
+      navigator.clipboard
+        .writeText(link)
+        .then(() => {
+          notifySuccess("Voucher copiado com sucesso!");
+        })
+        .catch((err) => {
+          console.error("Erro ao copiar o voucher:", err);
+          notifyError("Erro ao copiar o voucher.");
+        });
+    }
+
     return { copyLink };
   },
 };
