@@ -69,4 +69,14 @@ export const pendingRoutes = [
       noAuth: false,
     },
   },
+
+  {
+    path: "/cadastro-teste",
+    name: "cadastro-teste",
+    component: () => import("./ParameterizedRegistration"),
+    meta: {
+      visible: false,
+      noAuth: false,
+    },
+  },
 ];
