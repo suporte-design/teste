@@ -53,7 +53,6 @@
 <script>
 // import { copyLink } from "../../../../../shared/helpers/checkoutHelpers";
 import { notifySuccess, notifyError } from "@/shared/helpers/notify";
-
 import DashAreaComponent from "./DashAreaComponent.vue";
 import ShareComponent from "./ShareComponent.vue";
 
