@@ -1,11 +1,13 @@
 import services from "@/shared/http";
 import * as auth_types from "@/modules/auth/store/mutation-types.js";
 import * as types from "./mutation-types";
+import { downloadBlob } from "@/shared/helpers/fileDownloadHelper";
 import {
   notifyError,
   showNotifyFailToResponses,
   showFailMessages,
 } from "@/shared/helpers/notify";
+import axios from "axios";
 
 import i18n from "@/i18n/wrappers/i18n";
 const t = i18n.global.t;
@@ -465,6 +467,52 @@ export const fetchValidateChallengeExt = ({}, payload) => {
       .catch((error) => {
         showFailMessages(error.errors);
         reject(error.errors);
+      });
+  });
+};
+
+// eslint-disable-next-line no-empty-pattern
+export const fetchDownloadLastSignedTerm = ({}, payload) => {
+  if (!payload || !payload.conf || !payload.data) {
+    throw new Error("Payload, conf, and data are required");
+  }
+
+  return new Promise((resolve, reject) => {
+    axios({
+      ...payload.conf,
+      responseType: "blob",
+    })
+      .then((response) => {
+        downloadBlob(
+          response.data,
+          `parceiro_${payload.data.partner_id}_termo_assinado`,
+          "pdf"
+        );
+        resolve(response.data);
+      })
+      .catch((error) => {
+        if (error.response && error.response.data instanceof Blob) {
+          // Convert Blob to JSON
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const errorData = JSON.parse(reader.result);
+              showFailMessages(errorData.errors);
+              reject(errorData);
+            } catch (parseError) {
+              notifyError("Failed to parse error response");
+              reject(parseError);
+            }
+          };
+          reader.onerror = () => {
+            notifyError("Failed to read error response");
+            reject(reader.error);
+          };
+          reader.readAsText(error.response.data);
+        } else {
+          notifyError("Preencha seus dados");
+          reject(error);
+        }
       });
   });
 };

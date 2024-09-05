@@ -20,10 +20,12 @@ export default {
     fantasy_name: "Nome fantasia",
     celular: "Celular",
     cpf: "CPF",
+    document_cpf_contact: "CPF do contato principal",
     cnpj: "CNPJ",
     birth_date: "Data de nascimento",
     invalid_birth_date: "Data de nascimento inválida",
     slug: "Digite o identificador para sua lojinha/cupom",
+    slug_alpha_numeric: "Por favor, digite apenas letras e números (sem acentos ou caracteres especiais)",
 
     captions: {
       email: "Um email com sua senha será enviado para o endereço.",

@@ -60,6 +60,28 @@ export function slugRule(value, slug) {
   return validateField(validateSlug, value, slug);
 }
 
+/**
+ * Valida se o valor de entrada contém apenas caracteres alfanuméricos.
+ * 
+ * Esta função verifica se o valor fornecido consiste apenas em letras (maiúsculas e minúsculas) e números.
+ * 
+ * @param {string} value - O valor a ser validado.
+ * @returns {boolean|string} - Retorna `true` se o valor for alfanumérico, uma mensagem de erro localizada caso contrário, ou `false` se o valor for inválido.
+*/
+export function validateAlphaNumericInput(value) {
+
+  if ( !value ) return false;
+
+  // Regex que permite apenas letras de a-z (maiúsculas e minúsculas) e números de 0-9
+  const regex = /^[a-zA-Z0-9]*$/;
+
+  if (!regex.test(value)) {
+    return t("signup.fields.slug_alpha_numeric");
+  }
+
+  return true;
+}
+
 export function dateRule(value) {
   const minAge = 18;
   const maxAge = 100;

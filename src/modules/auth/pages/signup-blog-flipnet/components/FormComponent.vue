@@ -1,5 +1,10 @@
 <template>
-  <q-card class="form">
+  <q-card
+    :class="{
+      'form-step-two': step == 2 && getSignupFlipPartnerType == 'pj',
+      form: step != 2 || getSignupFlipPartnerType == 'pf',
+    }"
+  >
     <p class="flex justify-start items-center btn-my-account">
       <span> Você já possui uma conta? </span>
       <a
@@ -40,11 +45,14 @@ import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
 import { onMounted, ref, defineProps } from "vue";
 
-const { useActions } = createNamespacedHelpers("auth");
+const { useActions, useGetters } = createNamespacedHelpers("auth");
 const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
   "fetchBlogSignUpSkeleton",
   "storeSignUp",
 ]);
+
+const { getSignupFlipPartnerType } = useGetters(["getSignupFlipPartnerType"]);
+
 const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 
 const step = ref(1);
@@ -64,7 +72,7 @@ function handlePayload(stepData) {
 
 function filterByType(obj, type) {
   const pfFields = ["pf_cpf", "pf_nascimento"];
-  const pjFields = ["pj_cnpj", "pj_fantasia", "pj_cnaes"];
+  const pjFields = ["pj_cnpj", "pj_fantasia", "pj_pf_cpf", "pj_cnaes"];
 
   let allowedFields;
 
@@ -77,7 +85,7 @@ function filterByType(obj, type) {
   }
 
   // Keep all non-specific fields and filter out the unwanted specific fields
-  return Object.fromEntries(
+  const filteredObj = Object.fromEntries(
     Object.entries(obj).filter(([key, value]) => {
       console.log(value);
       return (
@@ -86,6 +94,13 @@ function filterByType(obj, type) {
       );
     })
   );
+
+  if (type === "pj") {
+    filteredObj.pf_cpf = filteredObj.pj_pf_cpf;
+    delete filteredObj.pj_pf_cpf;
+  }
+
+  return filteredObj;
 }
 
 async function onSubmit() {
@@ -94,6 +109,7 @@ async function onSubmit() {
     await recaptchaLoaded();
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
+    console.log(recaptchaToken);
 
     console.log("SIGNUP: save utms", props.utmParams);
 
@@ -126,8 +142,14 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 </script>
 
 <style lang="scss" scoped>
-.form {
+.form,
+.form-step-two {
   border-radius: 20px;
-  height: 850px;
+}
+.form {
+  max-height: 850px;
+}
+.form-step-two {
+  max-height: 1050px;
 }
 </style>

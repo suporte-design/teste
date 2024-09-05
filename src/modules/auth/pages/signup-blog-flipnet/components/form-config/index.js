@@ -7,6 +7,7 @@ import {
   fullNameRule,
   requiredRule,
   slugRule,
+  validateAlphaNumericInput,
 } from "./validatons";
 import i18n from "@/i18n/wrappers/i18n";
 
@@ -31,7 +32,7 @@ export const formFields = [
         placeholder: undefined,
         rules: [
           (val) => requiredRule(val, t("signup.fields.complete_name")),
-          (val) => fullNameRule(val)
+          (val) => fullNameRule(val),
         ],
       },
       {
@@ -113,6 +114,21 @@ export const formFields = [
       {
         index: 3,
         group: "pj",
+        name: "pj_pf_cpf",
+        value: "",
+        type: "text",
+        label: t("signup.fields.document_cpf_contact"),
+        mask: "###.###.###-##",
+        caption: undefined,
+        placeholder: "XXX.XXX.XXX-XX",
+        rules: [
+          (val) => requiredRule(val, t("signup.fields.document_cpf_contact")),
+          (val) => cpfRule(val),
+        ],
+      },
+      {
+        index: 4,
+        group: "pj",
         name: "pj_fantasia",
         value: "",
         type: "text",
@@ -138,6 +154,7 @@ export const formFields = [
         rules: [
           (val) => requiredRule(val, "identificador"),
           (val) => slugRule(val),
+          (val) => validateAlphaNumericInput(val)
         ],
       },
     ],

@@ -43,9 +43,10 @@ export default {
   },
 
   progress_actions: {
-    progress_tooltip: "Meu Progresso",
+    progress_tooltip: "Meu progresso",
     content_tooltip: "Enviar Conteúdo",
     exit_tooltip: "Sair da missão",
+    download_signed_term: "Baixar termo assinado",
   },
 
   go_to_mission: "Logar e ir para a missão",
@@ -197,4 +198,6 @@ export default {
   end_today: "Finaliza hoje",
   end_in: "Restam {value} dia(s)",
   finish_date: "Data final para realizar o passo: {value}",
+
+  download_signed_term: "Baixar termo assinado",
 };

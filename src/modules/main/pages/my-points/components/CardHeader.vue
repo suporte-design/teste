@@ -3,8 +3,7 @@
     <div class="col-12 col-md-3">
       <point-card
         class="text-weight-medium"
-        :labelMark="$t('my_points.card_extract.creadit')"
-        :label="$t('my_points.card_extract.available')"
+        :labelMark="$t('Créditos disponíveis para resgate')"
         img="total.png"
         :value="points.currentPoints || 0"
         :in_request="in_request"
@@ -13,8 +12,7 @@
     <div class="col-12 col-md-3">
       <point-card
         class="text-weight-medium"
-        :label-mark="$t('my_points.card_extract.creadit')"
-        :label="$t('my_points.card_extract.to_expire')"
+        :label-mark="$t('Créditos a expirar')"
         img="expired.png"
         :value="points.pointsTobeExpired || 0"
         :in_request="in_request"
@@ -23,8 +21,7 @@
     <div class="col-12 col-md-3">
       <point-card
         class="text-weight-medium"
-        :label-mark="$t('my_points.card_extract.creadit')"
-        :label="$t('my_points.card_extract.in_analysis')"
+        :label-mark="$t('Créditos em análise')"
         img="analyze.png"
         :value="points.pointsToBeReleased || 0"
         :in_request="in_request"
@@ -33,8 +30,7 @@
     <div class="col-12 col-md-3">
       <point-card
         class="text-weight-medium"
-        :label-mark="$t('my_points.card_extract.total')"
-        :label="$t('my_points.card_extract.creadit')"
+        :label-mark="$t('Total de créditos não resgatados')"
         img="total.png"
         :value="points.pointsToBeReleased + points.currentPoints || 0"
         :in_request="in_request"

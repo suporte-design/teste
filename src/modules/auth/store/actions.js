@@ -6,6 +6,7 @@ import services from "@/shared/http";
 import * as storage from "../storage";
 import * as types from "./mutation-types";
 import { useRoute } from "vue-router";
+import { setLocalUserId } from "@/modules/partner/storage";
 
 /**
  * set user action
@@ -33,6 +34,10 @@ export const setSignUpSkeleton = ({ commit }, payload) => {
   commit(types.SET_SIGN_UP_SKELETON, payload);
 };
 
+export const setFlipSignupPartnerType = ({ commit }, payload) => {
+  commit(types.SET_SIGN_UP_FLIP_PARTNER_TYPE, payload);
+};
+
 /**
  * action to set token
  *
@@ -46,6 +51,13 @@ export const setTokenAction = ({ commit }, payload) => {
   storage.setLocalToken(payload);
   storage.setHeaderToken(payload);
   commit(types.SET_TOKEN, payload);
+};
+
+/**
+ * set sign up flip partner type
+ */
+export const signUpFlipPartnerTypeAction = ({ dispatch }, payload) => {
+  dispatch("setFlipSignupPartnerType", payload);
 };
 
 /**
@@ -162,6 +174,7 @@ export const fetchUserAction = ({ dispatch }) => {
     services.auth
       .me()
       .then(async (response) => {
+        setLocalUserId(response.parceiro);
         await dispatch("setUserAction", response);
         await dispatch("partner/fetchPartnerAction", null, { root: true });
         dispatch("notifications/fetchNotificationsAction", null, {

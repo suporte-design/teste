@@ -18,6 +18,17 @@ export const getPhoto = ({ user }) => user.partner.logo_foto;
  */
 export const getFirstLatter = ({ user }) => user.nome[0] || "?";
 
+
+
+/**
+ *
+ * @param user
+ * @return {Object|undefined}
+ */
+export const getCluster = ({ user }) => user?.partner?.cluster;
+
+
+
 /**
  *
  * @param user
@@ -149,7 +160,8 @@ export const getRegisterPersonType = ({ sign_up_skeleton }) => {
     sign_up_skeleton.params &&
     sign_up_skeleton.params.user_who_can_register
   ) {
-    let value = sign_up_skeleton.params.user_who_can_register.value.toUpperCase();
+    let value =
+      sign_up_skeleton.params.user_who_can_register.value.toUpperCase();
     if (value === "PF") {
       types = ["PF"];
     } else if (value === "PJ") {
@@ -192,4 +204,8 @@ export const getSlugIsReadyOnly = ({ sign_up_skeleton }) => {
     });
   }
   return status;
+};
+
+export const getSignupFlipPartnerType = ({ partner_type_flip_signup }) => {
+  return partner_type_flip_signup;
 };

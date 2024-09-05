@@ -61,9 +61,7 @@ import { useRoute } from "vue-router";
 
 export default {
   name: "ProfileInfo",
-
   components: { UploadPhoto, Avatar, listSkeleton },
-
   setup() {
     const route = useRoute(),
       routeType = ref(route.path.split("/")[1]),

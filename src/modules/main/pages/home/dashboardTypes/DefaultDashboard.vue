@@ -1,8 +1,10 @@
 <template>
   <div v-if="initialized">
     <div>
-      <div class="q-mb-lg" v-if="partner.slug == 'zzmall'">
-        <ClustersAndShareComponent />
+      <div class="q-mb-lg">
+        <ClustersAndShareComponent
+          v-if="showCluster && oneOrMoreEnabledPartiesCluster"
+        />
       </div>
 
       <pending-docs />
@@ -80,6 +82,7 @@
 
 <script setup>
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
+import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
@@ -91,7 +94,7 @@ import PendingDocs from "../components/pending-docs";
 import drive from "../components/drive.vue";
 
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 
 import Products from "../components/products";
 import ShareNow from "../components/shareNow";
@@ -102,20 +105,48 @@ import ShowUp from "../components/showUp";
 import Graph from "../components/graph";
 
 const initialized = ref(false);
+const showCluster = ref(undefined);
+const oneOrMoreEnabledPartiesCluster = ref(false);
 
-const { hasSpread, dashboard_mode, partner } = useGetters({
-    hasSpread: "home/hasSpread",
-    dashboard_mode: "home/getDashboardMode",
-    partner: "partner/getPartner",
-  }),
-  { fetchSpread, fetchRewardLayout } = useActions({
+const { params, hasSpread, dashboard_mode, partner } = useGetters({
+  params: "account/getParams",
+  hasSpread: "home/hasSpread",
+  dashboard_mode: "home/getDashboardMode",
+  partner: "partner/getPartner",
+});
+
+const { fetchSpread, fetchRewardLayout, fetchParametersByKeys, fetchOverview } =
+  useActions({
     fetchSpread: "home/fetchSpread",
     fetchRewardLayout: "home/fetchRewardLayout",
+    fetchParametersByKeys: "account/fetchParametersByKeys",
+    fetchOverview: "home/fetchOverview",
   });
+
+watch(
+  () => params.value,
+  (newValue) => {
+    const cluster = newValue?.show_dash_bar?.value;
+    showCluster.value = cluster?.show_bar;
+    oneOrMoreEnabledPartiesCluster.value =
+      cluster?.show_cupom ||
+      cluster?.show_store ||
+      cluster?.show_level ||
+      cluster?.show_level_detail;
+  }
+);
 
 onMounted(() => {
   fetchSpread();
+  fetchOverview({
+    ["filter[fields]"]:
+      "vouchers,linkStores," +
+      (getSwitchCompanies() ? "listCompaniesPartnerRegistered" : ""),
+  });
   fetchRewardLayout().finally(() => (initialized.value = true));
+  fetchParametersByKeys({
+    keys: ["show_dash_bar", "widgets_control"],
+  });
 });
 </script>
 

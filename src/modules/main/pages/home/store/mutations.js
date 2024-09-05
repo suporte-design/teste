@@ -60,12 +60,20 @@ export default {
     state.reward_total_orders = data.quantity;
   },
 
+  [types.SET_CREDITS_UNDER_ANALYSIS](state, payload) {
+    state.reward_credits_under_analysis = payload;
+  },
+
   [types.SET_POINTS_RECEIVED](state, reward_points_received) {
     state.reward_points_received = reward_points_received;
   },
 
   [types.SET_POINTS_RESCUE](state, reward_points_rescue) {
     state.reward_points_rescue = reward_points_rescue;
+  },
+
+  [types.SET_POINTS_EXPIRED_SOON](state, reward_points_expired_soon) {
+    state.reward_points_expired_soon = reward_points_expired_soon;
   },
 
   [types.SET_POINTS_EXPIRED](state, reward_points_expired) {
@@ -147,5 +155,9 @@ export default {
 
   [types.SET_NOT_ASSOCIATED_ACCS](state, data) {
     state.not_associated_accs = data;
+  },
+
+  [types.SET_OVERVIEW](state, data) {
+    state.overview = data;
   },
 };

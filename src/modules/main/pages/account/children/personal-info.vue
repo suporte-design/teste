@@ -10,8 +10,20 @@
     class="full-height default-shadow default-rounded bg-white full-height-intersection"
     transition="slide-up"
   >
+    <div class="text-right q-pr-md q-pt-md">
+      <q-btn
+        dense
+        flat
+        color="blue"
+        @click="donloadLastTerm"
+        icon="sim_card_download"
+        label="Baixar termo assinado"
+        :loading="in_request_download"
+        style="font-size: 11px"
+      />
+    </div>
     <Form
-      class="q-gutter-md q-mt-lg"
+      class="q-gutter-md"
       :initial-values="initialValues"
       :validation-schema="schema"
       @submit="onSubmit"
@@ -22,7 +34,8 @@
           :key="key"
           :name="structure.name"
           v-slot="{ errorMessage, value, field }"
-          ><div
+        >
+          <div
             class="q-pa-md bg-grey-4 default-rounded q-mt-sm q-mb-md full-width"
             v-if="structure.field_message"
             v-html="structure.field_message"
@@ -52,11 +65,7 @@
           </q-select>
           <q-input
             v-else
-            :disable="
-              structure.label == 'CNPJ' || structure.label == 'CPF'
-                ? true
-                : false
-            "
+            :disable="isFieldDisabled(key, value, errorMessage)"
             style="width: 100%"
             class="q-mb-sm"
             filled
@@ -73,10 +82,20 @@
             "
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
-            :model-value="value"
+            :model-value="
+              structure.label == 'CPF' ? formatCpfWithCaracters(value) : value
+            "
             :label="structure.label"
-            :error-message="errorMessage"
-            :error="!!errorMessage"
+            :error-message="
+              structure.label == 'CPF'
+                ? verifyCpfInvalid(errorMessage, value)
+                : errorMessage
+            "
+            :error="
+              structure.label == 'CPF'
+                ? !!verifyCpfInvalid(errorMessage, value)
+                : !!errorMessage
+            "
           >
             <template v-slot:before>
               <q-icon :name="structure.icon" />
@@ -86,7 +105,7 @@
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
-          color="grey"
+          color="white"
           outline
           class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
           type="submit"
@@ -108,11 +127,17 @@ import {
   buildInitialValues,
   getFormValuesChanged,
 } from "@/shared/form-presets";
+import { validateCPF } from "validations-br";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
-import { getPersonalInfoFields, getPhoneMask } from "./setup";
+import {
+  getPersonalInfoFields,
+  getPhoneMask,
+  formatCpfWithCaracters,
+} from "./setup";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
+import { useI18n } from "vue-i18n";
 import { ref } from "vue";
 
 export default {
@@ -125,10 +150,14 @@ export default {
   },
 
   setup() {
-    const in_request = ref(false),
-      { partner } = useGetters({
-        partner: "account/getPartnerAccount",
-      });
+    const { t } = useI18n();
+
+    const in_request = ref(false);
+    const { partner, getDownloadLastTermConf, partnerId } = useGetters({
+      partner: "account/getPartnerAccount",
+      getDownloadLastTermConf: "account/getDownloadLastTermConf",
+      partnerId: "home/getPartnerId",
+    });
 
     const { physic_type, juridic_type } = getPersonalInfoFields();
 
@@ -149,16 +178,17 @@ export default {
       partner.value
     );
 
-    const { updateUserPartnerAction } = useActions({
-        updateUserPartnerAction: "account/updateUserPartnerAction",
-      }),
-      { fetchUserAction } = useActions({
-        fetchUserAction: "auth/fetchUserAction",
-      });
+    const {
+      updateUserPartnerAction,
+      fetchDownloadLastSignedTerm,
+      fetchUserAction,
+    } = useActions({
+      updateUserPartnerAction: "account/updateUserPartnerAction",
+      fetchDownloadLastSignedTerm: "account/fetchDownloadLastSignedTerm",
+      fetchUserAction: "auth/fetchUserAction",
+    });
 
     const onSubmit = (values) => {
-      console.log(values);
-
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
@@ -191,6 +221,44 @@ export default {
       }
     };
 
+    const in_request_download = ref(false);
+    const donloadLastTerm = () => {
+      in_request_download.value = true;
+      fetchDownloadLastSignedTerm({
+        data: {
+          partner_id: partnerId.value,
+        },
+        conf: getDownloadLastTermConf.value,
+      }).finally(() => (in_request_download.value = false));
+    };
+
+    let isCpfInvalid = ref(false);
+
+    const isFieldDisabled = (key, value, errorMessage) => {
+      if (key === "document_cpf_no_required") {
+        if (errorMessage) return false;
+
+        let condition =
+          value &&
+          validateCPF(value) &&
+          formatCpfWithCaracters(value).length === 14;
+
+        isCpfInvalid.value = condition ? false : true;
+
+        return condition;
+      }
+    };
+
+    const verifyCpfInvalid = (errorMessage, value) => {
+      if (isCpfInvalid.value)
+        return errorMessage
+          ? errorMessage
+          : value
+          ? t("account.cpf_is_invalid")
+          : t("account.cpf_is_required");
+      return errorMessage;
+    };
+
     return {
       labels,
       schema,
@@ -199,7 +267,13 @@ export default {
       structureForm,
       onSubmit,
       getPhoneMask,
+      isCpfInvalid,
+      verifyCpfInvalid,
+      formatCpfWithCaracters,
       fieldsDefinitions,
+      donloadLastTerm,
+      in_request_download,
+      isFieldDisabled,
     };
   },
 };

@@ -58,7 +58,11 @@ export const getClusterPartnerInfo = ({ cluster_partner_info }) => {
  * @param {*} param0
  * @returns
  */
-export const getVoucher = ({ voucher }) => voucher || {};
+export const getVoucher = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.vouchers[0] || {};
+  else return {};
+};
 
 export const getHasScripts = ({ has_scripts }) => has_scripts;
 
@@ -137,10 +141,22 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
 };
 
 /**
- * @param state
- * @return {null|{series, value}}
+ *
+ * @param {*} state
+ * @param {*} getters
+ * @param {*} rootState
+ * @param {*} rootGetter
  */
-export const rewardWidgets = (state) => {
+export const rewardWidgets = (state, getters, rootState, rootGetter) => {
+  const params = rootGetter["account/getParams"];
+
+  const widgetsControl = params.widgets_control?.value || {
+    dash_card_tot_sales: 0,
+    dash_card_credits_received: 0,
+    dash_card_credits_redeem: 0,
+    dash_card_available: 0,
+  };
+
   let conf = {
     on_request: state.on_request,
     tooltip_message: "",
@@ -165,59 +181,73 @@ export const rewardWidgets = (state) => {
       tooltip_message: "dashboard.tooltip_message.reward_total_sales",
       button_title: "dashboard.reward_sales_button",
       button_icon: "receipt_long",
+      show: widgetsControl.dash_card_tot_sales,
     },
     {
       ...conf,
       title: "dashboard.reward_points_received",
       icon: "available.png",
-      value: state.reward_points_received || 0,
+      value: state.points_sumary.points_received || 0,
+      credits_under_analysis: state.points_sumary.points_to_be_released || 0,
       type: "number",
       link: "my-points/extracts",
       tooltip_message: "dashboard.tooltip_message.reward_points_received",
       button_title: "dashboard.reward_extract_button",
       button_icon: "receipt_long",
+      show: widgetsControl.dash_card_credits_received,
     },
     {
       ...conf,
       title: "dashboard.reward_points_rescue",
       icon: "rescued.png",
-      value: state.reward_points_rescue || 0,
+      value: state.points_sumary.points_rescued || 0,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_rescue",
       button_title: "",
       button_icon: "",
-    },
-    {
-      ...conf,
-      title: "dashboard.reward_points_expired",
-      icon: "expired.png",
-      value: state.reward_points_expired || 0,
-      type: "number",
-      sub_label: "(nos próximos 3 meses)",
-      tooltip_message: "dashboard.tooltip_message.reward_points_expired",
-      button_title: "",
-      button_icon: "",
+      show: widgetsControl.dash_card_credits_redeem,
     },
     {
       ...conf,
       title: "dashboard.reward_points_balance",
       icon: "total.png",
-      value: state.reward_points_balance || 0,
+      value: state.points_sumary.balance || 0,
       type: "number",
       link: "my-points/award",
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
       button_title: "dashboard.reward_rescue_button",
       button_icon: "payments",
+      show: widgetsControl.dash_card_available,
+    },
+    {
+      ...conf,
+      title: "dashboard.reward_points_expired",
+      icon: "expired.png",
+      identifier: "points_expired_or_expires",
+      classes: ["widget-points-expired-or-expires"],
+      value: state.points_sumary.points_expired || 0,
+      sub_label: "(nos próximos 3 meses)",
+      reward_points_expired_soon: state.points_sumary.points_expire_soon || 0,
+      type: "number",
+      tooltip_message: "dashboard.tooltip_message.reward_points_expired",
+      button_title: "",
+      button_icon: "",
     },
   ];
 
-  if (state.reward_points_expired === 0 || !state.reward_points_expired) {
-    const getIndexPointsExpired = data.findIndex(
-      (find) => find.title == "dashboard.reward_points_expired"
+  if (
+    !state.points_sumary.points_expired &&
+    !state.points_sumary.points_expire_soon
+  ) {
+    const getIndexPointsExpiredOrExpires = data.findIndex(
+      (find) => find.identifier === "points_expired_or_expires"
     );
 
-    data.splice(getIndexPointsExpired, 1);
+    data.splice(getIndexPointsExpiredOrExpires, 1);
   }
+
+  data = data.filter((filter) => filter.show);
+
   return data;
 };
 
@@ -465,48 +495,9 @@ function transformObjectToArray(obj) {
   return newArray;
 }
 
-export const getCompaniesList = (state) => state.companies_list || [];
-
 export const getFlipThumb = (state) => state.flip_thumb[0] || { value: false };
 
-export const getCompaniesRegisteredList = (state) =>
-  state.companies_registered_list || [];
-
-export const getCompaniesRegisteredSelect = (state) => {
-  return (
-    state.companies_registered_list
-      .filter((e) => e.slug !== "flipnet")
-      .map((e) => ({
-        id: e.id,
-        image: e.logo_foto_link,
-        label: capitalize(e.nome),
-      })) || []
-  );
-};
-
 export const getDashImage = (state) => state.dash_image || [];
-
-export const getAllLinks = (state) =>
-  state.all_links.map((e) => ({
-    link_store: e.link_store,
-    link_company_image: e.link_company_image,
-    parent_name: capitalize(e.parent_name),
-  })) || [];
-
-export const getAllVouchers = (state) =>
-  state.all_vouchers.map((e) => ({
-    ...e,
-    label: `${capitalize(
-      e.parceiro.friendly_name
-    )} - ${formatVoucherDescription(
-      e.discount,
-      e.type_discount
-    )} | CÓD: ${e.number.toUpperCase()}`,
-  })) || [];
-
-export const getInRequestsDash = (state) => state.in_requests_dash;
-
-export const getNotAssociatedAccs = (state) => state.not_associated_accs || [];
 
 const formatVoucherDescription = (value, type) => {
   if (type === "percent") {
@@ -516,3 +507,69 @@ const formatVoucherDescription = (value, type) => {
 };
 
 const capitalize = (str) => str && str.charAt(0).toUpperCase() + str.slice(1);
+
+// UNIFIED GETTERS - dashboard centralizado
+
+export const getOverview = (state) => state.overview;
+
+export const getCompaniesList = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listCompaniesAvailableForRegister || [];
+  else return [];
+};
+
+export const getCompaniesRegisteredList = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listCompaniesPartnerRegistered || [];
+  else return [];
+};
+
+export const getCompaniesRegisteredSelect = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.listCompaniesPartnerRegistered
+        .filter((e) => e.slug !== "flipnet")
+        .map((e) => ({
+          id: e.id,
+          image: e.logo_foto_link,
+          label: capitalize(e.nome),
+        })) || []
+    );
+  else return [];
+};
+
+export const getAllLinks = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.linkStores.map((e) => ({
+        link_store: e.link_store,
+        link_company_image: e.link_company_image,
+        parent_name: capitalize(e.parent_name),
+      })) || []
+    );
+  return [];
+};
+
+export const getInRequestsDash = (state) => state.in_requests_dash;
+
+export const getNotAssociatedAccs = (state) => {
+  if (Object.keys(state.overview).length)
+    return state.overview.listNotAssociatePartnerAccount || [];
+  else return [];
+};
+
+export const getAllVouchers = (state) => {
+  if (Object.keys(state.overview).length)
+    return (
+      state.overview.vouchers.map((e) => ({
+        ...e,
+        label: `${capitalize(
+          e.parceiro.friendly_name
+        )} - ${formatVoucherDescription(
+          e.discount,
+          e.type_discount
+        )} | CÓD: ${e.number.toUpperCase()}`,
+      })) || []
+    );
+  else return [];
+};
