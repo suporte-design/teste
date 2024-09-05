@@ -180,15 +180,13 @@ try {
     console.log('Houve um error', error)
 }
 </script>
+
 <style scoped>
 .platform-ios .section-products {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 
-
 .products-container {
-    margin-bottom: 100px;
-    padding-bottom: 100px;
     margin-top: 20px;
 }
 
@@ -351,5 +349,12 @@ h6 {
         grid-template-columns: repeat(3, 1fr);
         gap: 3rem;
     }
+}
+</style>
+<style>
+.platform-ios .section-products .products-container {
+    margin-bottom: 100px;
+    padding-bottom: 100px;
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>
