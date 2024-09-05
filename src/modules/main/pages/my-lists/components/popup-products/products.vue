@@ -352,9 +352,9 @@ h6 {
 }
 </style>
 <style>
-.platform-ios .section-products .products-container {
-    margin-bottom: 100px;
-    padding-bottom: 100px;
+.mobile .section-products .products-container {
+    margin-bottom: 60px;
+    padding-bottom: 60px;
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>
