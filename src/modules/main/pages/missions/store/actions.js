@@ -1,5 +1,6 @@
 import * as types from "@/modules/main/pages/missions/store/mutation-types";
 import {
+  notifyError,
   showNotifyFailToResponses,
   showFailMessages,
 } from "@/shared/helpers/notify";
@@ -340,6 +341,29 @@ export const fetchDownloadSignedTerm = ({}, payload) => {
         );
         resolve(response.data);
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        if (error.response && error.response.data instanceof Blob) {
+          // Convert Blob to JSON
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const errorData = JSON.parse(reader.result);
+              showFailMessages(errorData.errors);
+              reject(errorData);
+            } catch (parseError) {
+              notifyError("Failed to parse error response");
+              reject(parseError);
+            }
+          };
+          reader.onerror = () => {
+            notifyError("Failed to read error response");
+            reject(reader.error);
+          };
+          reader.readAsText(error.response.data);
+        } else {
+          notifyError("Preencha seus dados");
+          reject(error);
+        }
+      });
   });
 };

@@ -7,6 +7,7 @@ import {
   fullNameRule,
   requiredRule,
   slugRule,
+  validateAlphaNumericInput,
 } from "./validatons";
 import i18n from "@/i18n/wrappers/i18n";
 
@@ -113,7 +114,7 @@ export const formFields = [
       {
         index: 3,
         group: "pj",
-        name: "pf_cpf",
+        name: "pj_pf_cpf",
         value: "",
         type: "text",
         label: t("signup.fields.document_cpf_contact"),
@@ -153,6 +154,7 @@ export const formFields = [
         rules: [
           (val) => requiredRule(val, "identificador"),
           (val) => slugRule(val),
+          (val) => validateAlphaNumericInput(val)
         ],
       },
     ],

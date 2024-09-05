@@ -18,7 +18,11 @@ export default {
     .cpf()
     .required()
     .label(labels.document_cpf),
-  document_cpf_no_required: yup.string().cpf().label(labels.document_cpf),
+  document_cpf_no_required: yup
+    .string()
+    .cpf()
+    .required()
+    .label(labels.document_cpf),
   document_cpf_pix: yup.string().testCPFPix().label(labels.document_cpf),
   phone_pix: yup.string().required().testPhonePix().label(labels.phone),
   document_pj: yup.string().cnpj().required().label(labels.document_pj),

@@ -86,4 +86,7 @@ export default {
   },
 
   association_success: "Inscrição realizada com sucesso!",
+
+  cpf_is_required: "O campo CPF é requerido",
+  cpf_is_invalid: "CPF inválido",
 };
