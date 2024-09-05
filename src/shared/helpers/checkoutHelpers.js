@@ -1,8 +1,12 @@
 import { notifySuccess, notifyError } from "@/shared/helpers/notify";
 import ClipboardJS from "clipboard";
 
-export const copyLink = (content) => {
-  const clipboard = new ClipboardJS(".copy-btn", {
+export const copyLink = (content, event) => {
+  // alert(content);
+
+  const triggerElement = event.currentTarget;
+
+  const clipboard = new ClipboardJS(triggerElement, {
     text: () => content,
   });
 

@@ -136,11 +136,18 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
   };
 };
 
+export const showButtonByAlcadas = (alcadas, routeName) =>
+  Object.values(alcadas).includes(routeName);
+
 /**
- * @param state
- * @return {null|{series, value}}
+ * @param {*} state
+ * @param {*} getters
+ * @param {*} rootState
+ * @param {*} rootGetter
  */
-export const rewardWidgets = (state) => {
+export const rewardWidgets = (state, getters, rootState, rootGetter) => {
+  const alcadas = rootGetter["views/getAlcadas"];
+
   let conf = {
     on_request: state.on_request,
     tooltip_message: "",
@@ -196,15 +203,19 @@ export const rewardWidgets = (state) => {
       type: "number",
       link: "my-points/award",
       tooltip_message: "dashboard.tooltip_message.reward_points_balance",
-      button_title: "dashboard.reward_rescue_button",
-      button_icon: "payments",
+      button_title: showButtonByAlcadas(alcadas, "my-points.award")
+        ? "dashboard.reward_rescue_button"
+        : "",
+      button_icon: showButtonByAlcadas(alcadas, "my-points.award")
+        ? "payments"
+        : "",
     },
     {
       ...conf,
       title: "dashboard.reward_points_expired",
       icon: "expired.png",
       identifier: "points_expired_or_expires",
-      classes: ['widget-points-expired-or-expires'],
+      classes: ["widget-points-expired-or-expires"],
       value: state.reward_points_expired || 0,
       sub_label: "(nos próximos 3 meses)",
       reward_points_expired_soon: state.reward_points_expired_soon || 0,
@@ -215,10 +226,7 @@ export const rewardWidgets = (state) => {
     },
   ];
 
-  if ( 
-    !state.reward_points_expired &&
-    !state.reward_points_expired_soon
-  ) {
+  if (!state.reward_points_expired && !state.reward_points_expired_soon) {
     const getIndexPointsExpiredOrExpires = data.findIndex(
       (find) => find.identifier === "points_expired_or_expires"
     );
