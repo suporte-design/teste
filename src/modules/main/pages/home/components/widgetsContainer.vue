@@ -37,12 +37,23 @@
   >
     <q-linear-progress color="dark" indeterminate v-if="progress" />
     <div
-      class="column wc items-center relative-position"
+      class="column items-center relative-position"
       v-for="(v, n) in widgets"
       :key="`none-${n}`"
+      :class="{
+        'col-md-6': widgets.length == 2 && $q.screen.width > 900,
+        'col-md-4': widgets.length == 3 && $q.screen.width > 900,
+        'col-md-3': widgets.length == 4 && $q.screen.width > 900,
+        'col-md-2': widgets.length == 5 && $q.screen.width > 900,
+        wc: $q.screen.width <= 900,
+      }"
+      :style="{
+        borderLeft:
+          n != 0 && $q.screen.width > 900 ? `1px solid #ecedee` : 'none',
+      }"
     >
-      <span class="widget-separator" />
       <widget
+        :length="widgets.length"
         :button_title="v.button_title"
         :skeleton="v.on_request"
         :details="v.details"
