@@ -538,57 +538,6 @@ export const fetchRewardCreditsUnderAnalysis = ({ commit }, payload) => {
   });
 };
 
-export const fetchRewardPointsReceived = ({ commit }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .rewardPointsReceived({ ...payload })
-      .then(async (resource) => {
-        commit(types.SET_POINTS_RECEIVED, resource);
-        resolve();
-      })
-      .catch((error) => reject(error));
-  });
-};
-
-export const fetchRewardPointsExpireSoon = ({ commit }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .rewardPointsExpireSoon({ ...payload }, { inNexMonths: 3 })
-      .then(async (resource) => {
-        commit(types.SET_POINTS_EXPIRED_SOON, resource);
-        resolve();
-      })
-      .catch((error) => reject(error));
-  });
-};
-
-export const fetchRewardPointsExpired = ({ commit }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .rewardPointsExpired({ ...payload })
-      .then(async (resource) => {
-        commit(types.SET_POINTS_EXPIRED, resource);
-        resolve();
-      })
-      .catch((error) => reject(error));
-  });
-};
-
-export const fetchRewardPointsRescued = ({ commit }, payload) => {
-  return new Promise((resolve, reject) => {
-    services.home
-      .rewardPointsRescued({ ...payload })
-      .then(async (resource) => {
-        commit(types.SET_POINTS_RESCUE, resource);
-        resolve();
-      })
-      .catch((error) => {
-        showNotifyFailToResponses(error);
-        reject(error);
-      });
-  });
-};
-
 export const fetchWidgetsServices = ({ dispatch }, payload) => {
   const payloadGet = payload ? payload.getServices : {};
   const payloadPost = payload ? payload.postServices : {};
@@ -607,7 +556,7 @@ export const fetchWidgetsServices = ({ dispatch }, payload) => {
 
 export const fetchRewardBalance = ({ commit }) => {
   return new Promise((resolve, reject) => {
-    services.homeshow
+    services.home
       .rewardBalance()
       .then(async (resource) => {
         commit(types.SET_POINTS_BALANCE, resource);

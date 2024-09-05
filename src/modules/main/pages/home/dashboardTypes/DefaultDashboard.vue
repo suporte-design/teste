@@ -62,7 +62,9 @@
       <show-up
         v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
       />
+      <!---
       <checklist-banner />
+    -->
 
       <div class="row dash-grid q-col-gutter-sm" id="dash-last-row">
         <div class="col-8">
@@ -84,7 +86,7 @@
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
-import ChecklistBanner from "../../../components/checklistBanner";
+// import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
