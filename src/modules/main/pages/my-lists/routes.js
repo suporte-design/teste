@@ -1,6 +1,3 @@
-/**
- * Products routes
- */
 export default [
     {
       path: "my-lists",

@@ -43,15 +43,17 @@ const isLoadingAddingToFavorites = ref(false);
 const refProductContent = ref(null)
 
 const { getSelectedAllProducts } = useGetters({
-    getSelectedAllProducts: 'my_lists/getSelectedAllProducts'
+    getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
 })
 
 const { 
-    setProductsAsFavorite, setSelectedAllProducts, fetchProductsAndFilters
+    setProductsAsFavorite, setSelectedAllProducts, fetchProductsAndFilters,
+    setLoadingAddingOneProduct
  } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
+    setLoadingAddingOneProduct: 'my_lists/setLoadingAddingOneProduct'
 })
 
 watch(getSelectedAllProducts, (newValue) => {
@@ -70,7 +72,6 @@ watch(getSelectedAllProducts, (newValue) => {
 const price = (price) => {
     return `R$ ${Number(price).toFixed(2)}`
 }
-
 
 // Função para adicionar o produto ao array de produtos selecionados
 const addProductInAllSelected = () => {
@@ -107,6 +108,8 @@ const multipleSelectionIsEnabled = () => {
 const addToFavorite = async () => {
     if ( multipleSelectionIsEnabled() ) return;
 
+    setLoadingAddingOneProduct(true)
+
     iconName.value = 'favorite';
 
     isLoadingAddingToFavorites.value = true
@@ -123,6 +126,7 @@ const addToFavorite = async () => {
     } catch (error) {
         console.error('Houve um erro ao salvar favorito', error)
     } finally {
+        setLoadingAddingOneProduct(false)
         isLoadingAddingToFavorites.value = false
         iconName.value = 'favorite_border'
         refProductContent.value.classList.remove('flipnet-opacity')

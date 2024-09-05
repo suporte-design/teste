@@ -13,13 +13,13 @@
               align="left"
               narrow-indicator
             >
-              <q-tab name="mails" label="Favoritos" class="q-pt-md" />
+              <q-tab name="favorites" label="Favoritos" class="q-pt-md" />
             </q-tabs>
     
             <q-separator />
     
             <q-tab-panels v-model="tab" animated>
-              <q-tab-panel name="mails">
+              <q-tab-panel name="favorites">
                 <ActionButtons />
                 <FavoritesProducts :my_lists_component="true" class="favorites" />
               </q-tab-panel>
@@ -36,7 +36,7 @@ import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
 //Components Vue
 
-const tab = ref('mails');
+const tab = ref('favorites');
 
 </script>
 <style scoped>

@@ -26,6 +26,8 @@ export const getOrderBy = ({ order_by }) => order_by
 
 export const getLoading = ({ loading_searching }) => loading_searching
 
+export const getLoadingAddingOneProduct = ({ loading_adding_one_product }) => loading_adding_one_product
+
 export const getCurrentPage = ({ current_page }) => current_page
 
 export const getPagination = ({ products }) => {

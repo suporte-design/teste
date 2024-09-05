@@ -129,8 +129,6 @@ export default {
         ? pix_cpf_cnpj.value
         : currentValue.value;
 
-      console.log({ type: value, content: content });
-
       in_request.value = true;
       updateUserPartnerPix({ type: value, content: content })
         .then(() => {

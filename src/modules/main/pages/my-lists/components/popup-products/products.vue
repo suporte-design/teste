@@ -21,7 +21,11 @@
                     <span> {{ getSelectedAllProducts.length }} Produtos</span>
                     <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
                 </q-btn>
-               <div class="toolbar-inner" v-if="products.length">   
+               <div 
+                class="toolbar-inner" 
+                :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
+                v-if="products.length"
+               >   
                     <OrderBy />   
                     <q-checkbox 
                         v-model="modelMultipleSelected" 
@@ -66,7 +70,7 @@ const labelMultipleSelected = ref('Selecionar todos');
 
 const { 
     partner, getProducts, getPagination, influencer, getCurrentPage,
-    getSelectedAllProducts, getDrawer
+    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct
  } = useGetters({
     partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
@@ -74,7 +78,8 @@ const {
     influencer: 'account/getPartnerAccount',
     getCurrentPage: 'my_lists/getCurrentPage',
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
-    getDrawer: 'my_lists/getDrawer'
+    getDrawer: 'my_lists/getDrawer',
+    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct'
 })
 
 const { 
@@ -175,14 +180,13 @@ try {
     console.log('Houve um error', error)
 }
 </script>
+
 <style scoped>
-.section-products {
+.platform-ios .section-products {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-    padding-bottom: 50px;
 }
 
 .products-container {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     margin-top: 20px;
 }
 
@@ -345,5 +349,12 @@ h6 {
         grid-template-columns: repeat(3, 1fr);
         gap: 3rem;
     }
+}
+</style>
+<style>
+.mobile .section-products .products-container {
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>
