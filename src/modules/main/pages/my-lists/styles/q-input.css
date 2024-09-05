@@ -1,0 +1,6 @@
+:deep(.q-field__control),
+:deep(.q-field__control-container),
+:deep(.q-field__native) ,
+:deep(.q-field__marginal) {
+    height: 42px
+}

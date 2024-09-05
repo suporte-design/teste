@@ -644,7 +644,9 @@ export const fetchPointsSummary = ({ dispatch }, { payload, visibility }) => {
             pointsSummary: false,
           });
         });
-    else resolve();
+    else {
+      resolve();
+    }
   });
 };
 
@@ -798,9 +800,6 @@ export const fetchAssociateWithValidation = ({}, payload) => {
 export const handleDashboardServices = ({ dispatch }, filter) => {
   dispatch("fetchOverview", filter);
   dispatch("fetchTotalOrders", filter);
-  dispatch("setInRequestDash", {
-    pointsSummary: true,
-  });
 };
 
 /**
@@ -819,7 +818,6 @@ export const fetchOverview = ({ dispatch }, payload) => {
         resolve(response);
         dispatch("setInRequestDash", {
           companies: false,
-          pointsSummary: false,
           points: false,
         });
       })
