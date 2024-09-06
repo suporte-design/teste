@@ -142,12 +142,12 @@ onMounted(() => {
   fetchSpread();
   fetchOverview({
     ["filter[fields]"]:
-      "vouchers,linkStores," +
-      (getSwitchCompanies() ? "listCompaniesPartnerRegistered" : ""),
+      "vouchers,linkStores" +
+      (getSwitchCompanies() ? ",listCompaniesPartnerRegistered" : ""),
   });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["show_dash_bar", "widgets_control"],
+    keys: ["show_dash_bar", "dash_widgets"],
   });
 });
 </script>
