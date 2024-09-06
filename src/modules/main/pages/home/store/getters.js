@@ -148,105 +148,101 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
  * @param {*} rootGetter
  */
 export const rewardWidgets = (state, getters, rootState, rootGetter) => {
-  const params = rootGetter["account/getParams"];
+  // Obtém parâmetros de "account/getParams" ou define como objeto vazio
+  const params = rootGetter["account/getParams"] || {};
 
-  const widgetsControl = params.dash_widgets?.value || {
-    dash_card_tot_sales: 0,
-    dash_card_credits_received: 0,
-    dash_card_credits_redeem: 0,
-    dash_card_available: 0,
-  };
-
-  let conf = {
+  // Configuração base para cada widget
+  const baseConf = {
     on_request: state.on_request,
     tooltip_message: "",
     series: [{ x: 0, y: 0 }],
-    details: {
-      current: 0,
-      past: 0,
-      percent: 0,
-    },
-    feeling: "Z",
+    details: { current: 0, past: 0, percent: 0 },
+    feeling: "Z", // Um estado de "sentimento" padrão, não especificado
   };
 
-  let data = [
-    {
-      ...conf,
-      title: "dashboard.reward_total_sales",
-      icon: "total_sales.png",
-      value: state.reward_total_sales || 0,
-      total_orders: state.reward_total_orders || 0,
-      type: "number",
-      link: "sales",
-      tooltip_message: "dashboard.tooltip_message.reward_total_sales",
-      button_title: "dashboard.reward_sales_button",
-      button_icon: "receipt_long",
-      show: widgetsControl.dash_card_tot_sales,
-    },
-    {
-      ...conf,
-      title: "dashboard.reward_points_received",
-      icon: "available.png",
-      value: state.points_sumary.points_received || 0,
-      credits_under_analysis: state.points_sumary.points_to_be_released || 0,
-      type: "number",
-      link: "my-points/extracts",
-      tooltip_message: "dashboard.tooltip_message.reward_points_received",
-      button_title: "dashboard.reward_extract_button",
-      button_icon: "receipt_long",
-      show: widgetsControl.dash_card_credits_received,
-    },
-    {
-      ...conf,
-      title: "dashboard.reward_points_rescue",
-      icon: "rescued.png",
-      value: state.points_sumary.points_rescued || 0,
-      type: "number",
-      tooltip_message: "dashboard.tooltip_message.reward_points_rescue",
-      button_title: "",
-      button_icon: "",
-      show: widgetsControl.dash_card_credits_redeem,
-    },
-    {
-      ...conf,
-      title: "dashboard.reward_points_balance",
-      icon: "total.png",
-      value: state.points_sumary.balance || 0,
-      type: "number",
-      link: "my-points/award",
-      tooltip_message: "dashboard.tooltip_message.reward_points_balance",
-      button_title: "dashboard.reward_rescue_button",
-      button_icon: "payments",
-      show: widgetsControl.dash_card_available,
-    },
-    {
-      ...conf,
+  // Desestruturação dos dados do estado para facilitar o acesso
+  const {
+    reward_total_sales = 0,
+    reward_total_orders = 0,
+    points_sumary: {
+      points_received = 0,
+      points_to_be_released = 0,
+      points_rescued = 0,
+      balance = 0,
+      points_expired = 0,
+      points_expire_soon = 0,
+    } = {},
+  } = state;
+
+  // Controle padrão para os widgets, caso os parâmetros não estejam definidos
+  const defaultWidgetsControl = {
+    dash_card_tot_sales: { show: 0 },
+    dash_card_credits_received: { show: 0 },
+    dash_card_credits_redeem: { show: 0 },
+    dash_card_available: { show: 0 },
+  };
+
+  // Obtém o controle dos widgets dos parâmetros ou usa o padrão
+  const widgetsControl = Object.fromEntries(
+    Object.entries(params.dash_widgets?.value || defaultWidgetsControl).filter(
+      ([, item]) => item && item.show == 1 // Filtra apenas os widgets com "show" ativo
+    )
+  );
+
+  // Função auxiliar para criar um widget com base em parâmetros
+  const createWidget = (key, icon, value, extra = {}) => {
+    const widget = widgetsControl[key];
+    return {
+      ...baseConf, // Configurações base
+      title: widget.title,
+      icon,
+      value,
+      tooltip_message: widget.tooltip_message,
+      button_title: widget.button_title,
+      button_icon: widget.button_icon,
+      link: widget.link || "",
+      show: widget.show, // Mostra o widget ou não
+      ...extra, // Adiciona qualquer dado extra específico do widget
+    };
+  };
+
+  // Mapeia os widgets com base nas chaves definidas em "widgetsControl"
+  const data = Object.keys(widgetsControl).map((key) => {
+    switch (key) {
+      case "dash_card_tot_sales":
+        return createWidget(key, "total_sales.png", reward_total_sales, {
+          total_orders: reward_total_orders,
+        });
+      case "dash_card_credits_received":
+        return createWidget(key, "available.png", points_received, {
+          credits_under_analysis: points_to_be_released,
+        });
+      case "dash_card_credits_redeem":
+        return createWidget(key, "rescued.png", points_rescued);
+      case "dash_card_available":
+        return createWidget(key, "total.png", balance);
+      default:
+        return null; // Ignora chaves desconhecidas
+    }
+  });
+
+  // Se há pontos expirados ou a expirar em breve, adiciona um widget extra
+  if (points_expired || points_expire_soon) {
+    data.push({
+      ...baseConf,
       title: "dashboard.reward_points_expired",
       icon: "expired.png",
       identifier: "points_expired_or_expires",
       classes: ["widget-points-expired-or-expires"],
-      value: state.points_sumary.points_expired || 0,
+      value: points_expired,
       sub_label: "(nos próximos 3 meses)",
-      reward_points_expired_soon: state.points_sumary.points_expire_soon || 0,
+      reward_points_expired_soon: points_expire_soon,
       type: "number",
       tooltip_message: "dashboard.tooltip_message.reward_points_expired",
       button_title: "",
       button_icon: "",
-    },
-  ];
-
-  if (
-    !state.points_sumary.points_expired &&
-    !state.points_sumary.points_expire_soon
-  ) {
-    const getIndexPointsExpiredOrExpires = data.findIndex(
-      (find) => find.identifier === "points_expired_or_expires"
-    );
-
-    data.splice(getIndexPointsExpiredOrExpires, 1);
+    });
   }
-
-  data = data.filter((filter) => filter.show);
 
   return data;
 };
@@ -372,18 +368,7 @@ export const getTotalVisitors = ({ visitors_totals, on_request }) => {
 };
 
 export const getWidgets = (state, getters) => {
-  /*
-  if (getters.getDashboardMode === "commission") {
-    return [
-      getters.getTotalVisitors,
-      getters.getTotalOrderQuantity,
-      getters.getTotalOrderSum,
-      getters.getTotalCommissionOpened,
-    ];
-  } else {
-    return getters.rewardWidgets;
-  }
-  */ return getters.rewardWidgets;
+  return getters.rewardWidgets;
 };
 
 /**
