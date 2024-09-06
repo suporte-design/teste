@@ -150,7 +150,7 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
 export const rewardWidgets = (state, getters, rootState, rootGetter) => {
   const params = rootGetter["account/getParams"];
 
-  const widgetsControl = params.widgets_control?.value || {
+  const widgetsControl = params.dash_widgets?.value || {
     dash_card_tot_sales: 0,
     dash_card_credits_received: 0,
     dash_card_credits_redeem: 0,
