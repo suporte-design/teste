@@ -1,5 +1,11 @@
 <template>
-  <q-dialog persistent>
+  <q-btn
+    color="black"
+    label="Inscrever-se"
+    class="full-width"
+    @click="modal = true"
+  />
+  <q-dialog persistent v-model="modal">
     <q-card style="width: 520px">
       <q-bar class="bg-black">
         <q-space />
@@ -110,11 +116,11 @@
 import GetCodeComponent from "@/modules/main/pages/account/children/verification-components/GetCodeComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import quillEditor from "@/modules/main/components/quillEditor";
-import { defineProps, defineEmits, reactive, ref } from "vue";
+import { defineProps, reactive, ref } from "vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { useI18n } from "vue-i18n";
 
-const emit = defineEmits(["closeModal"]);
+// const emit = defineEmits(["closeModal"]);
 
 const props = defineProps({
   data: {
@@ -261,13 +267,18 @@ const resend = (email) => {
 
 function successSubscription() {
   handleDashboardServices();
-
   notifySuccess(t("account.association_success"));
   code.value = "";
   secret.value = "";
   step.value = 0;
-  emit.closeModal();
+  closeModalFn();
 }
+
+const modal = ref(false);
+
+const closeModalFn = () => {
+  modal.value = false;
+};
 
 function setCode(e) {
   code.value = e;

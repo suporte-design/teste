@@ -14,16 +14,10 @@
           class="text-uppercase text-weight-bolder text-center"
           style="font-size: 14pt"
         >
-          {{ data.nome }}
+          {{ data.nome }} {{ modal }}
         </div>
       </q-item-label>
     </div>
-
-    <ModalFlipPartnerSubscribe
-      :data="data"
-      @closeModal="modal = false"
-      v-model="modal"
-    />
   </q-card>
   <div class="q-pa-sm" style="margin-top: -65px">
     <q-card-actions class="row q-col-gutter-sm" v-if="!isMobile">
@@ -44,12 +38,7 @@
           'col-6': hasLinkStore(),
         }"
       >
-        <q-btn
-          color="black"
-          label="Inscrever-se"
-          class="full-width"
-          @click="modal = true"
-        />
+        <ModalFlipPartnerSubscribe :data="data" />
       </div>
     </q-card-actions>
     <q-card-actions
@@ -68,12 +57,7 @@
         />
       </div>
       <div class="col-12">
-        <q-btn
-          color="black"
-          label="Inscrever-se"
-          class="full-width"
-          @click="modal = true"
-        />
+        <ModalFlipPartnerSubscribe :data="data" />
       </div>
     </q-card-actions>
   </div>
@@ -81,7 +65,7 @@
 
 <script setup>
 import ModalFlipPartnerSubscribe from "./ModalFlipPartnerSubscribe.vue";
-import { ref, defineProps } from "vue";
+import { defineProps } from "vue";
 import { useQuasar } from "quasar";
 
 const props = defineProps({
@@ -91,7 +75,6 @@ const props = defineProps({
   },
 });
 
-const modal = ref(false);
 const $q = useQuasar();
 const isMobile = $q.screen.width < 700;
 
