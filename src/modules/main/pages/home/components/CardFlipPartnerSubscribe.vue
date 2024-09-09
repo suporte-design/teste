@@ -14,7 +14,7 @@
           class="text-uppercase text-weight-bolder text-center"
           style="font-size: 14pt"
         >
-          {{ data.nome }} {{ modal }}
+          {{ data.nome }}
         </div>
       </q-item-label>
     </div>
