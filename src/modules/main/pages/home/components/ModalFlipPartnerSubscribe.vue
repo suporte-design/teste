@@ -1,7 +1,8 @@
 <template>
   <q-btn
-    color="black"
-    label="Inscrever-se"
+    v-if="show"
+    :color="color"
+    :label="label"
     class="full-width"
     @click="modal = true"
   />
@@ -130,6 +131,18 @@ const props = defineProps({
   showActions: {
     type: Boolean,
     default: true,
+  },
+  show: {
+    type: Boolean,
+    default: true,
+  },
+  color: {
+    type: String,
+    default: "black",
+  },
+  label: {
+    type: String,
+    default: "label",
   },
 });
 
