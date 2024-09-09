@@ -317,7 +317,6 @@ export const validatePix = ({}, payload) => {
     .then((res) => {
       if (res.status) return true;
       else {
-        console.log(res.message);
         return false || res.message;
       }
     })

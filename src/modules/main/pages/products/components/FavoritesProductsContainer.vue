@@ -1,13 +1,14 @@
 <template>
   <div class="row justify-center q-mb-lg q-mt-lg q-mr-sm q-ml-sm">
     <search-bar
+      v-if="!my_lists_component"
       @updated="onSearchValueUpdated"
       :expanded="true"
       :disabled="in_request"
       :placeholder="$t('products.search_product')"
     />
   </div>
-  <div class="row" :class="$q.platform.is.mobile ? '' : 'q-mr-xl q-ml-xl'">
+  <div v-if="!my_lists_component" class="row" :class="$q.platform.is.mobile ? '' : 'q-mr-xl q-ml-xl'">
     <span class="alert-label" v-html="$t('products.alert_label')" />
   </div>
   <products-skeleton v-if="in_request"></products-skeleton>
@@ -41,6 +42,13 @@ export default {
   name: "FavoritesProductsContainer",
 
   emits: ["noFavoriteProducts"],
+
+  props: {
+    my_lists_component: {
+      type: Boolean,
+      default: false
+    }
+  },  
 
   components: { Pagination, CardInfo, Products, ProductsSkeleton, SearchBar },
 

@@ -113,15 +113,17 @@ export const fetchFavoriteProductsAction = ({ dispatch, state }, payload) => {
  * @param dispatch
  * @param prod_id
  */
-export const setProductsAsFavorite = ({ dispatch }, { prod_id }) => {
-  new Promise((resolve, reject) => {
-    services.products
-      .saveFavorite({ prod_ids: [prod_id] })
-      .then(() => {
-        dispatch("refreshProducts").finally(() => resolve());
-      })
-      .catch(() => reject());
-  });
+export const setProductsAsFavorite = async ({ dispatch }, { prod_ids }) => {
+  try {
+    // Chama o serviço para salvar os produtos favoritos
+    await services.products.saveFavorite({ prod_ids: prod_ids });
+
+    // Atualiza os produtos após salvar
+    await dispatch("refreshProducts");
+  } catch (error) {
+    console.error('Erro ao salvar produtos como favoritos:', error);
+    throw error
+  }
 };
 
 /**

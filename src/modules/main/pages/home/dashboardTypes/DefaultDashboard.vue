@@ -2,7 +2,9 @@
   <div v-if="initialized">
     <div>
       <div class="q-mb-lg">
-        <ClustersAndShareComponent v-if="showCluster && oneOrMoreEnabledPartiesCluster" />
+        <ClustersAndShareComponent
+          v-if="showCluster && oneOrMoreEnabledPartiesCluster"
+        />
       </div>
 
       <pending-docs />
@@ -60,7 +62,9 @@
       <show-up
         v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
       />
+      <!---
       <checklist-banner />
+    -->
 
       <div class="row dash-grid q-col-gutter-sm" id="dash-last-row">
         <div class="col-8">
@@ -80,8 +84,9 @@
 
 <script setup>
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
+import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
-import ChecklistBanner from "../../../components/checklistBanner";
+// import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
@@ -112,27 +117,38 @@ const { params, hasSpread, dashboard_mode, partner } = useGetters({
   partner: "partner/getPartner",
 });
 
-const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } = useActions({
-  fetchSpread: "home/fetchSpread",
-  fetchRewardLayout: "home/fetchRewardLayout",
-  fetchParametersByKeys: "account/fetchParametersByKeys"
-});
+const { fetchSpread, fetchRewardLayout, fetchParametersByKeys, fetchOverview } =
+  useActions({
+    fetchSpread: "home/fetchSpread",
+    fetchRewardLayout: "home/fetchRewardLayout",
+    fetchParametersByKeys: "account/fetchParametersByKeys",
+    fetchOverview: "home/fetchOverview",
+  });
 
-watch(() => params.value, (newValue) => {
-  const cluster = newValue?.show_dash_bar?.value;
-
-  showCluster.value = cluster?.show_bar;
-
-  oneOrMoreEnabledPartiesCluster.value = cluster?.show_cupom || 
-  cluster?.show_store || cluster?.show_level || cluster?.show_level_detail;
-})
+watch(
+  () => params.value,
+  (newValue) => {
+    const cluster = newValue?.show_dash_bar?.value;
+    showCluster.value = cluster?.show_bar;
+    oneOrMoreEnabledPartiesCluster.value =
+      cluster?.show_cupom ||
+      cluster?.show_store ||
+      cluster?.show_level ||
+      cluster?.show_level_detail;
+  }
+);
 
 onMounted(() => {
   fetchSpread();
+  fetchOverview({
+    ["filter[fields]"]:
+      "vouchers,linkStores" +
+      (getSwitchCompanies() ? ",listCompaniesPartnerRegistered" : ""),
+  });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["show_dash_bar"]
-  })
+    keys: ["show_dash_bar", "dash_widgets"],
+  });
 });
 </script>
 

@@ -109,9 +109,6 @@ async function onSubmit() {
     await recaptchaLoaded();
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
-    console.log(recaptchaToken);
-
-    console.log("SIGNUP: save utms", props.utmParams);
 
     storeSignUp({
       ...filteredData,

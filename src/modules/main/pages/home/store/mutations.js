@@ -71,9 +71,9 @@ export default {
   [types.SET_POINTS_RESCUE](state, reward_points_rescue) {
     state.reward_points_rescue = reward_points_rescue;
   },
-  
+
   [types.SET_POINTS_EXPIRED_SOON](state, reward_points_expired_soon) {
-    state.reward_points_expired_soon = reward_points_expired_soon
+    state.reward_points_expired_soon = reward_points_expired_soon;
   },
 
   [types.SET_POINTS_EXPIRED](state, reward_points_expired) {
@@ -155,5 +155,9 @@ export default {
 
   [types.SET_NOT_ASSOCIATED_ACCS](state, data) {
     state.not_associated_accs = data;
+  },
+
+  [types.SET_OVERVIEW](state, data) {
+    state.overview = data;
   },
 };

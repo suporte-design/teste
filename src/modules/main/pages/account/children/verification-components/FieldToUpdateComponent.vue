@@ -166,8 +166,6 @@ export default defineComponent({
           errorMessage.value =
             props.field.type == "email" ? errors.email[0] : errors.celular[0];
 
-          console.log(errorMessage.value);
-
           isValid.value = false;
         });
     };
