@@ -38,7 +38,11 @@
           'col-6': hasLinkStore(),
         }"
       >
-        <ModalFlipPartnerSubscribe :data="data" />
+        <ModalFlipPartnerSubscribe
+          :data="data"
+          :show="true"
+          :label="'Inscrever-se'"
+        />
       </div>
     </q-card-actions>
     <q-card-actions
@@ -57,7 +61,11 @@
         />
       </div>
       <div class="col-12">
-        <ModalFlipPartnerSubscribe :data="data" />
+        <ModalFlipPartnerSubscribe
+          :data="data"
+          :show="true"
+          :label="'Inscrever-se'"
+        />
       </div>
     </q-card-actions>
   </div>
