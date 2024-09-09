@@ -75,27 +75,62 @@ export const fetchPartnerBySlugAction = ({ dispatch }, payload) => {
       });
   });
 };
+
+import {
+  cacheHandler,
+  // setCache,
+} from "@/shared/helpers/cache/sessionCacheHelper";
+
 /**
- * action to fetch partner data from session
+ * Action to fetch partner data from session.
  *
  * @param dispatch
- * @param state
  * @returns {Promise<unknown>}
  */
 export const fetchPartnerAction = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
-    services.partner
-      .parent()
-      .then(async (response) => {
-        await dispatch("setPartnerAction", response);
-        await dispatch("fetchParametersToPartnerAction", {
-          partnerSlug: response.slug,
-        });
-        resolve();
+    const prefix = "parent"; // Prefixo que será usado para o cache
+
+    cacheHandler(prefix, {
+      onCacheHit: async (cachedData) => {
+        try {
+          // Despachar a ação setPartnerAction com os dados do cache
+          await dispatch("setPartnerAction", cachedData);
+          // Despachar a ação fetchParametersToPartnerAction com o partnerSlug do cache
+          await dispatch("fetchParametersToPartnerAction", {
+            partnerSlug: cachedData.slug,
+          });
+          resolve(); // Resolver a Promise, pois os dados foram carregados do cache
+        } catch (error) {
+          reject(error); // Rejeitar a Promise em caso de erro
+        }
+      },
+    })
+      .then((cacheResult) => {
+        if (!cacheResult.isCacheHit) {
+          // Caso não haja cache, fazer a requisição à API
+          services.partner
+            .parent()
+            .then(async (response) => {
+              try {
+                // Armazenar o resultado no cache
+                // setCache(prefix, response);
+                // Despachar as ações com os dados obtidos da API
+                await dispatch("setPartnerAction", response);
+                await dispatch("fetchParametersToPartnerAction", {
+                  partnerSlug: response.slug,
+                });
+                resolve(); // Resolver a Promise com sucesso
+              } catch (error) {
+                reject(error); // Rejeitar a Promise em caso de erro
+              }
+            })
+            .catch((error) => {
+              reject(error); // Rejeitar a Promise se a requisição falhar
+            });
+        }
       })
-      .catch((error) => {
-        reject(error);
-      });
+      .catch(reject); // Rejeitar a Promise em caso de erro no cacheHandler
   });
 };
 
