@@ -21,6 +21,8 @@
                                     v-else
                                     v-model="drawer"
                                     show-if-above
+                                    no-swipe-open
+                                    no-swipe-close
                                     :width="300"
                                     @hide="drawerHide"
                                 >   
@@ -119,6 +121,10 @@
     .drawer-header h2 {
         font-size: clamp(16px, 4vw, 17px);
         font-weight: 400
+    }
+
+    :deep(.q-drawer__backdrop) {
+        overflow: hidden;
     }
 
     :deep(.q-drawer) {
