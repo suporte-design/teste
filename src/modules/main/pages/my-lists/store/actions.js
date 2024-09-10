@@ -154,9 +154,8 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
     await fetchProducts({ dispatch }, payload)
 
     // Só busca os filtros quando o usuário usar o input 'Busque por produtos'
-    // text_search: é o valor digitado pelo usuário
     // researching_product: é o loading (true) enquanto busca os produtos após usar 'Busque por produtos'
-    if ( text_search !== '' && researching_product ) {
+    if ( researching_product ) {
         const payloadGetFilters = {
             parent_id: parent_ids[0],
             params: `?prod=${text_search}`

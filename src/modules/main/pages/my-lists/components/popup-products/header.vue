@@ -77,11 +77,11 @@ const submitSearch = async () => {
     setLoading(true)
     setResearchingProduct(true)
 
-    const filterLikes = { 
+    const filterLikes = searchText.value.length > 0 ? { 
         name: searchText.value,
         description: searchText.value,
         short_description: searchText.value
-    }
+    } : {}
 
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
