@@ -1,26 +1,10 @@
 <template>
     <div class="filter">
 
-        <div class="column filter-child">
-            <q-skeleton type="text" width="40%" height="25px" />
-            <q-skeleton class="brands-searchbar" animation="wave" />
-            <div class="brands">
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-            </div>
+        <div v-for="item in 4" class="column filter-child" :key="item">
+            <q-skeleton animation="wave" />
         </div>
-        <div class="column filter-child">
-            <q-skeleton type="text" width="40%" height="25px" />
-            <q-skeleton class="brands-searchbar" animation="wave" />
-            <div class="brands">
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-                <q-skeleton height="21px" animation="wave" />
-            </div>
-        </div>
+
     </div>
 </template>
 <style scoped>
@@ -40,13 +24,12 @@
     margin-bottom: 5px;
 }
 
-.brands-searchbar {
-    height: 40px;
-    margin: 14px 0px;
+.filter-child .q-skeleton {
+    height: 32px;
 }
 
 .brands {
     display: grid;
-    gap: 10px;
+    gap: 7px;
 }
 </style>

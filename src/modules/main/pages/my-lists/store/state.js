@@ -7,6 +7,7 @@ export default {
     influencer_id: [],
     filter_likes: {},
     filter_keys: {},
+    filter_price_range: {},
     order_by: {},
     selectedFilters: {},
     select_all_products: [],
