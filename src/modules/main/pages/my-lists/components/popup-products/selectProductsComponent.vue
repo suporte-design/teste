@@ -13,7 +13,7 @@
                         <Suspense>
                             <template #default>
                                 <Sidebar 
-                                    class="col-md-4"
+                                    class="col-md-4 sidebar"
                                     v-if="$q.screen.gt.sm" 
                                     :price_range="getFilters?.price_range" 
                                 />
@@ -55,65 +55,6 @@
         </q-card>
     </q-dialog>
 </template>
-<script setup>
-import { useDialogPluginComponent } from 'quasar'
-import { defineEmits, watch, ref } from 'vue';
-import { useActions, useGetters } from 'vuex-composition-helpers';
-import { useQuasar } from 'quasar';
-
-import Sidebar from './sidebar.vue';
-import Products from './products.vue';
-import SidebarSkeleton from './skeletons/sidebar.vue';
-import ProductsSkeleton from './skeletons/products.vue';
-import Header from './header.vue'
-
-defineEmits([
-    ...useDialogPluginComponent.emits
-])
-
-const $q = useQuasar();
-
-const drawer = ref(false);
-
-const { dialogRef, onDialogCancel } = useDialogPluginComponent()
-
-const { getFilters, getLoading, getDrawer } = useGetters({
-    getFilters: 'my_lists/getFilters',
-    getLoading: 'my_lists/getLoading',
-    getDrawer: 'my_lists/getDrawer'
-})
-
-const { resetFiltersPayloads, setDrawer } = useActions({
-    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setDrawer: 'my_lists/setDrawer'
-})
-
-watch(getDrawer, (newValue) => {
-    drawer.value = newValue
-})
-
-watch(getLoading, (newValue) => {
-    const section = document.querySelector('section');
-
-    if ( newValue ) section.classList.add('flipnet-opacity')
-    else section.classList.remove('flipnet-opacity')
-})
-
-const handleScroll = (event) => {
-    const headerComponent = document.querySelector('.header-component');
-    const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
-
-    if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
-    else headerComponent.classList.remove('header-shadow')
-}
-
-const dialogHide = () => {
-    resetFiltersPayloads()
-};
-
-const drawerHide = () => setDrawer(!getDrawer)
-
-</script>
 <style scoped>
     .platform-ios .section {
         padding-bottom: 50px;
@@ -187,14 +128,27 @@ const drawerHide = () => setDrawer(!getDrawer)
     }
 
     @media ( min-width: 640px ) {
+        .q-dialog__inner--minimized .q-card {
+            overflow: hidden;
+        }
+
         :deep(.q-dialog__inner--minimized) {
             padding: 24px
         }
-         
+        
         .container {
             gap: 30px;
             margin-top: 25px;
             display: flex;
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 480px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0px;
+            align-self: flex-start;
         }
 
         :deep(.q-dialog__inner--minimized > div),
@@ -210,3 +164,62 @@ const drawerHide = () => setDrawer(!getDrawer)
         }
     }
 </style>
+<script setup>
+import { useDialogPluginComponent } from 'quasar'
+import { defineEmits, watch, ref } from 'vue';
+import { useActions, useGetters } from 'vuex-composition-helpers';
+import { useQuasar } from 'quasar';
+
+import Sidebar from './sidebar.vue';
+import Products from './products.vue';
+import SidebarSkeleton from './skeletons/sidebar.vue';
+import ProductsSkeleton from './skeletons/products.vue';
+import Header from './header.vue'
+
+defineEmits([
+    ...useDialogPluginComponent.emits
+])
+
+const $q = useQuasar();
+
+const drawer = ref(false);
+
+const { dialogRef, onDialogCancel } = useDialogPluginComponent()
+
+const { getFilters, getLoading, getDrawer } = useGetters({
+    getFilters: 'my_lists/getFilters',
+    getLoading: 'my_lists/getLoading',
+    getDrawer: 'my_lists/getDrawer'
+})
+
+const { resetFiltersPayloads, setDrawer } = useActions({
+    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
+    setDrawer: 'my_lists/setDrawer'
+})
+
+watch(getDrawer, (newValue) => {
+    drawer.value = newValue
+})
+
+watch(getLoading, (newValue) => {
+    const section = document.querySelector('section');
+
+    if ( newValue ) section.classList.add('flipnet-opacity')
+    else section.classList.remove('flipnet-opacity')
+})
+
+const handleScroll = (event) => {
+    const headerComponent = document.querySelector('.header-component');
+    const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
+
+    if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
+    else headerComponent.classList.remove('header-shadow')
+}
+
+const dialogHide = () => {
+    resetFiltersPayloads()
+};
+
+const drawerHide = () => setDrawer(!getDrawer)
+
+</script>

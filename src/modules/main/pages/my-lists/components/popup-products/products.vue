@@ -11,7 +11,32 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
-                <q-btn 
+                <q-btn-dropdown
+                    v-if="getSelectedAllProducts.length"
+                    flat no-caps
+                    class="btn-select-all-products"
+                    :label="getSelectedAllProducts.length + ' Produtos'"
+                >
+                    <q-list>
+                        <q-item clickable v-close-popup @click="saveMultipleSelected">
+                            <q-item-section avatar>
+                                <q-icon name="favorite" size="1.2rem" />
+                            </q-item-section>
+                            <q-item-section>
+                                <q-item-label>Salvar favoritos selecionados</q-item-label>
+                            </q-item-section>
+                        </q-item>
+                        <q-item clickable v-close-popup @click="cancelMultipleSelected">
+                            <q-item-section avatar>
+                                <q-icon name="close" size="1.2rem" />
+                            </q-item-section>
+                            <q-item-section>
+                                <q-item-label>Desmarcar favoritos</q-item-label>
+                            </q-item-section>
+                        </q-item>
+                    </q-list>
+                </q-btn-dropdown>
+                <!-- <q-btn 
                     flat
                     size="md"
                     @click="saveMultipleSelected" 
@@ -20,7 +45,7 @@
                 >
                     <span> {{ getSelectedAllProducts.length }} Produtos</span>
                     <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
-                </q-btn>
+                </q-btn> -->
                <div 
                 class="toolbar-inner" 
                 :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
@@ -84,7 +109,7 @@ const {
 
 const { 
     fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer
+    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
     setParentsIDs: 'my_lists/setParentsIDs',
@@ -242,6 +267,16 @@ try {
     font-size: clamp(13px, 2.5vw, 14px);
     position: relative;
     top: 0.05rem;
+}
+
+:deep(.q-item__section--avatar) {
+    min-width: fit-content;
+    padding-right: 0.5rem;
+}
+
+:deep(.q-item) {
+    min-height: 0px;
+    margin: 0.5rem 0.2rem;
 }
 
 .btn-select-all-products {
