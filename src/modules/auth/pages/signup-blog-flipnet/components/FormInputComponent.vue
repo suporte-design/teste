@@ -16,7 +16,7 @@
 
 <script setup>
 import { defineProps, ref, watch, defineEmits } from "vue";
-import { isValidFullName } from "../../../../../shared/helpers/isValid/isValidFullName";
+import { isValidFullName } from "@/shared/helpers/isValid/isValidFullName";
 
 const emit = defineEmits(["input-change"]);
 
@@ -28,26 +28,23 @@ const props = defineProps({
 });
 
 const input = ref({ ...props.stepInput });
-const inputRef = ref(null)
+const inputRef = ref(null);
 
 // Watch para monitorar mudanças no input e validar
 watch(input.value, (newValue) => {
- const inputName = input.value.name;
+  const inputName = input.value.name;
 
- inputValidation(inputName, newValue.value)
+  inputValidation(inputName, newValue.value);
 
- emit("input-change", newValue)
+  emit("input-change", newValue);
 });
-
 
 // Função de validação do input
 function inputValidation(inputName, value) {
-
-  if ( inputName === "nome" && isValidFullName(value) ) {
-    inputRef.value.resetValidation()
-  } else if ( inputName !== "nome" ) {
-    inputRef.value.resetValidation()
+  if (inputName === "nome" && isValidFullName(value)) {
+    inputRef.value.resetValidation();
+  } else if (inputName !== "nome") {
+    inputRef.value.resetValidation();
   }
-
 }
 </script>
