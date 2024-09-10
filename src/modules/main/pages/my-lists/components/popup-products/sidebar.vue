@@ -318,9 +318,8 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     display: flex;
     flex-direction: column;
     gap: 17px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    height: 100%;
+    height: 95%;
+    overflow: auto;
     position: relative;
     scrollbar-width: none
 }
