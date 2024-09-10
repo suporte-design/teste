@@ -35,6 +35,10 @@ export const setFilters = ({ commit }, payload) => {
     commit(types.SET_FILTERS, payload);
 };
 
+export const setPriceRange = ({ commit }, payload) => {
+    commit(types.SET_PRICE_RANGE, payload);
+};
+
 export const setParentsIDs = ({ commit }, payload) => {
     commit(types.SET_PARENTS_ID, payload);
 };
@@ -56,10 +60,20 @@ export const setFilterKeys = ({ commit }, payload) => {
         updatedPayload.age_group = payload.age;
     }
 
+    if (payload.brands) {
+        updatedPayload.brand_id = payload.brands
+    }
+
+    delete updatedPayload.brands
+    delete updatedPayload.categories
     delete updatedPayload.age;
 
-    if (!payload.gender || payload.gender.length === 0) {
+    if (!updatedPayload.gender || updatedPayload.gender.length === 0) {
         delete updatedPayload.gender;
+    }
+
+    if (!updatedPayload.brand_id || updatedPayload.brand_id.length === 0) {
+        delete updatedPayload.brand_id;
     }
 
     // Realiza o commit com o payload atualizado
@@ -67,6 +81,7 @@ export const setFilterKeys = ({ commit }, payload) => {
 };
 
 export const setIndividualFilters = ({ commit }, payload) => {
+
     const updatedPayload = Object.assign({}, payload);
 
     Object.keys(updatedPayload).forEach((key) => {
@@ -75,6 +90,8 @@ export const setIndividualFilters = ({ commit }, payload) => {
             delete updatedPayload[key];
         }
     });
+
+    delete updatedPayload.brands;
 
     commit(types.SET_SELECTED_FILTERS, updatedPayload);
 }
@@ -116,7 +133,7 @@ export const fetchFilters = ({ dispatch }, payload) => {
 export const fetchProductsAndFilters = async ({ state, dispatch }) => {
     const { 
         text_search, selectedFilters, parent_ids, filter_likes, order_by, current_page,
-        influencer_id, filter_keys, researching_product
+        influencer_id, filter_keys, researching_product, filter_price_range
     } = state;
 
     
@@ -126,6 +143,7 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
         partner_ids: influencer_id,
         filter_likes: filter_likes,
         filter_keys: filter_keys,
+        price_range: filter_price_range,
         order_by: order_by,
         page: current_page,
         favorites: 0,

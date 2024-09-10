@@ -9,25 +9,24 @@
                 <q-img :src="product.full_url" loading="lazy" />
             </div>
             <div class="product-body">
+                <small v-text="product.category_title" />
                 <h4 v-text="product.name" />
                 <p 
-                    :class="product.sale_price ? 'sale-price-exists' : ''" 
+                    :class="promotionalPriceIsDifferentFromTheOriginal ? 'sale-price-exists' : ''" 
                     class="price_ref"
-                >
-                    {{ price(product.price_ref) }}
-                </p>
+                    v-text="price(product.price_ref)"
+                />
                 <p 
-                    v-if="product.sale_price"
+                    v-if="promotionalPriceIsDifferentFromTheOriginal"
                     class="sale-price"
-                >
-                {{ price(product.sale_price) }}
-                </p>
+                    v-text="price(product.sale_price)"
+                />
             </div>
         </div>
     </div>
 </template>
 <script setup>
-import { defineProps, ref, watch } from 'vue';
+import { computed, defineProps, ref, watch } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 
@@ -69,6 +68,18 @@ watch(getSelectedAllProducts, (newValue) => {
 }, { deep: true })
 
 //METHODS
+
+
+// Se o preço promocional não existir ou for igual ao preço original retorna undefined
+const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
+    if ( !props.product.sale_price ) return undefined;
+
+    if ( props.product.sale_price == props.product.price_ref ) return undefined;
+
+    return true 
+})
+
+
 const price = (price) => {
     return `R$ ${Number(price).toFixed(2)}`
 }
@@ -169,10 +180,10 @@ const addToFavorite = async () => {
 }
 
 small {
-    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
     border-radius: 40px;
     padding: 0.2rem 0.5rem;
-    font-size: 9.5px;
+    font-size: clamp(9px, 3.5vw, 10px);
 }
 
 h4 {
@@ -205,7 +216,7 @@ p.sale-price {
     text-decoration: line-through;
     color: #999;
     margin-top: 0rem;
-    margin-bottom: 0.5rem
+    margin-bottom: 0rem
 }
 
 .q-btn {

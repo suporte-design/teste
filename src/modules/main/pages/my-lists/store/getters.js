@@ -12,7 +12,7 @@ export const getPayloadProducts = ({ payloadProducts }) => payloadProducts;
 
 export const getSearchText = ({ text_search }) => text_search;
 
-export const getSelectedFilters = ({ selectedFilters }) => selectedFilters;
+export const getIndividualFilters = ({ selectedFilters }) => selectedFilters;
 
 export const getParentsID = ({ parent_ids }) => parent_ids;
 
@@ -21,6 +21,8 @@ export const getInfluencerID = ({ influencer_id }) => influencer_id;
 export const getFilterLikes = ({ filter_likes }) => filter_likes
 
 export const getFilterKeys = ({ filter_keys }) => filter_keys;
+
+export const getPriceRange = ({ filter_price_range }) => filter_price_range;
 
 export const getOrderBy = ({ order_by }) => order_by
 

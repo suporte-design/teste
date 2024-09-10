@@ -17,6 +17,8 @@ export const SET_FILTER_LIKES = "my_lists/SET_FILTER_LIKES"
 
 export const SET_FILTER_KEYS = "my_lists/SET_FILTER_KEYS"
 
+export const SET_PRICE_RANGE = "my_lists/SET_PRICE_RANGE"
+
 export const SET_ORDER_BY = "my_lists/SET_ORDER_BY"
 
 export const SET_PAYLOAD_PRODUCTS = "my_lists/SET_PAYLOAD_PRODUCTS"
