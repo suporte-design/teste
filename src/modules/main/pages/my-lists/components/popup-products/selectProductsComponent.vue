@@ -1,7 +1,7 @@
 <template>
     <q-dialog persistent class="relative" ref="dialogRef" @hide="dialogHide">
         <q-card 
-            ref="scrollableCard" 
+            ref="refScrollableCard" 
             class="q-dialog-plugin relative" 
             @scroll="handleScroll"
         >
@@ -43,7 +43,7 @@
                        
                         <Suspense>
                             <template #default>
-                                <Products class="col-md-8" />
+                                <Products class="col-md-8" :scrollToTop="scrollToTop"/>
                             </template>
                             <template #fallback>
                                 <ProductsSkeleton class="col-md-8" />
@@ -56,17 +56,15 @@
     </q-dialog>
 </template>
 <style scoped>
-    .platform-ios .section {
-        padding-bottom: 50px;
-        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-    }
-
     .q-dialog__inner--minimized .q-card {
         height: 100vh;
         max-height: 100vh !important;
         width: 100vw;
-        overflow: auto;
-        position: relative;
+    }
+
+    .platform-ios .section {
+        padding-bottom: 50px;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
     }
 
     .btn-close-drawer {
@@ -183,6 +181,7 @@ defineEmits([
 const $q = useQuasar();
 
 const drawer = ref(false);
+const refScrollableCard = ref(null);
 
 const { dialogRef, onDialogCancel } = useDialogPluginComponent()
 
@@ -221,5 +220,7 @@ const dialogHide = () => {
 };
 
 const drawerHide = () => setDrawer(!getDrawer)
+
+const scrollToTop = () => refScrollableCard.value.$el.scrollTo({ behavior: 'smooth', top: 0 })
 
 </script>

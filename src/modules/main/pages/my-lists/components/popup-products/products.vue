@@ -76,7 +76,7 @@
     </section>
 </template>
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, defineProps } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useQuasar } from 'quasar';
@@ -87,11 +87,19 @@ import Pagination from "@/modules/main/components/pagination";
 import NoProducts from './no-products.vue';
 // import Header from './header.vue';
 
+const props = defineProps({
+    scrollToTop: {
+        type: Function,
+        required: true
+    }
+})
+
 const $q = useQuasar();
 
 const products = ref([]);
 const modelMultipleSelected = ref(false)
 const labelMultipleSelected = ref('Selecionar todos');
+
 
 const { 
     partner, getProducts, getPagination, influencer, getCurrentPage,
@@ -156,6 +164,8 @@ const handlePageChange = async ( currentPage ) => {
 
     try {
         await fetchProductsAndFilters()
+        
+        props.scrollToTop()
     } catch (error) {
         console.error('Erro ao busca produto', error)
     } finally {
@@ -211,8 +221,14 @@ try {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 
+.section-products {
+    height: 100%;
+    overflow: auto;
+}
+
 .products-container {
     margin-top: 20px;
+    padding-bottom: 20px;
 }
 
 .section-inner {
@@ -295,8 +311,11 @@ try {
     padding: 4px 16px;
 }
 
-.btn-select-all-products span {
+.btn-select-all-products :deep(.q-btn__content) {
     font-size: clamp(12.5px, 2.5vw, 14px);
+}
+
+.btn-select-all-products span {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 76%;
