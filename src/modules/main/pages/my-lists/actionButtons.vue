@@ -11,11 +11,19 @@
     </div>
 </template>
 <script setup>
+import { useGetters } from 'vuex-composition-helpers';
 import selectProductsComponent from './components/popup-products/selectProductsComponent.vue';
 import { useQuasar } from 'quasar';
 
 const $q = useQuasar()
 
+const { links } = useGetters({
+    links: "partner/getStoreLinks",
+})
+
+console.log('Links', links.value)
+
+//METHODS
 const sizeButtons = () => {
     return $q.screen.lt.md ? 'sm' : 'md'
 }
