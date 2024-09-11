@@ -371,7 +371,7 @@ h6 {
 
 @media ( min-width: 640px ) {
     .section-products {
-        height: calc(550px - 100px);
+        height: calc(var(--my-lists_q-card-height) - 100px);
         padding-right: 10px;
     }
 
