@@ -515,3 +515,44 @@ export const fetchDownloadLastSignedTerm = ({}, payload) => {
       });
   });
 };
+
+/**
+ * @param commit
+ * @param value
+ */
+export const setParameterizedRegistration = ({ commit }, value) =>
+  commit(types.SET_PARAMETERIZED_REGISTRATION, value);
+
+/**
+ * update user email
+ *
+ * @param commit
+ * @param rootState
+ * @param email
+ */
+export const fetchParameterizedRegistration = ({ dispatch }) => {
+  const paramSkafold = {
+    address_step: {
+      show: true,
+    },
+    pf_pj_step: {
+      show: true,
+    },
+  };
+
+  dispatch("setParameterizedRegistration", paramSkafold);
+
+  /*
+  return new Promise((resolve, reject) => {
+    services.account
+      .updateUser({ email })
+      .then(() => {
+        commit(SET_USER, Object.assign(rootState.auth.user, { email: email }), {
+          root: true,
+        });
+        resolve();
+      })
+      .catch(() => reject());
+  });
+  */
+};

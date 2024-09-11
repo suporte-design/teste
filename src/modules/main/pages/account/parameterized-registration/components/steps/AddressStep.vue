@@ -1,0 +1,138 @@
+<template>
+  <div class="q-mb-md" v-html="formFields.label" />
+  <div class="row q-col-gutter-sm" v-if="!in_request_zip_code">
+    <div
+      class="q-mt-sm"
+      :class="field.class"
+      v-for="(field, index) in formFields.fields"
+      :key="index + '_salt'"
+    >
+      <div v-if="field.type !== 'select'">
+        <FormInputComponent
+          :stepInput="field"
+          @inputChange="(value) => handleInputChange(value, index)"
+        />
+        <span
+          class="invalid_zip_code"
+          v-html="$t('forms.validation.custom.isCep')"
+          v-if="field.name === 'end_cep' && invalid_zip_code"
+        />
+      </div>
+      <div v-if="field.type === 'select'">
+        <p class="input-label">{{ field.label }}</p>
+        <q-select
+          dense
+          filled
+          clearable
+          :options="field.options"
+          v-model="field.value"
+          :rules="field.rules"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="row q-col-gutter-sm" v-else>
+    <div
+      class="q-mt-sm"
+      :class="field.class"
+      v-for="(field, index) in formFields.fields"
+      :key="index + '_salt'"
+    >
+      <p class="input-label">{{ field.label }}</p>
+      <q-skeleton type="rect" class="q-pa-sm q-mb-md" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import {
+  promisseFields,
+  getFormFieldsByStep,
+  fillingInPreviousData,
+} from "../../form-config/index";
+import FormInputComponent from "../FormInputComponent.vue";
+import { ref, watch, defineProps, onMounted } from "vue";
+import { validateCep } from "validations-br";
+import cepPromise from "cep-promise";
+
+const props = defineProps({
+  partner: {
+    type: Object,
+    required: true,
+  },
+  step: {
+    type: String,
+    required: true,
+  },
+});
+
+const invalid_zip_code = ref(false),
+  in_request_zip_code = ref(false),
+  formFields = ref(getFormFieldsByStep(props.step));
+
+function handleInputChange(newValue, index) {
+  formFields.value.fields[index].value = newValue.value;
+}
+
+const onZipCodeChanged = (value) => {
+  if (validateCep(value)) {
+    in_request_zip_code.value = true;
+    // Mapeia a resposta do cepPromise para os campos do formulário
+    const setFields = (response) => {
+      for (const field of promisseFields) {
+        const key = Object.keys(field),
+          value = Object.values(field);
+
+        const fieldIndex = formFields.value.fields.findIndex(
+          (field) => field.name === value[0]
+        );
+
+        if (fieldIndex !== -1)
+          handleInputChange({ value: response[key[0]] }, fieldIndex);
+      }
+    };
+
+    cepPromise(value.replace(/\D/g, ""), {})
+      .then(setFields)
+      .catch(() => (invalid_zip_code.value = true))
+      .finally(() => (in_request_zip_code.value = false));
+  }
+};
+
+const clearFields = () => {
+  in_request_zip_code.value = true;
+  setTimeout(() => {
+    for (const field of formFields.value.fields) field.value = "";
+    in_request_zip_code.value = false;
+  }, 20);
+};
+
+onMounted(() => {
+  in_request_zip_code.value = true;
+  setTimeout(() => {
+    formFields.value.fields = fillingInPreviousData(props.partner, props.step);
+    in_request_zip_code.value = false;
+  }, 20);
+});
+
+watch(
+  () => formFields.value.fields[0].value, // Observa o campo de CEP
+  (newValue) => {
+    if (newValue && newValue.length) onZipCodeChanged(newValue);
+    if (newValue == null || newValue == "") {
+      invalid_zip_code.value = false;
+      clearFields();
+    }
+  }
+);
+</script>
+
+<style lang="scss" scoped>
+.invalid_zip_code {
+  color: rgb(197, 2, 2);
+  margin-top: -14px !important;
+  margin-left: 12px;
+  position: absolute;
+  font-size: 8pt;
+}
+</style>

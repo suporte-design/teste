@@ -102,3 +102,8 @@ export function dateRule(value) {
 export function requiredRule(value, field) {
   return (value && value.length > 0) || t("signup.required", { field });
 }
+
+
+export function requiredRuleForObjects(value, field) {
+  return (value && Object.keys(value).length > 0) || t("signup.required", { field });
+}

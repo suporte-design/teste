@@ -1,15 +1,24 @@
 <template>
   <q-dialog
-    v-model="persistent"
     persistent
+    v-model="persistent"
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 450px">
+    <q-card style="width: 400px">
       <q-card-section>
         <q-form @submit="onSubmit" greedy>
           <div class="q-pa-md">
-            <FormStepOne />
+            <AddressStep
+              v-if="step === 'address_step'"
+              :partner="partner"
+              :step="step"
+            />
+            <PFOrPJStep
+              v-if="step === 'pf_or_pj_step'"
+              :partner="partner"
+              :step="step"
+            />
           </div>
           <hr class="q-mr-md q-ml-md q-mt-md" />
           <q-card-actions align="right">
@@ -23,10 +32,23 @@
 </template>
 
 <script setup>
+import { useGetters /*, useActions*/ } from "vuex-composition-helpers";
 import { ref } from "vue";
-import FormStepOne from "./steps/FormStepOne.vue";
+
+import AddressStep from "./steps/AddressStep.vue";
+import PFOrPJStep from "./steps/PFOrPJStep.vue";
 
 const persistent = ref(true);
+const step = ref("pf_or_pj_step");
+
+const { partner } = useGetters({
+  partner: "account/getPartnerAccount",
+});
+/*,
+  { fetchParametersByKeys } = useActions({
+    fetchParametersByKeys: "account/fetchParametersByKeys",
+  });
+  */
 
 const onSubmit = (e) => {
   alert("submit");
