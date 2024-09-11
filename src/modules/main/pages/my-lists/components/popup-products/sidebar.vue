@@ -234,7 +234,7 @@ const filteredItemsObject = computed(() => {
 
 
 
-//METHODS
+// METHODS
 
 // Função para alternar o estado de exibição de itens para um filtro específico
 const toggleShowAll = (key) => showAll.value[key] = !showAll.value[key];
@@ -251,8 +251,10 @@ const getVisibleItemsArray = (key) => {
 };
 
 
+
 // Função para obter itens visíveis filtrados de arrays
 const getVisibleItemsObject = (key) => filteredItemsObject.value[key] || [];
+
 
 
 // Metodo disparado sempre que há alteração no input price_range
@@ -266,7 +268,7 @@ const changedPriceRange = () => {
 };
 
 
-// Botão de filtrar
+// Função disparada quando clica em 'filtrar'
 const buttonFiltered = async () => {
     // Em telas menores, fecha o menu após clicar em filtrar
     if ($q.screen.lt.md) {
