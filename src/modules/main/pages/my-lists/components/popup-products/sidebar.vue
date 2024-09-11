@@ -318,8 +318,6 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     display: flex;
     flex-direction: column;
     gap: 17px;
-    height: 95%;
-    overflow: auto;
     position: relative;
     scrollbar-width: none
 }
@@ -406,6 +404,14 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     width: 100%;
     z-index: 2;
     background: var(--primary-custom-color) !important;
+}
+
+@media ( min-width: 768px ) {
+    .filter {
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+        height: 100%;
+        overflow: auto;
+    }
 }
 
 </style>

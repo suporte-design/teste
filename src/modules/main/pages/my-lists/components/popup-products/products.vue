@@ -11,6 +11,7 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
+                
                 <q-btn-dropdown
                     v-if="getSelectedAllProducts.length"
                     flat no-caps
@@ -36,16 +37,7 @@
                         </q-item>
                     </q-list>
                 </q-btn-dropdown>
-                <!-- <q-btn 
-                    flat
-                    size="md"
-                    @click="saveMultipleSelected" 
-                    v-if="getSelectedAllProducts.length"
-                    class="btn-select-all-products"
-                >
-                    <span> {{ getSelectedAllProducts.length }} Produtos</span>
-                    <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
-                </q-btn> -->
+
                <div 
                 class="toolbar-inner" 
                 :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
@@ -407,9 +399,9 @@ h6 {
 }
 </style>
 <style>
-.mobile .section-products .products-container {
+.mobile .section-products {
     margin-bottom: 60px;
-    padding-bottom: 60px;
+    padding-bottom: 100px;
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 
