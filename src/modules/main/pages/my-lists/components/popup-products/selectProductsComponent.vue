@@ -64,10 +64,23 @@
     .mobile
     {
         .q-dialog__inner--minimized > div{
-            height: 100vh;
-            max-height: 100vh;
+            height: 100vh !important;
+            max-height: 100vh !important;
             width: 100vw;
             -webkit-overflow-scrolling: touch   
+        }
+        
+        .q-dialog__inner > div {
+            overflow: hidden;
+        }
+    }
+
+    .desktop {
+        .q-dialog__inner--minimized > div{
+            width: 90vw !important;
+            max-width: 1100px;
+            height: 600px;
+            max-height: 600px;
         }
     }
 
@@ -152,15 +165,6 @@
             margin-top: 25px;
             display: flex;
             height: calc(600px - 100px);
-        }
-
-        :deep(.q-dialog__inner--minimized > div),
-        .q-card
-        {
-            width: 90vw !important;
-            max-width: 1100px;
-            height: 600px;
-            max-height: 600px;
         }
 
         :deep(.q-dialog__inner) {
