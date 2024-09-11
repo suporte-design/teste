@@ -11,7 +11,7 @@
     </div>
 </template>
 <script setup>
-import { useGetters } from 'vuex-composition-helpers';
+import { useActions, useGetters } from 'vuex-composition-helpers';
 import selectProductsComponent from './components/popup-products/selectProductsComponent.vue';
 import { useQuasar } from 'quasar';
 
@@ -21,7 +21,9 @@ const { links } = useGetters({
     links: "partner/getStoreLinks",
 })
 
-console.log('Links', links.value)
+const { fetchOverview } = useActions({
+    fetchOverview: "home/fetchOverview",
+})
 
 //METHODS
 const sizeButtons = () => {
@@ -34,44 +36,57 @@ const addFavorites = () => {
     })
 }
 
-const externalLink = () => window.open('https://www.boticario.com.br/bot-influ?utm_source=flipnet&utm_medium=influencer&utm_content=vanessam&utm_campaign=vanessam', '_blank')
+const externalLink = () => {
+   let originalUrl = links.value[0];
+
+    const urlParts = originalUrl.split('?');
+
+    // Adiciona 'bot-influ/' após o domínio e antes dos parâmetros
+    const modifiedUrl = urlParts[0] + 'bot-influ/' + (urlParts[1] ? '?' + urlParts[1] : '');
+
+    window.open(modifiedUrl, '_blank');
+}
+
+fetchOverview({
+    ["filter[fields]"]: "vouchers,linkStores"
+});
 </script>
 <style scoped lang="scss">
-    .row {
-        justify-content: end;
-        gap: 15px;
-        border-radius: 40px;
-    }
+.row {
+    justify-content: end;
+    gap: 15px;
+    border-radius: 40px;
+}
 
-    .q-btn:before {
-        box-shadow: none !important;
-    }
+.q-btn:before {
+    box-shadow: none !important;
+}
 
-    .q-btn:first-child {
-        background: var(--primary-custom-color) !important;
-    }
+.q-btn:first-child {
+    background: var(--primary-custom-color) !important;
+}
 
-    .q-btn:last-child {
-        background: none !important;
-        border: 1px solid var(--primary-custom-color);
-        transition: background-color 250ms ease;
-    
-        span, i 
-        {
-            color: var(--primary-custom-color) ;
-        }
-    }
+.q-btn:last-child {
+    background: none !important;
+    border: 1px solid var(--primary-custom-color);
+    transition: background-color 250ms ease;
 
-    .q-btn:last-child:hover {
-        background-color: var(--primary-custom-color) !important;
-    
-        span, i 
-        {
-            color: #fff ;
-        }
+    span,
+    i {
+        color: var(--primary-custom-color);
     }
+}
 
-    :deep(.q-btn__content span) {
-        text-transform: initial
+.q-btn:last-child:hover {
+    background-color: var(--primary-custom-color) !important;
+
+    span,
+    i {
+        color: #fff;
     }
+}
+
+:deep(.q-btn__content span) {
+    text-transform: initial
+}
 </style>
