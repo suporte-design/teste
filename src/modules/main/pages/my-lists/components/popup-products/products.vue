@@ -217,13 +217,10 @@ try {
 </script>
 
 <style scoped>
-.platform-ios .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-}
-
 .section-products {
-    height: 100%;
+    height: 100vh;
     overflow: auto;
+    scrollbar-width: none;
 }
 
 .products-container {
@@ -369,6 +366,10 @@ h6 {
 }
 
 @media ( min-width: 640px ) {
+    .section-products {
+        height: 100%;
+    }
+
     .toolbar-inner {
         display: flex;
         margin-left: auto
@@ -409,6 +410,10 @@ h6 {
 .mobile .section-products .products-container {
     margin-bottom: 60px;
     padding-bottom: 60px;
+    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+}
+
+.platform-ios .section-products {
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>

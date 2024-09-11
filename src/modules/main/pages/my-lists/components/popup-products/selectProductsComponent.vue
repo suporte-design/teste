@@ -62,6 +62,7 @@
         height: 100vh;
         max-height: 100vh !important;
         width: 100vw;
+        overflow: hidden;
     }
 
     .platform-ios .section {
