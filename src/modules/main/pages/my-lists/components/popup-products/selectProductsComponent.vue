@@ -144,15 +144,8 @@
             gap: 30px;
             margin-top: 25px;
             display: flex;
-            overflow-x: hidden;
-            overflow-y: auto;
+            overflow: hidden;
             height: 480px;
-        }
-
-        .sidebar {
-            position: sticky;
-            top: 0px;
-            align-self: flex-start;
         }
 
         :deep(.q-dialog__inner--minimized > div),
@@ -227,6 +220,11 @@ const dialogHide = () => {
 
 const drawerHide = () => setDrawer(!getDrawer)
 
-const scrollToTop = () => refScrollableCard.value.$el.scrollTo({ behavior: 'smooth', top: 0 })
+const scrollToTop = () => {
+    document.querySelector('.section-products').scrollTo({
+         behavior: 'smooth', 
+         top: 0 
+    })
+}
 
 </script>
