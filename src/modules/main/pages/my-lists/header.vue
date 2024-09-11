@@ -2,7 +2,11 @@
     <div class="header">
         <div class="header-top">
             <h1>Minhas lojas</h1>
-            <Tooltip class="tooltip" tooltip_message="Meus favoritos 2" size="0.8rem"/>
+            <Tooltip 
+                class="tooltip"
+                :tooltip_message="$t('my_lists.tooltip_message')" 
+                size="0.8rem"
+            />
         </div>
         <div class="header-center">
             <p>
