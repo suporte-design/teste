@@ -3,7 +3,6 @@
         <q-card 
             ref="refScrollableCard" 
             class="q-dialog-plugin relative" 
-            @scroll="handleScroll"
         >
             <Header class="header-component" :dialogClose="onDialogCancel" />
             <q-layout>
@@ -45,7 +44,11 @@
                        
                         <Suspense>
                             <template #default>
-                                <Products class="col-md-8" :scrollToTop="scrollToTop"/>
+                                <Products 
+                                    class="col-md-8" 
+                                    :scrollToTop="scrollToTop"
+                                    :activeScrollBoxShadowHeader="activeScrollBoxShadowHeader"
+                                />
                             </template>
                             <template #fallback>
                                 <ProductsSkeleton class="col-md-8" />
@@ -58,9 +61,7 @@
     </q-dialog>
 </template>
 <style scoped lang="scss">
-    body.platform-ios,
-    body.platform-android:not(.native-mobile),
-    body.platform-android
+    .mobile
     {
         .q-dialog__inner--minimized > div{
             height: 100vh;
@@ -69,7 +70,7 @@
             -webkit-overflow-scrolling: touch   
         }
     }
-    
+
     .platform-ios .section {
         padding-bottom: 50px;
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
@@ -212,7 +213,7 @@ watch(getLoading, (newValue) => {
     else elements.forEach(el => el.classList.remove('flipnet-opacity'))
 })
 
-const handleScroll = (event) => {
+const activeScrollBoxShadowHeader = (event) => {
     const headerComponent = document.querySelector('.header-component');
     const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
 

@@ -405,7 +405,7 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 
 .button-filtered {
     position: sticky;
-    bottom: 1rem;
+    bottom: 0.5rem;
     left: 0;
     width: 100%;
     z-index: 2;

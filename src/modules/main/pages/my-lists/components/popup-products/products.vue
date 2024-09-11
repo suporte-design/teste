@@ -1,5 +1,5 @@
 <template>
-    <section class="section-products">
+    <section class="section-products" @scroll="handleScroll">
         <div class="section-inner">
             <div class="toolbar">
                 <q-btn 
@@ -83,6 +83,9 @@ const props = defineProps({
     scrollToTop: {
         type: Function,
         required: true
+    },
+    activeScrollBoxShadowHeader: {
+        type: Function
     }
 })
 
@@ -164,6 +167,8 @@ const handlePageChange = async ( currentPage ) => {
         setLoading(false)
     }
 }
+
+const handleScroll = (event) => props.activeScrollBoxShadowHeader(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
