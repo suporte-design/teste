@@ -208,11 +208,18 @@ try {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .section-products {
     height: 100vh;
     overflow: auto;
     scrollbar-width: none;
+}
+
+.mobile {
+    .section-products {
+        padding-bottom: 200px;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    }
 }
 
 .products-container {
@@ -391,16 +398,5 @@ h6 {
     .btn-select-all-products span {
         max-width: 100%;
     }
-}
-</style>
-<style>
-.mobile .section-products {
-    margin-bottom: 100px;
-    padding-bottom: 120px;
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
-}
-
-.platform-ios .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>

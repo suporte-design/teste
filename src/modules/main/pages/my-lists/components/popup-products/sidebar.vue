@@ -1,76 +1,78 @@
 <template>
     <div class="filter" v-if="Object.keys(getFilters).length">
-        <div v-for="({ data, label }, key ) in getFilters" :key="key">
-            <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label"
-                default-closed>
-
-                <div v-if="key !== 'price_range'">
-                    <div class="column" v-if="Array.isArray(data)">
-                        <q-input outlined 
-                            :placeholder="`Busque por ${label}`" 
-                             v-model="searchQueriesArray[key]"
-                        >
-                            <template v-slot:append>
-                                <q-icon name="search" />
-                            </template>
-                        </q-input>
-
-                        <q-checkbox 
-                            v-for="item in getVisibleItemsArray(key)" 
-                            :key="item.id"
-                            :name="item.name || item.title" 
-                            :val="item.id"
-                            v-model="modelIndividualFilters[key]" 
-                            size="sm" 
-                            :label="item.name || item.title" 
+        <div class="filters">
+            <div v-for="({ data, label }, key ) in getFilters" :key="key">
+                <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label"
+                    default-closed>
+    
+                    <div v-if="key !== 'price_range'">
+                        <div class="column" v-if="Array.isArray(data)">
+                            <q-input outlined 
+                                :placeholder="`Busque por ${label}`" 
+                                 v-model="searchQueriesArray[key]"
+                            >
+                                <template v-slot:append>
+                                    <q-icon name="search" />
+                                </template>
+                            </q-input>
+    
+                            <q-checkbox 
+                                v-for="item in getVisibleItemsArray(key)" 
+                                :key="item.id"
+                                :name="item.name || item.title" 
+                                :val="item.id"
+                                v-model="modelIndividualFilters[key]" 
+                                size="sm" 
+                                :label="item.name || item.title" 
+                            />
+    
+                            <q-btn 
+                                flat 
+                                color="primary" 
+                                v-if="filteredItemsArray[key].length > 7"
+                                @click="toggleShowAll(key)"
+                                class="btn-see-more"
+                            >
+                                {{ showAll[key] ? 'Ver menos' : 'Ver mais' }}
+                            </q-btn>
+                        </div>
+                        
+                        <div v-else-if="typeof data == 'object'" class="column">
+                            <q-input outlined 
+                                :placeholder="`Busque por ${label}`" 
+                                v-model="searchQueriesObject[key]"
+                            >
+                                <template v-slot:append>
+                                    <q-icon name="search" />
+                                </template>
+                            </q-input>
+    
+                            <q-checkbox 
+                                v-for="(itemValue, itemKey) in getVisibleItemsObject(key)" 
+                                :key="itemKey"
+                                :name="itemValue" 
+                                :val="itemKey"
+                                v-model="modelFilterKeys[key]" 
+                                size="sm" 
+                                :label="itemValue" 
+                            />
+                        </div>
+                    </div>  
+    
+                    <div v-else class="column">
+                        <q-range 
+                            name="price_range" 
+                            @change="changedPriceRange" 
+                            v-model="modelRangePrice" 
+                            :min="minPrice" :max="maxPrice"
+                            label-always 
+                            :right-label-value="'R$ ' + modelRangePrice.max"
+                            :left-label-value="'R$ ' + modelRangePrice.min" 
                         />
-
-                        <q-btn 
-                            flat 
-                            color="primary" 
-                            v-if="filteredItemsArray[key].length > 7"
-                            @click="toggleShowAll(key)"
-                            class="btn-see-more"
-                        >
-                            {{ showAll[key] ? 'Ver menos' : 'Ver mais' }}
-                        </q-btn>
                     </div>
-                    
-                    <div v-else-if="typeof data == 'object'" class="column">
-                        <q-input outlined 
-                            :placeholder="`Busque por ${label}`" 
-                            v-model="searchQueriesObject[key]"
-                        >
-                            <template v-slot:append>
-                                <q-icon name="search" />
-                            </template>
-                        </q-input>
-
-                        <q-checkbox 
-                            v-for="(itemValue, itemKey) in getVisibleItemsObject(key)" 
-                            :key="itemKey"
-                            :name="itemValue" 
-                            :val="itemKey"
-                            v-model="modelFilterKeys[key]" 
-                            size="sm" 
-                            :label="itemValue" 
-                        />
-                    </div>
-                </div>  
-
-                <div v-else class="column">
-                    <q-range 
-                        name="price_range" 
-                        @change="changedPriceRange" 
-                        v-model="modelRangePrice" 
-                        :min="minPrice" :max="maxPrice"
-                        label-always 
-                        :right-label-value="'R$ ' + modelRangePrice.max"
-                        :left-label-value="'R$ ' + modelRangePrice.min" 
-                    />
-                </div>
-
-            </q-expansion-item>
+    
+                </q-expansion-item>
+            </div>
         </div>
 
         <q-btn @click="buttonFiltered" class="button-filtered" color="primary" border>
@@ -315,11 +317,15 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 </script>
 <style scoped>
 .filter {
+    position: relative;
+    scrollbar-width: none
+}
+
+.filters {
     display: flex;
     flex-direction: column;
     gap: 17px;
-    position: relative;
-    scrollbar-width: none
+    padding-bottom: 2rem;
 }
 
 .column {
@@ -399,7 +405,7 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 
 .button-filtered {
     position: sticky;
-    bottom: 0;
+    bottom: 1rem;
     left: 0;
     width: 100%;
     z-index: 2;
@@ -411,6 +417,10 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
         height: 100%;
         overflow: auto;
+    }
+
+    .button-filtered {
+        bottom: 2rem;
     }
 }
 

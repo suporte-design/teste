@@ -57,14 +57,19 @@
         </q-card>
     </q-dialog>
 </template>
-<style scoped>
-    .q-dialog__inner--minimized .q-card {
-        height: 100vh;
-        max-height: 100vh;
-        width: 100vw;
-        overflow: hidden;
+<style scoped lang="scss">
+    body.platform-ios,
+    body.platform-android:not(.native-mobile),
+    body.platform-android
+    {
+        .q-dialog__inner--minimized > div{
+            height: 100vh;
+            max-height: 100vh;
+            width: 100vw;
+            -webkit-overflow-scrolling: touch   
+        }
     }
-
+    
     .platform-ios .section {
         padding-bottom: 50px;
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
@@ -145,8 +150,7 @@
             gap: 30px;
             margin-top: 25px;
             display: flex;
-            overflow: hidden;
-            height: 470px
+            height: calc(600px - 100px);
         }
 
         :deep(.q-dialog__inner--minimized > div),
@@ -154,8 +158,8 @@
         {
             width: 90vw !important;
             max-width: 1100px;
-            height: 95vh !important;
-            max-height: 600px !important;
+            height: 600px;
+            max-height: 600px;
         }
 
         :deep(.q-dialog__inner) {
