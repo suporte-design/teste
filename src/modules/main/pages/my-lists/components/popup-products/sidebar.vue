@@ -325,7 +325,7 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     display: flex;
     flex-direction: column;
     gap: 17px;
-    padding-bottom: 2rem;
+    padding-bottom: 2.2rem;
 }
 
 .column {

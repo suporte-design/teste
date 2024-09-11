@@ -79,8 +79,8 @@
         .q-dialog__inner--minimized > div{
             width: 90vw !important;
             max-width: 1100px;
-            height: 600px;
-            max-height: 600px;
+            height: 550px;
+            max-height: 550px;
         }
     }
 
@@ -164,7 +164,7 @@
             gap: 30px;
             margin-top: 25px;
             display: flex;
-            height: calc(600px - 100px);
+            height: calc(550px - 100px);
         }
 
         :deep(.q-dialog__inner) {
