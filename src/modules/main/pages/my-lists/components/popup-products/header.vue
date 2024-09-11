@@ -104,6 +104,9 @@ const submitSearch = async () => {
 
 </script>
 <style scoped>
+    .header {
+        height: 100px;
+    }
 
     .header-content {
         padding: 0.5rem 16px
