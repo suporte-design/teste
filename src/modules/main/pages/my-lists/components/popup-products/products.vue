@@ -11,7 +11,7 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
-                
+
                 <q-btn-dropdown
                     v-if="getSelectedAllProducts.length"
                     flat no-caps
@@ -359,7 +359,13 @@ h6 {
 
 @media ( min-width: 640px ) {
     .section-products {
-        height: 100%;
+        height: 470px;
+        padding-right: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
     }
 
     .toolbar-inner {
@@ -386,22 +392,11 @@ h6 {
         max-width: 100%;
     }
 }
-
-@media (min-width: 1024px) {
-    .section-products {
-        padding-right: 7px;
-    }
-
-    .products {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 3rem;
-    }
-}
 </style>
 <style>
 .mobile .section-products {
-    margin-bottom: 60px;
-    padding-bottom: 100px;
+    margin-bottom: 100px;
+    padding-bottom: 120px;
     -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 

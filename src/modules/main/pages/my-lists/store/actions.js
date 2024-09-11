@@ -116,6 +116,8 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_ORDER_BY, {});
     commit(types.SET_CURRENT_PAGE, 1);
     commit(types.SET_SELECTED_ALL_PRODUCTS, []);
+    commit(types.SET_LOADING, false);
+    commit(types.SET_RESEARCHING_PRODUCT, false);
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
