@@ -60,7 +60,7 @@
 <style scoped>
     .q-dialog__inner--minimized .q-card {
         height: 100vh;
-        max-height: 100vh !important;
+        max-height: 100vh;
         width: 100vw;
         overflow: hidden;
     }
@@ -146,7 +146,7 @@
             margin-top: 25px;
             display: flex;
             overflow: hidden;
-            height: 480px;
+            height: 470px
         }
 
         :deep(.q-dialog__inner--minimized > div),
@@ -155,6 +155,7 @@
             width: 90vw !important;
             max-width: 1100px;
             height: 95vh !important;
+            max-height: 600px !important;
         }
 
         :deep(.q-dialog__inner) {
@@ -201,10 +202,10 @@ watch(getDrawer, (newValue) => {
 })
 
 watch(getLoading, (newValue) => {
-    const section = document.querySelector('section');
+    const elements = document.querySelectorAll('section, .header-component');
 
-    if ( newValue ) section.classList.add('flipnet-opacity')
-    else section.classList.remove('flipnet-opacity')
+    if ( newValue ) elements.forEach(el => el.classList.add('flipnet-opacity'))
+    else elements.forEach(el => el.classList.remove('flipnet-opacity'))
 })
 
 const handleScroll = (event) => {
