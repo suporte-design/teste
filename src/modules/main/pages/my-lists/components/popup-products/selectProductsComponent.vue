@@ -239,10 +239,12 @@ const drawerHide = () => setDrawer(!getDrawer)
 
 // Ao trocar de página, o scroll volta para o topo
 const scrollToTop = () => {
-    document.querySelector('.section-products').scrollTo({
-         behavior: 'smooth', 
-         top: 0 
-    })
+    setTimeout(() => {
+        document.querySelector('.section-products').scrollTo({
+            behavior: 'smooth', 
+            top: 0 
+        })
+    }, 50)
 }
 
 
