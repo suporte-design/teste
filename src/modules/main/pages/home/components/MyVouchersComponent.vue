@@ -1,55 +1,40 @@
 <template>
   <DashAreaComponent title="Meus cupons" :titleBorder="false">
-    <q-list bordered v-if="allCupons.length > 0">
-      <q-item v-for="(cupon, i) in allCupons" :key="i">
-        <q-item-section avatar>
-          <q-icon name="local_activity" />
-        </q-item-section>
+    <q-scroll-area style="height: 315px">
+      <q-list bordered v-if="allCupons.length > 0">
+        <q-item v-for="(cupon, i) in allCupons" :key="i">
+          <q-item-section avatar>
+            <q-icon name="local_activity" />
+          </q-item-section>
 
-        <q-item-section style="margin-left: -20px">
-          <q-item-label lines="1">{{ cupon.label }}</q-item-label>
-        </q-item-section>
+          <q-item-section style="margin-left: -20px">
+            <q-item-label lines="1">{{ cupon.label }}</q-item-label>
+          </q-item-section>
 
-        <q-item-section side>
-          <q-icon
-            name="content_copy"
-            color="black"
-            class="share-icon copy-btn"
-            @click="copyLink(cupon.number.toUpperCase())"
-          />
-        </q-item-section>
+          <q-item-section side>
+            <q-icon
+              name="content_copy"
+              color="black"
+              class="share-icon copy-btn"
+              @click="copyLink(cupon.number.toUpperCase())"
+            />
+          </q-item-section>
 
-        <q-item-section side>
-          <ShareComponent :valueToShare="cupon.number.toUpperCase()" />
-        </q-item-section>
-      </q-item>
-    </q-list>
-    <!--    
-    <div
-      class="row text-center justify-center q-ma-lg q-mt-md"
-      v-if="allCupons.length == 1"
-    >
-      <voucher-icon
-        :value="allCupons[0].discount"
-        :type="allCupons[0].type_discount"
-      />
-      <p class="q-mt-md full-width voucher-code">
-        CÓD: {{ allCupons[0].number }}
-      </p>
-
-      <ShareComponent
-        :valueToShare="allCupons[0].number.toUpperCase()"
-        :shareType="'button'"
-      />
-    </div>
-  -->
-    <div
-      class="row text-center justify-center q-ma-lg q-mt-xl"
-      v-if="allCupons.length == 0"
-    >
-      <voucher-icon :value="'--'" :type="''" />
-      <p class="q-ma-lg full-width voucher-code">Não há cupons disponíveis.</p>
-    </div>
+          <q-item-section side>
+            <ShareComponent :valueToShare="cupon.number.toUpperCase()" />
+          </q-item-section>
+        </q-item>
+      </q-list>
+      <div
+        class="row text-center justify-center q-ma-lg q-mt-xl"
+        v-if="allCupons.length == 0"
+      >
+        <voucher-icon :value="'--'" :type="''" />
+        <p class="q-ma-lg full-width voucher-code">
+          Não há cupons disponíveis.
+        </p>
+      </div>
+    </q-scroll-area>
   </DashAreaComponent>
 </template>
 
