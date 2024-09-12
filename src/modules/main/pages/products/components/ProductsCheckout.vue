@@ -192,8 +192,8 @@ export default {
 
     function copyLink(link) {
       if (!link) {
-        console.error("Nenhum voucher fornecido para cópia.");
-        notifyError("Nenhum voucher fornecido para cópia.");
+        console.error("Nenhum link fornecido para cópia.");
+        notifyError("Nenhum link fornecido para cópia.");
         return;
       }
 
@@ -201,11 +201,11 @@ export default {
       navigator.clipboard
         .writeText(link)
         .then(() => {
-          notifySuccess("Voucher copiado com sucesso!");
+          notifySuccess("Link copiado com sucesso!");
         })
         .catch((err) => {
-          console.error("Erro ao copiar o voucher:", err);
-          notifyError("Erro ao copiar o voucher.");
+          console.error("Erro ao copiar o link:", err);
+          notifyError("Erro ao copiar o link.");
         });
     }
 
