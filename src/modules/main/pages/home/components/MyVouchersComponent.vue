@@ -25,14 +25,16 @@
           </q-item-section>
         </q-item>
       </q-list>
+      <div
+        class="row text-center justify-center q-ma-lg q-mt-xl"
+        v-if="allCupons.length == 0"
+      >
+        <voucher-icon :value="'--'" :type="''" />
+        <p class="q-ma-lg full-width voucher-code">
+          Não há cupons disponíveis.
+        </p>
+      </div>
     </q-scroll-area>
-    <div
-      class="row text-center justify-center q-ma-lg q-mt-xl"
-      v-if="allCupons.length == 0"
-    >
-      <voucher-icon :value="'--'" :type="''" />
-      <p class="q-ma-lg full-width voucher-code">Não há cupons disponíveis.</p>
-    </div>
   </DashAreaComponent>
 </template>
 
