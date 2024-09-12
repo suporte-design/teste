@@ -1,6 +1,6 @@
 <template>
   <div class="q-mb-md text-justify" v-html="formFields.label" />
-  <div class="row q-col-gutter-sm" v-if="in_request">
+  <div class="row q-col-gutter-sm" v-if="!in_request">
     <div
       class="q-mt-sm"
       :class="field.class"
@@ -24,12 +24,13 @@
           :rules="field.rules"
         />
         <p
-          class="input-caption q-mt-sm"
+          class="input-caption q-mt-sm text-justify"
           v-if="field.caption"
           v-html="field.caption"
         />
       </div>
     </div>
+    {{ partner.id }}
   </div>
 </template>
 

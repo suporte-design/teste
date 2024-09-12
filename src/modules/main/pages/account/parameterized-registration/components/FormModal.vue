@@ -5,7 +5,7 @@
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 400px">
+    <q-card style="width: 460px">
       <q-card-section>
         <q-form @submit="onSubmit" greedy>
           <div class="q-pa-md">
