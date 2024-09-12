@@ -21,14 +21,22 @@ export const setShowLatterChecklistAction = ({ commit }, payload) => {
   commit(types.SET_SHOW_LATTER_CHECKLIST, payload);
 };
 
+/**
+ * Action to fetch checklists data.
+ *
+ * @param dispatch
+ * @param {boolean} isCached - Whether to check for cached data.
+ * @returns {Promise<unknown>}
+ */
 export const fetchChecklistsAction = ({ dispatch }) => {
   return new Promise((resolve, reject) => {
     services.components
       .list()
       .then((checklists) => {
-        dispatch("setChecklistAction", checklists).finally(resolve);
+        // Despachar as ações com os dados obtidos da API
+        dispatch("setChecklistAction", checklists).finally(resolve); // Resolver a Promise após dispatchar as ações
       })
-      .catch((error) => reject(error));
+      .catch((error) => reject(error)); // Rejeitar a Promise se a requisição falhar
   });
 };
 

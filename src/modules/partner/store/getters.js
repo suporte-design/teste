@@ -51,7 +51,7 @@ export const getPartnerSlug = ({ partner }) => partner.slug;
  */
 export const isFlipnetCompany = ({ partner }) => partner.slug == "flipnet";
 
-/**               
+/**
  * @return {string}
  */
 export const getPartnerSuffixParam = () => {
@@ -66,51 +66,37 @@ export const getPartnerSuffixParam = () => {
  * @returns {*[]}
  */
 export const getStoreLinks = (state, getters, rootState, rootGetter) => {
-  const __get = (name) =>
-    state.parameters[name] && state.parameters[name].value
-      ? typeof state.parameters[name].value === "string"
-        ? [state.parameters[name].value]
-        : state.parameters[name].value
-      : [];
+  const overview = rootGetter["home/getOverview"];
 
-  if (rootGetter["auth/userSlug"] && rootGetter["auth/userSlug"].length) {
-    let links =
-      __get("link_appsflyer_partner").length > 0
-        ? [...__get("link_appsflyer_partner")]
-        : [...__get("link_store")];
-
-    const partner_slug = rootGetter["auth/userSlug"];
-
-    let link_store_default = links.map((link) => {
-        const concat = (s) => (s ? s + partner_slug : "no-url-on-parameter/");
-
-        return typeof link === "string"
-          ? concat(link)
-          : { ...link, content: concat(link.content) };
-      }),
-      links_store_analyze = []; // If the link store parameter contains the {partner slug} parameter, this variable will be returned with the formatting
-
-    link_store_default.forEach((link) => {
-      if (link.includes("{slug_parceiro}"))
-        links_store_analyze.push(
-          link
-            .substring(0, link.length - partner_slug.length)
-            .replace(/{slug_parceiro}/g, partner_slug)
-        );
-    });
-
-    return links_store_analyze.length
-      ? links_store_analyze
-      : link_store_default;
-  } else return [];
+  if (Object.keys(overview).length) {
+    // Usando flatMap para extrair todos os link_store
+    return overview.linkStores.flatMap((store) => store.link_store || []);
+  } else {
+    return [];
+  }
 };
 
 /**
- * @param state
- * @param getters
- * @returns {*}
+ * @param {*} state
+ * @param {*} getters
+ * @param {*} rootState
+ * @param {*} rootGetter
+ * @returns {{}}
  */
-export const getStoreLink = (state, getters) => getters.getStoreLinks[0];
+export const getStoreLink = (state, getters, rootState, rootGetter) => {
+  const overview = rootGetter["home/getOverview"];
+
+  if (Object.keys(overview).length) {
+    // Usando flatMap como acima para pegar todos os links
+    const allLinks = overview.linkStores.flatMap(
+      (store) => store.link_store || []
+    );
+    // Retornar o primeiro link_store do array consolidado, ou um objeto vazio
+    return allLinks[0] || {};
+  } else {
+    return {};
+  }
+};
 
 /**
  * export getter to skeleton sign up params

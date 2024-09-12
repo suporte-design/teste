@@ -142,7 +142,7 @@ export default {
     const favoriteClick = () => {
       favoriteInProcess.value = true;
       if (!props.product.favorite)
-        setProductsAsFavorite({ prod_id: props.product.id })
+        setProductsAsFavorite({ prod_ids: [props.product.id]})
           .then(() => notifyInfo("products.product_marked_as_favorite"))
           .finally(() => {});
       else

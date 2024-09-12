@@ -50,4 +50,7 @@ export default {
   },
   has_scripts: false,
   not_associated_accs: [],
+
+  // UNIFIED SERVICES
+  overview: {},
 };

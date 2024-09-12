@@ -1,36 +1,17 @@
 <template>
   <div class="dash-widget full-height full-width">
-    <div class="width-fit-content-flex" v-if="skeleton">
-      <div class="widget-header row">
-        <div class="title-widget text-ds-grey text-uppercase text-weight-medium">
-          {{ title }}
-        </div>
-        <q-btn flat round v-if="tooltip" icon="helper" color="dark">
-          <q-tooltip class="bg-dark" :offset="[10, 10]">
-            {{ tooltip }}
-          </q-tooltip>
-        </q-btn>
-      </div>
-      <div class="widget-content q-mt-lg">
-        <q-spinner-orbit size="20px" color="grey" />
-      </div>
-      <div class="widget-footer items-center row justify-between">
-        <div class="text-small-info text-grey">
-          <q-icon name="expand_less" />
-          {{ type === "money" ? toMoneyLabel(0) : 0 }} ( {{ 0 }}% )
-        </div>
-        <rickshaw-chart color="#9e9e9e" :series="fakeSeries()" />
-      </div>
-    </div>
-    <div class="width-fit-content-flex dash-widget" :class="classes" v-else>
+    <span class="widget-separator" />
+    <div class="width-fit-content-flex dash-widget" :class="classes">
       <div class="widget-header">
-        <div class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none">
+        <div
+          class="title-widget text-ds-grey text-uppercase text-weight-medium q-mt-none"
+        >
           <div class="row items-center" style="margin-top: -10px">
             <div :class="$q.screen.lt.md ? 'col-10 col-md-6' : ''">
               {{ title }}
             </div>
             <div :class="$q.screen.lt.md ? 'col-2' : ''">
-              <tooltip :tooltip_message="tooltip_message" size="0.8rem"/>
+              <tooltip :tooltip_message="tooltip_message" size="0.8rem" />
             </div>
           </div>
 
@@ -40,63 +21,145 @@
         </div>
       </div>
       <div class="row widget-item-inner">
-        <div class="col-3 q-align-center q-mt-sm">
+        <div
+          class="q-align-center q-mt-sm"
+          :class="{
+            'col-3':
+              ((length == 4 || length == 5) && $q.screen.width > 900) ||
+              $q.screen.width < 900,
+            'col-2': length == 3 && $q.screen.width > 900,
+            'col-1': length < 3 && $q.screen.width > 900,
+          }"
+        >
           <q-img :src="require(`/public/dash-icons/${icon}`)" class="img" />
         </div>
 
-        <div class="col-9">
-          <div class="widget-content q-mt-sm column items-start" 
-          :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 8px'" >
-            <Vue3autocounter v-if="type === 'money'" class="text-counter-size" ref="counter" :startAmount="0"
-              :endAmount="value" :duration="1" :prefix="$t('global.moneyTypeLabel') + ' '" separator="."
-              decimalSeparator="," :decimals="2" :autoinit="true" />
-            <Vue3autocounter v-if="type === 'number'" class="text-counter-size" ref="counter" :startAmount="0"
-              :endAmount="value" :duration="1" separator="." decimalSeparator="," :decimals="2" :autoinit="true" />
+        <div
+          :class="{
+            'col-9':
+              ((length == 4 || length == 5) && $q.screen.width > 900) ||
+              $q.screen.width < 900,
+            'col-10': length == 3 && $q.screen.width > 900,
+            'col-11': length < 3 && $q.screen.width > 900,
+          }"
+        >
+          <div
+            class="widget-content q-mt-sm column items-start"
+            :style="$q.screen.lt.md ? 'margin-left: 14px' : 'margin-left: 18px'"
+          >
+            <Vue3autocounter
+              v-if="type === 'money'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              :prefix="$t('global.moneyTypeLabel') + ' '"
+              separator="."
+              decimalSeparator=","
+              :decimals="2"
+              :autoinit="true"
+            />
+            <Vue3autocounter
+              v-if="type === 'number'"
+              class="text-counter-size"
+              ref="counter"
+              :startAmount="0"
+              :endAmount="value"
+              :duration="1"
+              separator="."
+              decimalSeparator=","
+              :decimals="2"
+              :autoinit="true"
+            />
 
-            <div v-if="credits_under_analysis || identifier === 'points_expired_or_expires'"
-            class="q-py-none q-mt-sm aligm-center text-small-info section-credits-under-analysis" 
-            :style="{ color: colorFeeling[feeling] }">
-              <span style="line-height: 1.2"> 
-                <span v-text="toMoney(credits_under_analysis || reward_points_expired_soon)"/>
-                <span 
-                v-text="identifier === 'points_expired_or_expires' 
-                ? ' créditos à expirar' 
-                : ' créditos em análise' " />
-                <tooltip :tooltip_message="identifier === 'points_expired_or_expires' 
-                  ? $t('dashboard.tooltip_message.reward_points_expired_soon')
-                  : $t('dashboard.credits_analysis')
-                " size="0.5rem" />
+            <div
+              v-if="
+                credits_under_analysis ||
+                identifier === 'points_expired_or_expires'
+              "
+              class="q-py-none q-mt-sm aligm-center text-small-info section-credits-under-analysis"
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <span style="line-height: 1.2">
+                <span
+                  v-text="
+                    toMoney(
+                      credits_under_analysis || reward_points_expired_soon
+                    )
+                  "
+                />
+                <span
+                  v-text="
+                    identifier === 'points_expired_or_expires'
+                      ? ' créditos à expirar'
+                      : ' créditos em análise'
+                  "
+                />
+                <tooltip
+                  :tooltip_message="
+                    identifier === 'points_expired_or_expires'
+                      ? $t(
+                          'dashboard.tooltip_message.reward_points_expired_soon'
+                        )
+                      : $t('dashboard.credits_analysis')
+                  "
+                  size="0.5rem"
+                />
               </span>
             </div>
 
-            <div v-if="link === 'sales'" class="text-small-info q-mt-sm text-left"
-              :style="{ color: colorFeeling[feeling] }">
-              <span class="text-center" v-if="total_orders === 0" v-text="$t('dashboard.no_orders_in_the_period')"/>
+            <div
+              v-if="link === 'sales'"
+              class="text-small-info q-mt-sm text-left"
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <span
+                class="text-center"
+                v-if="total_orders === 0"
+                v-text="$t('dashboard.no_orders_in_the_period')"
+              />
               <span v-else>
-                <strong>{{ total_orders }}</strong> <span v-text="total_orders > 1 ? 'pedidos' : 'pedido'" />
+                <strong>{{ total_orders }}</strong>
+                <span v-text="total_orders > 1 ? ' pedidos' : ' pedido'" />
               </span>
             </div>
 
-              <div class="text-small-info q-mt-sm" 
-                v-if="link !== 'sales' && !credits_under_analysis 
-                && identifier !== 'points_expired_or_expires'" 
-                :style="{ color: colorFeeling[feeling] }"
-              >
-                <q-icon name="expand_less" />
-                {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
-                ( {{ toPercent(details.percent) }}% )
-             </div>
+            <div
+              class="text-small-info q-mt-sm"
+              v-if="
+                link !== 'sales' &&
+                !credits_under_analysis &&
+                identifier !== 'points_expired_or_expires'
+              "
+              :style="{ color: colorFeeling[feeling] }"
+            >
+              <q-icon name="expand_less" />
+              {{ type === "money" ? toMoneyLabel(details.past) : details.past }}
+              ( {{ toPercent(details.percent) }}% )
+            </div>
             <rickshaw-chart :color="colorFeeling[feeling]" :series="series" />
           </div>
         </div>
-        <div class="container-btn-action" :class="link == 'sales' ? 'grid' : 'row justify-center'">
-          <q-btn v-if="showRescueButton(button_title, value) && button_title" :href="link" color="ds-grey" outline
-          size="sm" class="q-mt-xs btn-action">
-            <q-icon :name="button_icon" />
-            <span>{{ $t(button_title) }}</span>
-          </q-btn>
-          <span v-if="!showRescueButton(button_title, value)" class="text-center text-ds-grey"> {{
-            $t("dashboard.reward_no_points_message") }}
+        <div
+          class="container-btn-action"
+          :class="link == 'sales' ? 'grid' : 'row justify-center'"
+        >
+          <q-btn
+            v-if="showRescueButton(button_title, value) && button_title"
+            :href="link"
+            color="ds-grey"
+            outline
+            size="sm"
+            class="q-mt-xs btn-action"
+            :label="$t(button_title)"
+            :icon="button_icon"
+          />
+          <span
+            v-if="!showRescueButton(button_title, value)"
+            class="text-center text-ds-grey"
+          >
+            {{ $t("dashboard.reward_no_points_message") }}
           </span>
         </div>
       </div>
@@ -106,14 +169,18 @@
 
 <script setup>
 import RickshawChart from "@/modules/main/pages/home/components/rickshawChart";
-import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
-import Vue3autocounter from "vue3-autocounter";
-import tooltip from "../../../components/tooltip.vue";
-import { defineProps } from 'vue';
 import { toMoney } from "../../../../../shared/helpers/numbersManipulation";
-import { useQuasar } from "quasar"
+import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
+import tooltip from "../../../components/tooltip.vue";
+import Vue3autocounter from "vue3-autocounter";
+import { defineProps } from "vue";
+import { useQuasar } from "quasar";
 
 defineProps({
+  widget: {
+    type: Object,
+    required: true,
+  },
   skeleton: {
     type: Boolean,
     default: false,
@@ -164,15 +231,15 @@ defineProps({
   },
   identifier: {
     type: String,
-    default: null
+    default: null,
   },
   reward_points_expired_soon: {
     type: Number,
-    default: null
+    default: null,
   },
   classes: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
   button_title: {
     required: false,
@@ -182,21 +249,13 @@ defineProps({
     required: false,
     type: String,
   },
+  length: {
+    type: Number,
+    default: 4,
+  },
 });
 
 const $q = useQuasar();
-
-const fakeSeries = () => {
-  let series = [];
-  while (series.length < 5) {
-    series.push({
-      x: series.length,
-      y: Math.floor(Math.random() * 10) + 1,
-    });
-  }
-
-  return series;
-};
 
 const toPercent = (v) => {
   let value = parseFloat(parseFloat(v).toFixed(2));
@@ -222,7 +281,6 @@ const colorFeeling = {
   N: "#C10015",
   Z: "#8ebce4",
 };
-
 </script>
 <script>
 export default {
@@ -230,7 +288,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .dash-widget {
   padding: 8px;
 
@@ -261,9 +319,9 @@ export default {
 }
 
 .img {
-  margin-left: 10px;
-  margin-top: 5px;
-  width: 3.5em;
+  margin-left: 20px;
+  margin-top: 2px;
+  width: 4em;
 }
 
 .text-small-info {
@@ -272,17 +330,16 @@ export default {
 
 .desktop {
   .container-btn-action,
-  .btn-action
-  {
-    width: fit-content
-  };
+  .btn-action {
+    width: fit-content;
+  }
 
   .btn-action {
     width: 100%;
-    padding: 4px 16px !important
-  };
-  
-  .btn-action .q-btn__content{
+    padding: 4px 16px !important;
+  }
+
+  .btn-action .q-btn__content {
     gap: 5px;
   }
 }
@@ -323,7 +380,8 @@ export default {
   }
 }
 
-.section-credits-under-analysis, .section-credits-under-analysis .text-counter-size{
+.section-credits-under-analysis,
+.section-credits-under-analysis .text-counter-size {
   font-size: clamp(10px, 3vw, 14px) !important;
   text-align: left;
 }
@@ -333,13 +391,12 @@ export default {
 }
 
 .container-btn-action,
-.btn-action
-{
+.btn-action {
   width: 100%;
   font-size: clamp(10px, 3vw, 14px);
 }
 
-.btn-action .q-btn__content{
+.btn-action .q-btn__content {
   align-items: center;
   gap: 4px;
   display: flex;
@@ -353,8 +410,7 @@ export default {
 
 .widget-points-expired {
   .text-small-info {
-    color: #d63031 !important
+    color: #d63031 !important;
   }
 }
-
 </style>

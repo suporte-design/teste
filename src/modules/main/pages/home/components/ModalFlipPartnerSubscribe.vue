@@ -1,5 +1,12 @@
 <template>
-  <q-dialog persistent>
+  <q-btn
+    v-if="show"
+    :color="color"
+    :label="label"
+    class="full-width"
+    @click="modal = true"
+  />
+  <q-dialog persistent v-model="modal">
     <q-card style="width: 520px">
       <q-bar class="bg-black">
         <q-space />
@@ -110,11 +117,11 @@
 import GetCodeComponent from "@/modules/main/pages/account/children/verification-components/GetCodeComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import quillEditor from "@/modules/main/components/quillEditor";
-import { defineProps, defineEmits, reactive, ref } from "vue";
+import { defineProps, reactive, ref } from "vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { useI18n } from "vue-i18n";
 
-const emit = defineEmits(["closeModal"]);
+// const emit = defineEmits(["closeModal"]);
 
 const props = defineProps({
   data: {
@@ -124,6 +131,18 @@ const props = defineProps({
   showActions: {
     type: Boolean,
     default: true,
+  },
+  show: {
+    type: Boolean,
+    default: true,
+  },
+  color: {
+    type: String,
+    default: "black",
+  },
+  label: {
+    type: String,
+    default: "label",
   },
 });
 
@@ -152,18 +171,14 @@ const state = reactive({
 
 const {
   subscribe,
-  fetchCompaniesList,
   handleDashboardServices,
-  fetchCompaniesRegisteredList,
   fetchAssociateWithoutValidation,
   fetchAssociateWithValidation,
   fetchPartnerChallenges,
   fetchSendChallengeExt,
 } = useActions({
   subscribe: "home/fetchSubscribePartner",
-  fetchCompaniesList: "home/fetchCompaniesList",
   handleDashboardServices: "home/handleDashboardServices",
-  fetchCompaniesRegisteredList: "home/fetchCompaniesRegisteredList",
   fetchAssociateWithoutValidation: "home/fetchAssociateWithoutValidation",
   fetchAssociateWithValidation: "home/fetchAssociateWithValidation",
   fetchPartnerChallenges: "account/fetchPartnerChallenges",
@@ -264,16 +279,19 @@ const resend = (email) => {
 };
 
 function successSubscription() {
-  fetchCompaniesRegisteredList();
   handleDashboardServices();
-  fetchCompaniesList();
-
   notifySuccess(t("account.association_success"));
   code.value = "";
   secret.value = "";
   step.value = 0;
-  emit.closeModal();
+  closeModalFn();
 }
+
+const modal = ref(false);
+
+const closeModalFn = () => {
+  modal.value = false;
+};
 
 function setCode(e) {
   code.value = e;

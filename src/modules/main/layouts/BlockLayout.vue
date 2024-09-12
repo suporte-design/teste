@@ -33,10 +33,11 @@
 
 <script>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { createNamespacedHelpers, useActions } from "vuex-composition-helpers";
 import FooterComponent from "../components/FooterComponent.vue";
 import ListMyCompanies from "../views/list-my-companies";
 import cardUserBlock from "../views/card-user-blocked";
+import { onMounted } from "vue";
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
@@ -52,6 +53,18 @@ export default {
       partner: "getPartner",
       logo: "getPartnerParentLogo",
       isFlipnetCompany: "isFlipnetCompany",
+    });
+
+    const { fetchOverview } = useActions({
+      fetchOverview: "home/fetchOverview",
+    });
+
+    onMounted(() => {
+      fetchOverview({
+        ["filter[fields]"]: getSwitchCompanies()
+          ? "listCompaniesPartnerRegistered"
+          : "",
+      });
     });
 
     return {
