@@ -8,7 +8,7 @@ import {
   requiredRule,
   slugRule,
   validateAlphaNumericInput,
-} from "./validatons";
+} from "@/shared/helpers/customValidation/index";
 import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
@@ -154,7 +154,7 @@ export const formFields = [
         rules: [
           (val) => requiredRule(val, "identificador"),
           (val) => slugRule(val),
-          (val) => validateAlphaNumericInput(val)
+          (val) => validateAlphaNumericInput(val),
         ],
       },
     ],

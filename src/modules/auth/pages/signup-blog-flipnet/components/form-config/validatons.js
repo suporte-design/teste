@@ -5,7 +5,7 @@ import {
   validateEmail,
   validateSlug,
   validateCNPJ,
-} from "./services";
+} from "../../../../../../shared/helpers/customValidation/services";
 import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;

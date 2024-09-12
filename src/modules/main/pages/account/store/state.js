@@ -10,5 +10,7 @@ export default {
   partner_challenges: [],
   challenge_hash: "",
   challenge_ext_code: "",
-  challenge_ext_secret: ""
+  challenge_ext_secret: "",
+
+  parameterized_registraton_steps: ["address_step", "pf_pj_step"],
 };
