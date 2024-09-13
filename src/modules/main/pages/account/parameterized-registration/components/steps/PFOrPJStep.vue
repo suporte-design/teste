@@ -1,4 +1,8 @@
 <template>
+  <pre>
+  {{ formFields }}
+</pre
+  >
   <div class="q-mb-md text-justify" v-html="formFields.label" />
   <div class="row q-col-gutter-sm" v-if="!in_request">
     <div
@@ -30,7 +34,6 @@
         />
       </div>
     </div>
-    {{ partner.id }}
   </div>
 </template>
 
@@ -54,7 +57,8 @@ const props = defineProps({
 });
 
 const in_request = ref(false);
-const formFields = ref(getFormFieldsByStep(props.step));
+const formFields = ref(getFormFieldsByStep(props.step) || {});
+//  const formFields2 = ref({});
 
 function handleInputChange(newValue, index) {
   formFields.value.fields[index].value = newValue.value;
@@ -65,7 +69,7 @@ onMounted(() => {
   setTimeout(() => {
     formFields.value.fields = fillingInPreviousData(props.partner, props.step);
     in_request.value = false;
-  }, 20);
+  }, 200);
 });
 </script>
 

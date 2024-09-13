@@ -16,6 +16,7 @@ import {
 import i18n from "@/i18n/wrappers/i18n";
 import { validateCep } from "validations-br";
 import { brUFs, ethnicityOption } from "@/shared/form-presets/data";
+import moment from "moment";
 
 const t = i18n.global.t;
 
@@ -143,9 +144,10 @@ export const fillingInPreviousData = (partnerData, step) => {
   fields.forEach((field) => {
     const dataToUse = partnerData[field.name];
 
-    console.log(dataToUse);
+    if (field.type == "text") field.value = dataToUse;
 
-    if (field.type == "text" || field.type == "date") field.value = dataToUse;
+    if (field.type == "date")
+      field.value = moment(dataToUse).format("YYYY-MM-DD");
 
     /*
     if (field.type == "select") {
