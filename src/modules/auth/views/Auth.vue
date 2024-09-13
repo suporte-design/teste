@@ -84,7 +84,7 @@ export default {
     
     .footer-card {
       height: fit-content;
-      align-self: center;
+      align-self: baseline;
     }
   }
 }
