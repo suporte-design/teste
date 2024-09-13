@@ -8,7 +8,7 @@
         <router-view></router-view>
       </q-card>
 
-      <q-card>
+      <q-card class="footer-card">
         <FooterComponent />
       </q-card>
     </div>
@@ -74,15 +74,17 @@ export default {
   .auth {
     align-items: normal;
     background: #fff;
+    display: grid;
 
     .q-card {
-      width: 100%;
+      width: 100vw;
       box-shadow: none;
       margin: 0;
     }
-
-    .footer {
-      margin-top: 90%
+    
+    .footer-card {
+      height: fit-content;
+      align-self: flex-end;
     }
   }
 }
