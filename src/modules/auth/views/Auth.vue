@@ -75,7 +75,7 @@ export default {
   .auth-content {
     height: 100vh;
   }
-  
+
   .auth {
     align-items: normal;
     background: #fff;
@@ -90,7 +90,7 @@ export default {
     
     .footer-card {
       height: fit-content;
-      align-self: flex-end;
+      align-self: baseline;
     }
   }
 }
