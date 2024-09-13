@@ -63,7 +63,7 @@ export default {
   .auth {
     background: #f0f0f0;
     min-height: 100vh;
-    
+
     .q-card {
       width: 100%;
       max-width: 480px;
@@ -72,6 +72,10 @@ export default {
   }
 }
 .mobile {
+  .auth-content {
+    height: 100vh;
+  }
+  
   .auth {
     align-items: normal;
     background: #fff;
@@ -86,7 +90,7 @@ export default {
     
     .footer-card {
       height: fit-content;
-      align-self: baseline;
+      align-self: flex-end;
     }
   }
 }
