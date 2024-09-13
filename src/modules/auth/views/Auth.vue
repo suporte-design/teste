@@ -71,20 +71,9 @@ export default {
   }
 }
 .mobile {
-
-  .auth-content {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-  
   .auth {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
+    align-items: normal;
+    background: #fff;
 
     .q-card {
       width: 100%;
@@ -93,11 +82,11 @@ export default {
     }
 
     .footer {
-      width: 100%;
-      margin-top: auto;
+      margin-top: 90%
     }
   }
 }
+
 :root {
   --q-negative: #f16192;
 }
@@ -106,13 +95,13 @@ html {
   overflow-x: hidden;
 }
 
+.footer :deep(.q-item__label){
+  display: none;
+}
+
 .footer {
   margin-right: 0px !important;
   margin-left: 0px !important;
   margin-top: 0px;
-}
-
-.footer :deep(.q-item__label){
- display: none;
 }
 </style>
