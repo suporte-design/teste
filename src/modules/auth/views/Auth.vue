@@ -51,7 +51,6 @@ export default {
 <style lang="scss" scoped>
 .auth {
   width: 100%;
-  min-height: 100vh;
   height: 100%;
 }
 
@@ -63,6 +62,8 @@ export default {
 .desktop {
   .auth {
     background: #f0f0f0;
+    min-height: 100vh;
+    
     .q-card {
       width: 100%;
       max-width: 480px;
@@ -75,6 +76,7 @@ export default {
     align-items: normal;
     background: #fff;
     display: grid;
+    max-height: 100vh;
 
     .q-card {
       width: 100vw;
@@ -84,7 +86,7 @@ export default {
     
     .footer-card {
       height: fit-content;
-      align-self: center;
+      align-self: baseline;
     }
   }
 }
