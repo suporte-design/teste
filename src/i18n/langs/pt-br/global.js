@@ -1,4 +1,5 @@
 export default {
+  buy: "Comprar",
   moneyTypeLabel: "R$",
   products: "Produtos",
   total: "Total",

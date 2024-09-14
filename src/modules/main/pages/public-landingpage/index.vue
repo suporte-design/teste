@@ -5,25 +5,31 @@
 
   <div v-for="(prodsByCategories, i) in getProductsByCategories" :key="i">
     <div
-      class="text-h4 text-white text-weight-thin bg-grey q-pa-md text-center"
+      class="text-h4 text-white text-weight-thin bg-grey-8 q-pa-md text-center"
       v-html="prodsByCategories.title"
     />
 
-    <div class="row q-col-gutter-md q-pa-xl">
-      <div
-        class="col-xs-6 col-sm-4 col-md-3 col-lg-2"
-        v-for="(prod, y) in prodsByCategories.prods"
-        :key="y"
-      >
-        <ProductCard :product="prod" />
-      </div>
+    <div class="container">
+      <CarouselMultiItensComponent
+        :isFullHeight="false"
+        :data="prodsByCategories.prods"
+        :group-size="$q.screen.width < 900 ? 1 : $q.screen.width < 1300 ? 4 : 6"
+        :group-grid="
+          $q.screen.width < 900
+            ? 'col-12'
+            : $q.screen.width < 1300
+            ? 'col-md-3'
+            : 'col-md-2'
+        "
+        :item-name="'ProductCard'"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
+import CarouselMultiItensComponent from "./components/Carousel.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
-import ProductCard from "./componets/ProductCard.vue";
 import { /*useRouter,*/ useRoute } from "vue-router";
 import { onMounted } from "vue";
 
@@ -45,4 +51,20 @@ onMounted(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.container {
+  padding: 20px 200px;
+
+  @media screen and (max-width: 1200px) {
+    padding: 20px 100px;
+  }
+
+  @media screen and (max-width: 900px) {
+    padding: 20px 50px;
+  }
+
+  @media screen and (max-width: 700px) {
+    padding: 20px 10px;
+  }
+}
+</style>
