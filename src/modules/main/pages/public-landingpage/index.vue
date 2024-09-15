@@ -1,14 +1,19 @@
 <template>
-  <div class="text-center">
-    <h1>Hello World!</h1>
+  <div class="container" v-if="Object.keys(getCompanieDetails).length">
+    <div class="text-center">
+      <q-img :src="getCompanieDetails.logo" width="200px" />
+    </div>
+    <InfluHeader
+      :ecommData="getInfluData"
+      :ecommCustomization="getInfluEcomCustomization"
+      v-if="Object.keys(getInfluData).length"
+    />
   </div>
-
   <div v-for="(prodsByCategories, i) in getProductsByCategories" :key="i">
     <div
-      class="text-h4 text-white text-weight-thin bg-grey-8 q-pa-md text-center"
+      class="text-h4 text-white text-weight-thin bg-grey-8 q-pa-lg text-center"
       v-html="prodsByCategories.title"
     />
-
     <div class="container">
       <CarouselMultiItensComponent
         :isFullHeight="false"
@@ -29,25 +34,46 @@
 
 <script setup>
 import CarouselMultiItensComponent from "./components/Carousel.vue";
+import InfluHeader from "./components/InfluHeader.vue";
+
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { /*useRouter,*/ useRoute } from "vue-router";
 import { onMounted } from "vue";
 
 const route = useRoute();
 
-const { getProductsByCategories } = useGetters({
+const {
+  getProductsByCategories,
+  getInfluData,
+  getCompanieDetails,
+  getInfluEcomCustomization,
+} = useGetters({
   getProductsByCategories: "public_landingpage/getProductsByCategories",
+  getInfluData: "public_landingpage/getInfluData",
+  getCompanieDetails: "public_landingpage/getCompanieDetails",
+  getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
 });
 
-const { fetchInfluProductsByCategories } = useActions({
+const {
+  fetchInfluProductsByCategories,
+  fetchInfluEcomCustomization,
+  fetchCompanieDetails,
+} = useActions({
   fetchInfluProductsByCategories:
     "public_landingpage/fetchInfluProductsByCategories",
+  fetchInfluEcomCustomization: "public_landingpage/fetchInfluEcomCustomization",
+  fetchCompanieDetails: "public_landingpage/fetchCompanieDetails",
 });
 
 onMounted(() => {
-  fetchInfluProductsByCategories({
-    childSlug: route.params.childSlug,
-  });
+  const payload = {
+    slug: route.params.childSlug,
+    parentSlug: route.params.parentSlug,
+  };
+
+  fetchInfluProductsByCategories(payload);
+  fetchInfluEcomCustomization(payload);
+  fetchCompanieDetails({ slug: route.params.childSlug });
 });
 </script>
 

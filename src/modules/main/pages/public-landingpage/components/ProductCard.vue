@@ -6,33 +6,55 @@
     @mouseover="hover = true"
     @mouseleave="hover = false"
   >
-    <q-img :src="data.origin_link_image" />
+    <q-img :src="data.full_url" />
 
     <q-card-section>
       <div class="q-mt-sm q-mb-xs card-title" v-html="data.name" />
+
+      <div class="q-mb-sm price-container">
+        <div v-if="data.price_ref > data.sale_price">
+          <span class="discount">R$ {{ data.price_ref }}</span
+          ><br />
+          <span class="current-price"
+            ><b>R$ {{ data.sale_price }}</b></span
+          >
+        </div>
+
+        <div v-else>
+          <span class="current-price"
+            ><b>R$ {{ data.price_ref }}</b></span
+          ><br />
+          <span class="non-discount">R$ {{ data.price_ref }}</span>
+        </div>
+
+        <!-- Botão que sempre aparece no mobile (<= 900px) ou ao passar o mouse no desktop -->
+        <q-btn
+        glossy 
+          v-if="hover || isMobile"
+          :label="!isMobile ? $t('global.buy') : undefined"
+          color="black"
+          icon="shopping_cart"
+          class="hover-button"
+          @click="handleClick"
+        />
+      </div>
+
       <div
         class="text-caption text-grey text-justify description"
         v-html="data.description"
-      />
-      <!-- Botão que aparece ao passar o mouse -->
-      <q-btn
-        v-if="hover"
-        :label="$t('global.buy')"
-        color="black"
-        class="hover-button"
-        @click="handleClick"
       />
     </q-card-section>
   </q-card>
 </template>
 
 <script setup>
-import { defineProps, ref } from "vue";
+import { defineProps, ref, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 
 const hover = ref(false),
   route = useRoute(),
-  unfluSlug = route.params.childSlug;
+  unfluSlug = route.params.childSlug,
+  isMobile = ref(window.innerWidth <= 900);
 
 const props = defineProps({
   data: {
@@ -47,6 +69,20 @@ const handleClick = () =>
       `?utm_source=flipnet&utm_medium=influencer&utm_content=${unfluSlug}&utm_campaign=${unfluSlug}`,
     "_blank"
   );
+
+// Função para detectar tamanho da tela
+const updateIsMobile = () => {
+  isMobile.value = window.innerWidth <= 900;
+};
+
+// Adicionar event listener para redimensionamento da tela
+onMounted(() => {
+  window.addEventListener("resize", updateIsMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("resize", updateIsMobile);
+});
 </script>
 
 <style lang="scss" scoped>
@@ -79,6 +115,15 @@ const handleClick = () =>
   margin: 0 auto;
   opacity: 0;
   transition: opacity 0.3s ease;
+
+  @media (max-width: 900px) {
+    position: static;
+    margin-left: auto;
+    margin-right: 0;
+    width: auto;
+    opacity: 1;
+    transition: none;
+  }
 }
 
 .card:hover {
@@ -89,5 +134,35 @@ const handleClick = () =>
 
 .card:hover .hover-button {
   opacity: 1;
+
+  @media (max-width: 900px) {
+    opacity: 1;
+  }
+}
+
+.price-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    justify-content: flex-start;
+  }
+}
+
+.current-price {
+  color: #3a3a3a;
+  font-size: 16px;
+}
+
+.discount {
+  text-decoration: line-through;
+  font-size: 10px;
+  color: #3a3a3a;
+}
+
+.non-discount {
+  opacity: 0;
+  font-size: 10px;
 }
 </style>

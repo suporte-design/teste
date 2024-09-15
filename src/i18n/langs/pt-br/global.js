@@ -1,5 +1,7 @@
 export default {
   buy: "Comprar",
+  buyNow: "Comprar agora",
+  share: "Compartilhar",
   moneyTypeLabel: "R$",
   products: "Produtos",
   total: "Total",
