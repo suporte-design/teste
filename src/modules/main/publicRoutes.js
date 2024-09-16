@@ -3,6 +3,15 @@
  */
 export default [
   {
+    path: "/:childSlug/lp/:parentSlug",
+    name: "public-landingpage",
+    component: () => import("./pages/public-landingpage/index"),
+    meta: {
+      visible: false,
+      noAuth: true,
+    },
+  },
+  {
     path: "/lp/:slug/:user_slug/products",
     name: "lp.products",
     component: () => import("./pages/landing-pages/lpProducts"),
