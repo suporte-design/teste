@@ -4,17 +4,18 @@
       <q-item>
         <q-item-section avatar>
           <q-avatar class="avatar">
-            <img :src="ecommData.partner_photo" :alt="ecommData.partner.nome" />
+            <img
+              :src="ecommData.partner_photo"
+              :alt="ecommData.highlight_text"
+            />
           </q-avatar>
         </q-item-section>
 
         <q-item-section>
           <q-item-label
-            ><span class="text-uppercase"
-              ><b>Boas Vindas!</b> Essa é a loja do(a):</span
-            >
+            ><span class="text-uppercase">Boas Vindas!</span>
             <div class="influ-name q-mt-sm q-mb-md">
-              <b>{{ ecommData.partner.nome }}</b>
+              <b>{{ ecommData.highlight_text }}</b>
             </div>
           </q-item-label>
           <q-item-label caption class="q-mt-lg description">{{
@@ -53,10 +54,16 @@
         <div v-else v-html="$t('landing_page.shareWithFriends')" />
         <q-btn
           :label="$t('global.share')"
-          color="black"
           icon-right="share"
           class="q-mt-xs full-width"
           @click="share"
+          :style="`background-color: ${
+            layout.body_background !== '#E0E0E0'
+              ? layout.menu_top_background
+              : '#000'
+          };
+            color: ${layout.menu_itens_text_color};
+          `"
         />
       </div>
     </div>
@@ -64,8 +71,9 @@
 </template>
 
 <script setup>
+import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { defineProps } from "vue";
+import { defineProps, ref } from "vue";
 
 defineProps({
   ecommData: {
@@ -79,32 +87,23 @@ defineProps({
 });
 
 const share = () => {
-  navigator
-    .share({
-      url: `${window.location.href}`,
-    })
-    .catch((error) => {
-      console.log("Erro ao compartilhar:", error);
-    });
+  navigator.share({
+    url: `${window.location.href}`,
+  });
 };
+
+const layout = ref(getCustomLayoutLP("_LP"));
 
 function copyLink(link) {
   if (!link) {
-    console.error("Nenhum link cupom para cópia.");
     notifyError("Nenhum link cupom para cópia.");
     return;
   }
 
-  // Usando a API Clipboard para copiar o texto
   navigator.clipboard
     .writeText(link)
-    .then(() => {
-      notifySuccess("Cupom copiado com sucesso!");
-    })
-    .catch((err) => {
-      console.error("Erro ao copiar o cupom:", err);
-      notifyError("Erro ao copiar o cupom.");
-    });
+    .then(() => notifySuccess("Cupom copiado com sucesso!"))
+    .catch(() => notifyError("Erro ao copiar o cupom."));
 }
 </script>
 
