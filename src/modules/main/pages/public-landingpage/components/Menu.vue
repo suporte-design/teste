@@ -35,13 +35,7 @@
     :maximized="true"
     style="margin: 0; padding: 0"
   >
-    <q-card
-      class="full-height"
-      style="width: 220px"
-      :style="`background-color: ${
-        layout.body_background !== '#E0E0E0' ? layout.body_background : 'white'
-      };`"
-    >
+    <q-card class="full-height" style="width: 220px">
       <q-list bordered separator>
         <q-item
           :key="i"
@@ -60,10 +54,7 @@
 </template>
 
 <script setup>
-import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { defineProps, ref, nextTick } from "vue";
-
-const layout = ref(getCustomLayoutLP("_LP"));
 
 defineProps({
   data: {
