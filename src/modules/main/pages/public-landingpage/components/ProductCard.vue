@@ -9,7 +9,9 @@
     <q-img :src="data.full_url" style="height: 240px" />
 
     <q-card-section>
-      <q-item-label caption class="text-grey" style="font-size: 8pt;"> {{data.brand_name}} </q-item-label>
+      <q-item-label caption class="text-grey" style="font-size: 8pt">
+        {{ data.brand_name }}
+      </q-item-label>
       <div class="q-mt-sm q-mb-xs card-title" v-html="data.name" />
       <div class="q-mb-sm price-container">
         <div v-if="data.sale_price">
@@ -38,10 +40,16 @@
           glossy
           v-if="hover || isMobile"
           :label="!isMobile ? $t('global.buy') : undefined"
-          color="black"
           icon="shopping_cart"
           class="hover-button"
           @click="handleClick"
+          :style="`background-color: ${
+            layout.body_background !== '#E0E0E0'
+              ? layout.menu_top_background
+              : '#000'
+          };
+            color: ${layout.menu_itens_text_color};
+          `"
         />
       </div>
 
@@ -54,6 +62,7 @@
 </template>
 
 <script setup>
+import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { defineProps, ref, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 
@@ -68,6 +77,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const layout = ref(getCustomLayoutLP("_LP"));
 
 const handleClick = () =>
   window.open(
