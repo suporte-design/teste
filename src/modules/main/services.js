@@ -15,6 +15,7 @@ import { default as courses } from "./pages/courses/services";
 import { default as course } from "./pages/course/services";
 import { default as missions } from "./pages/missions/services";
 import { default as my_lists } from "./pages/my-lists/services";
+import { default as public_landingpage } from "./pages/public-landingpage/services";
 
 /**
  * By exposing all services used in the module,
@@ -38,5 +39,6 @@ export default {
   courses,
   course,
   missions,
-  my_lists
+  my_lists,
+  public_landingpage,
 };
