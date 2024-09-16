@@ -50,6 +50,10 @@ export default {
     state.filter_price_range = payload;
   },
   
+  [types.SET_PARTNER_LANDING_LINK](state, payload) {
+    state.partner_landing_link = payload;
+  },
+
   [types.SET_SELECTED_FILTERS](state, payload) {
     state.selectedFilters = payload;
   },

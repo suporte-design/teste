@@ -18,5 +18,6 @@ export default {
         status: false,
         activeOperationsCount: 0
     },
-    loading_searching: false
+    loading_searching: false,
+    partner_landing_link: null
 }

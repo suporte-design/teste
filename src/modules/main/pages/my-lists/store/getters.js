@@ -12,6 +12,8 @@ export const getFilters = ({ filters }) => {
 
 export const getResearchingProduct = ({ researching_product }) => researching_product;
 
+export const getPartnerLandingLink = ({ partner_landing_link }) => partner_landing_link;
+
 export const getDrawer = ({ drawer }) => drawer;
 
 export const getProducts = ({ products }) => products;
