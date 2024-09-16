@@ -147,11 +147,11 @@ onMounted(() => {
   }
 
   @media screen and (max-width: 1450px) {
-    padding: 0 230px;
+    padding: 0 180px;
   }
 
-  @media screen and (max-width: 1200px) {
-    padding: 0 200px;
+  @media screen and (max-width: 1350px) {
+    padding: 0 190px;
   }
 
   @media screen and (max-width: 1000px) {
