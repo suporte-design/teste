@@ -9,6 +9,10 @@ export const setInfluProductsByCategories = ({ commit }, payload) => {
   commit(types.SET_INFLU_PRODUCTS_BY_CATEGORIES, payload);
 };
 
+export const setInfluencerHeaderData = ({ commit }, payload) => {
+  commit(types.SET_INFLU_HEADER_DATA, payload);
+};
+
 /**
  * @param dispatch
  * @return {*}
@@ -848,3 +852,25 @@ export const fetchInfluProductsByCategories = ({ dispatch }, payload) => {
 
   dispatch("setInfluProductsByCategories", payloadSkafold.data);
 };
+
+
+export const fetchInfluencerHeaderData = async ({ dispatch }, payload) => {
+  const { companySlug, influencerSlug } = payload;
+
+  if ( !companySlug || !influencerSlug ) {
+    throw new Error("Os campos 'companySlug' e 'influSlug', são obrigatórios");
+  }
+
+  const ENDPOINT = `https://admin.flip.net.br/api/v2/parceiro/ecomm/customization/${companySlug}/${influencerSlug}`;
+
+  const response = await fetch(ENDPOINT, {
+    method: 'GET',
+    headers: {
+        "Content-Type": "application/json",
+    },
+  })
+
+  const data = await response.json();
+
+  dispatch("setInfluencerHeaderData", data);
+}

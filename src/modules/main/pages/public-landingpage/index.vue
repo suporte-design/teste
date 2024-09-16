@@ -1,7 +1,5 @@
 <template>
-  <div class="text-center">
-    <h1>Hello World!</h1>
-  </div>
+  <Header />
 
   <div v-for="(prodsByCategories, i) in getProductsByCategories" :key="i">
     <div
@@ -24,24 +22,39 @@
 <script setup>
 import { useActions, useGetters } from "vuex-composition-helpers";
 import ProductCard from "./componets/ProductCard.vue";
-import { /*useRouter,*/ useRoute } from "vue-router";
+import { useRoute } from "vue-router";
 import { onMounted } from "vue";
 
+// Components
+  
+import Header from "./componets/Header.vue";
+
+// Components
+
 const route = useRoute();
+
+const { childSlug, parentSlug } = route.params;
 
 const { getProductsByCategories } = useGetters({
   getProductsByCategories: "public_landingpage/getProductsByCategories",
 });
 
-const { fetchInfluProductsByCategories } = useActions({
-  fetchInfluProductsByCategories:
-    "public_landingpage/fetchInfluProductsByCategories",
+const { 
+  fetchInfluProductsByCategories, fetchInfluencerHeaderData 
+} = useActions({
+  fetchInfluProductsByCategories: "public_landingpage/fetchInfluProductsByCategories",
+  fetchInfluencerHeaderData: "public_landingpage/fetchInfluencerHeaderData"
 });
 
 onMounted(() => {
   fetchInfluProductsByCategories({
-    childSlug: route.params.childSlug,
+    childSlug: childSlug,
   });
+
+  fetchInfluencerHeaderData({
+    companySlug: parentSlug,
+    influencerSlug: childSlug
+  })
 });
 </script>
 
