@@ -1,6 +1,18 @@
-export const getFilters = ({ filters }) => filters;
+export const getFilters = ({ filters }) => {
+
+    const priceRangeHasValues = filters?.price_range?.data?.min_price && 
+    filters?.price_range?.data?.max_price;
+    
+    if ( !priceRangeHasValues ) {
+        delete filters.price_range
+    }
+
+    return filters
+};
 
 export const getResearchingProduct = ({ researching_product }) => researching_product;
+
+export const getPartnerLandingLink = ({ partner_landing_link }) => partner_landing_link;
 
 export const getDrawer = ({ drawer }) => drawer;
 

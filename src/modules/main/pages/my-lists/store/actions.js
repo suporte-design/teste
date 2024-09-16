@@ -39,6 +39,10 @@ export const setPriceRange = ({ commit }, payload) => {
     commit(types.SET_PRICE_RANGE, payload);
 };
 
+export const setPartnerLandingLink = ({ commit }, payload) => {
+    commit(types.SET_PARTNER_LANDING_LINK, payload);
+};
+
 export const setParentsIDs = ({ commit }, payload) => {
     commit(types.SET_PARENTS_ID, payload);
 };
@@ -116,6 +120,8 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_ORDER_BY, {});
     commit(types.SET_CURRENT_PAGE, 1);
     commit(types.SET_SELECTED_ALL_PRODUCTS, []);
+    commit(types.SET_LOADING, false);
+    commit(types.SET_RESEARCHING_PRODUCT, false);
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
@@ -176,3 +182,11 @@ export const fetchProducts = ({ dispatch }, payload) => {
             .catch((error) => reject(error));
     });
 };
+
+
+export const fetchPartnerLandingLink = async ({ dispatch }) => {
+    const output = await services.my_lists.getPartnerLandingLink()
+
+    dispatch("setPartnerLandingLink", output);
+}
+

@@ -20,7 +20,16 @@
     
             <q-tab-panels v-model="tab" animated>
               <q-tab-panel name="favorites">
-                <ActionButtons />
+
+                <Suspense>
+                    <template #default>
+                        <ActionButtons />
+                    </template>
+                    <template #fallback>
+                        <SkeletonActionButtons />
+                    </template>
+                </Suspense>
+
                 <FavoritesProducts :my_lists_component="true" class="favorites" />
               </q-tab-panel>
             </q-tab-panels>
@@ -34,6 +43,7 @@ import { ref } from "vue";
 import FavoritesProducts from '../products/components/FavoritesProductsContainer.vue';
 import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
+import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";
 //Components Vue
 
 const tab = ref('favorites');

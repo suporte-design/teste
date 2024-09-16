@@ -1,5 +1,5 @@
 <template>
-    <section class="section-products">
+    <section class="section-products" @scroll="handleScroll">
         <div class="section-inner">
             <div class="toolbar">
                 <q-btn 
@@ -11,6 +11,7 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
+
                 <q-btn-dropdown
                     v-if="getSelectedAllProducts.length"
                     flat no-caps
@@ -36,16 +37,7 @@
                         </q-item>
                     </q-list>
                 </q-btn-dropdown>
-                <!-- <q-btn 
-                    flat
-                    size="md"
-                    @click="saveMultipleSelected" 
-                    v-if="getSelectedAllProducts.length"
-                    class="btn-select-all-products"
-                >
-                    <span> {{ getSelectedAllProducts.length }} Produtos</span>
-                    <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
-                </q-btn> -->
+
                <div 
                 class="toolbar-inner" 
                 :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
@@ -76,7 +68,7 @@
     </section>
 </template>
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, defineProps } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useQuasar } from 'quasar';
@@ -87,11 +79,22 @@ import Pagination from "@/modules/main/components/pagination";
 import NoProducts from './no-products.vue';
 // import Header from './header.vue';
 
+const props = defineProps({
+    scrollToTop: {
+        type: Function,
+        required: true
+    },
+    activeScrollBoxShadowHeader: {
+        type: Function
+    }
+})
+
 const $q = useQuasar();
 
 const products = ref([]);
 const modelMultipleSelected = ref(false)
 const labelMultipleSelected = ref('Selecionar todos');
+
 
 const { 
     partner, getProducts, getPagination, influencer, getCurrentPage,
@@ -156,12 +159,16 @@ const handlePageChange = async ( currentPage ) => {
 
     try {
         await fetchProductsAndFilters()
+        
+        props.scrollToTop()
     } catch (error) {
         console.error('Erro ao busca produto', error)
     } finally {
         setLoading(false)
     }
 }
+
+const handleScroll = (event) => props.activeScrollBoxShadowHeader(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
@@ -206,13 +213,23 @@ try {
 }
 </script>
 
-<style scoped>
-.platform-ios .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+<style scoped lang="scss">
+.section-products {
+    height: 100vh;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+.mobile {
+    .section-products {
+        padding-bottom: 200px;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    }
 }
 
 .products-container {
     margin-top: 20px;
+    padding-bottom: 20px;
 }
 
 .section-inner {
@@ -295,8 +312,11 @@ try {
     padding: 4px 16px;
 }
 
-.btn-select-all-products span {
+.btn-select-all-products :deep(.q-btn__content) {
     font-size: clamp(12.5px, 2.5vw, 14px);
+}
+
+.btn-select-all-products span {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 76%;
@@ -350,6 +370,16 @@ h6 {
 }
 
 @media ( min-width: 640px ) {
+    .section-products {
+        height: calc(var(--my-lists_q-card-height) - 100px);
+        padding-right: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
     .toolbar-inner {
         display: flex;
         margin-left: auto
@@ -373,23 +403,5 @@ h6 {
     .btn-select-all-products span {
         max-width: 100%;
     }
-}
-
-@media (min-width: 1024px) {
-    .section-products {
-        padding-right: 7px;
-    }
-
-    .products {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 3rem;
-    }
-}
-</style>
-<style>
-.mobile .section-products .products-container {
-    margin-bottom: 60px;
-    padding-bottom: 60px;
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>

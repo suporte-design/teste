@@ -19,6 +19,8 @@ export const SET_FILTER_KEYS = "my_lists/SET_FILTER_KEYS"
 
 export const SET_PRICE_RANGE = "my_lists/SET_PRICE_RANGE"
 
+export const SET_PARTNER_LANDING_LINK = "my_lists/SET_PARTNER_LANDING_LINK"
+
 export const SET_ORDER_BY = "my_lists/SET_ORDER_BY"
 
 export const SET_PAYLOAD_PRODUCTS = "my_lists/SET_PAYLOAD_PRODUCTS"
