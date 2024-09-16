@@ -47,7 +47,7 @@
   <template v-else>
     <div
       class="bg-grey-3 q-pa-xl text-center text-h5 flex flex-center"
-      style="height: 450px"
+      style="height: 490px"
     >
       Não foram encontrados itens favoritos.
     </div>
