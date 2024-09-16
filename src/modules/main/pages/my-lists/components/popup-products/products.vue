@@ -59,6 +59,7 @@
                     <Product v-for="( product, index ) in products" :key="index" :product="product" />
                 </div>
                 <pagination
+                    class="pagination"
                     :resource="getPagination"
                     :repository="handlePageChange"
                 />
@@ -316,6 +317,16 @@ try {
     font-size: clamp(12.5px, 2.5vw, 14px);
 }
 
+.q-list .q-item:first-child :deep(.q-icon) {
+    color: var(--primary-custom-color) !important;
+    fill: var(--primary-custom-color) !important;
+}
+
+
+.q-list .q-item:last-child :deep(.q-icon) {
+    color: rgba(214, 48, 49,1.0) !important;
+}
+
 .btn-select-all-products span {
     text-overflow: ellipsis;
     overflow: hidden;
@@ -367,6 +378,10 @@ h6 {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     justify-content: start;
+}
+
+.pagination :deep(.q-btn.bg-black){
+    background: var(--primary-custom-color) !important;
 }
 
 @media ( min-width: 640px ) {

@@ -82,7 +82,10 @@ const handleOrderBy = async ( field, type ) => {
         font-weight: normal;
     }
 
-    :deep(.text-primary),
+    :deep(.text-primary) {
+      color: #000 !important;
+    }
+
     :deep(.q-item:hover)
     {
       color: var(--primary-custom-color) !important;
