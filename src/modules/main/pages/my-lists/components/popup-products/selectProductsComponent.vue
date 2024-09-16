@@ -248,7 +248,9 @@ const scrollToTop = () => {
 }
 
 
-// Define a altura total do dialog/card com base na altura da viewport
+
+
+// Define a altura total  do dialog/card com base na altura da viewport
 const setSizePopup = () => {
     const height = ( window.innerHeight < 650 ? window.innerHeight : 650 ) - 30;
 
