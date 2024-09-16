@@ -5,7 +5,7 @@
     </div>
 </template>
 <style scoped>
-.row > .q-skeleton {
+.q-skeleton {
     width: calc(100% / 2.15);
 }
 
