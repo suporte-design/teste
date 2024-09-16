@@ -4,17 +4,26 @@
       'text-center': $q.screen.width > 900,
     }"
   >
-    <q-btn-group flat v-if="$q.screen.width > 900">
-      <q-btn
-        flat
-        color="black"
-        class="scroll-btn"
+    <q-tabs
+      dense
+      v-model="tab"
+      inline-label
+      outside-arrows
+      mobile-arrows
+      indicator-color="white"
+      class="bg-transparent"
+      active-color="black"
+      v-if="$q.screen.width > 900"
+    >
+      <q-tab
+        :name="i"
         :label="menu.title"
         v-for="(menu, i) in data"
         :key="i"
+        class="scroll-btn"
         @click="scrollTo(menu.title)"
       />
-    </q-btn-group>
+    </q-tabs>
     <div v-else>
       <q-btn flat color="black" icon="menu" @click="menuDialog = true" />
     </div>
@@ -57,6 +66,7 @@ defineProps({
 });
 
 const menuDialog = ref(false);
+const tab = ref(0);
 
 const handleMenuClick = (title) => {
   menuDialog.value = false;

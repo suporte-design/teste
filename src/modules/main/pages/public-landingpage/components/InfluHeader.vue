@@ -1,6 +1,6 @@
 <template>
   <div class="header-margin row">
-    <div class="col-12 col-md-10">
+    <div class="col-12 col-md-9">
       <q-item>
         <q-item-section avatar>
           <q-avatar class="avatar">
@@ -23,7 +23,7 @@
         </q-item-section>
       </q-item>
     </div>
-    <div class="col-12 col-md-2 text-center">
+    <div class="col-12 col-md-3 text-center">
       <div class="q-mt-lg">
         <div
           v-if="
@@ -47,6 +47,7 @@
             :label="ecommCustomization.voucher.number"
             icon-right="content_copy"
             class="q-mt-xs full-width"
+            @click="copyLink(ecommCustomization.voucher.number)"
           />
         </div>
         <div v-else v-html="$t('landing_page.shareWithFriends')" />
@@ -63,6 +64,7 @@
 </template>
 
 <script setup>
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { defineProps } from "vue";
 
 defineProps({
@@ -85,6 +87,25 @@ const share = () => {
       console.log("Erro ao compartilhar:", error);
     });
 };
+
+function copyLink(link) {
+  if (!link) {
+    console.error("Nenhum link cupom para cópia.");
+    notifyError("Nenhum link cupom para cópia.");
+    return;
+  }
+
+  // Usando a API Clipboard para copiar o texto
+  navigator.clipboard
+    .writeText(link)
+    .then(() => {
+      notifySuccess("Cupom copiado com sucesso!");
+    })
+    .catch((err) => {
+      console.error("Erro ao copiar o cupom:", err);
+      notifyError("Erro ao copiar o cupom.");
+    });
+}
 </script>
 
 <style lang="scss" scoped>

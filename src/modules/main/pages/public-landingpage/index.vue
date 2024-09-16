@@ -10,36 +10,41 @@
       v-if="Object.keys(getInfluData).length"
     />
   </div>
-  <div
-    v-for="(prodsByCategories, i) in getProductsByCategories"
-    :key="i"
-    class="q-mt-md"
-  >
+  <template v-if="Object.keys(getProductsByCategories).length">
     <div
-      :id="prodsByCategories.title"
-      class="text-white text-weight-thin bg-grey-8 text-center"
-      v-html="prodsByCategories.title"
-      :class="{
-        'q-pa-lg text-h4': $q.screen.width > 900,
-        'q-pa-md text-h5': $q.screen.width < 900,
-      }"
-    />
-    <div class="container">
-      <CarouselMultiItensComponent
-        :isFullHeight="false"
-        :data="prodsByCategories.prods"
-        :group-size="$q.screen.width < 900 ? 1 : $q.screen.width < 1300 ? 4 : 6"
-        :group-grid="
-          $q.screen.width < 900
-            ? 'col-12'
-            : $q.screen.width < 1300
-            ? 'col-md-3'
-            : 'col-md-2'
-        "
-        :item-name="'ProductCard'"
+      v-for="(prodsByCategories, i) in getProductsByCategories"
+      :key="i"
+      class="q-mt-md"
+    >
+      <div
+        :id="prodsByCategories.title"
+        class="text-white text-weight-thin bg-grey-8 text-center text-uppercase"
+        v-html="prodsByCategories.title"
+        :class="{
+          'q-pa-xl text-h4': $q.screen.width > 900,
+          'q-pa-md text-h5': $q.screen.width < 900,
+        }"
       />
+      <div class="container-cards">
+        <CarouselMultiItensComponent
+          :isFullHeight="false"
+          :data="prodsByCategories.prods"
+          :group-size="
+            $q.screen.width < 900 ? 1 : $q.screen.width < 1300 ? 3 : 4
+          "
+          :group-grid="
+            $q.screen.width < 900
+              ? 'col-12'
+              : $q.screen.width < 1300
+              ? 'col-md-4'
+              : 'col-md-3'
+          "
+          :item-name="'ProductCard'"
+        />
+      </div>
     </div>
-  </div>
+  </template>
+  <template v-else> <div class="bg-grey-3 q-pa-xl">teste</div> </template>
   <Footer
     :influ="getInfluData"
     :company="getCompanieDetails"
@@ -105,6 +110,10 @@ onMounted(() => {
 .container {
   padding: 20px 200px;
 
+  @media screen and (max-width: 1400px) {
+    padding: 20px 100px;
+  }
+
   @media screen and (max-width: 1200px) {
     padding: 20px 100px;
   }
@@ -115,6 +124,38 @@ onMounted(() => {
 
   @media screen and (max-width: 700px) {
     padding: 20px 10px;
+  }
+}
+
+.container-cards {
+  padding: 0 400px;
+
+  @media screen and (max-width: 1750px) {
+    padding: 0 330px;
+  }
+
+  @media screen and (max-width: 1550px) {
+    padding: 0 260px;
+  }
+
+  @media screen and (max-width: 1450px) {
+    padding: 0 230px;
+  }
+
+  @media screen and (max-width: 1200px) {
+    padding: 0 200px;
+  }
+
+  @media screen and (max-width: 1000px) {
+    padding: 0 150px;
+  }
+
+  @media screen and (max-width: 900px) {
+    padding: 0 50px;
+  }
+
+  @media screen and (max-width: 700px) {
+    padding: 0 10px;
   }
 }
 </style>

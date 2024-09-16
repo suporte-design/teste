@@ -6,7 +6,7 @@
     swipeable
     v-model="slide"
     control-type="regular"
-    control-color="grey-6"
+    control-color="grey-8"
     control-text-color="white"
     class="bg-transparent full-height"
     transition-prev="slide-right"

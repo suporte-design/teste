@@ -6,13 +6,13 @@
     @mouseover="hover = true"
     @mouseleave="hover = false"
   >
-    <q-img :src="data.full_url" />
+    <q-img :src="data.full_url" style="height: 240px" />
 
     <q-card-section>
+      <q-item-label caption class="text-grey" style="font-size: 8pt;"> {{data.brand_name}} </q-item-label>
       <div class="q-mt-sm q-mb-xs card-title" v-html="data.name" />
-
       <div class="q-mb-sm price-container">
-        <div>
+        <div v-if="data.sale_price">
           <span
             :class="
               data.price_ref > data.sale_price ? 'discount' : 'non-discount'
@@ -21,6 +21,16 @@
           ><br />
           <span class="current-price"
             ><b>{{ formatToRealBR(data.sale_price) }}</b></span
+          >
+        </div>
+
+        <div v-else>
+          <span :class="'non-discount'">{{
+            formatToRealBR(data.price_ref)
+          }}</span
+          ><br />
+          <span class="current-price"
+            ><b>{{ formatToRealBR(data.price_ref) }}</b></span
           >
         </div>
 
@@ -90,6 +100,7 @@ onUnmounted(() => {
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  height: 450px;
 }
 
 .card-title {
@@ -102,13 +113,13 @@ onUnmounted(() => {
 
 .description {
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .hover-button {
-  position: absolute;
+  position: fixed;
   bottom: 10px;
   left: 10px;
   width: calc(100% - 20px); /* Full width with margin on left and right */
