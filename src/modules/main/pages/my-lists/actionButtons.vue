@@ -17,39 +17,40 @@ import { useQuasar } from 'quasar';
 
 const $q = useQuasar()
 
-const { links } = useGetters({
-    links: "partner/getStoreLinks",
+const { getPartnerLandingLink } = useGetters({
+    getPartnerLandingLink: "my_lists/getPartnerLandingLink",
 })
 
-const { fetchOverview } = useActions({
-    fetchOverview: "home/fetchOverview",
+const { fetchPartnerLandingLink } = useActions({
+    fetchPartnerLandingLink: "my_lists/fetchPartnerLandingLink",
 })
 
-//METHODS
-const sizeButtons = () => {
-    return $q.screen.lt.md ? 'sm' : 'md'
-}
 
+// METHODS
+
+// Define o tamanho dos botões de acordo com a viewport
+const sizeButtons = () => $q.screen.lt.md ? 'sm' : 'md';
+
+
+// Abre o Dialog para selecionar os produtos Favoritos
 const addFavorites = () => {
     $q.dialog({
         component: selectProductsComponent,
     })
 }
 
-const externalLink = () => {
-   let originalUrl = links.value[0];
+// Leva para a página de favoritos na loja do parceiro
+const externalLink = () =>  window.open(getPartnerLandingLink.value, '_blank');
 
-    const urlParts = originalUrl.split('?');
 
-    // Adiciona 'bot-influ/' após o domínio e antes dos parâmetros
-    const modifiedUrl = urlParts[0] + 'bot-influ/' + (urlParts[1] ? '?' + urlParts[1] : '');
+try {
+    const output = await fetchPartnerLandingLink()
 
-    window.open(modifiedUrl, '_blank');
+    console.log('fetchPartnerLandingLink', output)
+} catch (error) {
+    alert('error')
+    console.error('Houve um erro', error)
 }
-
-fetchOverview({
-    ["filter[fields]"]: "vouchers,linkStores"
-});
 </script>
 <style scoped lang="scss">
 .row {

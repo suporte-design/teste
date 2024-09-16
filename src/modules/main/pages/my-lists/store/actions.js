@@ -39,6 +39,10 @@ export const setPriceRange = ({ commit }, payload) => {
     commit(types.SET_PRICE_RANGE, payload);
 };
 
+export const setPartnerLandingLink = ({ commit }, payload) => {
+    commit(types.SET_PARTNER_LANDING_LINK, payload);
+};
+
 export const setParentsIDs = ({ commit }, payload) => {
     commit(types.SET_PARENTS_ID, payload);
 };
@@ -178,3 +182,11 @@ export const fetchProducts = ({ dispatch }, payload) => {
             .catch((error) => reject(error));
     });
 };
+
+
+export const fetchPartnerLandingLink = async ({ dispatch }) => {
+    const output = await services.my_lists.getPartnerLandingLink()
+
+    dispatch("setPartnerLandingLink", output);
+}
+
