@@ -55,6 +55,7 @@
           color="black"
           icon-right="share"
           class="q-mt-xs full-width"
+          @click="share"
         />
       </div>
     </div>
@@ -74,6 +75,16 @@ defineProps({
     required: true,
   },
 });
+
+const share = () => {
+  navigator
+    .share({
+      url: `${window.location.href}`,
+    })
+    .catch((error) => {
+      console.log("Erro ao compartilhar:", error);
+    });
+};
 </script>
 
 <style lang="scss" scoped>
@@ -113,7 +124,7 @@ defineProps({
   }
 
   .header-margin {
-    margin: 5px;
+    margin: 20px 0px 0px 0px;
   }
 
   .description {

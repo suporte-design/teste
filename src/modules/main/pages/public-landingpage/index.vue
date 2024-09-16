@@ -3,16 +3,26 @@
     <div class="text-center">
       <q-img :src="getCompanieDetails.logo" width="200px" />
     </div>
+    <Menu :data="getProductsByCategories" @click="scrollTo" />
     <InfluHeader
       :ecommData="getInfluData"
       :ecommCustomization="getInfluEcomCustomization"
       v-if="Object.keys(getInfluData).length"
     />
   </div>
-  <div v-for="(prodsByCategories, i) in getProductsByCategories" :key="i">
+  <div
+    v-for="(prodsByCategories, i) in getProductsByCategories"
+    :key="i"
+    class="q-mt-md"
+  >
     <div
-      class="text-h4 text-white text-weight-thin bg-grey-8 q-pa-lg text-center"
+      :id="prodsByCategories.title"
+      class="text-white text-weight-thin bg-grey-8 text-center"
       v-html="prodsByCategories.title"
+      :class="{
+        'q-pa-lg text-h4': $q.screen.width > 900,
+        'q-pa-md text-h5': $q.screen.width < 900,
+      }"
     />
     <div class="container">
       <CarouselMultiItensComponent
@@ -30,6 +40,14 @@
       />
     </div>
   </div>
+  <Footer
+    :influ="getInfluData"
+    :company="getCompanieDetails"
+    :prodsByCat="getProductsByCategories"
+    v-if="
+      Object.keys(getInfluData).length && Object.keys(getCompanieDetails).length
+    "
+  />
 </template>
 
 <script setup>
@@ -39,6 +57,8 @@ import InfluHeader from "./components/InfluHeader.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { /*useRouter,*/ useRoute } from "vue-router";
 import { onMounted } from "vue";
+import Menu from "./components/Menu.vue";
+import Footer from "./components/Footer.vue";
 
 const route = useRoute();
 
@@ -64,6 +84,10 @@ const {
   fetchInfluEcomCustomization: "public_landingpage/fetchInfluEcomCustomization",
   fetchCompanieDetails: "public_landingpage/fetchCompanieDetails",
 });
+
+const scrollTo = (title) => {
+  document.getElementById(title).scrollIntoView({ behavior: "smooth" });
+};
 
 onMounted(() => {
   const payload = {

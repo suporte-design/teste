@@ -12,24 +12,20 @@
       <div class="q-mt-sm q-mb-xs card-title" v-html="data.name" />
 
       <div class="q-mb-sm price-container">
-        <div v-if="data.price_ref > data.sale_price">
-          <span class="discount">R$ {{ data.price_ref }}</span
+        <div>
+          <span
+            :class="
+              data.price_ref > data.sale_price ? 'discount' : 'non-discount'
+            "
+            >{{ formatToRealBR(data.price_ref) }}</span
           ><br />
           <span class="current-price"
-            ><b>R$ {{ data.sale_price }}</b></span
+            ><b>{{ formatToRealBR(data.sale_price) }}</b></span
           >
         </div>
 
-        <div v-else>
-          <span class="current-price"
-            ><b>R$ {{ data.price_ref }}</b></span
-          ><br />
-          <span class="non-discount">R$ {{ data.price_ref }}</span>
-        </div>
-
-        <!-- Botão que sempre aparece no mobile (<= 900px) ou ao passar o mouse no desktop -->
         <q-btn
-        glossy 
+          glossy
           v-if="hover || isMobile"
           :label="!isMobile ? $t('global.buy') : undefined"
           color="black"
@@ -74,6 +70,10 @@ const handleClick = () =>
 const updateIsMobile = () => {
   isMobile.value = window.innerWidth <= 900;
 };
+
+function formatToRealBR(value) {
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 
 // Adicionar event listener para redimensionamento da tela
 onMounted(() => {
@@ -158,7 +158,7 @@ onUnmounted(() => {
 .discount {
   text-decoration: line-through;
   font-size: 10px;
-  color: #3a3a3a;
+  color: #c96969;
 }
 
 .non-discount {
