@@ -15,7 +15,8 @@ import courses from "./pages/courses/store";
 import course from "./pages/course/store";
 import missions from "./pages/missions/store";
 import views from "./views/store";
-import my_lists from './pages/my-lists/store';
+import my_lists from "./pages/my-lists/store";
+import public_landingpage from "./pages/public-landingpage/store";
 
 /**
  * export all the store modules
@@ -38,5 +39,6 @@ export default {
   course,
   missions,
   views,
-  my_lists
+  my_lists,
+  public_landingpage,
 };

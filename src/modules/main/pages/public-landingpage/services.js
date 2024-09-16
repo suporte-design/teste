@@ -1,0 +1,21 @@
+import { baseURL } from "@/shared/http/api";
+
+export default {
+  /**
+   * @returns {{method: string, url: string}}
+   */
+  getInfluProducts: () => ({
+    method: "POST",
+    url: "/api/v1/p/products/queryProdCat/{parentSlug}/{slug}",
+    baseURL: baseURL,
+  }),
+
+  /**
+   * @returns {{method: string, url: string}}
+   */
+  getEcommCustomization: () => ({
+    method: "GET",
+    url: "/api/v2/parceiro/ecomm/customization/{slug}/{parentSlug}",
+    baseURL: "https://admin.flip.net.br",
+  }),
+};
