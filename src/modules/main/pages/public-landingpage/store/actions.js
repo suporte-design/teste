@@ -37,7 +37,10 @@ export const fetchInfluProductsByCategories = ({ dispatch }, payload) => {
         dispatch("setInfluProductsByCategories", response.data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
 
@@ -53,7 +56,10 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
         dispatch("setInfluEcomCustomization", response);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
 
@@ -62,7 +68,6 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
  * @return {*}
  */
 export const fetchCompanieDetails = ({ dispatch }, payload) => {
-  console.log(payload);
   return new Promise((resolve, reject) => {
     services.partner
       .parentBySlug(payload)
@@ -70,6 +75,9 @@ export const fetchCompanieDetails = ({ dispatch }, payload) => {
         dispatch("setCompanieDetails", response);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
