@@ -28,7 +28,7 @@
       <q-btn flat color="black" icon="menu" @click="menuDialog = true" />
     </div>
   </div>
-  <hr />
+  <hr v-if="data.length" />
   <q-dialog
     v-model="menuDialog"
     position="left"
@@ -60,7 +60,7 @@ import { defineProps, /*defineEmits,*/ ref, nextTick } from "vue";
 
 defineProps({
   data: {
-    type: Object,
+    type: Array,
     required: true,
   },
 });

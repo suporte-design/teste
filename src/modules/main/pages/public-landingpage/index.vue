@@ -44,7 +44,15 @@
       </div>
     </div>
   </template>
-  <template v-else> <div class="bg-grey-3 q-pa-xl">teste</div> </template>
+  <template v-else>
+    <div
+      class="bg-grey-3 q-pa-xl text-center text-h5 flex flex-center"
+      style="height: 450px"
+    >
+      Não foram encontrados itens favoritos.
+    </div>
+  </template>
+
   <Footer
     :influ="getInfluData"
     :company="getCompanieDetails"
