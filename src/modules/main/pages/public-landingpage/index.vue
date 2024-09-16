@@ -1,10 +1,5 @@
 <template>
-  <div
-    v-if="!in_request"
-    :style="`background-color: ${
-      layout.body_background !== '#E0E0E0' ? layout.body_background : 'white'
-    };`"
-  >
+  <div v-if="!in_request">
     <div class="container" v-if="Object.keys(getCompanieDetails).length">
       <div class="text-center q-mb-md">
         <q-img :src="getCompanieDetails.logo" width="200px" />
