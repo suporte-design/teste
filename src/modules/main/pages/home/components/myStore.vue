@@ -1,13 +1,14 @@
 <template>
   <me-store-skeleton v-if="in_request" />
-  <div v-else-if="getDashImage.length" class="bg-white full-height">
+  <div v-else-if="getDashImage.length" class="bg-white">
     <template v-for="(item, i) in getDashImage" :key="i">
       <q-img
         :name="i + 1"
         :src="item.value"
         v-if="i + 1 == slide"
         @click="windowOpen(item)"
-        style="width: 100%; object-fit: cover; cursor: pointer"
+        fit="fill"
+        style="width: 100%; height: 100%; cursor: pointer"
       />
     </template>
     <q-btn
