@@ -24,7 +24,7 @@
         </div>
       </div>
     </div>
-    <a class="button-go-to-form button-scale-animation">
+    <a @click="goToForm" class="button-go-to-form button-scale-animation">
       <span>Comece agora</span>
       <span>
         <svg
@@ -42,6 +42,15 @@
   </section>
 </template>
 <script setup>
+import { defineProps } from 'vue';
+
+defineProps({
+    goToForm: {
+        type: Function,
+        required: true
+    }
+})
+
 const firstColumn = [
   {
     title: `Escolha de marcas:`,

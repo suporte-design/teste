@@ -25,7 +25,7 @@
                 <div class="course-description-text" 
                     v-html="cleanedText(courses[activeSlide].description)" 
                 />
-                <a class="button-go-to-form">
+                <a @click="goToForm" class="button-go-to-form">
                     Quero começar agora
                 </a>
             </div>
@@ -37,7 +37,11 @@ import { ref, defineProps, watch } from 'vue';
 import { landingPageGetCourses } from '../services';
 
 const props = defineProps({
-    swiperLoaded: Boolean
+    swiperLoaded: Boolean,
+    goToForm: {
+        type: Function,
+        required: true
+    }
 })
 
 const courses = ref(null);

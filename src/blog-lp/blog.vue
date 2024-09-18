@@ -5,14 +5,14 @@
             <partners :class="isMobile ? 'q-px-sm' : ''" />
             <onlineBusiness :class="isMobile ? 'q-px-sm' : ''" />
             <missions :swiperLoaded="swiperLoaded" :class="isMobile ? 'q-px-sm' : ''" />
-            <courses :swiperLoaded="swiperLoaded" :class="isMobile ? 'q-px-sm' : ''" />
+            <courses :goToForm="goToForm" :swiperLoaded="swiperLoaded" :class="isMobile ? 'q-px-sm' : ''" />
             <divulgation :class="isMobile ? 'q-px-sm' : ''" />
             <talkAboutUs class="gt-sm" :class="isMobile ? 'q-px-sm' : ''" />
-            <skills :class="isMobile ? 'q-px-sm' : ''" />
+            <skills :goToForm="goToForm" :class="isMobile ? 'q-px-sm' : ''" />
             <solution :class="isMobile ? 'q-px-sm' : ''" />
-            <info :class="isMobile ? 'q-px-sm' : ''" />
+            <info :goToForm="goToForm" :class="isMobile ? 'q-px-sm' : ''" />
         </div>
-        <plans />
+        <plans :goToForm="goToForm" />
         <div class="centered">
             <faq :class="isMobile ? 'q-px-sm' : ''" />
         </div>
@@ -43,18 +43,8 @@ const isMobile = computed(() => {
     return $q.screen.lt.sm
 })
 
-const sendHeight = () => {
-    setTimeout(() => {
-        const height = document.documentElement.scrollHeight;
 
-        window.parent.postMessage({
-            type: 'signUpUpdateHeight',
-            height: height 
-        }, 
-        'https://flip.net.br');
-    }, 80)
-}
-
+// METHODS ===================================================================================================
 
 // Adiciona a biblioteca do swiperJS ( https://swiperjs.com/ )
 const addSwiper = () => {
@@ -74,11 +64,25 @@ const addSwiper = () => {
     // Aguarda o swiper ser 100% carregado para criar os swipers nos componentes que precisam dele
     script.onload = () => {
         swiperLoaded.value = true
-
-        goToForm()
     }
 }
 
+// Rola o scroll até o formulario de cadastro
+const goToForm = () => {
+    window.parent.postMessage('scrollToTop', 'https://flip.net.br');
+}
+
+const sendHeight = () => {
+    setTimeout(() => {
+        const height = document.documentElement.scrollHeight;
+
+        window.parent.postMessage({
+            type: 'signUpUpdateHeight',
+            height: height 
+        }, 
+        'https://flip.net.br');
+    }, 80)
+}
 
 window.addEventListener('resize', () => sendHeight())
 
@@ -86,18 +90,6 @@ window.addEventListener('resize', () => sendHeight())
 const observer = new MutationObserver(sendHeight);
 observer.observe(document.body, { attributes: true, childList: true, subtree: true });
 
-const scrollToForm = () => {
-    window.parent.postMessage('scrollToTop', 'https://flip.net.br');
-}
-
-// Adiciona a função do scroll ir para o form de cadastro
-const goToForm = () => {
-    const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
-
-    buttonsGoToForm.forEach(btn => {
-        btn.addEventListener('click', () => scrollToForm())
-    })
-}
 
 onMounted(() => {
     addSwiper()
