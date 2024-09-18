@@ -74,6 +74,8 @@ const addSwiper = () => {
     // Aguarda o swiper ser 100% carregado para criar os swipers nos componentes que precisam dele
     script.onload = () => {
         swiperLoaded.value = true
+
+        goToForm()
     }
 }
 
@@ -88,16 +90,19 @@ const scrollToForm = () => {
     window.parent.postMessage('scrollToTop', 'https://flip.net.br');
 }
 
-onMounted(() => {
-    addSwiper()
-
-    sendHeight();
-    
+// Adiciona a função do scroll ir para o form de cadastro
+const goToForm = () => {
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
 
     buttonsGoToForm.forEach(btn => {
         btn.addEventListener('click', () => scrollToForm())
     })
+}
+
+onMounted(() => {
+    addSwiper()
+
+    sendHeight();
 })
 </script>
 <style>
