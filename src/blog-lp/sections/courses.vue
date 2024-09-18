@@ -2,7 +2,7 @@
     <div class="courses q-mx-sm">
         <h4>Oferecemos <span>cursos</span> gratuitos</h4>
         <p>Conteúdos focados e objetivos</p>
-        <div class="courses-inner"  v-if="courses?.length">
+        <div class="courses-inner" v-if="courses?.length">
             <div class="swiper swiper-courses">
                 <div class="swiper-wrapper">
                     <div v-for="( course, index ) in courses" :key="index" class="swiper-slide">
@@ -146,7 +146,7 @@ const getCourses = () => {
 }
 
 .course-description-text {
-    font-size: clamp(12px, 4vw, 16px);
+    font-size: clamp(12px, 3.8vw, 16px);
     color: #667082;
     display: -webkit-box; 
     -webkit-line-clamp: 4; 
@@ -176,7 +176,7 @@ const getCourses = () => {
 }
 
 .controls button:hover {
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .controls button :deep(.q-icon) {
