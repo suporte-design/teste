@@ -4,7 +4,8 @@
         <div class="centered">
             <partners :class="isMobile ? 'q-px-sm' : ''" />
             <onlineBusiness :class="isMobile ? 'q-px-sm' : ''" />
-            <missions :class="isMobile ? 'q-px-sm' : ''" />
+            <missions :swiperLoaded="swiperLoaded" :class="isMobile ? 'q-px-sm' : ''" />
+            <courses :swiperLoaded="swiperLoaded" :class="isMobile ? 'q-px-sm' : ''" />
             <divulgation :class="isMobile ? 'q-px-sm' : ''" />
             <talkAboutUs class="gt-sm" :class="isMobile ? 'q-px-sm' : ''" />
             <skills :class="isMobile ? 'q-px-sm' : ''" />
@@ -29,11 +30,14 @@ import solution from '@/blog-lp/sections/solution.vue';
 import info from './sections/info.vue';
 import plans from './sections/plans.vue';
 import faq from './sections/faq.vue';
+import courses from './sections/courses.vue';
 
 import { useQuasar } from 'quasar';
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const $q = useQuasar();
+
+const swiperLoaded = ref(false)
 
 const isMobile = computed(() => {
     return $q.screen.lt.sm
@@ -51,6 +55,29 @@ const sendHeight = () => {
     }, 80)
 }
 
+
+// Adiciona a biblioteca do swiperJS ( https://swiperjs.com/ )
+const addSwiper = () => {
+    const link = document.createElement('link');
+    link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+    link.rel = 'stylesheet';
+
+    document.head.appendChild(link);
+
+    const script = document.createElement('script');
+    script.id = 'swiper-element'
+    script.async = true
+    script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+
+    document.body.appendChild(script);
+
+    // Aguarda o swiper ser 100% carregado para criar os swipers nos componentes que precisam dele
+    script.onload = () => {
+        swiperLoaded.value = true
+    }
+}
+
+
 window.addEventListener('resize', () => sendHeight())
 
 // Monitora mudanças no DOM, por exemplo, quando um componente collapse é aberto
@@ -62,6 +89,8 @@ const scrollToForm = () => {
 }
 
 onMounted(() => {
+    addSwiper()
+
     sendHeight();
     
     const buttonsGoToForm = Array.from(document.querySelectorAll('.button-go-to-form'));
@@ -73,6 +102,11 @@ onMounted(() => {
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    overflow: hidden;
+}
+
 p,
 h1,
 h2,
@@ -81,10 +115,6 @@ h4,
 h5,
 h6 {
     margin: 0px;
-}
-
-body {
-    overflow: hidden;
 }
 
 .max-width {

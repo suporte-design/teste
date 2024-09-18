@@ -54,10 +54,10 @@ const steps = [
     bottom: 0;
     right: 0;
     width: 94%;
-    height: 3px; /* adjust the border width as needed */
+    height: 3px;
     background-color: var(--flip-color-primary);
     transform-origin: 0 100%;
-    transform: rotate(-2deg); /* adjust the rotation angle as needed */
+    transform: rotate(-2deg);
   }
 
 .online-business .online-business-steps {
