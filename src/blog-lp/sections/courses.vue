@@ -122,7 +122,7 @@ const getCourses = () => {
 
 .courses > p {
     text-align: center;
-    font-size: clamp(12px, 4vw, 18px);
+    font-size: clamp(15px, 3.5vw, 18px);
 }
 
 .courses p > span {
@@ -170,6 +170,9 @@ const getCourses = () => {
     width: 32px;
     height: 32px;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .controls button:hover {
