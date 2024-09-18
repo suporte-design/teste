@@ -55,6 +55,8 @@ const sendHeight = () => {
     }, 80)
 }
 
+
+// Adiciona a biblioteca do swiperJS ( https://swiperjs.com/ )
 const addSwiper = () => {
     const link = document.createElement('link');
     link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
@@ -62,7 +64,6 @@ const addSwiper = () => {
 
     document.head.appendChild(link);
 
-    // Carregar script do Swiper
     const script = document.createElement('script');
     script.id = 'swiper-element'
     script.async = true
@@ -70,6 +71,7 @@ const addSwiper = () => {
 
     document.body.appendChild(script);
 
+    // Aguarda o swiper ser 100% carregado para criar os swipers nos componentes que precisam dele
     script.onload = () => {
         swiperLoaded.value = true
     }

@@ -1,7 +1,7 @@
 <template>
-    <div class="courses">
-        <p>Independente do seu nível o <span>Flip.net</span> é para você</p>
-        <h4>Oferecemos cursos gratuitos</h4>
+    <div class="courses q-mx-sm">
+        <h4>Oferecemos <span>cursos</span> gratuitos</h4>
+        <p>Conteúdos focados e objetivos</p>
         <div class="courses-inner"  v-if="courses?.length">
             <div class="swiper swiper-courses">
                 <div class="swiper-wrapper">
@@ -11,24 +11,29 @@
                         </div>
                     </div>
                 </div>
+                <div class="controls">
+                    <button class="slidePrev">
+                        <q-icon name="chevron_left"/>
+                    </button>
+                    <button class="slideNext">
+                        <q-icon name="chevron_right"/>
+                    </button>
+                </div>
             </div>
-            <div class="course-description" v-html="courses[activeSlide].description.trim()" :key="activeSlide" />
+            <div class="course-description-content" :key="activeSlide">
+                <h6 v-text="courses[activeSlide].name"/>
+                <div class="course-description-text" 
+                    v-html="cleanedText(courses[activeSlide].description)" 
+                />
+                <a class="button-go-to-form">
+                    Quero começar agora
+                </a>
+            </div>
         </div>
-        <div class="controls">
-            <button class="slidePrev">
-                <q-icon name="chevron_left"/>
-            </button>
-            <button class="slideNext">
-                <q-icon name="chevron_right"/>
-            </button>
-        </div>
-        <a class="button-go-to-form">
-            Quero começar agora
-        </a>
     </div>
 </template>
 <script setup>
-import { ref, defineProps, watch, onMounted } from 'vue';
+import { ref, defineProps, watch } from 'vue';
 import { landingPageGetCourses } from '../services';
 
 const props = defineProps({
@@ -36,34 +41,42 @@ const props = defineProps({
 })
 
 const courses = ref(null);
-const activeSlide = ref(1);
-const swiperInstance = ref(null);
+const activeSlide = ref(1); // Slide ativo
 
+
+// Quando a lib Swiper é 100% carregado 'swiperLoaded' vem true... executando a criação dos slides
 watch(() => props.swiperLoaded, (newValue) => {
     if (newValue) {
         getCourses()
     }
-})
+}, { immediate: true })
 
-// const list = [
-//     {
-//         title: 'Para aprender do zero',
-//         description: `Aprenda desde o início como maximizar seus ganhos com a nossa plataforma. Nossos cursos gratuitos mostram as estratégias e ferramentas certas para você começar a gerar mais receita, mesmo que esteja apenas começando.`
-//     },
-//     {
-//         title: 'Para se especializar',
-//         description: 'Aprofunde seus conhecimentos e descubra novas estratégias para aumentar sua receita.'
-//     },
-//     {
-//         title: 'Para se manter atualizado',
-//         description: 'Fique por dentro das últimas tendências e melhores práticas do mercado digital.'
-//     },
-// ]
 
+
+// METHODS ================================================================================================
+
+// Limpa o texto removendo caracteres especiais e tags HTML
+const cleanedText = (text) => {
+    if ( !text ) return;
+
+    // Remover caracteres como \" e \\ e aspas "
+    text = text.replace(/\\["\\]/g, '').replace(/["]/g, '');
+
+    // Remover todas as tags HTML
+    text = text.replace(/<\/?[^>]+(>|$)/g, '');
+
+    // Remover múltiplos espaços em branco
+    text = text.replace(/\s{2,}/g, ' ').trim();
+
+    return text;
+}
+
+
+// Cria o carousel de cursos
 const initializeSwiper = () => {
     setTimeout(() => {
-        swiperInstance.value = new window.Swiper('.swiper-courses', {
-            speed: 1100,
+        new window.Swiper('.swiper-courses', {
+            speed: 900,
             effect: "cards",
             grabCursor: true,
             spaceBetween: 20,
@@ -73,19 +86,17 @@ const initializeSwiper = () => {
                 slideChange: function () {
                     activeSlide.value = this.activeIndex;
                 },
-                init: () => {
-                    document.querySelector('.slideNext').addEventListener('click', slideNext)
-                    document.querySelector('.slidePrev').addEventListener('click', slidePrev)
-                }
-            }
+            },
+            navigation: {
+                nextEl: '.slideNext',
+                prevEl: '.slidePrev',
+            },
         });
     })
-
-    const slideNext = () => swiperInstance.value.slideNext(1100)
-
-    const slidePrev = () => swiperInstance.value.slidePrev(1100)
 }
 
+
+// Busca os cursos no serviço
 const getCourses = () => {
     landingPageGetCourses()
         .then(output => {
@@ -95,24 +106,18 @@ const getCourses = () => {
 
             courses.value = data
 
-            console.log('Cursos', courses.value)
-
             initializeSwiper()
         })
         .catch(error => {
             console.error('Houve um erro ao buscar os cursos', error)
         })
 }
-
-onMounted(() => {
-    getCourses()
-})
 </script>
 <style scoped>
 .courses {
     box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset;
     border-radius: 8px;
-    padding: 3.75rem;
+    padding: 1.5rem;
 }
 
 .courses > p {
@@ -125,23 +130,36 @@ onMounted(() => {
     font-weight: 600;
 }
 
-.course-description {
-    text-transform: capitalize;
-    display: -webkit-box; /* Habilita o comportamento de box flexível para o truncamento */
-    -webkit-line-clamp: 10; /* Define o número máximo de linhas a serem exibidas */
-    -webkit-box-orient: vertical; /* Orientação vertical para o truncamento */
-    overflow: hidden; /* Esconde o conteúdo que ultrapassar o limite */
-    text-overflow: ellipsis;
+.course-description-content {
+    max-width: 100%;
+    position: relative;
 }
 
-.course-description, .course-description * {
-    font-size: clamp(12px, 4vw, 14px) !important;
-    color: #000 !important
+.course-description-content h6 {
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 95%;
+    white-space: nowrap;
+}
+
+.course-description-text {
+    font-size: clamp(12px, 4vw, 16px);
+    color: #667082;
+    display: -webkit-box; 
+    -webkit-line-clamp: 4; 
+    -webkit-box-orient: vertical;
+    overflow: hidden; 
+    text-overflow: ellipsis;
 }
 
 .controls {
     display: flex;
     gap: 10px;
+    margin-top: 4px;
+    justify-content: center;
 }
 
 .controls button {
@@ -152,6 +170,10 @@ onMounted(() => {
     width: 32px;
     height: 32px;
     cursor: pointer;
+}
+
+.controls button:hover {
+    opacity: 0.8;
 }
 
 .controls button :deep(.q-icon) {
@@ -168,19 +190,21 @@ ul p {
 }
 
 .courses a {
-    height: 60px;
+    height: 48px;
     font-weight: 700;
+    border-radius: 6px;
     display: flex;
     justify-content: center;
     padding-left: 0px;
-    max-width: 391px;
-    margin: 35px auto 0px auto;
-    font-size: clamp(12px, 3.5vw, 16px);
-    text-transform: uppercase;
-    background: transparent;
-    color: var(--flip-color-primary);
+    max-width: 100%;
+    margin-top: 25px;
+    font-size: clamp(12px, 4vw, 18px);
+    text-transform: initial;
     border: 1px solid var(--flip-color-primary);
+    background-color: transparent;
+    color: var(--flip-color-primary);
     transition: 150ms background ease;
+    box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);
 }
 
 .courses a:hover {
@@ -195,23 +219,32 @@ h4 {
     font-size: clamp(20px, 5vw, 32px);
 }
 
-.courses-inner {
-    display: flex;
-    align-items: center;
-    gap: 65px;
-    margin: 1.5rem 0px
+h4 > span {
+    position: relative;
+    color: var(--flip-color-primary)
+}
+
+h4 > span::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 94%;
+    height: 3px;
+    background-color: var(--flip-color-primary);
+    transform-origin: 0 100%;
+    transform: rotate(-2deg);
 }
 
 .swiper {
-    padding: 30px 0px;
+    margin: 2rem 0.5rem 1.5rem 0.5rem
 }
 
 .swiper-slide {
-    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+    box-shadow: rgba(10, 9, 9, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
     border-radius: 0.5rem;
     display: grid;
-    height: 380px;
-    overflow: hidden;
+    overflow: hidden; 
 }
 
 .swiper-slide .swiper-slide-media>img {
@@ -221,27 +254,56 @@ h4 {
     border-top-right-radius: 0.5rem;
 }
 
-
 @media (min-width: 599.99px) {
+    .courses {
+        padding: 3.75rem;
+    }
+
     .courses-inner {
+        display: flex;
+        align-items: center;
         gap: 75px;
+        margin: 55px 0px 0px 0px
     }
 
     .courses-inner > div:first-child {
-        width: 52%;
+        width: 53%;
     }
 
     .courses-inner > div:last-child {
-        width: 48%;
+        width: 47%;
+        align-self: baseline;
+        max-width: 400px;
+    }
+
+    .courses a {
+        margin-top: 35px;
+    }
+
+    .course-description-content h6 {
+        margin-bottom: 16px;
+    }
+
+    .course-description-text {
+        -webkit-line-clamp: 6; 
+    }
+    
+    .controls {
+        margin-top: 15px;
     }
 
     .missions {
         margin-top: 90px;
     }
 
+    .swiper {
+        margin: 0px
+    }
+
     .swiper-slide {
         display: flex;
-        height: 265px;
+        height: 270px;
+        margin: 0px
     }
 
     .swiper-slide .swiper-slide-media {
@@ -259,11 +321,4 @@ h4 {
     }
 }
 
-.fade-enter-active, .fade-leave-active {
-    transition: opacity 0.5s ease;
-  }
-  
-  .fade-enter-from, .fade-leave-to {
-    opacity: 0;
-  }
 </style>

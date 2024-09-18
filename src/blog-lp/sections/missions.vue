@@ -29,7 +29,7 @@
 </template>
 <script setup>
 import { landingPageGetMissions } from '../services/index.js';
-import { onMounted, ref, defineProps, watch } from 'vue';
+import { ref, defineProps, watch } from 'vue';
 import { getLabel } from '../../modules/main/pages/missions/helpers/script_helpers.js';
 
 const props = defineProps({
@@ -38,12 +38,18 @@ const props = defineProps({
 
 const missions = ref(null)
 
+// Quando a lib Swiper é 100% carregado 'swiperLoaded' vem true... executando a criação dos slides
 watch(() => props.swiperLoaded, (newValue) => {
   if ( newValue ) {
     getMissions()
   }
-})
+}, { immediate: true })
 
+
+
+// METHODS ================================================================================================
+
+// Cria o carousel de cursos
 const initializeSwiper = () => {
   setTimeout(() => {
     new window.Swiper('.swiper-missions', {
@@ -84,6 +90,7 @@ const initializeSwiper = () => {
   })
 }
 
+// Busca as Missões no serviço
 const getMissions = () => {
   landingPageGetMissions()
   .then(output => {
@@ -95,12 +102,6 @@ const getMissions = () => {
       console.log('Houve um erro ao pegar missões', error)
   })
 }
-
-onMounted(() => {
-  if ( props.swiperLoaded ) {
-    getMissions()
-  }
-})
 </script>
 <style scoped>
 .missions {
