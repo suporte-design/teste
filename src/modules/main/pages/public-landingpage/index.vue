@@ -1,10 +1,12 @@
 <template>
   <div v-if="!in_request">
     <div class="container" v-if="Object.keys(getCompanieDetails).length">
-      <div class="text-center q-mb-md">
-        <q-img :src="getCompanieDetails.logo" width="200px" />
-      </div>
-      <Menu :data="getProductsByCategories" @click="scrollTo" />
+      <Header 
+        :companyDetails="getCompanieDetails" 
+        :getProductsByCategories="getProductsByCategories"
+        :ecommCustomization="getInfluEcomCustomization"
+        :scrollTo="scrollTo"
+      />
       <InfluHeader
         :ecommData="getInfluData"
         :ecommCustomization="getInfluEcomCustomization"
@@ -13,37 +15,20 @@
     </div>
 
     <template v-if="Object.keys(getProductsByCategories).length">
-      <div v-for="(prodsByCategories, i) in getProductsByCategories" :key="i">
-        <div
-          :id="prodsByCategories.title"
-          class="text-white text-weight-thin text-center text-uppercase"
-          v-html="prodsByCategories.title"
-          :class="{
-            'q-pa-md text-h4': $q.screen.width > 900,
-            'q-pa-md text-h5': $q.screen.width < 900,
-          }"
-          :style="`background-color: ${
-            layout.body_background !== '#E0E0E0'
-              ? layout.menu_top_background
-              : '#616161'
-          };`"
-        />
-        <div class="container-cards">
-          <CarouselMultiItensComponent
-            :isFullHeight="false"
-            :data="prodsByCategories.prods"
-            :group-size="
-              $q.screen.width < 900 ? 1 : $q.screen.width < 1300 ? 3 : 4
-            "
-            :group-grid="
-              $q.screen.width < 900
-                ? 'col-12'
-                : $q.screen.width < 1300
-                ? 'col-md-4'
-                : 'col-md-3'
-            "
-            :item-name="'ProductCard'"
+      <div class="container-categorys">
+        <div class="section-category" v-for="(prodsByCategories, index) in getProductsByCategories" :key="index">
+          <div
+            :id="prodsByCategories.title"
+            class="text-black text-weight-thin text-center category-title"
+            v-html="prodsByCategories.title"
+            :class="{
+              'q-pa-md text-h4': $q.screen.width > 900,
+              'text-h5': $q.screen.width < 900,
+            }"
           />
+          <div>
+            <Products :products="prodsByCategories.prods" />
+          </div>
         </div>
       </div>
     </template>
@@ -73,7 +58,7 @@ import {
   setCustomLayoutLP,
   getCustomLayoutLP,
 } from "@/shared/helpers/customLayoutHelper";
-import CarouselMultiItensComponent from "./components/Carousel.vue";
+// import CarouselMultiItensComponent from "./components/Carousel.vue";
 import InfluHeader from "./components/InfluHeader.vue";
 import { baseURL } from "@/shared/http/api";
 import axios from "axios";
@@ -81,8 +66,9 @@ import axios from "axios";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { /*useRouter,*/ useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
-import Menu from "./components/Menu.vue";
 import Footer from "./components/Footer.vue";
+import Header from "./components/Header.vue";
+import Products from "./components/Products.vue";
 
 const route = useRoute();
 const in_request = ref(true);
@@ -139,55 +125,37 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 .container {
-  padding: 20px 200px;
-
-  @media screen and (max-width: 1400px) {
-    padding: 20px 100px;
-  }
-
-  @media screen and (max-width: 1200px) {
-    padding: 20px 100px;
-  }
-
-  @media screen and (max-width: 900px) {
-    padding: 20px 50px;
-  }
-
-  @media screen and (max-width: 700px) {
-    padding: 20px 10px;
-  }
+  padding: 0px;
+  font-family: "Montserrat", sans-serif !important;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
 }
 
-.container-cards {
-  padding: 0 400px;
+.container-categorys {
+  margin-top: 2.5rem;
+}
 
-  @media screen and (max-width: 1750px) {
-    padding: 0 330px;
-  }
+.section-category {
+  margin-bottom: 3rem;
+}
 
-  @media screen and (max-width: 1550px) {
-    padding: 0 260px;
-  }
+.category-title {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #000;
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 400;
+  font-size: clamp(22px, 4vw, 32px);
+}
 
-  @media screen and (max-width: 1450px) {
-    padding: 0 180px;
-  }
-
-  @media screen and (max-width: 1350px) {
-    padding: 0 190px;
-  }
-
-  @media screen and (max-width: 1000px) {
-    padding: 0 150px;
-  }
-
-  @media screen and (max-width: 900px) {
-    padding: 0 50px;
-  }
-
-  @media screen and (max-width: 700px) {
-    padding: 0 10px;
-  }
+.category-title::before,
+.category-title::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #dddcdc;
+    margin: 0 15px;
 }
 </style>

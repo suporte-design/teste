@@ -4,31 +4,11 @@
       'text-center': $q.screen.width > 900,
     }"
   >
-    <q-tabs
-      dense
-      v-model="tab"
-      inline-label
-      outside-arrows
-      mobile-arrows
-      indicator-color="transparent"
-      class="bg-transparent"
-      active-color="black"
-      v-if="$q.screen.width > 900"
-    >
-      <q-tab
-        :name="i"
-        :label="menu.title"
-        v-for="(menu, i) in data"
-        :key="i"
-        class="scroll-btn"
-        @click="scrollTo(menu.title)"
-      />
-    </q-tabs>
+    <Tabs v-if="$q.screen.width > 900" :data="data" :scrollTo="scrollTo" />
     <div v-else>
       <q-btn flat color="black" icon="menu" @click="menuDialog = true" />
     </div>
   </div>
-  <hr v-if="data.length" />
   <q-dialog
     v-model="menuDialog"
     position="left"
@@ -55,6 +35,7 @@
 
 <script setup>
 import { defineProps, ref, nextTick } from "vue";
+import Tabs from "./Tabs.vue";
 
 defineProps({
   data: {
@@ -64,7 +45,7 @@ defineProps({
 });
 
 const menuDialog = ref(false);
-const tab = ref(0);
+// const tab = ref(0);
 
 const handleMenuClick = (title) => {
   menuDialog.value = false;

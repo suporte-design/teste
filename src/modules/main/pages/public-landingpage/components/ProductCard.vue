@@ -1,12 +1,15 @@
 <template>
   <q-card
-    class="card full-height"
+    class="card"
     flat
     bordered
     @mouseover="hover = true"
     @mouseleave="hover = false"
+    @click="handleClick"
   >
+  <div class="card-header" style="background-color: #F5F6F8">
     <q-img :src="data.full_url" style="height: 240px" />
+  </div>
 
     <q-card-section>
       <q-item-label caption class="text-grey" style="font-size: 8pt">
@@ -37,7 +40,7 @@
         </div>
 
         <q-btn
-          glossy
+          flat
           v-if="hover || isMobile"
           :label="!isMobile ? $t('global.buy') : undefined"
           icon="shopping_cart"
@@ -108,24 +111,37 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .card {
+  flex: 0 0 auto;
+  min-width: 270px;
+  scroll-snap-align: start;
+  max-width: 270px;
+  box-sizing: border-box;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  height: 450px;
 }
 
 .card-title {
-  font-size: 16px;
+  font-size: clamp(12px, 3.5vw, 14px);
+  font-weight: 500;
+  line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  height: calc(2 * 1.35em);
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 2rem;
+  font-family: "Montserrat", sans-serif !important;
+}
+
+.q-img {
+  display: flex;
 }
 
 .description {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  font-family: "Montserrat", sans-serif !important;
   overflow: hidden;
 }
 
@@ -166,6 +182,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: "Montserrat", sans-serif !important;
 
   @media (max-width: 900px) {
     justify-content: flex-start;
@@ -179,8 +196,8 @@ onUnmounted(() => {
 
 .discount {
   text-decoration: line-through;
-  font-size: 10px;
-  color: #c96969;
+  font-size: clamp(10px, 3.5vw, 12px);
+  color: #999;
 }
 
 .non-discount {
