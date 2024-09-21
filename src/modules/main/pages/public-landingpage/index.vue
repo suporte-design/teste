@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!in_request">
+  <div v-if="!in_request" class="public-store">
     <div class="container" v-if="Object.keys(getCompanieDetails).length">
       <Header 
         :companyDetails="getCompanieDetails" 
@@ -129,6 +129,11 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.public-store {
+  max-width: 1400px;
+  margin: 0 auto;
+}
 
 .container {
   padding: 0px;
