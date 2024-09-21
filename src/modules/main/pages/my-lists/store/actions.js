@@ -35,6 +35,14 @@ export const setFilters = ({ commit }, payload) => {
     commit(types.SET_FILTERS, payload);
 };
 
+export const setPriceRange = ({ commit }, payload) => {
+    commit(types.SET_PRICE_RANGE, payload);
+};
+
+export const setPartnerLandingLink = ({ commit }, payload) => {
+    commit(types.SET_PARTNER_LANDING_LINK, payload);
+};
+
 export const setParentsIDs = ({ commit }, payload) => {
     commit(types.SET_PARENTS_ID, payload);
 };
@@ -56,10 +64,20 @@ export const setFilterKeys = ({ commit }, payload) => {
         updatedPayload.age_group = payload.age;
     }
 
+    if (payload.brands) {
+        updatedPayload.brand_id = payload.brands
+    }
+
+    delete updatedPayload.brands
+    delete updatedPayload.categories
     delete updatedPayload.age;
 
-    if (!payload.gender || payload.gender.length === 0) {
+    if (!updatedPayload.gender || updatedPayload.gender.length === 0) {
         delete updatedPayload.gender;
+    }
+
+    if (!updatedPayload.brand_id || updatedPayload.brand_id.length === 0) {
+        delete updatedPayload.brand_id;
     }
 
     // Realiza o commit com o payload atualizado
@@ -67,6 +85,7 @@ export const setFilterKeys = ({ commit }, payload) => {
 };
 
 export const setIndividualFilters = ({ commit }, payload) => {
+
     const updatedPayload = Object.assign({}, payload);
 
     Object.keys(updatedPayload).forEach((key) => {
@@ -75,6 +94,8 @@ export const setIndividualFilters = ({ commit }, payload) => {
             delete updatedPayload[key];
         }
     });
+
+    delete updatedPayload.brands;
 
     commit(types.SET_SELECTED_FILTERS, updatedPayload);
 }
@@ -99,6 +120,8 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_ORDER_BY, {});
     commit(types.SET_CURRENT_PAGE, 1);
     commit(types.SET_SELECTED_ALL_PRODUCTS, []);
+    commit(types.SET_LOADING, false);
+    commit(types.SET_RESEARCHING_PRODUCT, false);
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
@@ -116,7 +139,7 @@ export const fetchFilters = ({ dispatch }, payload) => {
 export const fetchProductsAndFilters = async ({ state, dispatch }) => {
     const { 
         text_search, selectedFilters, parent_ids, filter_likes, order_by, current_page,
-        influencer_id, filter_keys, researching_product
+        influencer_id, filter_keys, researching_product, filter_price_range
     } = state;
 
     
@@ -126,6 +149,7 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
         partner_ids: influencer_id,
         filter_likes: filter_likes,
         filter_keys: filter_keys,
+        price_range: filter_price_range,
         order_by: order_by,
         page: current_page,
         favorites: 0,
@@ -136,9 +160,8 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
     await fetchProducts({ dispatch }, payload)
 
     // Só busca os filtros quando o usuário usar o input 'Busque por produtos'
-    // text_search: é o valor digitado pelo usuário
     // researching_product: é o loading (true) enquanto busca os produtos após usar 'Busque por produtos'
-    if ( text_search !== '' && researching_product ) {
+    if ( researching_product ) {
         const payloadGetFilters = {
             parent_id: parent_ids[0],
             params: `?prod=${text_search}`
@@ -159,3 +182,11 @@ export const fetchProducts = ({ dispatch }, payload) => {
             .catch((error) => reject(error));
     });
 };
+
+
+export const fetchPartnerLandingLink = async ({ dispatch }) => {
+    const output = await services.my_lists.getPartnerLandingLink()
+
+    dispatch("setPartnerLandingLink", output);
+}
+

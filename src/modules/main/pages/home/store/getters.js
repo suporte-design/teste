@@ -140,6 +140,9 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
   };
 };
 
+export const showButtonByAlcadas = (alcadas, routeName) =>
+  Object.values(alcadas).includes(routeName);
+
 /**
  *
  * @param {*} state

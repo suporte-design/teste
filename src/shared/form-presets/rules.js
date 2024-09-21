@@ -34,7 +34,7 @@ export default {
   document_ie: yup.string().label(labels.document_ie),
   store_name: yup.string().required().slug().label(labels.store_name),
   idExterno: yup.string().testIdExterno().label(""),
-  phone: yup.string().phone().required().label(labels.phone),
+  phone: yup.string().phone().label(labels.phone).nullable(),
   celular: yup.string().celular().required().label(labels.cel),
   celular_pj: yup.string().celular().required().label(labels.cel),
   sex: yup.object().label(labels.sex).nullable(),

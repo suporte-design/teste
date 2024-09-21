@@ -7,6 +7,7 @@ export default {
     influencer_id: [],
     filter_likes: {},
     filter_keys: {},
+    filter_price_range: {},
     order_by: {},
     selectedFilters: {},
     select_all_products: [],
@@ -17,5 +18,6 @@ export default {
         status: false,
         activeOperationsCount: 0
     },
-    loading_searching: false
+    loading_searching: false,
+    partner_landing_link: null
 }

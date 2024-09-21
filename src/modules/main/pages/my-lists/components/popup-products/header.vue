@@ -57,7 +57,7 @@ const { logo, getLoading } = useGetters({
 const { 
     fetchProductsAndFilters, setTextSearch, setIndividualFilters,
     setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts,
-    setFilterKeys, setResearchingProduct
+    setFilterKeys, setResearchingProduct, setPriceRange
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
@@ -68,7 +68,8 @@ const {
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
     setFilterKeys: 'my_lists/setFilterKeys',
-    setResearchingProduct: 'my_lists/setResearchingProduct'
+    setResearchingProduct: 'my_lists/setResearchingProduct',
+    setPriceRange: 'my_lists/setPriceRange'
 })
 
 //METHODS
@@ -76,11 +77,11 @@ const submitSearch = async () => {
     setLoading(true)
     setResearchingProduct(true)
 
-    const filterLikes = { 
+    const filterLikes = searchText.value.length > 0 ? { 
         name: searchText.value,
         description: searchText.value,
         short_description: searchText.value
-    }
+    } : {}
 
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
@@ -89,6 +90,7 @@ const submitSearch = async () => {
     setOrderBy({})
     setSelectedAllProducts([])
     setFilterKeys({})
+    setPriceRange({})
     
     try {
         await fetchProductsAndFilters()
@@ -102,6 +104,9 @@ const submitSearch = async () => {
 
 </script>
 <style scoped>
+    .header {
+        height: 100px;
+    }
 
     .header-content {
         padding: 0.5rem 16px
