@@ -7,6 +7,10 @@ import services from "@/shared/http";
  */
 export const setInfluProductsByCategories = ({ commit }, payload) => {
   commit(types.SET_INFLU_PRODUCTS_BY_CATEGORIES, payload);
+
+  const allProducts = payload.flatMap(category => category.prods);
+
+  commit(types.SET_ALL_PRODUCTS, allProducts);
 };
 
 /**
@@ -23,6 +27,14 @@ export const setInfluEcomCustomization = ({ commit }, payload) => {
  */
 export const setCompanieDetails = ({ commit }, payload) => {
   commit(types.SET_COMPANIE_DETAILS, payload);
+};
+
+/**
+ * @param commit
+ * @return {*}
+ */
+export const setSidebarStatus = ({ commit }, payload) => {
+  commit(types.SET_SIDEBAR_STATUS, payload);
 };
 
 /**
@@ -81,3 +93,5 @@ export const fetchCompanieDetails = ({ dispatch }, payload) => {
       });
   });
 };
+
+

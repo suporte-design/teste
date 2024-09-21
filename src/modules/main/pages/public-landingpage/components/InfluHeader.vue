@@ -12,11 +12,9 @@
         </q-item-section>
 
         <q-item-section>
-          <q-item-label
-            ><span class="text-uppercase">Boas Vindas!</span>
-            <div class="influ-name q-mt-sm q-mb-md">
-              <b>{{ ecommData.highlight_text }}</b>
-            </div>
+          <q-item-label class="influ-header-inner">
+            <span>Boas Vindas!</span>
+            <div class="influ-name" v-text="ecommData.highlight_text" />
           </q-item-label>
           <q-item-label caption class="q-mt-lg description">{{
             ecommData.highlight_description
@@ -25,7 +23,7 @@
       </q-item>
     </div>
     <div class="col-12 col-md-3 text-center">
-      <div class="q-mt-lg">
+      <div class="action-buttons" style="display: flex">
         <div
           v-if="
             ecommCustomization.voucher &&
@@ -46,34 +44,29 @@
           <q-btn
             outline
             :label="ecommCustomization.voucher.number"
-            icon-right="content_copy"
-            class="q-mt-xs full-width"
+            class="q-mt-xs full-width btn-voucher"
             @click="copyLink(ecommCustomization.voucher.number)"
-          />
+          >
+              <q-icon class="q-ml-sm" name="content_copy" size="1.3rem" />
+          </q-btn>
         </div>
         <div v-else v-html="$t('landing_page.shareWithFriends')" />
         <q-btn
-          :label="$t('global.share')"
-          icon-right="share"
-          class="q-mt-xs full-width"
+          flat
+          class="q-mt-xs full-width btn-share"
           @click="share"
-          :style="`background-color: ${
-            layout.body_background !== '#E0E0E0'
-              ? layout.menu_top_background
-              : '#000'
-          };
-            color: ${layout.menu_itens_text_color};
-          `"
-        />
+        >
+          <q-icon name="share" size="1rem" />
+        </q-btn>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
+// import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { defineProps, ref } from "vue";
+import { defineProps } from "vue";
 
 defineProps({
   ecommData: {
@@ -92,7 +85,7 @@ const share = () => {
   });
 };
 
-const layout = ref(getCustomLayoutLP("_LP"));
+// const layout = ref(getCustomLayoutLP("_LP"));
 
 function copyLink(link) {
   if (!link) {
@@ -109,46 +102,103 @@ function copyLink(link) {
 
 <style lang="scss" scoped>
 .avatar {
-  width: 140px;
-  height: 140px;
+  width: 60px;
+  height: 60px;
+}
 
-  img {
-    border: 3px solid #3a3a3a;
-  }
+.avatar img {
+  border: 3px solid var(--primary-custom-color);
 }
 
 .header-margin {
-  margin: 35px;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 35px;
+}
+
+.header-margin > div:last-child {
+  margin-top: 7px
+}
+
+.q-item {
+  padding: 8px 0px;
+}
+
+.influ-header-inner {
+  display: grid;
+  gap: 5px;
+  align-items: center;
 }
 
 .influ-name {
-  font-size: 20pt;
+  font-size: clamp(14px, 4vw, 22px);
+  font-weight: 500 !important;
 }
 
 .description {
-  font-size: 11pt;
+  margin-top: 0.5rem;
+  font-size: clamp(11px, 3.5, 14px);
+  display: none;
 }
 
-@media screen and (max-width: 900px) {
-  .avatar {
-    width: 100px;
-    height: 100px;
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-    img {
-      border: 3px solid #3a3a3a;
-    }
-  }
+.action-buttons > div:first-child {
+  font-size: 12px;
+}
 
-  .influ-name {
-    font-size: 12pt;
-  }
+.action-buttons > div:first-child span {
+  white-space: nowrap;
+}
 
-  .header-margin {
-    margin: 20px 0px 0px 0px;
+.btn-voucher :deep(.q-btn__content span) {
+  font-size: 12px
+}
+
+.btn-voucher::before {
+  border: 1px dashed;
+}
+
+.btn-share {
+  background-color: var(--primary-custom-color);
+  color: #fff;
+  align-self: end;
+  width: fit-content !important;
+}
+
+.btn-share:hover {
+  opacity: 0.85
+}
+
+@media ( max-width: 639px ) {
+  .action-buttons {
+    justify-content: center;
   }
 
   .description {
-    font-size: 10pt;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    height: calc(2* 1.35em);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2rem;
+  }
+}
+
+@media screen and (min-width: 640px) {
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .header-margin {
+    padding: 0.5rem 60px;
   }
 }
 </style>

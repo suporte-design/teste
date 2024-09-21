@@ -13,3 +13,10 @@ export const getInfluEcomCustomization = ({ influ_data }) => {
 export const getCompanieDetails = ({ company_details }) => {
   return company_details || {};
 };
+
+export const getSidebarStatus = ({ sidebar }) => sidebar
+
+export const getAllProducts = ({ all_products }) => all_products
+
+
+
