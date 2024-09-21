@@ -7,6 +7,7 @@ export default [
     name: "public-landingpage",
     component: () => import("./pages/public-landingpage/index"),
     meta: {
+      visible: false,
       noAuth: true,
     },
   },
