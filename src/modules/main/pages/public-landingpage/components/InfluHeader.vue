@@ -12,13 +12,10 @@
         </q-item-section>
 
         <q-item-section>
-          <q-item-label>
+          <q-item-label class="influ-header-inner">
             <span>Boas Vindas!</span>
             <div class="influ-name" v-text="ecommData.highlight_text" />
           </q-item-label>
-          <!-- <q-item-label caption class="q-mt-lg description">{{
-            ecommData.highlight_description
-          }}</q-item-label> -->
         </q-item-section>
       </q-item>
     </div>
@@ -125,7 +122,11 @@ function copyLink(link) {
   padding: 8px 0px;
 }
 
-
+.influ-header-inner {
+  display: grid;
+  gap: 5px;
+  align-items: center;
+}
 
 .influ-name {
   font-size: clamp(14px, 4vw, 22px);
