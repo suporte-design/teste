@@ -24,6 +24,10 @@
     display: none;
 }
 
+.no-scroll {
+    overflow: hidden;
+}
+
 .flipnet-opacity {
     opacity: 0.5;
     pointer-events: none;

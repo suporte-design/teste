@@ -1,6 +1,12 @@
 <template>
     <div class="products">
-        <ProductCard class="product" v-for="( product, index ) in products" :key="index" :data="product" />
+        <ProductCard 
+          class="product" 
+          v-for="( product, index ) in products" 
+          :key="index" 
+          :data="product" 
+          :ecommCustomization="ecommCustomization"
+        />
     </div>
 </template>
 <script setup>
@@ -8,7 +14,8 @@ import { defineProps } from 'vue';
 import ProductCard from './ProductCard.vue';
 
 defineProps({
-    products: Object
+    products: Object,
+    ecommCustomization: Object
 })
 </script>
 <style scoped>
@@ -23,13 +30,7 @@ defineProps({
     margin: 2rem 14px 0px 14px;
 }
 
-@media (max-width: 768px) {
-  .products {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
-  }
-}
-
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .products {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
   }

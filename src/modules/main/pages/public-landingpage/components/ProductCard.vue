@@ -8,7 +8,7 @@
     @click="handleClick"
   >
   <div class="card-header" style="background-color: #F5F6F8">
-    <q-img :src="data.full_url" style="height: 240px" />
+    <q-img :src="data.full_url" style="height: 240px" loading="lazy" @error="imageError"/>
   </div>
 
     <q-card-section>
@@ -44,7 +44,7 @@
           v-if="hover || isMobile"
           :label="!isMobile ? $t('global.buy') : undefined"
           icon="shopping_cart"
-          class="hover-button"
+          class="btn-add-to-cart"
           @click="handleClick"
           :style="`background-color: ${
             layout.body_background !== '#E0E0E0'
@@ -67,11 +67,8 @@
 <script setup>
 import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { defineProps, ref, onMounted, onUnmounted } from "vue";
-import { useRoute } from "vue-router";
 
 const hover = ref(false),
-  route = useRoute(),
-  unfluSlug = route.params.childSlug,
   isMobile = ref(window.innerWidth <= 900);
 
 const props = defineProps({
@@ -79,16 +76,37 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  ecommCustomization: {
+    type: Object,
+    required: true
+  }
 });
 
 const layout = ref(getCustomLayoutLP("_LP"));
 
-const handleClick = () =>
+const handleClick = () => {
+  const linkToStore = props.ecommCustomization?.ecomm_customization?.link_to_store;
+  const url = new URL(props.data.original_link);
+
+  if (linkToStore) {
+    const linkToStoreParams = new URLSearchParams(new URL(linkToStore).search);
+
+    // Adiciona cada parâmetro de linkToStore à URL original
+    linkToStoreParams.forEach((value, key) => {
+      url.searchParams.set(key, value);
+    });
+  }
+
+  const finalUrl = url.toString();
+
+  console.log();
+
   window.open(
-    props.data.original_link +
-      `?utm_source=flipnet&utm_medium=influencer&utm_content=${unfluSlug}&utm_campaign=${unfluSlug}`,
+    finalUrl,
     "_blank"
   );
+}
+
 
 // Função para detectar tamanho da tela
 const updateIsMobile = () => {
@@ -99,6 +117,7 @@ function formatToRealBR(value) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+const imageError = () => console.log('ImageError')
 // Adicionar event listener para redimensionamento da tela
 onMounted(() => {
   window.addEventListener("resize", updateIsMobile);
@@ -116,11 +135,12 @@ onUnmounted(() => {
   scroll-snap-align: start;
   max-width: 270px;
   box-sizing: border-box;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .card-title {
-  font-size: clamp(12px, 3.5vw, 14px);
+  font-size: clamp(13.8px, 4vw, 15px);
   font-weight: 500;
   line-height: 1.3;
   display: -webkit-box;
@@ -145,32 +165,27 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
-.hover-button {
+.btn-add-to-cart {
   position: fixed;
   bottom: 10px;
   left: 10px;
-  width: calc(100% - 20px); /* Full width with margin on left and right */
+  width: calc(100% - 20px);
   margin: 0 auto;
   opacity: 0;
   transition: opacity 0.3s ease;
 
   @media (max-width: 900px) {
-    position: static;
+    position: relative;
     margin-left: auto;
-    margin-right: 0;
+    margin-right: 0.5rem;
+    top: 0.1rem;
     width: auto;
     opacity: 1;
     transition: none;
   }
 }
 
-.card:hover {
-  scale: 1.02;
-  transition: 0.5s;
-  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
-}
-
-.card:hover .hover-button {
+.card:hover .btn-add-to-cart {
   opacity: 1;
 
   @media (max-width: 900px) {
@@ -182,6 +197,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 15px;
   font-family: "Montserrat", sans-serif !important;
 
   @media (max-width: 900px) {
@@ -203,5 +219,13 @@ onUnmounted(() => {
 .non-discount {
   opacity: 0;
   font-size: 10px;
+}
+
+@media ( min-width: 640px ) {
+  .card:hover {
+    scale: 1.02;
+    transition: 0.5s;
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
+  }  
 }
 </style>

@@ -5,11 +5,13 @@
                 <q-img :src="companyDetails?.logo" />
             </div>
             <div class="header-center">
-                <q-form @submit.prevent>
+                <q-form @submit.prevent="showMenuSearchbar = true">
                     <q-input
                         ref="refSearchInput" 
                         outlined 
+                        autocomplete="off"
                         placeholder="O que você procura hoje?"
+                        menu-anchor="none"
                         v-model="searchQuery"
                     >
                         <q-btn type="submit" flat>
@@ -18,11 +20,14 @@
                     </q-input>
                 </q-form>
                 <q-menu 
+                    class="q-menu-lp-searchbar"
                     fit :offset="[6, 0]"
                     persistent
+                    no-parent-event
                     transition-show="jump-down"
                     transition-hide="jump-up"
                     @show="openSearchbar"
+                    @hide="bodyScroll.disabled"
                     v-model="showMenuSearchbar"
                 >
                 <div class="searchbar-content">
@@ -32,20 +37,19 @@
                             <ProductCard :data="product"/>
                         </div>
                     </div>
-                    <div v-else-if="searchQuery.length === 0">
+                    <div style="margin: 0 auto" v-else-if="searchQuery.length === 0">
                         Procure por algo...
                     </div>
 
-                    <div v-if="filteredProducts.length === 0 && searchQuery.length">
+                    <div style="margin: 0 auto" v-if="filteredProducts.length === 0 && searchQuery.length">
                         <span>Nenhum produto encontrado...</span>
                     </div>
-
                 </div>
-            </q-menu>
+                </q-menu>
             </div>
             <div class="header-right">
                 <q-btn flat class="external-link" v-if="$q.screen.width > 599" @click="goToExternalStore">
-                    Ir para {{ companyDetails?.name }}
+                    Ir para {{ companyDetails?.name.split(' ').slice(0, 1).join() }}
                 </q-btn>
 
                 <div v-else>
@@ -63,7 +67,7 @@
     />
 </template>
 <script setup>
-import { computed, defineProps, nextTick, ref } from 'vue';
+import { computed, defineProps, nextTick, ref, watch } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
@@ -88,6 +92,11 @@ const { setSidebarStatus } = useActions({
     setSidebarStatus: 'public_landingpage/setSidebarStatus'
 })
 
+watch(searchQuery, (newValue) => {
+    if ( newValue.length > 0 ) showMenuSearchbar.value = true
+    else showMenuSearchbar.value = false
+})
+
 // Computed que filtra os produtos com base no texto do q-input
 const filteredProducts = computed(() => {
   return getAllProducts.value.filter(product => 
@@ -97,6 +106,7 @@ const filteredProducts = computed(() => {
 
 const handleMenuClick = (title) => {
  setSidebarStatus(false);
+ showMenuSearchbar.value = false;
 
   nextTick(() => {
     props.scrollTo(title);
@@ -111,10 +121,21 @@ const goToExternalStore = () => {
 }
 
 const openSearchbar = () => {
-    if (refSearchInput.value) {
-       setTimeout(() => {
+    bodyScroll.enabled();
+
+    nextTick(() => {
         refSearchInput.value.focus();
-       }, 50);
+    });
+}
+
+// Funções para desabilitar e habilitar o scroll do body
+const bodyScroll = {
+    enabled: () => {
+        document.body.classList.add('no-scroll')
+    },
+
+    disabled: () => {
+        document.body.classList.remove('no-scroll')
     }
 }
 
@@ -122,19 +143,31 @@ console.log('TodosOsProdutos', getAllProducts.value)
 </script>
 <style scoped>
 .header {
-    padding: 0.7rem 0.2rem;
+    padding: 0.7rem 0.5rem;
 }
 
 .header-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 7px
 }
 
 .header-center {
     flex: 1;
     display: flex;
     justify-content: center;
+}
+
+.header-right .external-link {
+    border-radius: 6px;
+    transition: background-color 250ms ease;
+    text-decoration: underline;
+}
+
+
+.header-right .external-link:hover {
+    background-color: #f4f4f4;
 }
 
 .q-form {
@@ -154,6 +187,7 @@ console.log('TodosOsProdutos', getAllProducts.value)
     padding: 1rem;
     display: grid;
     position: relative;
+    scrollbar-width: none;
 }
 
 .searchbar-content .q-btn:first-child {
@@ -167,15 +201,17 @@ console.log('TodosOsProdutos', getAllProducts.value)
 .searchbar-products {
     display: grid;
     justify-content: center;
+    grid-template-columns: repeat(2, 1fr); /* 2 produtos por linha no mobile */
+    justify-items: center;
     margin-top: 2rem;
     gap: 1rem; /* Espaçamento entre os produtos */
 }
 
 .searchbar-products .q-card {
-    max-width: 200px !important;
-    min-width: 200px !important;
-    width: 200px !important;
-    height: 250px !important;
+    max-width: 100% ;
+    min-width: 100%;
+    width: 100% !important;
+    height: 260px !important;
 }
 
 .searchbar-products .q-card :deep(.q-img) {
@@ -202,6 +238,14 @@ console.log('TodosOsProdutos', getAllProducts.value)
     display: none;
 }
 
+.searchbar-products .q-card :deep(.btn-add-to-cart) {
+    display: none
+}
+
+.searchbar-products .q-card :deep(.description) {
+    display: none;
+}
+
 :deep(.q-field--outlined .q-field__control) {
     background-color: #f4f4f4;
 }
@@ -223,7 +267,28 @@ console.log('TodosOsProdutos', getAllProducts.value)
     color: var(--primary-custom-color) !important;
 }
 
-@media ( min-width: 599.99px ) {
+@media ( max-width: 639px ) {
+    :deep(.q-field .q-btn) {
+        padding-right: 0px;
+    }
+
+    :deep(.btn-add-to-cart) {
+        max-width: 42px;
+        max-height: 25px;
+    }
+
+    :deep(.btn-add-to-cart .q-btn__content) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    :deep(.btn-add-to-cart .q-icon) {
+        font-size: 1.2rem;
+    }
+}
+
+@media ( min-width: 640px ) {
     .header {
         padding: 1rem;
     }
@@ -242,8 +307,28 @@ console.log('TodosOsProdutos', getAllProducts.value)
         grid-template-columns: repeat(4, 1fr); /* No máximo 3 colunas */
     }
 
+    .searchbar-products .q-card {
+        max-width: 200px !important;
+        min-width: 200px !important;
+        width: 200px !important;
+        height: 260px !important;
+    }
+
     .q-img {
         width: 120px;
+    }
+}
+</style>
+<style>
+@media ( max-width: 639px ) {
+    .q-menu.q-menu-lp-searchbar {
+        left: 0px !important;
+        width: 100vw !important;
+        min-width: 100vw !important;
+        top: 60px !important;
+        height: 100vh;
+        min-height: 100vh;
+        padding-bottom: 5rem
     }
 }
 </style>

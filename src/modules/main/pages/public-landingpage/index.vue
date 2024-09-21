@@ -27,7 +27,10 @@
             }"
           />
           <div>
-            <Products :products="prodsByCategories.prods" />
+            <Products 
+              :products="prodsByCategories.prods" 
+              :ecommCustomization="getInfluEcomCustomization" 
+            />
           </div>
         </div>
       </div>

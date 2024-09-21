@@ -114,7 +114,7 @@ function copyLink(link) {
   background: #f4f4f4;
   display: flex;
   align-items: center;
-  padding: 0.5rem 60px;
+  padding: 0.5rem 35px;
 }
 
 .header-margin > div:last-child {
@@ -137,7 +137,9 @@ function copyLink(link) {
 }
 
 .description {
-  font-size: 11pt;
+  margin-top: 0.5rem;
+  font-size: clamp(11px, 3.5, 14px);
+  display: none;
 }
 
 .action-buttons {
@@ -173,14 +175,30 @@ function copyLink(link) {
   opacity: 0.85
 }
 
+@media ( max-width: 639px ) {
+  .action-buttons {
+    justify-content: center;
+  }
+
+  .description {
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    height: calc(2* 1.35em);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2rem;
+  }
+}
+
 @media screen and (min-width: 640px) {
   .avatar {
     width: 100px;
     height: 100px;
   }
 
-  .description {
-    font-size: 10pt;
+  .header-margin {
+    padding: 0.5rem 60px;
   }
 }
 </style>
