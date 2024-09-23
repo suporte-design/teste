@@ -28,7 +28,7 @@
           />
           <div>
             <Products 
-              :products="prodsByCategories.prods" 
+              :products="prodsByCategories.prods_parent" 
               :ecommCustomization="getInfluEcomCustomization" 
             />
           </div>

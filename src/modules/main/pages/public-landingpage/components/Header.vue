@@ -10,6 +10,7 @@
                         ref="refSearchInput" 
                         outlined 
                         autocomplete="off"
+                        @focus="showMenuSearchbar = true"
                         placeholder="O que você procura hoje?"
                         menu-anchor="none"
                         v-model="searchQuery"
