@@ -5,7 +5,6 @@
           v-for="( product, index ) in products" 
           :key="index" 
           :data="product" 
-          :ecommCustomization="ecommCustomization"
         />
     </div>
 </template>
@@ -15,18 +14,15 @@ import ProductCard from './ProductCard.vue';
 
 defineProps({
     products: Object,
-    ecommCustomization: Object
 })
 </script>
 <style scoped>
 .products {
     display: flex;
     gap: 2rem;
-    scroll-snap-type: x mandatory !important;
     justify-content: start;
     overflow-x: auto;
     scrollbar-width: none;
-    -ms-overflow-style: none;
     margin: 2rem 14px 0px 14px;
 }
 
