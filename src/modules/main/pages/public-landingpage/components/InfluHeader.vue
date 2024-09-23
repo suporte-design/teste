@@ -16,9 +16,7 @@
             <span>Boas Vindas!</span>
             <div class="influ-name" v-text="ecommData.highlight_text" />
           </q-item-label>
-          <q-item-label caption class="q-mt-lg description">{{
-            ecommData.highlight_description
-          }}</q-item-label>
+          <q-item-label caption class="q-mt-lg description" v-text="ecommData.highlight_description" />
         </q-item-section>
       </q-item>
     </div>
@@ -56,7 +54,7 @@
           class="q-mt-xs full-width btn-share"
           @click="share"
         >
-          <q-icon name="share" size="1rem" />
+        <q-icon name="share" size="1rem" />
         </q-btn>
       </div>
     </div>

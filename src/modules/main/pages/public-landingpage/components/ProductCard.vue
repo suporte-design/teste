@@ -65,27 +65,31 @@
 </template>
 
 <script setup>
-import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { defineProps, ref, onMounted, onUnmounted } from "vue";
+import { useGetters } from "vuex-composition-helpers";
+import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 
-const hover = ref(false),
-  isMobile = ref(window.innerWidth <= 900);
+
+const hover = ref(false);
+const isMobile = ref(window.innerWidth <= 900);
 
 const props = defineProps({
   data: {
     type: Object,
     required: true,
   },
-  ecommCustomization: {
-    type: Object,
-    required: true
-  }
+});
+
+const {
+  getInfluEcomCustomization,
+} = useGetters({
+  getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
 });
 
 const layout = ref(getCustomLayoutLP("_LP"));
 
 const handleClick = () => {
-  const linkToStore = props.ecommCustomization?.ecomm_customization?.link_to_store;
+  const linkToStore = getInfluEcomCustomization.value?.ecomm_customization?.link_to_store;
   const url = new URL(props.data.original_link);
 
   if (linkToStore) {
@@ -98,8 +102,6 @@ const handleClick = () => {
   }
 
   const finalUrl = url.toString();
-
-  console.log();
 
   window.open(
     finalUrl,
@@ -132,7 +134,6 @@ onUnmounted(() => {
 .card {
   flex: 0 0 auto;
   min-width: 270px;
-  scroll-snap-align: start;
   max-width: 270px;
   box-sizing: border-box;
   border-radius: 8px;
