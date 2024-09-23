@@ -58,7 +58,7 @@
 
       <div
         class="text-caption text-grey text-justify description"
-        v-html="data.description"
+        v-html="data.short_description"
       />
     </q-card-section>
   </q-card>
@@ -160,6 +160,7 @@ onUnmounted(() => {
 .description {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-height: 1.4;
   -webkit-box-orient: vertical;
   font-family: "Montserrat", sans-serif !important;
   overflow: hidden;

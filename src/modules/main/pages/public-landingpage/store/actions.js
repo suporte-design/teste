@@ -8,7 +8,7 @@ import services from "@/shared/http";
 export const setInfluProductsByCategories = ({ commit }, payload) => {
   commit(types.SET_INFLU_PRODUCTS_BY_CATEGORIES, payload);
 
-  const allProducts = payload.flatMap(category => category.prods);
+  const allProducts = payload.flatMap(category => category.prods_parent);
 
   commit(types.SET_ALL_PRODUCTS, allProducts);
 };
