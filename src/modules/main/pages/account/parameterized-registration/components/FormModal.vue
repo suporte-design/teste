@@ -19,6 +19,11 @@
               :partner="partner"
               :step="step"
             />
+            <PaymentType
+              v-if="step === 'payment_type_step'"
+              :partner="partner"
+              :step="step"
+            />
           </div>
           <hr class="q-mr-md q-ml-md q-mt-md" />
           <q-card-actions align="right">
@@ -32,28 +37,29 @@
 </template>
 
 <script setup>
-import { useGetters /*, useActions*/ } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { useGetters, useActions } from "vuex-composition-helpers";
+import { onMounted, ref } from "vue";
 
 import AddressStep from "./steps/AddressStep.vue";
+import PaymentType from "./steps/PaymentType.vue";
 import PFOrPJStep from "./steps/PFOrPJStep.vue";
 
 const persistent = ref(true);
-const step = ref("pf_or_pj_step");
+const step = ref("payment_type_step");
 
 const { partner } = useGetters({
-  partner: "account/getPartnerAccount",
-});
-/*,
-  { fetchParametersByKeys } = useActions({
-    fetchParametersByKeys: "account/fetchParametersByKeys",
+    partner: "account/getPartnerAccount",
+  }),
+  { fetchBanksListAction } = useActions({
+    fetchBanksListAction: "account/fetchBanksListAction",
   });
-  */
 
 const onSubmit = (e) => {
   alert("submit");
   console.log(e);
 };
+
+onMounted(() => fetchBanksListAction());
 </script>
 
 <style lang="scss">

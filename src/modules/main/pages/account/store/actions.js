@@ -199,6 +199,7 @@ export const updatePartnerNetworksAction = (
  */
 export const fetchBanksListAction = async ({ dispatch }) => {
   await services.account.listBanks().then((resource) => {
+    localStorage.setItem("banksList", JSON.stringify(resource));
     dispatch("setBanksListAction", resource);
   });
 };

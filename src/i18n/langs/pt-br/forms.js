@@ -30,6 +30,8 @@ export default {
     only_5: "Selecione entre 1 e 5 categorias",
   },
   labels: {
+    pix_types: "Tipo de Chave",
+    pix_key: "Digite a Chave Pix",
     email: "E-mail (usuário)",
     store_name: "Identificador",
     complete_name: "Nome Completo",
