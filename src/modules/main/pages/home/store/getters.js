@@ -553,10 +553,9 @@ export const getAllVouchers = (state) => {
         ...e,
         label: `${capitalize(
           e.parceiro.friendly_name
-        )} - ${formatVoucherDescription(
-          e.discount,
-          e.type_discount
-        )} | CÓD: ${e.number.toUpperCase()}`,
+        )} - ${formatVoucherDescription(e.discount, e.type_discount)} | CÓD: ${
+          e.number
+        }`,
       })) || []
     );
   else return [];

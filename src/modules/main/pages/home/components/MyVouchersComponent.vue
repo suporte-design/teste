@@ -16,12 +16,12 @@
               name="content_copy"
               color="black"
               class="share-icon copy-btn"
-              @click="copyLink(cupon.number.toUpperCase())"
+              @click="copyLink(cupon.number)"
             />
           </q-item-section>
 
           <q-item-section side>
-            <ShareComponent :valueToShare="cupon.number.toUpperCase()" />
+            <ShareComponent :valueToShare="cupon.number" />
           </q-item-section>
         </q-item>
       </q-list>
