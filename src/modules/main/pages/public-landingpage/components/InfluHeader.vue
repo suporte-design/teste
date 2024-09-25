@@ -13,10 +13,15 @@
 
         <q-item-section>
           <q-item-label class="influ-header-inner">
-            <span>Boas Vindas!</span>
             <div class="influ-name" v-text="ecommData.highlight_text" />
           </q-item-label>
           <q-item-label caption class="q-mt-lg description" v-text="ecommData.highlight_description" />
+          <InfluSocialNetworks 
+            class="q-mt-sm" 
+            v-if="hasSocialNetworks?.length" 
+            :socialNetworks="hasSocialNetworks"
+            :isBigScreen="$q.screen.gt.sm" 
+          />
         </q-item-section>
       </q-item>
     </div>
@@ -24,27 +29,28 @@
       <div class="action-buttons" style="display: flex">
         <div
           v-if="
-            ecommCustomization.voucher &&
-            Object.keys(ecommCustomization.voucher).length
+            ecommCustomization?.voucher
           "
         >
-          <span
-            v-html="
-              $t('landing_page.voucher', {
-                number: ecommCustomization.voucher.discount,
-                type:
-                  ecommCustomization.voucher.type_discount == 'percent'
-                    ? '%'
-                    : 'R$',
-              })
-            "
-          />
+          <span>
+            <div v-html="voucherDescription" />
+            <a 
+              v-if="ecommCustomization?.voucher?.discount == 0" 
+              role="button"
+              @click="seeMoreCouponDescription()"
+            >
+              Ver Mais
+            </a>
+          </span>
           <q-btn
             outline
             :label="ecommCustomization.voucher.number"
             class="q-mt-xs full-width btn-voucher"
             @click="copyLink(ecommCustomization.voucher.number)"
           >
+              <q-tooltip v-if="$q.screen.gt.sm">
+                Copiar cupom de desconto
+              </q-tooltip>
               <q-icon class="q-ml-sm" name="content_copy" size="1.3rem" />
           </q-btn>
         </div>
@@ -54,7 +60,10 @@
           class="q-mt-xs full-width btn-share"
           @click="share"
         >
-        <q-icon name="share" size="1rem" />
+          <q-tooltip v-if="$q.screen.gt.sm">
+            Compartilhar loja
+          </q-tooltip>
+          <q-icon name="share" size="1rem" />
         </q-btn>
       </div>
     </div>
@@ -64,9 +73,12 @@
 <script setup>
 // import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { defineProps } from "vue";
+import { defineProps, defineAsyncComponent, computed } from "vue";
+import { useQuasar } from 'quasar';
 
-defineProps({
+const InfluSocialNetworks = defineAsyncComponent(() => import('./InfluSocialNetworks.vue'));
+
+const props = defineProps({
   ecommData: {
     type: Object,
     required: true,
@@ -77,13 +89,47 @@ defineProps({
   },
 });
 
+const $q = useQuasar();
+
 const share = () => {
   navigator.share({
     url: `${window.location.href}`,
   });
 };
 
-// const layout = ref(getCustomLayoutLP("_LP"));
+const hasSocialNetworks = computed(() => {
+  const socialNetworks = props.ecommData.social_networks;
+
+  return socialNetworks &&
+  socialNetworks.filter(social => 
+    social.network !== 'link_to_store'
+  )
+})
+
+const voucherDescription = computed(() => {
+  const voucher = props.ecommCustomization?.voucher;
+
+  if ( !voucher ) return false;
+
+  const typeDiscount = voucher.type_discount
+
+  if ( typeDiscount === "percent" && voucher.discount > 0 ) {
+    return `
+      Cupom de desconto <b>${voucher.discount}% OFF</b> 
+    `
+  }
+
+  return `
+    ${voucher?.description}
+  `
+})
+
+const seeMoreCouponDescription = () => {
+  $q.dialog({
+    title: 'Descrição cupom',
+    message: props.ecommCustomization?.voucher?.description
+  })
+}
 
 function copyLink(link) {
   if (!link) {
@@ -96,6 +142,8 @@ function copyLink(link) {
     .then(() => notifySuccess("Cupom copiado com sucesso!"))
     .catch(() => notifyError("Erro ao copiar o cupom."));
 }
+
+
 </script>
 
 <style lang="scss" scoped>
@@ -146,10 +194,29 @@ function copyLink(link) {
 
 .action-buttons > div:first-child {
   font-size: 12px;
+  display: grid;
+  width: 250px;
+  max-width: 250px;
 }
 
-.action-buttons > div:first-child span {
+.action-buttons > div:first-child span:first-child {
+  display: flex;
   white-space: nowrap;
+  max-width: 250px;
+}
+
+.action-buttons > div:first-child span:first-child div {
+  white-space: nowrap;
+  max-width: 220px;
+  margin: 0 auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.action-buttons > div:first-child span:first-child a {
+  color: var(--primary-custom-color);
+  text-decoration: underline;
+  cursor: pointer
 }
 
 .btn-voucher :deep(.q-btn__content span) {
