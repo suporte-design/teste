@@ -167,3 +167,25 @@ export const getDownloadLastTermConf = (state, getters, rootState) => {
     method: "POST",
   };
 };
+
+export const getParameterizedRegistrationSteps = () => {
+  const skld = {
+    common_steps: {
+      address_step: true,
+      pf_or_pj_step: true,
+      payment_type_step: true,
+    },
+    customizable_steps: {
+      /*
+      p1: {},
+      p2: {},
+      p3: {},
+      */
+    },
+  };
+
+  // Merge all steps
+  return Object.keys(skld.common_steps).concat(
+    Object.keys(skld.customizable_steps)
+  );
+};

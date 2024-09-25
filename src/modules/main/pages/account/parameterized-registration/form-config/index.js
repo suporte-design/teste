@@ -245,7 +245,11 @@ export function formatData(data) {
   const formattedData = {};
 
   data.forEach((item) => {
-    formattedData[item.name] = item.value;
+    if (typeof item.value === "object") {
+      formattedData[item.name] = item.value.value;
+    } else {
+      formattedData[item.name] = item.value;
+    }
   });
 
   return formattedData;

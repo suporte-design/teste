@@ -73,8 +73,8 @@
         </div>
       </div>
     </template>
-    <pre>{{ partner.bank_account }}</pre>
   </div>
+  <FormActions @next-step="onNextStep" />
 </template>
 
 <script setup>
@@ -86,12 +86,16 @@ import {
   getPixMask,
   getFormFieldsByStep,
   fillingInPreviousData,
+  formatData,
 } from "../../form-config/index";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { getPartnerTypes } from "../../../children/setup";
 import FormInputComponent from "../FormInputComponent.vue";
-import { ref, defineProps, onMounted, watch } from "vue";
+import { ref, defineProps, onMounted, watch, defineEmits } from "vue";
 import { useI18n } from "vue-i18n";
+import FormActions from "../FormActions.vue";
+
+const emit = defineEmits(["getPayload"]);
 
 const accountNamespace = createNamespacedHelpers("account");
 
@@ -140,6 +144,24 @@ const pixFields = ref([
   },
 ]);
 
+const onNextStep = () => {
+  const payload = {
+    pix_account:
+      shape.value === "pix_account"
+        ? {
+            type: pixType.value.value,
+            content: pixValue.value,
+          }
+        : null,
+    bank_account:
+      shape.value === "bank_account"
+        ? formatData(formFields.value.fields)
+        : null,
+  };
+
+  emit("getPayload", payload);
+};
+
 onMounted(() => {
   in_request.value = true;
   if (props.partner.pix_account) {
@@ -151,7 +173,10 @@ onMounted(() => {
     setTimeout(() => (pixValue.value = props.partner.pix_account.content), 200);
   } else if (props.partner.bank_account) {
     shape.value = "bank_account";
-    formFields.value.fields = fillingInPreviousData(props.partner.bank_account, props.step);
+    formFields.value.fields = fillingInPreviousData(
+      props.partner.bank_account,
+      props.step
+    );
   } else shape.value = "pix_account";
 
   in_request.value = false;
@@ -159,13 +184,3 @@ onMounted(() => {
 
 watch(pixType, () => (pixValue.value = ""));
 </script>
-
-<style lang="scss" scoped>
-.invalid_zip_code {
-  color: rgb(197, 2, 2);
-  margin-top: -14px !important;
-  margin-left: 12px;
-  position: absolute;
-  font-size: 8pt;
-}
-</style>
