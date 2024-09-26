@@ -126,7 +126,7 @@ const voucherDescription = computed(() => {
 
 const seeMoreCouponDescription = () => {
   $q.dialog({
-    title: 'Descrição cupom',
+    title: `Cupom ${props.ecommCustomization?.voucher?.number}`,
     message: props.ecommCustomization?.voucher?.description
   })
 }
