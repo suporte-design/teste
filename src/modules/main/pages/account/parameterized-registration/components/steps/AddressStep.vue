@@ -42,18 +42,23 @@
       <q-skeleton type="rect" class="q-pa-sm q-mb-md" />
     </div>
   </div>
+  <FormActions @next-step="onNextStep" />
 </template>
 
 <script setup>
 import {
+  formatData,
   promisseFields,
   getFormFieldsByStep,
   fillingInPreviousData,
 } from "../../form-config/index";
 import FormInputComponent from "../FormInputComponent.vue";
-import { ref, watch, defineProps, onMounted } from "vue";
+import { ref, watch, defineProps, onMounted, defineEmits } from "vue";
 import { validateCep } from "validations-br";
 import cepPromise from "cep-promise";
+import FormActions from "../FormActions.vue";
+
+const emit = defineEmits(["getPayload"]);
 
 const props = defineProps({
   partner: {
@@ -107,6 +112,9 @@ const clearFields = () => {
   }, 20);
 };
 
+const onNextStep = () =>
+  emit("getPayload", formatData(formFields.value.fields));
+
 onMounted(() => {
   in_request_zip_code.value = true;
   setTimeout(() => {
@@ -126,13 +134,3 @@ watch(
   }
 );
 </script>
-
-<style lang="scss" scoped>
-.invalid_zip_code {
-  color: rgb(197, 2, 2);
-  margin-top: -14px !important;
-  margin-left: 12px;
-  position: absolute;
-  font-size: 8pt;
-}
-</style>

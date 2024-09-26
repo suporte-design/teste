@@ -7,24 +7,27 @@
   >
     <q-card style="width: 460px">
       <q-card-section>
-        <q-form @submit="onSubmit" greedy>
+        <q-form @submit="onSubmit()" greedy>
           <div class="q-pa-md">
             <AddressStep
-              v-if="step === 'address_step'"
-              :partner="partner"
               :step="step"
+              :partner="partner"
+              @getPayload="getPayload"
+              v-if="step === 'address_step'"
             />
             <PFOrPJStep
-              v-if="step === 'pf_or_pj_step'"
-              :partner="partner"
               :step="step"
+              :partner="partner"
+              @getPayload="getPayload"
+              v-if="step === 'pf_or_pj_step'"
+            />
+            <PaymentType
+              :step="step"
+              :partner="partner"
+              @getPayload="getPayload"
+              v-if="step === 'payment_type_step'"
             />
           </div>
-          <hr class="q-mr-md q-ml-md q-mt-md" />
-          <q-card-actions align="right">
-            <q-btn flat icon="logout" label="Sair" v-close-popup />
-            <q-btn type="submit" color="black" label="Próximo" />
-          </q-card-actions>
         </q-form>
       </q-card-section>
     </q-card>
@@ -32,28 +35,46 @@
 </template>
 
 <script setup>
-import { useGetters /*, useActions*/ } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { useGetters, useActions } from "vuex-composition-helpers";
+import { onMounted, ref } from "vue";
 
 import AddressStep from "./steps/AddressStep.vue";
+import PaymentType from "./steps/PaymentType.vue";
 import PFOrPJStep from "./steps/PFOrPJStep.vue";
 
 const persistent = ref(true);
-const step = ref("pf_or_pj_step");
+const payload = ref({});
+const step = ref("");
 
-const { partner } = useGetters({
-  partner: "account/getPartnerAccount",
-});
-/*,
-  { fetchParametersByKeys } = useActions({
-    fetchParametersByKeys: "account/fetchParametersByKeys",
+const { partner, formSteps } = useGetters({
+    partner: "account/getPartnerAccount",
+    formSteps: "account/getParameterizedRegistrationSteps",
+  }),
+  { fetchBanksListAction, updateUserPartnerAction } = useActions({
+    fetchBanksListAction: "account/fetchBanksListAction",
+    updateUserPartnerAction: "account/updateUserPartnerAction",
   });
-  */
 
-const onSubmit = (e) => {
-  alert("submit");
-  console.log(e);
+const getPayload = (data) => (payload.value = data);
+
+const goToNextStep = () =>
+  (step.value = formSteps.value[formSteps.value.indexOf(step.value) + 1]);
+
+const onSubmit = () => {
+  updateUserPartnerAction(payload.value).finally(() => {
+    // verificar se o step atual não é o ultimo, caso não, ir para o proximo
+    if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1) {
+      goToNextStep();
+    }
+  });
 };
+
+onMounted(() => {
+  fetchBanksListAction();
+
+  // define o primeiro step do form
+  step.value = formSteps.value[0];
+});
 </script>
 
 <style lang="scss">

@@ -25,6 +25,15 @@ export const partnerTypes = ["pf", "pj"].map((type) => ({
   label: t(`signup.partner_types.${type}`),
 }));
 
+export const getAndFormatBankList = () => {
+  const bankList = JSON.parse(localStorage.getItem("banksList")) || [];
+
+  return bankList.map((bank) => ({
+    value: bank.codigo,
+    label: `${bank.codigo} - ${bank.nome}`,
+  }));
+};
+
 export const formFields = [
   {
     step: "address_step",
@@ -136,6 +145,73 @@ export const formFields = [
       },
     ],
   },
+  {
+    step: "payment_type_step",
+    label: t("account.parameterized_registration.select_pix_or_account"),
+    fields: [
+      {
+        name: "bank_code",
+        value: "",
+        type: "select",
+        label: t("forms.labels.bank"),
+        mask: undefined,
+        placeholder: undefined,
+        caption: undefined,
+        rules: [(val) => requiredRuleForObjects(val, t("forms.labels.bank"))],
+        options: getAndFormatBankList(),
+        class: "col-12",
+      },
+      {
+        name: "agency",
+        value: "",
+        type: "text",
+        label: t("forms.labels.agency"),
+        mask: undefined,
+        placeholder: undefined,
+        caption: undefined,
+        rules: [(val) => requiredRule(val, t("forms.labels.agency"))],
+        class: "col-12",
+      },
+      {
+        name: "type",
+        value: "",
+        type: "select",
+        label: t("forms.labels.bank_type"),
+        mask: undefined,
+        placeholder: undefined,
+        rules: [
+          (val) => requiredRuleForObjects(val, t("forms.labels.bank_type")),
+        ],
+        options: [
+          { value: 1, label: "Conta Corrente" },
+          { value: 2, label: "Conta Poupança" },
+        ],
+        class: "col-12",
+      },
+      {
+        name: "current_account",
+        value: "",
+        type: "text",
+        label: t("forms.labels.bank_number"),
+        mask: undefined,
+        placeholder: undefined,
+        caption: undefined,
+        rules: [(val) => requiredRule(val, t("forms.labels.bank_number"))],
+        class: "col-12 col-md-6",
+      },
+      {
+        name: "current_account_dv",
+        value: "",
+        type: "text",
+        label: t("forms.labels.bank_number_dv"),
+        mask: undefined,
+        placeholder: undefined,
+        caption: undefined,
+        rules: [(val) => requiredRule(val, t("forms.labels.bank_number_dv"))],
+        class: "col-12 col-md-6",
+      },
+    ],
+  },
 ];
 
 export const fillingInPreviousData = (partnerData, step) => {
@@ -144,30 +220,18 @@ export const fillingInPreviousData = (partnerData, step) => {
   fields.forEach((field) => {
     const dataToUse = partnerData[field.name];
 
-    if (field.type == "text") field.value = dataToUse;
-
-    if (field.type == "date")
-      field.value = moment(dataToUse).format("YYYY-MM-DD");
-
-    /*
-    if (field.type == "select") {
-      if (
-        Array.isArray(field.options) &&
-        typeof field.options[0] === "object"
-      ) {
-        const selectedOption = field.options.find(
-          (option) => option.value === dataToUse
-        );
-        field.value = selectedOption
-          ? field.options.indexOf(selectedOption)
-          : null;
-      } else {
-        const index = field.options.indexOf(dataToUse);
-        field.value = index !== -1 ? index : null;
-      }
-        
+    if (field.type === "select") {
+      const isOptionObject = typeof field.options[0] === "object";
+      const selectedOption = field.options.find((option) =>
+        isOptionObject ? option.value === dataToUse : option === dataToUse
+      );
+      field.value = selectedOption || null;
+    } else {
+      field.value =
+        field.type === "date"
+          ? moment(dataToUse).format("YYYY-MM-DD")
+          : dataToUse;
     }
-      */
   });
 
   return fields;
@@ -181,7 +245,11 @@ export function formatData(data) {
   const formattedData = {};
 
   data.forEach((item) => {
-    formattedData[item.name] = item.value;
+    if (typeof item.value === "object") {
+      formattedData[item.name] = item.value.value;
+    } else {
+      formattedData[item.name] = item.value;
+    }
   });
 
   return formattedData;
@@ -194,3 +262,15 @@ export const promisseFields = [
   { state: "end_uf" },
   { street: "end_rua" },
 ];
+
+export const getPixMask = (type) => {
+  if (type === "cpf") {
+    return "###.###.###-##";
+  } else if (type === "cnpj") {
+    return "##.###.###/####-##";
+  } else if (type === "phone") {
+    return "(##) #####-####";
+  }
+
+  return undefined;
+};

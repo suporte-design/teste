@@ -34,7 +34,6 @@ const inputRef = ref(null);
 // Watch para monitorar mudanças no input e validar
 watch(input.value, (newValue) => {
   const inputName = input.value.name;
-
   inputValidation(inputName, newValue.value);
 
   emit("input-change", newValue);
