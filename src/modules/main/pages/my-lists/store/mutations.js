@@ -34,6 +34,10 @@ export default {
     state.current_page = payload;
   },
 
+  [types.SET_FETCHING_FILTERS](state, payload) {
+    state.is_fetching_filters = payload;
+  },
+
   [types.SET_PRODUCTS](state, payload) {
     state.products = payload;
   },
