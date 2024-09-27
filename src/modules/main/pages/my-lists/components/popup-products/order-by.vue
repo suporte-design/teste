@@ -55,7 +55,7 @@ const orderByText = computed(() => {
     const text = getOrderBy.value;
 
     return Object.entries(text).length == 0 ? 'Ordenar' : 
-    ( text.field == 'discount' ? 'Maior desconto' : ( text.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
+    ( text?.field == 'discount' ? 'Maior desconto' : ( text?.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
 })
 
 const handleOrderBy = async ( field, type ) => {

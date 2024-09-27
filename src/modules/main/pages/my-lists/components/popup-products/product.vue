@@ -104,6 +104,7 @@ const removeProductInAllSelected = ( index ) => {
 
 // Função para verificar se a seleção múltipla está habilitada
 const multipleSelectionIsEnabled = () => {
+
     if (getSelectedAllProducts.value.length === 0) return false;
 
     const productIndex = getSelectedAllProducts.value.findIndex(
@@ -117,6 +118,8 @@ const multipleSelectionIsEnabled = () => {
 };
 
 const addToFavorite = async () => {
+
+    // Se a seleção multipla estiver ativa, não continua para adicionar um favorito individual
     if ( multipleSelectionIsEnabled() ) return;
 
     setLoadingAddingOneProduct(true)

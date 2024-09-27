@@ -311,13 +311,16 @@ const clearFilters = async () => {
         setLoading(true)
 
         await fetchProductsAndFilters()
+
+        setDrawer(false) // Após limpar os filtros, fecha o menu lateral no mobile
+
+        clearActiveCheckboxes()
+
     } finally {
 
         showButtonClearFilters.value = false;
         setFetchingFilters(false)
         setLoading(false)
-        clearActiveCheckboxes()
-
     }
 }
 
@@ -470,7 +473,7 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     left: 0;
     width: 100%;
     z-index: 2;
-    bottom: 1rem;
+    bottom: 0px;
 }
 
 .button-clear-filters {
@@ -499,6 +502,10 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
         height: 100%;
         overflow: auto;
+    }
+
+    .action-buttons {
+        bottom: 1rem
     }
 }
 
