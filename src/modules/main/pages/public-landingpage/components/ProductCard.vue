@@ -166,7 +166,6 @@ onUnmounted(() => {
 }
 
 .card-header .q-img :deep(img){
-  object-fit: initial !important;
   object-position: bottom !important;
 }
 
@@ -256,7 +255,7 @@ onUnmounted(() => {
   }
   
   .card-header .q-img{
-    max-height: 240px;
+    max-height: 200px;
     max-width: 200px;
   }
 
