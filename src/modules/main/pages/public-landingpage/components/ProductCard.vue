@@ -204,6 +204,9 @@ onUnmounted(() => {
   }
 }
 
+.btn-add-to-cart :deep(.q-icon) {
+  font-size: 1.5rem;
+}
 
 .card:hover .btn-add-to-cart {
   opacity: 1;
@@ -261,6 +264,10 @@ onUnmounted(() => {
     scale: 1.02;
     transition: 0.5s;
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
-  }  
+  }
+  
+  .btn-add-to-cart :deep(.q-icon) {
+    font-size: 1.715em;
+  }
 }
 </style>
