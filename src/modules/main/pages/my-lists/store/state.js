@@ -3,6 +3,7 @@ export default {
     products: [],
     payloadProducts: {},
     text_search: '',
+    is_fetching_filters: false, // É pra buscar novamente os filtros no endpoint?
     parent_ids: [],
     influencer_id: [],
     filter_likes: {},

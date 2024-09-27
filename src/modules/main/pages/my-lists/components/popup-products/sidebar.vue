@@ -75,9 +75,21 @@
             </div>
         </div>
 
-        <q-btn @click="buttonFiltered" class="button-filtered" color="primary" border>
-            <span>Filtrar</span>
-        </q-btn>
+        <div class="action-buttons">
+            <q-btn 
+                v-if="showButtonClearFilters" 
+                @click="clearFilters" 
+                class="button-clear-filters" 
+                outline
+                label="Limpar filtros"
+            />
+            <q-btn 
+                @click="buttonFiltered" 
+                class="button-filtered" 
+                color="primary" border
+                label="Filtrar"
+            />
+        </div>
     </div>
 </template>
 <script setup>
@@ -89,7 +101,8 @@ const $q = useQuasar();
 
 const {
     fetchFilters, setIndividualFilters, fetchProductsAndFilters, setLoading, setOrderBy,
-    setDrawer, setSelectedAllProducts, setFilterKeys, setPriceRange
+    setDrawer, setSelectedAllProducts, setFilterKeys, setPriceRange, resetFiltersPayloads,
+    setFetchingFilters
 } = useActions({
     fetchFilters: 'my_lists/fetchFilters',
     setIndividualFilters: 'my_lists/setIndividualFilters',
@@ -99,16 +112,21 @@ const {
     setDrawer: 'my_lists/setDrawer',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setFilterKeys: 'my_lists/setFilterKeys',
-    setPriceRange: 'my_lists/setPriceRange'
+    setPriceRange: 'my_lists/setPriceRange',
+    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
+    setFetchingFilters: 'my_lists/setFetchingFilters'
 })
 
 const { 
-    partner, getFilters, getResearchingProduct, getFilterKeys
+    partner, getFilters, getResearchingProduct, getFilterKeys, getPriceRange,
+    getIndividualFilters
  } = useGetters({
-    partner: "partner/getPartner",
+    partner: 'partner/getPartner',
     getFilters: 'my_lists/getFilters',
     getResearchingProduct: 'my_lists/getResearchingProduct',
     getFilterKeys: 'my_lists/getFilterKeys',
+    getPriceRange: 'my_lists/getPriceRange',
+    getIndividualFilters: 'my_lists/getIndividualFilters'
 })
 
 const modelIndividualFilters = ref({});
@@ -123,6 +141,7 @@ const searchQueriesObject = ref({}); // Para filtros que são objetos (e.g., age
 
 // Armazena o estado de "Ver mais" ou "Ver menos" para cada filtro
 const showAll = ref({});
+const showButtonClearFilters = ref(false);
 
 
 // Ouve os checkbox para adicionar/remover
@@ -139,7 +158,6 @@ watch(modelIndividualFilters, (newValue) => {
 // Ouve os checkbox para adicionar/remover
 // Esse ouve apenas do tipo object ( ex: gender e age )
 watch(modelFilterKeys, (newValue) => {
-
     // Pega os filtros que já estão salvos, e junta em um só obj
     const updatedFilter = Object.assign({}, getFilterKeys.value, newValue);
 
@@ -236,7 +254,7 @@ const filteredItemsObject = computed(() => {
 
 // METHODS
 
-// Função para alternar o estado de exibição de itens para um filtro específico
+// Função para alternar o estado de exibição do botão 'Ver mais' de cada filtro
 const toggleShowAll = (key) => showAll.value[key] = !showAll.value[key];
 
 
@@ -256,6 +274,23 @@ const getVisibleItemsArray = (key) => {
 const getVisibleItemsObject = (key) => filteredItemsObject.value[key] || [];
 
 
+// Alterna a visibilidade do botão 'Limpar filtros', verificando se algum dos filtros está ativo
+// Se algum dos filtros tiver valor, mostra o botão, caso contrário, não
+const hasFiltersInPayload = () => {
+
+    if ( !getPriceRange.value && !getFilterKeys.value && !getIndividualFilters.value ) return;
+
+    if ( 
+        Object.entries(getPriceRange.value).length ||
+        Object.entries(getFilterKeys.value).length ||
+        Object.entries(getIndividualFilters.value).length
+    ) {
+        showButtonClearFilters.value = true
+    } else {
+        showButtonClearFilters.value = false
+    }
+    
+}
 
 // Metodo disparado sempre que há alteração no input price_range
 const changedPriceRange = () => {
@@ -267,11 +302,30 @@ const changedPriceRange = () => {
     setPriceRange(priceRangeObj);
 };
 
+// Função disparada quando clica em 'Limpar Filtros'
+const clearFilters = async () => {
+    resetFiltersPayloads()
+    setFetchingFilters(true)
+
+    try {
+        setLoading(true)
+
+        await fetchProductsAndFilters()
+    } finally {
+
+        showButtonClearFilters.value = false;
+        setFetchingFilters(false)
+        setLoading(false)
+        clearActiveCheckboxes()
+
+    }
+}
+
 
 // Função disparada quando clica em 'filtrar'
 const buttonFiltered = async () => {
-    // Em telas menores, fecha o menu após clicar em filtrar
-    if ($q.screen.lt.md) {
+    
+    if ($q.screen.lt.md) { // Em telas menores, fecha o menu após clicar em filtrar
         setDrawer(false)
     }
 
@@ -282,21 +336,23 @@ const buttonFiltered = async () => {
     try {
         await fetchProductsAndFilters()
     } catch (error) {
-        console.error('Erro ao busca produto', error)
+        console.error('Erro ao buscar produtos', error)
     } finally {
         setLoading(false)
+        hasFiltersInPayload()
     }
 }
 
-// Método para desmarcar todos os checkboxes
+// Função para desmarcar todos os checkboxes
 const clearActiveCheckboxes = () => {
     for (const key in modelIndividualFilters.value) {
-        if (Array.isArray(modelIndividualFilters.value[key])) {
-            modelIndividualFilters.value[key] = []; // Limpa todos os checkboxes selecionados para este filtro
-        }
+        modelIndividualFilters.value[key] = []; 
+    }
+
+    for ( const key in modelFilterKeys.value ) {
+        modelFilterKeys.value[key] = []
     }
 };
-
 
 
 await new Promise(resolve => setTimeout(resolve, 1000));
@@ -327,7 +383,7 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     display: flex;
     flex-direction: column;
     gap: 17px;
-    padding-bottom: 2.2rem;
+    padding-bottom: 2rem;
 }
 
 .column {
@@ -405,12 +461,36 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     margin-top: 7px;
 }
 
-.button-filtered {
+.action-buttons {
     position: sticky;
-    bottom: 0.5rem;
+    display: grid;
+    padding: 1rem 0px;
+    background-color: #fff;
+    gap: 12px;
     left: 0;
     width: 100%;
     z-index: 2;
+    bottom: 1rem;
+}
+
+.button-clear-filters {
+    transition: background-color 250ms ease;
+}
+
+.button-clear-filters :deep(span) {
+    color: var(--primary-custom-color)
+}
+
+.button-clear-filters::before {
+    border: 1px solid var(--primary-custom-color)
+}
+
+.button-clear-filters:hover {
+    background-color: #f7f6f6 !important;
+  
+}
+
+.button-filtered {
     background: var(--primary-custom-color) !important;
 }
 
@@ -419,10 +499,6 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
         height: 100%;
         overflow: auto;
-    }
-
-    .button-filtered {
-        bottom: 2rem;
     }
 }
 

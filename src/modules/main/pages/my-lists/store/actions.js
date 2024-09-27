@@ -19,6 +19,10 @@ export const setDrawer = ({ commit }, payload) => {
     commit(types.SET_DRAWER, payload);
 };
 
+export const setFetchingFilters = ({ commit }, payload) => {
+    commit(types.SET_FETCHING_FILTERS, payload);
+};
+
 export const setCurrentPage = ({ commit }, payload) => {
     commit(types.SET_CURRENT_PAGE, payload);
 };
@@ -59,8 +63,8 @@ export const setFilterKeys = ({ commit }, payload) => {
 
     const updatedPayload = Object.assign({}, payload);
 
-    // Verifica se 'age' tem um valor e copia para 'age_group', caso contrário, remove 'age'
-    if (payload.age && payload.age.length > 0) {
+    // Verifica se 'age' tem um valor e copia para 'age_group'
+    if (payload.age) {
         updatedPayload.age_group = payload.age;
     }
 
@@ -78,6 +82,10 @@ export const setFilterKeys = ({ commit }, payload) => {
 
     if (!updatedPayload.brand_id || updatedPayload.brand_id.length === 0) {
         delete updatedPayload.brand_id;
+    }
+
+    if (!updatedPayload.age_group || updatedPayload.age_group?.length === 0) {
+        delete updatedPayload.age_group
     }
 
     // Realiza o commit com o payload atualizado
@@ -122,6 +130,7 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_SELECTED_ALL_PRODUCTS, []);
     commit(types.SET_LOADING, false);
     commit(types.SET_RESEARCHING_PRODUCT, false);
+    commit(types.SET_PRICE_RANGE, {});
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
@@ -139,7 +148,7 @@ export const fetchFilters = ({ dispatch }, payload) => {
 export const fetchProductsAndFilters = async ({ state, dispatch }) => {
     const { 
         text_search, selectedFilters, parent_ids, filter_likes, order_by, current_page,
-        influencer_id, filter_keys, researching_product, filter_price_range
+        influencer_id, filter_keys, researching_product, filter_price_range, is_fetching_filters
     } = state;
 
     
@@ -161,7 +170,7 @@ export const fetchProductsAndFilters = async ({ state, dispatch }) => {
 
     // Só busca os filtros quando o usuário usar o input 'Busque por produtos'
     // researching_product: é o loading (true) enquanto busca os produtos após usar 'Busque por produtos'
-    if ( researching_product ) {
+    if ( researching_product || is_fetching_filters ) {
         const payloadGetFilters = {
             parent_id: parent_ids[0],
             params: `?prod=${text_search}`
