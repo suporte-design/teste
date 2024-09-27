@@ -89,6 +89,10 @@ const filteredProducts = computed(() => {
     margin: 0 auto;
 }
 
+.searchbar-products .q-card :deep(.card-header) {
+    max-height: 120px;
+}
+
 .searchbar-products .q-card :deep(.text-caption) {
     font-size: clamp(7px, 3vw, 8px) !important;
 }
@@ -136,5 +140,6 @@ const filteredProducts = computed(() => {
         width: 200px !important;
         height: 260px !important;
     }
+
 }
 </style>
