@@ -5,12 +5,12 @@
                 <q-img :src="companyDetails?.logo" />
             </div>
             <div class="header-center">
-                <q-form @submit.prevent="cardSearchResults.open()">
+                <q-form @submit.prevent="menuSearchResults.open()">
                     <q-input
                         ref="refSearchInput" 
                         outlined 
                         autocomplete="off"
-                        @click="cardSearchResults.open()"
+                        @click="menuSearchResults.open()"
                         placeholder="O que você procura hoje?"
                         menu-anchor="none"
                         v-model="searchQuery"
@@ -24,12 +24,12 @@
                     v-if="showSearchResults"
                     :getAllProducts="getAllProducts" 
                     :searchQuery="searchQuery"
-                    :closeSearchResults="cardSearchResults.close"
+                    :closeSearchResults="menuSearchResults.close"
                 />
             </div>
             <div class="header-right">
                 <q-btn flat class="external-link" v-if="$q.screen.width > 599" @click="goToExternalStore">
-                    Ir para {{ companyDetails?.name.split(' ').slice(0, 1).join() }}
+                    Ir para {{ companyDetails?.name.split(',').slice(0, 2).join() }}
                 </q-btn>
 
                 <div v-else>
@@ -47,7 +47,7 @@
     />
 </template>
 <script setup>
-import { defineProps, nextTick, ref } from 'vue';
+import { defineProps, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
@@ -74,13 +74,14 @@ const { setSidebarStatus } = useActions({
 
 const handleMenuClick = (title) => {
  setSidebarStatus(false);
- cardSearchResults.close()
+ menuSearchResults.close()
 
   nextTick(() => {
     props.scrollTo(title);
   });
 };
 
+// Vai para a o site do parceiro
 const goToExternalStore = () => {
     window.open(
         props.ecommCustomization?.ecomm_customization?.link_to_store,
@@ -88,7 +89,7 @@ const goToExternalStore = () => {
     )
 }
 
-const cardSearchResults = {
+const menuSearchResults = {
     open() {
         showSearchResults.value = true;
         bodyScroll.enabled();
@@ -110,6 +111,19 @@ const bodyScroll = {
         document.body.classList.remove('no-scroll')
     }
 }
+
+// Caso o menu de produtos pesquisados esteja aberto, detecta quando 'ESC' é pressionado para fecha-lo
+const handleEscapeKey = (event) => {
+    if ( showSearchResults.value ) {
+        if (event.key === 'Escape' || event.key === 'Esc') {
+            menuSearchResults.close()
+        }
+    }
+}
+
+onMounted(() => document.addEventListener('keydown', handleEscapeKey))
+
+onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 </script>
 <style scoped>

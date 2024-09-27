@@ -85,6 +85,8 @@ const filteredProducts = computed(() => {
 
 .searchbar-products .q-card :deep(.q-img) {
     height: 120px !important;
+    max-width: 120px;
+    margin: 0 auto;
 }
 
 .searchbar-products .q-card :deep(.text-caption) {

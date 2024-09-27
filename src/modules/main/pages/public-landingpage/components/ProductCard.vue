@@ -7,8 +7,8 @@
     @mouseleave="hover = false"
     @click="handleClick"
   >
-  <div class="card-header" style="background-color: #F5F6F8">
-    <q-img :src="data.full_url" style="height: 240px" loading="lazy" @error="imageError"/>
+  <div class="card-header">
+    <q-img :src="data.full_url" loading="lazy" @error="imageError"/>
   </div>
 
     <q-card-section>
@@ -133,8 +133,8 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 .card {
   flex: 0 0 auto;
-  min-width: 270px;
-  max-width: 270px;
+  min-width: 220px;
+  max-width: 220px;
   box-sizing: border-box;
   border-radius: 8px;
   cursor: pointer;
@@ -153,6 +153,23 @@ onUnmounted(() => {
   min-height: 2rem;
   font-family: "Montserrat", sans-serif !important;
 }
+
+.card-header {
+  background-color: #F2F2F2;
+  height: 150px;
+}
+
+.card-header .q-img{
+  max-height: 150px;
+  max-width: 150px;
+  margin: 0 auto;
+}
+
+.card-header .q-img :deep(img){
+  object-fit: initial !important;
+  object-position: bottom !important;
+}
+
 
 .q-img {
   display: flex;
@@ -181,10 +198,14 @@ onUnmounted(() => {
     margin-left: auto;
     margin-right: 0.5rem;
     top: 0.1rem;
-    width: auto;
+    width: 42px;
     opacity: 1;
     transition: none;
   }
+}
+
+.btn-add-to-cart :deep(.q-icon) {
+  font-size: 1.5rem;
 }
 
 .card:hover .btn-add-to-cart {
@@ -224,10 +245,29 @@ onUnmounted(() => {
 }
 
 @media ( min-width: 640px ) {
+
+  .card {
+    max-width: 270px;
+    min-width: 270px;
+  }
+
+  .card-header {
+     height: 200px
+  }
+  
+  .card-header .q-img{
+    max-height: 240px;
+    max-width: 200px;
+  }
+
   .card:hover {
     scale: 1.02;
     transition: 0.5s;
     box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
-  }  
+  }
+  
+  .btn-add-to-cart :deep(.q-icon) {
+    font-size: 1.715em;
+  }
 }
 </style>
