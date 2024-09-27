@@ -517,43 +517,70 @@ export const fetchDownloadLastSignedTerm = ({}, payload) => {
   });
 };
 
-/**
- * @param commit
- * @param value
- */
-export const setParameterizedRegistration = ({ commit }, value) =>
-  commit(types.SET_PARAMETERIZED_REGISTRATION, value);
+export const setParameterizedRegistrationParam = ({ commit }, payload) => {
+  commit(types.SET_PARAMETERIZED_REGISTRATION_PARAM, payload);
+};
 
-/**
- * update user email
- *
- * @param commit
- * @param rootState
- * @param email
- */
-export const fetchParameterizedRegistration = ({ dispatch }) => {
-  const paramSkafold = {
-    address_step: {
-      show: true,
-    },
-    pf_pj_step: {
-      show: true,
-    },
-  };
-
-  dispatch("setParameterizedRegistration", paramSkafold);
-
-  /*
+export const fetchParameterizedRegistrationParam = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.account
-      .updateUser({ email })
-      .then(() => {
-        commit(SET_USER, Object.assign(rootState.auth.user, { email: email }), {
-          root: true,
-        });
-        resolve();
+      .parameterizedRegistration({}, payload)
+      .then((response) => {
+        const skl = {
+          common_steps: {
+            address_step: true,
+            pf_or_pj_step: true,
+            payment_type_step: false,
+          },
+          customizable_steps: {
+            p1: {
+              head_content: "<p>Customizable Step 1</p>",
+              fields: [
+                {
+                  name: "field_10",
+                  type: "text",
+                  label: "Field 10",
+                  validations: ["required"],
+                },
+                {
+                  name: "field_11",
+                  type: "select",
+                  label: "Field 11",
+                  options: [
+                    { value: 1, label: "Value 1" },
+                    { value: 2, label: "Value 2" },
+                  ],
+                  validations: ["required"],
+                },
+              ],
+            },
+            p2: {
+              head_content: "<p>Customizable Step 2</p>",
+              fields: [
+                {
+                  name: "field_01",
+                  type: "select",
+                  label: "Field 01",
+                  options: [
+                    { value: 1, label: "Value 1" },
+                    { value: 2, label: "Value 2" },
+                  ],
+                  validations: ["required"],
+                },
+                {
+                  name: "field_02",
+                  type: "text",
+                  label: "Field 02",
+                  validations: ["required"],
+                },
+              ],
+            },
+          },
+        };
+
+        dispatch("setParameterizedRegistrationParam", skl);
+        resolve(response);
       })
-      .catch(() => reject());
+      .catch((error) => reject(error));
   });
-  */
 };

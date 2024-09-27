@@ -12,5 +12,5 @@ export default {
   challenge_ext_code: "",
   challenge_ext_secret: "",
 
-  parameterized_registraton_steps: ["address_step", "pf_pj_step"],
+  parameterized_registration_param: {},
 };

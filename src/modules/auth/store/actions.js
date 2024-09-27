@@ -218,9 +218,12 @@ const redirectPartner = (path) => (window.location.href = path);
  */
 export const fetchSignUpSkeleton = async ({ dispatch }) => {
   const route = useRoute();
-
   const binds = { slug: route.params.slug };
-  await services.auth.signUpSkeleton(null, binds).then(async (response) => {
+  await dispatch("fetchSignUpSkeletonAction", binds);
+};
+
+export const fetchSignUpSkeletonAction = async ({ dispatch }, payload) => {
+  await services.auth.signUpSkeleton(null, payload).then(async (response) => {
     await dispatch("setSignUpSkeleton", response.data || {});
   });
 };

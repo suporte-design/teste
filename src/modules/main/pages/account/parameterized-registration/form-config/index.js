@@ -1,21 +1,11 @@
 import {
-  /*
-  celularRule,
-  cnpjRule,
-  cpfRule,
-  dateRule,
-  emailRule,
-  fullNameRule,
-  */
   dateRule,
   requiredRule,
   requiredRuleForObjects,
-  //slugRule,
-  //validateAlphaNumericInput,
 } from "@/shared/helpers/customValidation/index";
-import i18n from "@/i18n/wrappers/i18n";
-import { validateCep } from "validations-br";
 import { brUFs, ethnicityOption } from "@/shared/form-presets/data";
+import { validateCep } from "validations-br";
+import i18n from "@/i18n/wrappers/i18n";
 import moment from "moment";
 
 const t = i18n.global.t;
@@ -264,13 +254,23 @@ export const promisseFields = [
 ];
 
 export const getPixMask = (type) => {
-  if (type === "cpf") {
-    return "###.###.###-##";
-  } else if (type === "cnpj") {
-    return "##.###.###/####-##";
-  } else if (type === "phone") {
-    return "(##) #####-####";
-  }
-
+  if (type === "cpf") return "###.###.###-##";
+  if (type === "cnpj") return "##.###.###/####-##";
+  if (type === "phone") return "(##) #####-####";
   return undefined;
+};
+
+// validations == 'required'
+export const getCustomValidations = (validations, label, fieldType) => {
+  const validationMethods = {
+    required: (value) =>
+      fieldType === "select"
+        ? requiredRuleForObjects(value, label)
+        : requiredRule(value, label),
+    date: (value) => dateRule(value, label),
+  };
+
+  return validations.map((validation) => {
+    return validationMethods[validation];
+  });
 };

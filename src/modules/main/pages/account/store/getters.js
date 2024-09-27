@@ -168,24 +168,23 @@ export const getDownloadLastTermConf = (state, getters, rootState) => {
   };
 };
 
-export const getParameterizedRegistrationSteps = () => {
-  const skld = {
-    common_steps: {
-      address_step: true,
-      pf_or_pj_step: true,
-      payment_type_step: true,
-    },
-    customizable_steps: {
-      /*
-      p1: {},
-      p2: {},
-      p3: {},
-      */
-    },
-  };
+export const getParameterizedRegistrationSteps = (state) => {
+  if (!Object.keys(state.parameterized_registration_param).length) return {};
 
-  // Merge all steps
-  return Object.keys(skld.common_steps).concat(
-    Object.keys(skld.customizable_steps)
+  const commonSteps = Object.keys(
+    state.parameterized_registration_param.common_steps
+  ).filter(
+    (step) => state.parameterized_registration_param.common_steps[step] === true
   );
+
+  const customizableSteps = Object.keys(
+    state.parameterized_registration_param.customizable_steps
+  );
+
+  return commonSteps.concat(customizableSteps);
+};
+
+export const getCustomizableSteps = (state) => {
+  if (!Object.keys(state.parameterized_registration_param).length) return {};
+  return state.parameterized_registration_param.customizable_steps;
 };
