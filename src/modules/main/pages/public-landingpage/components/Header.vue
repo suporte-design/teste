@@ -135,7 +135,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 7px
+    gap: 12px
 }
 
 .header-center {
@@ -150,9 +150,12 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     text-decoration: underline;
 }
 
-
 .header-right .external-link:hover {
     background-color: #f4f4f4;
+}
+
+.header-right > div .q-btn {
+    padding: 0px 0.1rem;
 }
 
 .q-form {
