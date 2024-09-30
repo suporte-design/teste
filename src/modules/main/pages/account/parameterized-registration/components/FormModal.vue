@@ -120,6 +120,7 @@ onMounted(() => {
 .input-label {
   font-size: 13px;
   font-weight: 600;
+  margin-top: 20px;
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;
