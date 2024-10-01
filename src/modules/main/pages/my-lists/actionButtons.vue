@@ -12,7 +12,7 @@
 </template>
 <script setup>
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import selectProductsComponent from './components/popup-products/selectProductsComponent.vue';
+import SelectProductsComponent from './components/popup-products/SelectProductsComponent.vue';
 import { useQuasar } from 'quasar';
 
 const $q = useQuasar()
@@ -26,7 +26,7 @@ const { fetchPartnerLandingLink } = useActions({
 })
 
 
-// METHODS
+// METHODS =================================================================================================
 
 // Define o tamanho dos botões de acordo com a viewport
 const sizeButtons = () => $q.screen.lt.md ? 'sm' : 'md';
@@ -35,7 +35,7 @@ const sizeButtons = () => $q.screen.lt.md ? 'sm' : 'md';
 // Abre o Dialog para selecionar os produtos Favoritos
 const addFavorites = () => {
     $q.dialog({
-        component: selectProductsComponent,
+        component: SelectProductsComponent,
     })
 }
 
@@ -52,6 +52,7 @@ try {
     console.error('Houve um erro', error)
 }
 </script>
+
 <style scoped lang="scss">
 .row {
     justify-content: end;

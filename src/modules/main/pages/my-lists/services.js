@@ -20,5 +20,11 @@ export default {
         url: '/api/v1/parameters/partnerLandingLink',
         baseURL: baseURL,
         noPersist: true
+    }),
+
+    getAllCompanies: () => ({
+        method: 'GET',
+        url: '/api/v1/partner/list-parent-registered',
+        baseURL: baseURL
     })
 }

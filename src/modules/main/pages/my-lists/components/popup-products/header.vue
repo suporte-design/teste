@@ -49,7 +49,6 @@ const $q = useQuasar();
 const searchText = ref('');
 
 const { logo, getLoading } = useGetters({
-    // partner: "partner/getPartner",
     getLoading: 'my_lists/getLoading',
     logo: 'partner/getPartnerParentLogo',
 })
@@ -72,7 +71,9 @@ const {
     setPriceRange: 'my_lists/setPriceRange'
 })
 
-//METHODS
+
+//METHODS ===============================================================================================
+
 const submitSearch = async () => {
     setLoading(true)
     setResearchingProduct(true)
@@ -105,7 +106,7 @@ const submitSearch = async () => {
 </script>
 <style scoped>
     .header {
-        height: 100px;
+        height: var(--my-lists_header-height);
     }
 
     .header-content {

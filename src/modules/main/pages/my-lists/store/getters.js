@@ -10,6 +10,8 @@ export const getFilters = ({ filters }) => {
     return filters
 };
 
+export const getParentIDToFetchFilters = ({ parent_id_to_fetch_filters }) => parent_id_to_fetch_filters;
+
 export const getResearchingProduct = ({ researching_product }) => researching_product;
 
 export const getPartnerLandingLink = ({ partner_landing_link }) => partner_landing_link;
@@ -50,3 +52,58 @@ export const getPagination = ({ products }) => {
     delete pagination.data;
     return pagination;
 };
+
+export const isDashboardCentralized = ({ dashboard_centralized }) => 
+    dashboard_centralized?.is_dashboard_centralized;
+
+
+export const getCompaniesIDsInCentralized = ({ dashboard_centralized }) => 
+    dashboard_centralized?.only_companies_ids;
+
+
+export const getCompaniesFilterInCentralized = ({ dashboard_centralized }) => 
+    dashboard_centralized?.companies_filter;
+
+
+/**
+ * Verifica se há filtros ativos no payload de estado.
+ * 
+ * Esta função recebe o estado como parâmetro e verifica se há algum filtro
+ * ativo ou se a condição de comparação entre os `parent_ids` e os
+ * `dashboard_centralized.only_companies_ids` é satisfeita.
+ * 
+ * @returns {boolean} Retorna `true` se houver algum filtro ativo, caso contrário, retorna `false`.
+ */
+export const hasFiltersInPayload = (state) => {
+    const { 
+        filter_price_range, filter_keys, selectedFilters, parent_ids,
+        dashboard_centralized
+     } = state;
+
+    if (
+        !filter_price_range && !filter_keys && !selectedFilters &&
+        !parent_ids.length
+    ) {
+        return false
+    }
+
+
+    /**
+     * Verifica se o número de empresas selecionadas (parent_ids) é maior ou igual ao 
+     * número de empresas salvas (only_companies_ids) SERVE APENAS PARA O DASH CENTRALIZADO
+    */
+    const hasMoreSelectedCompanies = parent_ids.length < dashboard_centralized?.only_companies_ids.length
+
+    if ( dashboard_centralized?.is_dashboard_centralized && !hasMoreSelectedCompanies) {
+        return false 
+    } else if (
+        !dashboard_centralized?.is_dashboard_centralized &&
+        !Object.entries(filter_price_range).length &&
+        !Object.entries(filter_keys).length &&
+        !Object.entries(selectedFilters).length
+    ) {
+        return false;
+    }
+
+    return true
+}

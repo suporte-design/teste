@@ -9,7 +9,7 @@
                 <q-img :src="product.full_url" loading="lazy" />
             </div>
             <div class="product-body">
-                <small v-text="product.category_title" />
+                <small v-text="tagText" />
                 <h4 v-text="product.name" />
                 <p 
                     :class="promotionalPriceIsDifferentFromTheOriginal ? 'sale-price-exists' : ''" 
@@ -41,8 +41,9 @@ const iconName = ref('favorite_border')
 const isLoadingAddingToFavorites = ref(false);
 const refProductContent = ref(null)
 
-const { getSelectedAllProducts } = useGetters({
+const { getSelectedAllProducts, isDashboardCentralized } = useGetters({
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized'
 })
 
 const { 
@@ -67,10 +68,10 @@ watch(getSelectedAllProducts, (newValue) => {
     }
 }, { deep: true })
 
-//METHODS
 
+// COMPUTEDS
 
-// Se o preço promocional não existir ou for igual ao preço original retorna undefined
+// Se o preço promocional não existir ou for igual ao preço original retorna undefined ( e não é inserido no DOM )
 const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
     if ( !props.product.sale_price ) return undefined;
 
@@ -80,11 +81,22 @@ const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
 })
 
 
+const tagText = computed(() => {
+    return isDashboardCentralized.value ? 
+    props.product.brand_name :
+    props.product.category_title
+})
+
+
+
+//METHODS
+
 const price = (price) => {
     return `R$ ${Number(price).toFixed(2)}`
 }
 
-// Função para adicionar o produto ao array de produtos selecionados
+
+// Adiciona o produto ao array de produtos selecionados ( Enquanto a multipla seleção de produtos estiver ativo )
 const addProductInAllSelected = () => {
     const updatedSelectedProducts = [...getSelectedAllProducts.value, props.product.product_id];
     setSelectedAllProducts(updatedSelectedProducts);
@@ -92,17 +104,20 @@ const addProductInAllSelected = () => {
     iconName.value = 'favorite';
 };
 
-// Função para remover o produto do array de produtos selecionados
+
+// Remove o produto do array de produtos selecionados ( Enquanto a multipla seleção de produtos estiver ativo )
 const removeProductInAllSelected = ( index ) => {
 
     const updatedSelectedProducts = [...getSelectedAllProducts.value];
+    
     updatedSelectedProducts.splice(index, 1);
+
     setSelectedAllProducts(updatedSelectedProducts);
 
     iconName.value = 'favorite_border';
 };
 
-// Função para verificar se a seleção múltipla está habilitada
+// Função para verificar se a seleção múltipla de produtos está habilitada
 const multipleSelectionIsEnabled = () => {
 
     if (getSelectedAllProducts.value.length === 0) return false;

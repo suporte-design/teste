@@ -60,6 +60,118 @@
         </q-card>
     </q-dialog>
 </template>
+<script setup>
+import { useDialogPluginComponent } from 'quasar'
+import { defineEmits, watch, ref, onMounted } from 'vue';
+import { useActions, useGetters } from 'vuex-composition-helpers';
+import { useQuasar } from 'quasar';
+
+import Sidebar from './sidebar.vue';
+import Products from './products.vue';
+import SidebarSkeleton from './skeletons/sidebar.vue';
+import ProductsSkeleton from './skeletons/products.vue';
+import Header from './header.vue';
+
+defineEmits([
+    ...useDialogPluginComponent.emits
+])
+
+const $q = useQuasar();
+
+const drawer = ref(false);
+const refScrollableCard = ref(null);
+
+const { dialogRef, onDialogCancel } = useDialogPluginComponent()
+
+const { 
+    getFilters, getLoading, getDrawer, isDashboardCentralized 
+} = useGetters({
+    getFilters: 'my_lists/getFilters',
+    getLoading: 'my_lists/getLoading',
+    getDrawer: 'my_lists/getDrawer',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized'
+})
+
+const { 
+    resetAll, setDrawer, fechAllCompanies, setAllCompaniesInCentralized
+} = useActions({
+    resetAll: 'my_lists/resetAll',
+    setDrawer: 'my_lists/setDrawer',
+    fechAllCompanies: "my_lists/fechAllCompanies",
+    setAllCompaniesInCentralized: "my_lists/setAllCompaniesInCentralized",
+})
+
+watch(getDrawer, (newValue) => {
+    drawer.value = newValue
+})
+
+watch(getLoading, (newValue) => {
+    const elements = document.querySelectorAll('section, .header-component .header-content');
+
+    if ( newValue ) elements.forEach(el => el.classList.add('flipnet-opacity'))
+    else elements.forEach(el => el.classList.remove('flipnet-opacity'))
+})
+
+watch(isDashboardCentralized, (newValue) => {
+    if ( newValue ) {
+        document.documentElement.style.setProperty('--my-lists_header-height', `130px`)
+    }
+}, { immediate: true })
+
+// Insere/Remove o box-shadow ao header conforme o scroll, ex: Rolar para baixo add o box-shadow
+const activeScrollBoxShadowHeader = (event) => {
+    const headerComponent = document.querySelector('.header-component');
+    const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
+
+    if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
+    else headerComponent.classList.remove('header-shadow')
+}
+
+
+// Função disparada quando fecha o dialog, reseta todos os filtros
+const dialogHide = () => resetAll()
+
+
+const drawerHide = () => setDrawer(!getDrawer)
+
+
+// Ao trocar de página, o scroll volta para o topo
+const scrollToTop = () => {
+    setTimeout(() => {
+        document.querySelector('.section-products').scrollTo({
+            behavior: 'smooth', 
+            top: 0 
+        })
+    }, 50)
+}
+
+
+// Define a altura total do dialog/card com base na altura da viewport
+const setSizePopup = () => {
+    const height = ( window.innerHeight < 650 ? window.innerHeight : 650 ) - 15;
+
+    document.documentElement.style.setProperty('--my-lists_q-card-height', `${height}px`)
+}
+
+
+onMounted(() => {
+    setSizePopup()
+
+    if ( isDashboardCentralized.value ) {
+        fechAllCompanies()
+        .then(output => {
+            if ( !Array.isArray(output) ) {
+                throw new Error('Houve um erro: getAllCompanies nao retornou um array');
+            }
+
+                setAllCompaniesInCentralized(output)
+            })
+        .catch(error => {
+            console.error(error)
+        })
+    }
+})
+</script>
 <style scoped lang="scss">
     .mobile
     {
@@ -164,7 +276,7 @@
             gap: 30px;
             margin-top: 25px;
             display: flex;
-            height: calc(var(--my-lists_q-card-height) - 100px);
+            height: calc(var(--my-lists_q-card-height) - var(--my-lists_header-height));
         }
 
         :deep(.q-dialog__inner) {
@@ -172,91 +284,3 @@
         }
     }
 </style>
-<script setup>
-import { useDialogPluginComponent } from 'quasar'
-import { defineEmits, watch, ref, onMounted } from 'vue';
-import { useActions, useGetters } from 'vuex-composition-helpers';
-import { useQuasar } from 'quasar';
-
-import Sidebar from './sidebar.vue';
-import Products from './products.vue';
-import SidebarSkeleton from './skeletons/sidebar.vue';
-import ProductsSkeleton from './skeletons/products.vue';
-import Header from './header.vue'
-
-defineEmits([
-    ...useDialogPluginComponent.emits
-])
-
-const $q = useQuasar();
-
-const drawer = ref(false);
-const refScrollableCard = ref(null);
-
-const { dialogRef, onDialogCancel } = useDialogPluginComponent()
-
-const { getFilters, getLoading, getDrawer } = useGetters({
-    getFilters: 'my_lists/getFilters',
-    getLoading: 'my_lists/getLoading',
-    getDrawer: 'my_lists/getDrawer'
-})
-
-const { resetFiltersPayloads, setDrawer } = useActions({
-    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setDrawer: 'my_lists/setDrawer'
-})
-
-watch(getDrawer, (newValue) => {
-    drawer.value = newValue
-})
-
-watch(getLoading, (newValue) => {
-    const elements = document.querySelectorAll('section, .header-component .header-content');
-
-    if ( newValue ) elements.forEach(el => el.classList.add('flipnet-opacity'))
-    else elements.forEach(el => el.classList.remove('flipnet-opacity'))
-})
-
-
-// Insere/Remove o box-shadow ao header conforme o scroll, ex: Rolar para baixo add o box-shadow
-const activeScrollBoxShadowHeader = (event) => {
-    const headerComponent = document.querySelector('.header-component');
-    const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
-
-    if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
-    else headerComponent.classList.remove('header-shadow')
-}
-
-
-// Função disparada quando fecha o dialog, reseta todos os filtros
-const dialogHide = () => {
-    resetFiltersPayloads()
-};
-
-
-const drawerHide = () => setDrawer(!getDrawer)
-
-
-// Ao trocar de página, o scroll volta para o topo
-const scrollToTop = () => {
-    setTimeout(() => {
-        document.querySelector('.section-products').scrollTo({
-            behavior: 'smooth', 
-            top: 0 
-        })
-    }, 50)
-}
-
-
-
-
-// Define a altura total  do dialog/card com base na altura da viewport
-const setSizePopup = () => {
-    const height = ( window.innerHeight < 650 ? window.innerHeight : 650 ) - 30;
-
-    document.documentElement.style.setProperty('--my-lists_q-card-height', `${height}px`)
-}
-
-onMounted(() => setSizePopup())
-
-</script>

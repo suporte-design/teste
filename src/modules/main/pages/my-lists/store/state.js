@@ -20,5 +20,12 @@ export default {
         activeOperationsCount: 0
     },
     loading_searching: false,
-    partner_landing_link: null
+    partner_landing_link: null,
+    parent_id_to_fetch_filters: null,
+    dashboard_centralized: {
+        all_companies: [],
+        only_companies_ids: [],
+        is_dashboard_centralized: false, // Está no dash centralizado?
+        companies_filter: [] // Filtro para filtrar por empresas
+    }
 }

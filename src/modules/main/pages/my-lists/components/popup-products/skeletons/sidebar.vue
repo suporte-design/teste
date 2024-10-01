@@ -1,10 +1,8 @@
 <template>
     <div class="filter">
-
         <div v-for="item in 4" class="column filter-child" :key="item">
             <q-skeleton animation="wave" />
         </div>
-
     </div>
 </template>
 <style scoped>

@@ -47,6 +47,7 @@ export default {
   },
   
   [types.SET_FILTERS](state, payload) {
+    console.log('Filtros', payload)
     state.filters = payload;
   },
 
@@ -88,5 +89,25 @@ export default {
 
   [types.SET_PAYLOAD_PRODUCTS](state, payload) {
     state.payloadProducts = payload;
+  },
+
+  [types.SET_ALL_COMPANIES_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.all_companies = payload;
+  },
+
+  [types.SET_DASHBOARD_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.is_dashboard_centralized = payload;
+  },
+
+  [types.SET_COMPANIES_IDS_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.only_companies_ids = payload;
+  },
+
+  [types.SET_PARENT_ID_FETCH_FILTERS](state, payload) {
+    state.parent_id_to_fetch_filters = payload;
+  },
+
+  [types.SET_COMPANIES_FILTER_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.companies_filter = payload;
   },
 }

@@ -37,16 +37,39 @@
     </div>
 </template>
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { useGetters, useActions } from "vuex-composition-helpers";
 
-//Components Vue
 import FavoritesProducts from '../products/components/FavoritesProductsContainer.vue';
 import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
 import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";
-//Components Vue
+
+
+const { 
+    setParentsIDs, setDashboardCentralized
+} = useActions({
+    setParentsIDs: "my_lists/setParentsIDs",
+    setDashboardCentralized: "my_lists/setDashboardCentralized"
+})
+
+const { partner } = useGetters({
+    partner: "partner/getPartner",
+})
 
 const tab = ref('favorites');
+
+watch(partner.value, (newValue) => {
+    if ( newValue ) {
+        if ( partner.value?.slug === "flipnet" ) {
+            setDashboardCentralized(true)
+        } else {
+            setParentsIDs([ partner.value?.id ])
+        }
+    }
+}, { deep: true, immediate: true })
+
+
 
 </script>
 <style scoped>
