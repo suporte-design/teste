@@ -125,7 +125,8 @@ const handleEscapeKey = (event) => {
     }
 }
 
-const setHeightLogo = () => {
+// Define valores personalizados para as variaveis, quando o parceiro é FLIPNET
+const setCSSVariables = () => {
     if ( route.params.childSlug === "flipnet" ) {
         const el = document.documentElement;
 
@@ -136,7 +137,7 @@ const setHeightLogo = () => {
 
 onMounted(() => {
     document.addEventListener('keydown', handleEscapeKey)
-    setHeightLogo()
+    setCSSVariables()
 })
 
 onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
