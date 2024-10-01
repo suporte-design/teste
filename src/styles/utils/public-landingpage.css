@@ -1,0 +1,7 @@
+:root {
+    --logo-height-mobile: 0;
+    --logo-height-desktop: 52px;
+    --width__logo-desktop: 100px;
+    --width__logo-mobile: 70px;
+    --top__menu-lp-searchbar: 65px
+}
