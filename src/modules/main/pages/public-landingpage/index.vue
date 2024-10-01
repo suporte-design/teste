@@ -66,7 +66,7 @@ import { baseURL } from "@/shared/http/api";
 import axios from "axios";
 
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { /*useRouter,*/ useRoute } from "vue-router";
+import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";

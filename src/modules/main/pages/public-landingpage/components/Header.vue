@@ -2,7 +2,7 @@
     <div class="header">
         <div class="header-inner">
             <div class="header-left">
-                <q-img :src="companyDetails?.logo" />
+                <q-img :src="companyDetails?.logo" class="logo" />
             </div>
             <div class="header-center">
                 <q-form @submit.prevent="menuSearchResults.open()">
@@ -49,6 +49,8 @@
 <script setup>
 import { defineProps, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
+import { useRoute } from "vue-router";
+
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
 import MenuSearchResults from './MenuSearchResults.vue';
@@ -63,6 +65,8 @@ const props = defineProps({
 const refSearchInput = ref(null)
 const searchQuery = ref('')
 const showSearchResults = ref(false);
+
+const route = useRoute();
 
 const { getAllProducts } = useGetters({
     getAllProducts: 'public_landingpage/getAllProducts'
@@ -121,7 +125,20 @@ const handleEscapeKey = (event) => {
     }
 }
 
-onMounted(() => document.addEventListener('keydown', handleEscapeKey))
+// Define valores personalizados para as variaveis, quando o parceiro é FLIPNET
+const setCSSVariables = () => {
+    if ( route.params.childSlug === "flipnet" ) {
+        const el = document.documentElement;
+
+        el.style.setProperty('--width__logo-desktop', '75px');
+        el.style.setProperty('--top__menu-lp-searchbar', '72px');
+    }
+}
+
+onMounted(() => {
+    document.addEventListener('keydown', handleEscapeKey)
+    setCSSVariables()
+})
 
 onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
@@ -179,8 +196,8 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     border: none;
 }
 
-.q-img {
-    width: 90px;
+.logo {
+    width: var(--width__logo-mobile);
 }
 
 .external-link :deep(span) {
@@ -218,24 +235,12 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
         padding: 1rem;
     }
 
-    .header-left,
-    .header-right {
-        flex: 0 0 200px;
-    }
-
     .header-right {
         display: block;
     }
 
-    .q-menu-lp-searchbar {
-        max-width: 900px;
-        top: 65px;
-        transform: translateX(-50%);
-        left: 50%;
-    }
-
-    .q-img {
-        width: 120px;
+    .logo {
+        width: var(--width__logo-desktop);
     }
 }
 </style>

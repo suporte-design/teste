@@ -124,7 +124,7 @@ const filteredProducts = computed(() => {
 @media ( min-width: 640px ) {
     .q-menu-lp-searchbar {
         max-width: 900px;
-        top: 65px;
+        top: var(--top__menu-lp-searchbar);
         transform: translateX(-50%);
         left: 50%;
     }
@@ -140,6 +140,5 @@ const filteredProducts = computed(() => {
         width: 200px !important;
         height: 260px !important;
     }
-
 }
 </style>
