@@ -171,7 +171,7 @@ export const getDownloadLastTermConf = (state, getters, rootState) => {
 export const getParameterizedRegistrationSteps = (state) => {
   if (!Object.keys(state.parameterized_registration_param).length) return {};
 
-  const commonSteps = Object.keys(
+  let commonSteps = Object.keys(
     state.parameterized_registration_param.common_steps
   ).filter(
     (step) => state.parameterized_registration_param.common_steps[step] === true
@@ -181,7 +181,15 @@ export const getParameterizedRegistrationSteps = (state) => {
     state.parameterized_registration_param.customizable_steps
   );
 
-  return commonSteps.concat(customizableSteps);
+  const AllSteps = commonSteps.concat(customizableSteps);
+
+  // document_step needs to be at the end
+  if (AllSteps.includes("document_step")) {
+    AllSteps.splice(AllSteps.indexOf("document_step"), 1);
+    AllSteps.push("document_step");
+  }
+
+  return AllSteps;
 };
 
 export const getCustomizableSteps = (state) => {

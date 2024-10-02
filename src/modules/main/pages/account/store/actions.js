@@ -531,6 +531,7 @@ export const fetchParameterizedRegistrationParam = ({ dispatch }, payload) => {
             address_step: true,
             pf_or_pj_step: true,
             payment_type_step: false,
+            document_step: true,
           },
           customizable_steps: {
             p1: {

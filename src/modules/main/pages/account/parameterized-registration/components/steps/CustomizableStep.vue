@@ -1,9 +1,10 @@
 <template>
   <div>
     <div v-html="headContent" />
+
     <div class="q-mt-sm" v-for="field in fields" :key="field.name">
+      <p class="input-label">{{ field.label }}</p>
       <template v-if="field.type === 'text' || field.type === 'textarea'">
-        <p class="input-label">{{ field.label }}</p>
         <q-input
           dense
           filled
@@ -16,9 +17,7 @@
           "
         />
       </template>
-
-      <template v-if="field.type === 'select'">
-        <p class="input-label">{{ field.label }}</p>
+      <template v-else-if="field.type === 'select'">
         <q-select
           dense
           filled
@@ -30,10 +29,8 @@
           "
         />
       </template>
-
       <!-- Template para checkbox (q-option-group) -->
-      <template v-if="field.type === 'checkbox'">
-        <p class="input-label">{{ field.label }}</p>
+      <template v-else-if="field.type === 'checkbox'">
         <q-option-group
           v-model="formData[field.name]"
           :options="field.options"
@@ -46,9 +43,8 @@
         <div
           v-if="!formData[field.name].length && showErrors"
           class="q-pa-md bg-red-2 q-mt-sm q-mb-md"
-        >
-          Seleciona ao menos uma opção.
-        </div>
+          v-html="'Seleciona ao menos uma opção.'"
+        />
       </template>
     </div>
   </div>
@@ -98,9 +94,6 @@ const validateCheckboxes = () => {
 // Função chamada ao prosseguir para o próximo passo
 const onNextStep = () => {
   showErrors.value = !validateCheckboxes(); // Exibe mensagens de erro se a validação falhar
-
-  if (validateCheckboxes()) {
-    emit("getPayload", formData.value);
-  }
+  if (validateCheckboxes()) emit("getPayload", formData.value);
 };
 </script>
