@@ -1,10 +1,10 @@
 <template>
   <q-dialog transition-show="slide-up" transition-hide="slide-down" persistent>
-    <q-card class="form">
+    <q-card class="form" style="width: 460px">
       <div class="q-pa-xs">
         <q-card-section class="row items-center q-pb-lg">
           <div
-            style="font-size: 14pt"
+            style="font-size: 10pt"
             class="text-uppercase text-grey-8 q-mt-sm"
             v-html="$t('account.my_docs.modal_title')"
           />
@@ -22,13 +22,13 @@
         <q-separator class="q-mr-md q-ml-md" />
         <q-form @submit="submit()" greedy>
           <q-card-section class="q-pt-none q-mt-md">
-            <div class="bg-yellow-5 default-rounded q-pa-sm">
+            <div class="bg-yellow-5 q-pa-sm" style="font-size: 10pt">
               <ul v-if="numOfPartnerDocs != docTypes.length">
                 <li v-html="$t('account.my_docs.tip_1')" />
                 <li v-html="$t('account.my_docs.tip_2')" />
               </ul>
               <div v-else class="q-pt-sm q-pb-sm">
-                <q-icon name="check" />
+                <q-icon name="check" class="q-mr-sm" />
                 <span v-html="$t('account.my_docs.no_docs')" />
               </div>
             </div>
@@ -57,7 +57,7 @@
                 </q-file>
               </div>
               <div
-                class="q-mt-md q-pa-md default-rounded bg-grey-3"
+                class="q-mt-md q-pa-md bg-grey-3"
                 v-if="
                   message.validation &&
                   formatMessage(message.validation[1]).length
@@ -81,7 +81,7 @@
               type="submit"
               :loading="in_request"
               :label="$t('global.send')"
-              class="default-rounded text-weight-regular"
+              class="text-weight-regular"
             />
             <q-btn
               flat

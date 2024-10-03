@@ -199,6 +199,7 @@ export const updatePartnerNetworksAction = (
  */
 export const fetchBanksListAction = async ({ dispatch }) => {
   await services.account.listBanks().then((resource) => {
+    localStorage.setItem("banksList", JSON.stringify(resource));
     dispatch("setBanksListAction", resource);
   });
 };
@@ -514,4 +515,147 @@ export const fetchDownloadLastSignedTerm = ({}, payload) => {
         }
       });
   });
+};
+
+export const setParameterizedRegistrationParam = ({ commit }, payload) => {
+  commit(types.SET_PARAMETERIZED_REGISTRATION_PARAM, payload);
+};
+
+export const fetchParameterizedRegistrationParam = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .parameterizedRegistration({}, payload)
+      .then(async (response) => {
+        let skl = {
+          common_steps: {
+            address_step: true,
+            pf_or_pj_step: true,
+            payment_type_step: false,
+            document_step: true,
+          },
+          customizable_steps: {
+            p1: {
+              head_content: "<p>Customizable Step 1</p>",
+              fields: [
+                {
+                  name: "field_10",
+                  type: "text",
+                  label: "Field 10",
+                  validations: ["required"],
+                },
+                {
+                  name: "field_11",
+                  type: "select",
+                  label: "Field options by service",
+                  options: [],
+                  service: "http://localhost:3000/values",
+                  field_value: "id",
+                  field_label: "description",
+                  validations: ["required"],
+                },
+                {
+                  name: "field_12",
+                  type: "checkbox",
+                  label: "Field 12",
+                  options: [
+                    { value: 1, label: "Option 1" },
+                    { value: 2, label: "Option 2" },
+                    { value: 3, label: "Option 3" },
+                  ],
+                  service: null,
+                  field_value: null,
+                  field_label: null,
+                  validations: [],
+                },
+                {
+                  name: "field_13",
+                  type: "checkbox",
+                  label: "Field 13",
+                  options: [
+                    { value: 1, label: "Option 1" },
+                    { value: 2, label: "Option 2" },
+                    { value: 3, label: "Option 3" },
+                  ],
+                  service: null,
+                  field_value: null,
+                  field_label: null,
+                  validations: [],
+                },
+                {
+                  name: "field_03",
+                  type: "textarea",
+                  label: "Field 03",
+                  validations: ["required"],
+                },
+              ],
+            },
+            p2: {
+              head_content: "<p>Customizable Step 2</p>",
+              fields: [
+                {
+                  name: "field_01",
+                  type: "select",
+                  label: "Field 01",
+                  options: [
+                    { value: 1, label: "Value 1" },
+                    { value: 2, label: "Value 2" },
+                  ],
+                  service: null,
+                  field_value: null,
+                  field_label: null,
+                  validations: ["required"],
+                },
+                {
+                  name: "field_02",
+                  type: "text",
+                  label: "Field 02",
+                  validations: ["required"],
+                },
+                {
+                  name: "field_03",
+                  type: "textarea",
+                  label: "Field 03",
+                  validations: ["required"],
+                },
+              ],
+            },
+          },
+        };
+
+        // Fetch options for customizable steps with a service
+        const customizableSteps = skl.customizable_steps;
+        for (const stepKey in customizableSteps) {
+          const fieldsWithService = customizableSteps[stepKey].fields.filter(
+            (field) => field.service
+          );
+
+          for (const field of fieldsWithService) {
+            try {
+              const options = await fetchOptionsByService(field.service);
+              field.options = options.map((option) => ({
+                value: option[field.field_value],
+                label: option[field.field_label],
+              }));
+            } catch (error) {
+              console.error(`Error fetching options for ${field.name}:`, error);
+            }
+          }
+        }
+
+        dispatch("setParameterizedRegistrationParam", skl);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+// Fetch options from a service by endpoint
+export const fetchOptionsByService = async (endpoint) => {
+  return fetch(endpoint)
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error(`Error fetching options from ${endpoint}:`, error);
+      throw error;
+    });
 };

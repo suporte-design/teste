@@ -102,4 +102,9 @@ export default {
     url: "api/challengeExt/{type}/validate/{secret}/{hash}/{code}",
     baseURL: baseUrlXmailing,
   }),
+
+  parameterizedRegistration: () => ({
+    method: "GET",
+    url: "api/v1/parameters/p/{slug}/{param}",
+  }),
 };

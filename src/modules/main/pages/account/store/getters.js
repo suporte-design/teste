@@ -167,3 +167,32 @@ export const getDownloadLastTermConf = (state, getters, rootState) => {
     method: "POST",
   };
 };
+
+export const getParameterizedRegistrationSteps = (state) => {
+  if (!Object.keys(state.parameterized_registration_param).length) return {};
+
+  let commonSteps = Object.keys(
+    state.parameterized_registration_param.common_steps
+  ).filter(
+    (step) => state.parameterized_registration_param.common_steps[step] === true
+  );
+
+  const customizableSteps = Object.keys(
+    state.parameterized_registration_param.customizable_steps
+  );
+
+  const AllSteps = commonSteps.concat(customizableSteps);
+
+  // document_step needs to be at the end
+  if (AllSteps.includes("document_step")) {
+    AllSteps.splice(AllSteps.indexOf("document_step"), 1);
+    AllSteps.push("document_step");
+  }
+
+  return AllSteps;
+};
+
+export const getCustomizableSteps = (state) => {
+  if (!Object.keys(state.parameterized_registration_param).length) return {};
+  return state.parameterized_registration_param.customizable_steps;
+};

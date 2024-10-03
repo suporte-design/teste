@@ -89,4 +89,10 @@ export default {
 
   cpf_is_required: "O campo CPF é requerido",
   cpf_is_invalid: "CPF inválido",
+
+  parameterized_registration: {
+    pf_pj_helper:
+      "<b>Se você optar pelo modelo de recebimento como pessoa física ou não puder gerar uma nota fiscal, usaremos esses dados para o pagamento como pessoa física. </b><br/><br/>Por favor, insira o número do seu RG (Registro Geral) sem pontos, traços ou espaços.",
+    select_pix_or_account: "Selecione o tipo de pagamento:",
+  },
 };
