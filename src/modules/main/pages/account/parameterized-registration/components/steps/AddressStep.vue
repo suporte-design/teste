@@ -1,5 +1,11 @@
 <template>
-  <div class="q-mb-md" v-html="formFields.label" />
+  <div
+    class="q-pb-md"
+    v-html="
+      'Precisamos do seu endereço, para eventualmente enviarmos produtos.'
+    "
+  />
+  <div class="q-pt-md" v-html="formFields.label" />
   <div class="row q-col-gutter-sm" v-if="!in_request_zip_code">
     <div
       class="q-mt-sm"

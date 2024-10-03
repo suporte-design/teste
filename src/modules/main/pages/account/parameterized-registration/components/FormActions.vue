@@ -1,8 +1,12 @@
 <template>
-  <hr class="q-mr-md q-ml-md q-mt-md" />
-  <q-card-actions align="right">
+  <hr class="q-mr-xs q-ml-xs q-mt-md" />
+
+  <q-card-actions class="q-mt-md">
     <q-btn flat icon="logout" label="Sair" v-close-popup />
+    <q-space />
+    <q-btn flat type="submit" label="Voltar" @click="handleReturnStep" />
     <q-btn
+      v-if="show_next"
       type="submit"
       color="black"
       label="Próximo"
@@ -12,11 +16,22 @@
 </template>
 
 <script setup>
-import { defineEmits } from "vue";
+import { defineEmits, defineProps } from "vue";
 
-const emit = defineEmits(["next-step"]);
+defineProps({
+  show_next: {
+    type: Boolean,
+    default: true,
+  },
+});
+
+const emit = defineEmits(["next-step", "return-step"]);
 
 function handleNextStep() {
   emit("next-step");
+}
+
+function handleReturnStep() {
+  emit("return-step");
 }
 </script>

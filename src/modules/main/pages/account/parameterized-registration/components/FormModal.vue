@@ -12,8 +12,21 @@
         class="q-pa-sm"
         v-show="in_request"
       />
-
       <q-card-section>
+        <div class="q-pr-md q-pl-md" v-if="formSteps.length">
+          <div class="text-right">
+            <q-badge color="grey" transparent class="q-pa-sm" style="font-size: 12pt">
+              {{ formSteps.indexOf(step) + 1 }}/{{ formSteps.length }}
+            </q-badge>
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <div
+          style="margin-top: -20px"
+          class="text-h5 text-weight-bold text-center"
+          v-html="'Falta pouco'"
+        />
         <q-form @submit="onSubmit()" greedy>
           <div class="q-pa-md">
             <AddressStep
@@ -47,6 +60,13 @@
                 @getPayload="getPayload"
               />
             </template>
+
+            <DocumentStep
+              :step="step"
+              :partner="partner"
+              @getPayload="getPayload"
+              v-if="step === 'document_step'"
+            />
           </div>
         </q-form>
       </q-card-section>
@@ -58,9 +78,10 @@
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { onMounted, ref } from "vue";
 
+import PFOrPJStep from "./steps/PFOrPJStep.vue";
 import AddressStep from "./steps/AddressStep.vue";
 import PaymentType from "./steps/PaymentType.vue";
-import PFOrPJStep from "./steps/PFOrPJStep.vue";
+import DocumentStep from "./steps/DocumentStep.vue";
 import CustomizableStep from "./steps/CustomizableStep.vue";
 
 const in_request = ref(false);
@@ -109,10 +130,10 @@ onMounted(() => {
   fetchParameterizedRegistrationParam({
     slug: parent.value.slug,
     param: "product_help",
+    // define o primeiro step do form
   }).then(() => (step.value = formSteps.value[0]));
   fetchSignUpSkeletonAction({ slug: parent.value.slug });
   fetchBanksListAction();
-  // define o primeiro step do form
 });
 </script>
 
@@ -120,6 +141,7 @@ onMounted(() => {
 .input-label {
   font-size: 13px;
   font-weight: 600;
+  margin-top: 20px;
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;
