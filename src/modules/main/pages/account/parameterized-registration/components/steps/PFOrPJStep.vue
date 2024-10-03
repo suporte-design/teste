@@ -77,7 +77,11 @@
       Selecione pelo menos um CNAE.
     </div>
   </template>
-  <FormActions @next-step="onNextStep" />
+  <FormActions
+    @next-step="onNextStep"
+    :show_previous="stepIndex == 0"
+    @go-to-previous-step="onGoToPreviousStep"
+  />
 </template>
 
 <script setup>
@@ -91,7 +95,7 @@ import { useGetters } from "vuex-composition-helpers";
 import FormInputComponent from "../FormInputComponent.vue";
 import { ref, defineProps, onMounted, defineEmits } from "vue";
 
-const emit = defineEmits(["getPayload"]);
+const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
 const props = defineProps({
   partner: {
@@ -100,6 +104,10 @@ const props = defineProps({
   },
   step: {
     type: String,
+    required: true,
+  },
+  stepIndex: {
+    type: Number,
     required: true,
   },
 });
@@ -124,6 +132,8 @@ const clearCnae = (type) => {
 function handleInputChange(newValue, index) {
   formFields.value.fields[index].value = newValue.value;
 }
+
+const onGoToPreviousStep = () => emit("goToPreviousStep");
 
 const onNextStep = () => {
   if (

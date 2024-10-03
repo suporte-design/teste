@@ -74,7 +74,11 @@
       </div>
     </template>
   </div>
-  <FormActions @next-step="onNextStep" />
+  <FormActions
+    :show_previous="stepIndex == 0"
+    @next-step="onNextStep"
+    @go-to-previous-step="onGoToPreviousStep"
+  />
 </template>
 
 <script setup>
@@ -95,7 +99,7 @@ import { ref, defineProps, onMounted, watch, defineEmits } from "vue";
 import { useI18n } from "vue-i18n";
 import FormActions from "../FormActions.vue";
 
-const emit = defineEmits(["getPayload"]);
+const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
 const accountNamespace = createNamespacedHelpers("account");
 
@@ -108,6 +112,10 @@ const props = defineProps({
   },
   step: {
     type: String,
+    required: true,
+  },
+  stepIndex: {
+    type: Number,
     required: true,
   },
 });
@@ -143,6 +151,8 @@ const pixFields = ref([
     class: "col-12",
   },
 ]);
+
+const onGoToPreviousStep = () => emit("goToPreviousStep");
 
 const onNextStep = () => {
   const payload = {

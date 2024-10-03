@@ -48,7 +48,11 @@
       <q-skeleton type="rect" class="q-pa-sm q-mb-md" />
     </div>
   </div>
-  <FormActions @next-step="onNextStep" />
+  <FormActions
+    :show_previous="stepIndex == 0"
+    @next-step="onNextStep"
+    @go-to-previous-step="onGoToPreviousStep"
+  />
 </template>
 
 <script setup>
@@ -64,7 +68,7 @@ import { validateCep } from "validations-br";
 import cepPromise from "cep-promise";
 import FormActions from "../FormActions.vue";
 
-const emit = defineEmits(["getPayload"]);
+const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
 const props = defineProps({
   partner: {
@@ -73,6 +77,10 @@ const props = defineProps({
   },
   step: {
     type: String,
+    required: true,
+  },
+  stepIndex: {
+    type: Number,
     required: true,
   },
 });
@@ -117,6 +125,8 @@ const clearFields = () => {
     in_request_zip_code.value = false;
   }, 20);
 };
+
+const onGoToPreviousStep = () => emit("goToPreviousStep");
 
 const onNextStep = () =>
   emit("getPayload", formatData(formFields.value.fields));

@@ -15,7 +15,12 @@
       <q-card-section>
         <div class="q-pr-md q-pl-md" v-if="formSteps.length">
           <div class="text-right">
-            <q-badge color="grey" transparent class="q-pa-sm" style="font-size: 12pt">
+            <q-badge
+              color="grey"
+              transparent
+              class="q-pa-sm"
+              style="font-size: 12pt"
+            >
               {{ formSteps.indexOf(step) + 1 }}/{{ formSteps.length }}
             </q-badge>
           </div>
@@ -32,20 +37,34 @@
             <AddressStep
               :step="step"
               :partner="partner"
+              :stepIndex="formSteps.indexOf(step)"
               @getPayload="getPayload"
+              @goToPreviousStep="goToPreviousStep"
               v-if="step === 'address_step'"
             />
             <PFOrPJStep
               :step="step"
               :partner="partner"
+              :stepIndex="formSteps.indexOf(step)"
               @getPayload="getPayload"
+              @goToPreviousStep="goToPreviousStep"
               v-if="step === 'pf_or_pj_step'"
             />
             <PaymentType
               :step="step"
               :partner="partner"
+              :stepIndex="formSteps.indexOf(step)"
               @getPayload="getPayload"
+              @goToPreviousStep="goToPreviousStep"
               v-if="step === 'payment_type_step'"
+            />
+            <DocumentStep
+              :step="step"
+              :partner="partner"
+              :stepIndex="formSteps.indexOf(step)"
+              @getPayload="getPayload"
+              @goToPreviousStep="goToPreviousStep"
+              v-if="step === 'document_step'"
             />
 
             <!-- Customizable Steps -->
@@ -57,16 +76,11 @@
                 v-if="step === stepKey"
                 :headContent="stepData.head_content"
                 :fields="stepData.fields"
+                :stepIndex="formSteps.indexOf(step)"
                 @getPayload="getPayload"
+                @goToPreviousStep="goToPreviousStep"
               />
             </template>
-
-            <DocumentStep
-              :step="step"
-              :partner="partner"
-              @getPayload="getPayload"
-              v-if="step === 'document_step'"
-            />
           </div>
         </q-form>
       </q-card-section>
@@ -113,14 +127,17 @@ const getPayload = (data) => (payload.value = data);
 const goToNextStep = () =>
   (step.value = formSteps.value[formSteps.value.indexOf(step.value) + 1]);
 
+const goToPreviousStep = () =>
+  (step.value = formSteps.value[formSteps.value.indexOf(step.value) - 1]);
+
 const onSubmit = () => {
   in_request.value = true;
   updateUserPartnerAction(payload.value).finally(() => {
     in_request.value = false;
     // verificar se o step atual não é o ultimo, caso não, ir para o proximo
-    if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1) {
+    if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
       goToNextStep();
-    } else {
+    else {
       alert("Parabéns, sua conta foi criada com sucesso!");
     }
   });

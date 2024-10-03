@@ -64,7 +64,9 @@
 
   <FormActions
     @next-step="onNextStep"
+    @go-to-previous-step="onGoToPreviousStep"
     :show_next="!formatOptions(docTypes).length"
+    :show_previous="stepIndex == 0"
   />
 
   <UploadDocumentComponent
@@ -80,10 +82,17 @@
 import UploadDocumentComponent from "../../../children/UploadDocumentComponent.vue";
 import { formatFullDate } from "@/shared/helpers/numbersManipulation";
 import { useActions, useGetters } from "vuex-composition-helpers";
-import { defineEmits, onMounted, ref } from "vue";
+import { defineEmits, onMounted, ref, defineProps } from "vue";
 import FormActions from "../FormActions.vue";
 
-const emit = defineEmits(["getPayload"]);
+const emit = defineEmits(["getPayload", "goToPreviousStep"]);
+
+defineProps({
+  stepIndex: {
+    type: Number,
+    required: true,
+  },
+});
 
 const showModal = ref(false);
 
@@ -109,6 +118,8 @@ const formatOptions = (options, field = "description") =>
       (option) =>
         !getUserDocuments.value.some((doc) => doc.slug_doc === option.slug)
     );
+
+const onGoToPreviousStep = () => emit("goToPreviousStep");
 
 const onNextStep = () => emit("getPayload", {});
 

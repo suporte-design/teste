@@ -48,7 +48,11 @@
       </template>
     </div>
   </div>
-  <FormActions @next-step="onNextStep" />
+  <FormActions
+    @next-step="onNextStep"
+    :show_previous="stepIndex == 0"
+    @go-to-previous-step="onGoToPreviousStep"
+  />
 </template>
 
 <script setup>
@@ -60,10 +64,14 @@ import FormActions from "../FormActions.vue";
 const props = defineProps({
   fields: Array,
   headContent: String,
+  stepIndex: {
+    type: Number,
+    required: true,
+  },
 });
 
 // Definindo os eventos emitidos pelo componente
-const emit = defineEmits(["getPayload"]);
+const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
 // Estado local para armazenar os dados do formulário
 const formData = ref({});
@@ -90,6 +98,8 @@ const validateCheckboxes = () => {
     return true; // Outros campos são considerados válidos por padrão
   });
 };
+
+const onGoToPreviousStep = () => emit("goToPreviousStep");
 
 // Função chamada ao prosseguir para o próximo passo
 const onNextStep = () => {
