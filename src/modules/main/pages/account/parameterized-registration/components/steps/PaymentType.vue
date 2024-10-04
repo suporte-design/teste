@@ -86,18 +86,18 @@ import {
   requiredRule,
   requiredRuleForObjects,
 } from "@/shared/helpers/customValidation/index";
-import {
-  getPixMask,
-  getFormFieldsByStep,
-  fillingInPreviousData,
-  formatData,
-} from "../../form-config/index";
+import { getFormFieldsByStep } from "../../form-config/formFields";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import { getPartnerTypes } from "../../../children/setup";
 import FormInputComponent from "../FormInputComponent.vue";
 import { ref, defineProps, onMounted, watch, defineEmits } from "vue";
 import { useI18n } from "vue-i18n";
 import FormActions from "../FormActions.vue";
+import {
+  fillingInPreviousData,
+  formatData,
+  getPixMask,
+} from "../../form-config/helpers";
 
 const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 

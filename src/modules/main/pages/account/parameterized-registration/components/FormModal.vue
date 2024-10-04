@@ -74,6 +74,8 @@
             >
               <CustomizableStep
                 v-if="step === stepKey"
+                :step="step"
+                :partner="partner"
                 :headContent="stepData.head_content"
                 :fields="stepData.fields"
                 :stepIndex="formSteps.indexOf(step)"
@@ -146,7 +148,7 @@ const onSubmit = () => {
 onMounted(() => {
   fetchParameterizedRegistrationParam({
     slug: parent.value.slug,
-    param: "product_help",
+    param: "parameterized_registration",
     // define o primeiro step do form
   }).then(() => (step.value = formSteps.value[0]));
   fetchSignUpSkeletonAction({ slug: parent.value.slug });

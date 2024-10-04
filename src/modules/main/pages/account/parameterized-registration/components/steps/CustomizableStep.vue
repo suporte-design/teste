@@ -40,8 +40,17 @@
             getCustomValidations(field.validations, field.label, 'checkbox')
           "
         />
+        <q-input
+          style="display: none"
+          :model-value="validateValue"
+          :rules="[(val) => !!val || '']"
+        />
         <div
-          v-if="!formData[field.name].length && showErrors"
+          v-if="
+            Array.isArray(formData[field.name]) &&
+            !formData[field.name].length &&
+            showErrors
+          "
           class="q-pa-md bg-red-2 q-mt-sm q-mb-md"
           v-html="'Seleciona ao menos uma opção.'"
         />
@@ -56,9 +65,12 @@
 </template>
 
 <script setup>
-import { getCustomValidations } from "../../form-config/index";
-import { ref, defineProps, defineEmits } from "vue";
+import { ref, defineProps, defineEmits, onMounted } from "vue";
 import FormActions from "../FormActions.vue";
+import {
+  formatCustomFormData,
+  getCustomValidations,
+} from "../../form-config/helpers";
 
 // Definindo as propriedades recebidas pelo componente
 const props = defineProps({
@@ -68,6 +80,14 @@ const props = defineProps({
     type: Number,
     required: true,
   },
+  step: {
+    type: String,
+    required: true,
+  },
+  partner: {
+    type: Object,
+    required: true,
+  },
 });
 
 // Definindo os eventos emitidos pelo componente
@@ -75,25 +95,41 @@ const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
 // Estado local para armazenar os dados do formulário
 const formData = ref({});
+const validateValue = ref(null);
 const showErrors = ref(false);
 
-// Inicializa o formData para que o campo checkbox seja um array
 const initializeFormData = (fields) => {
+  console.log(fields);
   fields.forEach((field) => {
     if (field.type === "checkbox") {
-      formData.value[field.name] = []; // Inicializa como array para armazenar múltiplos valores
+      // Inicializa como array ou usa os dados prévios se existirem
+      formData.value[field.name] = /*props.partner[field.name]*/ [1] || [];
+    } else if (field.type === "select") {
+      // Para selects, busca o objeto em options cujo value corresponde ao valor em partner
+      const selectedOption = field.options.find(
+        (option) => option.value === props.partner[field.name]
+      );
+
+      formData.value[field.name] = selectedOption ? selectedOption : "";
+    } else {
+      // Para outros tipos de campos, preenche com os dados prévios, se disponíveis
+      formData.value[field.name] = props.partner[field.name] || "";
     }
   });
 };
-
-// Chama a função de inicialização ao montar o componente
-initializeFormData(props.fields);
 
 // Função para validar se todos os checkboxes possuem ao menos um valor selecionado
 const validateCheckboxes = () => {
   return props.fields.every((field) => {
     if (field.type === "checkbox") {
-      return formData.value[field.name].length > 0; // Verifica se o checkbox tem pelo menos uma opção selecionada
+      if (formData.value[field.name].length > 0) {
+        validateValue.value = formData.value[field.name];
+        showErrors.value = false;
+        return true;
+      } else {
+        showErrors.value = true;
+        return false;
+      }
     }
     return true; // Outros campos são considerados válidos por padrão
   });
@@ -104,6 +140,12 @@ const onGoToPreviousStep = () => emit("goToPreviousStep");
 // Função chamada ao prosseguir para o próximo passo
 const onNextStep = () => {
   showErrors.value = !validateCheckboxes(); // Exibe mensagens de erro se a validação falhar
-  if (validateCheckboxes()) emit("getPayload", formData.value);
+  if (validateCheckboxes())
+    emit("getPayload", formatCustomFormData(formData.value));
 };
+
+onMounted(() => {
+  // Inicializa o formData para que o campo checkbox seja um array
+  initializeFormData(props.fields);
+});
 </script>

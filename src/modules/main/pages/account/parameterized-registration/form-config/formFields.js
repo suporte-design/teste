@@ -6,7 +6,6 @@ import {
 import { brUFs, ethnicityOption } from "@/shared/form-presets/data";
 import { validateCep } from "validations-br";
 import i18n from "@/i18n/wrappers/i18n";
-import moment from "moment";
 
 const t = i18n.global.t;
 
@@ -99,7 +98,7 @@ export const formFields = [
         value: "",
         type: "text",
         label: t("forms.labels.document_rg"),
-        mask: "##.###.###-##",
+        mask: "##.###.###-X",
         caption: undefined,
         placeholder: undefined,
         rules: [(val) => requiredRule(val, t("forms.labels.document_rg"))],
@@ -187,7 +186,7 @@ export const formFields = [
         placeholder: undefined,
         caption: undefined,
         rules: [(val) => requiredRule(val, t("forms.labels.bank_number"))],
-        class: "col-12 col-md-6",
+        class: "col-12 col-md-8",
       },
       {
         name: "current_account_dv",
@@ -198,52 +197,15 @@ export const formFields = [
         placeholder: undefined,
         caption: undefined,
         rules: [(val) => requiredRule(val, t("forms.labels.bank_number_dv"))],
-        class: "col-12 col-md-6",
+        class: "col-12 col-md-4",
       },
     ],
   },
 ];
 
-export const fillingInPreviousData = (partnerData, step) => {
-  const fields = getFormFieldsByStep(step).fields;
-
-  fields.forEach((field) => {
-    const dataToUse = partnerData[field.name];
-
-    if (field.type === "select") {
-      const isOptionObject = typeof field.options[0] === "object";
-      const selectedOption = field.options.find((option) =>
-        isOptionObject ? option.value === dataToUse : option === dataToUse
-      );
-      field.value = selectedOption || null;
-    } else {
-      field.value =
-        field.type === "date"
-          ? moment(dataToUse).format("YYYY-MM-DD")
-          : dataToUse;
-    }
-  });
-
-  return fields;
-};
-
 export const getFormFieldsByStep = (step) => {
   return formFields.find((field) => field.step === step);
 };
-
-export function formatData(data) {
-  const formattedData = {};
-
-  data.forEach((item) => {
-    if (typeof item.value === "object") {
-      formattedData[item.name] = item.value.value;
-    } else {
-      formattedData[item.name] = item.value;
-    }
-  });
-
-  return formattedData;
-}
 
 // Campos do formulário que mapeiam para os valores da resposta do cepPromise
 export const promisseFields = [
@@ -252,25 +214,3 @@ export const promisseFields = [
   { state: "end_uf" },
   { street: "end_rua" },
 ];
-
-export const getPixMask = (type) => {
-  if (type === "cpf") return "###.###.###-##";
-  if (type === "cnpj") return "##.###.###/####-##";
-  if (type === "phone") return "(##) #####-####";
-  return undefined;
-};
-
-// validations == 'required'
-export const getCustomValidations = (validations, label, fieldType) => {
-  const validationMethods = {
-    required: (value) =>
-      fieldType === "select"
-        ? requiredRuleForObjects(value, label)
-        : requiredRule(value, label),
-    date: (value) => dateRule(value, label),
-  };
-
-  return validations.map((validation) => {
-    return validationMethods[validation];
-  });
-};

@@ -57,16 +57,15 @@
 
 <script setup>
 import {
-  formatData,
   promisseFields,
   getFormFieldsByStep,
-  fillingInPreviousData,
-} from "../../form-config/index";
-import FormInputComponent from "../FormInputComponent.vue";
+} from "../../form-config/formFields";
+import { fillingInPreviousData, formatData } from "../../form-config/helpers";
 import { ref, watch, defineProps, onMounted, defineEmits } from "vue";
+import FormInputComponent from "../FormInputComponent.vue";
+import FormActions from "../FormActions.vue";
 import { validateCep } from "validations-br";
 import cepPromise from "cep-promise";
-import FormActions from "../FormActions.vue";
 
 const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
