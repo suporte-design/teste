@@ -1,75 +1,94 @@
 <template>
   <div class="bg-pink">
     <div class="q-pa-md absolute-center">
-      <q-spinner color="pink" size="10em" :thickness="10" />
+      <q-spinner color="pink" size="10em" :thickness="5" />
     </div>
   </div>
 </template>
-
-<script>
-import { setLoginRoute } from "@/modules/partner/storage";
+<script setup>
 import checkAuth from "@/router/middleware/checkAuth";
 import { useRoute, useRouter } from "vue-router";
-import { ref, onMounted } from "vue";
+import { defineComponent, onMounted } from "vue";
+import { setLoginRoute } from "@/modules/partner/storage";
 
-export default {
-  name: "ConfigRedirectComponent",
+defineComponent({
+  name: "ConfigRedirectComponent"
+});
 
-  setup() {
-    const userLogged = ref(false),
-      route = useRoute(),
-      router = useRouter();
+const route = useRoute();
+const router = useRouter();
 
-    onMounted(() => {
-      setTimeout(async () => {
-        userLogged.value = await checkAuth();
+const fullPath = route.fullPath;
+const parentSlug = route.params.slug;
 
-        const parentSlug = route.params.slug,
-          pathToAccess = `/` + route.fullPath.split("/").pop(),
-          pathWithoutParam = pathToAccess.split("#").shift();
+const getPathAfterRedirect = fullPath.split("/redirect/")[1];
+const goToPath = getPathAfterRedirect?.split("#")[0];
+const hasTab = getPathAfterRedirect?.split("#")[1];
 
-        if (userLogged.value) {
-          if (pathToAccess.includes("missions")) {
-            const slug = pathToAccess.split("#").pop();
+// METHODS
+const handleAuthenticatedUser = () => {
 
-            localStorage.setItem(
-              "showFeedBack",
-              JSON.stringify({
-                tab: pathWithoutParam,
-                slug: slug,
-              })
-            );
+  if ( hasTab ) {
+    setLoginRoute(getPathAfterRedirect)
+  }
 
-            router.push({ name: `missions` });
-            return;
-          }
-          if (pathToAccess.includes("mission")) {
-            const slug = pathToAccess.split("#").pop();
-            router.push({ name: `view-mission`, params: { slug } });
-            return;
-          }
+  switch (goToPath) {
+    case 'mission':
+      showFeedback()
 
-          if (pathToAccess.includes("#")) setLoginRoute(pathToAccess);
-          router.push({ path: pathWithoutParam });
-        } else {
-          setLoginRoute(pathToAccess);
+      redirectTo({
+        name: 'view-mission'
+      })
+    break;
 
-          if (pathToAccess.includes("missions")) {
-            const slug = pathToAccess.split("#").pop();
+    case 'missions':
+      showFeedback()
 
-            localStorage.setItem(
-              "showFeedBack",
-              JSON.stringify({
-                tab: pathWithoutParam,
-                slug: slug,
-              })
-            );
-          }
+      redirectTo({
+        name: 'missions'
+      })
+    break;
 
-          router.push({ name: "login", params: { slug: parentSlug } });
-        }
-      }, 2500);
-    });
-  },
+    case 'commission':
+      redirectTo({
+        name: 'commission'
+      })
+    break;
+  }
 };
+
+const handleUnauthenticatedUser = () => {
+  redirectTo({
+    name: 'login',
+    params: { slug: parentSlug }
+  })
+}
+
+const redirectTo = (routerProps) => {
+  router.push(routerProps);
+}
+
+const showFeedback = () => {
+  localStorage.setItem(
+    "showFeedBack",
+    JSON.stringify({
+      tab: goToPath,
+      slug: hasTab,
+    })
+  );
+}
+// METHODS
+
+
+onMounted( async () => {
+  try {
+    const userIsAuthenticated = await checkAuth();
+
+    if ( userIsAuthenticated ) handleAuthenticatedUser()
+    else handleUnauthenticatedUser()
+
+  } catch (error) {
+    console.log(error)
+  }
+})
 </script>
