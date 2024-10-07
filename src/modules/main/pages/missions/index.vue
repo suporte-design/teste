@@ -74,8 +74,10 @@ export default {
         "getMissions",
         "getNotSubsMissions",
         "getFinishedMissions",
-      ]),
-      tab = ref("notEnrolled");
+      ]);
+
+    const availableTabs = ["notEnrolled", "inProgress", "finished"];
+    const tab = ref("notEnrolled");
 
     onMounted(() => {
       in_request.value = true;
@@ -91,7 +93,9 @@ export default {
 
         const hasSlugInFeedback = JSON.parse(isShowFeedback)?.slug;
         
-        if ( hasSlugInFeedback ) tab.value = hasSlugInFeedback
+        if ( hasSlugInFeedback && availableTabs.includes(hasSlugInFeedback) ) {
+          tab.value = hasSlugInFeedback
+        }
       }
     });
 
