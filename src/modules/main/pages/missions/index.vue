@@ -87,7 +87,12 @@ export default {
         localStorage.removeItem("isSubscribed");
       }
 
-      if (isShowFeedback) tab.value = "inProgress";
+      if (isShowFeedback) {
+
+        const hasSlugInFeedback = JSON.parse(isShowFeedback)?.slug;
+        
+        if ( hasSlugInFeedback ) tab.value = hasSlugInFeedback
+      }
     });
 
     return {

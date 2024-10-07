@@ -21,13 +21,15 @@ const router = useRouter();
 const fullPath = route.fullPath;
 const parentSlug = route.params.slug;
 
-const getPathAfterRedirect = fullPath.split("/redirect/")[1];
-const goToPath = getPathAfterRedirect?.split("#")[0];
-const hasTab = getPathAfterRedirect?.split("#")[1];
+const getPathAfterRedirect = fullPath.split("/redirect/")[1]; 
+const goToPath = getPathAfterRedirect?.split("#")[0]; // rota a ser redirecionado
+const hasTab = getPathAfterRedirect?.split("#")[1]; // Tem tab para ser ativada?
+
 
 // METHODS
-const handleAuthenticatedUser = () => {
 
+// Usuário autenticado
+const handleAuthenticatedUser = () => {
   if ( hasTab ) {
     setLoginRoute(getPathAfterRedirect)
   }
@@ -54,9 +56,16 @@ const handleAuthenticatedUser = () => {
         name: 'commission'
       })
     break;
+    default:
+      redirectTo({
+        name: goToPath
+      })
+    break;
   }
 };
 
+
+// Usuário não autenticado
 const handleUnauthenticatedUser = () => {
   redirectTo({
     name: 'login',
@@ -64,10 +73,14 @@ const handleUnauthenticatedUser = () => {
   })
 }
 
+
+// Redireciona para rota
 const redirectTo = (routerProps) => {
   router.push(routerProps);
 }
 
+
+// Salva a rota e a tab no LocalStorage
 const showFeedback = () => {
   localStorage.setItem(
     "showFeedBack",
@@ -88,7 +101,7 @@ onMounted( async () => {
     else handleUnauthenticatedUser()
 
   } catch (error) {
-    console.log(error)
+    console.log('Houve um erro no ConfigRedirectComponent:', error)
   }
 })
 </script>
