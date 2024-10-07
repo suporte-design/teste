@@ -11,11 +11,11 @@
 <script setup>
    const partners = [
     'https://flip.net.br/wp-content/uploads/2024/06/partner-1.png',
-    'https://flip.net.br/wp-content/uploads/2024/06/partner-2.png',
+    'https://flip.net.br/wp-content/uploads/2024/10/partner-2.png',
     'https://flip.net.br/wp-content/uploads/2024/06/partner-3.png',
-    'https://flip.net.br/wp-content/uploads/2024/06/partner-4.png',
+    'https://flip.net.br/wp-content/uploads/2024/10/partner-4-e1728317262972.png',
     'https://flip.net.br/wp-content/uploads/2024/06/partner-5.png',
-    'https://flip.net.br/wp-content/uploads/2024/06/partner-6.png'
+    'https://flip.net.br/wp-content/uploads/2024/10/partner-6-e1728316868475.png'
    ]
 </script>
 <style scoped>
