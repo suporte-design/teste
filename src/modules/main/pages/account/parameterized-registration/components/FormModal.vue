@@ -5,7 +5,7 @@
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 500px">
+    <q-card style="width: 470px">
       <!-- Step Progress Bar -->
       <q-card-section v-if="Object.keys(formSteps).length">
         <div
@@ -23,6 +23,7 @@
               :step="step"
               :partner="partner"
               :stepIndex="formSteps.indexOf(step)"
+              :isLastStep="isLastStep(step)"
               @getPayload="getPayload"
               @goToPreviousStep="goToPreviousStep"
               v-if="step === 'address_step'"
@@ -31,6 +32,7 @@
               :step="step"
               :partner="partner"
               :stepIndex="formSteps.indexOf(step)"
+              :isLastStep="isLastStep(step)"
               @getPayload="getPayload"
               @goToPreviousStep="goToPreviousStep"
               v-if="step === 'pf_or_pj_step'"
@@ -39,6 +41,7 @@
               :step="step"
               :partner="partner"
               :stepIndex="formSteps.indexOf(step)"
+              :isLastStep="isLastStep(step)"
               @getPayload="getPayload"
               @goToPreviousStep="goToPreviousStep"
               v-if="step === 'payment_type_step'"
@@ -47,6 +50,7 @@
               :step="step"
               :partner="partner"
               :stepIndex="formSteps.indexOf(step)"
+              :isLastStep="isLastStep(step)"
               @getPayload="getPayload"
               @goToPreviousStep="goToPreviousStep"
               v-if="step === 'document_step'"
@@ -63,6 +67,7 @@
                 :headContent="stepData.head_content"
                 :fields="stepData.fields"
                 :stepIndex="formSteps.indexOf(step)"
+                :isLastStep="isLastStep(step)"
                 @getPayload="getPayload"
                 @goToPreviousStep="goToPreviousStep"
               />
@@ -73,7 +78,6 @@
     </q-card>
   </q-dialog>
 </template>
-
 <script setup>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { onMounted, ref } from "vue";
@@ -112,6 +116,11 @@ const { partner, parent, formSteps, customizableSteps } = useGetters({
 
 // Set payload data from form
 const getPayload = (data) => (payload.value = data);
+
+// Function to check if the current step is the last one
+const isLastStep = (currentStep) => {
+  return formSteps.value.indexOf(currentStep) === formSteps.value.length - 1;
+};
 
 // Navigate steps
 const goToNextStep = () =>

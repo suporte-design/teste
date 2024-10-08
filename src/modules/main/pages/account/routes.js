@@ -70,8 +70,8 @@ export const pendingRoutes = [
     },
   },
   {
-    path: "/cadastro-teste",
-    name: "cadastro-teste",
+    path: "/complete-your-registration",
+    name: "complete-your-registration",
     component: () => import("./ParameterizedRegistration"),
     meta: {
       visible: false,

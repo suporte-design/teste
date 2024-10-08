@@ -15,7 +15,7 @@
 
       <!-- Botão 'Voltar', mostrado somente se `show_previous` for falso -->
       <q-btn
-        v-if="!showPrevious"
+        v-if="showPrevious"
         flat
         type="submit"
         label="Voltar"
@@ -28,7 +28,7 @@
         v-if="showNext"
         type="submit"
         color="black"
-        label="Próximo"
+        :label="isLastStep ? 'Finalizar' : 'Próximo'"
         class="col-12 col-md-auto"
         @click="nextStep"
       />
@@ -42,7 +42,7 @@
     <div class="row">
       <div class="col-6">
         <q-btn
-          v-if="!showPrevious"
+          v-if="showPrevious"
           flat
           type="submit"
           label="Voltar"
@@ -55,7 +55,7 @@
           v-if="showNext"
           type="submit"
           color="black"
-          label="Próximo"
+          :label="isLastStep ? 'Finalizar' : 'Próximo'"
           class="full-width"
           @click="nextStep"
         />
@@ -85,6 +85,10 @@ defineProps({
   showPrevious: {
     type: Boolean,
     equired: true,
+  },
+  isLastStep: {
+    type: Boolean,
+    required: true,
   },
 });
 

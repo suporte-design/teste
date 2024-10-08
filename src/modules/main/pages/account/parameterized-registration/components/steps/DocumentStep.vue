@@ -61,16 +61,20 @@
     </div>
   </div>
 
-  <div v-show="!formatOptions(docTypes).length" class="q-mt-md">
-    <q-icon name="check_circle" size="32px" class="q-mr-sm text-positive" />
+  <div
+    v-show="!formatOptions(docTypes).length"
+    class="q-mt-md bg-green-3 q-pa-sm text-center"
+  >
+    <q-icon name="check" size="22px" class="q-mr-sm" />
     <span>Todos os documentos foram enviados.</span>
   </div>
 
   <FormActions
+    :isLastStep="isLastStep"
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
     :showNext="formatOptions(docTypes).length > 0 ? false : true"
-    :showPrevious="stepIndex == 0"
+    :showPrevious="stepIndex !== 0"
   />
 
   <UploadDocumentComponent
@@ -96,6 +100,10 @@ defineProps({
     type: Number,
     required: true,
   },
+  isLastStep: {
+    type: Boolean,
+    required: true,
+  }
 });
 
 const showModal = ref(false);
@@ -104,6 +112,7 @@ const { fetchUserDocs, fetchDocsTypes } = useActions({
   fetchUserDocs: "account/fetchUserDocs",
   fetchDocsTypes: "account/fetchDocsTypes",
 });
+
 const { getUserDocuments, docTypes } = useGetters({
   getUserDocuments: "account/getUserDocuments",
   docTypes: "account/getDocTypes",
