@@ -3,13 +3,12 @@
     class="q-mb-md text-center"
     v-html="'Será necessário o upload de alguns documentos.'"
   />
-
   <div v-show="formatOptions(docTypes).length">
     <q-card flat bordered class="q-pa-sm bg-grey-3 text-center">
       <div>Selecione um arquivo no formato permitido:</div>
       <b>.PDF, .PNG, .JPEG, .JPG</b>
       <div class="text-red" v-show="formatOptions(docTypes).length">
-        <ul>
+        <ul style="font-size: 9pt">
           <li
             v-for="(doc, i) in formatOptions(docTypes)"
             :key="i"
@@ -41,15 +40,17 @@
       <q-card flat bordered class="q-pa-md" :class="{ 'bg-grey-2': isOdd(i) }">
         <div class="row items-center">
           <div class="q-ml-sm">
-            <b>{{ $t("account.my_docs.doc_type") }}</b> {{ item.slug_doc }}
+            {{ getDocName(item.slug_doc) }}
             <div>
-              <q-icon name="download" class="q-mr-xs" />
+              <q-icon name="download_for_offline" class="q-mr-xs" />
               <a
+                style="text-decoration: none"
                 :href="item.url"
                 target="_blank"
                 :download="item.original_file_name"
-                >Baixar arquivo</a
               >
+                Baixar arquivo
+              </a>
             </div>
           </div>
           <q-space />
@@ -60,16 +61,20 @@
     </div>
   </div>
 
-  <div v-show="!formatOptions(docTypes).length" class="q-mt-md">
-    <q-icon name="check_circle" size="32px" class="q-mr-sm text-positive" />
+  <div
+    v-show="!formatOptions(docTypes).length"
+    class="q-mt-md bg-green-3 q-pa-sm text-center"
+  >
+    <q-icon name="check" size="22px" class="q-mr-sm" />
     <span>Todos os documentos foram enviados.</span>
   </div>
 
   <FormActions
+    :isLastStep="isLastStep"
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
-    :show_next="!formatOptions(docTypes).length"
-    :showPrevious="stepIndex == 0"
+    :showNext="formatOptions(docTypes).length > 0 ? false : true"
+    :showPrevious="stepIndex !== 0"
   />
 
   <UploadDocumentComponent
@@ -95,6 +100,10 @@ defineProps({
     type: Number,
     required: true,
   },
+  isLastStep: {
+    type: Boolean,
+    required: true,
+  }
 });
 
 const showModal = ref(false);
@@ -103,6 +112,7 @@ const { fetchUserDocs, fetchDocsTypes } = useActions({
   fetchUserDocs: "account/fetchUserDocs",
   fetchDocsTypes: "account/fetchDocsTypes",
 });
+
 const { getUserDocuments, docTypes } = useGetters({
   getUserDocuments: "account/getUserDocuments",
   docTypes: "account/getDocTypes",
@@ -121,6 +131,15 @@ const formatOptions = (options, field = "description") =>
       (option) =>
         !getUserDocuments.value.some((doc) => doc.slug_doc === option.slug)
     );
+
+const getDocName = (slug) => {
+  const doc = docTypes.value.find((doc) => doc.slug === slug);
+  return doc
+    ? doc.description.length > 30
+      ? doc.description.slice(0, 30) + "..."
+      : doc.description
+    : "";
+};
 
 const onGoToPreviousStep = () => emit("goToPreviousStep");
 

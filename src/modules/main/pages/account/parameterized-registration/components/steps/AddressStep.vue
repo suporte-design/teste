@@ -48,7 +48,8 @@
     </div>
   </div>
   <FormActions
-    :showPrevious="stepIndex == 0"
+    :isLastStep="isLastStep"
+    :showPrevious="!stepIndex == 0"
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
   />
@@ -79,6 +80,10 @@ const props = defineProps({
   },
   stepIndex: {
     type: Number,
+    required: true,
+  },
+  isLastStep: {
+    type: Boolean,
     required: true,
   },
 });
