@@ -12,6 +12,7 @@
         class="q-pa-sm"
         v-show="in_request"
       />
+
       <q-card-section>
         <div class="q-pr-md q-pl-md" v-if="formSteps.length">
           <div class="text-right">
@@ -26,6 +27,7 @@
           </div>
         </div>
       </q-card-section>
+
       <q-card-section>
         <div
           style="margin-top: -20px"
@@ -74,7 +76,9 @@
             >
               <CustomizableStep
                 v-if="step === stepKey"
-                :headContent="stepData.head_content"
+                :step="step"
+                :partner="partner"
+                :headContent="stepData.headContent"
                 :fields="stepData.fields"
                 :stepIndex="formSteps.indexOf(step)"
                 @getPayload="getPayload"
@@ -146,7 +150,7 @@ const onSubmit = () => {
 onMounted(() => {
   fetchParameterizedRegistrationParam({
     slug: parent.value.slug,
-    param: "product_help",
+    param: "parameterized_registration",
     // define o primeiro step do form
   }).then(() => (step.value = formSteps.value[0]));
   fetchSignUpSkeletonAction({ slug: parent.value.slug });
@@ -158,7 +162,7 @@ onMounted(() => {
 .input-label {
   font-size: 13px;
   font-weight: 600;
-  margin-top: 20px;
+  margin-top: 12px;
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;

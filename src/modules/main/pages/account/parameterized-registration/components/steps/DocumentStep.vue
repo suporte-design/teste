@@ -1,21 +1,24 @@
 <template>
+  <div
+    class="q-mb-md text-center"
+    v-html="'Será necessário o upload de alguns documentos.'"
+  />
+
   <div v-show="formatOptions(docTypes).length">
-    <q-card flat bordered class="q-pa-md bg-grey-3 text-center">
+    <q-card flat bordered class="q-pa-sm bg-grey-3 text-center">
       <div>Selecione um arquivo no formato permitido:</div>
       <b>.PDF, .PNG, .JPEG, .JPG</b>
+      <div class="text-red" v-show="formatOptions(docTypes).length">
+        <ul>
+          <li
+            v-for="(doc, i) in formatOptions(docTypes)"
+            :key="i"
+            v-html="doc.label + ';'"
+          />
+        </ul>
+      </div>
     </q-card>
-    <div
-      class="q-mt-md q-pa-sm bg-yellow-5 text-red"
-      v-show="formatOptions(docTypes).length"
-    >
-      <ul>
-        <li
-          v-for="(doc, i) in formatOptions(docTypes)"
-          :key="i"
-          v-html="doc.label + ';'"
-        />
-      </ul>
-    </div>
+
     <div class="q-mt-md">
       <q-btn
         color="black"
@@ -66,7 +69,7 @@
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
     :show_next="!formatOptions(docTypes).length"
-    :show_previous="stepIndex == 0"
+    :showPrevious="stepIndex == 0"
   />
 
   <UploadDocumentComponent

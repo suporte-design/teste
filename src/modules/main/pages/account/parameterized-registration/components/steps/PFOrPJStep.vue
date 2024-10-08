@@ -79,21 +79,18 @@
   </template>
   <FormActions
     @next-step="onNextStep"
-    :show_previous="stepIndex == 0"
+    :showPrevious="stepIndex == 0"
     @go-to-previous-step="onGoToPreviousStep"
   />
 </template>
 
 <script setup>
-import {
-  getFormFieldsByStep,
-  fillingInPreviousData,
-  formatData,
-} from "../../form-config/index";
+import { getFormFieldsByStep } from "../../form-config/formFields";
 import FormActions from "../FormActions.vue";
 import { useGetters } from "vuex-composition-helpers";
 import FormInputComponent from "../FormInputComponent.vue";
 import { ref, defineProps, onMounted, defineEmits } from "vue";
+import { fillingInPreviousData, formatData } from "../../form-config/helpers";
 
 const emit = defineEmits(["getPayload", "goToPreviousStep"]);
 
