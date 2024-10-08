@@ -30,23 +30,41 @@
                     </template>
                 </Suspense>
 
-                <FavoritesProducts :my_lists_component="true" class="favorites" />
+                <SelectedFavoritesList class="favorites" />
               </q-tab-panel>
             </q-tab-panels>
           </q-card>
     </div>
 </template>
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { useActions, useGetters } from "vuex-composition-helpers";
 
 //Components Vue
-import FavoritesProducts from '../products/components/FavoritesProductsContainer.vue';
+import SelectedFavoritesList from "./selectedFavoritesList.vue";
 import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
 import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";
 //Components Vue
 
 const tab = ref('favorites');
+
+const { partner, influencer } = useGetters({
+    partner: 'partner/getPartner',
+    influencer: 'account/getPartnerAccount',
+})
+
+const { setParentsIDs, setInfluencerID } = useActions({
+    setParentsIDs: 'my_lists/setParentsIDs',
+    setInfluencerID: 'my_lists/setInfluencerID',
+})
+
+watch(partner, (newValue) => {
+    if ( newValue?.id ) {
+        setParentsIDs([ partner.value?.id ])
+        setInfluencerID([ influencer.value?.id ])
+    }
+}, { immediate: true })
 
 </script>
 <style scoped>

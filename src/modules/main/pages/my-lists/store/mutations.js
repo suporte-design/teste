@@ -42,6 +42,10 @@ export default {
     state.products = payload;
   },
 
+  [types.SET_SELECTED_FAVORITOS_LIST](state, payload) {
+    state.selected_favorites.products = payload;
+  },
+
   [types.SET_SELECTED_ALL_PRODUCTS](state, payload) {
     state.select_all_products = payload;
   },

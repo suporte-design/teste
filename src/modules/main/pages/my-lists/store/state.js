@@ -19,6 +19,10 @@ export default {
         status: false,
         activeOperationsCount: 0
     },
+    selected_favorites: {
+        products: [],
+        current_page: 1
+    },
     loading_searching: false,
     partner_landing_link: null
 }

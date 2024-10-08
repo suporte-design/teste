@@ -27,6 +27,10 @@ export const setCurrentPage = ({ commit }, payload) => {
     commit(types.SET_CURRENT_PAGE, payload);
 };
 
+export const setSelectedFavoritesList = ({ commit }, payload) => {
+    commit(types.SET_SELECTED_FAVORITOS_LIST, payload);
+};
+
 export const setProducts = ({ commit }, payload) => {
     commit(types.SET_PRODUCTS, payload);
 };
@@ -192,6 +196,31 @@ export const fetchProducts = ({ dispatch }, payload) => {
     });
 };
 
+export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
+    const { 
+        parent_ids, selected_favorites
+    } = state;
+
+    const { current_page } = selected_favorites
+
+    console.log()
+
+    const payload = {
+        favorites: 1,
+        page: current_page,
+        parent_ids: parent_ids,
+    }
+
+    return new Promise((resolve, reject) => {
+        services.my_lists
+            .getProducts(payload)
+            .then((data) => {
+                dispatch("setSelectedFavoritesList", data);
+                resolve();
+            })
+            .catch((error) => reject(error));
+    });
+};
 
 export const fetchPartnerLandingLink = async ({ dispatch }) => {
     const output = await services.my_lists.getPartnerLandingLink()

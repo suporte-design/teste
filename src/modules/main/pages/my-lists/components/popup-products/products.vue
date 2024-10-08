@@ -112,15 +112,13 @@ const {
 })
 
 const { 
-    fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
+    fetchProducts, setLoading, setCurrentPage, fetchProductsAndFilters, 
+    setSelectedAllProducts, setProductsAsFavorite, setDrawer,
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
-    setParentsIDs: 'my_lists/setParentsIDs',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setDrawer: 'my_lists/setDrawer'
@@ -198,8 +196,6 @@ const saveMultipleSelected = async () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
-    setParentsIDs([ partner.value?.id ])
-    setInfluencerID([ influencer.value?.id ])
 
     const payloadFetchProducts = {
         parent_ids: [partner.value?.id],

@@ -1,6 +1,8 @@
 
 export const SET_PRODUCTS = "my_lists/SET_PRODUCTS";
 
+export const SET_SELECTED_FAVORITOS_LIST = "my_lists/SET_SELECTED_FAVORITOS_LIST";
+
 export const SET_RESEARCHING_PRODUCT = "my_lists/SET_RESEARCHING_PRODUCT"
 
 export const SET_FETCHING_FILTERS = "my_lists/SET_FETCHING_FILTERS"
