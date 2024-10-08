@@ -34,7 +34,8 @@
                   flat
                   @click="copyAction(user.parceiro)"
                   :disable="buttonCopyUserIdDisable"
-                  class="bg-grey-2 q-pa-none text-weight-regular text-caption cursor-pointer btn-clipboard-user-id"
+                  class="bg-grey-2 q-px-sm q-py-xs text-weight-regular text-caption 
+                  cursor-pointer btn-clipboard-user-id"
                 >
                   <q-tooltip
                     transition-show="scale"
