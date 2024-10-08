@@ -75,7 +75,7 @@
     </template>
   </div>
   <FormActions
-    :show_previous="stepIndex == 0"
+    :showPrevious="stepIndex == 0"
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
   />

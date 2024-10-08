@@ -1,46 +1,60 @@
 <template>
-  <hr class="q-mr-xs q-ml-xs q-mt-md" />
-  <q-card-actions class="q-mt-md">
-    <q-btn flat icon="logout" label="Sair" v-close-popup />
-    <q-space />
-    <q-btn
-      flat
-      type="submit"
-      label="Voltar"
-      @click="handlePreviousStep"
-      v-if="!show_previous"
-    />
-    <q-btn
-      v-if="show_next"
-      type="submit"
-      color="black"
-      label="Próximo"
-      @click="handleNextStep"
-    />
-  </q-card-actions>
+  <div>
+    <hr class="q-my-md q-mx-xs" />
+    <q-card-actions class="q-pa-none row items-center justify-between">
+      <q-btn
+        flat
+        icon="logout"
+        label="Sair"
+        class="col-12 col-md-auto q-mb-sm text-red"
+        v-close-popup
+      />
+
+      <!-- Espaço condicional para telas maiores -->
+      <q-space v-if="$q.screen.gt.sm" />
+
+      <!-- Botão 'Voltar', mostrado somente se `show_previous` for falso -->
+      <q-btn
+        v-if="!showPrevious"
+        flat
+        type="submit"
+        label="Voltar"
+        class="col-12 col-md-auto"
+        @click="goToPreviousStep"
+      />
+
+      <!-- Botão 'Próximo', mostrado se `show_next` for verdadeiro -->
+      <q-btn
+        v-if="showNext"
+        type="submit"
+        color="black"
+        label="Próximo"
+        class="col-12 col-md-auto"
+        @click="nextStep"
+      />
+    </q-card-actions>
+  </div>
 </template>
 
 <script setup>
-import { defineEmits, defineProps } from "vue";
+import { defineProps, defineEmits } from "vue";
 
 defineProps({
-  show_next: {
+  showNext: {
     type: Boolean,
     default: true,
   },
-  show_previous: {
+  showPrevious: {
     type: Boolean,
-    default: true,
+    equired: true,
   },
 });
 
 const emit = defineEmits(["next-step", "go-to-previous-step"]);
 
-function handleNextStep() {
-  emit("next-step");
-}
+// Função para emitir o evento 'next-step'
+const nextStep = () => emit("next-step");
 
-function handlePreviousStep() {
-  emit("go-to-previous-step");
-}
+// Função para emitir o evento 'go-to-previous-step'
+const goToPreviousStep = () => emit("go-to-previous-step");
 </script>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-html="headContent" />
+    <div v-html="headContent" class="text-center" />
 
     <div class="q-mt-sm" v-for="field in fields" :key="field.name">
       <p class="input-label">{{ field.label }}</p>
@@ -59,7 +59,7 @@
   </div>
   <FormActions
     @next-step="onNextStep"
-    :show_previous="stepIndex == 0"
+    :showPrevious="stepIndex == 0"
     @go-to-previous-step="onGoToPreviousStep"
   />
 </template>

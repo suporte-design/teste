@@ -12,6 +12,7 @@
         class="q-pa-sm"
         v-show="in_request"
       />
+
       <q-card-section>
         <div class="q-pr-md q-pl-md" v-if="formSteps.length">
           <div class="text-right">
@@ -26,6 +27,7 @@
           </div>
         </div>
       </q-card-section>
+
       <q-card-section>
         <div
           style="margin-top: -20px"
@@ -76,7 +78,7 @@
                 v-if="step === stepKey"
                 :step="step"
                 :partner="partner"
-                :headContent="stepData.head_content"
+                :headContent="stepData.headContent"
                 :fields="stepData.fields"
                 :stepIndex="formSteps.indexOf(step)"
                 @getPayload="getPayload"
@@ -160,7 +162,7 @@ onMounted(() => {
 .input-label {
   font-size: 13px;
   font-weight: 600;
-  margin-top: 20px;
+  margin-top: 12px;
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;

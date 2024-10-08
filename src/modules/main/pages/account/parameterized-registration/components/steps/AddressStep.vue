@@ -1,14 +1,13 @@
 <template>
   <div
-    class="q-pb-md"
+    class="q-pb-md text-center"
     v-html="
       'Precisamos do seu endereço, para eventualmente enviarmos produtos.'
     "
   />
-  <div class="q-pt-md" v-html="formFields.label" />
+  <div class="q-pt-sm" v-html="formFields.label" />
   <div class="row q-col-gutter-sm" v-if="!in_request_zip_code">
     <div
-      class="q-mt-sm"
       :class="field.class"
       v-for="(field, index) in formFields.fields"
       :key="index + '_salt'"
@@ -49,7 +48,7 @@
     </div>
   </div>
   <FormActions
-    :show_previous="stepIndex == 0"
+    :showPrevious="stepIndex == 0"
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
   />
