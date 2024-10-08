@@ -3,13 +3,12 @@
     class="q-mb-md text-center"
     v-html="'Será necessário o upload de alguns documentos.'"
   />
-
   <div v-show="formatOptions(docTypes).length">
     <q-card flat bordered class="q-pa-sm bg-grey-3 text-center">
       <div>Selecione um arquivo no formato permitido:</div>
       <b>.PDF, .PNG, .JPEG, .JPG</b>
       <div class="text-red" v-show="formatOptions(docTypes).length">
-        <ul>
+        <ul style="font-size: 9pt">
           <li
             v-for="(doc, i) in formatOptions(docTypes)"
             :key="i"
@@ -41,15 +40,17 @@
       <q-card flat bordered class="q-pa-md" :class="{ 'bg-grey-2': isOdd(i) }">
         <div class="row items-center">
           <div class="q-ml-sm">
-            <b>{{ $t("account.my_docs.doc_type") }}</b> {{ item.slug_doc }}
+            {{ getDocName(item.slug_doc) }}
             <div>
-              <q-icon name="download" class="q-mr-xs" />
+              <q-icon name="download_for_offline" class="q-mr-xs" />
               <a
+                style="text-decoration: none"
                 :href="item.url"
                 target="_blank"
                 :download="item.original_file_name"
-                >Baixar arquivo</a
               >
+                Baixar arquivo
+              </a>
             </div>
           </div>
           <q-space />
@@ -68,7 +69,7 @@
   <FormActions
     @next-step="onNextStep"
     @go-to-previous-step="onGoToPreviousStep"
-    :show_next="!formatOptions(docTypes).length"
+    :showNext="formatOptions(docTypes).length > 0 ? false : true"
     :showPrevious="stepIndex == 0"
   />
 
@@ -121,6 +122,15 @@ const formatOptions = (options, field = "description") =>
       (option) =>
         !getUserDocuments.value.some((doc) => doc.slug_doc === option.slug)
     );
+
+const getDocName = (slug) => {
+  const doc = docTypes.value.find((doc) => doc.slug === slug);
+  return doc
+    ? doc.description.length > 30
+      ? doc.description.slice(0, 30) + "..."
+      : doc.description
+    : "";
+};
 
 const onGoToPreviousStep = () => emit("goToPreviousStep");
 

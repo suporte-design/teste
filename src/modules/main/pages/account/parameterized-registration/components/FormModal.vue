@@ -5,37 +5,20 @@
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 460px">
-      <q-linear-progress
-        indeterminate
-        color="grey-8"
-        class="q-pa-sm"
-        v-show="in_request"
-      />
-
-      <q-card-section>
-        <div class="q-pr-md q-pl-md" v-if="formSteps.length">
-          <div class="text-right">
-            <q-badge
-              color="grey"
-              transparent
-              class="q-pa-sm"
-              style="font-size: 12pt"
-            >
-              {{ formSteps.indexOf(step) + 1 }}/{{ formSteps.length }}
-            </q-badge>
-          </div>
-        </div>
+    <q-card style="width: 500px">
+      <!-- Step Progress Bar -->
+      <q-card-section v-if="Object.keys(formSteps).length">
+        <div
+          class="text-h5 text-weight-bold text-center q-pa-md"
+          v-html="$t('signup.parameterized_registration.not_long')"
+        />
+        <ProgressBar :step="step" :inRequest="in_request" />
       </q-card-section>
 
+      <!-- Step Content -->
       <q-card-section>
-        <div
-          style="margin-top: -20px"
-          class="text-h5 text-weight-bold text-center"
-          v-html="'Falta pouco'"
-        />
         <q-form @submit="onSubmit()" greedy>
-          <div class="q-pa-md">
+          <div class="q-pr-sm q-pl-sm">
             <AddressStep
               :step="step"
               :partner="partner"
@@ -68,7 +51,6 @@
               @goToPreviousStep="goToPreviousStep"
               v-if="step === 'document_step'"
             />
-
             <!-- Customizable Steps -->
             <template
               v-for="(stepData, stepKey) in customizableSteps"
@@ -78,7 +60,7 @@
                 v-if="step === stepKey"
                 :step="step"
                 :partner="partner"
-                :headContent="stepData.headContent"
+                :headContent="stepData.head_content"
                 :fields="stepData.fields"
                 :stepIndex="formSteps.indexOf(step)"
                 @getPayload="getPayload"
@@ -101,7 +83,9 @@ import AddressStep from "./steps/AddressStep.vue";
 import PaymentType from "./steps/PaymentType.vue";
 import DocumentStep from "./steps/DocumentStep.vue";
 import CustomizableStep from "./steps/CustomizableStep.vue";
+import ProgressBar from "./ProgressBar.vue";
 
+// Component state and references
 const in_request = ref(false);
 const persistent = ref(true);
 const payload = ref({});
@@ -126,32 +110,31 @@ const { partner, parent, formSteps, customizableSteps } = useGetters({
       "account/fetchParameterizedRegistrationParam",
   });
 
+// Set payload data from form
 const getPayload = (data) => (payload.value = data);
 
+// Navigate steps
 const goToNextStep = () =>
   (step.value = formSteps.value[formSteps.value.indexOf(step.value) + 1]);
-
 const goToPreviousStep = () =>
   (step.value = formSteps.value[formSteps.value.indexOf(step.value) - 1]);
 
+// Submit form and go to the next step
 const onSubmit = () => {
   in_request.value = true;
   updateUserPartnerAction(payload.value).finally(() => {
     in_request.value = false;
-    // verificar se o step atual não é o ultimo, caso não, ir para o proximo
     if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
       goToNextStep();
-    else {
-      alert("Parabéns, sua conta foi criada com sucesso!");
-    }
+    else alert("Parabéns, sua conta foi criada com sucesso!");
   });
 };
 
+// Lifecycle hooks
 onMounted(() => {
   fetchParameterizedRegistrationParam({
     slug: parent.value.slug,
     param: "parameterized_registration",
-    // define o primeiro step do form
   }).then(() => (step.value = formSteps.value[0]));
   fetchSignUpSkeletonAction({ slug: parent.value.slug });
   fetchBanksListAction();

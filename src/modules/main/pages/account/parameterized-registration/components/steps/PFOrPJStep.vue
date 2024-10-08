@@ -1,6 +1,6 @@
 <template>
   <template v-if="partner.pf_pj == 'PF'">
-    <div class="q-mb-md text-justify" v-html="formFields.label" />
+    <div class="q-mb-md text-center" v-html="formFields.label" />
     <div class="row q-col-gutter-sm" v-if="!in_request">
       <div
         class="q-mt-sm"

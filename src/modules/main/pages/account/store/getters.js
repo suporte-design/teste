@@ -1,6 +1,9 @@
 import { baseURL } from "@/shared/http/api";
 import { formatDate } from "@/shared/helpers/numbersManipulation";
 
+import i18n from "@/i18n/wrappers/i18n";
+const t = i18n.global.t;
+
 /**
  * @param state
  * @param getters
@@ -187,6 +190,39 @@ export const getParameterizedRegistrationSteps = (state) => {
   if (AllSteps.includes("document_step")) {
     AllSteps.splice(AllSteps.indexOf("document_step"), 1);
     AllSteps.push("document_step");
+  }
+
+  return AllSteps;
+};
+
+export const getParameterizedRegistrationStepsLabels = (
+  state,
+  getters,
+  rootState
+) => {
+  const pf_pj = rootState.auth.user.partner.pf_pj;
+
+  if (!Object.keys(state.parameterized_registration_param).length) return {};
+
+  let commonSteps = Object.keys(
+    state.parameterized_registration_param.common_steps
+  )
+    .filter(
+      (step) =>
+        state.parameterized_registration_param.common_steps[step] === true
+    ) // Quando for PF, o label vai ser 'Dados PF', quando for PJ, o label vai ser 'Dados PJ'
+    .map((step) => t(`signup.parameterized_registration.steps.${step == 'pf_or_pj_step' ? step + '_' + pf_pj : step}`));
+
+  const customizableSteps = Object.values(
+    state.parameterized_registration_param.customizable_steps
+  ).map((step) => step.step_title);
+
+  const AllSteps = commonSteps.concat(customizableSteps);
+
+  // document_step needs to be at the end
+  if (AllSteps.includes("Documentos")) {
+    AllSteps.splice(AllSteps.indexOf("Documentos"), 1);
+    AllSteps.push("Documentos");
   }
 
   return AllSteps;

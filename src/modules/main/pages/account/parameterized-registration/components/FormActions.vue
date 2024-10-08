@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="$q.screen.width >= 800">
     <hr class="q-my-md q-mx-xs" />
     <q-card-actions class="q-pa-none row items-center justify-between">
       <q-btn
@@ -7,7 +7,7 @@
         icon="logout"
         label="Sair"
         class="col-12 col-md-auto q-mb-sm text-red"
-        v-close-popup
+        @click="logout"
       />
 
       <!-- Espaço condicional para telas maiores -->
@@ -34,9 +34,47 @@
       />
     </q-card-actions>
   </div>
+
+  <!-- Espaço condicional para telas menores -->
+  <div v-else>
+    <hr class="q-my-md q-mx-xs" />
+
+    <div class="row">
+      <div class="col-6">
+        <q-btn
+          v-if="!showPrevious"
+          flat
+          type="submit"
+          label="Voltar"
+          class="full-width"
+          @click="goToPreviousStep"
+        />
+      </div>
+      <div :class="{ 'col-12': showPrevious, 'col-6': !showPrevious }">
+        <q-btn
+          v-if="showNext"
+          type="submit"
+          color="black"
+          label="Próximo"
+          class="full-width"
+          @click="nextStep"
+        />
+      </div>
+      <div class="col-12">
+        <q-btn
+          flat
+          icon="logout"
+          label="Sair"
+          class="col-12 col-md-auto q-mb-sm text-red full-width q-mt-md"
+          @click="logout"
+        />
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
+import { deleteLocalToken } from "@/modules/auth/storage";
 import { defineProps, defineEmits } from "vue";
 
 defineProps({
@@ -57,4 +95,9 @@ const nextStep = () => emit("next-step");
 
 // Função para emitir o evento 'go-to-previous-step'
 const goToPreviousStep = () => emit("go-to-previous-step");
+
+const logout = () => {
+  deleteLocalToken();
+  window.location.reload();
+};
 </script>
