@@ -162,8 +162,9 @@ const { getCustomLayout } = helpers.customLayout;
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-const { fetchDownloadApp } = useActions({
+const { fetchDownloadApp, fetchOverview } = useActions({
   fetchDownloadApp: "pwa/fetchDownloadApp",
+  fetchOverview: "home/fetchOverview",
 });
 
 const { logo, isFlipnetCompany } = partnerNamespace.useGetters({
@@ -203,7 +204,14 @@ const iconAccordingToPlatform = () => {
 
 
 onMounted(() => {
+  fetchOverview({
+    ["filter[fields]"]:
+      "vouchers,linkStores" +
+      (getSwitchCompanies() ? ",listCompaniesPartnerRegistered" : ""),
+  });
+
   iconAccordingToPlatform();
+  
   layoutConfig.value = getCustomLayout();
 });
 
