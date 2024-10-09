@@ -50,3 +50,13 @@ export const getPagination = ({ products }) => {
     delete pagination.data;
     return pagination;
 };
+
+
+// INICIO: Esses Getters são usados apenas no componente de Favoritos Selecionados
+
+export const getSelectedFavoritesList = ({ selected_favorites }) => selected_favorites?.products
+
+export const getPaginationFavoriteProductsSelected = ({ selected_favorites }) => 
+    selected_favorites?.pagination
+
+// FIM:  Esses Getters são usados apenas no componente de Favoritos Selecionados

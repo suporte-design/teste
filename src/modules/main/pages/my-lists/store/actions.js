@@ -28,7 +28,20 @@ export const setCurrentPage = ({ commit }, payload) => {
 };
 
 export const setSelectedFavoritesList = ({ commit }, payload) => {
-    commit(types.SET_SELECTED_FAVORITOS_LIST, payload);
+    const { data } = payload;
+
+    commit(types.SET_SELECTED_FAVORITOS_LIST, data);
+};
+
+export const setSelectedFavoriteProductsPagination = ({ commit }, payload) => {
+    let pagination = Object.assign({ current_page: 1 }, payload);
+    delete pagination.data;
+
+    commit(types.SET_SELECTED_FAVORITE_PRODUCTS_PAGINATION, pagination);
+};
+
+export const setCurrentPageFavoriteProductsSelected = ({ commit }, payload) => {
+    commit(types.SET_CURRENT_PAGE_FAVORITE_PRODUCTS_SELECTED, payload);
 };
 
 export const setProducts = ({ commit }, payload) => {
@@ -203,8 +216,6 @@ export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
 
     const { current_page } = selected_favorites
 
-    console.log()
-
     const payload = {
         favorites: 1,
         page: current_page,
@@ -214,8 +225,9 @@ export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
     return new Promise((resolve, reject) => {
         services.my_lists
             .getProducts(payload)
-            .then((data) => {
-                dispatch("setSelectedFavoritesList", data);
+            .then((output) => {
+                dispatch("setSelectedFavoriteProductsPagination", output)
+                dispatch("setSelectedFavoritesList", output);
                 resolve();
             })
             .catch((error) => reject(error));

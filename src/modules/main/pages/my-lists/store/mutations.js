@@ -46,6 +46,18 @@ export default {
     state.selected_favorites.products = payload;
   },
 
+  [types.SET_CURRENT_PAGE_FAVORITE_PRODUCTS_SELECTED](state, payload) {
+    state.selected_favorites.current_page = payload;
+  },
+
+  [types.SET_SELECTED_FAVORITE_PRODUCTS_PAGINATION](state, payload) {
+    let pagination = Object.assign({ current_page: 1 }, payload);
+    
+    delete pagination.data;
+
+    state.selected_favorites.pagination = pagination;
+  },
+
   [types.SET_SELECTED_ALL_PRODUCTS](state, payload) {
     state.select_all_products = payload;
   },

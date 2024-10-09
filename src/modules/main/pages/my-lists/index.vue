@@ -30,7 +30,7 @@
                     </template>
                 </Suspense>
 
-                <SelectedFavoritesList class="favorites" />
+                <SelectedFavoritesList class="q-mt-xl" />
               </q-tab-panel>
             </q-tab-panels>
           </q-card>
@@ -41,7 +41,7 @@ import { ref, watch } from "vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 
 //Components Vue
-import SelectedFavoritesList from "./selectedFavoritesList.vue";
+import SelectedFavoritesList from "./components/favorites-already-selected/SelectedFavoritesList.vue";
 import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
 import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";

@@ -21,7 +21,9 @@ export default {
     },
     selected_favorites: {
         products: [],
-        current_page: 1
+        current_page: 1,
+        pagination: null,
+        is_loading_new_page: false
     },
     loading_searching: false,
     partner_landing_link: null
