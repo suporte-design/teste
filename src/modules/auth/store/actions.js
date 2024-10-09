@@ -195,8 +195,8 @@ export const fetchUserAction = ({ dispatch }) => {
         if (partner.approved == 1) localStorage.removeItem("hasPendDoc");
         else if (partner.has_pend == 1 || partner.has_pend == 2) {
           localStorage.setItem("hasPendDoc", partner.has_pend);
-          if (!pathName.includes("/pending/docs"))
-            redirectPartner("/pending/docs");
+          if (!pathName.includes("/complete-your-registration"))
+            redirectPartner("/complete-your-registration");
         } else if (partner.approved == null)
           if (!pathName.includes("/in-review")) redirectPartner("/in-review");
 

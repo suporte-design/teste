@@ -1,5 +1,6 @@
 <template>
   <div
+    v-show="formatOptions(docTypes).length"
     class="q-mb-md text-center"
     v-html="'Será necessário o upload de alguns documentos.'"
   />
@@ -103,7 +104,7 @@ defineProps({
   isLastStep: {
     type: Boolean,
     required: true,
-  }
+  },
 });
 
 const showModal = ref(false);

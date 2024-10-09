@@ -5,7 +5,7 @@
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 470px">
+    <q-card style="width: 470px" class="dialog-form">
       <!-- Step Progress Bar -->
       <q-card-section v-if="Object.keys(formSteps).length">
         <div
@@ -102,11 +102,14 @@ const { partner, parent, formSteps, customizableSteps } = useGetters({
     customizableSteps: "account/getCustomizableSteps",
   }),
   {
+    fetchUserAction,
     fetchBanksListAction,
     updateUserPartnerAction,
     fetchSignUpSkeletonAction,
+
     fetchParameterizedRegistrationParam,
   } = useActions({
+    fetchUserAction: "auth/fetchUserAction",
     fetchBanksListAction: "account/fetchBanksListAction",
     updateUserPartnerAction: "account/updateUserPartnerAction",
     fetchSignUpSkeletonAction: "auth/fetchSignUpSkeletonAction",
@@ -135,7 +138,7 @@ const onSubmit = () => {
     in_request.value = false;
     if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
       goToNextStep();
-    else alert("Parabéns, sua conta foi criada com sucesso!");
+    else fetchUserAction();
   });
 };
 
@@ -158,5 +161,9 @@ onMounted(() => {
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;
+}
+
+.dialog-form {
+  border-top: 15px solid rgb(206, 206, 206);
 }
 </style>
