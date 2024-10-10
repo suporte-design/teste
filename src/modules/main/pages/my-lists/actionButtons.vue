@@ -30,7 +30,7 @@ const {
 })
 
 
-// METHODS =================================================================================================
+// ========== METHODS =========
 
 /* Define o tamanho dos botões de acordo com a viewport */
 const sizeButtons = () => $q.screen.lt.md ? 'sm' : 'md';
