@@ -32,18 +32,18 @@ const {
 
 // METHODS =================================================================================================
 
-// Define o tamanho dos botões de acordo com a viewport
+/* Define o tamanho dos botões de acordo com a viewport */
 const sizeButtons = () => $q.screen.lt.md ? 'sm' : 'md';
 
 
-// Abre o Dialog para selecionar os produtos Favoritos
+/* Abre o Dialog para selecionar os produtos Favoritos */
 const addFavorites = () => {
     $q.dialog({
         component: SelectProductsComponent,
     })
 }
 
-// Leva para a página de favoritos na loja do parceiro
+/* Leva para a página de favoritos na loja do parceiro */
 const externalLink = () =>  window.open(getPartnerLandingLink.value, '_blank');
 
 
