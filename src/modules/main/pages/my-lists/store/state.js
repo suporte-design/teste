@@ -4,6 +4,7 @@ export default {
     payloadProducts: {},
     text_search: '',
     is_fetching_filters: false, // É pra buscar novamente os filtros no endpoint?
+    is_adding_product_to_favorites: false, // Está adicionando produto aos favoritos?
     parent_ids: [],
     influencer_id: [],
     filter_likes: {},
@@ -22,10 +23,18 @@ export default {
     loading_searching: false,
     partner_landing_link: null,
     parent_id_to_fetch_filters: null,
-    dashboard_centralized: {
+    dashboard_centralized: { // Obj usado apenas no Dash Centralizado
         all_companies: [],
-        only_companies_ids: [],
+        only_companies_ids: [], // ID das empresas do Dash Centralizado
         is_dashboard_centralized: false, // Está no dash centralizado?
         companies_filter: [] // Filtro para filtrar por empresas
-    }
+    },
+    selected_favorites: { // Obj usado apenas nos Favoritos já selecionados
+        products: null,
+        current_page: 1,
+        pagination: null,
+        is_loading: false,
+        endpoint_type: 'default', // default, company ou category
+        parent_ids: [],
+    },
 }

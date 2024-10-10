@@ -4,101 +4,100 @@
             <Header />
         </q-card>
         <q-card>
-            <q-tabs
-              v-model="tab"
-              dense
-              class="text-grey"
-              active-color="primary"
-              indicator-color="primary"
-              align="left"
-              narrow-indicator
-            >
-              <q-tab name="favorites" label="Favoritos" class="q-pt-md" />
+            <q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left"
+                narrow-indicator>
+                <q-tab name="favorites" label="Favoritos" class="q-pt-md" />
             </q-tabs>
-    
+
             <q-separator />
-    
+
             <q-tab-panels v-model="tab" animated>
-              <q-tab-panel name="favorites">
+                <q-tab-panel name="favorites">
 
-                <Suspense>
-                    <template #default>
-                        <ActionButtons />
-                    </template>
-                    <template #fallback>
-                        <SkeletonActionButtons />
-                    </template>
-                </Suspense>
+                    <Suspense>
+                        <template #default>
+                            <ActionButtons class="q-mt-xs" />
+                        </template>
+                        <template #fallback>
+                            <SkeletonActionButtons />
+                        </template>
+                    </Suspense>
 
-                <FavoritesProducts :my_lists_component="true" class="favorites" />
-              </q-tab-panel>
+                    <SelectedFavoritesList class="favorites-list" />
+                </q-tab-panel>
             </q-tab-panels>
-          </q-card>
+        </q-card>
     </div>
 </template>
 <script setup>
 import { ref, watch } from "vue";
 import { useGetters, useActions } from "vuex-composition-helpers";
 
-import FavoritesProducts from '../products/components/FavoritesProductsContainer.vue';
+// COMPONENTS
+import SelectedFavoritesList from "./components/favorites-already-selected/SelectedFavoritesList.vue";
 import Header from './header.vue';
 import ActionButtons from "./actionButtons.vue";
 import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";
-
-
-const { 
-    setParentsIDs, setDashboardCentralized
-} = useActions({
-    setParentsIDs: "my_lists/setParentsIDs",
-    setDashboardCentralized: "my_lists/setDashboardCentralized"
-})
-
-const { partner } = useGetters({
-    partner: "partner/getPartner",
-})
+// COMPONENTS
 
 const tab = ref('favorites');
 
-watch(partner.value, (newValue) => {
-    if ( newValue ) {
-        if ( partner.value?.slug === "flipnet" ) {
+const { partner, influencer } = useGetters({
+    partner: 'partner/getPartner',
+    influencer: 'account/getPartnerAccount',
+})
+
+const {
+    setParentsIDs, setInfluencerID, setDashboardCentralized
+} = useActions({
+    setParentsIDs: 'my_lists/setParentsIDs',
+    setInfluencerID: 'my_lists/setInfluencerID',
+    setDashboardCentralized: "my_lists/setDashboardCentralized",
+})
+
+watch(partner, async (newValue) => {
+    if (newValue?.id) {
+        setParentsIDs([partner.value?.id])
+        setInfluencerID([influencer.value?.id])
+
+        if (partner.value?.slug === "flipnet") {
             setDashboardCentralized(true)
-        } else {
-            setParentsIDs([ partner.value?.id ])
         }
     }
-}, { deep: true, immediate: true })
-
-
+}, { immediate: true })
 
 </script>
 <style scoped>
-    .container {
-        display: flex;
-        flex-direction: column;
-    }
+.container {
+    display: flex;
+    flex-direction: column;
+}
 
-    .container > .q-btn {
-        align-self: end;
-        background-color: #1F2A37 !important;
-        color: hsl(0, 0%, 100%);
-        text-transform: initial;
-    }
-    
-    .q-card {
-        border-radius: 8px;
-        box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important;
-    }
+.container>.q-btn {
+    align-self: end;
+    background-color: #1F2A37 !important;
+    color: hsl(0, 0%, 100%);
+    text-transform: initial;
+}
 
-    :deep(.text-info) {
-        display: none
-    }
+.q-card {
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important;
+}
 
-    :deep(.all-products) {
-        padding-top: 0px
-    }
+.favorites-list {
+    margin-top: 75px;
+}
 
-    :deep(.text-primary) {
-        color: var(--primary-custom-color) !important
-    }
+:deep(.text-info) {
+    display: none
+}
+
+:deep(.all-products) {
+    padding-top: 0px
+}
+
+:deep(.text-primary) {
+    color: var(--primary-custom-color) !important
+}
 </style>

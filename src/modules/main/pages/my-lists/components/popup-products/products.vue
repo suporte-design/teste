@@ -113,17 +113,17 @@ const {
 })
 
 const { 
-    fetchProducts, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
+    fetchProducts, setLoading, setCurrentPage, fetchProductsAndFilters, 
+    setSelectedAllProducts, setProductsAsFavorite, setDrawer, setIsAddingProductToFavorites
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setProductsAsFavorite: 'products/setProductsAsFavorite',
-    setDrawer: 'my_lists/setDrawer'
+    setDrawer: 'my_lists/setDrawer',
+    setIsAddingProductToFavorites: 'my_lists/setIsAddingProductToFavorites'
 })
 
 watch(modelMultipleSelected, (newValue) => {
@@ -134,7 +134,7 @@ watch(modelMultipleSelected, (newValue) => {
 
         setSelectedAllProducts(getOnlyProductsID)
 
-         labelMultipleSelected.value = 'Desmarcar'
+        labelMultipleSelected.value = 'Desmarcar'
     } else {
         setSelectedAllProducts([])
         labelMultipleSelected.value = 'Selecionar todos'
@@ -160,11 +160,10 @@ const handlePageChange = async ( currentPage ) => {
     setSelectedAllProducts([])
     setCurrentPage(currentPage.page)
     setLoading(true)
-
+    props.scrollToTop()
+    
     try {
         await fetchProductsAndFilters()
-        
-        props.scrollToTop()
     } catch (error) {
         console.error('Erro ao busca produto', error)
     } finally {
@@ -188,12 +187,16 @@ const saveMultipleSelected = async () => {
     try {
         await setProductsAsFavorite({ prod_ids: [...getMultipleSelectedProducts] })
 
+        // Necessário para o componente que exibe os favoritos selecionados saber que é pra atualizar a lista
+        setIsAddingProductToFavorites(true)
+
         await fetchProductsAndFilters()
 
         notifyInfo(`${getMultipleSelectedProducts.length} produtos foram adicionados aos favoritos`)
     } catch (error) {
         console.log('Houve um erro ao salvar múltiplos favoritos', error)
     } finally {
+        setIsAddingProductToFavorites(false)
         setLoading(false) 
     }
 }
@@ -201,8 +204,6 @@ const saveMultipleSelected = async () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
-    setInfluencerID([ influencer.value?.id ])
-
     const payloadFetchProducts = {
         parent_ids: [ ...getParentsID.value ],
         favorites: 0,

@@ -122,7 +122,7 @@ const { openCheckoutSide, fetchCheckoutParam, fetchVerifyLandingPageLink } =
 
 function openCheckoutFn() {
   showCart.value = true;
-  openCheckoutSide();
+  openCheckoutSide()
 }
 
 function accesLink(url) {

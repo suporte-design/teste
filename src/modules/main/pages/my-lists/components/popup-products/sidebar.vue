@@ -106,17 +106,15 @@ const {
 
 const { 
     partner, getFilters, getResearchingProduct, getFilterKeys,
-    isPanelCentralized, getCompaniesIDsInCentralized, hasFiltersInPayload,
-    isDashboardCentralized
+    isDashboardCentralized, getCompaniesIDsInCentralized, hasFiltersInPayload,
  } = useGetters({
     partner: 'partner/getPartner',
     getFilters: 'my_lists/getFilters',
     getResearchingProduct: 'my_lists/getResearchingProduct',
     getFilterKeys: 'my_lists/getFilterKeys',
-    isPanelCentralized: 'my_lists/isPanelCentralized',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized',
     getCompaniesIDsInCentralized: 'my_lists/getCompaniesIDsInCentralized',
     hasFiltersInPayload: 'my_lists/hasFiltersInPayload',
-    isDashboardCentralized: 'my_lists/isDashboardCentralized'
 })
 
 const modelIndividualFilters = ref({});
@@ -149,7 +147,7 @@ watch(modelIndividualFilters, (newValue) => {
 
     // Verifica se está no dash centralizado
     // E define as companies selecionadas nos checkbox
-    if ( isPanelCentralized ) {
+    if ( isDashboardCentralized.value ) {
         setSelectedCompaniesInPayload(companies)
     }
 }, { deep: true });
@@ -164,10 +162,12 @@ watch(modelFilterKeys, (newValue) => {
     setFilterKeys(updatedFilter)
 }, { deep: true })
 
+
 // Se o usuário pesquisar usando o q-input 'Busque por produtos', remove os checkbox ativos
 watch(getResearchingProduct, (newValue) => {
     if (newValue && !hasFiltersInPayload) clearActiveCheckboxes();
 })
+
 
 // Cria um model para cada chave de filtro (como categories, brands, price_range)
 watch(() => getFilters.value, (filters) => {

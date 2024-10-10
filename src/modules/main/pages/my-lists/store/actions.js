@@ -3,7 +3,7 @@ import * as types from "./mutations-types";
 import services from "@/shared/http";
 
 
-// INICIO: Essas actions são usadas apenas no dash centralizado
+/* ==== INICIO: Essas actions são usadas apenas no dash centralizado ==== */
 
 export const setDashboardCentralized = ({ commit }, payload) => {
     commit(types.SET_DASHBOARD_CENTRALIZED, payload);
@@ -11,6 +11,7 @@ export const setDashboardCentralized = ({ commit }, payload) => {
 
 export const setCompaniesIDsInCentralized = ({ commit }, payload) => {
     commit(types.SET_COMPANIES_IDS_IN_CENTRALIZED, payload);
+    commit(types.SET_COMPANIES_IDS_IN_SELECTED_FAVORITES_LIST, payload)
 };
 
 export const setCompaniesFilterInCentralized = ({ commit }, payload) => {
@@ -47,9 +48,29 @@ export const setAllCompaniesInCentralized = ({ commit, dispatch }, payload) => {
     dispatch("setParentsIDs", onlyCompaniesIDs);
 };
 
-// FIM: Essas actions são usadas apenas no dash centralizado
+/* ==== FIM: Essas actions são usadas apenas no dash centralizado ==== */
 
-export const setParentIDToFetchFilters= ({ commit }, payload) => {
+
+
+/* ==== INICIO: Essas actions são usadas apenas na Lists de favoritos selecionados ==== */
+
+export const setRequestConfigSelectedFavoritesList = ({ commit }, payload) => {
+    commit(types.SET_REQUEST_CONFIG_IN_CENTRALIZED, payload);
+};
+
+export const setLoadingInSelectedFavoritesList = ({ commit }, payload) => {
+    commit(types.SET_LOADING_IN_SELECTED_FAVORITES_LIST, payload);
+};
+
+/* ==== FIM: Essas actions são usadas apenas na Lists de favoritos selecionados ==== */
+
+
+
+export const setIsAddingProductToFavorites = ({ commit }, payload) => {
+    commit(types.SET_IS_ADDING_PRODUCT_TO_FAVORITES, payload);
+};
+
+export const setParentIDToFetchFilters = ({ commit }, payload) => {
     commit(types.SET_PARENT_ID_FETCH_FILTERS, payload);
 };
 
@@ -75,6 +96,23 @@ export const setFetchingFilters = ({ commit }, payload) => {
 
 export const setCurrentPage = ({ commit }, payload) => {
     commit(types.SET_CURRENT_PAGE, payload);
+};
+
+export const setSelectedFavoritesList = ({ commit }, payload) => {
+    const { data } = payload;
+
+    commit(types.SET_SELECTED_FAVORITOS_LIST, data);
+};
+
+export const setSelectedFavoriteProductsPagination = ({ commit }, payload) => {
+    let pagination = Object.assign({ current_page: 1 }, payload);
+    delete pagination.data;
+
+    commit(types.SET_SELECTED_FAVORITE_PRODUCTS_PAGINATION, pagination);
+};
+
+export const setCurrentPageFavoriteProductsSelected = ({ commit }, payload) => {
+    commit(types.SET_CURRENT_PAGE_FAVORITE_PRODUCTS_SELECTED, payload);
 };
 
 export const setProducts = ({ commit }, payload) => {
@@ -196,7 +234,10 @@ export const resetFiltersPayloads = ({ commit }) => {
     commit(types.SET_FILTERS, {});
 }
 
-export const resetAll = ({ commit }) => {
+export const resetAll = ({ commit, state }) => {
+    const { dashboard_centralized } = state;
+    const { is_dashboard_centralized } = dashboard_centralized;
+
     commit(types.SET_SEARCH_TEXT, '');
     commit(types.SET_SELECTED_FILTERS, {});
     commit(types.SET_FILTER_LIKES, {});
@@ -207,7 +248,11 @@ export const resetAll = ({ commit }) => {
     commit(types.SET_LOADING, false);
     commit(types.SET_RESEARCHING_PRODUCT, false);
     commit(types.SET_PRICE_RANGE, {});
-    commit(types.SET_FILTERS, {});
+    
+    // Só reseta os filtros se não estiver no Dash Centralizado
+    if ( !is_dashboard_centralized ) {
+        commit(types.SET_FILTERS, {});
+    }
 }
 
 export const fetchFilters = ({ dispatch }, payload) => {
@@ -272,6 +317,32 @@ export const fetchProducts = ({ dispatch }, payload) => {
     });
 };
 
+export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
+    const { selected_favorites, dashboard_centralized } = state;
+    const { is_dashboard_centralized } = dashboard_centralized;
+    const { current_page, endpoint_type, parent_ids} = selected_favorites;
+
+    const payload = {
+        favorites: 1,
+        page: current_page,
+        parent_ids: is_dashboard_centralized ? parent_ids : state.parent_ids ,
+    };
+
+    // Define as configurações da requisição de acordo com a forma de Agrupar selecionada em ( actionsButtons.vue )
+    const requestConfig = 
+        endpoint_type === 'company' ? services.my_lists.getProductsByCompany :
+        endpoint_type === 'category' ? services.my_lists.getProductsByCategory :
+        services.my_lists.getProducts; // Default
+
+    return requestConfig(payload)
+    .then((output) => {
+        dispatch("setSelectedFavoriteProductsPagination", output);
+        dispatch("setSelectedFavoritesList", output);
+    })
+    .catch((error) => {
+        throw error; // ou `return Promise.reject(error);` se preferir
+     });
+};
 
 export const fetchPartnerLandingLink = async ({ dispatch }) => {
     const output = await services.my_lists.getPartnerLandingLink()

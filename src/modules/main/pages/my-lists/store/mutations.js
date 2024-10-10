@@ -42,6 +42,22 @@ export default {
     state.products = payload;
   },
 
+  [types.SET_SELECTED_FAVORITOS_LIST](state, payload) {
+    state.selected_favorites.products = payload;
+  },
+
+  [types.SET_CURRENT_PAGE_FAVORITE_PRODUCTS_SELECTED](state, payload) {
+    state.selected_favorites.current_page = payload;
+  },
+
+  [types.SET_SELECTED_FAVORITE_PRODUCTS_PAGINATION](state, payload) {
+    let pagination = Object.assign({ current_page: 1 }, payload);
+    
+    delete pagination.data;
+
+    state.selected_favorites.pagination = pagination;
+  },
+
   [types.SET_SELECTED_ALL_PRODUCTS](state, payload) {
     state.select_all_products = payload;
   },
@@ -91,6 +107,10 @@ export default {
     state.payloadProducts = payload;
   },
 
+  [types.SET_IS_ADDING_PRODUCT_TO_FAVORITES](state, payload) {
+    state.is_adding_product_to_favorites = payload;
+  },
+
   [types.SET_ALL_COMPANIES_IN_CENTRALIZED](state, payload) {
     state.dashboard_centralized.all_companies = payload;
   },
@@ -109,5 +129,17 @@ export default {
 
   [types.SET_COMPANIES_FILTER_IN_CENTRALIZED](state, payload) {
     state.dashboard_centralized.companies_filter = payload;
+  },
+
+  [types.SET_REQUEST_CONFIG_IN_CENTRALIZED](state, payload) {
+    state.selected_favorites.endpoint_type = payload;
+  },
+
+  [types.SET_LOADING_IN_SELECTED_FAVORITES_LIST](state, payload) {
+    state.selected_favorites.is_loading = payload;
+  },  
+
+  [types.SET_COMPANIES_IDS_IN_SELECTED_FAVORITES_LIST](state, payload) {
+    state.selected_favorites.parent_ids = payload
   },
 }

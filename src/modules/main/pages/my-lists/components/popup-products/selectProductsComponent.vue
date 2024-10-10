@@ -84,21 +84,19 @@ const refScrollableCard = ref(null);
 const { dialogRef, onDialogCancel } = useDialogPluginComponent()
 
 const { 
-    getFilters, getLoading, getDrawer, isDashboardCentralized 
+    getFilters, getLoading, getDrawer, isDashboardCentralized
 } = useGetters({
     getFilters: 'my_lists/getFilters',
     getLoading: 'my_lists/getLoading',
     getDrawer: 'my_lists/getDrawer',
-    isDashboardCentralized: 'my_lists/isDashboardCentralized'
+    isDashboardCentralized: 'my_lists/isDashboardCentralized',
 })
 
 const { 
-    resetAll, setDrawer, fechAllCompanies, setAllCompaniesInCentralized
+    resetAll, setDrawer
 } = useActions({
     resetAll: 'my_lists/resetAll',
-    setDrawer: 'my_lists/setDrawer',
-    fechAllCompanies: "my_lists/fechAllCompanies",
-    setAllCompaniesInCentralized: "my_lists/setAllCompaniesInCentralized",
+    setDrawer: 'my_lists/setDrawer'
 })
 
 watch(getDrawer, (newValue) => {
@@ -154,23 +152,7 @@ const setSizePopup = () => {
 }
 
 
-onMounted(() => {
-    setSizePopup()
-
-    if ( isDashboardCentralized.value ) {
-        fechAllCompanies()
-        .then(output => {
-            if ( !Array.isArray(output) ) {
-                throw new Error('Houve um erro: getAllCompanies nao retornou um array');
-            }
-
-                setAllCompaniesInCentralized(output)
-            })
-        .catch(error => {
-            console.error(error)
-        })
-    }
-})
+onMounted(() => setSizePopup())
 </script>
 <style scoped lang="scss">
     .mobile

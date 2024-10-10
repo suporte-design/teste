@@ -48,12 +48,13 @@ const { getSelectedAllProducts, isDashboardCentralized } = useGetters({
 
 const { 
     setProductsAsFavorite, setSelectedAllProducts, fetchProductsAndFilters,
-    setLoadingAddingOneProduct
+    setLoadingAddingOneProduct, setIsAddingProductToFavorites
  } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setLoadingAddingOneProduct: 'my_lists/setLoadingAddingOneProduct'
+    setLoadingAddingOneProduct: 'my_lists/setLoadingAddingOneProduct',
+    setIsAddingProductToFavorites: 'my_lists/setIsAddingProductToFavorites'
 })
 
 watch(getSelectedAllProducts, (newValue) => {
@@ -149,6 +150,9 @@ const addToFavorite = async () => {
         await setProductsAsFavorite({ prod_ids: [ props.product.product_id ] });
 
         notifyInfo("products.product_marked_as_favorite")
+
+        // Necessário para o componente que exibe os favoritos selecionados, saber que é pra atualizar a lista
+        setIsAddingProductToFavorites(true)
         
         await fetchProductsAndFilters()
 
@@ -156,9 +160,12 @@ const addToFavorite = async () => {
         console.error('Houve um erro ao salvar favorito', error)
     } finally {
         setLoadingAddingOneProduct(false)
+        setIsAddingProductToFavorites(false)
+
         isLoadingAddingToFavorites.value = false
         iconName.value = 'favorite_border'
-        refProductContent.value.classList.remove('flipnet-opacity')
+        
+        if ( refProductContent.value )  refProductContent.value.classList.remove('flipnet-opacity')
     }
 }
 </script>

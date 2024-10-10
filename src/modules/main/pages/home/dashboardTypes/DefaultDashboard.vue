@@ -62,9 +62,11 @@
       <show-up
         v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
       />
+      <!---
       <checklist-banner />
+    -->
 
-      <div class="row dash-grid q-col-gutter-sm" id="dash-last-row">
+      <div class="row dash-grid q-col-gutter-sm q-mt-lg" id="dash-last-row">
         <div class="col-8">
           <checklists />
         </div>
@@ -84,7 +86,7 @@
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
-import ChecklistBanner from "../../../components/checklistBanner";
+// import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import LastPointsReleased from "../components/lastPointsReleased";
 import carouselComponent from "../components/carouselComponent";
@@ -140,12 +142,12 @@ onMounted(() => {
   fetchSpread();
   fetchOverview({
     ["filter[fields]"]:
-      "vouchers,linkStores," +
-      (getSwitchCompanies() ? "listCompaniesPartnerRegistered" : ""),
+      "vouchers,linkStores" +
+      (getSwitchCompanies() ? ",listCompaniesPartnerRegistered" : ""),
   });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
-    keys: ["show_dash_bar"],
+    keys: ["show_dash_bar", "dash_widgets"],
   });
 });
 </script>

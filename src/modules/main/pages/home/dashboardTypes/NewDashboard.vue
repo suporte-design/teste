@@ -177,7 +177,9 @@
     </div>
   </div>
   <!-- Modals -->
+  <!--
   <checklist-banner />
+  -->
   <firstAcessTutorial />
   <ShareFlipnetComponent v-if="in_request_groups" />
 </template>
@@ -190,7 +192,7 @@ import visitorsBoxComponent from "../components/visitorsBoxComponent";
 import TotalSalesComponent from "../components/TotalSalesComponent";
 import CreditDataComponent from "../components/CreditDataComponent";
 import MyVouchersComponent from "../components/MyVouchersComponent";
-import ChecklistBanner from "../../../components/checklistBanner";
+// import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
 import MyLinksComponent from "../components/MyLinksComponent";
 import carouselFlipComponent from "../components/carouselFlipComponent";

@@ -109,9 +109,6 @@ async function onSubmit() {
     await recaptchaLoaded();
     let recaptchaToken = await executeRecaptcha("login");
     let filteredData = filterByType(payload.value, selectedPartnerType.value);
-    console.log(recaptchaToken);
-
-    console.log("SIGNUP: save utms", props.utmParams);
 
     storeSignUp({
       ...filteredData,
@@ -146,10 +143,19 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 .form-step-two {
   border-radius: 20px;
 }
+
 .form {
   max-height: 850px;
 }
+
 .form-step-two {
   max-height: 1050px;
+}
+
+hr {
+  border: none;
+  box-shadow: none;
+  background: #e6e6eb;
+  height: 1px;
 }
 </style>

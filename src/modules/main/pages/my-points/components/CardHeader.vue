@@ -52,28 +52,18 @@ export default {
     PointCard,
   },
 
-  emits: ["clicked"],
-
-  setup(props, root) {
+  setup() {
     const in_request = ref(true),
       { points } = useGetters({
         points: "getTotalPoints",
       }),
-      { fetchTotalPoints, fetchPoints } = useActions([
-        "fetchTotalPoints",
-        "fetchPoints",
-      ]),
-      openPointsExtract = () => {
-        fetchPoints();
-        root.emit("clicked");
-      };
+      { fetchTotalPoints } = useActions(["fetchTotalPoints"]);
 
     fetchTotalPoints().finally(() => (in_request.value = false));
 
     return {
       points,
       in_request,
-      openPointsExtract,
     };
   },
 };

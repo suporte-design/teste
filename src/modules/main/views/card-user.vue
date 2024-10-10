@@ -78,7 +78,7 @@
                     class="relative-position"
                     v-html="
                       $t('dashboard.card_user.my_points', {
-                        value: totalPoints,
+                        value: totalPoints || getPointsSummary.balance,
                       })
                     "
                   ></span></q-item-label
@@ -125,7 +125,7 @@
   </q-btn>
 </template>
 
-<script>
+<script setup>
 import {
   useStore,
   useActions,
@@ -133,114 +133,95 @@ import {
   createNamespacedHelpers,
 } from "vuex-composition-helpers";
 import Avatar from "@/modules/main/components/avatar";
-import { computed, ref } from "vue";
-import { flipPWA } from "../../../pwa";
-import { useQuasar, Platform } from "quasar";
 import { checkIfPwaInstalledApple } from "../../../pwa/scripts/cookies";
 import { notifyError, notifyInfo } from "@/shared/helpers/notify";
+import { useQuasar, Platform } from "quasar";
 import { copyToClipboard } from "quasar";
+import { flipPWA } from "../../../pwa";
+import { useRoute } from "vue-router";
+import { computed, ref } from "vue";
+import { onMounted, defineProps } from "vue";
 
-export default {
-  name: "card-user",
-
-  props: {
-    checkIfPartnerAllowsPWA: {
-      type: String,
-    },
-    isMobile: {
-      type: [Boolean, null],
-    },
-    checkIfIsPWA: {
-      type: String,
-    },
-    isSafari: {
-      type: Boolean,
-      required: true,
-    },
+defineProps({
+  checkIfPartnerAllowsPWA: {
+    type: String,
   },
-
-  components: { Avatar },
-
-  setup() {
-    const { useState } = createNamespacedHelpers("auth");
-
-    const { totalPoints, partner } = useGetters({
-      totalPoints: "home/getRewardPoints",
-      partner: "partner/getPartner",
-    });
-
-    const { user } = useState(["user"]);
-
-    const { signOutAction, totalPointsAction, fetchDownloadApp } = useActions({
-      signOutAction: "auth/signOutAction",
-      totalPointsAction: "home/fetchRewardBalance",
-      fetchDownloadApp: "pwa/fetchDownloadApp",
-    });
-
-    const $q = useQuasar();
-    const store = useStore();
-    const { pwa } = store.state;
-    const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
-    const siteOpenedByPwa = flipPWA.siteOpenedByPwa();
-    const pwaInstalledApple = checkIfPwaInstalledApple();
-
-    const iconCopyUserId = ref("fa-copy");
-    const buttonCopyUserIdDisable = ref(false);
-
-    const firstName = computed(() =>
-      user.value ? user.value.nome.split(" ")[0] : "----"
-    );
-    const pwaInstallationStatus = computed(() => {
-      return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
-    });
-
-    const isApple = () => pwaActions.isApple();
-
-    const signOut = () =>
-      signOutAction().finally(() => {
-        location.href = `/${partner.value.slug}/login`;
-      });
-
-    const installPWA = () => pwaActions.install();
-
-    const copyAction = (text) => {
-      copyToClipboard(text)
-        .then(() => {
-          iconCopyUserId.value = "fa-check";
-          buttonCopyUserIdDisable.value = true;
-          notifyInfo("global.copied.success");
-        })
-        .catch(() => {
-          notifyError("global.copied.error");
-        })
-        .finally(() => {
-          setTimeout(() => {
-            iconCopyUserId.value = "fa-copy";
-            buttonCopyUserIdDisable.value = false;
-          }, 1500);
-        });
-    };
-
-    // onMounted(() => totalPointsAction());
-
-    return {
-      user,
-      partner,
-      firstName,
-      totalPoints,
-      totalPointsAction,
-      signOut,
-      installPWA,
-      pwaInstallationStatus,
-      siteOpenedByPwa,
-      isApple,
-      pwaInstalledApple,
-      iconCopyUserId,
-      copyAction,
-      buttonCopyUserIdDisable,
-    };
+  isMobile: {
+    type: [Boolean, null],
   },
+  checkIfIsPWA: {
+    type: String,
+  },
+  isSafari: {
+    type: Boolean,
+    required: true,
+  },
+});
+
+const route = useRoute();
+
+const { useState } = createNamespacedHelpers("auth");
+
+const { totalPoints, partner, getPointsSummary } = useGetters({
+  totalPoints: "home/getRewardPoints",
+  partner: "partner/getPartner",
+  getPointsSummary: "home/getPointsSummary",
+});
+
+const { user } = useState(["user"]);
+
+const { signOutAction, totalPointsAction, fetchDownloadApp } = useActions({
+  signOutAction: "auth/signOutAction",
+  totalPointsAction: "home/fetchRewardBalance",
+  fetchDownloadApp: "pwa/fetchDownloadApp",
+});
+
+const $q = useQuasar();
+const store = useStore();
+const { pwa } = store.state;
+const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
+const pwaInstalledApple = checkIfPwaInstalledApple();
+
+const iconCopyUserId = ref("fa-copy");
+const buttonCopyUserIdDisable = ref(false);
+
+const firstName = computed(() =>
+  user.value ? user.value.nome.split(" ")[0] : "----"
+);
+const pwaInstallationStatus = computed(() => {
+  return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;
+});
+
+const isApple = () => pwaActions.isApple();
+
+const signOut = () =>
+  signOutAction().finally(() => {
+    location.href = `/${partner.value.slug}/login`;
+  });
+
+const installPWA = () => pwaActions.install();
+
+const copyAction = (text) => {
+  copyToClipboard(text)
+    .then(() => {
+      iconCopyUserId.value = "fa-check";
+      buttonCopyUserIdDisable.value = true;
+      notifyInfo("global.copied.success");
+    })
+    .catch(() => {
+      notifyError("global.copied.error");
+    })
+    .finally(() => {
+      setTimeout(() => {
+        iconCopyUserId.value = "fa-copy";
+        buttonCopyUserIdDisable.value = false;
+      }, 1500);
+    });
 };
+
+onMounted(() => {
+  if (route.name != "dashboard") totalPointsAction();
+});
 </script>
 <style scoped>
 .user-first-name {

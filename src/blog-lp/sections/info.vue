@@ -5,17 +5,9 @@
         <div v-for="(item, index) in firstColumn" :key="index">
           <div>
             <img :src="item.icon" alt="" />
-            <h3>{{ item.title }}</h3>
+            <h3 v-text="item.title"/>
             <div>
-              <p>
-                {{ item.text }}
-              </p>
-              <!-- <a class="button-go-to-form">
-                                <span>{{ item.button_text }}</span>
-                                <span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ><path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"></path></svg>
-                                </span>
-                            </a> -->
+              <p v-text="item.text" />
             </div>
           </div>
         </div>
@@ -24,23 +16,15 @@
         <div v-for="(item, index) in secondColumn" :key="index">
           <div>
             <img :src="item.icon" alt="" />
-            <h3>{{ item.title }}</h3>
+            <h3 v-text="item.title" />
             <div>
-              <p>
-                {{ item.text }}
-              </p>
-              <!-- <a class="button-go-to-form">
-                            <span>{{ item.button_text }}</span>
-                            <span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ><path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"></path></svg>
-                            </span>
-                        </a> -->
+              <p v-text="item.text" />
             </div>
           </div>
         </div>
       </div>
     </div>
-    <a class="button-go-to-form button-scale-animation">
+    <a @click="goToForm" class="button-go-to-form button-scale-animation">
       <span>Comece agora</span>
       <span>
         <svg
@@ -58,6 +42,15 @@
   </section>
 </template>
 <script setup>
+import { defineProps } from 'vue';
+
+defineProps({
+    goToForm: {
+        type: Function,
+        required: true
+    }
+})
+
 const firstColumn = [
   {
     title: `Escolha de marcas:`,

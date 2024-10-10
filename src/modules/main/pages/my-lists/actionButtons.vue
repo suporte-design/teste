@@ -1,13 +1,15 @@
 <template>
-    <div class="row">
-        <q-btn color="primary" :size="sizeButtons()" @click="addFavorites">
-            <q-icon name="favorite" size="1rem" />
-            <span class="q-ml-xs">Adicionar favoritos</span>
-        </q-btn>
-        <q-btn color="primary" :size="sizeButtons()" @click="externalLink">
-            <q-icon name="open_in_new" size="1rem" />
-            <span class="q-ml-xs">Ver minha página</span>
-        </q-btn>
+    <div class="action-buttons">        
+        <div class="inner">
+            <q-btn color="primary" :size="sizeButtons()" @click="addFavorites">
+                <q-icon name="favorite" size="1rem" />
+                <span class="q-ml-xs">Adicionar favoritos</span>
+            </q-btn>
+            <q-btn color="primary" :size="sizeButtons()" @click="externalLink">
+                <q-icon name="open_in_new" size="1rem" />
+                <span class="q-ml-xs">Ver minha página</span>
+            </q-btn>
+        </div>
     </div>
 </template>
 <script setup>
@@ -18,10 +20,12 @@ import { useQuasar } from 'quasar';
 const $q = useQuasar()
 
 const { getPartnerLandingLink } = useGetters({
-    getPartnerLandingLink: "my_lists/getPartnerLandingLink",
+    getPartnerLandingLink: 'my_lists/getPartnerLandingLink',
 })
 
-const { fetchPartnerLandingLink } = useActions({
+const { 
+    fetchPartnerLandingLink
+} = useActions({
     fetchPartnerLandingLink: "my_lists/fetchPartnerLandingLink",
 })
 
@@ -48,47 +52,93 @@ try {
 
     console.log('fetchPartnerLandingLink', output)
 } catch (error) {
-    alert('error')
     console.error('Houve um erro', error)
 }
 </script>
 
-<style scoped lang="scss">
-.row {
-    justify-content: end;
-    gap: 15px;
-    border-radius: 40px;
+<style scoped>
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    gap: 12px;
+}
+
+.q-btn {
+    border-radius: 100px;
+    line-height: 0px !important;
+    min-height: auto !important;
+}
+
+.q-btn :deep(.q-btn__content) {
+    padding: 3px 0px !important;
+}
+
+.q-btn :deep(span),
+.q-btn :deep(span .text-center)
+{
+    font-size: clamp(10px, 2.7vw, 14px); 
 }
 
 .q-btn:before {
     box-shadow: none !important;
 }
 
-.q-btn:first-child {
+.inner {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    order: 1;
+}
+
+.inner .q-btn {
+    width: 50%;
+}
+
+.inner .q-btn:first-child {
     background: var(--primary-custom-color) !important;
 }
 
-.q-btn:last-child {
+.inner .q-btn:last-child {
     background: none !important;
-    border: 1px solid var(--primary-custom-color);
+    border: 1px solid rgba(0, 0, 0, 0.24);
     transition: background-color 250ms ease;
 
     span,
     i {
-        color: var(--primary-custom-color);
+        color: #121212;
     }
 }
 
 .q-btn:last-child:hover {
-    background-color: var(--primary-custom-color) !important;
-
-    span,
-    i {
-        color: #fff;
-    }
+    background-color: #f8fafc !important;
 }
 
 :deep(.q-btn__content span) {
     text-transform: initial
+}
+
+@media ( min-width: 640px ) {
+    .action-buttons {
+        display: flex;
+    }
+
+    .q-btn :deep(.q-btn__content) {
+        padding: 5px 0px !important;
+    }
+
+    .inner {
+        order: 2;
+        margin-left: auto;
+        width: fit-content;
+    }
+
+    .inner .q-btn {
+        width: 180px;
+    }
+
+    .q-btn-dropdown {
+        order: 1;
+    }
 }
 </style>
