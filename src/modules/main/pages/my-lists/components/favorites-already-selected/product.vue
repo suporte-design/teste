@@ -11,12 +11,22 @@
             <div class="product-header">
                 <a 
                     @click.stop.prevent="removeFavorite"
-                    class="remove-favorite" 
+                    class="btn-remove-favorite" 
                     role="button"
                 >
-                    <q-icon color="primary" name="favorite" size="1.3rem" />
+                    <q-icon name="favorite" size="1.3rem" />
                     <q-tooltip v-if="$q.screen.gt.sm">
                         Remover dos favoritos
+                    </q-tooltip>
+                </a>
+                <a 
+                    @click.stop.prevent="sharedProduct"
+                    class="btn-share" 
+                    role="button"
+                >
+                    <q-icon name="shared" size="1.3rem" />
+                    <q-tooltip v-if="$q.screen.gt.sm">
+                    Compartilhar
                     </q-tooltip>
                 </a>
                 <q-img :src="product.full_url" loading="lazy" />
@@ -65,14 +75,27 @@ const removeFavorite = async () => {
         await removeProductsFromFavorite({
           prod_id: props.product.product_id,
         })
+                                
+        notifyInfo("products.product_removed_from_favorite")
+
+        await new Promise(resolve => setTimeout(resolve, 500))
 
         await fetchSelectedFavoritesList()
-                        
-        notifyInfo("products.product_removed_from_favorite")
     } catch (error) {
         console.log('Houve um erro ao remover favoritos', error)
     } finally {
         isLoading.value = false;
+    }
+}
+
+const sharedProduct = async () => {
+    try {
+        navigator.share({
+            title: props.product.name,
+            text: `${props.product.name}: ${props.product.shared_link}` 
+        })
+    } catch (error) {
+        console.log('Houve um erro ao compartilhar produto')
     }
 }
 
@@ -102,20 +125,37 @@ const productCategory = computed(() => {
     padding: 0px 0.55rem 0.2rem 0.55rem
 }
 
-.remove-favorite {
-    position: absolute;
-    right: 0.35rem;
-    top: 0.3rem;
-    z-index: 5;
+.btn-remove-favorite, 
+.btn-share
+{
     transition: transform 0.3s ease;
 }
 
-.remove-favorite:hover {
+.btn-remove-favorite {
+    position: absolute;
+    left: 0.3rem;
+    top: 0.3rem;
+    z-index: 5;
+}
+
+.btn-remove-favorite:hover,
+.btn-share:hover
+{
     transform: scale(1.1)
 }
 
-.remove-favorite :deep(.q-btn) {
+.btn-remove-favorite :deep(.q-btn) {
     background-color: transparent
+}
+
+.btn-share {
+    right: 0.3rem;
+    position: absolute;
+    top: 0.3rem;
+}
+
+a :deep(.q-icon) {
+    color: hsla(0,0%,16%,1) !important
 }
 
 .q-img {

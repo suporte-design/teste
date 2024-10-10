@@ -155,12 +155,13 @@ try {
 </script>
 <style scoped>
 .products-container {
-    display: grid;
-    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 30px;
 }
 
 .products .default {
-    margin-top: 35px;
+    margin-top: 40px;
 }
 
 .products .default,

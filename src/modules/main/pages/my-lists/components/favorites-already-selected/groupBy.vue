@@ -71,17 +71,20 @@ const groupByText = computed(() => {
     border-radius: 100px;
     width: fit-content;
     align-self: end;
-}
-
-.q-btn-dropdown :deep(.q-btn__content) {
-    padding: 3px 0px !important;
     line-height: 0px !important;
     min-height: auto !important;
+    padding: 2px 15px !important;
 }
 
 .q-btn-dropdown :deep(span),
 .q-btn-dropdown :deep(span .text-center)
 {
     font-size: clamp(10px, 2.7vw, 14px); 
+}
+
+@media ( min-width: 640px ) {
+    .q-btn-dropdown :deep(.q-btn__content) {
+        padding: 3px 7px !important;
+    }    
 }
 </style>

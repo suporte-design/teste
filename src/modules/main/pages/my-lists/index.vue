@@ -86,7 +86,7 @@ watch(partner, async (newValue) => {
 }
 
 .favorites-list {
-    margin-top: 75px;
+    margin-top: 30px;
 }
 
 :deep(.text-info) {

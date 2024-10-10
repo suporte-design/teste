@@ -126,11 +126,11 @@ const activeScrollBoxShadowHeader = (event) => {
 }
 
 
-// Função disparada quando fecha o dialog, reseta todos os filtros
+/* Função disparada quando fecha o dialog, reseta todos os filtros */
 const dialogHide = () => resetAll()
 
 
-const drawerHide = () => setDrawer(!getDrawer)
+const drawerHide = () => setDrawer(!getDrawer);
 
 
 // Ao trocar de página, o scroll volta para o topo
