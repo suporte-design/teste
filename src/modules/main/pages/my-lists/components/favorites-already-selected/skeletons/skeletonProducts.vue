@@ -6,13 +6,8 @@
     </div>
 </template>
 <style scoped>
-.products-container {
-    display: grid;
-    justify-content: center;
-}
-
 .products {
-     display: grid;
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     justify-content: start;
@@ -23,10 +18,14 @@
     position: relative;
     box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
     height: 277px;
-    width: 50%;
 }
 
 @media (min-width: 640px) {
+    .products-container {
+        display: grid;
+        justify-content: center;
+    }
+
     .product {
         width: 200px;
     }

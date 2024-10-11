@@ -141,7 +141,7 @@ const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 // ================== METHODS =========================
 
 
-await new Promise(resolve => setTimeout(resolve, 1000))
+await new Promise(resolve => setTimeout(resolve, 500))
 
 try {    
     if ( isDashboardCentralized.value ) {
