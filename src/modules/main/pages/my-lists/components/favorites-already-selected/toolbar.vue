@@ -40,6 +40,10 @@
 }
 
 @media ( max-width: 640px ) {
+    .flex > div {
+        margin-bottom: 3px;
+    }
+
     .group-by {
         align-self: center;
     }

@@ -186,7 +186,7 @@ try {
 {
     content: "";
     flex: 1;
-    border-bottom: 1px solid #dddcdc;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .category-title:before {

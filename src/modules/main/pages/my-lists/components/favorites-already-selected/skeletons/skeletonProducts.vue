@@ -22,11 +22,12 @@
 }
 
 .action-buttons .q-skeleton:first-child {
-    width: 200px;
+    width: 50%;
+    height: 40px;
 }
 
 .action-buttons .q-skeleton:last-child {
-    padding: 2px 15px !important;
+   display: none;
 }
 
 .products {
@@ -60,6 +61,7 @@
     .action-buttons .q-skeleton:last-child {
         width: 150px;
         height: 30px;
+        display: block;
         border-radius: 100px;
     }
 }

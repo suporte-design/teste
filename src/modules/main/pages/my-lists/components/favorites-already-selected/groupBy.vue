@@ -7,7 +7,15 @@
         </template>
 
         <q-list>
-            <q-item clickable v-close-popup @click="groupBy('category')">
+            <q-item>
+                <p>Agrupar por:</p>
+            </q-item>
+            <div class="divider" />
+            <q-item 
+                @click="groupBy('category')"
+                :disable="getRequestConfigInCentralized === 'category'"
+                clickable v-close-popup
+            >
                 <q-item-section>
                     <q-item-label>Categoria</q-item-label>
                 </q-item-section>
@@ -16,10 +24,20 @@
             <q-item 
                 v-if="isDashboardCentralized"
                 @click="groupBy('company')"
+                :disable="getRequestConfigInCentralized === 'company'"
                 clickable v-close-popup
             >
                 <q-item-section>
                     <q-item-label>Empresa</q-item-label>
+                </q-item-section>
+            </q-item>
+            <q-item 
+                @click="groupBy('all_products')"
+                :disable="getRequestConfigInCentralized === 'all_products'"
+                clickable v-close-popup
+            >
+                <q-item-section>
+                    <q-item-label>Produto</q-item-label>
                 </q-item-section>
             </q-item>
         </q-list>
@@ -60,13 +78,18 @@ const groupBy = async (type) => {
 
 const groupByText = computed(() => {
     return getRequestConfigInCentralized.value == "category" ? 'Por categoria' :
-        getRequestConfigInCentralized.value == "company" ? 'Por empresa' :
-            'Agrupar'
+    getRequestConfigInCentralized.value == "company" ? 'Por empresa' :
+    getRequestConfigInCentralized.value == "all_products" ? 'Por produtos' :
+    'Agrupar'
 })
 </script>
 <style scoped>
+
+
+/* q-btn-dropdown pode ter um border com a cor: rgba(7, 6, 6, 0.24)*/
+
 .q-btn-dropdown {
-    border: 1px solid rgba(7, 6, 6, 0.24);
+    border: 1px solid #e2e8f0;
     order: 2;
     border-radius: 100px;
     width: fit-content;
@@ -84,6 +107,27 @@ const groupByText = computed(() => {
 .q-btn-dropdown :deep(span .text-center)
 {
     font-size: clamp(10px, 2.7vw, 14px); 
+}
+
+.q-item :deep(.q-item__label) {
+    font-weight: 400;
+}
+
+.q-item:first-child {
+    min-height: 0px;
+    padding: 0px 16px;
+}
+
+p {
+    margin: 0.7rem 0px 0.45rem 0px;
+    font-weight: 500;
+}
+
+.divider {
+    margin: 5px 0px;
+    width: 100%;
+    height: 1px;
+    background: #e2e8f0;
 }
 
 @media ( min-width: 640px ) {

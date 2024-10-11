@@ -101,7 +101,7 @@ try {
 
 .inner .q-btn:last-child {
     background: none !important;
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
     transition: background-color 250ms ease;
 
     span,

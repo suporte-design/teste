@@ -322,17 +322,25 @@ export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
     const { is_dashboard_centralized } = dashboard_centralized;
     const { current_page, endpoint_type, parent_ids} = selected_favorites;
 
+    const page = endpoint_type == 'all_products' ? current_page : 1
+
     const payload = {
         favorites: 1,
-        page: current_page,
+        page: page,
         parent_ids: is_dashboard_centralized ? parent_ids : state.parent_ids,
     };
 
-    // Define as configurações da requisição de acordo com a forma de Agrupar selecionada em ( actionsButtons.vue )
+
+    /** 
+     * Define as configurações da requisição de acordo com a forma de Agrupar selecionada em ( actionsButtons.vue )
+     * Ou do padrão default do Dash Centralizado ( all_products ) e no Dash da Marca ( category ), confira no arquivo index.vue
+    */
     const requestConfig = 
         endpoint_type === 'company' ? services.my_lists.getProductsByCompany :
         endpoint_type === 'category' ? services.my_lists.getProductsByCategory :
-        services.my_lists.getProducts; // Default
+        endpoint_type === 'all_products' ? services.my_lists.getProducts :
+        services.my_lists.getProducts
+
 
     return requestConfig(payload)
     .then((output) => {

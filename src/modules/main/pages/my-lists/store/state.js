@@ -34,7 +34,7 @@ export default {
         current_page: 1,
         pagination: null,
         is_loading: false,
-        endpoint_type: 'default', // default, company ou category
+        endpoint_type: 'all_products', // all_products, company ou category
         parent_ids: [],
     },
 }

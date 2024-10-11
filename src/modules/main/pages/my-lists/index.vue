@@ -48,11 +48,12 @@ const { partner, influencer } = useGetters({
 })
 
 const {
-    setParentsIDs, setInfluencerID, setDashboardCentralized
+    setParentsIDs, setInfluencerID, setDashboardCentralized, setRequestConfigSelectedFavoritesList
 } = useActions({
     setParentsIDs: 'my_lists/setParentsIDs',
     setInfluencerID: 'my_lists/setInfluencerID',
-    setDashboardCentralized: "my_lists/setDashboardCentralized",
+    setDashboardCentralized: 'my_lists/setDashboardCentralized',
+    setRequestConfigSelectedFavoritesList: 'my_lists/setRequestConfigSelectedFavoritesList'
 })
 
 watch(partner, async (newValue) => {
@@ -62,6 +63,13 @@ watch(partner, async (newValue) => {
 
         if (partner.value?.slug === "flipnet") {
             setDashboardCentralized(true)
+
+            /* No dash centralizado, exibe inicialmente a lista de todos os Produtos Selecionados */
+            setRequestConfigSelectedFavoritesList('company') 
+        } else {
+
+            /* No dash da empresa, exibe inicialmente os produtos ordenados por Categorias */
+            setRequestConfigSelectedFavoritesList('category')
         }
     }
 }, { immediate: true })
