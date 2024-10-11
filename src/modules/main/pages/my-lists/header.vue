@@ -9,10 +9,6 @@
             />
         </div>
         <div class="header-center">
-            <p>
-                Os produtos abaixo serão exibidos na sua lojinha. Você pode adicionar novos produtos clicando em
-                <strong>Adicionar favoritos</strong>, ou caso deseje remover, clique no coração, localizado acima do item.
-            </p>
         </div>
     </div>
 </template>
@@ -44,6 +40,7 @@ h1 {
     margin-top: 5px;
     position: relative;
     display: flex;
+    display: none !important;
     justify-content: space-between;
 }
 

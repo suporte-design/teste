@@ -15,6 +15,7 @@ export const getCompaniesIDsInCentralized = ({ dashboard_centralized }) =>
 export const getCompaniesFilterInCentralized = ({ dashboard_centralized }) => 
     dashboard_centralized?.companies_filter;
 
+
 export const getRequestConfigInCentralized = ({ selected_favorites }) => 
     selected_favorites?.endpoint_type
 

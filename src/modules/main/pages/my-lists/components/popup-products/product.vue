@@ -14,12 +14,12 @@
                 <p 
                     :class="promotionalPriceIsDifferentFromTheOriginal ? 'sale-price-exists' : ''" 
                     class="price_ref"
-                    v-text="price(product.price_ref)"
+                    v-text="formatPrice(product.price_ref)"
                 />
                 <p 
                     v-if="promotionalPriceIsDifferentFromTheOriginal"
                     class="sale-price"
-                    v-text="price(product.sale_price)"
+                    v-text="formatPrice(product.sale_price)"
                 />
             </div>
         </div>
@@ -29,6 +29,7 @@
 import { computed, defineProps, ref, watch } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
+import { formatPrice } from '../../helpers/formatPrice';
 
 const props = defineProps({
     product: {
@@ -91,11 +92,6 @@ const tagText = computed(() => {
 
 
 //METHODS
-
-const price = (price) => {
-    return `R$ ${Number(price).toFixed(2)}`
-}
-
 
 // Adiciona o produto ao array de produtos selecionados ( Enquanto a multipla seleção de produtos estiver ativo )
 const addProductInAllSelected = () => {

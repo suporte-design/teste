@@ -1,4 +1,4 @@
-import { sanitizedPayloadProducts } from "../functions/sanitizedPayloadProducts";
+import { sanitizedPayloadProducts } from "../helpers/sanitizedPayloadProducts";
 import * as types from "./mutations-types";
 import services from "@/shared/http";
 
@@ -52,7 +52,7 @@ export const setAllCompaniesInCentralized = ({ commit, dispatch }, payload) => {
 
 
 
-/* ==== INICIO: Essas actions são usadas apenas na Lists de favoritos selecionados ==== */
+/* ==== INICIO: Essas actions são usadas apenas na Lista de favoritos selecionados ==== */
 
 export const setRequestConfigSelectedFavoritesList = ({ commit }, payload) => {
     commit(types.SET_REQUEST_CONFIG_IN_CENTRALIZED, payload);
@@ -62,7 +62,7 @@ export const setLoadingInSelectedFavoritesList = ({ commit }, payload) => {
     commit(types.SET_LOADING_IN_SELECTED_FAVORITES_LIST, payload);
 };
 
-/* ==== FIM: Essas actions são usadas apenas na Lists de favoritos selecionados ==== */
+/* ==== FIM: Essas actions são usadas apenas na Lista de favoritos selecionados ==== */
 
 
 
@@ -325,7 +325,7 @@ export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
     const payload = {
         favorites: 1,
         page: current_page,
-        parent_ids: is_dashboard_centralized ? parent_ids : state.parent_ids ,
+        parent_ids: is_dashboard_centralized ? parent_ids : state.parent_ids,
     };
 
     // Define as configurações da requisição de acordo com a forma de Agrupar selecionada em ( actionsButtons.vue )

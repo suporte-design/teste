@@ -11,7 +11,7 @@
     ref="tooltipTarget"
   >
     <q-tooltip v-model="tooltipVisible" class="bg-dark" persistent :offset="[5, 5]" max-width="350px">
-      <span v-text="$t(tooltip_message)" :style="isMobile ? 'font-size: 0.9rem' : 'font-size: 0.8rem !important'" />
+      <span v-html="$t(tooltip_message)" :style="isMobile ? 'font-size: 0.9rem' : 'font-size: 0.8rem !important'" />
     </q-tooltip>
   </q-btn>
 </template>

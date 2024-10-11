@@ -14,7 +14,7 @@
                     class="btn-remove-favorite" 
                     role="button"
                 >
-                    <q-icon name="favorite" size="1.3rem" />
+                    <q-icon name="favorite" :size="iconSize" />
                     <q-tooltip v-if="$q.screen.gt.sm">
                         Remover dos favoritos
                     </q-tooltip>
@@ -24,7 +24,7 @@
                     class="btn-share" 
                     role="button"
                 >
-                    <q-icon name="shared" size="1.3rem" />
+                    <q-icon name="shared" :size="iconSize" />
                     <q-tooltip v-if="$q.screen.gt.sm">
                     Compartilhar
                     </q-tooltip>
@@ -41,18 +41,25 @@
             <div class="product-body">
                 <small v-text="productCategory" />
                 <h4 v-text="product.name" />
+                <p 
+                    class="price_ref"
+                    v-text="formatPrice(product.price_ref)"
+                />
             </div>
         </a>
     </div>
 </template>
 <script setup>
 import { computed, defineProps, ref, defineAsyncComponent } from 'vue';
+import { useQuasar } from 'quasar';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import { useQuasar } from 'quasar';
 import { checkIfNativeSharingIsAvailable, nativeSharing } from "@/shared/helpers/share"
+import { formatPrice } from '../../helpers/formatPrice';
 
+// Components
 const shareMenu = defineAsyncComponent(() => import('@/modules/main/components/shareMenu.vue'));
+// Components
 
 const props = defineProps({
     product: {
@@ -99,6 +106,8 @@ const removeFavorite = async () => {
     }
 }
 
+
+const iconSize = computed(() => $q.screen.lt.md ? '1.1rem' : '1.3rem')
 
 
 /**
@@ -154,6 +163,10 @@ const productCategory = computed(() => {
     padding: 0px 0.55rem 0.2rem 0.55rem
 }
 
+.product-body .price_ref {
+    margin: 0px 0px 5px 0px;
+}
+
 .btn-remove-favorite, 
 .btn-share
 {
@@ -162,7 +175,7 @@ const productCategory = computed(() => {
 
 .btn-remove-favorite {
     position: absolute;
-    left: 0.3rem;
+    left: 0.4rem;
     top: 0.3rem;
     z-index: 5;
 }
@@ -178,7 +191,7 @@ const productCategory = computed(() => {
 }
 
 .btn-share {
-    right: 0.3rem;
+    right: 0.4rem;
     position: absolute;
     top: 0.3rem;
 }
@@ -189,7 +202,7 @@ a :deep(.q-icon) {
 
 .q-img {
     width: 120px;
-    height: 150px;
+    height: 130px;
     margin: 0px auto 8px auto;
     display: flex;
 }
@@ -202,16 +215,15 @@ small {
 }
 
 h4 {
-    font-size: clamp(12px, 3.5vw, 14px);
+    font-size: clamp(10px, 3vw, 14px);
     font-weight: 400;
     line-height: 1.3;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     text-overflow: ellipsis;
-    height: calc(3 * 1.35em);
+    height: calc(2 * 1.2em);
     -webkit-box-orient: vertical;
     overflow: hidden;
-    min-height: 2rem;
 }
 
 p {
@@ -252,6 +264,10 @@ p.sale-price {
 @media ( min-width: 640px ) {
     .product {
         width: 200px;
+    }
+
+    .q-img {
+        height: 150px;
     }
 }
 </style>

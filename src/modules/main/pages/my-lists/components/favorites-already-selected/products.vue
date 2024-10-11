@@ -5,8 +5,7 @@
         class="q-mb-lg"
     />
 
-    <div v-if="getSelectedFavoritesList">
-        <div v-if="getSelectedFavoritesList.length > 0" class="products-container"
+        <div v-if="getSelectedFavoritesList?.length" class="products-container"
             :class="{ 'flipnet-opacity': isLoadingInSelectedFavoritesList }">
 
             <Toolbar />
@@ -38,7 +37,6 @@
         <div v-else class="no-products">
             Nenhum favorito encontrado! Comece a adicionar clicando em <strong>Adicionar favoritos</strong>
         </div>
-    </div>
 </template>
 <script setup>
 import { useActions, useGetters } from 'vuex-composition-helpers';
@@ -62,13 +60,12 @@ const {
 
 const {
     getSelectedFavoritesList, getPaginationFavoriteProductsSelected, getIsAddingProductToFavorites,
-    isDashboardCentralized, getCompaniesIDsInCentralized, isLoadingInSelectedFavoritesList
+    isDashboardCentralized, isLoadingInSelectedFavoritesList
 } = useGetters({
     getSelectedFavoritesList: 'my_lists/getSelectedFavoritesList',
     getPaginationFavoriteProductsSelected: 'my_lists/getPaginationFavoriteProductsSelected',
     getIsAddingProductToFavorites: 'my_lists/getIsAddingProductToFavorites',
     isDashboardCentralized: 'my_lists/isDashboardCentralized',
-    getCompaniesIDsInCentralized: 'my_lists/getCompaniesIDsInCentralized',
     isLoadingInSelectedFavoritesList: 'my_lists/isLoadingInSelectedFavoritesList'
 })
 
@@ -84,15 +81,16 @@ watch(() => getIsAddingProductToFavorites.value, (newValue) => {
     }
 })
 
-watch(getCompaniesIDsInCentralized, (newValue) => {
-    if ( newValue?.length > 0 ) {
-        console.log(true)
-    }
-})
 
+/**
+ * Se existir algum item com product_id, significa que não há ordernação ativa ( por empresa ou categ ),
+ * Caso contrário, a lista de produtos está ordernada por Empresas ou Categorias.
+ * @returns {boolean} True caso seja uma lista simples, sem ordernação. False caso seja uma lista ordenada ( Por empresa ou categ )
+ */
 const isDefault = computed(() => {
     return getSelectedFavoritesList.value.every(product => product?.product_id)
 })
+
 
 // ================== METHODS =========================
 

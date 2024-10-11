@@ -61,7 +61,7 @@ const groupBy = async (type) => {
 const groupByText = computed(() => {
     return getRequestConfigInCentralized.value == "category" ? 'Por categoria' :
         getRequestConfigInCentralized.value == "company" ? 'Por empresa' :
-            'Agrupar por'
+            'Agrupar'
 })
 </script>
 <style scoped>
@@ -74,6 +74,10 @@ const groupByText = computed(() => {
     line-height: 0px !important;
     min-height: auto !important;
     padding: 2px 15px !important;
+}
+
+.q-btn-dropdown:hover {
+    background-color: #f8fafc
 }
 
 .q-btn-dropdown :deep(span),

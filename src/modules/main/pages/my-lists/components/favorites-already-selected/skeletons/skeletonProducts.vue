@@ -1,11 +1,34 @@
 <template>
     <div class="products-container">
+        <div class="action-buttons">
+            <q-skeleton type="text" />
+            <q-skeleton />
+        </div>
         <div class="products">
             <q-skeleton class="product" v-for="index in 10" :key="index" />
         </div>
     </div>
 </template>
 <style scoped>
+.products-container {
+    padding: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.action-buttons .q-skeleton:first-child {
+    width: 200px;
+}
+
+.action-buttons .q-skeleton:last-child {
+    padding: 2px 15px !important;
+}
+
 .products {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -21,17 +44,23 @@
 }
 
 @media (min-width: 640px) {
-    .products-container {
-        display: grid;
-        justify-content: center;
-    }
-
     .product {
         width: 200px;
     }
 
     .products {
         grid-template-columns: repeat(4, 1fr);
+    }
+
+    .action-buttons .q-skeleton:first-child {
+        width: 250px;
+        height: 50px;
+    }
+
+    .action-buttons .q-skeleton:last-child {
+        width: 150px;
+        height: 30px;
+        border-radius: 100px;
     }
 }
 

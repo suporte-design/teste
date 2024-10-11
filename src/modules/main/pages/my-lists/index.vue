@@ -1,6 +1,6 @@
 <template>
     <div class="q-gutter-y-md container">
-        <q-card class="q-pa-lg">
+        <q-card>
             <Header />
         </q-card>
         <q-card>
@@ -85,6 +85,10 @@ watch(partner, async (newValue) => {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important;
 }
 
+.q-card:first-child {
+    padding: 8px 0px 8px 15px;
+}
+
 .q-tab-panels :deep(.q-tab-panel) {
     padding: 10px
 }
@@ -109,5 +113,9 @@ watch(partner, async (newValue) => {
     .q-tab-panels :deep(.q-tab-panel) {
         padding: 16px
     }
+
+    .q-card:first-child {
+        padding: 15px 15px 15px 16px;
+    }    
 }
 </style>
