@@ -157,7 +157,7 @@ try {
 .products-container {
     border: 1px solid #e2e8f0;
     border-radius: 1rem;
-    padding: 30px;
+    padding: 15px;
 }
 
 .products .default {
@@ -207,6 +207,10 @@ try {
 }
 
 @media (min-width: 768px) {
+    .products-container {
+        padding: 30px;
+    }
+
     .products .default,
     .products .products-by-category
     {

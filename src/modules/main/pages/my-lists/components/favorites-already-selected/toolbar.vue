@@ -1,6 +1,6 @@
 <template>
     <div class="flex">
-        <p>Meus Favoritos</p>
+        <div>Meus Favoritos</div>
         <GroupBy />
     </div>
 </template>
@@ -13,9 +13,9 @@
     align-items: center;
 }
 
-p {
+.flex > div {
     text-align: left;
-    font-size: clamp(18px, 4vw, 26px);
+    font-size: clamp(16px, 4vw, 26px);
     font-weight: 400;
     margin: 0px;
 }

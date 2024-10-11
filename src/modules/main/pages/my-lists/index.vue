@@ -85,6 +85,10 @@ watch(partner, async (newValue) => {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important;
 }
 
+.q-tab-panels :deep(.q-tab-panel) {
+    padding: 10px
+}
+
 .favorites-list {
     margin-top: 30px;
 }
@@ -99,5 +103,11 @@ watch(partner, async (newValue) => {
 
 :deep(.text-primary) {
     color: var(--primary-custom-color) !important
+}
+
+@media ( min-width: 640px ) {
+    .q-tab-panels :deep(.q-tab-panel) {
+        padding: 16px
+    }
 }
 </style>

@@ -29,6 +29,13 @@
                     Compartilhar
                     </q-tooltip>
                 </a>
+
+                <shareMenu 
+                    ref="refShareMenu" 
+                    :title="product.name"
+                    :link="product.shared_link"
+                />
+
                 <q-img :src="product.full_url" loading="lazy" />
             </div>
             <div class="product-body">
@@ -39,10 +46,13 @@
     </div>
 </template>
 <script setup>
-import { computed, defineProps, ref } from 'vue';
+import { computed, defineProps, ref, defineAsyncComponent } from 'vue';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { useQuasar } from 'quasar';
+import { checkIfNativeSharingIsAvailable, nativeSharing } from "@/shared/helpers/share"
+
+const shareMenu = defineAsyncComponent(() => import('@/modules/main/components/shareMenu.vue'));
 
 const props = defineProps({
     product: {
@@ -54,6 +64,7 @@ const props = defineProps({
 const $q = useQuasar();
 
 const isLoading = ref(false);
+const refShareMenu = ref(null);
 
 const { removeProductsFromFavorite, fetchSelectedFavoritesList } = useActions({
     removeProductsFromFavorite: 'products/removeProductsFromFavorite',
@@ -88,20 +99,38 @@ const removeFavorite = async () => {
     }
 }
 
+
+
+/**
+ * Função para compartilhar um produto.
+ * 
+ * Verifica se o compartilhamento nativo está disponível no dispositivo. 
+ * Se disponível, utiliza a funcionalidade de compartilhamento nativo. 
+ * Caso contrário, abre um menu de compartilhamento customizado.
+*/
 const sharedProduct = async () => {
-    try {
-        navigator.share({
-            title: props.product.name,
-            text: `${props.product.name}: ${props.product.shared_link}` 
-        })
-    } catch (error) {
-        console.log('Houve um erro ao compartilhar produto')
+    if ( checkIfNativeSharingIsAvailable() ) {
+        try {
+            nativeSharing({
+                title: props.product.name,
+                text: `${props.product.name}: ${props.product.shared_link}` 
+            })
+        } catch (error) {
+           notifyInfo('Houve um erro ao compartilhar o produto')
+        }
+    } else {
+        refShareMenu.value.openMenu(event.currentTarget)
     }
 }
 
+
+/** Retorna o nome da 'Categoria'. Se estiver no DashCentralizado retorna o slug da company,
+* caso contrário retorna o Nome da Categoria do Produto
+*/
 const productCategory = computed(() => {
     return isDashboardCentralized.value ? props.product.parent_slug : props.product.category_title   
 })
+
 
 </script>
 <style scoped>
