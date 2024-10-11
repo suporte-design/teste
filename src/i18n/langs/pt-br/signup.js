@@ -58,6 +58,7 @@ export default {
 
   parameterized_registration: {
     not_long: "Falta pouco!",
+    data_pending: "Dados em análise!",
     steps: {
       address_step: "Endereço",
       pf_or_pj_step_PF: "Dados PF",

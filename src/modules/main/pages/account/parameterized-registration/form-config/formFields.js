@@ -26,7 +26,7 @@ export const getAndFormatBankList = () => {
 export const formFields = [
   {
     step: "address_step",
-    label: "Por favor, informe seu CEP:",
+    label: "Por favor, digite seu endereço:",
     fields: [
       {
         name: "end_cep",
@@ -91,7 +91,7 @@ export const formFields = [
   },
   {
     step: "pf_or_pj_step",
-    label: t("account.parameterized_registration.pf_pj_helper"),
+    label: null,
     fields: [
       {
         name: "pf_rg",

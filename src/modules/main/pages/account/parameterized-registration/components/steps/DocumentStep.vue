@@ -1,14 +1,11 @@
 <template>
-  <div
-    class="q-mb-md text-center"
-    v-html="'Será necessário o upload de alguns documentos.'"
-  />
   <div v-show="formatOptions(docTypes).length">
-    <q-card flat bordered class="q-pa-sm bg-grey-3 text-center">
-      <div>Selecione um arquivo no formato permitido:</div>
-      <b>.PDF, .PNG, .JPEG, .JPG</b>
+    <q-card flat bordered class="q-pa-sm bg-grey-3">
       <div class="text-red" v-show="formatOptions(docTypes).length">
-        <ul style="font-size: 9pt">
+        <div class="text-center text-black">
+          Documentos pendentes para aprovação:
+        </div>
+        <ul style="font-size: 9pt; margin-left: -20px;">
           <li
             v-for="(doc, i) in formatOptions(docTypes)"
             :key="i"
@@ -21,11 +18,14 @@
     <div class="q-mt-md">
       <q-btn
         color="black"
-        label="Enviar Documentos"
+        label="Enviar Documento"
         icon="cloud_upload"
         class="full-width"
         @click="() => (showModal = true)"
       />
+      <div class="text-grey q-mt-sm" style="font-size: 9pt">
+        Formatos permitidos: .PDF, .PNG, .JPEG, .JPG
+      </div>
     </div>
   </div>
 
@@ -103,7 +103,7 @@ defineProps({
   isLastStep: {
     type: Boolean,
     required: true,
-  }
+  },
 });
 
 const showModal = ref(false);
