@@ -31,7 +31,7 @@ export default {
     observation: "Observações:",
 
     // docs side
-    modal_title: "Enviar documentos",
+    modal_title: "Enviar documento",
     no_docs: "Você já enviou todos os documentos necessários.",
     no_docs_submitted: "Você ainda não enviou nenhum documento.",
     tip_1: "Selecione o tipo de documento que deseja realizar upload;",
@@ -93,6 +93,6 @@ export default {
   parameterized_registration: {
     pf_pj_helper:
       "<b>Se você optar pelo modelo de recebimento como pessoa física ou não puder gerar uma nota fiscal, usaremos esses dados para o pagamento como pessoa física.",
-    select_pix_or_account: "Selecione o tipo de pagamento:",
+    select_pix_or_account: "Selecione a conta/Pix para recebimento de valores:",
   },
 };

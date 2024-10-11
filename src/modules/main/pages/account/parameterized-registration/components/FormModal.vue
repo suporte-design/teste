@@ -6,8 +6,11 @@
     transition-hide="scale"
   >
     <q-card style="width: 470px" class="dialog-form">
+      <div class="text-center q-mt-md">
+        <img :src="parent.logo_foto_link" :alt="parent.nome" style="width: 160px;" />
+      </div>
       <!-- Step Progress Bar -->
-      <q-card-section v-if="Object.keys(formSteps).length">
+      <q-card-section v-if="Object.keys(formSteps).length" style="margin-top: -20px;">
         <div
           class="text-h5 text-weight-bold text-center q-pa-md"
           v-html="$t('signup.parameterized_registration.not_long')"

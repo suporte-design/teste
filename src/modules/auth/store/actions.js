@@ -193,7 +193,11 @@ export const fetchUserAction = ({ dispatch }) => {
 
         /** Esse é o fluxo correto para o redirecionamento */
         if (partner.approved == 1) localStorage.removeItem("hasPendDoc");
-        else if (partner.has_pend == 1 || partner.has_pend == 2) {
+        else if (
+          partner.has_pend == 1 ||
+          partner.has_pend == 2 ||
+          partner.is_pending_data == true // Caso o parceiro ainda esteja pendente de preenchimento de dados
+        ) {
           localStorage.setItem("hasPendDoc", partner.has_pend);
           if (!pathName.includes("/complete-your-registration"))
             redirectPartner("/complete-your-registration");
