@@ -7,7 +7,7 @@
   >
     <q-card style="width: 470px" class="dialog-form">
       <div class="text-center q-mt-md">
-        <img :src="parent.logo_foto_link" :alt="parent.nome" style="width: 160px;" />
+        <img :src="parent.logo_foto_link" :alt="parent.nome" style="width: 120px;" />
       </div>
       <!-- Step Progress Bar -->
       <q-card-section v-if="Object.keys(formSteps).length" style="margin-top: -20px;">

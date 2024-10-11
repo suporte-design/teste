@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-html="headContent" class="text-center" />
+    <div v-html="headContent" class="text-center q-mb-md" />
 
     <div class="q-mt-sm" v-for="field in fields" :key="field.name">
       <p class="input-label">{{ field.label }}</p>

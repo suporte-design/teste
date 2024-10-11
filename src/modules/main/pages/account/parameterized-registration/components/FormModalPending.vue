@@ -10,7 +10,7 @@
         <img
           :src="parent.logo_foto_link"
           :alt="parent.nome"
-          style="width: 160px"
+          style="width: 120px"
         />
       </div>
       <!-- Step Progress Bar -->

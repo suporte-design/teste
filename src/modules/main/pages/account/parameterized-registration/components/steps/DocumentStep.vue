@@ -5,7 +5,7 @@
         <div class="text-center text-black">
           Documentos pendentes para aprovação:
         </div>
-        <ul style="font-size: 9pt">
+        <ul style="font-size: 9pt; margin-left: -20px;">
           <li
             v-for="(doc, i) in formatOptions(docTypes)"
             :key="i"
