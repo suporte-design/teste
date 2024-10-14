@@ -2,8 +2,13 @@
     <div class="filter" v-if="Object.keys(getFilters).length">
         <div class="filters">
             <div v-for="({ data, label }, key ) in getFilters" :key="key">
-                <q-expansion-item :header-inset-level="1" expand-separator class="filter-child" :label="label"
-                    default-closed>
+                <q-expansion-item 
+                    :header-inset-level="1" 
+                    expand-separator 
+                    class="filter-child" 
+                    :label="label"
+                    :default-opened="expansionItemVisibilityState"
+                >
     
                     <div v-if="key !== 'price_range'">
                         <div class="column" v-if="Array.isArray(data)">
@@ -75,58 +80,41 @@
             </div>
         </div>
 
-        <div class="action-buttons">
-            <q-btn 
-                v-if="showButtonClearFilters" 
-                @click="clearFilters" 
-                class="button-clear-filters" 
-                outline
-                label="Limpar filtros"
-            />
-            <q-btn 
-                @click="buttonFiltered" 
-                class="button-filtered" 
-                color="primary" border
-                label="Filtrar"
-            />
-        </div>
+        <SidebarActionButtons
+            :clearActiveCheckboxes="clearActiveCheckboxes"
+        />
     </div>
 </template>
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import { useQuasar } from 'quasar';
 
-const $q = useQuasar();
+import SidebarActionButtons from "./sidebar-components/sidebarActionButtons.vue";
 
 const {
-    fetchFilters, setIndividualFilters, fetchProductsAndFilters, setLoading, setOrderBy,
-    setDrawer, setSelectedAllProducts, setFilterKeys, setPriceRange, resetFiltersPayloads,
-    setFetchingFilters
+    fetchFilters, setIndividualFilters, setFilterKeys, setPriceRange,
+    setParentsIDs, setFetchingFilters, setParentIDToFetchFilters
 } = useActions({
     fetchFilters: 'my_lists/fetchFilters',
     setIndividualFilters: 'my_lists/setIndividualFilters',
-    fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setLoading: 'my_lists/setLoading',
-    setOrderBy: 'my_lists/setOrderBy',
-    setDrawer: 'my_lists/setDrawer',
-    setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setFilterKeys: 'my_lists/setFilterKeys',
     setPriceRange: 'my_lists/setPriceRange',
-    resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setFetchingFilters: 'my_lists/setFetchingFilters'
+    setParentsIDs: 'my_lists/setParentsIDs',
+    setFetchingFilters: 'my_lists/setFetchingFilters',
+    setParentIDToFetchFilters: 'my_lists/setParentIDToFetchFilters'
 })
 
 const { 
-    partner, getFilters, getResearchingProduct, getFilterKeys, getPriceRange,
-    getIndividualFilters
+    partner, getFilters, getResearchingProduct, getFilterKeys,
+    isDashboardCentralized, getCompaniesIDsInCentralized, hasFiltersInPayload,
  } = useGetters({
     partner: 'partner/getPartner',
     getFilters: 'my_lists/getFilters',
     getResearchingProduct: 'my_lists/getResearchingProduct',
     getFilterKeys: 'my_lists/getFilterKeys',
-    getPriceRange: 'my_lists/getPriceRange',
-    getIndividualFilters: 'my_lists/getIndividualFilters'
+    isDashboardCentralized: 'my_lists/isDashboardCentralized',
+    getCompaniesIDsInCentralized: 'my_lists/getCompaniesIDsInCentralized',
+    hasFiltersInPayload: 'my_lists/hasFiltersInPayload',
 })
 
 const modelIndividualFilters = ref({});
@@ -141,17 +129,27 @@ const searchQueriesObject = ref({}); // Para filtros que são objetos (e.g., age
 
 // Armazena o estado de "Ver mais" ou "Ver menos" para cada filtro
 const showAll = ref({});
-const showButtonClearFilters = ref(false);
 
 
 // Ouve os checkbox para adicionar/remover
 // Esse ouve apenas do tipo array ( ex: categories e brands )
 watch(modelIndividualFilters, (newValue) => {
-     // Pega os filtros que já estão salvos, e junta em um só obj
-     const updatedFilterKeys = Object.assign({}, getFilterKeys.value, newValue);
+     // Faz uma cópia de newValue e remove a propriedade 'companies'
+     const { companies, ...filteredNewValue } = newValue;
 
-    setIndividualFilters(newValue);
-    setFilterKeys(updatedFilterKeys)
+    // Pega os filtros que já estão salvos, e junta em um só obj
+    const updatedFilterKeys = Object.assign({}, getFilterKeys.value, filteredNewValue);
+
+    // Atualiza os filtros individuais sem a chave 'companies'
+    setIndividualFilters(filteredNewValue);
+
+    setFilterKeys(updatedFilterKeys);
+
+    // Verifica se está no dash centralizado
+    // E define as companies selecionadas nos checkbox
+    if ( isDashboardCentralized.value ) {
+        setSelectedCompaniesInPayload(companies)
+    }
 }, { deep: true });
 
 
@@ -164,41 +162,44 @@ watch(modelFilterKeys, (newValue) => {
     setFilterKeys(updatedFilter)
 }, { deep: true })
 
+
 // Se o usuário pesquisar usando o q-input 'Busque por produtos', remove os checkbox ativos
 watch(getResearchingProduct, (newValue) => {
-    if (newValue) clearActiveCheckboxes();
+    if (newValue && !hasFiltersInPayload) clearActiveCheckboxes();
 })
+
 
 // Cria um model para cada chave de filtro (como categories, brands, price_range)
 watch(() => getFilters.value, (filters) => {
-    if (filters)
+
+    if (filters) {
         for (const key in filters) {
 
+        const { data } = filters[key];
+
+        if (Array.isArray(data)) { // Categories, Brands, Companies
+
+            modelIndividualFilters.value[key] = modelIndividualFilters.value[key] || [];
+            
+        } else if (typeof data === 'object' && key !== 'price_range') { // Age, Gender
+
+            modelFilterKeys.value[key] = modelFilterKeys.value[key] || [];
+
+        } 
+
+        if ( key === 'price_range' ) {
             const { data } = filters[key];
 
-            if (Array.isArray(data)) { // Categories, Brands
+            minPrice.value = data.min_price;
+            maxPrice.value = data.max_price;
 
-                modelIndividualFilters.value[key] = modelIndividualFilters.value[key] || [];
-                
-            } else if (typeof data === 'object' && key !== 'price_range') { // Age, Gender
-
-                modelFilterKeys.value[key] = modelFilterKeys.value[key] || [];
-
-            } 
-            
-            if ( key === 'price_range' ) {
-                const { data } = filters[key];
-
-                minPrice.value = data.min_price;
-                maxPrice.value = data.max_price;
-
-                modelRangePrice.value = {
-                    min: minPrice.value,
-                    max: maxPrice.value
-                };
-            }
+            modelRangePrice.value = {
+                min: minPrice.value,
+                max: maxPrice.value
+            };
         }
-
+        }
+    }
 }, { deep: true });
 
 
@@ -222,6 +223,15 @@ const filteredItemsArray = computed(() => {
   return result;
 });
 
+
+const expansionItemVisibilityState = computed(() => {
+    if ( isDashboardCentralized.value ) {
+        return true
+    }
+
+    return false
+})
+
 // Filtra itens que são objetos com base na pesquisa
 const filteredItemsObject = computed(() => {
   const result = {};
@@ -230,12 +240,9 @@ const filteredItemsObject = computed(() => {
     
     const { data } = getFilters.value[key];
 
-    // Verifica se o dado é um objeto
     if (typeof data === 'object' && !Array.isArray(data) && key !== 'price_range' ) {
 
       const query = searchQueriesObject.value[key]?.toLowerCase() || '';
-
-      console.log('QueryObject', query)
 
       result[key] = Object.entries(data).filter(
         item => item[1] && item[1].toLowerCase().includes(query) 
@@ -252,7 +259,18 @@ const filteredItemsObject = computed(() => {
 
 
 
-// METHODS
+// METHODS ================================================================================================
+
+const setSelectedCompaniesInPayload = (companies) => {
+
+    setFetchingFilters(true)
+
+    const companiesIDs = companies?.length ? 
+    [ ...companies, partner.value?.id ] : 
+    [ ...getCompaniesIDsInCentralized.value ]
+
+    setParentsIDs(companiesIDs)
+}
 
 // Função para alternar o estado de exibição do botão 'Ver mais' de cada filtro
 const toggleShowAll = (key) => showAll.value[key] = !showAll.value[key];
@@ -269,28 +287,9 @@ const getVisibleItemsArray = (key) => {
 };
 
 
-
-// Função para obter itens visíveis filtrados de arrays
+// Função para obter itens visíveis filtrados de objetos
 const getVisibleItemsObject = (key) => filteredItemsObject.value[key] || [];
 
-
-// Alterna a visibilidade do botão 'Limpar filtros', verificando se algum dos filtros está ativo
-// Se algum dos filtros tiver valor, mostra o botão, caso contrário, não
-const hasFiltersInPayload = () => {
-
-    if ( !getPriceRange.value && !getFilterKeys.value && !getIndividualFilters.value ) return;
-
-    if ( 
-        Object.entries(getPriceRange.value).length ||
-        Object.entries(getFilterKeys.value).length ||
-        Object.entries(getIndividualFilters.value).length
-    ) {
-        showButtonClearFilters.value = true
-    } else {
-        showButtonClearFilters.value = false
-    }
-    
-}
 
 // Metodo disparado sempre que há alteração no input price_range
 const changedPriceRange = () => {
@@ -301,50 +300,6 @@ const changedPriceRange = () => {
 
     setPriceRange(priceRangeObj);
 };
-
-// Função disparada quando clica em 'Limpar Filtros'
-const clearFilters = async () => {
-    resetFiltersPayloads()
-    setFetchingFilters(true)
-
-    try {
-        setLoading(true)
-
-        await fetchProductsAndFilters()
-
-        setDrawer(false) // Após limpar os filtros, fecha o menu lateral no mobile
-
-        clearActiveCheckboxes()
-
-    } finally {
-
-        showButtonClearFilters.value = false;
-        setFetchingFilters(false)
-        setLoading(false)
-    }
-}
-
-
-// Função disparada quando clica em 'filtrar'
-const buttonFiltered = async () => {
-    
-    if ($q.screen.lt.md) { // Em telas menores, fecha o menu após clicar em filtrar
-        setDrawer(false)
-    }
-
-    setOrderBy({})
-    setSelectedAllProducts([])
-    setLoading(true)
-
-    try {
-        await fetchProductsAndFilters()
-    } catch (error) {
-        console.error('Erro ao buscar produtos', error)
-    } finally {
-        setLoading(false)
-        hasFiltersInPayload()
-    }
-}
 
 // Função para desmarcar todos os checkboxes
 const clearActiveCheckboxes = () => {
@@ -361,6 +316,8 @@ const clearActiveCheckboxes = () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
+    setParentIDToFetchFilters(partner.value?.id)
+
     const payload = {
         parent_id: [partner.value?.id],
         params: ""
@@ -374,7 +331,6 @@ try {
 onMounted(() => document.body.classList.remove('theme-light-dark'));
 
 onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
-
 </script>
 <style scoped>
 .filter {
@@ -397,7 +353,11 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 .filter-child {
     border-radius: 8px;
     padding: 5px 15px;
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
+}
+
+.filter-child :deep(.q-field__control:before) {
+    border: 1px solid #e2e8f0;
 }
 
 .filter-child .q-input {
@@ -462,39 +422,11 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 
 .btn-see-more {
     margin-top: 7px;
+    transition: background-color 250ms ease ;
 }
 
-.action-buttons {
-    position: sticky;
-    display: grid;
-    padding: 1rem 0px;
-    background-color: #fff;
-    gap: 12px;
-    left: 0;
-    width: 100%;
-    z-index: 2;
-    bottom: 0px;
-}
-
-.button-clear-filters {
-    transition: background-color 250ms ease;
-}
-
-.button-clear-filters :deep(span) {
-    color: var(--primary-custom-color)
-}
-
-.button-clear-filters::before {
-    border: 1px solid var(--primary-custom-color)
-}
-
-.button-clear-filters:hover {
-    background-color: #f7f6f6 !important;
-  
-}
-
-.button-filtered {
-    background: var(--primary-custom-color) !important;
+.btn-see-more:hover {
+    background-color: #f8fafc
 }
 
 @media ( min-width: 768px ) {
@@ -502,10 +434,6 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
         height: 100%;
         overflow: auto;
-    }
-
-    .action-buttons {
-        bottom: 1rem
     }
 }
 

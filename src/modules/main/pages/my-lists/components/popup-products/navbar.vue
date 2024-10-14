@@ -1,8 +1,8 @@
 <template>
-    <div class="header">
+    <div class="navbar">
         <q-linear-progress color="primary" indeterminate v-if="getLoading" />
-        <div class="header-content">
-            <div class="header-inner">
+        <div class="navbar-content">
+            <div class="navbar-inner">
                 <div class="left">
                     <q-img :src="logo" width="80px"/>
                 </div>
@@ -49,30 +49,31 @@ const $q = useQuasar();
 const searchText = ref('');
 
 const { logo, getLoading } = useGetters({
-    // partner: "partner/getPartner",
     getLoading: 'my_lists/getLoading',
     logo: 'partner/getPartnerParentLogo',
 })
 
 const { 
-    fetchProductsAndFilters, setTextSearch, setIndividualFilters,
-    setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts,
-    setFilterKeys, setResearchingProduct, setPriceRange
+    fetchProductsAndFilters, setTextSearch, setFilterLikes, 
+    setOrderBy, setLoading, setSelectedAllProducts,
+    setResearchingProduct
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
-    setIndividualFilters: 'my_lists/setIndividualFilters',
     setFilterLikes: 'my_lists/setFilterLikes',
     setOrderBy: 'my_lists/setOrderBy',
     setLoading: 'my_lists/setLoading',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setFilterKeys: 'my_lists/setFilterKeys',
     setResearchingProduct: 'my_lists/setResearchingProduct',
-    setPriceRange: 'my_lists/setPriceRange'
+    // setFilterKeys: 'my_lists/setFilterKeys',
+    // setPriceRange: 'my_lists/setPriceRange'
+    // setIndividualFilters: 'my_lists/setIndividualFilters',
 })
 
-//METHODS
+
+//METHODS ===============================================================================================
+
 const submitSearch = async () => {
     setLoading(true)
     setResearchingProduct(true)
@@ -86,11 +87,11 @@ const submitSearch = async () => {
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
 
-    setIndividualFilters({})
+    // setIndividualFilters({})
     setOrderBy({})
     setSelectedAllProducts([])
-    setFilterKeys({})
-    setPriceRange({})
+    // setFilterKeys({})
+    // setPriceRange({})
     
     try {
         await fetchProductsAndFilters()
@@ -104,15 +105,15 @@ const submitSearch = async () => {
 
 </script>
 <style scoped>
-    .header {
-        height: 100px;
+    .navbar {
+        height: var(--my-lists_header-height);
     }
 
-    .header-content {
+    .navbar-content {
         padding: 0.5rem 16px
     }
 
-    .header-inner {
+    .navbar-inner {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -131,6 +132,13 @@ const submitSearch = async () => {
 
     .q-field {
         width: 100%
+    }
+
+    .q-input :deep(.q-field__native),
+    .q-input :deep(.q-field__control-container),
+    .q-input :deep(.q-field__control)
+    {
+        height: 46px;
     }
 
     :deep(i), 

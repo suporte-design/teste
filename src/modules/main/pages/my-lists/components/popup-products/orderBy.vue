@@ -76,10 +76,14 @@ const handleOrderBy = async ( field, type ) => {
 </script>
 <style scoped>
     .q-btn {
-        border: 1px solid rgba(0, 0, 0, 0.24);
+        border: 1px solid #e2e8f0;
         border-radius: 100px;
         min-height: fit-content;
         font-weight: normal;
+    }
+
+    .q-btn:hover {
+      background-color: #f8fafc
     }
 
     :deep(.text-primary) {

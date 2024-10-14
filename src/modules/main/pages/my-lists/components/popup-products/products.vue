@@ -58,7 +58,7 @@
                 <div class="products">
                     <Product v-for="( product, index ) in products" :key="index" :product="product" />
                 </div>
-                <pagination
+                <Pagination
                     class="pagination"
                     :resource="getPagination"
                     :repository="handlePageChange"
@@ -75,17 +75,17 @@ import { notifyInfo } from "@/shared/helpers/notify";
 import { useQuasar } from 'quasar';
 
 import Product from './product.vue';
-import OrderBy from './order-by.vue';
+import OrderBy from './orderBy.vue';
 import Pagination from "@/modules/main/components/pagination";
-import NoProducts from './no-products.vue';
-// import Header from './header.vue';
+import NoProducts from './noProducts.vue'
+
 
 const props = defineProps({
     scrollToTop: {
         type: Function,
         required: true
     },
-    activeScrollBoxShadowHeader: {
+    activeScrollBoxShadowNavbar: {
         type: Function
     }
 })
@@ -98,32 +98,32 @@ const labelMultipleSelected = ref('Selecionar todos');
 
 
 const { 
-    partner, getProducts, getPagination, influencer, getCurrentPage,
-    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct
+    getProducts, getPagination, influencer, getCurrentPage,
+    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct,
+    getParentsID
  } = useGetters({
-    partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
     getPagination: 'my_lists/getPagination',
     influencer: 'account/getPartnerAccount',
     getCurrentPage: 'my_lists/getCurrentPage',
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
     getDrawer: 'my_lists/getDrawer',
-    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct'
+    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct',
+    getParentsID: 'my_lists/getParentsID'
 })
 
 const { 
-    fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
+    fetchProducts, setLoading, setCurrentPage, fetchProductsAndFilters, 
+    setSelectedAllProducts, setProductsAsFavorite, setDrawer, setIsAddingProductToFavorites
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
-    setParentsIDs: 'my_lists/setParentsIDs',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setProductsAsFavorite: 'products/setProductsAsFavorite',
-    setDrawer: 'my_lists/setDrawer'
+    setDrawer: 'my_lists/setDrawer',
+    setIsAddingProductToFavorites: 'my_lists/setIsAddingProductToFavorites'
 })
 
 watch(modelMultipleSelected, (newValue) => {
@@ -134,7 +134,7 @@ watch(modelMultipleSelected, (newValue) => {
 
         setSelectedAllProducts(getOnlyProductsID)
 
-         labelMultipleSelected.value = 'Desmarcar'
+        labelMultipleSelected.value = 'Desmarcar'
     } else {
         setSelectedAllProducts([])
         labelMultipleSelected.value = 'Selecionar todos'
@@ -148,20 +148,22 @@ watch(getSelectedAllProducts, (newValue) => {
 
 
 watch(() => getProducts.value, (newValue) => {
-    if (newValue && newValue.data) {
+    if (newValue?.data) {
         products.value = newValue.data;
     }
 }, { deep: true })
+
+
+// METHODS ==============================================================================================
 
 const handlePageChange = async ( currentPage ) => {
     setSelectedAllProducts([])
     setCurrentPage(currentPage.page)
     setLoading(true)
-
+    props.scrollToTop()
+    
     try {
         await fetchProductsAndFilters()
-        
-        props.scrollToTop()
     } catch (error) {
         console.error('Erro ao busca produto', error)
     } finally {
@@ -169,7 +171,7 @@ const handlePageChange = async ( currentPage ) => {
     }
 }
 
-const handleScroll = (event) => props.activeScrollBoxShadowHeader(event);
+const handleScroll = (event) => props.activeScrollBoxShadowNavbar(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
@@ -185,12 +187,16 @@ const saveMultipleSelected = async () => {
     try {
         await setProductsAsFavorite({ prod_ids: [...getMultipleSelectedProducts] })
 
+        // Necessário para o componente que exibe os favoritos selecionados saber que é pra atualizar a lista
+        setIsAddingProductToFavorites(true)
+
         await fetchProductsAndFilters()
 
         notifyInfo(`${getMultipleSelectedProducts.length} produtos foram adicionados aos favoritos`)
     } catch (error) {
         console.log('Houve um erro ao salvar múltiplos favoritos', error)
     } finally {
+        setIsAddingProductToFavorites(false)
         setLoading(false) 
     }
 }
@@ -198,13 +204,10 @@ const saveMultipleSelected = async () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
-    setParentsIDs([ partner.value?.id ])
-    setInfluencerID([ influencer.value?.id ])
-
     const payloadFetchProducts = {
-        parent_ids: [partner.value?.id],
+        parent_ids: [ ...getParentsID.value ],
         favorites: 0,
-        partner_ids: [influencer.value?.id],
+        partner_ids: [ influencer.value?.id ],
         page: getCurrentPage.value
     }
 
@@ -297,8 +300,18 @@ try {
     margin: 0.5rem 0.2rem;
 }
 
+.q-list .q-item:first-child :deep(.q-icon) {
+    color: var(--primary-custom-color) !important;
+    fill: var(--primary-custom-color) !important;
+}
+
+
+.q-list .q-item:last-child :deep(.q-icon) {
+    color: rgba(214, 48, 49,1.0) !important;
+}
+
 .btn-select-all-products {
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
     border-radius: 100px;
     max-width: 145px;
     display: flex;
@@ -313,18 +326,12 @@ try {
     padding: 4px 16px;
 }
 
+.btn-select-all-products:hover {
+    background-color: #f8fafc
+}
+
 .btn-select-all-products :deep(.q-btn__content) {
     font-size: clamp(12.5px, 2.5vw, 14px);
-}
-
-.q-list .q-item:first-child :deep(.q-icon) {
-    color: var(--primary-custom-color) !important;
-    fill: var(--primary-custom-color) !important;
-}
-
-
-.q-list .q-item:last-child :deep(.q-icon) {
-    color: rgba(214, 48, 49,1.0) !important;
 }
 
 .btn-select-all-products span {
@@ -388,6 +395,7 @@ h6 {
     .section-products {
         height: calc(var(--my-lists_q-card-height) - 100px);
         padding-right: 10px;
+        padding-bottom: 2rem;
     }
 
     .products {

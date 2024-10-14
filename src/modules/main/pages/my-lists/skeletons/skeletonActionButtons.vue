@@ -7,6 +7,8 @@
 <style scoped>
 .q-skeleton {
     width: calc(100% / 2.15);
+    height: 32px;
+    border-radius: 100px;
 }
 
 .row {
@@ -23,7 +25,6 @@
 
     .q-skeleton {
         width: 170px;
-        height: 32px
     }
 }
 </style>
