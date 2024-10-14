@@ -1,8 +1,8 @@
 <template>
-    <div class="header">
+    <div class="navbar">
         <q-linear-progress color="primary" indeterminate v-if="getLoading" />
-        <div class="header-content">
-            <div class="header-inner">
+        <div class="navbar-content">
+            <div class="navbar-inner">
                 <div class="left">
                     <q-img :src="logo" width="80px"/>
                 </div>
@@ -105,15 +105,15 @@ const submitSearch = async () => {
 
 </script>
 <style scoped>
-    .header {
+    .navbar {
         height: var(--my-lists_header-height);
     }
 
-    .header-content {
+    .navbar-content {
         padding: 0.5rem 16px
     }
 
-    .header-inner {
+    .navbar-inner {
         display: flex;
         justify-content: space-between;
         align-items: center;

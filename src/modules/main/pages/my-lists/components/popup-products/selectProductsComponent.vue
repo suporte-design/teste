@@ -47,7 +47,7 @@
                                 <Products 
                                     class="col-md-8" 
                                     :scrollToTop="scrollToTop"
-                                    :activeScrollBoxShadowHeader="activeScrollBoxShadowHeader"
+                                    :activeScrollBoxShadowNavbar="activeScrollBoxShadowNavbar"
                                 />
                             </template>
                             <template #fallback>
@@ -104,7 +104,7 @@ watch(getDrawer, (newValue) => {
 })
 
 watch(getLoading, (newValue) => {
-    const elements = document.querySelectorAll('section, .navbar-component .header-content');
+    const elements = document.querySelectorAll('section, .navbar-component .navbar-content');
 
     if ( newValue ) elements.forEach(el => el.classList.add('flipnet-opacity'))
     else elements.forEach(el => el.classList.remove('flipnet-opacity'))
@@ -116,13 +116,13 @@ watch(isDashboardCentralized, (newValue) => {
     }
 }, { immediate: true })
 
-// Insere/Remove o box-shadow ao header conforme o scroll, ex: Rolar para baixo add o box-shadow
-const activeScrollBoxShadowHeader = (event) => {
+// Insere/Remove o box-shadow ao Navbar conforme o scroll, ex: Rolar para baixo add o box-shadow
+const activeScrollBoxShadowNavbar = (event) => {
     const headerComponent = document.querySelector('.navbar-component');
     const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
 
-    if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
-    else headerComponent.classList.remove('header-shadow')
+    if ( scrollTop >= 20 ) headerComponent.classList.add('navbar-shadow')
+    else headerComponent.classList.remove('navbar-shadow')
 }
 
 
@@ -211,7 +211,7 @@ onMounted(() => setSizePopup())
         z-index: 10;
     }
 
-    .header-shadow {
+    .navbar-shadow {
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px !important;
     }
 

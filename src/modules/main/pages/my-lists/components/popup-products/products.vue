@@ -85,7 +85,7 @@ const props = defineProps({
         type: Function,
         required: true
     },
-    activeScrollBoxShadowHeader: {
+    activeScrollBoxShadowNavbar: {
         type: Function
     }
 })
@@ -171,7 +171,7 @@ const handlePageChange = async ( currentPage ) => {
     }
 }
 
-const handleScroll = (event) => props.activeScrollBoxShadowHeader(event);
+const handleScroll = (event) => props.activeScrollBoxShadowNavbar(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
