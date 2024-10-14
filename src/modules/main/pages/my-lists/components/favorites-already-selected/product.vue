@@ -6,7 +6,7 @@
             target="_blank"
             role="button"
             class="product-content" 
-            :class="isLoading ? 'flipnet-opacity' : ''"
+            :class="{ 'flipnet-opacity': isLoading }"
         >
             <div class="product-header">
                 <a 
@@ -16,7 +16,7 @@
                 >
                     <q-icon name="favorite" :size="iconSize" />
                     <q-tooltip v-if="$q.screen.gt.sm">
-                        Remover dos favoritos
+                        {{ $t('my_lists.favorites_already_selected.product.remove_favorite') }}
                     </q-tooltip>
                 </a>
                 <a 
@@ -26,7 +26,7 @@
                 >
                     <q-icon name="shared" :size="iconSize" />
                     <q-tooltip v-if="$q.screen.gt.sm">
-                    Compartilhar
+                        {{ $t('my_lists.favorites_already_selected.product.share') }}
                     </q-tooltip>
                 </a>
 
@@ -197,7 +197,7 @@ const productCategory = computed(() => {
 }
 
 a :deep(.q-icon) {
-    color: hsla(0,0%,16%,1) !important
+    color: var(--primary-custom-color) !important;
 }
 
 .q-img {

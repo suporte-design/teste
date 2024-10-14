@@ -54,21 +54,21 @@ const { logo, getLoading } = useGetters({
 })
 
 const { 
-    fetchProductsAndFilters, setTextSearch, setIndividualFilters,
-    setFilterLikes, setOrderBy, setLoading, setSelectedAllProducts,
-    setFilterKeys, setResearchingProduct, setPriceRange
+    fetchProductsAndFilters, setTextSearch, setFilterLikes, 
+    setOrderBy, setLoading, setSelectedAllProducts,
+    setResearchingProduct
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
-    setIndividualFilters: 'my_lists/setIndividualFilters',
     setFilterLikes: 'my_lists/setFilterLikes',
     setOrderBy: 'my_lists/setOrderBy',
     setLoading: 'my_lists/setLoading',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
-    setFilterKeys: 'my_lists/setFilterKeys',
     setResearchingProduct: 'my_lists/setResearchingProduct',
-    setPriceRange: 'my_lists/setPriceRange'
+    // setFilterKeys: 'my_lists/setFilterKeys',
+    // setPriceRange: 'my_lists/setPriceRange'
+    // setIndividualFilters: 'my_lists/setIndividualFilters',
 })
 
 
@@ -87,11 +87,11 @@ const submitSearch = async () => {
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
 
-    setIndividualFilters({})
+    // setIndividualFilters({})
     setOrderBy({})
     setSelectedAllProducts([])
-    setFilterKeys({})
-    setPriceRange({})
+    // setFilterKeys({})
+    // setPriceRange({})
     
     try {
         await fetchProductsAndFilters()
@@ -132,6 +132,13 @@ const submitSearch = async () => {
 
     .q-field {
         width: 100%
+    }
+
+    .q-input :deep(.q-field__native),
+    .q-input :deep(.q-field__control-container),
+    .q-input :deep(.q-field__control)
+    {
+        height: 46px;
     }
 
     :deep(i), 

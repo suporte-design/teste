@@ -3,11 +3,11 @@
         <div class="inner">
             <q-btn color="primary" :size="sizeButtons()" @click="addFavorites">
                 <q-icon name="favorite" size="1rem" />
-                <span class="q-ml-xs">Adicionar favoritos</span>
+                <span class="q-ml-xs" v-text="$t('my_lists.action_buttons.add_to_favorites')" />
             </q-btn>
             <q-btn color="primary" :size="sizeButtons()" @click="externalLink">
                 <q-icon name="open_in_new" size="1rem" />
-                <span class="q-ml-xs">Ver minha página</span>
+                <span class="q-ml-xs" v-text="$t('my_lists.action_buttons.view_page')" />
             </q-btn>
         </div>
     </div>
@@ -103,6 +103,7 @@ try {
     background: none !important;
     border: 1px solid #e2e8f0;
     transition: background-color 250ms ease;
+    color: var(--primary-custom-color) !important;
 
     span,
     i {

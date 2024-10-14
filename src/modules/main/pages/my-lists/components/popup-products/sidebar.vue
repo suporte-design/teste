@@ -89,7 +89,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 
-import SidebarActionButtons from "./sidebar/sidebarActionButtons.vue";
+import SidebarActionButtons from "./sidebar-components/sidebarActionButtons.vue";
 
 const {
     fetchFilters, setIndividualFilters, setFilterKeys, setPriceRange,
@@ -353,7 +353,11 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 .filter-child {
     border-radius: 8px;
     padding: 5px 15px;
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
+}
+
+.filter-child :deep(.q-field__control:before) {
+    border: 1px solid #e2e8f0;
 }
 
 .filter-child .q-input {
@@ -418,6 +422,11 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 
 .btn-see-more {
     margin-top: 7px;
+    transition: background-color 250ms ease ;
+}
+
+.btn-see-more:hover {
+    background-color: #f8fafc
 }
 
 @media ( min-width: 768px ) {

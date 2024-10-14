@@ -1,7 +1,7 @@
 <template>
     <div class="q-gutter-y-md container">
         <q-card>
-            <Header />
+            <Navbar />
         </q-card>
         <q-card>
             <q-tabs v-model="tab" dense class="text-grey" active-color="primary" indicator-color="primary" align="left"
@@ -35,7 +35,7 @@ import { useGetters, useActions } from "vuex-composition-helpers";
 
 // COMPONENTS
 import SelectedFavoritesList from "./components/favorites-already-selected/SelectedFavoritesList.vue";
-import Header from './header.vue';
+import Navbar from './navbar.vue';
 import ActionButtons from "./actionButtons.vue";
 import SkeletonActionButtons from "./skeletons/skeletonActionButtons.vue";
 // COMPONENTS

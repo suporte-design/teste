@@ -4,7 +4,7 @@
             ref="refScrollableCard" 
             class="q-dialog-plugin relative" 
         >
-            <Header class="header-component" :dialogClose="onDialogCancel" />
+            <Navbar class="navbar-component" :dialogClose="onDialogCancel" />
             <q-layout>
                 <section class="q-px-md q-pb-md">
                     <div class="container">
@@ -70,7 +70,7 @@ import Sidebar from './sidebar.vue';
 import Products from './products.vue';
 import SidebarSkeleton from './skeletons/sidebar.vue';
 import ProductsSkeleton from './skeletons/products.vue';
-import Header from './header.vue';
+import Navbar from './navbar.vue';
 
 defineEmits([
     ...useDialogPluginComponent.emits
@@ -104,7 +104,7 @@ watch(getDrawer, (newValue) => {
 })
 
 watch(getLoading, (newValue) => {
-    const elements = document.querySelectorAll('section, .header-component .header-content');
+    const elements = document.querySelectorAll('section, .navbar-component .header-content');
 
     if ( newValue ) elements.forEach(el => el.classList.add('flipnet-opacity'))
     else elements.forEach(el => el.classList.remove('flipnet-opacity'))
@@ -118,7 +118,7 @@ watch(isDashboardCentralized, (newValue) => {
 
 // Insere/Remove o box-shadow ao header conforme o scroll, ex: Rolar para baixo add o box-shadow
 const activeScrollBoxShadowHeader = (event) => {
-    const headerComponent = document.querySelector('.header-component');
+    const headerComponent = document.querySelector('.navbar-component');
     const scrollTop = event.target.scrollTop; // Acessa o elemento que disparou o evento
 
     if ( scrollTop >= 20 ) headerComponent.classList.add('header-shadow')
@@ -149,7 +149,7 @@ const setSizePopup = () => {
     const height = ( window.innerHeight < 650 ? window.innerHeight : 650 ) - 15;
 
     document.documentElement.style.setProperty('--my-lists_q-card-height', `${height}px`)
-}
+};
 
 
 onMounted(() => setSizePopup())
@@ -204,7 +204,7 @@ onMounted(() => setSizePopup())
         padding: 0px
     }
     
-    .header-component {
+    .navbar-component {
         position: sticky;
         top: 0;
         background: white;

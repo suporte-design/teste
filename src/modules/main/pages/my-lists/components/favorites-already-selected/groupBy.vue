@@ -1,5 +1,5 @@
 <template>
-    <q-btn-dropdown color="primary" flat no-caps>
+    <q-btn-dropdown flat no-caps>
         <template v-slot:label>
             <div class="row items-center no-wrap">
                 <div class="text-center" v-text="groupByText" />
@@ -8,7 +8,7 @@
 
         <q-list>
             <q-item>
-                <p>Agrupar por:</p>
+                <p v-text="$t('my_lists.favorites_already_selected.group_by.title')" />
             </q-item>
             <div class="divider" />
             <q-item 
@@ -17,7 +17,9 @@
                 clickable v-close-popup
             >
                 <q-item-section>
-                    <q-item-label>Categoria</q-item-label>
+                    <q-item-label 
+                        v-text="$t('my_lists.favorites_already_selected.group_by.category')" 
+                    />
                 </q-item-section>
             </q-item>
 
@@ -28,7 +30,9 @@
                 clickable v-close-popup
             >
                 <q-item-section>
-                    <q-item-label>Empresa</q-item-label>
+                    <q-item-label 
+                        v-text="$t('my_lists.favorites_already_selected.group_by.company')" 
+                    />
                 </q-item-section>
             </q-item>
             <q-item 
@@ -37,7 +41,9 @@
                 clickable v-close-popup
             >
                 <q-item-section>
-                    <q-item-label>Produto</q-item-label>
+                    <q-item-label 
+                        v-text="$t('my_lists.favorites_already_selected.group_by.product')" 
+                    />
                 </q-item-section>
             </q-item>
         </q-list>
@@ -95,6 +101,7 @@ const groupByText = computed(() => {
     width: fit-content;
     align-self: end;
     line-height: 0px !important;
+    font-weight: 400;
     min-height: auto !important;
     padding: 2px 15px !important;
 }

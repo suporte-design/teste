@@ -1,13 +1,13 @@
 <template>
     <div class="flex">
         <div class="inner">
-            <div>Produtos Selecionados</div>
-            <tooltip 
+            <div v-text="$t('my_lists.favorites_already_selected.title')" />
+            <Tooltip 
                 :tooltip_message="$t('my_lists.tooltip_message_selected_products')"
                 :size="tooltipSize"
             />
         </div>
-        <group-by class="group-by" />
+        <GroupBy class="group-by" />
     </div>
 </template>
 <script setup>
@@ -15,10 +15,12 @@
     import { useQuasar } from 'quasar';
 
     import GroupBy from './groupBy.vue';
-    import tooltip from '../../../../components/tooltip.vue';
+    import Tooltip from '../../../../components/tooltip.vue';
 
     const $q = useQuasar();
 
+
+    /* Define o tamanho do tooltip baseado no tamanho da tela */
     const tooltipSize = computed(() => $q.screen.lt.md ? '0.58rem' : '0.7rem')
 </script>
 <style scoped>

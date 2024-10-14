@@ -311,7 +311,7 @@ try {
 }
 
 .btn-select-all-products {
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
     border-radius: 100px;
     max-width: 145px;
     display: flex;
@@ -324,6 +324,10 @@ try {
     width: 100%;
     font-weight: normal;
     padding: 4px 16px;
+}
+
+.btn-select-all-products:hover {
+    background-color: #f8fafc
 }
 
 .btn-select-all-products :deep(.q-btn__content) {
