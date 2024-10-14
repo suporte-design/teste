@@ -14,7 +14,7 @@
 </template>
 <script setup>
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import SelectProductsComponent from './components/popup-products/SelectProductsComponent.vue';
+import SelectProductsComponent from './components/popup-products/SelectProductsComponent.vue'
 import { useQuasar } from 'quasar';
 
 const $q = useQuasar()
