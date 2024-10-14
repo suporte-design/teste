@@ -6,7 +6,7 @@
             target="_blank"
             role="button"
             class="product-content" 
-            :class="{ 'flipnet-opacity': isLoading }"
+            ref="refProductContent"
         >
             <div class="product-header">
                 <a 
@@ -72,6 +72,7 @@ const $q = useQuasar();
 
 const isLoading = ref(false);
 const refShareMenu = ref(null);
+const refProductContent = ref(null)
 
 const { removeProductsFromFavorite, fetchSelectedFavoritesList } = useActions({
     removeProductsFromFavorite: 'products/removeProductsFromFavorite',
@@ -87,6 +88,8 @@ const { isDashboardCentralized } = useGetters({
 
 /* Remove o produto dos favoritos */
 const removeFavorite = async () => {
+    refProductContent.value.classList.add('flipnet-opacity')
+
     try {
         isLoading.value = true;
 
@@ -103,6 +106,8 @@ const removeFavorite = async () => {
         console.log('Houve um erro ao remover favoritos', error)
     } finally {
         isLoading.value = false;
+
+        refProductContent.value.classList.remove('flipnet-opacity')
     }
 }
 
@@ -171,6 +176,7 @@ const productCategory = computed(() => {
 .btn-share
 {
     transition: transform 0.3s ease;
+    z-index: 2
 }
 
 .btn-remove-favorite {
