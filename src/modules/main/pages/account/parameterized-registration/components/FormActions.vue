@@ -50,7 +50,7 @@
           @click="goToPreviousStep"
         />
       </div>
-      <div :class="{ 'col-12': showPrevious, 'col-6': !showPrevious }">
+      <div :class="{ 'col-12': !showPrevious, 'col-6': showPrevious }">
         <q-btn
           v-if="showNext"
           type="submit"
