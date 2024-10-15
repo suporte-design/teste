@@ -238,6 +238,7 @@ export const resetAll = ({ commit, state }) => {
     const { dashboard_centralized } = state;
     const { is_dashboard_centralized } = dashboard_centralized;
 
+
     commit(types.SET_SEARCH_TEXT, '');
     commit(types.SET_SELECTED_FILTERS, {});
     commit(types.SET_FILTER_LIKES, {});
@@ -320,7 +321,7 @@ export const fetchProducts = ({ dispatch }, payload) => {
 export const fetchSelectedFavoritesList = ({ state, dispatch }) => {
     const { selected_favorites, dashboard_centralized } = state;
     const { is_dashboard_centralized } = dashboard_centralized;
-    const { current_page, endpoint_type, parent_ids} = selected_favorites;
+    const { current_page, endpoint_type, parent_ids } = selected_favorites;
 
     const page = endpoint_type == 'all_products' ? current_page : 1
 

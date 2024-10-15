@@ -140,14 +140,15 @@ const addToFavorite = async () => {
 
     isLoadingAddingToFavorites.value = true
 
-    refProductContent.value.classList.add('flipnet-opacity')
-
     try {
+        
+        refProductContent.value.classList.add('flipnet-opacity')
+
         await setProductsAsFavorite({ prod_ids: [ props.product.product_id ] });
 
         notifyInfo("products.product_marked_as_favorite")
 
-        // Necessário para o componente que exibe os favoritos selecionados, saber que é pra atualizar a lista
+        /* Necessário para o componente que exibe os favoritos selecionados, saber que é pra atualizar a lista */
         setIsAddingProductToFavorites(true)
         
         await fetchProductsAndFilters()

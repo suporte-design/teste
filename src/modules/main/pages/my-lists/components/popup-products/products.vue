@@ -100,7 +100,7 @@ const labelMultipleSelected = ref('Selecionar todos');
 const { 
     getProducts, getPagination, influencer, getCurrentPage,
     getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct,
-    getParentsID
+    getParentsID, getCompaniesIDsInCentralized, isDashboardCentralized
  } = useGetters({
     getProducts: 'my_lists/getProducts',
     getPagination: 'my_lists/getPagination',
@@ -109,7 +109,9 @@ const {
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
     getDrawer: 'my_lists/getDrawer',
     getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct',
-    getParentsID: 'my_lists/getParentsID'
+    getParentsID: 'my_lists/getParentsID',
+    getCompaniesIDsInCentralized: 'my_lists/getCompaniesIDsInCentralized',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized'
 })
 
 const { 
@@ -145,7 +147,6 @@ watch(getSelectedAllProducts, (newValue) => {
     if ( newValue.length ) modelMultipleSelected.value = true;
     else modelMultipleSelected.value = false
 })
-
 
 watch(() => getProducts.value, (newValue) => {
     if (newValue?.data) {
@@ -204,8 +205,12 @@ const saveMultipleSelected = async () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
+    const currentDashboardParentIDs = isDashboardCentralized.value ? 
+    getCompaniesIDsInCentralized.value : 
+    getParentsID.value;
+
     const payloadFetchProducts = {
-        parent_ids: [ ...getParentsID.value ],
+        parent_ids: [ ...currentDashboardParentIDs ],
         favorites: 0,
         partner_ids: [ influencer.value?.id ],
         page: getCurrentPage.value
