@@ -56,7 +56,7 @@ const { logo, getLoading } = useGetters({
 const { 
     fetchProductsAndFilters, setTextSearch, setFilterLikes, 
     setOrderBy, setLoading, setSelectedAllProducts,
-    setResearchingProduct
+    setResearchingProduct, setCurrentPage
 } = useActions({
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
     setTextSearch: 'my_lists/setTextSearch',
@@ -66,6 +66,7 @@ const {
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     resetFiltersPayloads: 'my_lists/resetFiltersPayloads',
     setResearchingProduct: 'my_lists/setResearchingProduct',
+    setCurrentPage: 'my_lists/setCurrentPage',
     // setFilterKeys: 'my_lists/setFilterKeys',
     // setPriceRange: 'my_lists/setPriceRange'
     // setIndividualFilters: 'my_lists/setIndividualFilters',
@@ -86,6 +87,7 @@ const submitSearch = async () => {
 
     setFilterLikes(filterLikes)
     setTextSearch(searchText.value)
+    setCurrentPage(1)
 
     // setIndividualFilters({})
     setOrderBy({})
