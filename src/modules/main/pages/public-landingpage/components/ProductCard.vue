@@ -8,6 +8,21 @@
     @click="handleClick"
   >
   <div class="card-header">
+    <a 
+      @click.stop.prevent="sharedProduct"
+      class="btn-share" 
+      role="button"
+    >
+        <q-icon name="shared" :size="iconSize" />
+        <q-tooltip v-if="$q.screen.gt.sm">
+        Compartilhar
+        </q-tooltip>
+    </a>
+    <shareMenu 
+      ref="refShareMenu" 
+      :title="data.name"
+      :link="data.shared_link"
+    />
     <q-img :src="data.full_url" loading="lazy" @error="imageError"/>
   </div>
 
@@ -65,12 +80,18 @@
 </template>
 
 <script setup>
-import { defineProps, ref, onMounted, onUnmounted } from "vue";
-import { useGetters } from "vuex-composition-helpers";
+import { defineProps, ref, onMounted, onUnmounted, computed, defineAsyncComponent } from "vue";
 import { getCustomLayoutLP } from "@/shared/helpers/customLayoutHelper";
+import { notifyInfo } from "@/shared/helpers/notify";
+import { checkIfNativeSharingIsAvailable, nativeSharing } from "@/shared/helpers/share"
+import { useQuasar } from "quasar";
 
+// Components
+const shareMenu = defineAsyncComponent(() => import('@/modules/main/components/shareMenu.vue'));
+// Components
 
 const hover = ref(false);
+const refShareMenu = ref(null);
 const isMobile = ref(window.innerWidth <= 900);
 
 const props = defineProps({
@@ -80,37 +101,45 @@ const props = defineProps({
   },
 });
 
-const {
-  getInfluEcomCustomization,
-} = useGetters({
-  getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
-});
+const $q = useQuasar();
 
 const layout = ref(getCustomLayoutLP("_LP"));
 
 const handleClick = () => {
-  const linkToStore = getInfluEcomCustomization.value?.ecomm_customization?.link_to_store;
-  const url = new URL(props.data.original_link);
-
-  if (linkToStore) {
-    const linkToStoreParams = new URLSearchParams(new URL(linkToStore).search);
-
-    // Adiciona cada parâmetro de linkToStore à URL original
-    linkToStoreParams.forEach((value, key) => {
-      url.searchParams.set(key, value);
-    });
-  }
-
-  const finalUrl = url.toString();
-
   window.open(
-    finalUrl,
+    props.data.shared_link,
     "_blank"
   );
 }
 
 
-// Função para detectar tamanho da tela
+const iconSize = computed(() => $q.screen.lt.md ? '1.2rem' : '1.3rem')
+
+
+/**
+ * Função para compartilhar um produto.
+ * 
+ * Verifica se o compartilhamento nativo está disponível no dispositivo. 
+ * Se disponível, utiliza a funcionalidade de compartilhamento nativo. 
+ * Caso contrário, abre um menu de compartilhamento customizado.
+*/
+const sharedProduct = async () => {
+    if ( checkIfNativeSharingIsAvailable() ) {
+        try {
+            nativeSharing({
+                title: props.data.name,
+                text: `${props.data.name}: ${props.data.shared_link}` 
+            })
+        } catch (error) {
+           notifyInfo('Houve um erro ao compartilhar o produto')
+        }
+    } else {
+        refShareMenu.value.openMenu(event.currentTarget)
+    }
+}
+
+
+/* Função para detectar tamanho da tela */
 const updateIsMobile = () => {
   isMobile.value = window.innerWidth <= 900;
 };
@@ -169,9 +198,14 @@ onUnmounted(() => {
   object-position: bottom !important;
 }
 
-
 .q-img {
   display: flex;
+}
+
+.btn-share {
+  right: 0.4rem;
+  position: absolute;
+  top: 0.3rem;
 }
 
 .description {

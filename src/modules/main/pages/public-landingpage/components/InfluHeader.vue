@@ -31,6 +31,7 @@
           v-if="
             ecommCustomization?.voucher
           "
+          class="voucher-content"
         >
           <span>
             <div v-html="voucherDescription" />
@@ -192,20 +193,20 @@ function copyLink(link) {
   gap: 10px;
 }
 
-.action-buttons > div:first-child {
+.action-buttons .voucher-content {
   font-size: 12px;
   display: grid;
   width: 250px;
   max-width: 250px;
 }
 
-.action-buttons > div:first-child span:first-child {
+.action-buttons .voucher-content span:first-child {
   display: flex;
   white-space: nowrap;
   max-width: 250px;
 }
 
-.action-buttons > div:first-child span:first-child div {
+.action-buttons .voucher-content span:first-child div {
   white-space: nowrap;
   max-width: 220px;
   margin: 0 auto;
@@ -213,7 +214,7 @@ function copyLink(link) {
   overflow: hidden;
 }
 
-.action-buttons > div:first-child span:first-child a {
+.action-buttons .voucher-content span:first-child a {
   color: var(--primary-custom-color);
   text-decoration: underline;
   cursor: pointer

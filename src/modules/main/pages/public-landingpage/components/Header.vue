@@ -38,7 +38,11 @@
             </div>
         </div>
     </div>
-    <Tabs v-if="$q.screen.width > 900" :data="getProductsByCategories" :scrollTo="scrollTo" />
+    <Tabs 
+        v-if="$q.screen.width > 900 && Object.entries(getProductsByCategories).length" 
+        :data="getProductsByCategories" 
+        :scrollTo="scrollTo"
+    />
 
     <Sidebar 
         :data="getProductsByCategories" 
