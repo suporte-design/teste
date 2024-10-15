@@ -209,7 +209,7 @@ const isCopyActionsEnabled = computed(
 
 
 /**
- * Verifica se os detalhes do nível podem ser exibidos.
+ * Verifica se os detalhes dos niveis podem ser exibidos.
  * 
  * A exibição dos detalhes é permitida se:
  * 1. A empresa habilitou a exibição de 'show_level_detail' no admin.
