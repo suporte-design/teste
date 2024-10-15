@@ -83,6 +83,8 @@
     :documents="getUserDocuments"
     :docsList="formatOptions(docTypes)"
     :numOfPartnerDocs="getUserDocuments.length"
+    :isParameterizedForm="true"
+    :fetchOrUpdateUser="formatOptions(docTypes).length"
     @uploaded="closeModal"
   />
 </template>
