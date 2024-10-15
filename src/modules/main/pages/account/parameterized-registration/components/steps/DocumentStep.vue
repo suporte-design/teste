@@ -2,10 +2,11 @@
   <div v-show="formatOptions(docTypes).length">
     <q-card flat bordered class="q-pa-sm bg-grey-3">
       <div class="text-red" v-show="formatOptions(docTypes).length">
-        <div class="text-center text-black">
-          Documentos pendentes para aprovação:
-        </div>
-        <ul style="font-size: 9pt; margin-left: -20px;">
+        <div
+          class="text-center text-black"
+          v-html="$t('signup.parameterized_registration.send_docs_pictures')"
+        />
+        <ul style="font-size: 9pt; margin-left: -20px">
           <li
             v-for="(doc, i) in formatOptions(docTypes)"
             :key="i"
@@ -23,9 +24,11 @@
         class="full-width"
         @click="() => (showModal = true)"
       />
-      <div class="text-grey q-mt-sm" style="font-size: 9pt">
-        Formatos permitidos: .PDF, .PNG, .JPEG, .JPG
-      </div>
+      <div
+        style="font-size: 9pt"
+        class="text-grey q-mt-sm"
+        v-html="$t('signup.parameterized_registration.available_docs')"
+      />
     </div>
   </div>
 
@@ -33,9 +36,8 @@
     <div
       class="q-mb-md text-weight-bold"
       :class="{ 'q-mt-md': formatOptions(docTypes).length }"
-    >
-      Documentos enviados
-    </div>
+      v-html="$t('signup.parameterized_registration.uploads')"
+    />
     <div v-for="(item, i) in getUserDocuments" :key="i">
       <q-card flat bordered class="q-pa-md" :class="{ 'bg-grey-2': isOdd(i) }">
         <div class="row items-center">
@@ -44,13 +46,12 @@
             <div>
               <q-icon name="download_for_offline" class="q-mr-xs" />
               <a
-                style="text-decoration: none"
-                :href="item.url"
                 target="_blank"
+                :href="item.url"
+                style="text-decoration: none"
                 :download="item.original_file_name"
-              >
-                Baixar arquivo
-              </a>
+                v-html="$t('signup.parameterized_registration.download_file')"
+              />
             </div>
           </div>
           <q-space />
@@ -66,7 +67,7 @@
     class="q-mt-md bg-green-3 q-pa-sm text-center"
   >
     <q-icon name="check" size="22px" class="q-mr-sm" />
-    <span>Todos os documentos foram enviados.</span>
+    <span v-html="$t('signup.parameterized_registration.success_docs')" />
   </div>
 
   <FormActions
