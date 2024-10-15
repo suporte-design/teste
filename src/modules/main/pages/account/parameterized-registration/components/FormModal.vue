@@ -143,17 +143,20 @@ const goToPreviousStep = () =>
 
 // Submit form and go to the next step
 const onSubmit = () => {
-  if (step.value === "document_step" && docTypes.value.length > 0) return;
-
-  in_request.value = true;
-  updateUserPartnerAction(payload.value).finally(() => {
-    in_request.value = false;
-    if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
-      goToNextStep();
-    else {
-      fetchUserAction();
-    }
-  });
+  // Esse if é para evitar de chamar o serviço quando o form de upload de documentos
+  // estiver em andamento (lá também é um q-form)
+  if (step.value === "document_step") return;
+  else {
+    in_request.value = true;
+    updateUserPartnerAction(payload.value).finally(() => {
+      in_request.value = false;
+      if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
+        goToNextStep();
+      else {
+        fetchUserAction();
+      }
+    });
+  }
 };
 
 // Lifecycle hooks
