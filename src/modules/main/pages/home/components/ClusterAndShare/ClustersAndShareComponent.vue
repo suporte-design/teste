@@ -209,11 +209,17 @@ const isCopyActionsEnabled = computed(
 
 
 /**
- *  Se a company habilitou a exibição de 'show_level_detail' no admin && 
- * 'fetchClusterPartnerInfo' retornou com sucesso os dados com detalhes &&
- * O parâmetro 'cluster_update_automatic' do parceiro for 1.
- * Permite a expansão do collapse ( Para exibir os detalhes dos níveis ) e exibe a arrow.
- * */ 
+ * Verifica se os detalhes do nível podem ser exibidos.
+ * 
+ * A exibição dos detalhes é permitida se:
+ * 1. A empresa habilitou a exibição de 'show_level_detail' no admin.
+ * 2. 'fetchClusterPartnerInfo' retornou com sucesso os dados com detalhes.
+ * 3. O parâmetro 'cluster_update_automatic' do parceiro é igual a 1.
+ * 
+ * Isso permite a expansão do collapse (para exibir os detalhes dos níveis) e a exibição da seta.
+ * 
+ * @returns {boolean} `true` se os detalhes do nível podem ser exibidos, caso contrário, `false`.
+*/
 const canShowLevelDetails = computed(() =>
   displaysClusteredParts.value?.show_level_detail && 
   getUser.value?.partner?.cluster_update_automatic == 1 &&
