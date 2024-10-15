@@ -145,7 +145,6 @@ const onSubmit = () => {
   // Esse if é para evitar de chamar o serviço quando o form de upload de documentos
   // estiver em andamento (lá também é um q-form)
   if (step.value === "document_step") {
-    console.log("test");
     return;
   } else {
     in_request.value = true;

@@ -122,6 +122,14 @@ export default {
       type: Array,
       default: () => [],
     },
+    fetchOrUpdateUser: {
+      type: Boolean,
+      default: false,
+    },
+    isParameterizedForm: {
+      type: Boolean,
+      default: false,
+    },
   },
 
   emits: ["uploaded"],
@@ -140,12 +148,17 @@ export default {
         userId: "auth/userPartnerId",
         getTemporaryUploadLinks: "missions/getTemporaryUploadLinks",
       }),
-      { fetchUploadDoc, fetchUserAction, fetchTemporaryUploadLinks } =
-        useActions({
-          fetchUploadDoc: "account/fetchUploadDoc",
-          fetchUserAction: "auth/fetchUserAction",
-          fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
-        });
+      {
+        fetchUploadDoc,
+        fetchUserAction,
+        fetchTemporaryUploadLinks,
+        updateUserPartnerAction,
+      } = useActions({
+        fetchUploadDoc: "account/fetchUploadDoc",
+        fetchUserAction: "auth/fetchUserAction",
+        fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
+        updateUserPartnerAction: "account/updateUserPartnerAction",
+      });
 
     const validExtensions = (validationStr) => {
       if (validationStr) {
@@ -196,13 +209,24 @@ export default {
             fetchUploadDoc(payload)
               .then(async () => {
                 notifySuccess(t("account.my_docs.success"));
-                await fetchUserAction();
+                await fetchOrUpdateAndFetchUser();
                 clearData();
               })
               .finally(() => (in_request.value = false));
           });
         })
         .catch((error) => console.log(error));
+    };
+
+    // Correção para ser utilizada no form parametrizado
+    const fetchOrUpdateAndFetchUser = async () => {
+      if (props.fetchOrUpdateUser && props.isParameterizedForm) {
+        await updateUserPartnerAction({}).then(
+          async () => await fetchUserAction()
+        );
+      } else {
+        await fetchUserAction();
+      }
     };
 
     const clearData = () => {
