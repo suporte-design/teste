@@ -45,9 +45,8 @@
           />
           <b v-text="clusterLevel" />
         </div>
-
         <q-icon
-          v-if="displaysClusteredParts?.show_level_detail && hasClusterInfoData"
+          v-if="canShowLevelDetails"
           :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')"
           class="arrow q-ml-md"
         />
@@ -144,11 +143,14 @@ import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
 import { computed, ref, watch } from "vue";
 
-const { params, getCluster, getClusterAndShareData, getVoucher } = useGetters({
+const { 
+  params, getCluster, getClusterAndShareData, getVoucher, getUser 
+} = useGetters({
   params: "account/getParams",
   getCluster: "auth/getCluster",
   getClusterAndShareData: "home/getClusterAndShareData",
   getVoucher: "home/getVoucher",
+  getUser: 'auth/getUser',
 });
 
 const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
@@ -204,6 +206,22 @@ const isCopyActionsEnabled = computed(
     displaysClusteredParts.value?.show_store
 );
 
+
+
+/**
+ *  Se a company habilitou a exibição de 'show_level_detail' no admin && 
+ * 'fetchClusterPartnerInfo' retornou com sucesso os dados com detalhes &&
+ * O parâmetro 'cluster_update_automatic' do parceiro for 1.
+ * Permite a expansão do collapse ( Para exibir os detalhes dos níveis ) e exibe a arrow.
+ * */ 
+const canShowLevelDetails = computed(() =>
+  displaysClusteredParts.value?.show_level_detail && 
+  getUser.value?.partner?.cluster_update_automatic == 1 &&
+  hasClusterInfoData.value
+)
+
+
+
 watch(
   params,
   (newValue) => {
@@ -223,7 +241,7 @@ watch(
 
 //METHODS
 const toggleOpen = () => {
-  if (displaysClusteredParts.value?.show_level_detail) {
+  if ( canShowLevelDetails.value ) {
     openedOrClosed.value = !openedOrClosed.value;
   }
 };
