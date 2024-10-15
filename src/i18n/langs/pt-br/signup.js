@@ -59,6 +59,12 @@ export default {
   parameterized_registration: {
     not_long: "Falta pouco!",
     data_pending: "Dados em análise!",
+    send_docs_pictures:
+      "Tire foto e envie os seguintes documentos para completar seu cadastro:",
+    available_docs: "Formatos permitidos: .PDF, .PNG, .JPEG, .JPG:",
+    download_file: "Baixar arquivo",
+    uploads: "Uploads",
+    success_docs: "Uploads realizados com sucesso",
     steps: {
       address_step: "Endereço",
       pf_or_pj_step_PF: "Dados PF",
