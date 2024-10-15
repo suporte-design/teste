@@ -204,6 +204,7 @@ const productCategory = computed(() => {
 
 a :deep(.q-icon) {
     color: var(--primary-custom-color) !important;
+    justify-content: start !important;
 }
 
 .q-img {
