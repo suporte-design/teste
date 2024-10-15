@@ -105,12 +105,11 @@ const persistent = ref(true);
 const payload = ref({});
 const step = ref("");
 
-const { partner, parent, formSteps, customizableSteps, docTypes } = useGetters({
+const { partner, parent, formSteps, customizableSteps } = useGetters({
     partner: "account/getPartnerAccount",
     parent: "partner/getPartner",
     formSteps: "account/getParameterizedRegistrationSteps",
     customizableSteps: "account/getCustomizableSteps",
-    docTypes: "account/getDocTypes",
   }),
   {
     fetchUserAction,
