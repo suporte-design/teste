@@ -7,10 +7,17 @@
   >
     <q-card style="width: 470px" class="dialog-form">
       <div class="text-center q-mt-md">
-        <img :src="parent.logo_foto_link" :alt="parent.nome" style="width: 120px;" />
+        <img
+          :src="parent.logo_foto_link"
+          :alt="parent.nome"
+          style="width: 120px"
+        />
       </div>
       <!-- Step Progress Bar -->
-      <q-card-section v-if="Object.keys(formSteps).length" style="margin-top: -20px;">
+      <q-card-section
+        v-if="Object.keys(formSteps).length"
+        style="margin-top: -20px"
+      >
         <div
           class="text-h5 text-weight-bold text-center q-pa-md"
           v-html="$t('signup.parameterized_registration.not_long')"
@@ -98,18 +105,18 @@ const persistent = ref(true);
 const payload = ref({});
 const step = ref("");
 
-const { partner, parent, formSteps, customizableSteps } = useGetters({
+const { partner, parent, formSteps, customizableSteps, docTypes } = useGetters({
     partner: "account/getPartnerAccount",
     parent: "partner/getPartner",
     formSteps: "account/getParameterizedRegistrationSteps",
     customizableSteps: "account/getCustomizableSteps",
+    docTypes: "account/getDocTypes",
   }),
   {
     fetchUserAction,
     fetchBanksListAction,
     updateUserPartnerAction,
     fetchSignUpSkeletonAction,
-
     fetchParameterizedRegistrationParam,
   } = useActions({
     fetchUserAction: "auth/fetchUserAction",
@@ -136,12 +143,16 @@ const goToPreviousStep = () =>
 
 // Submit form and go to the next step
 const onSubmit = () => {
+  if (step.value === "document_step" && docTypes.value.length > 0) return;
+
   in_request.value = true;
   updateUserPartnerAction(payload.value).finally(() => {
     in_request.value = false;
     if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
       goToNextStep();
-    else fetchUserAction();
+    else {
+      fetchUserAction();
+    }
   });
 };
 
