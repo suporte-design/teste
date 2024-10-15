@@ -116,6 +116,12 @@ const groupByText = computed(() => {
     font-size: clamp(10px, 2.7vw, 14px); 
 }
 
+.q-item :deep(.q-item__label),
+.q-item p
+{
+    font-size: clamp(12px, 2.7vw, 14px); 
+}
+
 .q-item :deep(.q-item__label) {
     font-weight: 400;
 }
