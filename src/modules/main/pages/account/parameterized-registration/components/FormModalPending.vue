@@ -16,15 +16,22 @@
       <!-- Step Progress Bar -->
       <q-card-section style="margin-top: -20px">
         <div
-          class="text-h5 text-weight-bold text-center q-pa-md"
-          v-html="$t('signup.parameterized_registration.data_pending')"
+          class="q-mt-md"
+          v-if="getParameterizedRegistrationInRevStep"
+          v-html="getParameterizedRegistrationInRevStep"
         />
-        <div
-          class="text-center q-pr-md q-pl-md"
-          v-html="$t('account.perfil_analyzing')"
-        />
-        <div class="text-center q-mt-lg q-mb-lg">
-          <q-spinner-ball color="grey" size="10em" />
+        <div v-else>
+          <div
+            class="text-h5 text-weight-bold text-center q-pa-md"
+            v-html="$t('signup.parameterized_registration.data_pending')"
+          />
+          <div
+            class="text-center q-pr-md q-pl-md"
+            v-html="$t('account.perfil_analyzing')"
+          />
+          <div class="text-center q-mt-lg q-mb-lg">
+            <q-spinner-ball color="grey" size="10em" />
+          </div>
         </div>
       </q-card-section>
       <div class="q-pa-md">
@@ -38,14 +45,27 @@
   </q-dialog>
 </template>
 <script setup>
-import { useGetters } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { useGetters, useActions } from "vuex-composition-helpers";
 import FormActions from "./FormActions.vue";
+import { ref, onMounted } from "vue";
 
 const persistent = ref(true);
 
-const { parent } = useGetters({
-  parent: "partner/getPartner",
+const { parent, getParameterizedRegistrationInRevStep } = useGetters({
+    parent: "partner/getPartner",
+    getParameterizedRegistrationInRevStep:
+      "account/getParameterizedRegistrationInRevStep",
+  }),
+  { fetchParameterizedRegistrationParam } = useActions({
+    fetchParameterizedRegistrationParam:
+      "account/fetchParameterizedRegistrationParam",
+  });
+
+onMounted(() => {
+  fetchParameterizedRegistrationParam({
+    slug: parent.value.slug,
+    param: "parameterized_registration",
+  });
 });
 </script>
 

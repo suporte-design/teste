@@ -55,7 +55,7 @@ export default {
     "Agora seus dados estão em análise, fique atento ao seu e-mail, pois te notificaremos assim que forem validados.",
 
   perfil_analyzing:
-    "Agora seu perfil está em análise, fique atento ao seu e-mail, pois te notificaremos assim que for aprovado.",
+    "Fique atento ao seu e-mail, pois você será notificado através dele assim que o seu cadastro for aprovado.",
 
   validate_or_change: {
     email: {
@@ -93,6 +93,7 @@ export default {
   parameterized_registration: {
     pf_pj_helper:
       "<b>Se você optar pelo modelo de recebimento como pessoa física ou não puder gerar uma nota fiscal, usaremos esses dados para o pagamento como pessoa física.",
-    select_pix_or_account: "Selecione a conta/Pix para recebimento de valores:",
+    select_pix_or_account:
+      "Selecione a Conta ou Pix para recebimento em sua conta:",
   },
 };

@@ -34,6 +34,7 @@
     </div>
   </template>
   <template v-else>
+    <div class=""></div>
     <div class="text-weight-bold">Marque abaixo os CNAES de sua empresa</div>
     <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip')" />
     <div v-if="Object.keys(sign_up_skeleton).length">
