@@ -28,6 +28,11 @@ export const getFirstLatter = ({ user }) => user.nome[0] || "?";
 export const getCluster = ({ user }) => user?.partner?.cluster;
 
 
+/**
+ * @return {Object|undefined}
+*/
+export const getUser = ({ user }) => user;
+
 
 /**
  *

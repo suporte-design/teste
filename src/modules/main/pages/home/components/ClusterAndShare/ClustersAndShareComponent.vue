@@ -45,9 +45,8 @@
           />
           <b v-text="clusterLevel" />
         </div>
-
         <q-icon
-          v-if="displaysClusteredParts?.show_level_detail && hasClusterInfoData"
+          v-if="canShowLevelDetails"
           :name="'keyboard_arrow_' + (openedOrClosed ? 'up' : 'down')"
           class="arrow q-ml-md"
         />
@@ -144,11 +143,14 @@ import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
 import { computed, ref, watch } from "vue";
 
-const { params, getCluster, getClusterAndShareData, getVoucher } = useGetters({
+const { 
+  params, getCluster, getClusterAndShareData, getVoucher, getUser 
+} = useGetters({
   params: "account/getParams",
   getCluster: "auth/getCluster",
   getClusterAndShareData: "home/getClusterAndShareData",
   getVoucher: "home/getVoucher",
+  getUser: 'auth/getUser',
 });
 
 const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
@@ -204,6 +206,28 @@ const isCopyActionsEnabled = computed(
     displaysClusteredParts.value?.show_store
 );
 
+
+
+/**
+ * Verifica se os detalhes dos niveis podem ser exibidos.
+ * 
+ * A exibição dos detalhes é permitida se:
+ * 1. A empresa habilitou a exibição de 'show_level_detail' no admin.
+ * 2. 'fetchClusterPartnerInfo' retornou com sucesso os dados com detalhes.
+ * 3. O parâmetro 'cluster_update_automatic' do parceiro é igual a 1.
+ * 
+ * Isso permite a expansão do collapse (para exibir os detalhes dos níveis) e a exibição da seta.
+ * 
+ * @returns {boolean} `true` se os detalhes do nível podem ser exibidos, caso contrário, `false`.
+*/
+const canShowLevelDetails = computed(() =>
+  displaysClusteredParts.value?.show_level_detail && 
+  getUser.value?.partner?.cluster_update_automatic == 1 &&
+  hasClusterInfoData.value
+)
+
+
+
 watch(
   params,
   (newValue) => {
@@ -223,7 +247,7 @@ watch(
 
 //METHODS
 const toggleOpen = () => {
-  if (displaysClusteredParts.value?.show_level_detail) {
+  if ( canShowLevelDetails.value ) {
     openedOrClosed.value = !openedOrClosed.value;
   }
 };
