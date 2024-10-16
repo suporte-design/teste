@@ -63,7 +63,6 @@
           >
             <q-bar class="bg-white" style="margin-inline: -10px">
               <q-badge
-                color="pink-2"
                 style="border-radius: 20px"
                 class="q-pr-md q-pl-md q-pt-sm q-pb-sm"
                 :style="{ backgroundColor: cluster.color_background_icon }"
