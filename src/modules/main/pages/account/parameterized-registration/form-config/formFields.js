@@ -94,17 +94,6 @@ export const formFields = [
     label: null,
     fields: [
       {
-        name: "pf_rg",
-        value: "",
-        type: "text",
-        label: t("forms.labels.document_rg"),
-        mask: "##.###.###-X",
-        caption: undefined,
-        placeholder: undefined,
-        rules: [(val) => requiredRule(val, t("forms.labels.document_rg"))],
-        class: "col-12",
-      },
-      {
         name: "pf_nascimento",
         value: "",
         type: "date",
