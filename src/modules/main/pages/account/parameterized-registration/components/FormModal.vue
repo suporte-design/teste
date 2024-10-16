@@ -5,7 +5,7 @@
     transition-show="scale"
     transition-hide="scale"
   >
-    <q-card style="width: 470px" class="dialog-form">
+    <q-card style="width: 490px" class="dialog-form">
       <div class="text-center q-mt-md">
         <img
           :src="parent.logo_foto_link"

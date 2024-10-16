@@ -49,6 +49,8 @@ export default {
 
   uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc" }),
 
+  deleteDocs: () => ({ method: "DELETE", url: "api/v1/partner-doc/{id}" }),
+
   params: () => ({
     method: "GET",
     url: "api/v1/parameters/byKeys",

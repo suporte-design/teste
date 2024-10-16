@@ -174,6 +174,9 @@ export const getDownloadLastTermConf = (state, getters, rootState) => {
 export const getParameterizedRegistrationSteps = (state) => {
   if (!Object.keys(state.parameterized_registration_param).length) return {};
 
+  // remove in_review_step
+  delete state.parameterized_registration_param.in_review_step;
+
   let commonSteps = Object.keys(
     state.parameterized_registration_param.common_steps
   ).filter(
@@ -195,6 +198,11 @@ export const getParameterizedRegistrationSteps = (state) => {
   return AllSteps;
 };
 
+export const getParameterizedRegistrationInRevStep = (state) => {
+  if (!Object.keys(state.parameterized_registration_param).length) return null;
+  return state.parameterized_registration_param.in_review_step;
+};
+
 export const getParameterizedRegistrationStepsLabels = (
   state,
   getters,
@@ -211,7 +219,13 @@ export const getParameterizedRegistrationStepsLabels = (
       (step) =>
         state.parameterized_registration_param.common_steps[step] === true
     ) // Quando for PF, o label vai ser 'Dados PF', quando for PJ, o label vai ser 'Dados PJ'
-    .map((step) => t(`signup.parameterized_registration.steps.${step == 'pf_or_pj_step' ? step + '_' + pf_pj : step}`));
+    .map((step) =>
+      t(
+        `signup.parameterized_registration.steps.${
+          step == "pf_or_pj_step" ? step + "_" + pf_pj : step
+        }`
+      )
+    );
 
   const customizableSteps = Object.values(
     state.parameterized_registration_param.customizable_steps

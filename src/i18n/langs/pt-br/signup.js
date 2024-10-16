@@ -61,9 +61,10 @@ export default {
     data_pending: "Dados em análise!",
     send_docs_pictures:
       "Tire foto e envie os seguintes documentos para completar seu cadastro:",
+    delete_doc: "Está certo que deseja excluir este documento?",
     available_docs: "Formatos permitidos: .PDF, .PNG, .JPEG, .JPG:",
     download_file: "Baixar arquivo",
-    uploads: "Uploads",
+    uploads: "Uploads feitos",
     success_docs: "Uploads realizados com sucesso",
     steps: {
       address_step: "Endereço",

@@ -3,7 +3,8 @@
     <q-card flat bordered class="q-pa-sm bg-grey-3">
       <div class="text-red" v-show="formatOptions(docTypes).length">
         <div
-          class="text-center text-black"
+          style="font-size: 9.5pt"
+          class="text-justify text-black"
           v-html="$t('signup.parameterized_registration.send_docs_pictures')"
         />
         <ul style="font-size: 9pt; margin-left: -20px">
@@ -55,10 +56,31 @@
             </div>
           </div>
           <q-space />
-          <q-icon name="today" class="q-mr-xs" />
-          {{ formatFullDate(item.updated_at) }}
+
+          <q-btn dense flat color="red" icon="delete" @click="alert = true" />
         </div>
       </q-card>
+      <q-dialog v-model="alert">
+        <q-card style="width: 450px" class="dialog-form">
+          <q-card-section class="q-ma-sm bg-grey-4">
+            <span v-html="$t('signup.parameterized_registration.delete_doc')" />
+          </q-card-section>
+
+          <q-card-actions align="right">
+            <q-btn
+              flat
+              color="black"
+              :label="$t('global.cancel')"
+              v-close-popup
+            />
+            <q-btn
+              color="black"
+              :label="$t('global.confirm')"
+              @click="deleteDoc(item.id)"
+            />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
     </div>
   </div>
 
@@ -91,7 +113,6 @@
 
 <script setup>
 import UploadDocumentComponent from "../../../children/UploadDocumentComponent.vue";
-import { formatFullDate } from "@/shared/helpers/numbersManipulation";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { defineEmits, onMounted, ref, defineProps } from "vue";
 import FormActions from "../FormActions.vue";
@@ -109,11 +130,13 @@ defineProps({
   },
 });
 
+const alert = ref(false);
 const showModal = ref(false);
 
-const { fetchUserDocs, fetchDocsTypes } = useActions({
+const { fetchUserDocs, fetchDocsTypes, fetchDeleteDoc } = useActions({
   fetchUserDocs: "account/fetchUserDocs",
   fetchDocsTypes: "account/fetchDocsTypes",
+  fetchDeleteDoc: "account/fetchDeleteDoc",
 });
 
 const { getUserDocuments, docTypes } = useGetters({
@@ -142,6 +165,12 @@ const getDocName = (slug) => {
       ? doc.description.slice(0, 30) + "..."
       : doc.description
     : "";
+};
+
+const deleteDoc = async (id) => {
+  await fetchDeleteDoc({ id }).then(() =>
+    fetchUserDocs().then(() => (alert.value = false))
+  );
 };
 
 const onGoToPreviousStep = () => emit("goToPreviousStep");

@@ -298,6 +298,25 @@ export const fetchUploadDoc = ({ dispatch }, payload) => {
   });
 };
 
+/**
+ * @param dispatch
+ * @param payload
+ */
+export const fetchDeleteDoc = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .deleteDocs({}, payload)
+      .then(() => {
+        dispatch("fetchUserDocs");
+        resolve();
+      })
+      .catch(({ errors }) => {
+        notifyError(errors.file[0]);
+        reject(errors);
+      });
+  });
+};
+
 // eslint-disable-next-line no-empty-pattern
 export const setInvalidPix = ({}, payload) => {
   console.log(payload);

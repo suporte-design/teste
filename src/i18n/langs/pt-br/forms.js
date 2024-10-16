@@ -102,7 +102,7 @@ export default {
       "Seu identificador será utilizado para trackear (mensurar) os impactos da suas ações (vendas, cliques, visitantes).<br /> Escolha uma palavra que identifique sua empresa ou você. <br />O identificador irá compor o link que você vai divulgar e possíveis cupons. Exemplos: <br/>&rsaquo; www.lojaparceira.com.br/<b>anamaria</b><br/>&rsaquo; XPTO-<b>ANAMARIA</b>",
     how_do_you_identify: "Qual opção você mais se identifica?",
     cnaes_tip:
-      "Você deve ter um dos CNAES a seguir para conseguir atuar como PJ",
+      "É necessário ter um dos CNAES a seguir para conseguir atuar como PJ.",
     we_want_to_know_more_about_you: "Queremos saber mais sobre você!",
     select_categories: "Selecione as categorias que você se encaixa",
     select_categories_tip:
