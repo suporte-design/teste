@@ -133,12 +133,12 @@ const createPartner = (values) => {
 };
 
 const verifyLoginToUploadDocs = (slug) => {
-  fetchParam(slug, "signup_redirect_upload_doc")
+  fetchParam(slug, "DOC_SIGNUP_FLOW")
     .then(({ data }) => (isLoginToUploadDocs.value = data.value))
     .catch(() => (isLoginToUploadDocs.value = !isLoginToUploadDocs.value));
 };
 
-const fetchParam = (slug, param) => {
+  const fetchParam = (slug, param) => {
   return axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
 };
 
