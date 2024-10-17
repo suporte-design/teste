@@ -75,6 +75,7 @@
             />
             <q-btn
               color="black"
+              :loading="in_request_delete"
               :label="$t('global.confirm')"
               @click="deleteDoc(item.id)"
             />
@@ -132,6 +133,7 @@ defineProps({
 
 const alert = ref(false);
 const showModal = ref(false);
+const in_request_delete = ref(false);
 
 const { fetchUserDocs, fetchDocsTypes, fetchDeleteDoc, fetchUserAction } =
   useActions({
@@ -170,8 +172,13 @@ const getDocName = (slug) => {
 };
 
 const deleteDoc = async (id) => {
+  in_request_delete.value = true;
   await fetchDeleteDoc({ id }).then(() =>
-    fetchUserDocs().then(() => (alert.value = false))
+    fetchUserDocs()
+      .then(() => (alert.value = false))
+      .finally(() => {
+        in_request_delete.value = false;
+      })
   );
 };
 
