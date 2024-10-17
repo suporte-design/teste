@@ -75,7 +75,7 @@
       :rules="[(val) => !!val || '']"
     />
     <div class="bg-red-2 q-mt-md q-ma-sm q-pa-md" v-show="needsCnae">
-      Selecione pelo menos um CNAE.
+      Selecione pelo menos uma atividade.
     </div>
   </template>
   <FormActions
