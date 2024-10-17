@@ -21,8 +21,3 @@
     --primary-custom-color: #fff;
     --my-lists_q-card-height: 550px;
 }
-
-nav {
-    color: #eb006a;
-    background-image: linear-gradient(to right bottom, #ff56a1, #fb4893, #f63886, #f12478, #eb006a);
-}

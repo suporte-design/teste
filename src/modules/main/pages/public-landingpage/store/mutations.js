@@ -40,4 +40,16 @@ export default {
   [types.SET_SIDEBAR_STATUS](state, payload) {
     state.sidebar = payload;
   },
+
+  [types.SET_DASHBOARD_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.is_dashboard_centralized = payload;
+  },
+
+  [types.SET_COMPANIES_LINKS_DASH_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.companies_links = payload;
+  },
+
+  [types.SET_INFLUENCER_VOUCHERS_DASH_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.vouchers = payload;
+  },
 };
