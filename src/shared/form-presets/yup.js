@@ -478,8 +478,7 @@ yup.addMethod(yup.string, "testIdExterno", function (errorMessage) {
 
     if (!value) {
       dataHelper.helperText("");
-
-      return false;
+      return true;
     }
 
     if (Object.prototype.hasOwnProperty.call(testable, value)) {
