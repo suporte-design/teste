@@ -34,9 +34,9 @@
     </div>
   </template>
   <template v-else>
-    <div class=""></div>
-    <div class="text-weight-bold">Marque abaixo os CNAES de sua empresa</div>
-    <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip')" />
+    <div class="q-mb-md q-pa-md bg-grey-4 default-rounded"><b>CNPJ cadastrado:</b> {{ formatCNPJ(partner.pj_cnpj) }}</div>
+    <div class="text-weight-bold">Marque abaixo as atividades (CNAES) de sua empresa</div>
+    <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip_parameterized')" />
     <div v-if="Object.keys(sign_up_skeleton).length">
       <div class="q-mt-sm q-mb-sm text-italic">Válidos para parceiro MEI</div>
       <q-option-group
@@ -87,6 +87,7 @@
 </template>
 
 <script setup>
+import { formatCNPJ } from "@/shared/helpers/stringManipulations";
 import { getFormFieldsByStep } from "../../form-config/formFields";
 import FormActions from "../FormActions.vue";
 import { useGetters } from "vuex-composition-helpers";
