@@ -1,5 +1,5 @@
 <template>
-    <section class="section-products">
+    <section class="section-products" @scroll="handleScroll">
         <div class="section-inner">
             <div class="toolbar">
                 <q-btn 
@@ -11,16 +11,33 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
-                <q-btn 
-                    flat
-                    size="md"
-                    @click="saveMultipleSelected" 
+
+                <q-btn-dropdown
                     v-if="getSelectedAllProducts.length"
+                    flat no-caps
                     class="btn-select-all-products"
+                    :label="getSelectedAllProducts.length + ' Produtos'"
                 >
-                    <span> {{ getSelectedAllProducts.length }} Produtos</span>
-                    <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
-                </q-btn>
+                    <q-list>
+                        <q-item clickable v-close-popup @click="saveMultipleSelected">
+                            <q-item-section avatar>
+                                <q-icon name="favorite" size="1.2rem" />
+                            </q-item-section>
+                            <q-item-section>
+                                <q-item-label>Salvar favoritos selecionados</q-item-label>
+                            </q-item-section>
+                        </q-item>
+                        <q-item clickable v-close-popup @click="cancelMultipleSelected">
+                            <q-item-section avatar>
+                                <q-icon name="close" size="1.2rem" />
+                            </q-item-section>
+                            <q-item-section>
+                                <q-item-label>Desmarcar favoritos</q-item-label>
+                            </q-item-section>
+                        </q-item>
+                    </q-list>
+                </q-btn-dropdown>
+
                <div 
                 class="toolbar-inner" 
                 :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
@@ -51,7 +68,7 @@
     </section>
 </template>
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, defineProps } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useQuasar } from 'quasar';
@@ -62,11 +79,22 @@ import Pagination from "@/modules/main/components/pagination";
 import NoProducts from './no-products.vue';
 // import Header from './header.vue';
 
+const props = defineProps({
+    scrollToTop: {
+        type: Function,
+        required: true
+    },
+    activeScrollBoxShadowHeader: {
+        type: Function
+    }
+})
+
 const $q = useQuasar();
 
 const products = ref([]);
 const modelMultipleSelected = ref(false)
 const labelMultipleSelected = ref('Selecionar todos');
+
 
 const { 
     partner, getProducts, getPagination, influencer, getCurrentPage,
@@ -84,7 +112,7 @@ const {
 
 const { 
     fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer
+    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
     setParentsIDs: 'my_lists/setParentsIDs',
@@ -131,12 +159,16 @@ const handlePageChange = async ( currentPage ) => {
 
     try {
         await fetchProductsAndFilters()
+        
+        props.scrollToTop()
     } catch (error) {
         console.error('Erro ao busca produto', error)
     } finally {
         setLoading(false)
     }
 }
+
+const handleScroll = (event) => props.activeScrollBoxShadowHeader(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
@@ -181,13 +213,23 @@ try {
 }
 </script>
 
-<style scoped>
-.platform-ios .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+<style scoped lang="scss">
+.section-products {
+    height: 100vh;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+.mobile {
+    .section-products {
+        padding-bottom: 200px;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    }
 }
 
 .products-container {
     margin-top: 20px;
+    padding-bottom: 20px;
 }
 
 .section-inner {
@@ -244,6 +286,16 @@ try {
     top: 0.05rem;
 }
 
+:deep(.q-item__section--avatar) {
+    min-width: fit-content;
+    padding-right: 0.5rem;
+}
+
+:deep(.q-item) {
+    min-height: 0px;
+    margin: 0.5rem 0.2rem;
+}
+
 .btn-select-all-products {
     border: 1px solid rgba(0, 0, 0, 0.24);
     border-radius: 100px;
@@ -260,8 +312,11 @@ try {
     padding: 4px 16px;
 }
 
-.btn-select-all-products span {
+.btn-select-all-products :deep(.q-btn__content) {
     font-size: clamp(12.5px, 2.5vw, 14px);
+}
+
+.btn-select-all-products span {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 76%;
@@ -315,6 +370,16 @@ h6 {
 }
 
 @media ( min-width: 640px ) {
+    .section-products {
+        height: calc(var(--my-lists_q-card-height) - 100px);
+        padding-right: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
     .toolbar-inner {
         display: flex;
         margin-left: auto
@@ -338,23 +403,5 @@ h6 {
     .btn-select-all-products span {
         max-width: 100%;
     }
-}
-
-@media (min-width: 1024px) {
-    .section-products {
-        padding-right: 7px;
-    }
-
-    .products {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 3rem;
-    }
-}
-</style>
-<style>
-.mobile .section-products .products-container {
-    margin-bottom: 60px;
-    padding-bottom: 60px;
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>

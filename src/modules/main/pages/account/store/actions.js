@@ -199,6 +199,7 @@ export const updatePartnerNetworksAction = (
  */
 export const fetchBanksListAction = async ({ dispatch }) => {
   await services.account.listBanks().then((resource) => {
+    localStorage.setItem("banksList", JSON.stringify(resource));
     dispatch("setBanksListAction", resource);
   });
 };
@@ -286,6 +287,25 @@ export const fetchUploadDoc = ({ dispatch }, payload) => {
   return new Promise((resolve, reject) => {
     services.account
       .uploadDocs(payload)
+      .then(() => {
+        dispatch("fetchUserDocs");
+        resolve();
+      })
+      .catch(({ errors }) => {
+        notifyError(errors.file[0]);
+        reject(errors);
+      });
+  });
+};
+
+/**
+ * @param dispatch
+ * @param payload
+ */
+export const fetchDeleteDoc = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .deleteDocs({}, payload)
       .then(() => {
         dispatch("fetchUserDocs");
         resolve();
@@ -514,4 +534,53 @@ export const fetchDownloadLastSignedTerm = ({}, payload) => {
         }
       });
   });
+};
+
+export const setParameterizedRegistrationParam = ({ commit }, payload) => {
+  commit(types.SET_PARAMETERIZED_REGISTRATION_PARAM, payload);
+};
+
+export const fetchParameterizedRegistrationParam = ({ dispatch }, payload) => {
+  return new Promise((resolve, reject) => {
+    services.account
+      .parameterizedRegistration({}, payload)
+      .then(async (response) => {
+        let skl = JSON.parse(response.value);
+
+        // Fetch options for customizable steps with a service
+        const customizableSteps = skl.customizable_steps;
+        for (const stepKey in customizableSteps) {
+          const fieldsWithService = customizableSteps[stepKey].fields.filter(
+            (field) => field.service
+          );
+
+          for (const field of fieldsWithService) {
+            try {
+              const options = await fetchOptionsByService(field.service);
+              field.options = options.map((option) => ({
+                value: option[field.field_value],
+                label: option[field.field_label],
+              }));
+            } catch (error) {
+              console.error(`Error fetching options for ${field.name}:`, error);
+            }
+          }
+        }
+
+        dispatch("setParameterizedRegistrationParam", skl);
+        resolve(response);
+      })
+      .catch((error) => reject(error));
+  });
+};
+
+// Fetch options from a service by endpoint
+export const fetchOptionsByService = async (endpoint) => {
+  return fetch(endpoint)
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error(`Error fetching options from ${endpoint}:`, error);
+      throw error;
+    });
 };

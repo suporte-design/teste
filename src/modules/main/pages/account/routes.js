@@ -69,4 +69,13 @@ export const pendingRoutes = [
       noAuth: false,
     },
   },
+  {
+    path: "/complete-your-registration",
+    name: "complete-your-registration",
+    component: () => import("./ParameterizedRegistration"),
+    meta: {
+      visible: false,
+      noAuth: false,
+    },
+  },
 ];

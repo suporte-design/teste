@@ -25,7 +25,8 @@ export default {
     birth_date: "Data de nascimento",
     invalid_birth_date: "Data de nascimento inválida",
     slug: "Digite o identificador para sua lojinha/cupom",
-    slug_alpha_numeric: "Por favor, digite apenas letras e números (sem acentos ou caracteres especiais)",
+    slug_alpha_numeric:
+      "Por favor, digite apenas letras e números (sem acentos ou caracteres especiais)",
 
     captions: {
       email: "Um email com sua senha será enviado para o endereço.",
@@ -54,4 +55,23 @@ export default {
   help_message: `Ao clicar no botão 'próximo', você concorda com os <a class="anchor-link-external" href="https://flip.net.br/termos_de_uso/" target="_blank"><span class="text-weight-bolder">Termos e Condições de Uso</span></a> e <a class="anchor-link-external" href="https://flip.net.br/privacidade/" target="_blank"><span class="text-weight-bolder">Política de Privacidade da Plataforma</span></a>.`,
 
   required: "O campo {field} é obrigatório",
+
+  parameterized_registration: {
+    not_long: "Falta pouco!",
+    data_pending: "Dados em análise!",
+    send_docs_pictures:
+      "Tire foto e envie os seguintes documentos para completar seu cadastro:",
+    delete_doc: "Está certo que deseja excluir este documento?",
+    available_docs: "Formatos permitidos: .PDF, .PNG, .JPEG, .JPG:",
+    download_file: "Baixar arquivo",
+    uploads: "Uploads feitos",
+    success_docs: "Uploads realizados com sucesso",
+    steps: {
+      address_step: "Endereço",
+      pf_or_pj_step_PF: "Dados PF",
+      pf_or_pj_step_PJ: "Dados PJ",
+      payment_type_step: "Forma de pagamento",
+      document_step: "Documentos",
+    },
+  },
 };
