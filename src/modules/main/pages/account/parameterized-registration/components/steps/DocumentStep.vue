@@ -117,7 +117,7 @@ import { useActions, useGetters } from "vuex-composition-helpers";
 import { defineEmits, onMounted, ref, defineProps } from "vue";
 import FormActions from "../FormActions.vue";
 
-const emit = defineEmits(["getPayload", "goToPreviousStep"]);
+const emit = defineEmits(["goToPreviousStep"]);
 
 defineProps({
   stepIndex: {
@@ -133,11 +133,13 @@ defineProps({
 const alert = ref(false);
 const showModal = ref(false);
 
-const { fetchUserDocs, fetchDocsTypes, fetchDeleteDoc } = useActions({
-  fetchUserDocs: "account/fetchUserDocs",
-  fetchDocsTypes: "account/fetchDocsTypes",
-  fetchDeleteDoc: "account/fetchDeleteDoc",
-});
+const { fetchUserDocs, fetchDocsTypes, fetchDeleteDoc, fetchUserAction } =
+  useActions({
+    fetchUserDocs: "account/fetchUserDocs",
+    fetchDocsTypes: "account/fetchDocsTypes",
+    fetchDeleteDoc: "account/fetchDeleteDoc",
+    fetchUserAction: "auth/fetchUserAction",
+  });
 
 const { getUserDocuments, docTypes } = useGetters({
   getUserDocuments: "account/getUserDocuments",
@@ -175,7 +177,7 @@ const deleteDoc = async (id) => {
 
 const onGoToPreviousStep = () => emit("goToPreviousStep");
 
-const onNextStep = () => emit("getPayload", {});
+const onNextStep = () => fetchUserAction({});
 
 const closeModal = () => (showModal.value = false);
 
