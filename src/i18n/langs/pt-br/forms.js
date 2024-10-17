@@ -103,6 +103,8 @@ export default {
     how_do_you_identify: "Qual opção você mais se identifica?",
     cnaes_tip:
       "É necessário ter um dos CNAES a seguir para conseguir atuar como PJ.",
+    cnaes_tip_parameterized:
+      "É necessário selecionar pelo menos uma das atividades a seguir para conseguir atuar como PJ.",
     we_want_to_know_more_about_you: "Queremos saber mais sobre você!",
     select_categories: "Selecione as categorias que você se encaixa",
     select_categories_tip:
