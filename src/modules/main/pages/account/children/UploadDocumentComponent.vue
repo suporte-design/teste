@@ -221,9 +221,12 @@ export default {
     // Correção para ser utilizada no form parametrizado
     const fetchOrUpdateAndFetchUser = async () => {
       if (props.fetchOrUpdateUser && props.isParameterizedForm) {
-        await updateUserPartnerAction({}).then(
+        await updateUserPartnerAction({});
+        /*
+        .then(
           async () => await fetchUserAction()
         );
+        */
       } else {
         await fetchUserAction();
       }
