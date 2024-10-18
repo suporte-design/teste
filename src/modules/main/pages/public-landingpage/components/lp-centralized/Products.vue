@@ -75,7 +75,6 @@ import { ref, defineProps, watch, computed } from 'vue';
 import Product from '../Product.vue';
 import { useGetters } from 'vuex-composition-helpers';
 
-// Recebe as propriedades
 const props = defineProps({
   productsByCompany: Array,
 });
@@ -143,7 +142,7 @@ watch(getCompaniesLinksLPCentralized, (links) => {
 
 
 
-/* ======= METHODS ======= */
+/* =========== METHODS =========== */
 
 /* Copia o número do voucher */
 const copyVoucher = async ( event, companyID ) => {

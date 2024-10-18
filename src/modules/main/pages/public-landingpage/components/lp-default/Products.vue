@@ -19,7 +19,7 @@
 </template>
 <script setup>
 import { defineProps } from 'vue';
-import Product from '../Product.vue';
+import Product from '../Product.vue'
 
 defineProps({
   products: Object,
