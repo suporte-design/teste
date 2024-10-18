@@ -240,7 +240,12 @@ const goToStore = ( linkStore ) => {
 }
 
 .logo {
-  width: 90px;
+  width: 85px;
+}
+
+.logo :deep(img) {
+  max-width: 110px;
+  width: 100%;
 }
 
 .btn-go-to-store {
@@ -366,7 +371,10 @@ const goToStore = ( linkStore ) => {
   }
 
   .logo {
-    width: 110px;
+    max-width: 110px;
+    min-width: 110px;
+    max-height: 44px;
+    min-height: 44px
   }
 }
 
