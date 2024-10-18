@@ -13,4 +13,11 @@ export const SET_COMPANIE_DETAILS = "public_landingpage/SET_COMPANIE_DETAILS";
 
 export const SET_SIDEBAR_STATUS = "public_landingpage/SET_SIDEBAR_STATUS";
 
+export const SET_DASHBOARD_CENTRALIZED = "public_landingpage/SET_DASHBOARD_CENTRALIZED";
+
+export const SET_COMPANIES_LINKS_LP_CENTRALIZED = "public_landingpage/SET_COMPANIES_LINKS_LP_CENTRALIZED";
+
+export const SET_INFLUENCER_VOUCHERS_LP_CENTRALIZED = "public_landingpage/SET_INFLUENCER_VOUCHERS_LP_CENTRALIZED";
+
+
 

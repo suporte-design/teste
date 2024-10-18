@@ -27,6 +27,7 @@ defineProps({
     border-bottom: 1px solid #e8e8e8;
     border-top: 1px solid #e8e8e8;
     padding: 0.8rem 0px;
+    background-color: #fff;
 }
 
 .tabs :deep(.q-tabs__content) {

@@ -6,5 +6,10 @@ export default {
   influ_data: {},
   company_details: {},
   sidebar: false,
-  all_products: []
+  all_products: [],
+  lp_centralized: {
+    is_lp_centralized: false, // Está no dash centralizado?
+    companies_links: [],
+    vouchers: []
+  }
 };

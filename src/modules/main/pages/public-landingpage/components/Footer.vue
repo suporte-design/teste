@@ -36,20 +36,4 @@ defineProps({
     required: true,
   },
 });
-
-/*
-const goTo = (url) => {
-  window.open(url, "_blank");
-};
-
-const removeLinkToStore = (n) => {
-  return n.filter((n) => n.network !== "link_to_store");
-};
-*/
 </script>
-
-<style scoped>
-.footer {
-  margin-top: 50px;
-}
-</style>

@@ -5,7 +5,7 @@
             
             <div class="searchbar-products" v-if="filteredProducts.length && searchQuery.length">
                 <div v-for="product in filteredProducts" :key="product.product_id">
-                    <ProductCard :data="product" />
+                    <Product :data="product" />
                 </div>
             </div>
 
@@ -21,12 +21,12 @@
 </template>
 <script setup>
 import { computed, defineProps } from 'vue';
-import ProductCard from './ProductCard.vue';
+import Product from './Product.vue';
 
 const props = defineProps({
     getAllProducts: Object,
     searchQuery: String,
-    closeSearchResults: Function
+    closeSearchResults: Function,
 })
 
 // Computed que filtra os produtos com base no texto do q-input
