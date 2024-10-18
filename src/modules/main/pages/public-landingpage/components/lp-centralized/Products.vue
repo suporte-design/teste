@@ -1,7 +1,10 @@
 <template>
+
+  <!-- <Companies :companiesData="companiesWithProducts" /> -->
+
   <div class="products">
     <div class="section-products-by-category">
-      <div v-for="({ id, prods }, index) in productsByCompany" :key="index">
+      <div v-for="({ id, slug, prods }, index) in productsByCompany" :key="index">
         <div class="company-header">
           <a 
             :href="companiesWithProducts[id]?.link_store[0]"
@@ -17,15 +20,18 @@
               target="_blank"
               :href="companiesWithProducts[id]?.link_store[0]"
             >
-              Ir para a loja
+              Ir para {{ slug }}
             </a>
             <a 
-              v-if="companiesWithProducts[id]?.voucher" 
+              v-if="companiesWithProducts[id]?.voucher?.discount" 
               @click="copyVoucher($event, id)"
               class="btn-coupon" 
               role="button"
             >
-              <span v-text="companiesWithProducts[id]?.voucher?.number" />
+              <span 
+                class="coupon-text"
+                v-html="btnVoucherText(companiesWithProducts[id]?.voucher)" 
+              />
               <div class="coupon-icon">
                 <i class="fas fa-copy"></i>
               </div>
@@ -40,7 +46,7 @@
                   clickable v-close-popup 
                   @click="goToStore(companiesWithProducts[id]?.link_store[0])"
                 >
-                  <q-item-section>Ir para loja</q-item-section>
+                  <q-item-section>Ir para {{ slug }}</q-item-section>
                 </q-item>
                </q-list>
               </q-menu>
@@ -77,16 +83,22 @@
 
 <script setup>
 import { ref, defineProps, watch, computed } from 'vue';
-import Product from '../Product.vue';
 import { useGetters } from 'vuex-composition-helpers';
+
+import Product from '../Product.vue';
+// import Companies from './Companies.vue';
+// import { useQuasar } from 'quasar';
+
+// const couponCopiedDialogComponent = defineAsyncComponent(() => import("../couponCopiedDialog.vue"))
 
 const props = defineProps({
   productsByCompany: Array,
 });
 
+// const $q = useQuasar();
+
 const companiesWithProducts = ref(null);
 const productsToShow = ref([]); /* Estado que mantém quantos produtos exibir para cada empresa */
-
 
 const { getInfluencerVoucherLPCentralized, getCompaniesLinksLPCentralized } = useGetters({
   getInfluencerVoucherLPCentralized: "public_landingpage/getInfluencerVoucherLPCentralized",
@@ -152,7 +164,8 @@ watch(getCompaniesLinksLPCentralized, (links) => {
 
 /* Copia o número do voucher */
 const copyVoucher = async ( event, companyID ) => {
-  const voucherNumber = companiesWithProducts.value[companyID]?.voucher?.number;
+  const getCompanyDataByID = companiesWithProducts.value[companyID];
+  const voucherNumber = getCompanyDataByID?.voucher?.number;
   const couponButton = event.currentTarget;
 
   try {
@@ -160,26 +173,54 @@ const copyVoucher = async ( event, companyID ) => {
 
     changeCouponIcon(couponButton)
 
+    // showCouponCopiedDialog(getCompanyDataByID)
+
   } catch (error) {
     alert('error')
   }
 }
 
+const btnVoucherText = ( voucher ) => {
+  const type = voucher?.type_discount == "percent" ? "%" : ""
+
+  return `
+    Cupom ${voucher.discount}${type} OFF
+  `
+}
+
+
+// const showCouponCopiedDialog = ( companyData ) => {
+//   $q.dialog({
+//     component: couponCopiedDialogComponent,
+//     componentProps: {
+//       persistent: true,
+//       companyData: companyData,
+//       goToStore: (link) => goToStore(link)
+//     }
+//   })
+// }
+
 
 /* Quando clica no botão de copiar voucher, muda para o icone de 'Copiado' (check) */
 const changeCouponIcon = (couponButton) => {
   const couponIcon = couponButton.querySelector('.coupon-icon');
+  const couponText = couponButton.querySelector('.coupon-text');
+  const getCouponText = couponText.innerText;
 
   couponIcon.innerHTML = `
     <i class="fas fa-check"></i>
   `
-  couponIcon.classList.add('no-pointer-events')
+  couponText.innerHTML = `Cupom copiado`;
+
+  couponButton.classList.add('no-pointer-events')
 
   setTimeout(() => {
     couponIcon.innerHTML = `
        <i class="fas fa-copy"></i>
     `
-    couponIcon.classList.remove('no-pointer-events')
+    couponButton.classList.remove('no-pointer-events')
+
+    couponText.innerText = getCouponText;
   }, 1500);
 }
 
@@ -280,6 +321,10 @@ const goToStore = ( linkStore ) => {
 
 .company-header .btn-mobile-options .q-icon {
   font-size: 1.3rem;
+}
+
+.q-item :deep(.q-item__section) {
+  white-space: nowrap;
 }
 
 .company-header-inner {
