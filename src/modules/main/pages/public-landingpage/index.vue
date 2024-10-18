@@ -70,8 +70,8 @@ import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
-import ProductsInCentralized from "./components/lp-centralized/products.vue";
-import ProductsInDefault from "./components/lp-default/products.vue";
+import ProductsInCentralized from "./components/lp-centralized/Products.vue";
+import ProductsInDefault from "./components/lp-default/Products.vue";
 
 const route = useRoute();
 const in_request = ref(true);
