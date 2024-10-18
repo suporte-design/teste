@@ -1,10 +1,15 @@
 <template>
   <div class="products">
     <div class="section-products-by-category">
-      <div v-for="({ id, slug, prods }, index) in productsByCompany" :key="index">
+      <div v-for="({ id, prods }, index) in productsByCompany" :key="index">
         <div class="company-header">
-          <h4 class="company-slug" v-text="slug" />
-
+          <a 
+            :href="companiesWithProducts[id]?.link_store[0]"
+            target="_blank"
+          >
+            <q-img class="logo" :src="companiesWithProducts[id]?.logo" />
+          </a>
+        
           <div class="company-header-inner">
             <a 
               role="button" 
@@ -134,6 +139,7 @@ watch(getCompaniesLinksLPCentralized, (links) => {
 
       if (companiesWithProducts.value[companyID]) {
         companiesWithProducts.value[companyID].link_store = link?.link_store
+        companiesWithProducts.value[companyID].logo = link?.link_company_image
       }
 
     }
@@ -190,7 +196,7 @@ const goToStore = ( linkStore ) => {
 </script>
 <style scoped>
 .products {
-  margin: 0px 16px;
+  margin: 0px 0.6rem;
 }
 
 .products .section-products-by-category {
@@ -233,6 +239,10 @@ const goToStore = ( linkStore ) => {
   display: none;
 }
 
+.logo {
+  width: 90px;
+}
+
 .btn-go-to-store {
   color: #fff;
   background-color: #222;
@@ -255,7 +265,7 @@ const goToStore = ( linkStore ) => {
 }
 
 .btn-coupon :deep(span) {
-  font-size: clamp(11px, 3vw, 14px) !important;
+  font-size: clamp(10px, 2.8vw, 13px) !important;
 }
 
 .company-header .btn-mobile-options {
@@ -276,7 +286,7 @@ const goToStore = ( linkStore ) => {
   height: fit-content;
   cursor: pointer;
   width: fit-content;
-  padding: 0.5rem 1.5rem;
+  padding: 0.3rem 1.5rem;
   border-radius: 100px;
 }
 
@@ -316,12 +326,24 @@ const goToStore = ( linkStore ) => {
   background-color: #f8fafc;
 }
 
+@media ( max-width: 639px ) {
+  .btn-coupon :deep(span) {
+    line-height: 0;
+    top: 0.03rem;
+    position: relative;
+  }
+}
+
 @media (min-width: 640px) {
   .products .default,
   .products .products-by-category
   {
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+  }
+
+  .company-header-inner a:not(.btn-mobile-options) {
+    padding: 0.5rem 1.5rem;
   }
 
   .company-header a.btn-go-to-store {
@@ -341,6 +363,10 @@ const goToStore = ( linkStore ) => {
   
   .company-header .btn-coupon i {
     font-size: 1rem
+  }
+
+  .logo {
+    width: 110px;
   }
 }
 
