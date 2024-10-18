@@ -16,14 +16,14 @@ export const setProducts = ({ commit }, payload) => {
 };
 
 
-/* Define os links das empresas disponiveis no Dash centralizado */
-export const setCompaniesLinksDashCentralized = ({ commit }, payload ) => {
-  commit(types.SET_COMPANIES_LINKS_DASH_CENTRALIZED, payload?.linkStores);
+/* Define os links das empresas disponiveis na LP Publica */
+export const setCompaniesLinksLPCentralized = ({ commit }, payload ) => {
+  commit(types.SET_COMPANIES_LINKS_LP_CENTRALIZED, payload?.linkStores);
 }
 
-/* Define os vouchers das empresas disponiveis no Dash centralizado */
-export const setInfluencerVoucherDashCentralized = ({ commit }, payload ) => {
-  commit(types.SET_INFLUENCER_VOUCHERS_DASH_CENTRALIZED, payload?.vouchers);
+/* Define os vouchers das empresas disponiveis no LP Publica */
+export const setInfluencerVoucherLPCentralized = ({ commit }, payload ) => {
+  commit(types.SET_INFLUENCER_VOUCHERS_LP_CENTRALIZED, payload?.vouchers);
 }
 
 
@@ -31,7 +31,7 @@ export const setInfluencerVoucherDashCentralized = ({ commit }, payload ) => {
  * @param commit
  * @return {void}
  */
-export const setDashboardCentralized = ({ commit }, payload) => {
+export const setLPCentralized = ({ commit }, payload) => {
   commit(types.SET_DASHBOARD_CENTRALIZED, payload);
 };
 
@@ -66,10 +66,10 @@ export const setSidebarStatus = ({ commit }, payload) => {
  * @return {*}
  */
 export const fetchInfluProducts =  ({ dispatch, state }, payload) => {
-  const { dashboard_centralized } = state
-  const { is_dashboard_centralized } = dashboard_centralized;
+  const { lp_centralized } = state
+  const { is_lp_centralized } = lp_centralized;
 
-  const service = is_dashboard_centralized ? 
+  const service = is_lp_centralized ? 
   services.public_landingpage.getProductsByCompany : 
   services.public_landingpage.getProductsByCategory
 
@@ -111,8 +111,8 @@ export const fetchLinksAndVouchers = async ({ dispatch }, payload) => {
 
   if ( !output ) throw new Error('Houve um erro ao obter links e vouchers')
 
-  dispatch('setCompaniesLinksDashCentralized', output)
-  dispatch('setInfluencerVoucherDashCentralized', output)
+  dispatch('setCompaniesLinksLPCentralized', output)
+  dispatch('setInfluencerVoucherLPCentralized', output)
 }
 
 

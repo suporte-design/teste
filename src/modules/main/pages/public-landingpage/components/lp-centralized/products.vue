@@ -31,7 +31,10 @@
               style="box-shadow: 0 1px 2px 0 rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15) !important"
               >
                <q-list style="min-width: 100px">
-                <q-item clickable v-close-popup>
+                <q-item 
+                  clickable v-close-popup 
+                  @click="goToStore(companiesWithProducts[id]?.link_store[0])"
+                >
                   <q-item-section>Ir para loja</q-item-section>
                 </q-item>
                </q-list>
@@ -46,7 +49,7 @@
         <div class="products-by-category">
           <div v-for="(product, productIndex) in prods.slice(0, productsToShow[index])" :key="productIndex">
             <Product 
-              :isDashboardCentralized="isDashboardCentralized"
+              isLPCentralized="true"
               :data="product"
               class="product"
             />
@@ -71,7 +74,6 @@
 import { ref, defineProps, watch, computed } from 'vue';
 import Product from '../product.vue';
 import { useGetters } from 'vuex-composition-helpers';
-import { isDashboardCentralized } from '../../store/getters';
 
 // Recebe as propriedades
 const props = defineProps({
@@ -82,9 +84,9 @@ const companiesWithProducts = ref(null);
 const productsToShow = ref([]); /* Estado que mantém quantos produtos exibir para cada empresa */
 
 
-const { getInfluencerVoucherDashCentralized, getCompaniesLinksDashCentralized } = useGetters({
-  getInfluencerVoucherDashCentralized: "public_landingpage/getInfluencerVoucherDashCentralized",
-  getCompaniesLinksDashCentralized: "public_landingpage/getCompaniesLinksDashCentralized"
+const { getInfluencerVoucherLPCentralized, getCompaniesLinksLPCentralized } = useGetters({
+  getInfluencerVoucherLPCentralized: "public_landingpage/getInfluencerVoucherLPCentralized",
+  getCompaniesLinksLPCentralized: "public_landingpage/getCompaniesLinksLPCentralized"
 })
 
 
@@ -105,7 +107,7 @@ companiesWithProducts.value = props.productsByCompany.reduce((acc, item) => {
 
 const idsCompaniesWithProducts = computed(() => Object.keys(companiesWithProducts.value))
 
-watch(getInfluencerVoucherDashCentralized, (vouchers) => {
+watch(getInfluencerVoucherLPCentralized, (vouchers) => {
   for (const voucher of vouchers) {
     const companyID = voucher?.parceiro_id;
 
@@ -123,7 +125,7 @@ watch(getInfluencerVoucherDashCentralized, (vouchers) => {
 }, { immediate: true });
 
 
-watch(getCompaniesLinksDashCentralized, (links) => {
+watch(getCompaniesLinksLPCentralized, (links) => {
   for (const link of links) {
     const companyID = link?.parent_id;
 
@@ -180,6 +182,11 @@ const changeCouponIcon = (couponButton) => {
 const loadMore = (companyIndex) => {
   productsToShow.value[companyIndex] += 4;
 };
+
+
+const goToStore = ( linkStore ) => {
+  window.open(linkStore, '_blank')
+} 
 
 </script>
 <style scoped>

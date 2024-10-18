@@ -1,7 +1,7 @@
 <template>
     <q-card
       class="card"
-      :class="{ 'dash-centralized': isDashboardCentralized } "
+      :class="{ 'lp-centralized': isLPCentralized } "
       flat
       bordered
       @mouseover="hover = true"
@@ -94,7 +94,7 @@
       type: Object,
       required: true,
     },
-     isDashboardCentralized: {
+     isLPCentralized: {
       type: Boolean,
       default: false
      }
@@ -171,7 +171,7 @@
     width: 100%; /* O card agora ocupará 100% do espaço disponível no grid */
   }
 
-  .card.dash-centralized {
+  .card.lp-centralized {
     max-width: none; /* Remove qualquer restrição de largura */
     min-width: auto; /* Ajusta a largura mínima conforme necessário */
     margin: 0; /* Evite margens que possam causar o overflow */
@@ -302,7 +302,7 @@
         height: 288px;
     }
 
-    .card.dash-centralized {
+    .card.lp-centralized {
       min-width: 220px;
       max-width: 220px;
     }

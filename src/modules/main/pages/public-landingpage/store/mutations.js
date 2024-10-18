@@ -42,14 +42,14 @@ export default {
   },
 
   [types.SET_DASHBOARD_CENTRALIZED](state, payload) {
-    state.dashboard_centralized.is_dashboard_centralized = payload;
+    state.lp_centralized.is_lp_centralized = payload;
   },
 
-  [types.SET_COMPANIES_LINKS_DASH_CENTRALIZED](state, payload) {
-    state.dashboard_centralized.companies_links = payload;
+  [types.SET_COMPANIES_LINKS_LP_CENTRALIZED](state, payload) {
+    state.lp_centralized.companies_links = payload;
   },
 
-  [types.SET_INFLUENCER_VOUCHERS_DASH_CENTRALIZED](state, payload) {
-    state.dashboard_centralized.vouchers = payload;
+  [types.SET_INFLUENCER_VOUCHERS_LP_CENTRALIZED](state, payload) {
+    state.lp_centralized.vouchers = payload;
   },
 };

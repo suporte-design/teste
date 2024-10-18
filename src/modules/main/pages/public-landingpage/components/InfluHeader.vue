@@ -1,7 +1,7 @@
 <template>
   <div 
     class="influ-header row"
-    :class="{ 'dash-centralized': isDashboardCentralized }"
+    :class="{ 'lp-centralized': isLPCentralized }"
   >
     <div class="col-12 col-md-9">
       <q-item>
@@ -95,7 +95,7 @@ const props = defineProps({
     type: Object,
     required: true,
   },
-  isDashboardCentralized: {
+  isLPCentralized: {
     type: Boolean,
     required: true
   }
@@ -168,7 +168,7 @@ function copyLink(link) {
   font-family: 'Montserrat';
 }
 
-.influ-header.dash-centralized {
+.influ-header.lp-centralized {
   background: #fff;
   max-width: var(--max-width__section);
   box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
@@ -255,18 +255,18 @@ function copyLink(link) {
   font-size: clamp(12.5px, 3vw, 14px);
 }
 
-.influ-header.dash-centralized > .col-12:last-child {
+.influ-header.lp-centralized > .col-12:last-child {
   display: none;
 }
 
-.influ-header.dash-centralized .btn-share {
+.influ-header.lp-centralized .btn-share {
   margin-top: 0px !important;
   min-height: auto;
   width: 32px !important;
   height: 32px;
 }
 
-.influ-header.dash-centralized .btn-share{
+.influ-header.lp-centralized .btn-share{
   margin-top: 0px !important;
   min-height: auto;
   width: 28px !important;
@@ -314,7 +314,7 @@ function copyLink(link) {
     padding: .5rem 60px
   }
 
-  .influ-header.dash-centralized {
+  .influ-header.lp-centralized {
     padding: 0.5rem 20px;
     margin: 35px auto;
   }

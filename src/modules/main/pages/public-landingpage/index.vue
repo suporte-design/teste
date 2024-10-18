@@ -2,7 +2,7 @@
   <div 
     v-if="!in_request" 
     class="public-store"
-    :class="{ 'dash-centralized': isDashboardCentralized }"
+    :class="{ 'lp-centralized': isLPCentralized }"
   >
     <div class="container" v-if="Object.keys(getCompanieDetails).length">
       <Header 
@@ -10,7 +10,7 @@
         :getProductsByCategories="getProducts"
         :ecommCustomization="getInfluEcomCustomization"
         :scrollTo="scrollTo"
-        :isDashboardCentralized="isDashboardCentralized"
+        :isLPCentralized="isLPCentralized"
       />
     </div>
 
@@ -18,14 +18,14 @@
       class="influ-header"
       :ecommData="getInfluData"
       :ecommCustomization="getInfluEcomCustomization"
-      :isDashboardCentralized="isDashboardCentralized"
+      :isLPCentralized="isLPCentralized"
       v-if="Object.keys(getInfluData).length"
     />
 
     <template v-if="Object.keys(getProducts).length">
       <div>
         <ProductsInCentralized 
-          v-if="isDashboardCentralized"
+          v-if="isLPCentralized"
           :productsByCompany="getProducts" 
         />
         <ProductsInDefault 
@@ -70,8 +70,8 @@ import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
-import ProductsInCentralized from "./components/dash-centralized/products.vue";
-import ProductsInDefault from "./components/dash-default/products.vue";
+import ProductsInCentralized from "./components/lp-centralized/products.vue";
+import ProductsInDefault from "./components/lp-default/products.vue";
 
 const route = useRoute();
 const in_request = ref(true);
@@ -80,24 +80,24 @@ const { childSlug, parentSlug } = route.params
 
 const {
   getProducts, getInfluData, getCompanieDetails,
-  getInfluEcomCustomization, isDashboardCentralized
+  getInfluEcomCustomization, isLPCentralized
 } = useGetters({
   getProducts: "public_landingpage/getProducts",
   getInfluData: "public_landingpage/getInfluData",
   getCompanieDetails: "public_landingpage/getCompanieDetails",
   getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
-  isDashboardCentralized: "public_landingpage/isDashboardCentralized"
+  isLPCentralized: "public_landingpage/isLPCentralized"
 });
 
 const {
   fetchInfluProducts, fetchInfluEcomCustomization,
-  fetchCompanieDetails, setDashboardCentralized,
+  fetchCompanieDetails, setLPCentralized,
   fetchLinksAndVouchers
 } = useActions({
   fetchInfluProducts: "public_landingpage/fetchInfluProducts",
   fetchInfluEcomCustomization: "public_landingpage/fetchInfluEcomCustomization",
   fetchCompanieDetails: "public_landingpage/fetchCompanieDetails",
-  setDashboardCentralized: "public_landingpage/setDashboardCentralized",
+  setLPCentralized: "public_landingpage/setLPCentralized",
   fetchLinksAndVouchers: "public_landingpage/fetchLinksAndVouchers"
 });
 
@@ -113,8 +113,8 @@ const fetchParam = (param) =>
   );
 
 
-if ( childSlug === "flipnet" ) setDashboardCentralized(true)
-else setDashboardCentralized(false)
+if ( childSlug === "flipnet" ) setLPCentralized(true)
+else setLPCentralized(false)
 
 
 onMounted(() => {
@@ -138,7 +138,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-.public-store.dash-centralized {
+.public-store.lp-centralized {
   background-color: #ebebeb;
 }
 

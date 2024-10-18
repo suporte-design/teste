@@ -7,8 +7,8 @@ export default {
   company_details: {},
   sidebar: false,
   all_products: [],
-  dashboard_centralized: {
-    is_dashboard_centralized: false, // Está no dash centralizado?
+  lp_centralized: {
+    is_lp_centralized: false, // Está no dash centralizado?
     companies_links: [],
     vouchers: []
   }

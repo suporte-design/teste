@@ -1,7 +1,7 @@
 <template>
     <div 
         class="header" 
-        :class="{ 'dash-centralized': isDashboardCentralized }"
+        :class="{ 'lp-centralized': isLPCentralized }"
     >
         <div class="header-inner">
             <div class="header-left">
@@ -33,7 +33,7 @@
             <div 
                 class="header-right" 
             >
-                <div v-if="!isDashboardCentralized">
+                <div v-if="!isLPCentralized">
                     <q-btn 
                         v-if="$q.screen.width > 599" @click="goToExternalStore"
                         flat class="external-link" 
@@ -88,7 +88,7 @@ const props = defineProps({
     getProductsByCategories: Object,
     scrollTo: Function,
     ecommCustomization: Object,
-    isDashboardCentralized: {
+    isLPCentralized: {
         required: true,
         type: Boolean,
         default: false
@@ -102,9 +102,9 @@ const showSearchResults = ref(false);
 const $q = useQuasar();
 const route = useRoute();
 
-const { getAllProducts, isDashboardCentralized } = useGetters({
+const { getAllProducts, isLPCentralized } = useGetters({
     getAllProducts: 'public_landingpage/getAllProducts',
-    isDashboardCentralized: "public_landingpage/isDashboardCentralized"
+    isLPCentralized: "public_landingpage/isLPCentralized"
 })
 
 const { setSidebarStatus } = useActions({
@@ -115,7 +115,7 @@ const { setSidebarStatus } = useActions({
 const canShowTabs = computed(() => 
     $q.screen.width > 900 && 
     Object.entries(props.getProductsByCategories).length &&
-    !isDashboardCentralized.value
+    !isLPCentralized.value
 )
 
 
@@ -218,7 +218,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     gap: 12px;
 }
 
-.header.dash-centralized .header-inner {
+.header.lp-centralized .header-inner {
     max-width: 1180px;
     margin: 0 auto;
 }
