@@ -174,7 +174,7 @@ function copyLink(link) {
   box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
   border-radius: 8px;
   padding: 0.5rem 20px;
-  margin: 35px 16px;
+  margin: 35px 0.6rem;
 }
 
 .avatar {
