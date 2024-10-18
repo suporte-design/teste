@@ -87,7 +87,7 @@
   
   const hover = ref(false);
   const refShareMenu = ref(null);
-  const isMobile = ref(window.innerWidth <= 900);
+  const isMobile = ref(window.innerWidth <= 900)
   
   const props = defineProps({
     data: {
