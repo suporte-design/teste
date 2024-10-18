@@ -1,37 +1,37 @@
 <template>
-  <div v-if="!in_request" class="public-store">
+  <div 
+    v-if="!in_request" 
+    class="public-store"
+    :class="{ 'lp-centralized': isLPCentralized }"
+  >
     <div class="container" v-if="Object.keys(getCompanieDetails).length">
       <Header 
         :companyDetails="getCompanieDetails" 
-        :getProductsByCategories="getProductsByCategories"
+        :getProductsByCategories="getProducts"
         :ecommCustomization="getInfluEcomCustomization"
         :scrollTo="scrollTo"
-      />
-      <InfluHeader
-        :ecommData="getInfluData"
-        :ecommCustomization="getInfluEcomCustomization"
-        v-if="Object.keys(getInfluData).length"
+        :isLPCentralized="isLPCentralized"
       />
     </div>
 
-    <template v-if="Object.keys(getProductsByCategories).length">
-      <div class="container-categorys">
-        <div class="section-category" v-for="(prodsByCategories, index) in getProductsByCategories" :key="index">
-          <div
-            :id="prodsByCategories.title"
-            class="text-black text-weight-thin text-center category-title"
-            v-html="prodsByCategories.title"
-            :class="{
-              'q-pa-md text-h4': $q.screen.width > 900,
-              'text-h5': $q.screen.width < 900,
-            }"
-          />
-          <div>
-            <Products 
-              :products="prodsByCategories.prods_parent" 
-            />
-          </div>
-        </div>
+    <InfluHeader
+      class="influ-header"
+      :ecommData="getInfluData"
+      :ecommCustomization="getInfluEcomCustomization"
+      :isLPCentralized="isLPCentralized"
+      v-if="Object.keys(getInfluData).length"
+    />
+
+    <template v-if="Object.keys(getProducts).length">
+      <div>
+        <ProductsInCentralized 
+          v-if="isLPCentralized"
+          :productsByCompany="getProducts" 
+        />
+        <ProductsInDefault 
+          v-else
+          :products="getProducts" 
+        />
       </div>
     </template>
     <template v-else>
@@ -46,7 +46,7 @@
     <Footer
       :influ="getInfluData"
       :company="getCompanieDetails"
-      :prodsByCat="getProductsByCategories"
+      :prodsByCat="getProducts"
       v-if="
         Object.keys(getInfluData).length &&
         Object.keys(getCompanieDetails).length
@@ -70,32 +70,35 @@ import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
-import Products from "./components/Products.vue";
+import ProductsInCentralized from "./components/lp-centralized/products.vue";
+import ProductsInDefault from "./components/lp-default/products.vue";
 
 const route = useRoute();
 const in_request = ref(true);
 
+const { childSlug, parentSlug } = route.params
+
 const {
-  getProductsByCategories,
-  getInfluData,
-  getCompanieDetails,
-  getInfluEcomCustomization,
+  getProducts, getInfluData, getCompanieDetails,
+  getInfluEcomCustomization, isLPCentralized
 } = useGetters({
-  getProductsByCategories: "public_landingpage/getProductsByCategories",
+  getProducts: "public_landingpage/getProducts",
   getInfluData: "public_landingpage/getInfluData",
   getCompanieDetails: "public_landingpage/getCompanieDetails",
   getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
+  isLPCentralized: "public_landingpage/isLPCentralized"
 });
 
 const {
-  fetchInfluProductsByCategories,
-  fetchInfluEcomCustomization,
-  fetchCompanieDetails,
+  fetchInfluProducts, fetchInfluEcomCustomization,
+  fetchCompanieDetails, setLPCentralized,
+  fetchLinksAndVouchers
 } = useActions({
-  fetchInfluProductsByCategories:
-    "public_landingpage/fetchInfluProductsByCategories",
+  fetchInfluProducts: "public_landingpage/fetchInfluProducts",
   fetchInfluEcomCustomization: "public_landingpage/fetchInfluEcomCustomization",
   fetchCompanieDetails: "public_landingpage/fetchCompanieDetails",
+  setLPCentralized: "public_landingpage/setLPCentralized",
+  fetchLinksAndVouchers: "public_landingpage/fetchLinksAndVouchers"
 });
 
 const scrollTo = (title) => {
@@ -106,22 +109,28 @@ const layout = ref(getCustomLayoutLP("_LP"));
 
 const fetchParam = (param) =>
   axios.get(
-    `${baseURL}/api/v1/parameters/p/${route.params.childSlug}/${param}`
+    `${baseURL}/api/v1/parameters/p/${childSlug}/${param}`
   );
+
+
+if ( childSlug === "flipnet" ) setLPCentralized(true)
+else setLPCentralized(false)
+
 
 onMounted(() => {
   const payload = {
-    slug: route.params.childSlug,
-    parentSlug: route.params.parentSlug,
+    slug: childSlug,
+    parentSlug: parentSlug,
   };
 
   Promise.all([
     fetchParam("custom_layout")
       .then(({ data }) => setCustomLayoutLP(data.value))
       .then(() => (layout.value = getCustomLayoutLP("_LP"))),
-    fetchInfluProductsByCategories(payload),
+    fetchInfluProducts(payload),
     fetchInfluEcomCustomization(payload),
-    fetchCompanieDetails({ slug: route.params.childSlug }),
+    fetchCompanieDetails({ slug: childSlug }),
+    fetchLinksAndVouchers({ parentSlug: parentSlug })
   ]).finally(() => (in_request.value = false));
 });
 </script>
@@ -129,35 +138,13 @@ onMounted(() => {
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+.public-store.lp-centralized {
+  background-color: #ebebeb;
+}
+
 .container {
   padding: 0px;
   font-family: "Montserrat", sans-serif !important;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
-}
-
-.container-categorys {
-  margin-top: 2.5rem;
-}
-
-.section-category {
-  margin-bottom: 3rem;
-}
-
-.category-title {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  color: #000;
-  font-family: "Montserrat", sans-serif !important;
-  font-weight: 400;
-  font-size: clamp(22px, 4vw, 32px);
-}
-
-.category-title::before,
-.category-title::after {
-    content: "";
-    flex: 1;
-    border-bottom: 1px solid #dddcdc;
-    margin: 0 15px;
 }
 </style>

@@ -1,5 +1,8 @@
 <template>
-    <div class="header">
+    <div 
+        class="header" 
+        :class="{ 'lp-centralized': isLPCentralized }"
+    >
         <div class="header-inner">
             <div class="header-left">
                 <q-img :src="companyDetails?.logo" class="logo" />
@@ -27,19 +30,38 @@
                     :closeSearchResults="menuSearchResults.close"
                 />
             </div>
-            <div class="header-right">
-                <q-btn flat class="external-link" v-if="$q.screen.width > 599" @click="goToExternalStore">
-                    Ir para {{ companyDetails?.name.split(',').slice(0, 2).join() }}
-                </q-btn>
+            <div 
+                class="header-right" 
+            >
+                <div v-if="!isLPCentralized">
+                    <q-btn 
+                        v-if="$q.screen.width > 599" @click="goToExternalStore"
+                        flat class="external-link" 
+                    >
+                        Ir para {{ companyDetails?.name.split(',').slice(0, 2).join() }}
+                    </q-btn>
 
+                    <div v-else>
+                        <q-btn flat color="black" icon="menu" @click="setSidebarStatus(true)" />
+                    </div>
+                </div>
                 <div v-else>
-                    <q-btn flat color="black" icon="menu" @click="setSidebarStatus(true)" />
+                    <q-btn
+                        flat
+                        class="q-mt-xs full-width btn-share"
+                        @click="shareStore"
+                    >
+                        <q-tooltip v-if="$q.screen.gt.sm">
+                        Compartilhar loja
+                        </q-tooltip>
+                        <q-icon name="share"/>
+                    </q-btn>
                 </div>
             </div>
         </div>
     </div>
     <Tabs 
-        v-if="$q.screen.width > 900 && Object.entries(getProductsByCategories).length" 
+        v-if="canShowTabs" 
         :data="getProductsByCategories" 
         :scrollTo="scrollTo"
     />
@@ -51,9 +73,11 @@
     />
 </template>
 <script setup>
-import { defineProps, nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { computed, defineProps, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { useRoute } from "vue-router";
+import { useQuasar } from 'quasar'; 
+ import { checkIfNativeSharingIsAvailable, nativeSharing } from "@/shared/helpers/share"
 
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
@@ -63,22 +87,39 @@ const props = defineProps({
     companyDetails: Object,
     getProductsByCategories: Object,
     scrollTo: Function,
-    ecommCustomization: Object
+    ecommCustomization: Object,
+    isLPCentralized: {
+        required: true,
+        type: Boolean,
+        default: false
+    }
 })
 
 const refSearchInput = ref(null)
 const searchQuery = ref('')
 const showSearchResults = ref(false);
 
+const $q = useQuasar();
 const route = useRoute();
 
-const { getAllProducts } = useGetters({
-    getAllProducts: 'public_landingpage/getAllProducts'
+const { getAllProducts, isLPCentralized } = useGetters({
+    getAllProducts: 'public_landingpage/getAllProducts',
+    isLPCentralized: "public_landingpage/isLPCentralized"
 })
 
 const { setSidebarStatus } = useActions({
     setSidebarStatus: 'public_landingpage/setSidebarStatus'
 })
+
+
+const canShowTabs = computed(() => 
+    $q.screen.width > 900 && 
+    Object.entries(props.getProductsByCategories).length &&
+    !isLPCentralized.value
+)
+
+
+/* =============== METHODS =============== */
 
 const handleMenuClick = (title) => {
  setSidebarStatus(false);
@@ -89,7 +130,20 @@ const handleMenuClick = (title) => {
   });
 };
 
-// Vai para a o site do parceiro
+const shareStore = async () => {
+    if ( checkIfNativeSharingIsAvailable ) {
+        try {
+            await nativeSharing({
+                title: props.ecommCustomization?.ecomm_customization?.highlight_text,
+                text: location.href
+            })
+        } catch (error) {
+            console.log('Houve um erro ao compartilhar')
+        }
+    }
+}
+
+/* Vai para a o site do parceiro */
 const goToExternalStore = () => {
     window.open(
         props.ecommCustomization?.ecomm_customization?.link_to_store,
@@ -109,7 +163,7 @@ const menuSearchResults = {
     }
 }
 
-//Funções para desabilitar e habilitar o scroll do body
+/* Funções para desabilitar e habilitar o scroll do body */
 const bodyScroll = {
     enabled: () => {
         document.body.classList.add('no-scroll')
@@ -120,7 +174,7 @@ const bodyScroll = {
     }
 }
 
-// Caso o menu de produtos pesquisados esteja aberto, detecta quando 'ESC' é pressionado para fecha-lo
+/* Caso o menu de produtos pesquisados esteja aberto, detecta quando 'ESC' é pressionado para fecha-lo */
 const handleEscapeKey = (event) => {
     if ( showSearchResults.value ) {
         if (event.key === 'Escape' || event.key === 'Esc') {
@@ -129,7 +183,7 @@ const handleEscapeKey = (event) => {
     }
 }
 
-// Define valores personalizados para as variaveis, quando o parceiro é FLIPNET
+/* Define valores personalizados para as variaveis, quando o parceiro é FLIPNET */
 const setCSSVariables = () => {
     if ( route.params.childSlug === "flipnet" ) {
         const el = document.documentElement;
@@ -138,6 +192,10 @@ const setCSSVariables = () => {
         el.style.setProperty('--top__menu-lp-searchbar', '72px');
     }
 }
+
+/* =============== METHODS =============== */
+
+
 
 onMounted(() => {
     document.addEventListener('keydown', handleEscapeKey)
@@ -150,13 +208,19 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 <style scoped>
 .header {
     padding: 0.7rem 0.5rem;
+    background-color: #fff;
 }
 
 .header-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px
+    gap: 12px;
+}
+
+.header.lp-centralized .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
 }
 
 .header-center {
@@ -177,6 +241,10 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 .header-right > div .q-btn {
     padding: 0px 0.1rem;
+}
+
+.header-right .btn-share .q-icon {
+    font-size: 1.35rem;
 }
 
 .q-form {

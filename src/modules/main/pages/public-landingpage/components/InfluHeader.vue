@@ -1,5 +1,8 @@
 <template>
-  <div class="header-margin row">
+  <div 
+    class="influ-header row"
+    :class="{ 'lp-centralized': isLPCentralized }"
+  >
     <div class="col-12 col-md-9">
       <q-item>
         <q-item-section avatar>
@@ -13,7 +16,7 @@
 
         <q-item-section>
           <q-item-label class="influ-header-inner">
-            <div class="influ-name" v-text="ecommData.highlight_text" />
+            <div class="influ-header-text" v-text="ecommData.highlight_text" />
           </q-item-label>
           <q-item-label caption class="q-mt-lg description" v-text="ecommData.highlight_description" />
           <InfluSocialNetworks 
@@ -55,7 +58,11 @@
               <q-icon class="q-ml-sm" name="content_copy" size="1.3rem" />
           </q-btn>
         </div>
-        <div v-else v-html="$t('landing_page.shareWithFriends')" />
+        <div 
+          v-else 
+          v-html="$t('landing_page.shareWithFriends')"
+          class="share-with-friends"
+        />
         <q-btn
           flat
           class="q-mt-xs full-width btn-share"
@@ -88,6 +95,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  isLPCentralized: {
+    type: Boolean,
+    required: true
+  }
 });
 
 const $q = useQuasar();
@@ -148,6 +159,24 @@ function copyLink(link) {
 </script>
 
 <style lang="scss" scoped>
+.influ-header {
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 35px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);
+  font-family: 'Montserrat';
+}
+
+.influ-header.lp-centralized {
+  background: #fff;
+  max-width: var(--max-width__section);
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+  border-radius: 8px;
+  padding: 0.5rem 20px;
+  margin: 35px 16px;
+}
+
 .avatar {
   width: 60px;
   height: 60px;
@@ -157,14 +186,7 @@ function copyLink(link) {
   border: 3px solid var(--primary-custom-color);
 }
 
-.header-margin {
-  background: #f4f4f4;
-  display: flex;
-  align-items: center;
-  padding: 0.5rem 35px;
-}
-
-.header-margin > div:last-child {
+.influ-header > div:last-child {
   margin-top: 7px
 }
 
@@ -176,14 +198,15 @@ function copyLink(link) {
   margin-top: 5px
 }
 
-.influ-name {
-  font-size: clamp(14px, 4vw, 20px);
+.influ-header-text {
+  font-size: clamp(14px, 4vw, 18px);
   font-weight: 500 !important;
 }
 
 .description {
   margin-top: 0.5rem;
   font-size: clamp(11px, 3.5, 14px);
+  font-weight: 400;
   display: none;
 }
 
@@ -228,11 +251,37 @@ function copyLink(link) {
   border: 1px dashed;
 }
 
+.share-with-friends {
+  font-size: clamp(12.5px, 3vw, 14px);
+}
+
+.influ-header.lp-centralized > .col-12:last-child {
+  display: none;
+}
+
+.influ-header.lp-centralized .btn-share {
+  margin-top: 0px !important;
+  min-height: auto;
+  width: 32px !important;
+  height: 32px;
+}
+
+.influ-header.lp-centralized .btn-share{
+  margin-top: 0px !important;
+  min-height: auto;
+  width: 28px !important;
+  height: 28px;
+
+  i {
+    font-size: 0.9rem
+  }
+}
+
 .btn-share {
   background-color: var(--primary-custom-color);
   color: #fff;
   align-self: end;
-  width: fit-content !important;
+  width: fit-content !important
 }
 
 .btn-share:hover {
@@ -257,12 +306,17 @@ function copyLink(link) {
 
 @media screen and (min-width: 640px) {
   .avatar {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
   }
 
-  .header-margin {
-    padding: 0.5rem 60px;
+  .influ-header {
+    padding: .5rem 60px
+  }
+
+  .influ-header.lp-centralized {
+    padding: 0.5rem 20px;
+    margin: 35px auto;
   }
 }
 </style>

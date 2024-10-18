@@ -32,14 +32,14 @@ defineProps({
   isBigScreen: Boolean // Para em smarthphones não exibir o tooltip
 });
 
-// Mapeando os nomes das redes sociais aos componentes
+/* Mapeando os nomes das redes sociais aos componentes */
 const socialComponentMap = {
   instagram: instagramLogo,
   twitter: twitterLogo,
   facebook: facebookLogo,
 };
 
-// Função para retornar o componente correto de acordo com a rede social
+/* Função para retornar o componente correto de acordo com a rede social */
 const getSocialComponent = (network) => {
   return socialComponentMap[network.toLowerCase()] || null;
 }

@@ -4,9 +4,16 @@ export default {
   /**
    * @returns {{method: string, url: string}}
    */
-  getInfluProducts: () => ({
+  getProductsByCategory: () => ({
     method: "POST",
     url: "/api/v1/p/products/queryProdCat/{parentSlug}/{slug}",
+    baseURL: baseURL,
+  }),
+
+
+  getProductsByCompany: () => ({
+    method: "POST",
+    url: "/api/v1/p/products/queryProdCompany/{parentSlug}/{slug}",
     baseURL: baseURL,
   }),
 
@@ -23,5 +30,11 @@ export default {
     method: "GET",
     url: "/api/v1/parameters/p/{parentSlug}/custom_layout",
     baseURL: baseURL
-  })
+  }),
+
+  getLinksAndVouchers: () => ({
+    method: "GET",
+    url: "/api/v1/dash/p/overview/flipnet/{parentSlug}?filter[fields]=vouchers,linkStores",
+    baseURL: baseURL
+  }),
 };
