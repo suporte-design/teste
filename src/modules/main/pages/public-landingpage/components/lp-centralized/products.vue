@@ -72,7 +72,7 @@
 
 <script setup>
 import { ref, defineProps, watch, computed } from 'vue';
-import Product from '../product.vue';
+import Product from '../Product.vue';
 import { useGetters } from 'vuex-composition-helpers';
 
 // Recebe as propriedades

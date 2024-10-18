@@ -21,7 +21,7 @@
 </template>
 <script setup>
 import { computed, defineProps } from 'vue';
-import Product from './product.vue';
+import Product from './Product.vue';
 
 const props = defineProps({
     getAllProducts: Object,
