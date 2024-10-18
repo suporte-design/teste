@@ -112,7 +112,7 @@
   }
   
   
-  const iconSize = computed(() => $q.screen.lt.md ? '1.2rem' : '1.3rem')
+  const iconSize = computed(() => $q.screen.lt.md ? '1.1rem' : '1.2rem')
   
   
   /**
@@ -216,7 +216,7 @@
     top: 0.3rem;
     z-index: 2;
   }
-  
+
   .description {
     display: -webkit-box;
     -webkit-line-clamp: 3;
