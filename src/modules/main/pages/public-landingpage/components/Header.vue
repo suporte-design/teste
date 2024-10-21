@@ -5,7 +5,17 @@
     >
         <div class="header-inner">
             <div class="header-left">
-                <q-img :src="companyDetails?.logo" class="logo" />
+                <InfluHeader
+                    class="influ-header"
+                    v-if="Object.keys(getInfluData).length && isLPCentralized"
+                    :ecommData="getInfluData"
+                    :ecommCustomization="ecommCustomization"
+                    :isLPCentralized="isLPCentralized"
+                />
+                <q-img 
+                    v-else
+                    :src="companyDetails?.logo" class="logo" 
+                />
             </div>
             <div class="header-center">
                 <q-form @submit.prevent="menuSearchResults.open()">
@@ -28,6 +38,8 @@
                     :getAllProducts="getAllProducts" 
                     :searchQuery="searchQuery"
                     :closeSearchResults="menuSearchResults.close"
+                    :position="searchResultsPosition"
+                    :isLPCentralized="isLPCentralized"
                 />
             </div>
             <div 
@@ -60,6 +72,7 @@
             </div>
         </div>
     </div>
+    
     <Tabs 
         v-if="canShowTabs" 
         :data="getProductsByCategories" 
@@ -73,7 +86,7 @@
     />
 </template>
 <script setup>
-import { computed, defineProps, nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { computed, defineProps, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { useRoute } from "vue-router";
 import { useQuasar } from 'quasar'; 
@@ -82,6 +95,7 @@ import { useQuasar } from 'quasar';
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
 import MenuSearchResults from './MenuSearchResults.vue';
+import InfluHeader from "./InfluHeader.vue";
 
 const props = defineProps({
     companyDetails: Object,
@@ -98,13 +112,15 @@ const props = defineProps({
 const refSearchInput = ref(null)
 const searchQuery = ref('')
 const showSearchResults = ref(false);
+const searchResultsPosition = reactive({})
 
 const $q = useQuasar();
 const route = useRoute();
 
-const { getAllProducts, isLPCentralized } = useGetters({
+const { getAllProducts, isLPCentralized, getInfluData } = useGetters({
     getAllProducts: 'public_landingpage/getAllProducts',
-    isLPCentralized: "public_landingpage/isLPCentralized"
+    isLPCentralized: "public_landingpage/isLPCentralized",
+    getInfluData: "public_landingpage/getInfluData",
 })
 
 const { setSidebarStatus } = useActions({
@@ -155,6 +171,16 @@ const menuSearchResults = {
     open() {
         showSearchResults.value = true;
         bodyScroll.enabled();
+
+
+        const inputElement = refSearchInput.value.$el.getBoundingClientRect();
+
+        console.log('inputElement', inputElement)
+
+        // Define as coordenadas do menu
+        searchResultsPosition.top = `${inputElement.bottom + window.scrollY}px`;
+        searchResultsPosition.left = `${inputElement.left + window.scrollX}px`;
+        searchResultsPosition.width = `${inputElement.width}px`;
     },
 
     close() {
@@ -211,16 +237,33 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     background-color: #fff;
 }
 
+/* INICIO: Estilos aplicados apenas na LP CENTRALIZADA */
+
+.header.lp-centralized .header-inner {
+ display: grid;
+ justify-content: normal;
+}
+
+.header.lp-centralized .header-left {
+    order: 2;
+}
+
+.header.lp-centralized .header-center {
+    order: 1;
+}
+
+.header.lp-centralized .header-right {
+    display: none;
+}
+
+
+/* FIM: Estilos aplicados apenas na LP CENTRALIZADA */
+
 .header-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-}
-
-.header.lp-centralized .header-inner {
-    max-width: 1180px;
-    margin: 0 auto;
 }
 
 .header-center {
@@ -249,7 +292,10 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 .q-form {
     width: 100%;
-    max-width: 600px; 
+}
+
+.header.lp-centralized .q-form {
+    max-width: 100%;
 }
 
 .q-form :deep(i) {
@@ -258,6 +304,10 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 .q-form :deep(.q-field__control) {
     height: 45px;
+}
+
+:deep(.q-field--outlined .q-field__control) {
+    height: 55px
 }
 
 :deep(.q-field--outlined .q-field__control) {
@@ -313,6 +363,26 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
     .logo {
         width: var(--width__logo-desktop);
+    }
+
+    .q-form {
+        max-width: 700px;
+    }
+
+    .header.lp-centralized .header-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .header.lp-centralized .header-left {
+        order: 1;
+        max-width: 300px;
+    }
+
+    .header.lp-centralized .header-center {
+        order: 2;
     }
 }
 </style>

@@ -15,12 +15,22 @@
     </div>
 
     <InfluHeader
+      v-if="Object.keys(getInfluData).length && !isLPCentralized"
       class="influ-header"
       :ecommData="getInfluData"
       :ecommCustomization="getInfluEcomCustomization"
       :isLPCentralized="isLPCentralized"
-      v-if="Object.keys(getInfluData).length"
     />
+    
+
+
+    <!--- Exibir apenas na LP Centralizada  -->
+    <Companies 
+      v-if="isLPCentralized"
+      :companiesData="getOnlyCompaniesWithProductsLPCentralized" 
+      :scrollTo="scrollTo"
+    />
+
 
     <template v-if="Object.keys(getProducts).length">
       <div>
@@ -72,6 +82,7 @@ import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import ProductsInCentralized from "./components/lp-centralized/Products.vue";
 import ProductsInDefault from "./components/lp-default/Products.vue";
+import Companies from "./components/lp-centralized/Companies.vue";
 
 const route = useRoute();
 const in_request = ref(true);
@@ -80,13 +91,15 @@ const { childSlug, parentSlug } = route.params
 
 const {
   getProducts, getInfluData, getCompanieDetails,
-  getInfluEcomCustomization, isLPCentralized
+  getInfluEcomCustomization, isLPCentralized,
+  getOnlyCompaniesWithProductsLPCentralized
 } = useGetters({
   getProducts: "public_landingpage/getProducts",
   getInfluData: "public_landingpage/getInfluData",
   getCompanieDetails: "public_landingpage/getCompanieDetails",
   getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
-  isLPCentralized: "public_landingpage/isLPCentralized"
+  isLPCentralized: "public_landingpage/isLPCentralized",
+  getOnlyCompaniesWithProductsLPCentralized: "public_landingpage/getOnlyCompaniesWithProductsLPCentralized"
 });
 
 const {

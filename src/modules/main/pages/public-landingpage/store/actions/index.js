@@ -1,5 +1,8 @@
-import * as types from "./mutation-types";
+import * as types from "../mutation-types";
 import services from "@/shared/http";
+
+export * from './lp-centralized'
+
 
 /**
  * @param commit
@@ -14,28 +17,6 @@ export const setProducts = ({ commit }, payload) => {
 
   commit(types.SET_ALL_PRODUCTS, allProducts);
 };
-
-
-/* Define os links das empresas disponiveis na LP Publica */
-export const setCompaniesLinksLPCentralized = ({ commit }, payload ) => {
-  commit(types.SET_COMPANIES_LINKS_LP_CENTRALIZED, payload?.linkStores);
-}
-
-/* Define os vouchers das empresas disponiveis no LP Publica */
-export const setInfluencerVoucherLPCentralized = ({ commit }, payload ) => {
-  commit(types.SET_INFLUENCER_VOUCHERS_LP_CENTRALIZED, payload?.vouchers);
-}
-
-
-/**
- * @param commit
- * @return {void}
- */
-export const setLPCentralized = ({ commit }, payload) => {
-  commit(types.SET_DASHBOARD_CENTRALIZED, payload);
-};
-
-
 
 /**
  * @param commit
@@ -104,17 +85,6 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
       });
   });
 };
-
-/* Busca os Links e Vouchers das empresas disponiveis no Dash Centralizado  */
-export const fetchLinksAndVouchers = async ({ dispatch }, payload) => {
-  const output = await services.public_landingpage.getLinksAndVouchers({}, payload)
-
-  if ( !output ) throw new Error('Houve um erro ao obter links e vouchers')
-
-  dispatch('setCompaniesLinksLPCentralized', output)
-  dispatch('setInfluencerVoucherLPCentralized', output)
-}
-
 
 
 /**

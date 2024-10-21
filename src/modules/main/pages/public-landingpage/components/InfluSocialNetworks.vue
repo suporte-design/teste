@@ -9,28 +9,30 @@
             <component
                 :is="getSocialComponent(social.network)"
                 :fill="cssVar()"
-                size="1.4rem"
+                :size="iconSize"
             />
             <q-tooltip 
             v-if="isBigScreen"
             self="top middle" :offset="[0, 5]"
             >
-                Meu {{ social.network }}
+                {{ social.network }}
             </q-tooltip>
         </a>
    </div>
 </template>
 <script setup>
-import { defineProps, defineAsyncComponent } from "vue";
+import { defineProps, defineAsyncComponent, computed } from "vue";
 
 const instagramLogo = defineAsyncComponent(() => import('@/assets/icons/components/instagram.vue'))
 const twitterLogo = defineAsyncComponent(() => import('@/assets/icons/components/twitter.vue'))
 const facebookLogo = defineAsyncComponent(() => import('@/assets/icons/components/facebook.vue'))
 
-defineProps({
+const props = defineProps({
   socialNetworks: Object,
-  isBigScreen: Boolean // Para em smarthphones não exibir o tooltip
+  isBigScreen: Boolean, // Para em smarthphones não exibir o tooltip
+  isLPCentralized: Boolean
 });
+
 
 /* Mapeando os nomes das redes sociais aos componentes */
 const socialComponentMap = {
@@ -38,6 +40,8 @@ const socialComponentMap = {
   twitter: twitterLogo,
   facebook: facebookLogo,
 };
+
+const iconSize = computed(() => props.isLPCentralized ? '1.2rem' : '1.4rem')
 
 /* Função para retornar o componente correto de acordo com a rede social */
 const getSocialComponent = (network) => {
@@ -47,17 +51,19 @@ const getSocialComponent = (network) => {
 const cssVar = () => {
   return getComputedStyle(document.documentElement).getPropertyValue('--primary-custom-color');
 };
+
 </script>
 <style scoped>
     .social-networks {
         display: flex;
-        gap: 12px;
-        margin-top: 7px;
+        gap: 8px;
+        margin-top: 5px;
     }
 
     @media ( min-width: 640px ) {
         .social-networks {
-            margin-top: 12px;
+            margin-top: 5px;
+            gap: 12px;
         }
     }
 </style>

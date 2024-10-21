@@ -28,6 +28,7 @@ defineProps({
 <style scoped>
 .container-categorys {
   margin-top: 2.5rem;
+  max-width: 1280px;
 }
 
 .container-categorys > div {
@@ -35,10 +36,10 @@ defineProps({
 }
 
 .products {
-  display: flex;
-  gap: 2rem;
-  justify-content: start;
-  overflow-x: auto;
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+  overflow-x: hidden;
   padding: 0.1rem;
   scrollbar-width: none;
   margin: 2rem 14px 0px 14px;
@@ -65,16 +66,19 @@ defineProps({
 
 @media (max-width: 639px) {
   .products {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 640px) {
+  .container-categorys {
+    margin: 2.5rem auto;
+  }
+
   .products {
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow-x: visible;
-    margin: 1.5rem 0 0 0;
+    padding: 0.5rem 1rem;
+    grid-template-columns: repeat(5, minmax(180px, auto));
+    gap: 2rem;
   }
 
   .category-title {
