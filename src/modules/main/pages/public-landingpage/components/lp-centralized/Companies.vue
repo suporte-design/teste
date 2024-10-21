@@ -33,9 +33,9 @@ defineProps({
 <style scoped>
 .companies-container {
     display: grid;
-    margin: 35px 0.6rem 35px 0.6rem;
+    margin: 35px 0.6rem;
     align-items: center;
-    gap: 10px;
+    gap: 2px;
 }
 
 h4, p, span{
