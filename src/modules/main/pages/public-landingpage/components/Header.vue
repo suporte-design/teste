@@ -233,7 +233,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 </script>
 <style scoped>
 .header {
-    padding: 0.7rem 0.5rem;
+    padding: 0.7rem 0.6rem;
     background-color: #fff;
 }
 
