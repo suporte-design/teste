@@ -1,10 +1,7 @@
 <template>
-
-  <!-- <Companies :companiesData="companiesWithProducts" /> -->
-
   <div class="products">
     <div class="section-products-by-category">
-      <div v-for="({ id, slug, prods }, index) in productsByCompany" :key="index">
+      <div v-for="({ id, slug, prods }, index) in productsByCompany" :key="index" :id="slug">
         <div class="company-header">
           <a 
             :href="companiesWithProducts[id]?.link_store[0]"
@@ -83,22 +80,20 @@
 
 <script setup>
 import { ref, defineProps, watch, computed } from 'vue';
-import { useGetters } from 'vuex-composition-helpers';
+import { useGetters, useActions } from 'vuex-composition-helpers';
 
 import Product from '../Product.vue';
-// import Companies from './Companies.vue';
-// import { useQuasar } from 'quasar';
-
-// const couponCopiedDialogComponent = defineAsyncComponent(() => import("../couponCopiedDialog.vue"))
 
 const props = defineProps({
   productsByCompany: Array,
 });
 
-// const $q = useQuasar();
-
 const companiesWithProducts = ref(null);
 const productsToShow = ref([]); /* Estado que mantém quantos produtos exibir para cada empresa */
+
+const { setOnlyCompaniesWithProductsLPCentralized } = useActions({
+  setOnlyCompaniesWithProductsLPCentralized: "public_landingpage/setOnlyCompaniesWithProductsLPCentralized"
+})
 
 const { getInfluencerVoucherLPCentralized, getCompaniesLinksLPCentralized } = useGetters({
   getInfluencerVoucherLPCentralized: "public_landingpage/getInfluencerVoucherLPCentralized",
@@ -122,6 +117,7 @@ companiesWithProducts.value = props.productsByCompany.reduce((acc, item) => {
 
 
 const idsCompaniesWithProducts = computed(() => Object.keys(companiesWithProducts.value))
+
 
 watch(getInfluencerVoucherLPCentralized, (vouchers) => {
   for (const voucher of vouchers) {
@@ -158,27 +154,29 @@ watch(getCompaniesLinksLPCentralized, (links) => {
   }
 }, { immediate: true })
 
+watch(companiesWithProducts.value, (newValue) => {
+  if ( newValue ) setOnlyCompaniesWithProductsLPCentralized(newValue)
+}, { deep: true, immediate: true })
+
 
 
 /* =========== METHODS =========== */
 
 /* Copia o número do voucher */
 const copyVoucher = async ( event, companyID ) => {
-  const getCompanyDataByID = companiesWithProducts.value[companyID];
-  const voucherNumber = getCompanyDataByID?.voucher?.number;
+  const getDataCompanyByID = companiesWithProducts.value[companyID];
+  const voucherNumber = getDataCompanyByID?.voucher?.number;
   const couponButton = event.currentTarget;
 
   try {
     await navigator.clipboard.writeText( voucherNumber )
 
     changeCouponIcon(couponButton)
-
-    // showCouponCopiedDialog(getCompanyDataByID)
-
   } catch (error) {
-    alert('error')
+    console.log('Houve um erro ao copiar voucher', error)
   }
 }
+
 
 const btnVoucherText = ( voucher ) => {
   const type = voucher?.type_discount == "percent" ? "%" : ""
@@ -187,18 +185,6 @@ const btnVoucherText = ( voucher ) => {
     Cupom ${voucher.discount}${type} OFF
   `
 }
-
-
-// const showCouponCopiedDialog = ( companyData ) => {
-//   $q.dialog({
-//     component: couponCopiedDialogComponent,
-//     componentProps: {
-//       persistent: true,
-//       companyData: companyData,
-//       goToStore: (link) => goToStore(link)
-//     }
-//   })
-// }
 
 
 /* Quando clica no botão de copiar voucher, muda para o icone de 'Copiado' (check) */
@@ -230,6 +216,7 @@ const loadMore = (companyIndex) => {
 };
 
 
+/* Ir para o ecommerce do parceiro */
 const goToStore = ( linkStore ) => {
   window.open(linkStore, '_blank')
 } 

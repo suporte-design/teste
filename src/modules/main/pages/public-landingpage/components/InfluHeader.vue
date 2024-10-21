@@ -3,7 +3,7 @@
     class="influ-header row"
     :class="{ 'lp-centralized': isLPCentralized }"
   >
-    <div class="col-12 col-md-9">
+    <div class="col-12" :class="{ 'col-md-9': !isLPCentralized }">
       <q-item>
         <q-item-section avatar>
           <q-avatar class="avatar">
@@ -20,10 +20,10 @@
           </q-item-label>
           <q-item-label caption class="q-mt-lg description" v-text="ecommData.highlight_description" />
           <InfluSocialNetworks 
-            class="q-mt-sm" 
             v-if="hasSocialNetworks?.length" 
             :socialNetworks="hasSocialNetworks"
             :isBigScreen="$q.screen.gt.sm" 
+            :isLPCentralized="isLPCentralized"
           />
         </q-item-section>
       </q-item>
@@ -168,18 +168,47 @@ function copyLink(link) {
   font-family: 'Montserrat';
 }
 
+
+/* INICIO: Estilos aplicados apenas na LP CENTRALIZADA */
+
 .influ-header.lp-centralized {
   background: #fff;
   max-width: var(--max-width__section);
-  box-shadow: 0 1px 2px 0 rgba(0,0,0,.12);
+  box-shadow: none;
   border-radius: 8px;
-  padding: 0.5rem 20px;
-  margin: 35px 0.6rem;
+  padding: 0px;
+  margin: 0px;
 }
 
+.influ-header.lp-centralized > .col-12:last-child {
+  display: none;
+}
+
+.influ-header.lp-centralized .btn-share {
+  margin-top: 0px !important;
+  min-height: auto;
+  width: 32px !important;
+  height: 32px;
+}
+
+.influ-header.lp-centralized .btn-share{
+  margin-top: 0px !important;
+  min-height: auto;
+  width: 28px !important;
+  height: 28px;
+
+  i {
+    font-size: 0.9rem
+  }
+}
+
+/* FIM: Estilos aplicados apenas na LP CENTRALIZADA */
+
+
+
 .avatar {
-  width: 60px;
-  height: 60px;
+  width: 45px;
+  height: 45px;
 }
 
 .avatar img {
@@ -199,7 +228,8 @@ function copyLink(link) {
 }
 
 .influ-header-text {
-  font-size: clamp(14px, 4vw, 18px);
+  font-size: clamp(13.5px, 3.5vw, 14.5px);
+  line-height: 1.2;
   font-weight: 500 !important;
 }
 
@@ -255,28 +285,6 @@ function copyLink(link) {
   font-size: clamp(12.5px, 3vw, 14px);
 }
 
-.influ-header.lp-centralized > .col-12:last-child {
-  display: none;
-}
-
-.influ-header.lp-centralized .btn-share {
-  margin-top: 0px !important;
-  min-height: auto;
-  width: 32px !important;
-  height: 32px;
-}
-
-.influ-header.lp-centralized .btn-share{
-  margin-top: 0px !important;
-  min-height: auto;
-  width: 28px !important;
-  height: 28px;
-
-  i {
-    font-size: 0.9rem
-  }
-}
-
 .btn-share {
   background-color: var(--primary-custom-color);
   color: #fff;
@@ -306,17 +314,12 @@ function copyLink(link) {
 
 @media screen and (min-width: 640px) {
   .avatar {
-    width: 90px;
-    height: 90px;
+    width: 75px;
+    height: 75px;
   }
 
   .influ-header {
     padding: .5rem 60px
-  }
-
-  .influ-header.lp-centralized {
-    padding: 0.5rem 20px;
-    margin: 35px auto;
   }
 }
 </style>

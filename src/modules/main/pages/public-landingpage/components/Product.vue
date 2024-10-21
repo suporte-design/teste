@@ -148,6 +148,7 @@
   }
   
   const imageError = () => console.log('ImageError')
+  
   // Adicionar event listener para redimensionamento da tela
   onMounted(() => {
     window.addEventListener("resize", updateIsMobile);
@@ -163,18 +164,16 @@
     flex: 0 0 auto;
     box-sizing: border-box;
     border: none;
-    max-width: 180px;
-    min-width: 180px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.05) !important;
     border-radius: 8px;
     cursor: pointer;
-    width: 100%; /* O card agora ocupará 100% do espaço disponível no grid */
+    width: 100%;
   }
 
   .card.lp-centralized {
-    max-width: none; /* Remove qualquer restrição de largura */
-    min-width: auto; /* Ajusta a largura mínima conforme necessário */
-    margin: 0; /* Evite margens que possam causar o overflow */
+    max-width: none;
+    min-width: auto;
+    margin: 0; 
   }
   
   .card-title {

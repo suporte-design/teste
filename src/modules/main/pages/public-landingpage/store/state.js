@@ -9,7 +9,8 @@ export default {
   all_products: [],
   lp_centralized: {
     is_lp_centralized: false, // Está no dash centralizado?
-    companies_links: [],
-    vouchers: []
+    companies_links: [], // Todos os links do ecommerce dos parceiros ( com parâmetros do influ )
+    vouchers: [], // Todos os cupons disponiveis para o INFLU
+    only_companies_with_products: [] // Apenas empresas que tenham produtos
   }
 };
