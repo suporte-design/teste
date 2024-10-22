@@ -131,6 +131,11 @@ const { setSidebarStatus } = useActions({
 })
 
 
+/**
+ *  Exibe AS ABAS se a largura da tela for maior que 900px ,
+ * houver produtos por categorias disponíveis,
+ * e a página não estiver na LP centralizada.
+* */
 const canShowTabs = computed(() => 
     $q.screen.width > 900 && 
     Object.entries(props.getProductsByCategories).length &&
