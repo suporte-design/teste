@@ -280,6 +280,11 @@ const goToStore = ( linkStore ) => {
   color: #fff;
   background-color: #222;
   text-decoration: none;
+  transition: background-color 250ms ease;
+}
+
+.btn-go-to-store:hover {
+  background-color: rgba(0,0,0, 0.8);
 }
 
 .btn-coupon {

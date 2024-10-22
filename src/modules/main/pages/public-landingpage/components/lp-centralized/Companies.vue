@@ -33,8 +33,10 @@ defineProps({
 <style scoped>
 .companies-container {
     display: grid;
+    max-width: 1180px;
     margin: 35px 0.6rem;
     align-items: center;
+    overflow: auto;
     gap: 2px;
 }
 
@@ -44,7 +46,7 @@ h4, p, span{
 }
 
 h4 {
-    font-size: clamp(16px, 4vw, 25px);
+    font-size: clamp(14px, 3.9vw, 25px);
 }
 
 h4 span:last-child {
@@ -59,12 +61,17 @@ h4 span:last-child {
 }
 
 .only-companies {
-    scroll-snap-align: start;
-    overflow-y: auto;
     display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     padding: 10px 0;
     gap: 10px;
+    white-space: nowrap;
+}
+
+.only-companies::-webkit-scrollbar {
+    display: none;
 }
 
 .company {
@@ -73,6 +80,7 @@ h4 span:last-child {
     padding: 20px;
     border-radius: 8px;
     background-color: #fff;
+    white-space: nowrap;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -87,15 +95,10 @@ img {
     min-width: 70px;
 }
 
-.only-companies::-webkit-scrollbar {
-    display: none;
-}
-
-@media ( min-width: 768px ) {
+@media ( min-width: 769px ) {
     .companies-container {
         justify-content: center;
         margin: 45px auto;
-        max-width: 1180px;
         display: flex;
         gap: 20px;
     }
@@ -137,6 +140,22 @@ img {
 
     .divider {
         height: 70px;
+    }
+}
+
+@media ( min-width: 1024px ) {
+    .only-companies::-webkit-scrollbar {
+        display: block;
+    }
+
+    .only-companies {
+        max-width: 800px;
+    }
+}
+
+@media ( min-width: 1280px ) {
+    .only-companies {
+        max-width: 920px
     }
 }
 </style>
