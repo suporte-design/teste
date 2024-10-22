@@ -91,7 +91,7 @@ img {
     display: none;
 }
 
-@media ( min-width: 640px ) {
+@media ( min-width: 768px ) {
     .companies-container {
         justify-content: center;
         margin: 45px auto;

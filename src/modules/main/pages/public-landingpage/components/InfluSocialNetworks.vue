@@ -15,7 +15,7 @@
             v-if="isBigScreen"
             self="top middle" :offset="[0, 5]"
             >
-                {{ social.network }}
+                <span v-text="social.network" />
             </q-tooltip>
         </a>
    </div>
@@ -60,7 +60,11 @@ const cssVar = () => {
         margin-top: 5px;
     }
 
-    @media ( min-width: 640px ) {
+    .q-tooltip span {
+      text-transform: capitalize
+    }
+
+    @media ( min-width: 768px ) {
         .social-networks {
             margin-top: 5px;
             gap: 12px;

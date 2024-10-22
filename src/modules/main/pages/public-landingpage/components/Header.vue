@@ -331,7 +331,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     color: var(--primary-custom-color) !important;
 }
 
-@media ( max-width: 639px ) {
+@media ( max-width: 767px ) {
     :deep(.q-field .q-btn) {
         padding-right: 0px;
     }
@@ -352,7 +352,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     }
 }
 
-@media ( min-width: 640px ) {
+@media ( min-width: 768px ) {
     .header {
         padding: 1rem;
     }

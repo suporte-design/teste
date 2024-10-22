@@ -132,14 +132,14 @@ const filteredProducts = computed(() => {
     display: none;
 }
 
-@media ( max-width: 639.99px ) {
+@media ( max-width: 767px ) {
     .q-menu-lp-searchbar:not(.lp-centralized) {
         width: 100vw !important;
         left: 0px !important;
     }    
 }
 
-@media ( min-width: 640px ) {
+@media ( min-width: 768px ) {
     .searchbar-products {
         grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* Responsivo */
     }

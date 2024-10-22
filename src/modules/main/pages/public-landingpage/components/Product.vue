@@ -294,7 +294,7 @@
     font-size: 10px;
   }
   
-  @media ( min-width: 640px ) {
+  @media ( min-width: 768px ) {
     .card {
         min-width: 200px;
         max-width: 200px;
