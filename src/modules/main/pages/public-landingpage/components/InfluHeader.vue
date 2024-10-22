@@ -296,7 +296,7 @@ function copyLink(link) {
   opacity: 0.85
 }
 
-@media ( max-width: 639px ) {
+@media ( max-width: 767px ) {
   .action-buttons {
     justify-content: center;
   }
@@ -312,7 +312,7 @@ function copyLink(link) {
   }
 }
 
-@media screen and (min-width: 640px) {
+@media (min-width: 768px) {
   .avatar {
     width: 75px;
     height: 75px;

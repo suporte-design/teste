@@ -363,7 +363,7 @@ const goToStore = ( linkStore ) => {
   background-color: #f8fafc;
 }
 
-@media ( max-width: 639px ) {
+@media ( max-width: 767px ) {
   .btn-coupon :deep(span) {
     line-height: 0;
     top: 0.03rem;
@@ -371,7 +371,7 @@ const goToStore = ( linkStore ) => {
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .products .default,
   .products .products-by-category
   {
