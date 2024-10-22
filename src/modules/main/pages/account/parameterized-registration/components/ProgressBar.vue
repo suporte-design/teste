@@ -67,7 +67,7 @@ const isStepCompleted = (stepIndex) => {
 
 .progress {
   height: 100%;
-  background-color: #4caf50;
+  background-color: #4e4e4e;
   transition: width 0.3s ease;
 }
 
@@ -86,11 +86,11 @@ const isStepCompleted = (stepIndex) => {
 }
 
 .step-label.active {
-  color: #4caf50;
+  color: #4e4e4e;
   font-weight: bold;
 }
 
 .step-label.completed {
-  color: #4caf50;
+  color: #444444;
 }
 </style>
