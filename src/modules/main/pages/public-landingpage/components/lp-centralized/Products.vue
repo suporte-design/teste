@@ -371,12 +371,19 @@ const goToStore = ( linkStore ) => {
   }
 }
 
+/* Ajuste para smartphones em landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .container {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
 @media (min-width: 768px) {
   .products .default,
   .products .products-by-category
   {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
   }
 
   .company-header-inner a:not(.btn-mobile-options) {
