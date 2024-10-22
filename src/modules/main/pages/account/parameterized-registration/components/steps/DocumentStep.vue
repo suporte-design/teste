@@ -1,96 +1,109 @@
 <template>
-  <div v-show="formatOptions(docTypes).length">
-    <q-card flat bordered class="q-pa-sm bg-grey-3">
-      <div class="text-red" v-show="formatOptions(docTypes).length">
-        <div
-          style="font-size: 9.5pt"
-          class="text-justify text-black"
-          v-html="$t('signup.parameterized_registration.send_docs_pictures')"
-        />
-        <ul style="font-size: 9pt; margin-left: -20px">
-          <li
-            v-for="(doc, i) in formatOptions(docTypes)"
-            :key="i"
-            v-html="doc.label + ';'"
+  <div v-if="!in_request">
+    <div v-show="formatOptions(docTypes).length">
+      <q-card flat bordered class="q-pa-sm bg-grey-3">
+        <div class="text-red" v-show="formatOptions(docTypes).length">
+          <div
+            style="font-size: 9.5pt"
+            class="text-justify text-black"
+            v-html="$t('signup.parameterized_registration.send_docs_pictures')"
           />
-        </ul>
-      </div>
-    </q-card>
-
-    <div class="q-mt-md">
-      <q-btn
-        color="black"
-        label="Enviar Documento"
-        icon="cloud_upload"
-        class="full-width"
-        @click="() => (showModal = true)"
-      />
-      <div
-        style="font-size: 9pt"
-        class="text-grey q-mt-sm"
-        v-html="$t('signup.parameterized_registration.available_docs')"
-      />
-    </div>
-  </div>
-
-  <div v-if="getUserDocuments.length">
-    <div
-      class="q-mb-md text-weight-bold"
-      :class="{ 'q-mt-md': formatOptions(docTypes).length }"
-      v-html="$t('signup.parameterized_registration.uploads')"
-    />
-    <div v-for="(item, i) in getUserDocuments" :key="i">
-      <q-card flat bordered class="q-pa-md" :class="{ 'bg-grey-2': isOdd(i) }">
-        <div class="row items-center">
-          <div class="q-ml-sm">
-            {{ getDocName(item.slug_doc) }}
-            <div>
-              <q-icon name="download_for_offline" class="q-mr-xs" />
-              <a
-                target="_blank"
-                :href="item.url"
-                style="text-decoration: none"
-                :download="item.original_file_name"
-                v-html="$t('signup.parameterized_registration.download_file')"
-              />
-            </div>
-          </div>
-          <q-space />
-
-          <q-btn dense flat color="red" icon="delete" @click="alert = true" />
+          <ul style="font-size: 9pt; margin-left: -20px">
+            <li
+              v-for="(doc, i) in formatOptions(docTypes)"
+              :key="i"
+              v-html="doc.label + ';'"
+            />
+          </ul>
         </div>
       </q-card>
-      <q-dialog v-model="alert">
-        <q-card style="width: 450px" class="dialog-form">
-          <q-card-section class="q-ma-sm bg-grey-4">
-            <span v-html="$t('signup.parameterized_registration.delete_doc')" />
-          </q-card-section>
 
-          <q-card-actions align="right">
-            <q-btn
-              flat
-              color="black"
-              :label="$t('global.cancel')"
-              v-close-popup
-            />
-            <q-btn
-              color="black"
-              :loading="in_request_delete"
-              :label="$t('global.confirm')"
-              @click="deleteDoc(item.id)"
-            />
-          </q-card-actions>
+      <div class="q-mt-md">
+        <q-btn
+          color="black"
+          label="Enviar Documento"
+          icon="cloud_upload"
+          class="full-width"
+          @click="() => (showModal = true)"
+        />
+        <div
+          style="font-size: 9pt"
+          class="text-grey q-mt-sm"
+          v-html="$t('signup.parameterized_registration.available_docs')"
+        />
+      </div>
+    </div>
+
+    <div v-if="getUserDocuments.length">
+      <div
+        class="q-mb-md text-weight-bold"
+        :class="{ 'q-mt-md': formatOptions(docTypes).length }"
+        v-html="$t('signup.parameterized_registration.uploads')"
+      />
+      <div v-for="(item, i) in getUserDocuments" :key="i">
+        <q-card
+          flat
+          bordered
+          class="q-pa-md"
+          :class="{ 'bg-grey-2': isOdd(i) }"
+        >
+          <div class="row items-center">
+            <div class="q-ml-sm">
+              {{ getDocName(item.slug_doc) }}
+              <div>
+                <q-icon name="download_for_offline" class="q-mr-xs" />
+                <a
+                  target="_blank"
+                  :href="item.url"
+                  style="text-decoration: none"
+                  :download="item.original_file_name"
+                  v-html="$t('signup.parameterized_registration.download_file')"
+                />
+              </div>
+            </div>
+            <q-space />
+
+            <q-btn dense flat color="red" icon="delete" @click="alert = true" />
+          </div>
         </q-card>
-      </q-dialog>
+        <q-dialog v-model="alert">
+          <q-card style="width: 450px" class="dialog-form">
+            <q-card-section class="q-ma-sm bg-grey-4">
+              <span
+                v-html="$t('signup.parameterized_registration.delete_doc')"
+              />
+            </q-card-section>
+
+            <q-card-actions align="right">
+              <q-btn
+                flat
+                color="black"
+                :label="$t('global.cancel')"
+                v-close-popup
+              />
+              <q-btn
+                color="black"
+                :loading="in_request_delete"
+                :label="$t('global.confirm')"
+                @click="deleteDoc(item.id)"
+              />
+            </q-card-actions>
+          </q-card>
+        </q-dialog>
+      </div>
+    </div>
+
+    <div
+      v-show="!formatOptions(docTypes).length"
+      class="q-mt-md bg-grey-3 q-pa-sm text-center"
+    >
+      <q-icon name="check" size="22px" class="q-mr-sm" />
+      <span v-html="$t('signup.parameterized_registration.success_docs')" />
     </div>
   </div>
 
-  <div
-    v-show="!formatOptions(docTypes).length"
-    class="q-mt-md bg-green-3 q-pa-sm text-center"
-  >
-    <q-icon name="check" size="22px" class="q-mr-sm" />
-    <span v-html="$t('signup.parameterized_registration.success_docs')" />
+  <div v-else class="q-mt-md bg-grey-3 q-pa-sm text-center">
+    <q-spinner color="black" size="2em" />
   </div>
 
   <FormActions
@@ -133,6 +146,7 @@ defineProps({
 
 const alert = ref(false);
 const showModal = ref(false);
+const in_request = ref(true);
 const in_request_delete = ref(false);
 
 const { fetchUserDocs, fetchDocsTypes, fetchDeleteDoc, fetchUserAction } =
@@ -189,7 +203,8 @@ const onNextStep = () => fetchUserAction({});
 const closeModal = () => (showModal.value = false);
 
 onMounted(() => {
-  fetchUserDocs();
-  fetchDocsTypes();
+  Promise.all([fetchUserDocs(), fetchDocsTypes()]).finally(
+    () => (in_request.value = false)
+  );
 });
 </script>
