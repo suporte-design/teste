@@ -23,7 +23,6 @@
     />
     
 
-
     <!--- Exibir apenas na LP Centralizada  -->
     <Companies 
       v-if="isLPCentralized"
@@ -136,15 +135,27 @@ onMounted(() => {
     parentSlug: parentSlug,
   };
 
-  Promise.all([
+  
+  const promises = [
     fetchParam("custom_layout")
-      .then(({ data }) => setCustomLayoutLP(data.value))
+      .then(({ data }) => {
+        setCustomLayoutLP(data.value);
+
+        if ( childSlug === "flipnet" ) {
+          return fetchLinksAndVouchers({ parentSlug: parentSlug })
+        }
+
+        return Promise.resolve()
+      })
       .then(() => (layout.value = getCustomLayoutLP("_LP"))),
     fetchInfluProducts(payload),
     fetchInfluEcomCustomization(payload),
     fetchCompanieDetails({ slug: childSlug }),
-    fetchLinksAndVouchers({ parentSlug: parentSlug })
-  ]).finally(() => (in_request.value = false));
+  ]
+
+
+  Promise.all(promises)
+  .finally(() => (in_request.value = false));
 });
 </script>
 
