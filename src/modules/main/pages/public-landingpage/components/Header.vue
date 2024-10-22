@@ -112,7 +112,10 @@ const props = defineProps({
 const refSearchInput = ref(null)
 const searchQuery = ref('')
 const showSearchResults = ref(false);
-const searchResultsPosition = reactive({})
+
+// Posição dinamica do Menu de produtos pesquisados, de acordo com a posição do q-input
+const searchResultsPosition = reactive({}) 
+
 
 const $q = useQuasar();
 const route = useRoute();
@@ -174,8 +177,6 @@ const menuSearchResults = {
 
 
         const inputElement = refSearchInput.value.$el.getBoundingClientRect();
-
-        console.log('inputElement', inputElement)
 
         // Define as coordenadas do menu
         searchResultsPosition.top = `${inputElement.bottom + window.scrollY}px`;
