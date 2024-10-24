@@ -1,46 +1,60 @@
 <template>
   <q-card>
     <q-card-section>
-      <div v-html="doc.instructions" class="text-justify" />
-      <div class="text-center q-mt-md">
+      <div
+        v-html="doc.instructions"
+        class="text-justify"
+        style="font-size: 10pt"
+      />
+      <div class="text-center q-mt-lg">
         <img :src="doc.image" :alt="doc.label" style="width: 220px" />
       </div>
     </q-card-section>
     <q-card-actions align="center">
-      <q-btn
-        class="q-mt-md upload-btn"
-        color="black"
-        icon="file_upload"
-        :label="$t('global.upload_doc')"
-        @click="selectFile"
-        :loading="in_request"
-      />
-      <input
-        ref="fileInput"
-        type="file"
-        class="hidden"
-        :accept="mimes"
-        @change="onFileSelected"
-      />
+      <div class="q-mb-xs" v-if="!in_request">
+        <q-btn
+          class="q-mt-sm q-mb-md upload-btn"
+          color="black"
+          icon="file_upload"
+          :label="$t('global.upload_doc')"
+          @click="selectFile"
+        />
+        <input
+          ref="fileInput"
+          type="file"
+          class="hidden"
+          :accept="mimes"
+          @change="onFileSelected"
+        />
+      </div>
+      <div v-else style="width: 200px">
+        <q-linear-progress
+          indeterminate
+          color="grey-5"
+          class="q-mt-sm q-pa-md q-mb-md"
+        />
+      </div>
     </q-card-actions>
     <div
       v-if="validationMessage"
-      class="q-pa-md bg-yellow-5 text-red text-center"
-    >
-      {{ validationMessage }}
-    </div>
+      class="q-pa-md bg-red-4 text-white text-center"
+      v-html="validationMessage"
+    />
   </q-card>
 </template>
 
 <script setup>
-import { notifySuccess } from "@/shared/helpers/notify";
+import { useActions, useGetters } from "vuex-composition-helpers";
 import { fetchUploadFileToS3 } from "@/shared/helpers/s3Helpers";
+import { notifySuccess } from "@/shared/helpers/notify";
 import { ref, defineProps } from "vue";
 import { useI18n } from "vue-i18n";
-import { useActions, useGetters } from "vuex-composition-helpers";
-import { validExtensions, convertMaxValidationToMB } from "../setup";
+import {
+  validExtensions,
+  convertMaxValidationToMB,
+  validateFileSize,
+} from "../setup";
 
-// Propriedades do componente
 const props = defineProps({
   doc: {
     type: Object,
@@ -53,10 +67,11 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
+
+const validationMessage = ref("");
 const in_request = ref(false);
 const fileInput = ref(null);
 const file = ref(null);
-const validationMessage = ref("");
 
 const maxSizeMB = ref(
   convertMaxValidationToMB(JSON.parse(props.doc.validation).validation)
@@ -80,29 +95,25 @@ const { userId, getTemporaryUploadLinks } = useGetters({
   });
 
 // Função para abrir o seletor de arquivos
-const selectFile = () => {
-  fileInput.value.click();
-};
+const selectFile = () => fileInput.value.click();
 
-// Função para validação de tamanho do arquivo
-const validateFileSize = (file) => {
-  const maxSizeBytes = maxSizeMB.value * 1024 * 1024;
-  return file.size <= maxSizeBytes;
-};
-
-// Função para capturar o arquivo selecionado e validar
 const onFileSelected = (event) => {
   const selectedFile = event.target.files[0];
 
-  // Verifica se o arquivo foi selecionado
   if (selectedFile) {
-    // Validação do tamanho do arquivo
-    if (!validateFileSize(selectedFile)) {
-      validationMessage.value = `O arquivo excede o tamanho máximo de ${maxSizeMB.value}MB.`;
+    if (!validateFileSize(selectedFile, maxSizeMB.value)) {
+      validationMessage.value = t("account.my_docs.exedeed_limit", {
+        value: maxSizeMB.value,
+      });
+
+      // Faz com que a mensagem de erro desapareça após 3 segundos
+      setTimeout(() => {
+        validationMessage.value = "";
+      }, 3000);
+
       return;
     }
 
-    // Limpa a mensagem de validação e emite o arquivo selecionado
     validationMessage.value = "";
     file.value = selectedFile;
     submit();
@@ -151,16 +162,12 @@ const fetchOrUpdateAndFetchUser = async () => {
 };
 
 const clearData = () => {
-  const currentStep = localStorage.getItem("hasPendDoc");
-  if (currentStep == 2) window.location.reload(); // if has_pending_docs is 2, go to analyzing page
   file.value = null;
   mimes.value = "";
   validationMessage.value = "";
 };
 
-const defineFileType = (file) => {
-  return file.type.split("/")[0];
-};
+const defineFileType = (file) => file.type.split("/")[0];
 
 const getFileAttributes = (file) => {
   const file_size = file.size,
@@ -183,13 +190,5 @@ const getFileAttributes = (file) => {
 
 .hidden {
   display: none;
-}
-
-.bg-yellow-5 {
-  background-color: #fff176;
-}
-
-.text-red {
-  color: red;
 }
 </style>

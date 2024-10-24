@@ -1,5 +1,9 @@
 <template>
   <div v-show="formatOptions(docTypes, getUserDocuments).length">
+    <div
+      class="q-mb-md text-weight-bold"
+      v-html="$t('signup.parameterized_registration.send_this_docs')"
+    />
     <q-card flat bordered>
       <div v-show="formatOptions(docTypes, getUserDocuments).length">
         <q-list class="rounded-borders">
@@ -13,7 +17,7 @@
               header-class="bg-grey-2 text-black"
               expand-icon-class="text-black"
             >
-              <CardToSendDoc :doc="doc" />
+              <CardToSendDoc :doc="doc" :isParameterizedForm="true" />
             </q-expansion-item>
             <q-separator />
           </template>
@@ -29,27 +33,12 @@
       v-html="$t('signup.parameterized_registration.uploads')"
     />
     <div v-for="(item, i) in getUserDocuments" :key="i">
-      <q-card flat bordered class="q-pa-md" :class="{ 'bg-grey-2': isOdd(i) }">
-        <div class="row items-center">
-          <div class="q-ml-sm">
-            {{ getDocName(item.slug_doc, docTypes) }}
-            <div>
-              <q-icon name="download_for_offline" class="q-mr-xs" />
-              <a
-                target="_blank"
-                :href="item.url"
-                style="text-decoration: none"
-                :download="item.original_file_name"
-                v-html="$t('signup.parameterized_registration.download_file')"
-              />
-            </div>
-          </div>
-          <q-space />
-
-          <DeleteDoc :item="item" />
-        </div>
-      </q-card>
+      <CardDocUploaded :item="item" />
     </div>
+    <div
+      class="text-grey-7 q-pa-sm q-mt-sm text-italic"
+      v-html="$t('account.my_docs.send_again')"
+    />
   </div>
 
   <div
@@ -63,21 +52,10 @@
 
 <script setup>
 import { useGetters } from "vuex-composition-helpers";
-import { getDocName, formatOptions, isOdd } from "./setup";
-import { defineProps } from "vue";
-import CardToSendDoc from "./components/CardToSendDoc.vue";
-import DeleteDoc from "./components/DeleteDoc.vue";
+import { formatOptions } from "./setup";
 
-defineProps({
-  stepIndex: {
-    type: Number,
-    required: true,
-  },
-  isLastStep: {
-    type: Boolean,
-    required: true,
-  },
-});
+import CardToSendDoc from "./components/CardToSendDoc.vue";
+import CardDocUploaded from "./components/CardDocUploaded.vue";
 
 const { getUserDocuments, docTypes } = useGetters({
   getUserDocuments: "account/getUserDocuments",
