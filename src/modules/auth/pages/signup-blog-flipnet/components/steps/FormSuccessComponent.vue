@@ -5,9 +5,16 @@
         class="text-center"
         v-html="$t('signup.success_page.email', { email: userEmail })"
       />
+      <p class="text-center">
+        Caso o token expire, solicite um novo token no seu e-mail para o
+        <span style="color: #00b0ff">suporte@flip.net.br</span>
+      </p>
       <hr />
       <div class="text-center">
-        <p class="text-first-access" v-html="$t('signup.success_page.first_access')"></p>
+        <p
+          class="text-first-access"
+          v-html="$t('signup.success_page.first_access')"
+        ></p>
       </div>
     </div>
   </div>
@@ -34,6 +41,6 @@ defineProps({
 });
 
 function handleGoNext() {
-  window.open(`${baseFrontUrl}/flipnet/login`, '_blank')
+  window.open(`${baseFrontUrl}/flipnet/login`, "_blank");
 }
 </script>

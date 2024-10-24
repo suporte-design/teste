@@ -35,6 +35,7 @@
       class="form-actions"
       @return-form="handleReturn"
       @next-step="handleStepData"
+      :btnSubmitIsLoading="btnSubmitIsLoading"
     />
   </div>
 </template>
@@ -65,6 +66,10 @@ const props = defineProps({
     type: String,
     default: "pf",
   },
+  refForm: {
+    type: Object,
+    required: true
+  }
 });
 
 const { signUpFlipPartnerTypeAction } = useActions([
@@ -74,19 +79,32 @@ const { signUpFlipPartnerTypeAction } = useActions([
 const cnaes = ref([]);
 const partnerType = ref("pf");
 const stepFields = ref(getFormFieldsByStep(2).fields);
+const btnSubmitIsLoading = ref(false);
 
-function handleStepData() {
+async function handleStepData() {
   if (partnerType.value === "pj" && cnaes.value.length === 0) {
     notifyError("Selecione ao menos um CNAE.");
     return;
   }
 
-  const formattedData = formatData(stepFields.value);
+  try {
+    btnSubmitIsLoading.value = true
 
-  emit("save-form", {
-    ...formattedData,
-    ...(partnerType.value === "pj" ? { pj_cnaes: cnaes.value } : {}),
-  });
+    const output = await props.refForm.validate();
+
+    if ( !output ) throw new Error("Houve um erro ao avançar para a próxima etapa");
+
+    const formattedData = formatData(stepFields.value);
+
+    emit("save-form", {
+      ...formattedData,
+      ...(partnerType.value === "pj" ? { pj_cnaes: cnaes.value } : {}),
+    });
+  } catch (error) {
+    console.log(error.message)
+  } finally {
+    btnSubmitIsLoading.value = false
+  }
 }
 
 function handleInputChange(newValue, index) {
