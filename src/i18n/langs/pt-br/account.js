@@ -29,6 +29,9 @@ export default {
     file_name: "Nome do Arquivo: ",
     created_at: "Data",
     observation: "Observações:",
+    exedeed_limit: "O arquivo excede o tamanho máximo de {value}MB.",
+    send_again:
+      "Caso deseje reenviar algum arquivo, clique no botão excluir e faça o upload novamente.",
 
     // docs side
     modal_title: "Enviar documento",

@@ -57,3 +57,9 @@ export function convertMaxValidationToMB(validationRules) {
 
   return maxMB;
 }
+
+
+export const validateFileSize = (file, maxSizeMB) => {
+    const maxSizeBytes = maxSizeMB * 1024 * 1024;
+    return file.size <= maxSizeBytes;
+  };

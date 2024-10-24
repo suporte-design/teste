@@ -65,6 +65,7 @@ export default {
     available_docs: "Formatos permitidos: .PDF, .PNG, .JPEG, .JPG:",
     download_file: "Baixar arquivo",
     uploads: "Uploads feitos",
+    send_this_docs: "Faça upload dos seguintes documentos:",
     success_docs: "Uploads realizados com sucesso",
     steps: {
       address_step: "Endereço",
