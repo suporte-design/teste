@@ -5,7 +5,7 @@ import {
   validateEmail,
   validateSlug,
   validateCNPJ,
-} from "../../../../../../shared/helpers/customValidation/services";
+} from "./services";
 import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
@@ -60,6 +60,7 @@ export function slugRule(value, slug) {
   return validateField(validateSlug, value, slug);
 }
 
+
 /**
  * Valida se o valor de entrada contém apenas caracteres alfanuméricos.
  * 
@@ -68,7 +69,7 @@ export function slugRule(value, slug) {
  * @param {string} value - O valor a ser validado.
  * @returns {boolean|string} - Retorna `true` se o valor for alfanumérico, uma mensagem de erro localizada caso contrário, ou `false` se o valor for inválido.
 */
-export function validateAlphaNumericInput(value) {
+export function validateAlphaNumeric(value) {
 
   if ( !value ) return false;
 
@@ -81,6 +82,7 @@ export function validateAlphaNumericInput(value) {
 
   return true;
 }
+
 
 export function dateRule(value) {
   const minAge = 18;

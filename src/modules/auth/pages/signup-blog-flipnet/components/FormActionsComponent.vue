@@ -20,6 +20,7 @@
         type="submit"
         label="Próximo"
         @click="handleGoNext"
+        :loading="btnSubmitIsLoading"
         icon-right="arrow_forward"
         class="bg-pink-4 text-white full-width default-rounded next"
       />
@@ -39,6 +40,10 @@ defineProps({
     required: true,
     default: 1,
   },
+  btnSubmitIsLoading: {
+    type: Boolean,
+    required: true
+  }
 });
 
 function handleReturn() {

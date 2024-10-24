@@ -17,6 +17,7 @@
           v-model="terms"
           :label="$t('signup.use_terms')"
           color="pink-4"
+          required
         />
         <p
           style="font-size: 8pt"
@@ -25,7 +26,10 @@
         />
       </div>
     </div>
-    <FormActionsComponent class="form-actions" :step="1" @next-step="handleStepData" />
+    <FormActionsComponent 
+      class="form-actions" :step="1" @next-step="handleStepData" 
+      :btnSubmitIsLoading="btnSubmitIsLoading"
+    />
   </div>
 </template>
 
@@ -34,31 +38,51 @@ import { getFormFieldsByStep, formatData } from "../form-config/index.js";
 import FormInputComponent from "../FormInputComponent.vue";
 import FormActionsComponent from "../FormActionsComponent.vue";
 import { notifyError } from "@/shared/helpers/notify";
-import { ref, defineEmits } from "vue";
+import { ref, defineEmits, defineProps } from "vue";
 import { uuid } from "uuidv4";
 
 const emit = defineEmits(["save-form"]);
 
+const props = defineProps({
+  refForm: {
+    type: Object,
+    required: true
+  }
+})
+
 const stepFields = ref(getFormFieldsByStep(1).fields);
 const optIn = ref(true);
 const terms = ref(true);
+const btnSubmitIsLoading = ref(false);
 
-function handleStepData() {
-  if (!optIn.value || !terms.value) {
+async function handleStepData() {
+  if ( !terms.value) {
     notifyError("Concorde com os termos.");
     return;
   }
 
-  const formattedData = formatData(stepFields.value);
+  try {
+    btnSubmitIsLoading.value = true
 
-  const data = {
-    ...formattedData,
-    slug_parent: "flipnet",
-    opt_in: optIn.value,
-    password: uuid(),
-  };
+    const output = await props.refForm.validate();
 
-  emit("save-form", data);
+    if ( !output ) throw new Error("Houve um erro ao avançar para a próxima etapa");
+      
+    const formattedData = formatData(stepFields.value);
+
+    const data = {
+      ...formattedData,
+      slug_parent: "flipnet",
+      opt_in: optIn.value,
+      password: uuid(),
+    };
+
+    emit("save-form", data);
+  } catch (error) {
+    console.log(error.message)
+  } finally {
+    btnSubmitIsLoading.value = false
+  }
 }
 
 function handleInputChange(newValue, index) {
