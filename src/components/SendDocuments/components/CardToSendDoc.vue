@@ -64,6 +64,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  fetchOrUpdateUser: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const { t } = useI18n();

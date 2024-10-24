@@ -17,7 +17,11 @@
               header-class="bg-grey-2 text-black"
               expand-icon-class="text-black"
             >
-              <CardToSendDoc :doc="doc" :isParameterizedForm="true" />
+              <CardToSendDoc
+                :doc="doc"
+                :isParameterizedForm="isParameterizedForm"
+                :fetchOrUpdateUser="fetchOrUpdateUser"
+              />
             </q-expansion-item>
             <q-separator />
           </template>
@@ -56,6 +60,19 @@ import { formatOptions } from "./setup";
 
 import CardToSendDoc from "./components/CardToSendDoc.vue";
 import CardDocUploaded from "./components/CardDocUploaded.vue";
+
+import { defineProps } from "vue";
+
+defineProps({
+  fetchOrUpdateUser: {
+    type: Boolean,
+    default: false,
+  },
+  isParameterizedForm: {
+    type: Boolean,
+    default: false,
+  },
+});
 
 const { getUserDocuments, docTypes } = useGetters({
   getUserDocuments: "account/getUserDocuments",

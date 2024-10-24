@@ -1,6 +1,9 @@
 <template>
   <div v-if="in_request == false">
-    <SendDocumentsComponent />
+    <SendDocumentsComponent
+      :isParameterizedForm="true"
+      :fetchOrUpdateUser="true"
+    />
     <FormActions
       :isLastStep="isLastStep"
       @next-step="onNextStep"
@@ -47,7 +50,6 @@ const { getUserDocuments, docTypes } = useGetters({
 });
 
 const onGoToPreviousStep = () => emit("goToPreviousStep");
-
 const onNextStep = () => fetchUserAction({});
 
 onMounted(() => {
