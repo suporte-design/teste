@@ -1,20 +1,23 @@
 <template>
   <div v-if="!in_request">
     <div v-show="formatOptions(docTypes).length">
-      <q-card flat bordered class="q-pa-sm bg-grey-3">
+      <q-card flat bordered>
         <div class="text-red" v-show="formatOptions(docTypes).length">
-          <div
-            style="font-size: 9.5pt"
-            class="text-justify text-black"
-            v-html="$t('signup.parameterized_registration.send_docs_pictures')"
-          />
-          <ul style="font-size: 9pt; margin-left: -20px">
-            <li
-              v-for="(doc, i) in formatOptions(docTypes)"
-              :key="i"
-              v-html="doc.label + ';'"
-            />
-          </ul>
+          <q-list class="rounded-borders">
+            <template v-for="(doc, i) in formatOptions(docTypes)" :key="i">
+              <q-expansion-item expand-separator :label="doc.label">
+                <q-card>
+                  <q-card-section>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Quidem, eius reprehenderit eos corrupti commodi magni
+                    quaerat ex numquam, dolorum officiis modi facere maiores
+                    architecto suscipit iste eveniet doloribus ullam aliquid.
+                  </q-card-section>
+                </q-card>
+              </q-expansion-item>
+              <q-separator />
+            </template>
+          </q-list>
         </div>
       </q-card>
 

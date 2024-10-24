@@ -22,6 +22,7 @@
             :name="company.partners[0].approved == 1 ? 'done' : 'pending'"
           />
           <span
+          style="font-size: 8pt;"
             v-html="
               company.partners[0].approved == 1
                 ? $t('dashboard.flip.cards.approved')
