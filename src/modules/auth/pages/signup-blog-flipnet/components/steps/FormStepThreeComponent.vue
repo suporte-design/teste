@@ -13,23 +13,54 @@
     class="form-actions"
     @return-form="handleReturn"
     @next-step="handleStepData"
+    :btnSubmitIsLoading="btnSubmitIsLoading"
   />
   </div>
 </template>
 
 <script setup>
-import { ref, defineEmits } from "vue";
+import { ref, defineEmits, defineProps, watch } from "vue";
 import { formatData, getFormFieldsByStep } from "../form-config/index.js";
 import FormActionsComponent from "../FormActionsComponent.vue";
 import FormInputComponent from "../FormInputComponent.vue";
 
 const emit = defineEmits(["save-form", "return-form"]);
 
-const stepFields = ref(getFormFieldsByStep(3).fields);
+const props = defineProps({
+  refForm: {
+    type: Object,
+    required: true
+  },
+  buttonSubmitIsLoading: {
+    type: Boolean,
+    required: true
+  }
+})
 
-function handleStepData() {
-  const formattedData = formatData(stepFields.value);
-  emit("save-form", formattedData);
+const stepFields = ref(getFormFieldsByStep(3).fields);
+const btnSubmitIsLoading = ref(false)
+
+watch(() => props.buttonSubmitIsLoading, (newValue) => {
+  btnSubmitIsLoading.value = newValue
+})
+
+async function handleStepData() {
+  
+  btnSubmitIsLoading.value = true
+
+  try {
+    const output = await props.refForm.validate();
+
+    if ( !output ) throw new Error("Houve um erro ao avançar para a próxima etapa");
+
+    const formattedData = formatData(stepFields.value);
+    emit("save-form", formattedData);
+
+  } catch (error) {
+    console.log(error.message)
+  } finally {
+    btnSubmitIsLoading.value = false
+  }
 }
 
 function handleInputChange(newValue, index) {
