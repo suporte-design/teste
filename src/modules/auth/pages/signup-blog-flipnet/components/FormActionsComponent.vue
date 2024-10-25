@@ -50,7 +50,9 @@ function handleReturn() {
   emit("return-form");
 }
 
-function handleGoNext() {
+function handleGoNext(e) {
+  e.preventDefault()
+
   emit("next-step");
 }
 </script>
