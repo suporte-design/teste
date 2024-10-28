@@ -27,6 +27,7 @@
           @returnForm="step--"
           @saveForm="handlePayload"
           :refForm="refForm"
+          :errorMessageWhenSubmittingForm="errorMessageWhenSubmittingForm"
           :userEmail="payload.email"
           :is="getFormStepComponent(step)"
           :selectedPartnerType="selectedPartnerType"
@@ -44,7 +45,6 @@ import FormStepTwoComponent from "./steps/FormStepTwoComponent.vue";
 import FormStepOneComponent from "./steps/FormStepOneComponent.vue";
 import FormSuccessComponent from "./steps/FormSuccessComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { notifyError } from "@/shared/helpers/notify";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
@@ -65,6 +65,7 @@ const selectedPartnerType = ref("pf");
 const payload = ref({});
 const refForm = ref(null);
 const buttonSubmitIsLoading = ref(false)
+const errorMessageWhenSubmittingForm = ref(null);
 
 const props = defineProps({
   utmParams: {
@@ -122,6 +123,7 @@ function filterByType(obj, type) {
  * */
 async function finishedSignUP() {
     buttonSubmitIsLoading.value = true
+    errorMessageWhenSubmittingForm.value = null;
 
     try {
       await recaptchaLoaded();
@@ -140,9 +142,18 @@ async function finishedSignUP() {
 
       step.value++
     } catch (error) {
-      notifyError("Erro ao cadastrar usuário.")
+      const errors = error?.errors;
+
+      if ( errors ) {
+        const errorsKeys = Object.keys(errors);
+        const firstKey = errorsKeys[0];
+        
+        errorMessageWhenSubmittingForm.value = errors[firstKey][0];
+      } else {
+        errorMessageWhenSubmittingForm.value = error.message
+      }
     } finally {
-      buttonSubmitIsLoading.value = false
+      buttonSubmitIsLoading.value = false;
     }
   }
 
