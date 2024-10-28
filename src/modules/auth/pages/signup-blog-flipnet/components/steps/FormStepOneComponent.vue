@@ -26,6 +26,12 @@
         />
       </div>
     </div>
+
+    <ErrorMessageComponent 
+      v-if="errorMessage" 
+      :errorMessage="errorMessage"
+    />
+    
     <FormActionsComponent 
       class="form-actions" :step="1" @next-step="handleStepData" 
       :btnSubmitIsLoading="btnSubmitIsLoading"
@@ -35,11 +41,12 @@
 
 <script setup>
 import { getFormFieldsByStep, formatData } from "../form-config/index.js";
+import { ref, defineEmits, defineProps, defineAsyncComponent } from "vue";
+import { uuid } from "uuidv4";
+
 import FormInputComponent from "../FormInputComponent.vue";
 import FormActionsComponent from "../FormActionsComponent.vue";
-import { notifyError } from "@/shared/helpers/notify";
-import { ref, defineEmits, defineProps } from "vue";
-import { uuid } from "uuidv4";
+const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
 
 const emit = defineEmits(["save-form"]);
 
@@ -53,16 +60,19 @@ const props = defineProps({
 const stepFields = ref(getFormFieldsByStep(1).fields);
 const optIn = ref(true);
 const terms = ref(true);
+const errorMessage = ref(null);
 const btnSubmitIsLoading = ref(false);
 
 async function handleStepData() {
   if ( !terms.value) {
-    notifyError("Concorde com os termos.");
+    errorMessage.value = "Concorde com os termos de uso para continuar"
     return;
   }
 
   try {
-    btnSubmitIsLoading.value = true
+    btnSubmitIsLoading.value = true;
+
+    errorMessage.value = null;
 
     const output = await props.refForm.validate();
 
