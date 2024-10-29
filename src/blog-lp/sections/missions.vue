@@ -1,115 +1,121 @@
 <template>
-    <section class="missions" v-if="Object.entries(missions).length > 2">
-        <h4>Nossas missões</h4>
-        <p>Participe de missões, crie conteúdos e receba bonificações especiais!</p>
-        <div class="swiper">
-          <div class="swiper-wrapper">
-              <div v-for="( mission, index ) in missions" :key="index" class="swiper-slide">
-                  <div class="swiper-slide-media">
-                    <img :src="mission.asset.url" />
-                  </div>
-                  <div class="swiper-slide-content">
-                    <h3 v-text="mission.title" />
-                    <p v-html="mission.short_description" />
-                    <p class="credits" v-html="getLabel(mission.rewards.length, mission.credits_if_complete)" />
-                    <q-img
-                    :src="mission.partner.logo_foto_link"
-                    loading="lazy"
-                    spinner-color="white"
-                    style="max-width: 70px; position: absolute; bottom: 0.2rem; right: 1.5rem"
-                    />
-                  </div>
-              </div>
+  <section class="missions" v-if="missions">
+    <h4>Nossas missões</h4>
+    <p>Participe de missões, crie conteúdos e receba bonificações especiais!</p>
+    <div class="swiper swiper-missions">
+      <div class="swiper-wrapper">
+        <div v-for="( mission, index ) in missions" :key="index" class="swiper-slide">
+          <div class="swiper-slide-media">
+            <img :src="mission.asset.url" />
           </div>
-          <div class="swiper-pagination"></div>
+          <div class="swiper-slide-content">
+            <h3 v-text="mission.title" />
 
-          <div class="swiper-button-prev desktop-only"></div>
-          <div class="swiper-button-next desktop-only"></div>
+            <p v-html="mission.short_description" />
+
+            <p class="credits" v-html="getLabel(mission.rewards.length, mission.credits_if_complete)" />
+
+            <q-img :src="mission.partner.logo_foto_link" loading="lazy" spinner-color="white"
+              style="max-width: 70px; position: absolute; bottom: 0.2rem; right: 1.5rem" />
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="swiper-pagination"></div>
+
+      <div class="swiper-button-prev desktop-only"></div>
+      <div class="swiper-button-next desktop-only"></div>
+    </div>
+  </section>
 </template>
 <script setup>
 import { landingPageGetMissions } from '../services/index.js';
-import { ref } from 'vue';
+import { ref, defineProps, watch } from 'vue';
 import { getLabel } from '../../modules/main/pages/missions/helpers/script_helpers.js';
 
-const missions = ref({})
-
-landingPageGetMissions()
-.then(output => {
-    missions.value = { ...output.data }
-    addSwiper()
-})
-.catch(error => {
-    console.log('Houve um erro ao pegar missões', error)
+const props = defineProps({
+  swiperLoaded: Boolean
 })
 
-const addSwiper = () => {
-    const link = document.createElement('link');
-      link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
-      link.rel = 'stylesheet';
+const missions = ref(null)
 
-      document.head.appendChild(link);
+// Quando a lib Swiper é 100% carregado 'swiperLoaded' vem true... executando a criação dos slides
+watch(() => props.swiperLoaded, (newValue) => {
+  if ( newValue ) {
+    getMissions()
+  }
+}, { immediate: true })
 
-      // Carregar script do Swiper
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
 
-      script.onload = () => {
-        new window.Swiper('.swiper', {
-          speed: 900,
-          breakpoints: {
-            50: {
-              slidesPerView: 1.1,
-            },
-            810: {
-              slidesPerView: 1.4,
-            },
-            920: {
-              slidesPerView: 1.6
-            },
-            1090: {
-              slidesPerView: 2.1
-            }
-          },
-          spaceBetween: 20,
-          autoplay: {
-           delay: 3000,
-           disableOnInteraction: true,
-          },
-          on: {
-            click: () => {
-              console.log('Click Swiper')
-              window.parent.postMessage('missionsInfo', 'https://flip.net.br');
-            }
-          },
-          pagination: {
-            el: '.swiper-pagination',
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-        });
-      };
 
-    document.body.appendChild(script);
+// METHODS ================================================================================================
+
+// Cria o carousel de cursos
+const initializeSwiper = () => {
+  setTimeout(() => {
+    new window.Swiper('.swiper-missions', {
+      speed: 900,
+      grabCursor: true,
+      breakpoints: {
+        50: {
+          slidesPerView: 1.1,
+        },
+        810: {
+          slidesPerView: 1.4,
+        },
+        920: {
+          slidesPerView: 1.6
+        },
+        1090: {
+          slidesPerView: 2.1
+        }
+      },
+      spaceBetween: 20,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: true,
+      },
+      on: {
+        click: () => {
+          window.parent.postMessage('missionsInfo', 'https://flip.net.br');
+        }
+      },
+      pagination: {
+        el: '.swiper-pagination',
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+  })
 }
 
+// Busca as Missões no serviço
+const getMissions = () => {
+  landingPageGetMissions()
+  .then(output => {
+      missions.value = { ...output.data }
+
+      initializeSwiper()
+  })
+  .catch(error => {
+      console.log('Houve um erro ao pegar missões', error)
+  })
+}
 </script>
 <style scoped>
 .missions {
-  margin-top: 60px;
+  margin: 60px 0px;
 }
 
 .missions h4 {
-    font-weight: 700;
-    color: #5E5E5E;
-    max-width: 90%;
-    line-height: 1.5;
-    font-size: max(22px, min(5vw, 32px));
-    font-weight: 600;
-    margin-bottom: 0px;
+  font-weight: 700;
+  color: #5E5E5E;
+  max-width: 90%;
+  line-height: 1.5;
+  font-size: max(22px, min(5vw, 32px));
+  font-weight: 600;
+  margin-bottom: 0px;
 }
 
 .missions > p {
@@ -117,7 +123,6 @@ const addSwiper = () => {
 }
 
 .swiper {
-  cursor: pointer;
   padding: 30px 0px;
 }
 
@@ -140,7 +145,7 @@ const addSwiper = () => {
   margin-top: 12px
 }
 
-.swiper-slide .swiper-slide-media > img {
+.swiper-slide .swiper-slide-media>img {
   width: 100%;
   height: 100%;
   border-top-left-radius: 0.5rem;
@@ -166,9 +171,9 @@ const addSwiper = () => {
   overflow: hidden;
 }
 
-@media ( min-width: 599.99px ) {
+@media (min-width: 599.99px) {
   .missions {
-    margin-top: 90px;
+    margin: 90px 0px;
   }
 
   .swiper-slide {
@@ -176,7 +181,7 @@ const addSwiper = () => {
     height: 200px
   }
 
-  .swiper-slide .swiper-slide-media > img {
+  .swiper-slide .swiper-slide-media>img {
     width: 300px;
   }
 
@@ -184,10 +189,10 @@ const addSwiper = () => {
     margin-top: 10px
   }
 
-  .swiper-slide .swiper-slide-media > img {
+  .swiper-slide .swiper-slide-media>img {
     border-top-left-radius: 0.5rem;
     border-bottom-left-radius: 0.5rem;
     border-top-right-radius: 0rem;
   }
-} 
+}
 </style>

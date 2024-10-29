@@ -140,6 +140,9 @@ export const getTotalOrderQuantity = ({ order_totals, on_request }) => {
   };
 };
 
+export const showButtonByAlcadas = (alcadas, routeName) =>
+  Object.values(alcadas).includes(routeName);
+
 /**
  *
  * @param {*} state
@@ -550,10 +553,9 @@ export const getAllVouchers = (state) => {
         ...e,
         label: `${capitalize(
           e.parceiro.friendly_name
-        )} - ${formatVoucherDescription(
-          e.discount,
-          e.type_discount
-        )} | CÓD: ${e.number.toUpperCase()}`,
+        )} - ${formatVoucherDescription(e.discount, e.type_discount)} | CÓD: ${
+          e.number
+        }`,
       })) || []
     );
   else return [];

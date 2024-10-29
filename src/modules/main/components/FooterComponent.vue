@@ -10,7 +10,7 @@
       <q-item-section side class="item">
         {{ $t("global.footer.powered_by") }}
       </q-item-section>
-      <q-item-section side>
+      <q-item-section side @click="goToPage">
         <q-avatar rounded size="60px">
           <img src="/flip/flip-icon.png" />
         </q-avatar>
@@ -22,11 +22,37 @@
 <script>
 export default {
   name: "FooterComponent",
+
+  methods: {
+    goToPage() {
+      const utmMedium = this.pageName()
+
+      window.open(
+        `https://flip.net.br/?utm_source=flipapp&utm_medium=${utmMedium}page&utm_campaign=logoflip`, 
+        '_blank'
+      )
+    },
+    pageName() {
+      const currentRoute = this.$route.name;
+
+      let utmMedium = currentRoute;
+
+      if ( currentRoute !== 'recover' && currentRoute !== 'login' ) {
+        utmMedium = currentRoute == 'sign.up' ? 'signup' : 'dashboard'
+      }
+
+      return utmMedium
+    }
+  }
 };
 </script>
 
 <style scoped>
 .footer {
   margin-top: 50px;
+}
+
+:deep(.q-item__section:last-child) {
+  cursor: pointer;
 }
 </style>

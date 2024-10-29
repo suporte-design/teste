@@ -1,9 +1,17 @@
 <template>
-  <q-btn flat round :ripple="false" color="dark" icon="help" v-if="tooltip_message" class="tooltip-flipnet"
-    @touchstart.stop="tooltipEvents.handleTouchStart" @mouseenter="tooltipEvents.handleMouseEnter"
-    @mouseleave="tooltipEvents.handleMouseLeave" ref="tooltipTarget">
+  <q-btn 
+    v-if="tooltip_message" 
+    flat round 
+    :ripple="false" 
+    color="dark" :icon="icon_name" 
+    class="tooltip-flipnet"
+    @touchstart.stop="tooltipEvents.handleTouchStart" 
+    @mouseenter="tooltipEvents.handleMouseEnter"
+    @mouseleave="tooltipEvents.handleMouseLeave" 
+    ref="tooltipTarget"
+  >
     <q-tooltip v-model="tooltipVisible" class="bg-dark" persistent :offset="[5, 5]" max-width="350px">
-      <span v-text="$t(tooltip_message)" :style="isMobile ? 'font-size: 0.9rem' : 'font-size: 0.8rem !important'" />
+      <span v-html="$t(tooltip_message)" :style="isMobile ? 'font-size: 0.9rem' : 'font-size: 0.8rem !important'" />
     </q-tooltip>
   </q-btn>
 </template>
@@ -16,6 +24,10 @@ defineProps({
     type: String,
     required: true,
   },
+  icon_name: {
+    type: String,
+    default: 'help'
+  }
 });
 
 const $q = useQuasar();

@@ -15,37 +15,38 @@
   </div>
 </template>
 
-<script>
-import { ref } from "vue";
+<script setup>
+import { ref, defineComponent, defineProps, watch } from "vue";
 
-export default {
-  name: "Pagination",
+defineComponent({
+  name: "Pagination"
+})
 
-  props: {
-    disabled: {
-      type: Boolean,
-    },
-    resource: {
-      type: Object,
-    },
-    repository: {
-      type: Function,
-    },
+const props = defineProps({
+  disabled: {
+    type: Boolean,
   },
-
-  setup(props) {
-    const current = ref(props.resource.current_page);
-
-    const onUpdatedValue = (value) => {
-      props.repository({ page: value });
-    };
-
-    return {
-      current,
-      onUpdatedValue,
-    };
+  resource: {
+    type: Object,
   },
+  repository: {
+    type: Function,
+  },
+})
+
+const current = ref(props.resource.current_page);
+
+const onUpdatedValue = (value) => {
+  props.repository({ page: value });
 };
+
+/* Sincroniza a página atual com props.resource.current_page sempre que mudar */
+watch(
+  () => props.resource?.current_page,
+  (newPage) => {
+    current.value = newPage;
+  }
+);
 </script>
 
 <style lang="scss">

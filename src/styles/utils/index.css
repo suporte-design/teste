@@ -1,4 +1,5 @@
 @import url(./base.css);
+@import url(./public-landingpage.css);
 
 .flip-color-primary {
     color: var(--flip-color-primary);
@@ -22,6 +23,14 @@
 
 .flip-hidden {
     display: none;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.no-pointer-events {
+    pointer-events: none;
 }
 
 .flipnet-opacity {
