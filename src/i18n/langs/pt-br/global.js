@@ -1,4 +1,5 @@
 export default {
+  finish: "Finalizar",
   buy: "Comprar",
   buyNow: "Comprar agora",
   share: "Compartilhar",

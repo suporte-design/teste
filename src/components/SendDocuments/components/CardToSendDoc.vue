@@ -44,6 +44,7 @@
 </template>
 
 <script setup>
+import { uploadServices } from "../setup/uploadWithCustomJwt";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { fetchUploadFileToS3 } from "@/shared/helpers/s3Helpers";
 import { notifySuccess } from "@/shared/helpers/notify";
@@ -65,6 +66,10 @@ const props = defineProps({
     default: false,
   },
   fetchOrUpdateUser: {
+    type: Boolean,
+    default: false,
+  },
+  uploadToAnotherCompany: {
     type: Boolean,
     default: false,
   },
@@ -91,11 +96,13 @@ const { userId, getTemporaryUploadLinks } = useGetters({
     fetchUserAction,
     fetchTemporaryUploadLinks,
     updateUserPartnerAction,
+    fetchDocDataToCustomJwt,
   } = useActions({
     fetchUploadDoc: "account/fetchUploadDoc",
     fetchUserAction: "auth/fetchUserAction",
     fetchTemporaryUploadLinks: "missions/fetchTemporaryUploadLinks",
     updateUserPartnerAction: "account/updateUserPartnerAction",
+    fetchDocDataToCustomJwt: "account/fetchDocDataToCustomJwt",
   });
 
 // Função para abrir o seletor de arquivos
@@ -137,6 +144,17 @@ const submit = () => {
   in_request.value = true;
   const fileAttributes = getFileAttributes(file.value);
 
+  if (props.uploadToAnotherCompany) {
+    /*
+     * Cenário utilizado no dashboard centralizado
+     */
+    customJwtUploadDoc(fileAttributes, payload);
+  } else {
+    commonUploadDoc(fileAttributes, payload);
+  }
+};
+
+const commonUploadDoc = (fileAttributes, payload) => {
   fetchTemporaryUploadLinks(fileAttributes)
     .then(() => {
       fetchUploadFileToS3(
@@ -149,6 +167,27 @@ const submit = () => {
           .then(async () => {
             notifySuccess(t("account.my_docs.success"));
             await fetchOrUpdateAndFetchUser();
+            clearData();
+          })
+          .finally(() => (in_request.value = false));
+      });
+    })
+    .catch((error) => console.log(error));
+};
+
+const customJwtUploadDoc = (fileAttributes, payload) => {
+  let preSignedUrl = "";
+  uploadServices
+    .fetchTempUploadUrl(fileAttributes)
+    .then((res) => {
+      preSignedUrl = res.data.url_pre_signed;
+      fetchUploadFileToS3(preSignedUrl, file.value, fileAttributes).then(() => {
+        payload.doc_url = preSignedUrl;
+        uploadServices
+          .fetchCustomUploadDocs(payload)
+          .then(() => {
+            fetchDocDataToCustomJwt();
+            notifySuccess(t("account.my_docs.success"));
             clearData();
           })
           .finally(() => (in_request.value = false));
