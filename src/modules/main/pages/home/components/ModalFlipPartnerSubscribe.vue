@@ -1,16 +1,16 @@
 <template>
-  <q-btn
-    v-if="show"
-    :color="color"
-    :label="label"
-    class="full-width"
-    @click="modal = true"
-  />
-  <q-dialog persistent v-model="modal">
+  <q-dialog persistent>
     <q-card style="width: 520px">
       <q-bar class="bg-black">
         <q-space />
-        <q-btn dense flat color="white" icon="close" v-close-popup>
+        <q-btn
+          dense
+          flat
+          color="white"
+          icon="close"
+          v-close-popup
+          v-if="step != 2"
+        >
           <q-tooltip>{{ $t("global.close") }}</q-tooltip>
         </q-btn>
       </q-bar>
@@ -95,19 +95,46 @@
           </div>
         </q-card-section>
       </q-card-section>
+
+      <q-card-section v-if="step == 2">
+        <div class="q-pr-md q-pl-md text-center">
+          <img :src="data.logo_foto_link" style="width: 220px" />
+        </div>
+        <div class="q-mt-md q-mb-md q-pa-md bg-grey-3 text-justify">
+          Precisamos de alguns documentos seus para completar seu cadastro.
+        </div>
+        <SendDocumentsComponent :uploadToAnotherCompany="true" />
+      </q-card-section>
+
       <q-card-actions align="right" v-if="showActions">
-        <q-btn
-          color="black"
-          :loading="in_request"
-          :label="$t('global.confirm')"
-          :disabled="code.length < 6 && step == 1"
-          @click="
-            step == 1
-              ? subscribePartnerWithValidation()
-              : advanceProcess(data.slug)
-          "
-        />
-        <q-btn flat color="black" v-close-popup :label="$t('global.cancel')" />
+        <template v-if="step != 2">
+          <q-btn
+            color="black"
+            :loading="in_request"
+            :label="$t('global.confirm')"
+            :disabled="code.length < 6 && step == 1"
+            @click="
+              step == 1
+                ? subscribePartnerWithValidation()
+                : advanceProcess(data.slug)
+            "
+          />
+          <q-btn
+            flat
+            id="closeModal"
+            color="black"
+            v-close-popup
+            :label="$t('global.cancel')"
+          />
+        </template>
+        <template v-else>
+          <q-btn
+            color="black"
+            :label="$t('global.finish')"
+            :disabled="docTypes"
+            @click="handleDashboardServices()"
+          />
+        </template>
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -115,13 +142,15 @@
 
 <script setup>
 import GetCodeComponent from "@/modules/main/pages/account/children/verification-components/GetCodeComponent.vue";
+import { setCustomJwt } from "@/components/SendDocuments/setup/uploadWithCustomJwt";
+import SendDocumentsComponent from "@/components/SendDocuments/SendDocumentsComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import quillEditor from "@/modules/main/components/quillEditor";
-import { defineProps, reactive, ref } from "vue";
+import { defineProps, reactive, ref, defineEmits } from "vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { useI18n } from "vue-i18n";
 
-// const emit = defineEmits(["closeModal"]);
+const emits = defineEmits(["closeThisModal"]);
 
 const props = defineProps({
   data: {
@@ -132,23 +161,20 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  hasDocStep: {
+    type: Boolean,
+    default: false,
+  },
   show: {
     type: Boolean,
     default: true,
-  },
-  color: {
-    type: String,
-    default: "black",
-  },
-  label: {
-    type: String,
-    default: "label",
   },
 });
 
 /**
  * step == 1 -> Code confirmation step
  * step == 0 -> Subscription don't need confirmation
+ * step == 2 -> Send documents
  */
 const step = ref(0);
 
@@ -157,6 +183,7 @@ const in_request = ref(false);
 const code = ref("");
 const inTime = ref(0);
 const secret = ref("");
+const jwtToken = ref("");
 
 const state = reactive({
   editorOption: {
@@ -171,24 +198,31 @@ const state = reactive({
 
 const {
   subscribe,
+  getJWTTokenToCompany,
   handleDashboardServices,
   fetchAssociateWithoutValidation,
   fetchAssociateWithValidation,
   fetchPartnerChallenges,
   fetchSendChallengeExt,
+  fetchDocDataToCustomJwt,
 } = useActions({
   subscribe: "home/fetchSubscribePartner",
+  getJWTTokenToCompany: "auth/getJWTTokenToCompany",
   handleDashboardServices: "home/handleDashboardServices",
   fetchAssociateWithoutValidation: "home/fetchAssociateWithoutValidation",
   fetchAssociateWithValidation: "home/fetchAssociateWithValidation",
   fetchPartnerChallenges: "account/fetchPartnerChallenges",
   fetchSendChallengeExt: "account/fetchSendChallengeExt",
+  fetchDocDataToCustomJwt: "account/fetchDocDataToCustomJwt",
 });
 
-const { getNotAssociatedAccs, getPartnerChallengesHash } = useGetters({
-  getNotAssociatedAccs: "home/getNotAssociatedAccs",
-  getPartnerChallengesHash: "account/getPartnerChallengesHash",
-});
+const { getNotAssociatedAccs, getPartnerChallengesHash, docTypes } = useGetters(
+  {
+    getNotAssociatedAccs: "home/getNotAssociatedAccs",
+    getPartnerChallengesHash: "account/getPartnerChallengesHash",
+    docTypes: "account/getDocTypes",
+  }
+);
 
 function isAnAssociableCompany() {
   return getNotAssociatedAccs.value.some(
@@ -278,19 +312,29 @@ const resend = (email) => {
   sendEmailChallenge(email, true);
 };
 
-function successSubscription() {
-  handleDashboardServices();
-  notifySuccess(t("account.association_success"));
-  code.value = "";
-  secret.value = "";
-  step.value = 0;
-  closeModalFn();
+async function successSubscription() {
+  /**
+   * Para realizar o cadastro de documentos, é primeiro gerado a assiciação do parceiro com a marca
+   * e depois é necessário obter um token JWT dessa conta na marca cadastrada e realizar a subida
+   * dos arquivos corretamente.
+   */
+  if (props.hasDocStep == false) {
+    handleDashboardServices();
+    notifySuccess(t("account.association_success"));
+    closeData();
+  } else {
+    let token = await getJWTTokenToCompany({ slug: props.data.slug });
+    setCustomJwt(token);
+    fetchDocDataToCustomJwt().then(() => (step.value = 2));
+  }
 }
 
-const modal = ref(false);
-
-const closeModalFn = () => {
-  modal.value = false;
+const closeData = () => {
+  step.value = 0;
+  code.value = "";
+  secret.value = "";
+  jwtToken.value = "";
+  emits("closeThisModal");
 };
 
 function setCode(e) {

@@ -19,8 +19,9 @@
             >
               <CardToSendDoc
                 :doc="doc"
-                :isParameterizedForm="isParameterizedForm"
                 :fetchOrUpdateUser="fetchOrUpdateUser"
+                :isParameterizedForm="isParameterizedForm"
+                :uploadToAnotherCompany="uploadToAnotherCompany"
               />
             </q-expansion-item>
             <q-separator />
@@ -69,6 +70,10 @@ defineProps({
     default: false,
   },
   isParameterizedForm: {
+    type: Boolean,
+    default: false,
+  },
+  uploadToAnotherCompany: {
     type: Boolean,
     default: false,
   },
