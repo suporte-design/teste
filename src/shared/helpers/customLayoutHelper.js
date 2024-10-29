@@ -9,15 +9,32 @@ export const setCustomLayout = (layout) => {
     sameSite: "strict",
   });
 
-  defineCSSVariables(layout)
+  defineCSSVariables(layout);
+};
+
+export const setCustomLayoutLP = (layout) => {
+  Cookies.set(CUSTOM_LAYOUT + "_LP", layout, {
+    expires: 365,
+    path: "/",
+    sameSite: "strict",
+  });
+
+  defineCSSVariables(layout);
+};
+
+export const deleteCustomLayout = () => {
+  Cookies.remove(CUSTOM_LAYOUT);
 };
 
 export const defineCSSVariables = (layout) => {
-  document.documentElement.style.setProperty('--primary-custom-color', layout.menu_itens_background);
-}
+  document.documentElement.style.setProperty(
+    "--primary-custom-color",
+    layout.menu_itens_background
+  );
+};
 
-export const getCustomLayout = () => {
-  let data = Cookies.get(CUSTOM_LAYOUT);
+export const getCustomLayout = (sufix = "") => {
+  let data = Cookies.get(CUSTOM_LAYOUT + sufix);
 
   data = data
     ? JSON.parse(data)
@@ -29,7 +46,25 @@ export const getCustomLayout = () => {
         menu_itens_text_color: "#FFFFFF",
       };
 
-  defineCSSVariables(data) 
+  defineCSSVariables(data);
+
+  return data;
+};
+
+export const getCustomLayoutLP = (sufix = "") => {
+  let data = Cookies.get(CUSTOM_LAYOUT + sufix);
+
+  data = data
+    ? JSON.parse(data)
+    : {
+        body_background: "#FFFFFF",
+        navbar_background: "#FFFFFF",
+        menu_top_background: "#2F3235",
+        menu_itens_background: "#222222",
+        menu_itens_text_color: "#FFFFFF",
+      };
+
+  defineCSSVariables(data);
 
   return data;
 };

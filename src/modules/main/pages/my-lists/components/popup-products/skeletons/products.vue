@@ -41,7 +41,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 7px 0px;
+    padding-bottom: 7px
 }
 
 .toolbar {

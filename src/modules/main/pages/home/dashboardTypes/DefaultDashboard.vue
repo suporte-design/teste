@@ -66,7 +66,7 @@
       <checklist-banner />
     -->
 
-      <div class="row dash-grid q-col-gutter-sm" id="dash-last-row">
+      <div class="row dash-grid q-col-gutter-sm q-mt-lg" id="dash-last-row">
         <div class="col-8">
           <checklists />
         </div>

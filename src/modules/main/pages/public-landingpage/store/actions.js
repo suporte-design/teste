@@ -7,6 +7,10 @@ import services from "@/shared/http";
  */
 export const setInfluProductsByCategories = ({ commit }, payload) => {
   commit(types.SET_INFLU_PRODUCTS_BY_CATEGORIES, payload);
+
+  const allProducts = payload.flatMap(category => category.prods_parent);
+
+  commit(types.SET_ALL_PRODUCTS, allProducts);
 };
 
 /**
@@ -26,6 +30,14 @@ export const setCompanieDetails = ({ commit }, payload) => {
 };
 
 /**
+ * @param commit
+ * @return {*}
+ */
+export const setSidebarStatus = ({ commit }, payload) => {
+  commit(types.SET_SIDEBAR_STATUS, payload);
+};
+
+/**
  * @param dispatch
  * @return {*}
  */
@@ -37,7 +49,10 @@ export const fetchInfluProductsByCategories = ({ dispatch }, payload) => {
         dispatch("setInfluProductsByCategories", response.data);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
 
@@ -53,7 +68,10 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
         dispatch("setInfluEcomCustomization", response);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
 
@@ -62,7 +80,6 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
  * @return {*}
  */
 export const fetchCompanieDetails = ({ dispatch }, payload) => {
-  console.log(payload);
   return new Promise((resolve, reject) => {
     services.partner
       .parentBySlug(payload)
@@ -70,6 +87,11 @@ export const fetchCompanieDetails = ({ dispatch }, payload) => {
         dispatch("setCompanieDetails", response);
         resolve();
       })
-      .catch((error) => reject(error));
+      .catch((error) => {
+        reject(error);
+        window.location.href = "/404";
+      });
   });
 };
+
+
