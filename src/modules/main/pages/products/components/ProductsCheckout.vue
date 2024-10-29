@@ -99,13 +99,10 @@
 </template>
 
 <script>
-import {
-  copyLink,
-  formatCheckoutByMac,
-} from "@/shared/helpers/checkoutHelpers";
+import { formatCheckoutByMac } from "@/shared/helpers/checkoutHelpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
-import { notifySuccess } from "@/shared/helpers/notify";
+import { notifySuccess, notifyError } from "@/shared/helpers/notify";
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
 
@@ -187,6 +184,25 @@ export default {
       showCards.value = false;
       setTimeout(() => (showCards.value = true), 100);
     };
+
+    function copyLink(link) {
+      if (!link) {
+        console.error("Nenhum link fornecido para cópia.");
+        notifyError("Nenhum link fornecido para cópia.");
+        return;
+      }
+
+      // Usando a API Clipboard para copiar o texto
+      navigator.clipboard
+        .writeText(link)
+        .then(() => {
+          notifySuccess("Link copiado com sucesso!");
+        })
+        .catch((err) => {
+          console.error("Erro ao copiar o link:", err);
+          notifyError("Erro ao copiar o link.");
+        });
+    }
 
     return {
       barStyle: {

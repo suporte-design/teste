@@ -1,11 +1,15 @@
 <template>
   <div class="auth-content">
-    <div class="auth window-width row justify-center items-center">
+    <div class="auth window-width column justify-center items-center">
       <q-card class="default-rounded q-ma-md">
         <q-card-section class="text-center">
           <q-img width="140px" :src="logo" />
         </q-card-section>
         <router-view></router-view>
+      </q-card>
+
+      <q-card class="footer-card">
+        <FooterComponent />
       </q-card>
     </div>
   </div>
@@ -20,12 +24,11 @@ export default {
   import { useRoute } from "vue-router";
   import { useQuasar } from "quasar";
   import { onMounted } from 'vue'
-  // import { flipPWA } from "../../../pwa";
-  // import infoPwa from "../../../pwa/components/infoPwa.vue";
+ 
+  import FooterComponent from "../../main/components/FooterComponent.vue";
   
   const route = useRoute();
   const $q = useQuasar();
-  // const pwa = new flipPWA()
 
   const { partner, logo } = useGetters({
     partner: "partner/getPartner",
@@ -48,12 +51,19 @@ export default {
 <style lang="scss" scoped>
 .auth {
   width: 100%;
-  min-height: 100vh;
   height: 100%;
 }
+
+.q-card:last-child {
+  background: transparent;
+  box-shadow: none !important;
+}
+
 .desktop {
   .auth {
     background: #f0f0f0;
+    min-height: 100vh;
+
     .q-card {
       width: 100%;
       max-width: 480px;
@@ -62,21 +72,44 @@ export default {
   }
 }
 .mobile {
+  .auth-content {
+    height: 100vh;
+  }
+
   .auth {
     align-items: normal;
-    background: #f0f0f0;
+    background: #fff;
+    display: grid;
+    max-height: 100vh;
+
     .q-card {
-      width: 100%;
+      width: 100vw;
       box-shadow: none;
       margin: 0;
     }
+    
+    .footer-card {
+      height: fit-content;
+      align-self: baseline;
+    }
   }
 }
+
 :root {
   --q-negative: #f16192;
 }
 
 html {
   overflow-x: hidden;
+}
+
+.footer :deep(.q-item__label){
+  display: none;
+}
+
+.footer {
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+  margin-top: 0px;
 }
 </style>

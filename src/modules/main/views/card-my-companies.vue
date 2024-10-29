@@ -37,24 +37,21 @@
     <q-card-actions align="around">
       <q-btn
         color="black"
-        class="full-width"
+        class="full-width q-mb-sm"
         :loading="in_request"
         @click="login(company.slug)"
         :disabled="verifyAbbleAccess(company.partners[0])"
         :label="$t('dashboard.flip.cards.access')"
       />
-      <q-btn
-        color="blue-8"
-        class="full-width q-mt-sm"
-        @click="modal = true"
+      <ModalFlipPartnerSubscribe
+        :data="company"
+        v-model="modal"
+        :showActions="false"
+        :show="true"
         :label="$t('dashboard.flip.cards.details')"
+        :color="'blue-8'"
       />
     </q-card-actions>
-    <ModalFlipPartnerSubscribe
-      :data="company"
-      v-model="modal"
-      :showActions="false"
-    />
   </q-card>
 </template>
 

@@ -61,11 +61,15 @@ export default {
   },
 
   setup() {
+    const availableTabs = ["opened", "closed"]
     const tab = ref("opened");
 
     onMounted(() => {
-      if (getCurrentTab()) {
-        tab.value = getCurrentTab();
+      const currentTab = getCurrentTab();
+
+      if ( currentTab && availableTabs.includes(currentTab) ) {
+        tab.value = currentTab;
+
         deleteCurrentTab();
       }
     });

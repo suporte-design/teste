@@ -146,7 +146,7 @@ import { setCustomJwt } from "@/components/SendDocuments/setup/uploadWithCustomJ
 import SendDocumentsComponent from "@/components/SendDocuments/SendDocumentsComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import quillEditor from "@/modules/main/components/quillEditor";
-import { defineProps, defineEmits, reactive, ref } from "vue";
+import { defineProps, reactive, ref, defineEmits } from "vue";
 import { notifySuccess } from "@/shared/helpers/notify";
 import { useI18n } from "vue-i18n";
 
@@ -164,6 +164,10 @@ const props = defineProps({
   hasDocStep: {
     type: Boolean,
     default: false,
+  },
+  show: {
+    type: Boolean,
+    default: true,
   },
 });
 

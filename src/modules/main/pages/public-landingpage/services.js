@@ -18,4 +18,10 @@ export default {
     url: "/api/v2/parceiro/ecomm/customization/{slug}/{parentSlug}",
     baseURL: "https://admin.flip.net.br",
   }),
+
+  getCustomLayout: () => ({
+    method: "GET",
+    url: "/api/v1/parameters/p/{parentSlug}/custom_layout",
+    baseURL: baseURL
+  })
 };
