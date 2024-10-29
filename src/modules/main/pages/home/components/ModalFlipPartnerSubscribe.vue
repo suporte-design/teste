@@ -176,7 +176,7 @@ const props = defineProps({
  * step == 0 -> Subscription don't need confirmation
  * step == 2 -> Send documents
  */
-const step = ref(2);
+const step = ref(0);
 
 const { t } = useI18n();
 const in_request = ref(false);
