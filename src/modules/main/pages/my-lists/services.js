@@ -38,7 +38,7 @@ export default {
 
     getAllCompanies: () => ({
         method: 'GET',
-        url: '/api/v1/partner/list-parent-registered',
+        url: '/api/v1/partner/list-parent-registered?only_approved=1',
         baseURL: baseURL
     })
 }
