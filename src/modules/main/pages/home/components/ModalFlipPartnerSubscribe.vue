@@ -131,7 +131,7 @@
           <q-btn
             color="black"
             :label="$t('global.finish')"
-            :disabled="docTypes.length"
+            :disabled="formatOptions(docTypes, getUserDocuments)"
             @click="handleDashboardServices()"
           />
         </template>
@@ -142,8 +142,9 @@
 
 <script setup>
 import GetCodeComponent from "@/modules/main/pages/account/children/verification-components/GetCodeComponent.vue";
-import { setCustomJwt } from "@/components/SendDocuments/setup/uploadWithCustomJwt";
 import SendDocumentsComponent from "@/components/SendDocuments/SendDocumentsComponent.vue";
+import { setCustomJwt } from "@/components/SendDocuments/setup/uploadWithCustomJwt";
+import { formatOptions } from "../../../../../components/SendDocuments/setup";
 import { useActions, useGetters } from "vuex-composition-helpers";
 import quillEditor from "@/modules/main/components/quillEditor";
 import { defineProps, reactive, ref, defineEmits } from "vue";
@@ -216,13 +217,17 @@ const {
   fetchDocDataToCustomJwt: "account/fetchDocDataToCustomJwt",
 });
 
-const { getNotAssociatedAccs, getPartnerChallengesHash, docTypes } = useGetters(
-  {
-    getNotAssociatedAccs: "home/getNotAssociatedAccs",
-    getPartnerChallengesHash: "account/getPartnerChallengesHash",
-    docTypes: "account/getDocTypes",
-  }
-);
+const {
+  getNotAssociatedAccs,
+  getPartnerChallengesHash,
+  docTypes,
+  getUserDocuments,
+} = useGetters({
+  getNotAssociatedAccs: "home/getNotAssociatedAccs",
+  getPartnerChallengesHash: "account/getPartnerChallengesHash",
+  docTypes: "account/getDocTypes",
+  getUserDocuments: "account/getUserDocuments",
+});
 
 function isAnAssociableCompany() {
   return getNotAssociatedAccs.value.some(

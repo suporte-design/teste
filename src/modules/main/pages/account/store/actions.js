@@ -282,12 +282,10 @@ export const fetchDocsTypes = ({ dispatch }) => {
 
 export const fetchDocDataToCustomJwt = ({ dispatch }) => {
   uploadServices.userDocs().then((payload) => {
-    console.log(payload);
     dispatch("setUserDocuments", payload.data);
   });
 
   uploadServices.docTypes().then((payload) => {
-    console.log(payload);
     dispatch("setDocTypes", payload.data);
   });
 };
