@@ -131,7 +131,7 @@
           <q-btn
             color="black"
             :label="$t('global.finish')"
-            :disabled="formatOptions(docTypes, getUserDocuments)"
+            :disabled="formatOptions(docTypes, getUserDocuments).length"
             @click="handleDashboardServices()"
           />
         </template>
