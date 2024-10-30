@@ -103,7 +103,12 @@
         <div class="q-mt-md q-mb-md q-pa-md bg-grey-3 text-justify">
           Precisamos de alguns documentos seus para completar seu cadastro.
         </div>
-        <SendDocumentsComponent :uploadToAnotherCompany="true" />
+        <template v-if="!in_request_send_docs">
+          <SendDocumentsComponent :uploadToAnotherCompany="true" />
+        </template>
+        <div class="text-center q-mt-lg" v-else>
+          <q-spinner color="grey-4" size="10em" :thickness="10" />
+        </div>
       </q-card-section>
 
       <q-card-actions align="right" v-if="showActions">
@@ -132,7 +137,7 @@
             color="black"
             :label="$t('global.finish')"
             :disabled="formatOptions(docTypes, getUserDocuments).length"
-            @click="handleDashboardServices()"
+            @click="handleAndCloseForm()"
           />
         </template>
       </q-card-actions>
@@ -177,14 +182,15 @@ const props = defineProps({
  * step == 0 -> Subscription don't need confirmation
  * step == 2 -> Send documents
  */
-const step = ref(0);
+const step = ref(2);
 
 const { t } = useI18n();
-const in_request = ref(false);
 const code = ref("");
 const inTime = ref(0);
 const secret = ref("");
 const jwtToken = ref("");
+const in_request = ref(false);
+const in_request_send_docs = ref(true);
 
 const state = reactive({
   editorOption: {
@@ -330,9 +336,17 @@ async function successSubscription() {
   } else {
     let token = await getJWTTokenToCompany({ slug: props.data.slug });
     setCustomJwt(token);
-    fetchDocDataToCustomJwt().then(() => (step.value = 2));
+    fetchDocDataToCustomJwt().then(() => {
+      step.value = 2;
+      setTimeout(() => (in_request_send_docs.value = false), 1000);
+    });
   }
 }
+
+const handleAndCloseForm = () => {
+  handleDashboardServices();
+  closeData();
+};
 
 const closeData = () => {
   step.value = 0;
