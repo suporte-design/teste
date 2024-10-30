@@ -186,9 +186,10 @@ const customJwtUploadDoc = (fileAttributes, payload) => {
         uploadServices
           .fetchCustomUploadDocs(payload)
           .then(() => {
-            fetchDocDataToCustomJwt();
-            notifySuccess(t("account.my_docs.success"));
-            clearData();
+            fetchDocDataToCustomJwt().then(() => {
+              notifySuccess(t("account.my_docs.success"));
+              clearData();
+            });
           })
           .finally(() => (in_request.value = false));
       });
