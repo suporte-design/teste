@@ -21,13 +21,18 @@
 </template>
 
 <script setup>
+import { uploadServices } from "../setup/uploadWithCustomJwt";
 import { useActions } from "vuex-composition-helpers";
 import { ref, defineProps } from "vue";
 
-defineProps({
+const props = defineProps({
   item: {
     type: Object,
     required: true,
+  },
+  uploadToAnotherCompany: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -41,12 +46,18 @@ const { fetchUserDocs, fetchDeleteDoc } = useActions({
 
 const deleteDoc = async (id) => {
   in_request_delete.value = true;
-  await fetchDeleteDoc({ id }).then(() =>
-    fetchUserDocs()
+
+  if (props.uploadToAnotherCompany) {
+    await uploadServices
+      .fetchDeleteDoc(id)
       .then(() => (alert.value = false))
-      .finally(() => {
-        in_request_delete.value = false;
-      })
-  );
+      .finally(() => (in_request_delete.value = false));
+  } else {
+    await fetchDeleteDoc({ id }).then(() =>
+      fetchUserDocs()
+        .then(() => (alert.value = false))
+        .finally(() => (in_request_delete.value = false))
+    );
+  }
 };
 </script>
