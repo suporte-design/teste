@@ -34,4 +34,5 @@ export const uploadServices = {
     fetchConfig("POST", "api/v1/generate-temporary-upload-url", payload),
   fetchCustomUploadDocs: (payload) =>
     fetchConfig("POST", "api/v1/partner-doc", payload),
+  fetchDeleteDoc: (id) => fetchConfig("DELETE", `api/v1/partner-doc/${id}`),
 };

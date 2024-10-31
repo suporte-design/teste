@@ -38,7 +38,10 @@
       v-html="$t('signup.parameterized_registration.uploads')"
     />
     <div v-for="(item, i) in getUserDocuments" :key="i">
-      <CardDocUploaded :item="item" />
+      <CardDocUploaded
+        :item="item"
+        :uploadToAnotherCompany="uploadToAnotherCompany"
+      />
     </div>
     <div
       class="text-grey-7 q-pa-sm q-mt-sm text-italic"

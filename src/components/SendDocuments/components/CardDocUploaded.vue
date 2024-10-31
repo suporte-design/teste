@@ -1,5 +1,10 @@
 <template>
-  <q-card flat bordered class="q-pa-md bg-grey-2" :class="{ 'bg-grey-2': isOdd(i) }">
+  <q-card
+    flat
+    bordered
+    class="q-pa-md bg-grey-2"
+    :class="{ 'bg-grey-2': isOdd(i) }"
+  >
     <div class="row items-center">
       <div class="q-ml-sm">
         {{ getDocName(item.slug_doc, docTypes) }}
@@ -15,7 +20,10 @@
         </div>
       </div>
       <q-space />
-      <DeleteDoc :item="item" />
+      <DeleteDoc
+        :item="item"
+        :uploadToAnotherCompany="uploadToAnotherCompany"
+      />
     </div>
   </q-card>
 </template>
@@ -31,6 +39,10 @@ defineProps({
   item: {
     type: Object,
     required: true,
+  },
+  uploadToAnotherCompany: {
+    type: Boolean,
+    default: false,
   },
 });
 
