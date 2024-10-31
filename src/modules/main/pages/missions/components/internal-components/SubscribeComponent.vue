@@ -35,7 +35,7 @@
                   <span v-html="$t('missions.enroll_conditions')" />
                 </div>
                 <div class="row">
-                  <div class="col-md-6" style="margin: auto;">
+                  <div class="col-md-6" style="margin: auto">
                     <q-input dense autofocus filled v-model="confirmValue" />
                   </div>
                 </div>
@@ -72,7 +72,12 @@
               </div>
             </div>
 
-            <q-separator class="q-ma-md" />
+            <q-separator
+              :class="{
+                'q-ma-md': $q.screen.width > 800,
+                'q-ma-xs': $q.screen.width <= 800,
+              }"
+            />
             <q-card-actions align="right">
               <q-btn
                 flat
@@ -90,7 +95,13 @@
                 type="submit"
                 :loading="in_request"
                 :disable="!ableButton()"
-                :label="$t('missions.to_progress')"
+                :label="
+                  $t(
+                    $q.screen.width > 800
+                      ? 'missions.to_progress'
+                      : 'Prosseguir'
+                  )
+                "
                 class="default-rounded text-weight-regular"
               />
             </q-card-actions>
@@ -145,15 +156,9 @@ export default {
 
     const { getSubsQuestions } = useGetters(["getSubsQuestions"]),
       { getPartnerAccount } = usePartner.useGetters(["getPartnerAccount"]),
-      {
-        fetchSubscribe,
-        fetchSendAwnswers,
-        fetchMissionsServices,
-      } = useActions([
-        "fetchSubscribe",
-        "fetchSendAwnswers",
-        "fetchMissionsServices",
-      ]);
+      { fetchSubscribe, fetchSendAwnswers, fetchMissionsServices } = useActions(
+        ["fetchSubscribe", "fetchSendAwnswers", "fetchMissionsServices"]
+      );
 
     const data = computed(() => accountData(getPartnerAccount.value.pf_pj));
 
