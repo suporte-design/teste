@@ -84,6 +84,14 @@ export const signInByDashboard = ({ dispatch }, payload) => {
     });
 };
 
+// eslint-disable-next-line no-empty-pattern
+export const getJWTTokenToCompany = ({}, payload) => {
+  console.log(payload);
+  return services.auth
+    .loginWithoutPassword({ parent_slug: payload.slug })
+    .then(async (res) => res.token);
+};
+
 /**
 /**
  * Send code to recovery password

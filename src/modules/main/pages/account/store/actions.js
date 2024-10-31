@@ -10,6 +10,7 @@ import {
 import axios from "axios";
 
 import i18n from "@/i18n/wrappers/i18n";
+import { uploadServices } from "../../../../../components/SendDocuments/setup/uploadWithCustomJwt";
 const t = i18n.global.t;
 
 const SET_USER = "auth/" + auth_types.SET_USER;
@@ -276,6 +277,16 @@ export const fetchDocsTypes = ({ dispatch }) => {
         resolve();
       })
       .catch((error) => reject(error));
+  });
+};
+
+export const fetchDocDataToCustomJwt = ({ dispatch }) => {
+  uploadServices.userDocs().then((payload) => {
+    dispatch("setUserDocuments", payload.data);
+  });
+
+  uploadServices.docTypes().then((payload) => {
+    dispatch("setDocTypes", payload.data);
   });
 };
 

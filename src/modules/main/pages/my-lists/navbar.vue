@@ -1,18 +1,14 @@
 <template>
-    <div class="header">
-        <div class="header-top">
-            <h1>Minhas lojas</h1>
+    <div class="navbar">
+        <div class="navbar-top">
+            <h1 v-text="$t('my_lists.navbar.title')" />
             <Tooltip 
                 class="tooltip"
                 :tooltip_message="$t('my_lists.tooltip_message')" 
                 size="0.8rem"
             />
         </div>
-        <div class="header-center">
-            <p>
-                Os produtos abaixo serão exibidos na sua lojinha. Você pode adicionar novos produtos clicando em
-                <strong>Adicionar favoritos</strong>, ou caso deseje remover, clique no coração, localizado acima do item.
-            </p>
+        <div class="navbar-center">
         </div>
     </div>
 </template>
@@ -23,7 +19,7 @@ import Tooltip from '@/modules/main/components/tooltip.vue';
 </script>
 
 <style scoped>
-.header-top {
+.navbar-top {
     display: flex;
     align-items: center;
 }
@@ -40,24 +36,25 @@ h1 {
     top: 0.1rem;
 }
 
-.header-center {
+.navbar-center {
     margin-top: 5px;
     position: relative;
     display: flex;
+    display: none !important;
     justify-content: space-between;
 }
 
-.header-center p {
+.navbar-center p {
     font-size: clamp(12px, 4vw, 15px);
     margin: 13px 0px;
 }
 
-.header-bottom {
+.navbar-bottom {
     margin-top: 28px;
 }
 
 @media ( min-width: 599.99px ) {
-    .header-center p {
+    .navbar-center p {
         max-width: 800px;
     }
 }

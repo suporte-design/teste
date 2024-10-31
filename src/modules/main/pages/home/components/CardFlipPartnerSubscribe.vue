@@ -21,7 +21,8 @@
 
     <ModalFlipPartnerSubscribe
       :data="data"
-      @closeModal="modal = false"
+      :hasDocStep="verifyIfHasParameterizedDocUpload(data.parameters)"
+      @closeThisModal="modal = false"
       v-model="modal"
     />
   </q-card>
@@ -105,6 +106,15 @@ const redirectToStore = () => {
     link = param.value.split("?")[0];
 
   window.open(link, "_blank");
+};
+
+const verifyIfHasParameterizedDocUpload = (parameters) => {
+  if (!parameters) return false;
+
+  const param = parameters.find((p) => p.varp == "parameterized_registration");
+  if (param) return JSON.parse(param.value).common_steps.document_step;
+
+  return false;
 };
 </script>
 

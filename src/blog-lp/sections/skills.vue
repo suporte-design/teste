@@ -8,11 +8,23 @@
             <div class="skills-inner">
                 <h6>Domine as habilidades mais requisitadas do mercado com os cursos do Flipnet!</h6>
                 <p>Tenha acesso a diversos treinamentos rápidos e práticos feitos para impulsionar seu negócio e te ajudar a alcançar resultados extraordinários.</p>
-                <a class="button-go-to-form button-scale-animation">Começar agora</a>
+                <a @click="goToForm" class="button-go-to-form button-scale-animation">Começar agora</a>
             </div>
         </div>
     </section>
 </template>
+<script setup>
+
+import { defineProps } from 'vue';
+
+defineProps({
+    goToForm: {
+        type: Function,
+        required: true
+    }
+})
+
+</script>
 <style scoped>
 .skills {
     margin-top: 68px;

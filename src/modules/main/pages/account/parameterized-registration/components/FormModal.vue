@@ -150,10 +150,11 @@ const onSubmit = () => {
     in_request.value = true;
     updateUserPartnerAction(payload.value).finally(() => {
       in_request.value = false;
-      if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1)
+      if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1) {
         goToNextStep();
-      else {
-        fetchUserAction();
+        in_request.value = false;
+      } else {
+        fetchUserAction().finally(() => (in_request.value = false));
       }
     });
   }

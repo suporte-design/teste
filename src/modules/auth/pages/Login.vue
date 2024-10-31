@@ -40,7 +40,15 @@
       <div v-if="recaptchaErrorMessage">
         <p class="q-py-sm q-mt-lg q-mb-none">
           <span v-html="$t('login.problemLoggingAccount')" />
-          <a @click="refreshThePage" style="cursor: pointer; text-decoration: underline; margin-left: 5px">Tente atualizar a página</a>.
+          <a
+            @click="refreshThePage"
+            style="
+              cursor: pointer;
+              text-decoration: underline;
+              margin-left: 5px;
+            "
+            >Tente atualizar a página</a
+          >.
         </p>
       </div>
       <q-btn
@@ -129,7 +137,7 @@ export default defineComponent({
       recaptchaErrorMessage = ref(false),
       hasOtherSignUp = ref("application");
 
-    const refreshThePage = () => location.reload()
+    const refreshThePage = () => location.reload();
 
     const schema = (() => {
       const { emailLogin, password } = rules;
@@ -174,10 +182,13 @@ export default defineComponent({
             showFailMessages(error.errors);
             actions.setFieldValue("password", "");
 
-            const isRecaptchaError = error.errors?.recaptcha_response
+            const isRecaptchaError = error.errors?.recaptcha_response;
 
-            recaptchaErrorMessage.value = isRecaptchaError.length > 0 && isRecaptchaError[0].includes('Recaptcha') ? true : false
-
+            recaptchaErrorMessage.value =
+              isRecaptchaError.length > 0 &&
+              isRecaptchaError[0].includes("Recaptcha")
+                ? true
+                : false;
           }
         })
         .finally(() => (in_request.value = false));

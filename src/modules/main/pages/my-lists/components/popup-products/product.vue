@@ -9,17 +9,17 @@
                 <q-img :src="product.full_url" loading="lazy" />
             </div>
             <div class="product-body">
-                <small v-text="product.category_title" />
+                <small v-text="tagText" />
                 <h4 v-text="product.name" />
                 <p 
                     :class="promotionalPriceIsDifferentFromTheOriginal ? 'sale-price-exists' : ''" 
                     class="price_ref"
-                    v-text="price(product.price_ref)"
+                    v-text="formatPrice(product.price_ref)"
                 />
                 <p 
                     v-if="promotionalPriceIsDifferentFromTheOriginal"
                     class="sale-price"
-                    v-text="price(product.sale_price)"
+                    v-text="formatPrice(product.sale_price)"
                 />
             </div>
         </div>
@@ -29,6 +29,7 @@
 import { computed, defineProps, ref, watch } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
+import { formatPrice } from '../../helpers/formatPrice';
 
 const props = defineProps({
     product: {
@@ -41,18 +42,20 @@ const iconName = ref('favorite_border')
 const isLoadingAddingToFavorites = ref(false);
 const refProductContent = ref(null)
 
-const { getSelectedAllProducts } = useGetters({
+const { getSelectedAllProducts, isDashboardCentralized } = useGetters({
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized'
 })
 
 const { 
     setProductsAsFavorite, setSelectedAllProducts, fetchProductsAndFilters,
-    setLoadingAddingOneProduct
+    setLoadingAddingOneProduct, setIsAddingProductToFavorites
  } = useActions({
     setProductsAsFavorite: 'products/setProductsAsFavorite',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setLoadingAddingOneProduct: 'my_lists/setLoadingAddingOneProduct'
+    setLoadingAddingOneProduct: 'my_lists/setLoadingAddingOneProduct',
+    setIsAddingProductToFavorites: 'my_lists/setIsAddingProductToFavorites'
 })
 
 watch(getSelectedAllProducts, (newValue) => {
@@ -67,10 +70,10 @@ watch(getSelectedAllProducts, (newValue) => {
     }
 }, { deep: true })
 
-//METHODS
 
+// COMPUTEDS
 
-// Se o preço promocional não existir ou for igual ao preço original retorna undefined
+// Se o preço promocional não existir ou for igual ao preço original retorna undefined ( e não é inserido no DOM )
 const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
     if ( !props.product.sale_price ) return undefined;
 
@@ -80,11 +83,17 @@ const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
 })
 
 
-const price = (price) => {
-    return `R$ ${Number(price).toFixed(2)}`
-}
+const tagText = computed(() => {
+    return isDashboardCentralized.value ? 
+    props.product.brand_name :
+    props.product.category_title
+})
 
-// Função para adicionar o produto ao array de produtos selecionados
+
+
+//METHODS
+
+// Adiciona o produto ao array de produtos selecionados ( Enquanto a multipla seleção de produtos estiver ativo )
 const addProductInAllSelected = () => {
     const updatedSelectedProducts = [...getSelectedAllProducts.value, props.product.product_id];
     setSelectedAllProducts(updatedSelectedProducts);
@@ -92,18 +101,22 @@ const addProductInAllSelected = () => {
     iconName.value = 'favorite';
 };
 
-// Função para remover o produto do array de produtos selecionados
+
+// Remove o produto do array de produtos selecionados ( Enquanto a multipla seleção de produtos estiver ativo )
 const removeProductInAllSelected = ( index ) => {
 
     const updatedSelectedProducts = [...getSelectedAllProducts.value];
+    
     updatedSelectedProducts.splice(index, 1);
+
     setSelectedAllProducts(updatedSelectedProducts);
 
     iconName.value = 'favorite_border';
 };
 
-// Função para verificar se a seleção múltipla está habilitada
+// Função para verificar se a seleção múltipla de produtos está habilitada
 const multipleSelectionIsEnabled = () => {
+
     if (getSelectedAllProducts.value.length === 0) return false;
 
     const productIndex = getSelectedAllProducts.value.findIndex(
@@ -117,6 +130,8 @@ const multipleSelectionIsEnabled = () => {
 };
 
 const addToFavorite = async () => {
+
+    // Se a seleção multipla estiver ativa, não continua para adicionar um favorito individual
     if ( multipleSelectionIsEnabled() ) return;
 
     setLoadingAddingOneProduct(true)
@@ -125,12 +140,16 @@ const addToFavorite = async () => {
 
     isLoadingAddingToFavorites.value = true
 
-    refProductContent.value.classList.add('flipnet-opacity')
-
     try {
+        
+        refProductContent.value.classList.add('flipnet-opacity')
+
         await setProductsAsFavorite({ prod_ids: [ props.product.product_id ] });
 
         notifyInfo("products.product_marked_as_favorite")
+
+        /* Necessário para o componente que exibe os favoritos selecionados, saber que é pra atualizar a lista */
+        setIsAddingProductToFavorites(true)
         
         await fetchProductsAndFilters()
 
@@ -138,9 +157,12 @@ const addToFavorite = async () => {
         console.error('Houve um erro ao salvar favorito', error)
     } finally {
         setLoadingAddingOneProduct(false)
+        setIsAddingProductToFavorites(false)
+
         isLoadingAddingToFavorites.value = false
         iconName.value = 'favorite_border'
-        refProductContent.value.classList.remove('flipnet-opacity')
+        
+        if ( refProductContent.value )  refProductContent.value.classList.remove('flipnet-opacity')
     }
 }
 </script>

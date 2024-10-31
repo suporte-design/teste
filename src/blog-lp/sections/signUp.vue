@@ -50,11 +50,12 @@ const isMobile = computed(() => {
   return $q.screen.lt.sm;
 });
 
+// Recebe os parametros utm do site principal
 const receiveUrlParams = () => {
   // Ouve as mensagens da janela principal
   window.addEventListener("message", (event) => {
-    // Verifica a origem da mensagem
 
+    // Verifica a origem da mensagem
     if (event.origin == "https://flip.net.br") {
       if (event.data.type === "urlParamsSignUp") {
         const getUtmParams = event.data.params;
@@ -184,10 +185,13 @@ onMounted(() => {
 }
 
 .q-card .btn-my-account > a {
-  text-decoration: underline;
   font-weight: 800;
   color: var(--flip-color-primary) !important;
   padding-left: 5px;
+}
+
+.q-card .btn-my-account > a:hover {
+  text-decoration: underline;
 }
 
 .sign-up .center .q-card__section .q-checkbox__inner {

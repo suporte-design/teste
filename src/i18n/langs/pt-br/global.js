@@ -1,4 +1,5 @@
 export default {
+  finish: "Finalizar",
   buy: "Comprar",
   buyNow: "Comprar agora",
   share: "Compartilhar",
@@ -39,6 +40,7 @@ export default {
   moneyIcon: "R$",
   order: "Pedido",
   send: "Enviar",
+  upload_doc: "Fazer Upload",
   cancel: "Cancelar",
   verify: "Verificar",
   continue: "Continuar",

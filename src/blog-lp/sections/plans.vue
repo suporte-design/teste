@@ -18,14 +18,22 @@
                             <p>{{ item }}</p>
                         </li>
                     </ul>
-                    <a class="button-go-to-form" v-text="plan.second_button_text"></a>
+                    <a @click="goToForm" class="button-go-to-form" v-text="plan.second_button_text" />
                 </div>
             </div>
         </div>
     </section>
 </template>
 <script setup>
-    import checkSvg from '@/assets/icons/check.svg'
+    import { defineProps } from 'vue';
+    import checkSvg from '@/assets/icons/check.svg';
+
+    defineProps({
+        goToForm: {
+            type: Function,
+            required: true
+        }
+    })
 
     const plans = [
         {

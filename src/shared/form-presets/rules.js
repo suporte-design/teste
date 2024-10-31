@@ -33,7 +33,7 @@ export default {
   document_pj_pix: yup.string().testCNPJPix().label(labels.document_pj),
   document_ie: yup.string().label(labels.document_ie),
   store_name: yup.string().required().slug().label(labels.store_name),
-  idExterno: yup.string().testIdExterno().label(""),
+  idExterno: yup.string().testIdExterno().label("").nullable(),
   phone: yup.string().phone().required().label(labels.phone),
   celular: yup.string().celular().required().label(labels.cel),
   celular_pj: yup.string().celular().required().label(labels.cel),

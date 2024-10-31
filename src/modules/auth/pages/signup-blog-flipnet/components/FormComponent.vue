@@ -18,14 +18,19 @@
     </p>
     <hr class="q-my-md" />
     <FormTopComponent :step="step" />
-    <q-form @submit="onSubmit" greedy>
+    <q-form 
+      @submit.prevent greedy
+      ref="refForm"
+    >
       <q-card-section>
         <component
           @returnForm="step--"
           @saveForm="handlePayload"
+          :refForm="refForm"
           :userEmail="payload.email"
           :is="getFormStepComponent(step)"
           :selectedPartnerType="selectedPartnerType"
+          :buttonSubmitIsLoading="buttonSubmitIsLoading"
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
       </q-card-section>
@@ -58,6 +63,8 @@ const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 const step = ref(1);
 const selectedPartnerType = ref("pf");
 const payload = ref({});
+const refForm = ref(null);
+const buttonSubmitIsLoading = ref(false)
 
 const props = defineProps({
   utmParams: {
@@ -68,6 +75,9 @@ const props = defineProps({
 
 function handlePayload(stepData) {
   payload.value = { ...payload.value, ...stepData };
+
+  if ( step.value < 3 ) step.value++
+  else finishedSignUP()
 }
 
 function filterByType(obj, type) {
@@ -103,26 +113,40 @@ function filterByType(obj, type) {
   return filteredObj;
 }
 
-async function onSubmit() {
-  if (step.value < 3) step.value++;
-  else {
-    await recaptchaLoaded();
-    let recaptchaToken = await executeRecaptcha("login");
-    let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
-    storeSignUp({
-      ...filteredData,
-      password_recovery: true,
-      pf_pj: selectedPartnerType.value,
-      recaptcha_response: recaptchaToken,
-      utm_source: props.utmParams.utm_source,
-      utm_medium: props.utmParams.utm_medium,
-      utm_campaign: props.utmParams.utm_campaign,
-    })
-      .then(() => step.value++)
-      .catch(() => notifyError("Erro ao cadastrar usuário."));
+
+/**
+ * Função chamada na 3ª etapa, salva os dados do usuário.
+ * Caso sejam salvos com sucesso, avança para a Etapa de Cadastro realizado com sucesso
+ * Caso dê erro, exibe uma mensagem de erro
+ * */
+async function finishedSignUP() {
+    buttonSubmitIsLoading.value = true
+
+    try {
+      await recaptchaLoaded();
+      let recaptchaToken = await executeRecaptcha("login");
+      let filteredData = filterByType(payload.value, selectedPartnerType.value);
+
+      await storeSignUp({
+        ...filteredData,
+        password_recovery: true,
+        pf_pj: selectedPartnerType.value,
+        recaptcha_response: recaptchaToken,
+        utm_source: props.utmParams.utm_source,
+        utm_medium: props.utmParams.utm_medium,
+        utm_campaign: props.utmParams.utm_campaign,
+      })
+
+      step.value++
+    } catch (error) {
+      notifyError("Erro ao cadastrar usuário.")
+    } finally {
+      buttonSubmitIsLoading.value = false
+    }
   }
-}
+
+  
 
 const getFormStepComponent = (stepId) => {
   const stepComponents = {
@@ -143,10 +167,19 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 .form-step-two {
   border-radius: 20px;
 }
+
 .form {
   max-height: 850px;
 }
+
 .form-step-two {
   max-height: 1050px;
+}
+
+hr {
+  border: none;
+  box-shadow: none;
+  background: #e6e6eb;
+  height: 1px;
 }
 </style>
