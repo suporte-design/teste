@@ -22,7 +22,7 @@ export const fetchConfig = (method, endpoint, payload = {}) => {
     },
   };
 
-  if (method !== "GET") conf.data = payload;
+  if (method !== "GET" && Object.keys(payload).length) conf.data = payload;
 
   return axios(conf);
 };
@@ -32,7 +32,8 @@ export const uploadServices = {
   docTypes: () => fetchConfig("GET", "api/v1/partner-doc-type/list"),
   fetchTempUploadUrl: (payload) =>
     fetchConfig("POST", "api/v1/generate-temporary-upload-url", payload),
-  fetchCustomUploadDocs: (payload) =>
-    fetchConfig("POST", "api/v1/partner-doc", payload),
+  fetchCustomUploadDocs: (payload) => {
+    return fetchConfig("POST", "api/v1/partner-doc", payload);
+  },
   fetchDeleteDoc: (id) => fetchConfig("DELETE", `api/v1/partner-doc/${id}`),
 };
