@@ -330,6 +330,10 @@ $black: #1d1e2c;
   .level-description {
     width: fit-content;
   }
+
+  .cluster-level {
+    flex: 1 1 auto;
+  }
 }
 
 @media (max-width: 767px) {
