@@ -329,10 +329,6 @@ $black: #1d1e2c;
   .level-description {
     flex: 1
   }
-  
-  .cluster-level {
-    flex-grow: 1;
-  }
 
   .arrow {
     justify-content: center;
