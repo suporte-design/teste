@@ -135,7 +135,6 @@
     />
   </div>
 </template>
-
 <script setup>
 import { useGetters, useActions } from "vuex-composition-helpers";
 import ClusterPartnerInfoDialog from "./ClusterPartnerInfoDialog.vue";
@@ -275,7 +274,6 @@ $black: #1d1e2c;
 }
 
 .cluster-level {
-  max-width: 35%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -326,17 +324,16 @@ $black: #1d1e2c;
   margin: 0px 5px;
 }
 
-@media ( max-width: 599.99px ) {
-  .level-description {
-    width: fit-content;
-  }
-
-  .cluster-level {
-    flex: 1 1 auto;
-  }
-}
 
 @media (max-width: 767px) {
+  .level-description {
+    flex: 1
+  }
+  
+  .cluster-level {
+    flex-grow: 1;
+  }
+
   .arrow {
     justify-content: center;
   }
@@ -366,5 +363,8 @@ $black: #1d1e2c;
     padding: 10px 30px 20px 30px;
   }
 
+  .level-description > div span {
+    white-space: nowrap
+  }
 }
 </style>
