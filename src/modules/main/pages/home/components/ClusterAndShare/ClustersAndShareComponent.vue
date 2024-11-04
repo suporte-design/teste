@@ -326,8 +326,16 @@ $black: #1d1e2c;
 
 
 @media (max-width: 767px) {
+  .cluster-container-img  :deep(.q-img__image--loaded) {
+    object-fit: contain !important;
+  }
+
   .level-description {
     flex: 1
+  }
+
+  .level-description span {
+    line-height: 1.3;
   }
 
   .arrow {
