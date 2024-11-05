@@ -127,14 +127,14 @@ async function finishedSignUP() {
 
     try {
       await recaptchaLoaded();
-      let recaptchaToken = await executeRecaptcha("login");
+      let token = await executeRecaptcha("login");
       let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
       await storeSignUp({
         ...filteredData,
         password_recovery: true,
         pf_pj: selectedPartnerType.value,
-        recaptcha_response: recaptchaToken,
+        recaptcha_response: { token }.token,
         utm_source: props.utmParams.utm_source,
         utm_medium: props.utmParams.utm_medium,
         utm_campaign: props.utmParams.utm_campaign,
