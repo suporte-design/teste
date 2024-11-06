@@ -44,7 +44,7 @@
 
   <div
     v-show="!formatOptions(docTypes, getUserDocuments).length"
-    class="q-mt-md bg-grey-3 q-pa-sm text-center"
+    class="q-mt-sm bg-grey-3 q-pa-md text-center"
   >
     <q-icon name="check" size="22px" class="q-mr-sm" />
     <span v-html="$t(defaultSuccessMsg)" />

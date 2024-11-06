@@ -26,7 +26,7 @@ export default {
       "Submeta os documentos necessários para validação de seu cadastro.",
     docs: "DOCUMENTOS",
     doc_type: "Tipo: ",
-    file_name: "Nome do Arquivo: ",
+    file_name: `<b>Nome do Arquivo:</b> {description}`,
     created_at: "Data",
     observation: "Observações:",
     exedeed_limit: "O arquivo excede o tamanho máximo de {value}MB.",

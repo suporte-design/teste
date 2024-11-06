@@ -233,7 +233,7 @@ const getFileAttributes = (file) => {
 
 <style scoped>
 .upload-btn {
-  width: 150px;
+  width: 220px;
 }
 
 .hidden {

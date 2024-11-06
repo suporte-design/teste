@@ -52,16 +52,28 @@
           >
             <div class="q-pa-md">
               <div class="row">
-                <b>{{ $t("account.my_docs.file_name") }} </b>
-                <a :href="item.url" :download="item.description">{{
-                  item.description
-                }}</a>
+                <div
+                  v-html="
+                    $t('account.my_docs.file_name', {
+                      description: item.description,
+                    })
+                  "
+                />
+                <br />
+
                 <q-space />
                 <DeleteDoc :item="item" />
               </div>
-              <div class="q-mt-sm">
-                <b><q-icon name="today" /> Data de upload:</b>
-                {{ formatFullDate(item.created_at) }}
+              <div>
+                <q-icon name="download_for_offline" />
+                <a
+                  :href="item.url"
+                  :download="item.description"
+                  class="q-ml-xs"
+                  >{{
+                    $t("signup.parameterized_registration.download_file")
+                  }}</a
+                >
               </div>
             </div>
             <div class="q-pa-sm" v-if="item.observation">
