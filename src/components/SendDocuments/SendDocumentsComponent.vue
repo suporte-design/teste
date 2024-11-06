@@ -6,32 +6,25 @@
     />
     <q-card flat bordered>
       <div v-show="formatOptions(docTypes, getUserDocuments).length">
-        <q-list class="rounded-borders">
-          <template
-            v-for="(doc, i) in formatOptions(docTypes, getUserDocuments)"
-            :key="i"
-          >
-            <q-expansion-item
-              expand-separator
-              :label="doc.label"
-              header-class="bg-grey-2 text-black"
-              expand-icon-class="text-black"
-            >
-              <CardToSendDoc
-                :doc="doc"
-                :fetchOrUpdateUser="fetchOrUpdateUser"
-                :isParameterizedForm="isParameterizedForm"
-                :uploadToAnotherCompany="uploadToAnotherCompany"
-              />
-            </q-expansion-item>
-            <q-separator />
-          </template>
-        </q-list>
+        <template v-if="formatOptions(docTypes, getUserDocuments).length > 1">
+          <ListDocs
+            :fetchOrUpdateUser="fetchOrUpdateUser"
+            :isParameterizedForm="isParameterizedForm"
+            :uploadToAnotherCompany="uploadToAnotherCompany"
+          />
+        </template>
+        <template v-if="formatOptions(docTypes, getUserDocuments).length == 1">
+          <OneDoc
+            :fetchOrUpdateUser="fetchOrUpdateUser"
+            :isParameterizedForm="isParameterizedForm"
+            :uploadToAnotherCompany="uploadToAnotherCompany"
+          />
+        </template>
       </div>
     </q-card>
   </div>
 
-  <div v-if="getUserDocuments.length">
+  <div v-if="getUserDocuments.length && showUserDocuments">
     <div
       class="q-mb-md text-weight-bold"
       :class="{ 'q-mt-md': formatOptions(docTypes, getUserDocuments).length }"
@@ -54,7 +47,7 @@
     class="q-mt-md bg-grey-3 q-pa-sm text-center"
   >
     <q-icon name="check" size="22px" class="q-mr-sm" />
-    <span v-html="$t('signup.parameterized_registration.success_docs')" />
+    <span v-html="$t(defaultSuccessMsg)" />
   </div>
 </template>
 
@@ -62,8 +55,9 @@
 import { useGetters } from "vuex-composition-helpers";
 import { formatOptions } from "./setup";
 
-import CardToSendDoc from "./components/CardToSendDoc.vue";
 import CardDocUploaded from "./components/CardDocUploaded.vue";
+import ListDocs from "./components/ListDocs.vue";
+import OneDoc from "./components/OneDoc.vue";
 
 import { defineProps } from "vue";
 
@@ -79,6 +73,14 @@ defineProps({
   uploadToAnotherCompany: {
     type: Boolean,
     default: false,
+  },
+  showUserDocuments: {
+    type: Boolean,
+    default: true,
+  },
+  defaultSuccessMsg: {
+    type: String,
+    default: "signup.parameterized_registration.success_docs",
   },
 });
 

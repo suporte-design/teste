@@ -51,6 +51,8 @@ export default {
   pending_docs_message:
     "Olá, Seja bem-vindo(a)! Para prosseguir, será necessário enviar seus documentos para que possamos validar seu cadastro.",
 
+  no_pending_docs: "Não há documentos pendentes.",
+
   analyzing_data: "Dados em análise",
   update_data: "Atualizar dados",
   little_time: "Falta pouco!",

@@ -5,7 +5,7 @@
     transition="slide-down"
   >
     <div
-      v-if="formatOptions(docTypes).length"
+      v-if="formatOptions(docTypes, getUserDocuments).length"
       v-html="$t('account.my_docs.disclaimer')"
       class="q-pa-lg bg-grey-3 text-weight-medium text-justify"
     />
@@ -31,7 +31,9 @@
         color="black"
         class="q-mr-md"
         @click="() => (showModal = true)"
-        :class="{ 'q-mt-md': !formatOptions(docTypes).length > 0 }"
+        :class="{
+          'q-mt-md': !formatOptions(docTypes, getUserDocuments).length > 0,
+        }"
       />
     </div>
 
@@ -39,28 +41,27 @@
       <div class="q-pa-sm q-pl-md" v-html="$t('account.my_docs.docs')" />
       <q-separator />
       <div v-if="getUserDocuments.length">
-        <div v-for="(item, i) in getUserDocuments" :key="i">
+        <div
+          v-for="(item, i) in formatUploadedDocs(getUserDocuments, docTypes)"
+          :key="i"
+        >
           <q-card
             flat
             class="q-pr-md q-pl-md"
             :class="{ 'bg-grey-2': isOdd(i + 1) }"
           >
-            <div class="row no-wrap full-width items-center q-pa-sm">
-              <div>
-                <b>{{ $t("account.my_docs.doc_type") }} </b>
-                {{ item.slug_doc }}
-              </div>
-              <q-space />
-              <div>
-                <q-icon name="today" /> {{ formatFullDate(item.updated_at) }}
-              </div>
-            </div>
-            <div class="q-pa-sm">
-              <div>
+            <div class="q-pa-md">
+              <div class="row">
                 <b>{{ $t("account.my_docs.file_name") }} </b>
-                <a :href="item.url" :download="item.original_file_name">{{
-                  item.original_file_name
+                <a :href="item.url" :download="item.description">{{
+                  item.description
                 }}</a>
+                <q-space />
+                <DeleteDoc :item="item" />
+              </div>
+              <div class="q-mt-sm">
+                <b><q-icon name="today" /> Data de upload:</b>
+                {{ formatFullDate(item.created_at) }}
               </div>
             </div>
             <div class="q-pa-sm" v-if="item.observation">
@@ -82,13 +83,15 @@
   <upload-document-component
     v-model="showModal"
     :documents="getUserDocuments"
-    :docsList="formatOptions(docTypes)"
+    :docsList="formatOptions(docTypes, getUserDocuments)"
     :numOfPartnerDocs="getUserDocuments.length"
     @uploaded="closeModal()"
   />
 </template>
 
 <script>
+import DeleteDoc from "@/components/SendDocuments/components/DeleteDoc.vue";
+import { formatOptions } from "@/components/SendDocuments/setup";
 import { formatFullDate } from "@/shared/helpers/numbersManipulation";
 import UploadDocumentComponent from "./UploadDocumentComponent.vue";
 import { useActions, useGetters } from "vuex-composition-helpers";
@@ -100,6 +103,7 @@ export default {
 
   components: {
     PageTitle,
+    DeleteDoc,
     UploadDocumentComponent,
   },
 
@@ -115,20 +119,7 @@ export default {
         docTypes: "account/getDocTypes",
       });
 
-    const isOdd = (num) => num % 2,
-      formatOptions = (options) =>
-        options
-          .map((option) => ({
-            value: option.id,
-            label: option.description,
-            slug: option.slug,
-          }))
-          .filter(
-            (option) =>
-              !getUserDocuments.value.some(
-                (doc) => doc.slug_doc === option.slug
-              )
-          );
+    const isOdd = (num) => num % 2;
 
     const formatOptionsHelper = (options) =>
       options
@@ -141,6 +132,24 @@ export default {
           (option) =>
             !getUserDocuments.value.some((doc) => doc.slug_doc === option.slug)
         );
+
+    const formatUploadedDocs = (userDocs, docTypes) => {
+      return userDocs
+        .filter((doc) =>
+          docTypes.some((docType) => docType.slug === doc.slug_doc)
+        )
+        .map((doc) => {
+          const docType = docTypes.find(
+            (docType) => docType.slug === doc.slug_doc
+          );
+          return {
+            id: doc.id,
+            url: doc.url,
+            description: docType.description,
+            created_at: doc.created_at,
+          };
+        });
+    };
 
     onMounted(() => {
       fetchUserDocs();
@@ -155,6 +164,7 @@ export default {
       getUserDocuments,
       isOdd,
       formatOptions,
+      formatUploadedDocs,
       formatOptionsHelper,
       closeModal: () => (showModal.value = false),
     };

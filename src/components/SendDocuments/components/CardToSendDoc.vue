@@ -1,5 +1,5 @@
 <template>
-  <q-card>
+  <q-card :flat="docsLengthIsMoreThenOne" :bordered="!docsLengthIsMoreThenOne">
     <q-card-section>
       <div
         v-html="doc.instructions"
@@ -70,6 +70,10 @@ const props = defineProps({
     default: false,
   },
   uploadToAnotherCompany: {
+    type: Boolean,
+    default: false,
+  },
+  docsLengthIsMoreThenOne: {
     type: Boolean,
     default: false,
   },

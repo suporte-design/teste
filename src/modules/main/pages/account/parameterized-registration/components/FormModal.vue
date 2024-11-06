@@ -6,6 +6,7 @@
     transition-hide="scale"
   >
     <q-card style="width: 490px" class="dialog-form">
+      <ProgressBar :step="step" :inRequest="in_request" />
       <div class="text-center q-mt-md">
         <img
           :src="parent.logo_foto_link"
@@ -22,7 +23,7 @@
           class="text-h5 text-weight-bold text-center q-pa-md"
           v-html="$t('signup.parameterized_registration.not_long')"
         />
-        <ProgressBar :step="step" :inRequest="in_request" />
+        <hr />
       </q-card-section>
 
       <!-- Step Content -->
@@ -105,11 +106,20 @@ const persistent = ref(true);
 const payload = ref({});
 const step = ref("");
 
-const { partner, parent, formSteps, customizableSteps } = useGetters({
+const {
+    partner,
+    parent,
+    formSteps,
+    customizableSteps,
+    getUserDocuments,
+    docTypes,
+  } = useGetters({
     partner: "account/getPartnerAccount",
     parent: "partner/getPartner",
     formSteps: "account/getParameterizedRegistrationSteps",
     customizableSteps: "account/getCustomizableSteps",
+    getUserDocuments: "account/getUserDocuments",
+    docTypes: "account/getDocTypes",
   }),
   {
     fetchUserAction,
@@ -117,6 +127,8 @@ const { partner, parent, formSteps, customizableSteps } = useGetters({
     updateUserPartnerAction,
     fetchSignUpSkeletonAction,
     fetchParameterizedRegistrationParam,
+    fetchUserDocs,
+    fetchDocsTypes,
   } = useActions({
     fetchUserAction: "auth/fetchUserAction",
     fetchBanksListAction: "account/fetchBanksListAction",
@@ -124,6 +136,8 @@ const { partner, parent, formSteps, customizableSteps } = useGetters({
     fetchSignUpSkeletonAction: "auth/fetchSignUpSkeletonAction",
     fetchParameterizedRegistrationParam:
       "account/fetchParameterizedRegistrationParam",
+    fetchUserDocs: "account/fetchUserDocs",
+    fetchDocsTypes: "account/fetchDocsTypes",
   });
 
 // Set payload data from form
@@ -140,34 +154,54 @@ const goToNextStep = () =>
 const goToPreviousStep = () =>
   (step.value = formSteps.value[formSteps.value.indexOf(step.value) - 1]);
 
+const isNextStepDocumentStep = () => {
+  const currentStepIndex = formSteps.value.indexOf(step.value);
+  return (
+    currentStepIndex !== -1 &&
+    formSteps.value[currentStepIndex + 1] === "document_step"
+  );
+};
+
 // Submit form and go to the next step
 const onSubmit = () => {
-  // Esse if é para evitar de chamar o serviço quando o form de upload de documentos
-  // estiver em andamento (lá também é um q-form)
-  if (step.value === "document_step") {
-    return;
-  } else {
-    in_request.value = true;
-    updateUserPartnerAction(payload.value).finally(() => {
+  if (step.value === "document_step") return;
+
+  in_request.value = true;
+  updateUserPartnerAction(payload.value).then(() => {
+    if (isLastStep(step.value)) {
+      fetchUserAction();
+    } else if (isNextStepDocumentStep()) {
+      fetchUserDocs()
+        .then(fetchDocsTypes)
+        .then(() => {
+          if (getUserDocuments.value.length || docTypes.value.length) {
+            goToNextStep();
+            in_request.value = false;
+          } else {
+            fetchUserAction().finally(() => {
+              in_request.value = false;
+            });
+          }
+        });
+    } else {
+      goToNextStep();
       in_request.value = false;
-      if (formSteps.value.indexOf(step.value) < formSteps.value.length - 1) {
-        goToNextStep();
-        in_request.value = false;
-      } else {
-        fetchUserAction().finally(() => (in_request.value = false));
-      }
-    });
-  }
+    }
+  });
 };
 
 // Lifecycle hooks
 onMounted(() => {
-  fetchParameterizedRegistrationParam({
-    slug: parent.value.slug,
-    param: "parameterized_registration",
-  }).then(() => (step.value = formSteps.value[0]));
-  fetchSignUpSkeletonAction({ slug: parent.value.slug });
-  fetchBanksListAction();
+  Promise.all([
+    fetchParameterizedRegistrationParam({
+      slug: parent.value.slug,
+      param: "parameterized_registration",
+    }),
+    fetchSignUpSkeletonAction({ slug: parent.value.slug }),
+    fetchBanksListAction(),
+  ]).then(() => {
+    step.value = formSteps.value[0];
+  });
 });
 </script>
 
@@ -179,9 +213,5 @@ onMounted(() => {
   margin-bottom: 2px;
   color: #111928;
   text-transform: uppercase;
-}
-
-.dialog-form {
-  border-top: 15px solid rgb(206, 206, 206);
 }
 </style>
