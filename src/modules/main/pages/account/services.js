@@ -45,7 +45,11 @@ export default {
     noPersist: true,
   }),
 
-  docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type/list" }),
+  docTypes: () => ({
+    method: "GET",
+    url: "api/v1/partner-doc-type/list",
+    noPersist: true,
+  }),
 
   uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc" }),
 

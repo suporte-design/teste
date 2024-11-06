@@ -53,8 +53,12 @@ const onGoToPreviousStep = () => emit("goToPreviousStep");
 const onNextStep = () => fetchUserAction({});
 
 onMounted(() => {
-  Promise.all([fetchUserDocs(), fetchDocsTypes()]).finally(
-    () => (in_request.value = false)
-  );
+  if (!(getUserDocuments.value.length || docTypes.value.length)) {
+    Promise.all([fetchUserDocs(), fetchDocsTypes()]).finally(
+      () => (in_request.value = false)
+    );
+  } else {
+    in_request.value = false;
+  }
 });
 </script>
