@@ -7,7 +7,15 @@
         style="font-size: 10pt"
       />
       <div class="text-center q-mt-lg">
-        <img :src="doc.image" :alt="doc.label" style="width: 220px" />
+        <div class="image-container">
+          <img
+            :src="doc.image"
+            :alt="doc.label"
+            class="image"
+            @click="openImage(doc.image)"
+          />
+          <span class="overlay-text">Abrir imagem</span>
+        </div>
       </div>
     </q-card-section>
     <q-card-actions align="center">
@@ -229,6 +237,10 @@ const getFileAttributes = (file) => {
     module: "partner_doc",
   };
 };
+
+const openImage = (imageLink) => {
+  window.open(imageLink, "_blank");
+};
 </script>
 
 <style scoped>
@@ -238,5 +250,38 @@ const getFileAttributes = (file) => {
 
 .hidden {
   display: none;
+}
+.image-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.image {
+  width: 220px;
+  transition: 0.4s;
+}
+
+.image:hover {
+  scale: 1.02;
+  filter: brightness(0.5);
+}
+
+/* Estilos para o texto que aparece no hover */
+.overlay-text {
+  position: absolute;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* Mostrar o texto no hover */
+.image-container:hover .overlay-text {
+  opacity: 1;
 }
 </style>
