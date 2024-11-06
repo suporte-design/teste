@@ -1,4 +1,3 @@
-import ShowHelperComponent from './internal-components/ShowHelperComponent.vue';
 <template>
   <div class="q-ma-sm q-pa-md default-rounded bg-white full-height">
     <div>
@@ -92,7 +91,7 @@ import ShowHelperComponent from './internal-components/ShowHelperComponent.vue';
           <template v-if="tab == 'inProgress'">
             <manage-component
               :data="mission"
-              @reload="show_side = $event"
+              @reloadFn="show_side = $event"
               v-if="show_side"
             />
           </template>

@@ -75,6 +75,7 @@ export const signInAction = ({ dispatch }, payload) => {
 };
 
 export const signInByDashboard = ({ dispatch }, payload) => {
+  alert(payload.path);
   return services.auth
     .loginWithoutPassword({ parent_slug: payload.slug })
     .then(async (res) => {

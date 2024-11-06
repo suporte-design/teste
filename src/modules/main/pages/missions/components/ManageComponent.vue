@@ -65,6 +65,7 @@
 
   <show-steps-component
     v-model="stepsModal"
+    v-if="stepsModal"
     :progress="progress / 100"
     :data="data.mission.steps"
     :progressLabel="progressLabel"
@@ -97,7 +98,7 @@ import { computed, onMounted, ref, defineProps, defineEmits } from "vue";
 
 const missionsNamespace = createNamespacedHelpers("missions");
 
-const emit = defineEmits(["reload"]);
+const emit = defineEmits(["reloadFn"]);
 
 const props = defineProps({
   data: {
@@ -237,14 +238,18 @@ const closeModalAndSendContent = () => {
 };
 
 const closeModal = async () => {
-  emit("reload", false);
+  emit("reloadFn", false);
   uploadLinks.value = false;
-  await fetchMissions().then(() => emit("reload", true));
+  await fetchMissions().then(() => emit("reloadFn", true));
 };
 
 onMounted(() => {
   const isShowFeedback = localStorage.getItem("showFeedBack");
-  if (isShowFeedback) {
+  if (
+    isShowFeedback &&
+    getCurrentStep().content.length &&
+    getCurrentStep().content[0].statuses.status == "Content_to_be_improved"
+  ) {
     const { slug } = JSON.parse(isShowFeedback);
     if (slug == mission.slug) showModal("show");
     localStorage.removeItem("showFeedBack");
