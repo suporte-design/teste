@@ -12,7 +12,7 @@ import { defineComponent, onMounted } from "vue";
 import { setLoginRoute } from "@/modules/partner/storage";
 
 defineComponent({
-  name: "ConfigRedirectComponent"
+  name: "ConfigRedirectComponent",
 });
 
 const route = useRoute();
@@ -21,64 +21,61 @@ const router = useRouter();
 const fullPath = route.fullPath;
 const parentSlug = route.params.slug;
 
-const getPathAfterRedirect = fullPath.split("/redirect/")[1]; 
+const getPathAfterRedirect = fullPath.split("/redirect/")[1];
 const goToPath = getPathAfterRedirect?.split("#")[0]; // rota a ser redirecionado
 const hasTab = getPathAfterRedirect?.split("#")[1]; // Tem tab para ser ativada?
-
 
 // METHODS
 
 // Usuário autenticado
 const handleAuthenticatedUser = () => {
-  if ( hasTab ) {
-    setLoginRoute(getPathAfterRedirect)
+  if (hasTab) {
+    setLoginRoute(getPathAfterRedirect);
   }
 
   switch (goToPath) {
-    case 'mission':
-      showFeedback()
+    case "mission":
+      showFeedback();
 
       redirectTo({
-        name: 'view-mission'
-      })
-    break;
+        name: "view-mission",
+        params: { slug: hasTab },
+      });
+      break;
 
-    case 'missions':
-      showFeedback()
+    case "missions":
+      showFeedback();
 
       redirectTo({
-        name: 'missions'
-      })
-    break;
+        name: "missions",
+      });
+      break;
 
-    case 'commission':
+    case "commission":
       redirectTo({
-        name: 'commission'
-      })
-    break;
+        name: "commission",
+      });
+      break;
     default:
       redirectTo({
-        name: goToPath
-      })
-    break;
+        name: goToPath,
+      });
+      break;
   }
 };
-
 
 // Usuário não autenticado
 const handleUnauthenticatedUser = () => {
   redirectTo({
-    name: 'login',
-    params: { slug: parentSlug }
-  })
-}
-
+    name: "login",
+    params: { slug: parentSlug },
+  });
+};
 
 // Redireciona para rota
 const redirectTo = (routerProps) => {
   router.push(routerProps);
-}
-
+};
 
 // Salva a rota e a tab no LocalStorage
 const showFeedback = () => {
@@ -89,19 +86,17 @@ const showFeedback = () => {
       slug: hasTab,
     })
   );
-}
+};
 // METHODS
 
-
-onMounted( async () => {
+onMounted(async () => {
   try {
     const userIsAuthenticated = await checkAuth();
 
-    if ( userIsAuthenticated ) handleAuthenticatedUser()
-    else handleUnauthenticatedUser()
-
+    if (userIsAuthenticated) handleAuthenticatedUser();
+    else handleUnauthenticatedUser();
   } catch (error) {
-    console.log('Houve um erro no ConfigRedirectComponent:', error)
+    console.log("Houve um erro no ConfigRedirectComponent:", error);
   }
-})
+});
 </script>
