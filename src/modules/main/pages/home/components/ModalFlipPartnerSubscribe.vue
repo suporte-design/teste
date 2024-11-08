@@ -1,12 +1,5 @@
 <template>
-  <q-btn
-    v-if="show"
-    :color="color"
-    :label="label"
-    class="full-width"
-    @click="modal = true"
-  />
-  <q-dialog persistent v-model="modal">
+  <q-dialog persistent>
     <q-card style="width: 520px">
       <q-bar class="bg-black">
         <q-space />
@@ -181,6 +174,14 @@ const props = defineProps({
   show: {
     type: Boolean,
     default: true,
+  },
+  color: {
+    type: String,
+    default: "primary",
+  },
+  label: {
+    type: String,
+    default: "Subscribe",
   },
 });
 
@@ -361,12 +362,6 @@ const closeData = () => {
   secret.value = "";
   jwtToken.value = "";
   emits("closeThisModal");
-};
-
-const modal = ref(false);
-
-const closeModalFn = () => {
-  modal.value = false;
 };
 
 function setCode(e) {

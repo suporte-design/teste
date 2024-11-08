@@ -45,10 +45,11 @@
           'col-6': hasLinkStore(),
         }"
       >
-        <ModalFlipPartnerSubscribe
-          :data="data"
-          :show="true"
-          :label="'Inscrever-se'"
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
         />
       </div>
     </q-card-actions>
@@ -68,10 +69,11 @@
         />
       </div>
       <div class="col-12">
-        <ModalFlipPartnerSubscribe
-          :data="data"
-          :show="true"
-          :label="'Inscrever-se'"
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
         />
       </div>
     </q-card-actions>
@@ -80,7 +82,7 @@
 
 <script setup>
 import ModalFlipPartnerSubscribe from "./ModalFlipPartnerSubscribe.vue";
-import { defineProps } from "vue";
+import { ref, defineProps } from "vue";
 import { useQuasar } from "quasar";
 
 const props = defineProps({
@@ -90,6 +92,7 @@ const props = defineProps({
   },
 });
 
+const modal = ref(false);
 const $q = useQuasar();
 const isMobile = $q.screen.width < 700;
 

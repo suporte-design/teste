@@ -158,6 +158,7 @@ const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
 const openDialog = ref(false);
 const openedOrClosed = ref(false); // Controla o estado do collapse ( Aberto ou Fechado )
 const displaysClusteredParts = ref(null);
+const hasClusterInfoData = ref(false);
 
 const clusterLevel = computed(() => getCluster.value?.description);
 

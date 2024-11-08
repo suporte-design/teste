@@ -36,7 +36,7 @@
 
 <script setup>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
-import { createNamespacedHelpers, useActions } from "vuex-composition-helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../components/FooterComponent.vue";
 import ListMyCompanies from "../views/list-my-companies";
 import cardUserBlock from "../views/card-user-blocked";

@@ -78,34 +78,26 @@ const route = useRoute();
 const in_request = ref(true);
 
 const {
-  getProducts,
+  getProductsByCategories,
   getInfluData,
   getCompanieDetails,
   getInfluEcomCustomization,
-  isLPCentralized,
-  getOnlyCompaniesWithProductsLPCentralized,
 } = useGetters({
-  getProducts: "public_landingpage/getProducts",
+  getProductsByCategories: "public_landingpage/getProductsByCategories",
   getInfluData: "public_landingpage/getInfluData",
   getCompanieDetails: "public_landingpage/getCompanieDetails",
   getInfluEcomCustomization: "public_landingpage/getInfluEcomCustomization",
-  isLPCentralized: "public_landingpage/isLPCentralized",
-  getOnlyCompaniesWithProductsLPCentralized:
-    "public_landingpage/getOnlyCompaniesWithProductsLPCentralized",
 });
 
 const {
-  fetchInfluProducts,
+  fetchInfluProductsByCategories,
   fetchInfluEcomCustomization,
   fetchCompanieDetails,
-  setLPCentralized,
-  fetchLinksAndVouchers,
 } = useActions({
-  fetchInfluProducts: "public_landingpage/fetchInfluProducts",
+  fetchInfluProductsByCategories:
+    "public_landingpage/fetchInfluProductsByCategories",
   fetchInfluEcomCustomization: "public_landingpage/fetchInfluEcomCustomization",
   fetchCompanieDetails: "public_landingpage/fetchCompanieDetails",
-  setLPCentralized: "public_landingpage/setLPCentralized",
-  fetchLinksAndVouchers: "public_landingpage/fetchLinksAndVouchers",
 });
 
 const scrollTo = (title) => {
@@ -121,8 +113,8 @@ const fetchParam = (param) =>
 
 onMounted(() => {
   const payload = {
-    slug: childSlug,
-    parentSlug: parentSlug,
+    slug: route.params.childSlug,
+    parentSlug: route.params.parentSlug,
   };
 
   Promise.all([
