@@ -170,14 +170,7 @@ const getMissions = () => {
   overflow: hidden;
 }
 
-@media ( max-width: 599.99px ) {
-  .swiper-slide-media, .swiper-slide-media > img {
-    height: 180px;
-    max-height: 180px;
-  }
-}
-
-@media (min-width: 600px) {
+@media (min-width: 599.99px) {
   .missions {
     margin: 90px 0px;
   }
@@ -195,7 +188,7 @@ const getMissions = () => {
     margin-top: 10px
   }
 
-  .swiper-slide .swiper-slide-media > img {
+  .swiper-slide .swiper-slide-media>img {
     border-top-left-radius: 0.5rem;
     border-bottom-left-radius: 0.5rem;
     border-top-right-radius: 0rem;

@@ -27,13 +27,12 @@
       </div>
     </div>
 
-    <ErrorMessageComponent 
-      v-if="errorMessage" 
-      :errorMessage="errorMessage"
-    />
-    
-    <FormActionsComponent 
-      class="form-actions" :step="1" @next-step="handleStepData" 
+    <ErrorMessageComponent v-if="errorMessage" :errorMessage="errorMessage" />
+
+    <FormActionsComponent
+      class="form-actions"
+      :step="1"
+      @next-step="handleStepData"
       :btnSubmitIsLoading="btnSubmitIsLoading"
     />
   </div>
@@ -46,16 +45,18 @@ import { uuid } from "uuidv4";
 
 import FormInputComponent from "../FormInputComponent.vue";
 import FormActionsComponent from "../FormActionsComponent.vue";
-const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
+const ErrorMessageComponent = defineAsyncComponent(() =>
+  import("../ErrorMessage.vue")
+);
 
 const emit = defineEmits(["save-form"]);
 
 const props = defineProps({
   refForm: {
     type: Object,
-    required: true
-  }
-})
+    required: true,
+  },
+});
 
 const stepFields = ref(getFormFieldsByStep(1).fields);
 const optIn = ref(true);
@@ -64,8 +65,8 @@ const errorMessage = ref(null);
 const btnSubmitIsLoading = ref(false);
 
 async function handleStepData() {
-  if ( !terms.value) {
-    errorMessage.value = "Concorde com os termos de uso para continuar"
+  if (!terms.value) {
+    errorMessage.value = "Concorde com os termos de uso para continuar";
     return;
   }
 
@@ -76,8 +77,9 @@ async function handleStepData() {
 
     const output = await props.refForm.validate();
 
-    if ( !output ) throw new Error("Houve um erro ao avançar para a próxima etapa");
-      
+    if (!output)
+      throw new Error("Houve um erro ao avançar para a próxima etapa");
+
     const formattedData = formatData(stepFields.value);
 
     const data = {
@@ -89,9 +91,9 @@ async function handleStepData() {
 
     emit("save-form", data);
   } catch (error) {
-    console.log(error.message)
+    console.log(error.message);
   } finally {
-    btnSubmitIsLoading.value = false
+    btnSubmitIsLoading.value = false;
   }
 }
 

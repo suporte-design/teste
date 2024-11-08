@@ -126,17 +126,12 @@ export default {
       in_request_access = ref(false),
       in_request_copy = ref(false);
 
-    const {
-        getCheckoutData,
-        getCheckoutDataSubTotal,
-        // getCheckoutLink,
-        getCheckoutUrlData,
-      } = ProductStore.useGetters([
-        "getCheckoutData",
-        "getCheckoutDataSubTotal",
-        // "getCheckoutLink",
-        "getCheckoutUrlData",
-      ]),
+    const { getCheckoutData, getCheckoutDataSubTotal, getCheckoutUrlData } =
+        ProductStore.useGetters([
+          "getCheckoutData",
+          "getCheckoutDataSubTotal",
+          "getCheckoutUrlData",
+        ]),
       { clearCheckoutData, closeCheckoutSide, fetchGenerateCheckoutLink } =
         ProductStore.useActions([
           "clearCheckoutData",

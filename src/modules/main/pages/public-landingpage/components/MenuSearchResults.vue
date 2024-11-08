@@ -1,16 +1,24 @@
 <template>
+<<<<<<< HEAD
     <div 
     ref="refMenuSearchbar" 
     class="q-menu-lp-searchbar"
     :class="{ 'lp-centralized': isLPCentralized }"
     :style="position"
     >
+=======
+    <div ref="refMenuSearchbar" class="q-menu-lp-searchbar">
+>>>>>>> develop
         <div class="searchbar-content">
             <q-btn flat icon="close" @click="closeSearchResults()"/>
             
             <div class="searchbar-products" v-if="filteredProducts.length && searchQuery.length">
                 <div v-for="product in filteredProducts" :key="product.product_id">
+<<<<<<< HEAD
                     <Product :data="product" />
+=======
+                    <ProductCard :data="product" />
+>>>>>>> develop
                 </div>
             </div>
 
@@ -26,11 +34,16 @@
 </template>
 <script setup>
 import { computed, defineProps } from 'vue';
+<<<<<<< HEAD
 import Product from './Product.vue';
+=======
+import ProductCard from './ProductCard.vue';
+>>>>>>> develop
 
 const props = defineProps({
     getAllProducts: Object,
     searchQuery: String,
+<<<<<<< HEAD
     closeSearchResults: Function,
     isLPCentralized: {
         type: Boolean,
@@ -40,6 +53,9 @@ const props = defineProps({
         type: Object,
         required: true,
     }
+=======
+    closeSearchResults: Function
+>>>>>>> develop
 })
 
 // Computed que filtra os produtos com base no texto do q-input
@@ -53,6 +69,11 @@ const filteredProducts = computed(() => {
 <style scoped>
 .q-menu-lp-searchbar {
     left: 0px;
+<<<<<<< HEAD
+=======
+    width: 100vw;
+    top: 60px;
+>>>>>>> develop
     height: 100vh;
     padding-bottom: 5rem;
     position: fixed !important;
@@ -132,16 +153,17 @@ const filteredProducts = computed(() => {
     display: none;
 }
 
-@media ( max-width: 767px ) {
-    .q-menu-lp-searchbar:not(.lp-centralized) {
-        width: 100vw !important;
-        left: 0px !important;
-    }    
-}
+@media ( min-width: 640px ) {
+    .q-menu-lp-searchbar {
+        max-width: 900px;
+        top: var(--top__menu-lp-searchbar);
+        transform: translateX(-50%);
+        left: 50%;
+    }
 
-@media ( min-width: 768px ) {
     .searchbar-products {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* Responsivo */
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Responsivo */
+        grid-template-columns: repeat(4, 1fr); /* No máximo 3 colunas */
     }
 
     .searchbar-products .q-card {

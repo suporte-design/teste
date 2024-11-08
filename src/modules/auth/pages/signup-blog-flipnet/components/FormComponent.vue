@@ -18,22 +18,16 @@
     </p>
     <hr class="q-my-md" />
     <FormTopComponent :step="step" />
-    <q-form 
-      @submit.prevent greedy
-      ref="refForm"
-    >
+    <q-form @submit.prevent greedy ref="refForm">
       <q-card-section>
-        <component
-          @returnForm="step--"
-          @saveForm="handlePayload"
-          :refForm="refForm"
-          :errorMessageWhenSubmittingForm="errorMessageWhenSubmittingForm"
-          :userEmail="payload.email"
-          :is="getFormStepComponent(step)"
-          :selectedPartnerType="selectedPartnerType"
-          :buttonSubmitIsLoading="buttonSubmitIsLoading"
-          @setSelectedPartnerType="selectedPartnerType = $event"
-        />
+        <component @returnForm="step--" @saveForm="handlePayload"
+        :refForm="refForm" <<<<<<< HEAD
+        :errorMessageWhenSubmittingForm="errorMessageWhenSubmittingForm" =======
+        >>>>>>> develop :userEmail="payload.email"
+        :is="getFormStepComponent(step)"
+        :selectedPartnerType="selectedPartnerType"
+        :buttonSubmitIsLoading="buttonSubmitIsLoading"
+        @setSelectedPartnerType="selectedPartnerType = $event" />
       </q-card-section>
     </q-form>
   </q-card>
@@ -65,7 +59,10 @@ const selectedPartnerType = ref("pf");
 const payload = ref({});
 const refForm = ref(null);
 const buttonSubmitIsLoading = ref(false)
+<<<<<<< HEAD
 const errorMessageWhenSubmittingForm = ref(null);
+=======
+>>>>>>> develop
 
 const props = defineProps({
   utmParams: {
@@ -147,7 +144,7 @@ async function finishedSignUP() {
       if ( errors ) {
         const errorsKeys = Object.keys(errors);
         const firstKey = errorsKeys[0];
-        
+
         errorMessageWhenSubmittingForm.value = errors[firstKey][0];
       } else {
         errorMessageWhenSubmittingForm.value = error.message
@@ -157,7 +154,7 @@ async function finishedSignUP() {
     }
   }
 
-  
+
 
 const getFormStepComponent = (stepId) => {
   const stepComponents = {

@@ -96,7 +96,7 @@
               icon="help"
               v-if="dataHelper.helper"
               v-model="dataHelper.helper"
-              class="q-ma-none q-pa-none "
+              class="q-ma-none q-pa-none"
               color="red"
               @click="help = true"
             />
