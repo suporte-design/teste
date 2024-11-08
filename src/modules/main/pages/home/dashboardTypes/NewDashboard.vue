@@ -272,7 +272,7 @@ onMounted(() => {
   $q.loading.show();
   Promise.all([
     // Não descomentar a linha abaixo.
-    //  fetchDashboardData(),
+    // fetchDashboardData(),
     fetchAvaibleMissions(),
     fetchParametersByKeys({
       keys: ["whatsapp_group", "telegram_group"],
