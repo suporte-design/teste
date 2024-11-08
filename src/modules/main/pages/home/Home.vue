@@ -24,19 +24,22 @@ const { partner } = partnerNamespace.useGetters({
   partner: "getPartner",
 });
 
+/*
 const applyScriptToHeader = (content) => {
   if (content) {
     const scriptElement = document.createElement("script");
     scriptElement.async = true;
+    console.log(content);
     scriptElement.src = content.match(/src="([^"]+)"/)[1];
     document.head.appendChild(scriptElement);
   }
 };
+*/
 
 onMounted(() => {
   fetchCompanyScripts().then((data) => {
     if (Object.keys(data).length !== 0 && data.content) {
-      applyScriptToHeader(data.content);
+      // applyScriptToHeader(data.content);
       store.commit("home/SET_HAS_SCRIPTS", true);
     }
   });
