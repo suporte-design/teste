@@ -228,7 +228,6 @@
         </q-card-section>
       </div>
     </q-card>
-    {{ tab_labels }}
   </q-dialog>
 </template>
 
