@@ -207,9 +207,10 @@ const iconAccordingToPlatform = () => {
 
 onMounted(() => {
   fetchOverview({
+    /*
     ["filter[fields]"]:
       "vouchers,linkStores" +
-      /*getSwitchCompanies() ?*/ ",listCompaniesPartnerRegistered" /*/ : ""*/,
+     getSwitchCompanies() ? ",listCompaniesPartnerRegistered"  : ""*/
   });
 
   iconAccordingToPlatform();
