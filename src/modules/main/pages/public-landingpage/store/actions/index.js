@@ -1,7 +1,8 @@
 import * as types from "../mutation-types";
 import services from "@/shared/http";
 
-export * from "./lp-centralized";
+export * from './lp-centralized'
+
 
 /**
  * @param commit
@@ -10,7 +11,9 @@ export * from "./lp-centralized";
 export const setProducts = ({ commit }, payload) => {
   commit(types.SET_INFLU_PRODUCTS_BY_CATEGORIES, payload);
 
-  const allProducts = payload.flatMap((category) => category.prods_parent);
+  const allProducts = payload.flatMap(
+    category => category?.prods_parent ?? category?.prods
+  );
 
   commit(types.SET_ALL_PRODUCTS, allProducts);
 };
@@ -43,13 +46,13 @@ export const setSidebarStatus = ({ commit }, payload) => {
  * @param dispatch
  * @return {*}
  */
-export const fetchInfluProducts = ({ dispatch, state }, payload) => {
-  const { lp_centralized } = state;
+export const fetchInfluProducts =  ({ dispatch, state }, payload) => {
+  const { lp_centralized } = state
   const { is_lp_centralized } = lp_centralized;
 
-  const service = is_lp_centralized
-    ? services.public_landingpage.getProductsByCompany
-    : services.public_landingpage.getProductsByCategory;
+  const service = is_lp_centralized ? 
+  services.public_landingpage.getProductsByCompany : 
+  services.public_landingpage.getProductsByCategory
 
   return new Promise((resolve, reject) => {
     service({}, payload)
@@ -82,6 +85,7 @@ export const fetchInfluEcomCustomization = ({ dispatch }, payload) => {
       });
   });
 };
+
 
 /**
  * @param dispatch
