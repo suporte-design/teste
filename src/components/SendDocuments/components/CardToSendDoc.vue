@@ -210,7 +210,7 @@ const customJwtUploadDoc = (fileAttributes, payload) => {
     .then((res) => {
       preSignedUrl = res.data.url_pre_signed;
       fetchUploadFileToS3(preSignedUrl, file.value, fileAttributes).then(() => {
-        payload.doc_url = preSignedUrl;
+        payload.doc_url = res.data.url;
         uploadServices
           .fetchCustomUploadDocs(payload)
           .then(() => {
