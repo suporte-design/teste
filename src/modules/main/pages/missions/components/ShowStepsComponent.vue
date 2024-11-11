@@ -59,102 +59,109 @@
 
         <q-card-section class="q-pt-none">
           <q-list>
-            <q-expansion-item
-              :key="i"
-              :expand="true"
-              expand-separator
-              switch-toggle-side
-              v-for="(d, i) in data"
-              :icon="getIcon(d.id, current)"
-              :default-opened="current == d.id"
-              :label="$t('missions.step', { value: d.sequence })"
-            >
-              <div>
-                <div
-                  class="q-pa-md bg-grey-4 text-justify q-mr-md q-ml-md"
-                  style="border-radius: 5px"
-                >
-                  <div class="row q-ma-sm">
-                    <q-space />
-                    <q-badge
-                      rounded
-                      color="primary"
-                      class="text-uppercase q-pa-sm"
-                      :label="
-                        getFinishDate(
-                          d.when_date,
-                          d.when_integer,
-                          start_current_step
-                        )
-                      "
-                      v-if="d.when_date || d.when_integer"
-                    />
-                  </div>
+            <template v-for="(d, i) in data" :key="i">
+              <hr
+                class="q-mr-sm q-ml-sm q-mt-md q-mb-md"
+                style="color: #e0e0e0"
+              />
+
+              <q-expansion-item
+                :expand="true"
+                switch-toggle-side
+                :icon="getIcon(d.id, current)"
+                :default-opened="current == d.id"
+                :label="$t('missions.step', { value: d.sequence })"
+              >
+                <div>
                   <div
-                    class="q-ma-sm bg-white q-pa-md default-rounded full-height"
+                    class="q-pa-md bg-grey-4 text-justify q-mr-md q-ml-md"
+                    style="border-radius: 5px"
                   >
-                    <span v-html="d.todo" />
-                  </div>
-                  <div class="row q-mb-md" style="margin-top: -20px">
+                    <div class="row q-ma-sm">
+                      <q-space />
+                      <q-badge
+                        rounded
+                        color="primary"
+                        class="text-uppercase q-pa-sm"
+                        :label="
+                          getFinishDate(
+                            d.when_date,
+                            d.when_integer,
+                            start_current_step
+                          )
+                        "
+                        v-if="d.when_date || d.when_integer"
+                      />
+                    </div>
                     <div
-                      class="col-12 col-md-4 q-mt-md"
-                      v-for="(t, i) in d.targets"
-                      :key="i"
+                      class="q-ma-sm bg-white q-pa-md default-rounded full-height"
                     >
+                      <span v-html="d.todo" />
+                    </div>
+                    <div class="row q-mb-md" style="margin-top: -20px">
                       <div
-                        class="q-ma-sm bg-white q-pa-md default-rounded full-height"
+                        class="col-12 col-md-4 q-mt-md"
+                        v-for="(t, i) in d.targets"
+                        :key="i"
                       >
-                        <span class="text-weight-bold"
-                          ><q-icon :name="getTargetIcon(t.target)" />
-                          {{ t.target }}
-                        </span>
-                        <div class="q-mt-sm">
-                          <span v-html="t.pivot.description" />
-                          <br />
-                          <q-badge
-                            color="grey-7"
-                            class="q-pa-sm q-mt-md"
-                            v-if="'hashtag' in t.pivot && t.pivot.hashtag"
-                          >
-                            #{{ t.pivot.hashtag }}
-                          </q-badge>
+                        <div
+                          class="q-ma-sm bg-white q-pa-md default-rounded full-height"
+                        >
+                          <span class="text-weight-bold"
+                            ><q-icon :name="getTargetIcon(t.target)" />
+                            {{ t.target }}
+                          </span>
+                          <div class="q-mt-sm">
+                            <span v-html="t.pivot.description" />
+                            <br />
+                            <q-badge
+                              color="grey-7"
+                              class="q-pa-sm q-mt-md"
+                              v-if="'hashtag' in t.pivot && t.pivot.hashtag"
+                            >
+                              #{{ t.pivot.hashtag }}
+                            </q-badge>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <q-timeline
-                  class="q-pa-md"
-                  color="secondary"
-                  v-if="d.content.length"
-                >
-                  <uploaded-content-component
-                    :content="c"
-                    :index="i"
-                    :key="i"
-                    v-for="(c, i) in d.content"
-                  />
-                  <q-timeline-entry color="grey" v-if="d.content.length" />
-                </q-timeline>
-
-                <div
-                  style="border-radius: 5px"
-                  class="q-pb-xl q-pt-xl q-ma-md text-center bg-grey-3 text-uppercase text-weight-light"
-                  v-if="!d.content.length"
-                >
-                  <p>{{ $t("missions.no_contents") }}</p>
-                  <q-btn
-                    v-if="!isExpired(d.when_date)"
-                    :icon="'upload'"
-                    color="primary"
-                    label="Enviar Conteúdo"
-                    @click="sendContent()"
+                  <q-timeline
+                    class="q-pa-md"
+                    color="secondary"
+                    v-if="d.content.length"
                   >
-                  </q-btn>
+                    <uploaded-content-component
+                      :content="c"
+                      :index="i"
+                      :key="i"
+                      v-for="(c, i) in d.content"
+                    />
+                    <q-timeline-entry color="grey" v-if="d.content.length" />
+                  </q-timeline>
+
+                  <div
+                    style="border-radius: 5px"
+                    class="q-pb-xl q-pt-xl q-ma-md text-center bg-grey-3 text-uppercase text-weight-light"
+                    v-if="
+                      // Verifica se está no passo para que tenha a opção de enviar conteudo visivel.
+                      !d.content.length && currentStep(current, data).id == d.id
+                    "
+                  >
+                    <p>{{ $t("missions.no_contents") }}</p>
+                    <q-btn
+                      v-if="!isExpired(d.when_date)"
+                      :icon="'upload'"
+                      color="primary"
+                      label="Enviar Conteúdo"
+                      @click="sendContent()"
+                    >
+                    </q-btn>
+                  </div>
                 </div>
-              </div>
-            </q-expansion-item>
+              </q-expansion-item>
+            </template>
           </q-list>
         </q-card-section>
       </div>
