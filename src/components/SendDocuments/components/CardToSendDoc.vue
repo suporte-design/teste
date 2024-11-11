@@ -2,11 +2,12 @@
   <q-card :flat="docsLengthIsMoreThenOne" :bordered="!docsLengthIsMoreThenOne">
     <q-card-section>
       <div
+        v-if="doc.instructions"
         v-html="doc.instructions"
         class="text-justify"
         style="font-size: 10pt"
       />
-      <div class="text-center q-mt-lg">
+      <div class="text-center q-mt-lg" v-if="doc.image">
         <div class="image-container">
           <img
             :src="doc.image"
