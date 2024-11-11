@@ -10,6 +10,7 @@ export default {
     baseURL: baseURL,
   }),
 
+
   getProductsByCompany: () => ({
     method: "POST",
     url: "/api/v1/p/products/queryProdCompany/{parentSlug}/{slug}",
@@ -28,6 +29,12 @@ export default {
   getCustomLayout: () => ({
     method: "GET",
     url: "/api/v1/parameters/p/{parentSlug}/custom_layout",
-    baseURL: baseURL,
+    baseURL: baseURL
+  }),
+
+  getLinksAndVouchers: () => ({
+    method: "GET",
+    url: "/api/v1/dash/p/overview/flipnet/{parentSlug}?filter[fields]=vouchers,linkStores",
+    baseURL: baseURL
   }),
 };
