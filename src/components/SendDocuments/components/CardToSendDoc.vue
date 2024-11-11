@@ -213,8 +213,8 @@ const customJwtUploadDoc = (fileAttributes, payload) => {
         payload.doc_url = res.data.url;
         uploadServices
           .fetchCustomUploadDocs(payload)
-          .then(() => {
-            fetchDocDataToCustomJwt().then(() => {
+          .then(async () => {
+            await fetchDocDataToCustomJwt().then(() => {
               notifySuccess(t("account.my_docs.success"));
               clearData();
             });

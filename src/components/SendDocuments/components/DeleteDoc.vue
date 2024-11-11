@@ -50,7 +50,11 @@ const deleteDoc = async (id) => {
   if (props.uploadToAnotherCompany) {
     await uploadServices
       .fetchDeleteDoc(id)
-      .then(() => (alert.value = false))
+      .then(() => {
+        Promise.all([uploadServices.userDocs(), uploadServices.docTypes()])
+          .then(() => (alert.value = false))
+          .finally(() => (in_request_delete.value = false));
+      })
       .finally(() => (in_request_delete.value = false));
   } else {
     await fetchDeleteDoc({ id }).then(() =>
