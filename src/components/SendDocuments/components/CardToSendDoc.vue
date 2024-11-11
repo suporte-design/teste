@@ -7,6 +7,8 @@
         class="text-justify"
         style="font-size: 10pt"
       />
+      <div class="text-justify" v-else v-html="getUploadMessage(doc)" />
+
       <div class="text-center q-mt-lg" v-if="doc.image">
         <div class="image-container">
           <img
@@ -22,7 +24,7 @@
     <q-card-actions align="center">
       <div class="q-mb-xs" v-if="!in_request">
         <q-btn
-          class="q-mt-sm q-mb-md upload-btn"
+          class="q-mb-md upload-btn"
           color="black"
           icon="file_upload"
           :label="$t('global.upload_doc')"
@@ -95,6 +97,19 @@ const in_request = ref(false);
 const fileInput = ref(null);
 const file = ref(null);
 
+function getUploadMessage(data) {
+  // Parse a string em JSON
+  const validation = JSON.parse(data.validation);
+
+  // Pega o valor `max` em KB e converte para MB
+  const maxSizeKB = validation.validation.find((rule) =>
+    rule.startsWith("max:")
+  );
+  const maxSizeMB = maxSizeKB ? parseInt(maxSizeKB.split(":")[1]) / 1024 : null;
+
+  // Retorna a mensagem de upload melhorada
+  return `Por favor, faça o upload de um arquivo ou imagem legível, com tamanho máximo de ${maxSizeMB} MB.`;
+}
 const maxSizeMB = ref(
   convertMaxValidationToMB(JSON.parse(props.doc.validation).validation)
 );
