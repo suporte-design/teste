@@ -95,7 +95,8 @@ const createPartner = (values) => {
             show_completed_register.value = true;
           } else {
             if (
-              (isLoginToUploadDocs.value == 0 && approved_status.value == 1) ||
+              !isLoginToUploadDocs.value ||
+              approved_status.value == 1 ||
               (approved_status.value == "null" &&
                 isLoginToUploadDocs.value == 1)
             ) {
@@ -138,7 +139,7 @@ const verifyLoginToUploadDocs = (slug) => {
     .catch(() => (isLoginToUploadDocs.value = !isLoginToUploadDocs.value));
 };
 
-  const fetchParam = (slug, param) => {
+const fetchParam = (slug, param) => {
   return axios.get(`${baseURL}/api/v1/parameters/p/${slug}/${param}`);
 };
 
