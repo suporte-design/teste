@@ -39,9 +39,10 @@ const props = defineProps({
 const alert = ref(false);
 const in_request_delete = ref(false);
 
-const { fetchUserDocs, fetchDeleteDoc } = useActions({
+const { fetchUserDocs, fetchDeleteDoc, fetchDocDataToCustomJwt } = useActions({
   fetchUserDocs: "account/fetchUserDocs",
   fetchDeleteDoc: "account/fetchDeleteDoc",
+  fetchDocDataToCustomJwt: "account/fetchDocDataToCustomJwt",
 });
 
 const deleteDoc = async (id) => {
@@ -51,7 +52,7 @@ const deleteDoc = async (id) => {
     await uploadServices
       .fetchDeleteDoc(id)
       .then(() => {
-        Promise.all([uploadServices.userDocs(), uploadServices.docTypes()])
+        fetchDocDataToCustomJwt()
           .then(() => (alert.value = false))
           .finally(() => (in_request_delete.value = false));
       })
