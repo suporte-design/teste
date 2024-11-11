@@ -9,7 +9,7 @@
     >
       <div
         class="q-mb-md"
-        style="margin-left: -5px;"
+        style="margin-left: -5px"
         v-show="typePerson.length === 2"
       >
         <q-radio
@@ -64,11 +64,11 @@
         <q-btn
           v-if="
             structure.name.includes('celular') &&
-              errorMessage == undefined &&
-              typeof value == 'string' &&
-              value.length &&
-              isSmsValidated == false &&
-              verifyHasSmsValidation()
+            errorMessage == undefined &&
+            typeof value == 'string' &&
+            value.length &&
+            isSmsValidated == false &&
+            verifyHasSmsValidation()
           "
           icon="call"
           color="white"
@@ -92,9 +92,10 @@
       </Field>
 
       <div class="q-mt-sm" v-if="personType == 'pj'">
-        <div class="text-weight-bold">
-          Marque abaixo os CNAES de sua empresa
-        </div>
+        <div
+          class="text-weight-bold"
+          v-html="'Selecione abaixo todos os CNAES da sua empresa'"
+        />
         <div class="text-red text-italic" v-html="$t('forms.tips.cnaes_tip')" />
         <div>
           <div class="q-mt-sm q-mb-sm text-italic">
@@ -103,7 +104,7 @@
           <q-option-group
             color="grey-8"
             type="checkbox"
-            style="font-size: 9pt;"
+            style="font-size: 9pt"
             v-model="cnae_mei"
             :options="
               signupCnaes.mei.map((e) => ({
@@ -121,7 +122,7 @@
           <q-option-group
             color="grey-8"
             type="checkbox"
-            style="font-size: 9pt;"
+            style="font-size: 9pt"
             v-model="cnae_me"
             :options="
               signupCnaes.me.map((e) => ({
@@ -217,13 +218,11 @@ export default {
     const { challengeCodes } = authNamespace.useGetters({
         challengeCodes: "getSignUpSkeletonChallengeCodes",
       }),
-      {
-        fetchSendChallengeExt,
-        fetchResendChallengeExt,
-      } = accountNamespace.useActions([
-        "fetchSendChallengeExt",
-        "fetchResendChallengeExt",
-      ]);
+      { fetchSendChallengeExt, fetchResendChallengeExt } =
+        accountNamespace.useActions([
+          "fetchSendChallengeExt",
+          "fetchResendChallengeExt",
+        ]);
 
     /**
      * Quando a empresa não tem regra de validação de email, liberar o cadastro

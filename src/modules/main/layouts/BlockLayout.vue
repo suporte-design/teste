@@ -21,7 +21,10 @@
           </div>
         </q-toolbar>
       </q-header>
-      <q-page-container>
+      <q-page-container
+        v-if="layoutConfig"
+        :style="`background-color: ${layoutConfig.body_background}`"
+      >
         <q-page padding :style-fn="myTweak">
           <router-view></router-view>
         </q-page>
@@ -31,49 +34,30 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
-import { createNamespacedHelpers, useActions } from "vuex-composition-helpers";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FooterComponent from "../components/FooterComponent.vue";
 import ListMyCompanies from "../views/list-my-companies";
 import cardUserBlock from "../views/card-user-blocked";
-import { onMounted } from "vue";
+import helpers from "@/shared/helpers";
+import { onMounted, ref } from "vue";
+
+const { getCustomLayout } = helpers.customLayout;
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-export default {
-  name: "BlockLayout",
+const layoutConfig = ref(null);
 
-  components: { ListMyCompanies, cardUserBlock, FooterComponent },
+document.body.classList.add("theme-light-dark");
 
-  setup() {
-    document.body.classList.add("theme-light-dark");
+const { logo, isFlipnetCompany } = partnerNamespace.useGetters({
+  logo: "getPartnerParentLogo",
+  isFlipnetCompany: "isFlipnetCompany",
+});
+const myTweak = () => ({ minHeight: "65vh" });
 
-    const { partner, logo, isFlipnetCompany } = partnerNamespace.useGetters({
-      partner: "getPartner",
-      logo: "getPartnerParentLogo",
-      isFlipnetCompany: "isFlipnetCompany",
-    });
-
-    const { fetchOverview } = useActions({
-      fetchOverview: "home/fetchOverview",
-    });
-
-    onMounted(() => {
-      fetchOverview({
-        ["filter[fields]"]: getSwitchCompanies()
-          ? "listCompaniesPartnerRegistered"
-          : "",
-      });
-    });
-
-    return {
-      logo,
-      partner,
-      getSwitchCompanies,
-      isFlipnetCompany,
-      myTweak: () => ({ minHeight: "65vh" }),
-    };
-  },
-};
+onMounted(() => {
+  layoutConfig.value = getCustomLayout();
+});
 </script>

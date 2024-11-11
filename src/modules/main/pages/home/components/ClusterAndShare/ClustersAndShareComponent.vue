@@ -32,8 +32,7 @@
         class="col-12 text-right q-mt-xs level-description"
         :class="{
           'col-md-5': $q.screen.width > 1400 && isCopyActionsEnabled,
-          'col-md-4':
-            $q.screen.width <= 1400 && isCopyActionsEnabled,
+          'col-md-4': $q.screen.width <= 1400 && isCopyActionsEnabled,
         }"
         @click="toggleOpen"
       >
@@ -142,15 +141,14 @@ import ClusterItemComponent from "./ClusterItemComponent.vue";
 import CopyActions from "./CopyActions.vue";
 import { computed, ref, watch } from "vue";
 
-const { 
-  params, getCluster, getClusterAndShareData, getVoucher, getUser 
-} = useGetters({
-  params: "account/getParams",
-  getCluster: "auth/getCluster",
-  getClusterAndShareData: "home/getClusterAndShareData",
-  getVoucher: "home/getVoucher",
-  getUser: 'auth/getUser',
-});
+const { params, getCluster, getClusterAndShareData, getVoucher, getUser } =
+  useGetters({
+    params: "account/getParams",
+    getCluster: "auth/getCluster",
+    getClusterAndShareData: "home/getClusterAndShareData",
+    getVoucher: "home/getVoucher",
+    getUser: "auth/getUser",
+  });
 
 const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
   fetchClusterAndShare: "home/fetchClusterAndShare",
@@ -160,9 +158,9 @@ const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
 const openDialog = ref(false);
 const openedOrClosed = ref(false); // Controla o estado do collapse ( Aberto ou Fechado )
 const displaysClusteredParts = ref(null);
+const hasClusterInfoData = ref(false);
 
 const clusterLevel = computed(() => getCluster.value?.description);
-
 
 /**
  * Verifica se apenas o cluster e o cupom devem ser exibido.
@@ -179,20 +177,15 @@ const isExclusiveClusterAndCouponEnabled = computed(() => {
   );
 });
 
-
 const hasOnlyCoupon = computed(() => {
-
   /* Se tiverem mais partes habilitadas para exibição ( show_store, show_level etc ), mostra o Cluster */
-  if ( !isExclusiveClusterAndCouponEnabled.value ) return true;
-
+  if (!isExclusiveClusterAndCouponEnabled.value) return true;
 
   /** Se tiver apenas o cupom habilitado para exibição, checa se tem um cupom disponivel para o influ
-  * se tiver retorna True e exibe o Cluster, caso contrário retorna False e n exibe o Cluster
-  */
+   * se tiver retorna True e exibe o Cluster, caso contrário retorna False e n exibe o Cluster
+   */
   return isExclusiveClusterAndCouponEnabled.value && getVoucher.value?.number;
 });
-
-
 
 /**
  * Determina se as ações de cópia e loja devem ser habilitadas.
@@ -209,39 +202,41 @@ const isCopyActionsEnabled = computed(
     displaysClusteredParts.value?.show_store
 );
 
-
-
 /**
  * Verifica se os detalhes dos niveis podem ser exibidos.
- * 
+ *
  * A exibição dos detalhes é permitida se:
- * 1. A empresa habilitou a exibição de 'show_bar' e 'show_level_detail' no admin.
- * 2. O parâmetro 'cluster_update_automatic' do parceiro é igual a 1.
- * 
+ * 1. A empresa habilitou a exibição de 'show_level_detail' no admin.
+ * 2. 'fetchClusterPartnerInfo' retornou com sucesso os dados com detalhes.
+ * 3. O parâmetro 'cluster_update_automatic' do parceiro é igual a 1.
+ *
  * Isso permite a expansão do collapse (para exibir os detalhes dos níveis) e a exibição da seta.
- * Além de buscar os detalhes do Cluster no serviço
- * 
+ *
  * @returns {boolean} `true` se os detalhes do nível podem ser exibidos, caso contrário, `false`.
-*/
-const canShowLevelDetails = computed(() =>
-  displaysClusteredParts.value?.show_bar &&
-  displaysClusteredParts.value?.show_level_detail && 
-  getUser.value?.partner?.cluster_update_automatic == 1
+ */
+const canShowLevelDetails = computed(
+  () =>
+    displaysClusteredParts.value?.show_level_detail &&
+    getUser.value?.partner?.cluster_update_automatic == 1 &&
+    hasClusterInfoData.value
 );
 
+watch(
+  params,
+  (newValue) => {
+    displaysClusteredParts.value = newValue?.show_dash_bar?.value;
 
-watch(params, (newValue) => {
-  displaysClusteredParts.value = newValue?.show_dash_bar?.value;
-
-  if ( canShowLevelDetails.value ) {
-    fetchClusterPartnerInfo()
-    fetchClusterAndShare();
-  }
-  }, { deep: true, immediate: true });
+    if (canShowLevelDetails.value) {
+      fetchClusterPartnerInfo();
+      fetchClusterAndShare();
+    }
+  },
+  { deep: true, immediate: true }
+);
 
 //METHODS
 const toggleOpen = () => {
-  if ( canShowLevelDetails.value ) {
+  if (canShowLevelDetails.value) {
     openedOrClosed.value = !openedOrClosed.value;
   }
 };
@@ -258,7 +253,7 @@ $black: #1d1e2c;
   padding: 20px;
   display: grid;
   justify-content: space-between;
-  flex-wrap: nowrap
+  flex-wrap: nowrap;
 }
 
 .level-description {
@@ -324,14 +319,13 @@ $black: #1d1e2c;
   margin: 0px 5px;
 }
 
-
 @media (max-width: 767px) {
-  .cluster-container-img  :deep(.q-img__image--loaded) {
+  .cluster-container-img :deep(.q-img__image--loaded) {
     object-fit: contain !important;
   }
 
   .level-description {
-    flex: 1
+    flex: 1;
   }
 
   .level-description span {
@@ -347,7 +341,7 @@ $black: #1d1e2c;
   }
 }
 
-@media ( min-width: 812px ) {
+@media (min-width: 812px) {
   .container {
     display: flex;
   }
@@ -360,7 +354,7 @@ $black: #1d1e2c;
   .arrow {
     justify-content: flex-end;
     margin-right: 0%;
-    margin-left: 10px
+    margin-left: 10px;
   }
 
   .dropdown-container {
@@ -368,7 +362,7 @@ $black: #1d1e2c;
   }
 
   .level-description > div span {
-    white-space: nowrap
+    white-space: nowrap;
   }
 }
 </style>
