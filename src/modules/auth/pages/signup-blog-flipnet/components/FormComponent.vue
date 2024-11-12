@@ -70,7 +70,6 @@ const errorMessageWhenSubmittingForm = ref(null);
 const props = defineProps({
   utmParams: {
     type: Object,
-    required: true,
   },
 });
 
@@ -129,6 +128,8 @@ async function finishedSignUP() {
       await recaptchaLoaded();
       let token = await executeRecaptcha("login");
       let filteredData = filterByType(payload.value, selectedPartnerType.value);
+
+      console.log('Parametros recebidos no FormComponent', props.utmParams)
 
       const { utm_source, utm_medium, utm_campaign, indicated_by } = props.utmParams;
 
