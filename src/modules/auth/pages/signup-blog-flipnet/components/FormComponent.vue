@@ -130,14 +130,17 @@ async function finishedSignUP() {
       let token = await executeRecaptcha("login");
       let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
+      const { utm_source, utm_medium, utm_campaign, indicated_by } = props.utmParams;
+
       await storeSignUp({
         ...filteredData,
         password_recovery: true,
         pf_pj: selectedPartnerType.value,
         recaptcha_response: { token }.token,
-        utm_source: props.utmParams.utm_source,
-        utm_medium: props.utmParams.utm_medium,
-        utm_campaign: props.utmParams.utm_campaign,
+        utm_source: utm_source,
+        utm_medium: utm_medium,
+        utm_campaign: utm_campaign,
+        slug_indicated_by: indicated_by
       })
 
       step.value++
