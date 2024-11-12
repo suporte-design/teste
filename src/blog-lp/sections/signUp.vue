@@ -52,12 +52,21 @@ const isMobile = computed(() => {
 
 // Recebe os parametros utm do site principal
 const receiveUrlParams = () => {
+
+  console.log('Vue funcao aguardando utms')
   // Ouve as mensagens da janela principal
   window.addEventListener("message", (event) => {
 
+    console.log('Vue evento message recebido')
+
     // Verifica a origem da mensagem
     if (event.origin == "https://flip.net.br") {
+
+      console.log('Vue origin flipnet')
+
       if (event.data.type === "urlParamsSignUp") {
+
+        console.log('Vue evento urlParamsSignUp', event.data.params)
         const getUtmParams = event.data.params;
 
         utmsParams.value = getUtmParams;
