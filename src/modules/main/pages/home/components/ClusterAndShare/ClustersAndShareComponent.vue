@@ -75,7 +75,7 @@
           class="col progress-font-size"
           :class="{
             'q-mt-lg q-pr-md q-pl-md': $q.screen.width > 768,
-            'q-mt-md q-pr-xs q-pl-xs': $q.screen.width <= 768,
+            'q-mt-sm q-pr-xs': $q.screen.width <= 768,
           }"
         >
           <div class="row">
@@ -158,7 +158,6 @@ const { fetchClusterAndShare, fetchClusterPartnerInfo } = useActions({
 const openDialog = ref(false);
 const openedOrClosed = ref(false); // Controla o estado do collapse ( Aberto ou Fechado )
 const displaysClusteredParts = ref(null);
-const hasClusterInfoData = ref(false);
 
 const clusterLevel = computed(() => getCluster.value?.description);
 
@@ -216,9 +215,9 @@ const isCopyActionsEnabled = computed(
  */
 const canShowLevelDetails = computed(
   () =>
+    displaysClusteredParts.value?.show_bar &&
     displaysClusteredParts.value?.show_level_detail &&
-    getUser.value?.partner?.cluster_update_automatic == 1 &&
-    hasClusterInfoData.value
+    getUser.value?.partner?.cluster_update_automatic == 1
 );
 
 watch(
