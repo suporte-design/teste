@@ -80,7 +80,7 @@ onMounted(() => {
     }
 
     :deep(.form-step-three .input-caption) {
-        padding-top: 13px !important;
+        padding-top: 5px !important;
     }
 </style>
 <style>
@@ -130,7 +130,7 @@ onMounted(() => {
 .sign-up .center .custom-component .input-caption {
     color: #6B7280;
     line-height: 1.3;
-    padding-top: 7px;
+    padding-top: 9px;
 }
 
 .sign-up .center .custom-component .q-field--with-bottom {
@@ -142,7 +142,6 @@ onMounted(() => {
 }
 
 .sign-up .center .custom-component .q-field--error .q-field__bottom {
-  padding-top: 10px;
   padding-left: 0px;
 }
 

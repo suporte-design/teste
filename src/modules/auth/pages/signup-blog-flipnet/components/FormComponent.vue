@@ -66,6 +66,7 @@ const payload = ref({});
 const refForm = ref(null);
 const buttonSubmitIsLoading = ref(false)
 const errorMessageWhenSubmittingForm = ref(null);
+const socialNetworkFields = ['instagram']; // Redes sociais a serem movidas
 
 const props = defineProps({
   utmParams: {
@@ -133,8 +134,14 @@ async function finishedSignUP() {
 
       const { utm_source, utm_medium, utm_campaign, indicated_by } = props.utmParams;
 
-      await storeSignUp({
+      const adjustedPayload = {
         ...filteredData,
+        social_networks: socialNetworkFields
+        .filter((network) => filteredData[network]) // Verificar se a rede existe no objeto original
+        .map((network) => ({
+          network,
+          content: filteredData[network].replaceAll("@", ""),
+        })),
         password_recovery: true,
         pf_pj: selectedPartnerType.value,
         recaptcha_response: { token }.token,
@@ -142,7 +149,12 @@ async function finishedSignUP() {
         utm_medium: utm_medium,
         utm_campaign: utm_campaign,
         slug_indicated_by: indicated_by
-      })
+      }
+
+      // Remover as redes sociais do payload original para evitar redundância
+      socialNetworkFields.forEach((network) => delete adjustedPayload[network]);
+
+      await storeSignUp(adjustedPayload)
 
       step.value++
     } catch (error) {
