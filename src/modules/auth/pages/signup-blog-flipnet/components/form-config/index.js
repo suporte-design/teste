@@ -157,6 +157,18 @@ export const formFields = [
           (val) => validateAlphaNumeric(val)
         ],
       },
+      {
+        name: "instagram",
+        value: "",
+        type: "text",
+        label: t("signup.fields.social_networks.instagram"),
+        mask: undefined,
+        placeholder: "@",
+        caption: undefined,
+        rules: [
+          (val) => requiredRule(val, "Instagram")
+        ],
+      },
     ],
   },
 ];

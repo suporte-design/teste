@@ -24,10 +24,12 @@ export default {
     cnpj: "CNPJ",
     birth_date: "Data de nascimento",
     invalid_birth_date: "Data de nascimento inválida",
-    slug: "Digite o identificador para sua lojinha/cupom",
+    slug: "Digite o nome para sua lojinha/cupom",
     slug_alpha_numeric:
       "Por favor, digite apenas letras e números (sem acentos ou caracteres especiais)",
-
+    social_networks: {
+      instagram: 'Instagram'
+    },
     captions: {
       email: "Um email com sua senha será enviado para o endereço.",
       slug: "Coloque uma palavra que faça lembrar você a seus seguidores e clientes.",
