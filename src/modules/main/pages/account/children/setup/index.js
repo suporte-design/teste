@@ -81,6 +81,7 @@ export const getPersonalInfoFields = () => ({
     social_name: "pj_razaosocial",
     document_pj_no_required: "pj_cnpj",
     document_ie: "pj_ie",
+    pf_nascimento: "pf_nascimento",
     phone: "fone",
     celular: "celular",
     sex: "sexo",
