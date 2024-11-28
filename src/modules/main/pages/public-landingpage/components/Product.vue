@@ -1,9 +1,9 @@
 <template>
     <q-card
+      v-if="data.full_url"
       class="card"
-      :class="{ 'lp-centralized': isLPCentralized } "
-      flat
-      bordered
+      :class="{ 'lp-centralized': isLPCentralized }"
+      flat bordered
       @mouseover="hover = true"
       @mouseleave="hover = false"
       @click="handleClick"
@@ -147,7 +147,7 @@
     return `R$ ${Number(value).toFixed(2)}`;
   }
   
-  const imageError = () => console.log('ImageError')
+  const imageError = () => console.log('image error')
   
   // Adicionar event listener para redimensionamento da tela
   onMounted(() => {

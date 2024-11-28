@@ -58,21 +58,7 @@
               <q-icon class="q-ml-sm" name="content_copy" size="1.3rem" />
           </q-btn>
         </div>
-        <div 
-          v-else 
-          v-html="$t('landing_page.shareWithFriends')"
-          class="share-with-friends"
-        />
-        <q-btn
-          flat
-          class="q-mt-xs full-width btn-share"
-          @click="share"
-        >
-          <q-tooltip v-if="$q.screen.gt.sm">
-            Compartilhar loja
-          </q-tooltip>
-          <q-icon name="share" size="1rem" />
-        </q-btn>
+
       </div>
     </div>
   </div>
@@ -103,11 +89,6 @@ const props = defineProps({
 
 const $q = useQuasar();
 
-const share = () => {
-  navigator.share({
-    url: `${window.location.href}`,
-  });
-};
 
 const hasSocialNetworks = computed(() => {
   const socialNetworks = props.ecommData.social_networks;
@@ -163,7 +144,7 @@ function copyLink(link) {
   background: #f4f4f4;
   display: flex;
   align-items: center;
-  padding: 0.5rem 35px;
+  padding: 0.8rem 35px;
   box-shadow: 0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);
   font-family: 'Montserrat';
 }
@@ -216,11 +197,16 @@ function copyLink(link) {
 }
 
 .influ-header > div:last-child {
-  margin-top: 7px
+  margin-top: 10px
 }
 
-.q-item {
+.influ-header.lp-centralized .q-item {
   padding: 8px 0px;
+}
+
+.influ-header:not(.lp-centralized) .q-item {
+  padding-top: 0px;
+  padding-bottom: 0px
 }
 
 .influ-header-inner > div {
@@ -228,9 +214,10 @@ function copyLink(link) {
 }
 
 .influ-header-text {
-  font-size: clamp(13.5px, 3.5vw, 14.5px);
+  font-size: clamp(14px, 3.5vw, 14.5px);
   line-height: 1.2;
   font-weight: 500 !important;
+  color: #3d4c5f;
 }
 
 .description {
@@ -320,6 +307,10 @@ function copyLink(link) {
 
   .influ-header {
     padding: .5rem 60px
+  }
+
+  .influ-header > div:last-child {
+    margin-top: 0px
   }
 }
 </style>
