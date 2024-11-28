@@ -90,6 +90,10 @@ const props = defineProps({
 const $q = useQuasar();
 
 
+
+/** Filtra as redes sociais, excluindo a rede 'link_to_store'. 
+ * Retorna a lista de redes sociais ( menos link_to_store ) ou um valor false caso não haja redes sociais. 
+**/
 const hasSocialNetworks = computed(() => {
   const socialNetworks = props.ecommData.social_networks;
 
@@ -98,6 +102,7 @@ const hasSocialNetworks = computed(() => {
     social.network !== 'link_to_store'
   )
 })
+
 
 const voucherDescription = computed(() => {
   const voucher = props.ecommCustomization?.voucher;

@@ -2,7 +2,7 @@
     <q-btn 
         @click="goToCreateStore"
         class="btn-influencer" 
-        label="Quero criar uma loja" flat
+        label="Quero criar minha loja" flat
         :class="{ 'lp-centralized': isLPCentralized }"
     />
 </template>
@@ -34,7 +34,7 @@ defineProps({
     display: flex;
     justify-content: center;
     margin: 0 auto;
-    padding: 4px 40px;
+    padding: 4px 32px;
     transition: 250ms all both
 }
 

@@ -131,6 +131,11 @@ const scrollTo = (title) => {
 };
 
 
+/** 
+  * Define a URL de cadastro com base se está ou n na LP Centralizada
+  * Adiciona parâmetros UTM para rastreamento
+  * E o slug de quem 'recomendou' o cadastro. Por fim, abre essa URL em uma nova aba.
+**/
 const goToCreateStore = () => {
     const origin = isLPCentralized.value ? 
     'https://flip.net.br/cadastro/' : 
@@ -140,10 +145,8 @@ const goToCreateStore = () => {
     const utms = '&utm_source=public_landingpage&utm_medium=button&utm_campaign=create_store';
     const indicatedBy = `?indicated_by=${getInfluEcomCustomization.value.ecomm_customization?.partner?.slug}`;
 
-    // Concatena a URL final
     const url = `${origin}${indicatedBy}${utms}`;
 
-    // Abre a URL em uma nova aba
     window.open(url, '_blank');
 }
 

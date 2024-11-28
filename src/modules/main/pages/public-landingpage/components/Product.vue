@@ -138,7 +138,9 @@
   }
   
   
-  /* Função para detectar tamanho da tela */
+ /** Atualiza a variável reativa `isMobile` verificando se a largura da janela (viewport)
+  * é menor ou igual a 900 pixels. Indica se o dispositivo é considerado "mobile" 
+  **/
   const updateIsMobile = () => {
     isMobile.value = window.innerWidth <= 900;
   };
