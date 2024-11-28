@@ -513,7 +513,12 @@ export const getCompaniesRegisteredList = (state) => {
 };
 
 export const getCompaniesRegisteredSelect = (state) => {
-  if (Object.keys(state.overview).length)
+  console.log(state.overview);
+  console.log(Object.keys(state.overview).length);
+  if (
+    Object.keys(state.overview).length > 1 &&
+    "listCompaniesPartnerRegistered" in state.overview
+  )
     return (
       state.overview.listCompaniesPartnerRegistered
         .filter((e) => e.slug !== "flipnet")
@@ -553,10 +558,9 @@ export const getAllVouchers = (state) => {
         ...e,
         label: `${capitalize(
           e.parceiro.friendly_name
-        )} - ${formatVoucherDescription(
-          e.discount,
-          e.type_discount
-        )} | CÓD: ${e.number.toUpperCase()}`,
+        )} - ${formatVoucherDescription(e.discount, e.type_discount)} | CÓD: ${
+          e.number
+        }`,
       })) || []
     );
   else return [];

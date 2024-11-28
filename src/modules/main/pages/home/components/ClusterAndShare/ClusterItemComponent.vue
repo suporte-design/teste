@@ -1,12 +1,14 @@
 <template>
-  <q-img
-    :class="{
-      'next-cluster-img': type == 'next',
-      'cluster-img': type == 'current',
-    }"
-    :src="icon"
-  />
+  <div class="item-media">
+    <q-img
+      :class="{
+        'next-cluster-img': type == 'next',
+        'cluster-img': type == 'current',
+      }"
+      :src="icon"
+    />
   <span class="text-weight-bold">{{ label }}</span>
+  </div>
   <div class="cluster-explain" v-html="explain" />
 </template>
 
@@ -34,10 +36,28 @@ defineProps({
 </script>
 
 <style scoped lang="scss">
+.item-media {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 5px
+}
+
+.item-media .q-img {
+  overflow: visible
+}
+
+.item-media .q-img :deep(img) {
+  object-fit: contain !important;
+  width: 45px;
+  height: 45px;
+}
+
+
 .cluster-img,
 .next-cluster-img {
-  width: 80px;
-  height: 80px;
+  width: 45px;
+  height: 45px;
 }
 
 .next-cluster-img {
@@ -51,11 +71,27 @@ defineProps({
 
 .cluster-explain {
   margin-top: 5px;
+  text-align: left;
 }
 
 @media (max-width: 767px) {
   .cluster-explain {
     font-size: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cluster-img,
+  .next-cluster-img {
+    width: 60px;
+    height: 60px;
+  }
+
+  
+  .item-media .q-img :deep(img) {
+    object-fit: contain !important;
+    width: 60px;
+    height: 60px;
   }
 }
 </style>

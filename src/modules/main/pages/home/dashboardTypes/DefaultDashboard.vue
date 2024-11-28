@@ -84,7 +84,6 @@
 
 <script setup>
 import ClustersAndShareComponent from "../components/ClusterAndShare/ClustersAndShareComponent.vue";
-import { getSwitchCompanies } from "@/shared/helpers/switchCompaniesHelper";
 import visitorsBoxComponent from "../components/visitorsBoxComponent";
 // import ChecklistBanner from "../../../components/checklistBanner";
 import firstAcessTutorial from "../components/firstAcessTutorial";
@@ -117,12 +116,11 @@ const { params, hasSpread, dashboard_mode, partner } = useGetters({
   partner: "partner/getPartner",
 });
 
-const { fetchSpread, fetchRewardLayout, fetchParametersByKeys, fetchOverview } =
+const { fetchSpread, fetchRewardLayout, fetchParametersByKeys } =
   useActions({
     fetchSpread: "home/fetchSpread",
     fetchRewardLayout: "home/fetchRewardLayout",
     fetchParametersByKeys: "account/fetchParametersByKeys",
-    fetchOverview: "home/fetchOverview",
   });
 
 watch(
@@ -140,11 +138,6 @@ watch(
 
 onMounted(() => {
   fetchSpread();
-  fetchOverview({
-    ["filter[fields]"]:
-      "vouchers,linkStores" +
-      (getSwitchCompanies() ? ",listCompaniesPartnerRegistered" : ""),
-  });
   fetchRewardLayout().finally(() => (initialized.value = true));
   fetchParametersByKeys({
     keys: ["show_dash_bar", "dash_widgets"],

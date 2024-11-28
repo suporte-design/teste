@@ -26,6 +26,7 @@ import { default as validations } from "./validations";
 import { default as pwa } from "./pwa";
 import { default as signup } from "./signup";
 import { default as new_dashboard } from "./new_dashboard";
+import { default as my_lists } from "./my_lists";
 
 export default {
   new_dashboard,
@@ -47,6 +48,7 @@ export default {
   missions,
   products,
   me_store,
+  my_lists,
   dashboard,
   my_points,
   commission,

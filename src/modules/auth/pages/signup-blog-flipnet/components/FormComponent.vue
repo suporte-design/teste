@@ -18,14 +18,20 @@
     </p>
     <hr class="q-my-md" />
     <FormTopComponent :step="step" />
-    <q-form @submit="onSubmit" greedy>
+    <q-form 
+      @submit.prevent greedy
+      ref="refForm"
+    >
       <q-card-section>
         <component
           @returnForm="step--"
           @saveForm="handlePayload"
+          :refForm="refForm"
+          :errorMessageWhenSubmittingForm="errorMessageWhenSubmittingForm"
           :userEmail="payload.email"
           :is="getFormStepComponent(step)"
           :selectedPartnerType="selectedPartnerType"
+          :buttonSubmitIsLoading="buttonSubmitIsLoading"
           @setSelectedPartnerType="selectedPartnerType = $event"
         />
       </q-card-section>
@@ -39,7 +45,6 @@ import FormStepTwoComponent from "./steps/FormStepTwoComponent.vue";
 import FormStepOneComponent from "./steps/FormStepOneComponent.vue";
 import FormSuccessComponent from "./steps/FormSuccessComponent.vue";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { notifyError } from "@/shared/helpers/notify";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
@@ -58,16 +63,22 @@ const { executeRecaptcha, recaptchaLoaded } = useReCaptcha();
 const step = ref(1);
 const selectedPartnerType = ref("pf");
 const payload = ref({});
+const refForm = ref(null);
+const buttonSubmitIsLoading = ref(false)
+const errorMessageWhenSubmittingForm = ref(null);
+const socialNetworkFields = ['instagram']; // Redes sociais a serem movidas
 
 const props = defineProps({
   utmParams: {
     type: Object,
-    required: true,
   },
 });
 
 function handlePayload(stepData) {
   payload.value = { ...payload.value, ...stepData };
+
+  if ( step.value < 3 ) step.value++
+  else finishedSignUP()
 }
 
 function filterByType(obj, type) {
@@ -103,26 +114,66 @@ function filterByType(obj, type) {
   return filteredObj;
 }
 
-async function onSubmit() {
-  if (step.value < 3) step.value++;
-  else {
-    await recaptchaLoaded();
-    let recaptchaToken = await executeRecaptcha("login");
-    let filteredData = filterByType(payload.value, selectedPartnerType.value);
 
-    storeSignUp({
-      ...filteredData,
-      password_recovery: true,
-      pf_pj: selectedPartnerType.value,
-      recaptcha_response: recaptchaToken,
-      utm_source: props.utmParams.utm_source,
-      utm_medium: props.utmParams.utm_medium,
-      utm_campaign: props.utmParams.utm_campaign,
-    })
-      .then(() => step.value++)
-      .catch(() => notifyError("Erro ao cadastrar usuário."));
+
+/**
+ * Função chamada na 3ª etapa, salva os dados do usuário.
+ * Caso sejam salvos com sucesso, avança para a Etapa de Cadastro realizado com sucesso
+ * Caso dê erro, exibe uma mensagem de erro
+ * */
+async function finishedSignUP() {
+    buttonSubmitIsLoading.value = true
+    errorMessageWhenSubmittingForm.value = null;
+
+    try {
+      await recaptchaLoaded();
+      let token = await executeRecaptcha("login");
+      let filteredData = filterByType(payload.value, selectedPartnerType.value);
+
+      console.log('Parametros recebidos no FormComponent', props.utmParams)
+
+      const { utm_source, utm_medium, utm_campaign, indicated_by } = props.utmParams;
+
+      const adjustedPayload = {
+        ...filteredData,
+        social_networks: socialNetworkFields
+        .filter((network) => filteredData[network]) // Verificar se a rede existe no objeto original
+        .map((network) => ({
+          network,
+          content: filteredData[network].replaceAll("@", ""),
+        })),
+        password_recovery: true,
+        pf_pj: selectedPartnerType.value,
+        recaptcha_response: { token }.token,
+        utm_source: utm_source,
+        utm_medium: utm_medium,
+        utm_campaign: utm_campaign,
+        slug_indicated_by: indicated_by
+      }
+
+      // Remover as redes sociais do payload original para evitar redundância
+      socialNetworkFields.forEach((network) => delete adjustedPayload[network]);
+
+      await storeSignUp(adjustedPayload)
+
+      step.value++
+    } catch (error) {
+      const errors = error?.errors;
+
+      if ( errors ) {
+        const errorsKeys = Object.keys(errors);
+        const firstKey = errorsKeys[0];
+        
+        errorMessageWhenSubmittingForm.value = errors[firstKey][0];
+      } else {
+        errorMessageWhenSubmittingForm.value = error.message
+      }
+    } finally {
+      buttonSubmitIsLoading.value = false;
+    }
   }
-}
+
+  
 
 const getFormStepComponent = (stepId) => {
   const stepComponents = {
@@ -143,10 +194,19 @@ onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 .form-step-two {
   border-radius: 20px;
 }
+
 .form {
   max-height: 850px;
 }
+
 .form-step-two {
   max-height: 1050px;
+}
+
+hr {
+  border: none;
+  box-shadow: none;
+  background: #e6e6eb;
+  height: 1px;
 }
 </style>

@@ -21,12 +21,12 @@
 </template>
 <style scoped>
 .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    -webkit-overflow-scrolling: touch !important;
     padding-bottom: 50px;
 }
 
 .products-container {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    -webkit-overflow-scrolling: touch !important;
     margin-top: 20px;
 }
 
@@ -41,7 +41,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 7px 0px;
+    padding-bottom: 7px
 }
 
 .toolbar {

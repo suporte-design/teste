@@ -54,4 +54,12 @@ export default {
   [types.SET_CHALLENGE_EXT_SECRET](state, payload) {
     state.challenge_ext_secret = payload;
   },
+
+  /**
+   * @param state
+   * @param payload
+   */
+  [types.SET_PARAMETERIZED_REGISTRATION_PARAM](state, payload) {
+    state.parameterized_registration_param = payload;
+  },
 };

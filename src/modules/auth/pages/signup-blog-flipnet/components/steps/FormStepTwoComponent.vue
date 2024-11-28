@@ -30,11 +30,18 @@
         <FormCnaesComponent @getCnaes="setCnaes" />
       </template>
     </div>
+    
+    <ErrorMessageComponent 
+      v-if="errorMessage" 
+      :errorMessage="errorMessage"
+    />
+
     <FormActionsComponent
       :step="2"
       class="form-actions"
       @return-form="handleReturn"
       @next-step="handleStepData"
+      :btnSubmitIsLoading="btnSubmitIsLoading"
     />
   </div>
 </template>
@@ -45,12 +52,13 @@ import {
   partnerTypes,
   getFormFieldsByStep,
 } from "../form-config/index.js";
+import { createNamespacedHelpers } from "vuex-composition-helpers";
+import { onMounted, defineProps, watch, ref, defineEmits, defineAsyncComponent } from "vue";
+
 import FormInputComponent from "../FormInputComponent.vue";
 import FormCnaesComponent from "../FormCnaesComponent.vue";
 import FormActionsComponent from "../FormActionsComponent.vue";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { notifyError } from "@/shared/helpers/notify";
-import { onMounted, defineProps, watch, ref, defineEmits } from "vue";
+const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
 
 const { useActions } = createNamespacedHelpers("auth");
 
@@ -65,6 +73,10 @@ const props = defineProps({
     type: String,
     default: "pf",
   },
+  refForm: {
+    type: Object,
+    required: true
+  }
 });
 
 const { signUpFlipPartnerTypeAction } = useActions([
@@ -74,19 +86,34 @@ const { signUpFlipPartnerTypeAction } = useActions([
 const cnaes = ref([]);
 const partnerType = ref("pf");
 const stepFields = ref(getFormFieldsByStep(2).fields);
+const btnSubmitIsLoading = ref(false);
+const errorMessage = ref(null);
 
-function handleStepData() {
+async function handleStepData() {
   if (partnerType.value === "pj" && cnaes.value.length === 0) {
-    notifyError("Selecione ao menos um CNAE.");
+    errorMessage.value = "Selecione ao menos um CNAE para continuar."
     return;
   }
 
-  const formattedData = formatData(stepFields.value);
+  try {
+    btnSubmitIsLoading.value = true
+    errorMessage.value = null;
 
-  emit("save-form", {
-    ...formattedData,
-    ...(partnerType.value === "pj" ? { pj_cnaes: cnaes.value } : {}),
-  });
+    const output = await props.refForm.validate();
+
+    if ( !output ) throw new Error("Houve um erro ao avançar para a próxima etapa");
+
+    const formattedData = formatData(stepFields.value);
+
+    emit("save-form", {
+      ...formattedData,
+      ...(partnerType.value === "pj" ? { pj_cnaes: cnaes.value } : {}),
+    });
+  } catch (error) {
+    console.log(error.message)
+  } finally {
+    btnSubmitIsLoading.value = false
+  }
 }
 
 function handleInputChange(newValue, index) {

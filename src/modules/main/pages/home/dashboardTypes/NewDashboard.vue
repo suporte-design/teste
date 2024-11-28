@@ -271,7 +271,8 @@ watch(selectedCompany, (newVal) =>
 onMounted(() => {
   $q.loading.show();
   Promise.all([
-    fetchDashboardData(),
+    // Não descomentar a linha abaixo.
+    // fetchDashboardData(),
     fetchAvaibleMissions(),
     fetchParametersByKeys({
       keys: ["whatsapp_group", "telegram_group"],

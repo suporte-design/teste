@@ -5,7 +5,7 @@ import store from "./store";
 import { Quasar } from "quasar";
 import quasarUserOptions from "./quasar-user-options";
 import i18n from "@/i18n";
-import './styles/utils/index.css'
+import './styles/css/app.css'
 import moment from "moment";
 import { VueReCaptcha } from "vue-recaptcha-v3";
 

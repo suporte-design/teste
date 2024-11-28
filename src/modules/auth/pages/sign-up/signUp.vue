@@ -95,7 +95,8 @@ const createPartner = (values) => {
             show_completed_register.value = true;
           } else {
             if (
-              (isLoginToUploadDocs.value == 0 && approved_status.value == 1) ||
+              !isLoginToUploadDocs.value ||
+              approved_status.value == 1 ||
               (approved_status.value == "null" &&
                 isLoginToUploadDocs.value == 1)
             ) {
@@ -133,7 +134,7 @@ const createPartner = (values) => {
 };
 
 const verifyLoginToUploadDocs = (slug) => {
-  fetchParam(slug, "signup_redirect_upload_doc")
+  fetchParam(slug, "DOC_SIGNUP_FLOW")
     .then(({ data }) => (isLoginToUploadDocs.value = data.value))
     .catch(() => (isLoginToUploadDocs.value = !isLoginToUploadDocs.value));
 };

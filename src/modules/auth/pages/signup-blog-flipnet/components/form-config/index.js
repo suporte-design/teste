@@ -7,7 +7,7 @@ import {
   fullNameRule,
   requiredRule,
   slugRule,
-  validateAlphaNumericInput,
+  validateAlphaNumeric,
 } from "./validatons";
 import i18n from "@/i18n/wrappers/i18n";
 
@@ -154,7 +154,19 @@ export const formFields = [
         rules: [
           (val) => requiredRule(val, "identificador"),
           (val) => slugRule(val),
-          (val) => validateAlphaNumericInput(val)
+          (val) => validateAlphaNumeric(val)
+        ],
+      },
+      {
+        name: "instagram",
+        value: "",
+        type: "text",
+        label: t("signup.fields.social_networks.instagram"),
+        mask: undefined,
+        placeholder: "@",
+        caption: undefined,
+        rules: [
+          (val) => requiredRule(val, "Instagram")
         ],
       },
     ],

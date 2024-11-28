@@ -162,8 +162,9 @@ const { getCustomLayout } = helpers.customLayout;
 
 const partnerNamespace = createNamespacedHelpers("partner");
 
-const { fetchDownloadApp } = useActions({
+const { fetchDownloadApp, fetchOverview } = useActions({
   fetchDownloadApp: "pwa/fetchDownloadApp",
+  fetchOverview: "home/fetchOverview",
 });
 
 const { logo, isFlipnetCompany } = partnerNamespace.useGetters({
@@ -181,16 +182,19 @@ const pwaActions = new flipPWA($q, store, Platform, fetchDownloadApp);
 const checkStatusIconInLocalStorage = flipPWA.checkStatusIconInLocalStorage();
 const pwaInstalledApple = checkIfPwaInstalledApple();
 const checkIfPartnerAllowsPWA = ref(null);
-const isMobile = ref(Platform.is.mobile)
-const isSafari = ref(Platform.is.safari)
+const isMobile = Platform.is.mobile;
+const isSafari = Platform.is.safari;
+const isAndroid = Platform.is.android;
+const isWindows = Platform.is.win;
 const iconPlatform = ref(null);
+const isAndroidOrSafariOnMobile = isAndroid || (isMobile && isSafari);
 
 document.body.classList.add("theme-light-dark");
 
 const iconAccordingToPlatform = () => {
-  if (Platform.is.win) {
+  if (isWindows) {
     iconPlatform.value = windowsIcon;
-  } else if (Platform.is.android) {
+  } else if (isAndroid) {
     iconPlatform.value = androidIcon;
   } else if (pwaActions.isApple()) {
     iconPlatform.value = appleIcon;
@@ -201,9 +205,16 @@ const iconAccordingToPlatform = () => {
   return iconPlatform;
 };
 
-
 onMounted(() => {
+  fetchOverview({
+    /*
+    ["filter[fields]"]:
+      "vouchers,linkStores" +
+     getSwitchCompanies() ? ",listCompaniesPartnerRegistered"  : ""*/
+  });
+
   iconAccordingToPlatform();
+
   layoutConfig.value = getCustomLayout();
 });
 
@@ -213,17 +224,19 @@ const installPWA = async () => {
   pwaActions.install();
 };
 
-checkPartnerSlugCanInstallPwa()
-  .then((output) => {
-    const { value } = output;
+if (isFlipnetCompany.value && isAndroidOrSafariOnMobile) {
+  checkPartnerSlugCanInstallPwa()
+    .then((output) => {
+      const { value } = output;
 
-    if (value == "true") {
-      checkIfPartnerAllowsPWA.value = true;
-    }
-  })
-  .catch((error) => {
-    console.log("checkPartnerSlugCanInstallPwa ERROR: ", error);
-  });
+      if (value == "true") {
+        checkIfPartnerAllowsPWA.value = true;
+      }
+    })
+    .catch((error) => {
+      console.log("checkPartnerSlugCanInstallPwa ERROR: ", error);
+    });
+}
 
 const pwaInstallationStatus = computed(() => {
   return pwa.pwaPromptInstall ? pwa.pwaPromptInstall : null;

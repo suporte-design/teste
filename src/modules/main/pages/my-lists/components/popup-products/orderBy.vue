@@ -55,7 +55,7 @@ const orderByText = computed(() => {
     const text = getOrderBy.value;
 
     return Object.entries(text).length == 0 ? 'Ordenar' : 
-    ( text.field == 'discount' ? 'Maior desconto' : ( text.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
+    ( text?.field == 'discount' ? 'Maior desconto' : ( text?.asc_desc == 'desc' ? 'Maior preço' : 'Menor Preço' ) )
 })
 
 const handleOrderBy = async ( field, type ) => {
@@ -76,13 +76,20 @@ const handleOrderBy = async ( field, type ) => {
 </script>
 <style scoped>
     .q-btn {
-        border: 1px solid rgba(0, 0, 0, 0.24);
+        border: 1px solid #e2e8f0;
         border-radius: 100px;
         min-height: fit-content;
         font-weight: normal;
     }
 
-    :deep(.text-primary),
+    .q-btn:hover {
+      background-color: #f8fafc
+    }
+
+    :deep(.text-primary) {
+      color: #000 !important;
+    }
+
     :deep(.q-item:hover)
     {
       color: var(--primary-custom-color) !important;

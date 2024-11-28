@@ -1,0 +1,41 @@
+.flip-color-primary {
+  color: var(--flip-color-primary);
+}
+
+.flip-bg-primary {
+  background-color: var(--flip-color-primary);
+}
+
+.flip-bg-secondary {
+  background-color: var(--flip-color-dark-1);
+}
+
+.flip-border-radius-24 {
+  border-radius: var(--flip-border-radius);
+}
+
+.flip-border-radius-40 {
+  border-radius: var(--flip-border-radius-40);
+}
+
+.flip-hidden {
+  display: none;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.no-pointer-events {
+  pointer-events: none;
+}
+
+.flipnet-opacity {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hidden-opacity {
+  opacity: 0;
+  pointer-events: none;
+}

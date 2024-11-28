@@ -50,23 +50,28 @@ const isMobile = computed(() => {
   return $q.screen.lt.sm;
 });
 
+// Recebe os parametros utm do site principal
 const receiveUrlParams = () => {
+
+  console.log('Vue Funcao receiveUrlParams ouvindo')
   // Ouve as mensagens da janela principal
   window.addEventListener("message", (event) => {
-    // Verifica a origem da mensagem
 
-    if (event.origin == "https://flip.net.br") {
+    console.log('Vue Mensagem recebida')
+    // Verifica a origem da mensagem
       if (event.data.type === "urlParamsSignUp") {
+        console.log('Vue parametros recebidos', event.data)
         const getUtmParams = event.data.params;
 
         utmsParams.value = getUtmParams;
       }
-    }
   });
 };
 
 onMounted(() => {
   receiveUrlParams();
+
+  window.parent.postMessage('iframeReady', 'https://flip.net.br');
 });
 </script>
 <style scoped>
@@ -75,7 +80,7 @@ onMounted(() => {
     }
 
     :deep(.form-step-three .input-caption) {
-        padding-top: 13px !important;
+        padding-top: 5px !important;
     }
 </style>
 <style>
@@ -125,7 +130,7 @@ onMounted(() => {
 .sign-up .center .custom-component .input-caption {
     color: #6B7280;
     line-height: 1.3;
-    padding-top: 7px;
+    padding-top: 9px;
 }
 
 .sign-up .center .custom-component .q-field--with-bottom {
@@ -137,7 +142,6 @@ onMounted(() => {
 }
 
 .sign-up .center .custom-component .q-field--error .q-field__bottom {
-  padding-top: 10px;
   padding-left: 0px;
 }
 
@@ -184,10 +188,13 @@ onMounted(() => {
 }
 
 .q-card .btn-my-account > a {
-  text-decoration: underline;
   font-weight: 800;
   color: var(--flip-color-primary) !important;
   padding-left: 5px;
+}
+
+.q-card .btn-my-account > a:hover {
+  text-decoration: underline;
 }
 
 .sign-up .center .q-card__section .q-checkbox__inner {

@@ -1,5 +1,5 @@
 <template>
-    <section class="section-products">
+    <section class="section-products" @scroll="handleScroll">
         <div class="section-inner">
             <div class="toolbar">
                 <q-btn 
@@ -11,6 +11,7 @@
                     <q-icon name="filter_list" size="0.95rem" />
                     <span>Filtrar</span>
                 </q-btn>
+
                 <q-btn-dropdown
                     v-if="getSelectedAllProducts.length"
                     flat no-caps
@@ -36,16 +37,7 @@
                         </q-item>
                     </q-list>
                 </q-btn-dropdown>
-                <!-- <q-btn 
-                    flat
-                    size="md"
-                    @click="saveMultipleSelected" 
-                    v-if="getSelectedAllProducts.length"
-                    class="btn-select-all-products"
-                >
-                    <span> {{ getSelectedAllProducts.length }} Produtos</span>
-                    <q-icon class="q-ml-xs" name="favorite" size="0.95rem"/>
-                </q-btn> -->
+
                <div 
                 class="toolbar-inner" 
                 :class="getLoadingAddingOneProduct?.status ? 'flipnet-opacity': ''"
@@ -66,7 +58,8 @@
                 <div class="products">
                     <Product v-for="( product, index ) in products" :key="index" :product="product" />
                 </div>
-                <pagination
+                <Pagination
+                    class="pagination"
                     :resource="getPagination"
                     :repository="handlePageChange"
                 />
@@ -76,16 +69,26 @@
     </section>
 </template>
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, defineProps } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
 import { notifyInfo } from "@/shared/helpers/notify";
 import { useQuasar } from 'quasar';
 
 import Product from './product.vue';
-import OrderBy from './order-by.vue';
+import OrderBy from './orderBy.vue';
 import Pagination from "@/modules/main/components/pagination";
-import NoProducts from './no-products.vue';
-// import Header from './header.vue';
+import NoProducts from './noProducts.vue'
+
+
+const props = defineProps({
+    scrollToTop: {
+        type: Function,
+        required: true
+    },
+    activeScrollBoxShadowNavbar: {
+        type: Function
+    }
+})
 
 const $q = useQuasar();
 
@@ -93,33 +96,36 @@ const products = ref([]);
 const modelMultipleSelected = ref(false)
 const labelMultipleSelected = ref('Selecionar todos');
 
+
 const { 
-    partner, getProducts, getPagination, influencer, getCurrentPage,
-    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct
+    getProducts, getPagination, influencer, getCurrentPage,
+    getSelectedAllProducts, getDrawer, getLoadingAddingOneProduct,
+    getParentsID, getCompaniesIDsInCentralized, isDashboardCentralized
  } = useGetters({
-    partner: 'partner/getPartner',
     getProducts: 'my_lists/getProducts',
     getPagination: 'my_lists/getPagination',
     influencer: 'account/getPartnerAccount',
     getCurrentPage: 'my_lists/getCurrentPage',
     getSelectedAllProducts: 'my_lists/getSelectedAllProducts',
     getDrawer: 'my_lists/getDrawer',
-    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct'
+    getLoadingAddingOneProduct: 'my_lists/getLoadingAddingOneProduct',
+    getParentsID: 'my_lists/getParentsID',
+    getCompaniesIDsInCentralized: 'my_lists/getCompaniesIDsInCentralized',
+    isDashboardCentralized: 'my_lists/isDashboardCentralized'
 })
 
 const { 
-    fetchProducts, setParentsIDs, setLoading, setCurrentPage, fetchProductsAndFilters,
-    setInfluencerID, setSelectedAllProducts, setProductsAsFavorite, setDrawer,
+    fetchProducts, setLoading, setCurrentPage, fetchProductsAndFilters, 
+    setSelectedAllProducts, setProductsAsFavorite, setDrawer, setIsAddingProductToFavorites
 } = useActions({
     fetchProducts: 'my_lists/fetchProducts',
-    setParentsIDs: 'my_lists/setParentsIDs',
     setLoading: 'my_lists/setLoading',
     setCurrentPage: 'my_lists/setCurrentPage',
     fetchProductsAndFilters: 'my_lists/fetchProductsAndFilters',
-    setInfluencerID: 'my_lists/setInfluencerID',
     setSelectedAllProducts: 'my_lists/setSelectedAllProducts',
     setProductsAsFavorite: 'products/setProductsAsFavorite',
-    setDrawer: 'my_lists/setDrawer'
+    setDrawer: 'my_lists/setDrawer',
+    setIsAddingProductToFavorites: 'my_lists/setIsAddingProductToFavorites'
 })
 
 watch(modelMultipleSelected, (newValue) => {
@@ -130,7 +136,7 @@ watch(modelMultipleSelected, (newValue) => {
 
         setSelectedAllProducts(getOnlyProductsID)
 
-         labelMultipleSelected.value = 'Desmarcar'
+        labelMultipleSelected.value = 'Desmarcar'
     } else {
         setSelectedAllProducts([])
         labelMultipleSelected.value = 'Selecionar todos'
@@ -142,18 +148,21 @@ watch(getSelectedAllProducts, (newValue) => {
     else modelMultipleSelected.value = false
 })
 
-
 watch(() => getProducts.value, (newValue) => {
-    if (newValue && newValue.data) {
+    if (newValue?.data) {
         products.value = newValue.data;
     }
 }, { deep: true })
+
+
+// METHODS ==============================================================================================
 
 const handlePageChange = async ( currentPage ) => {
     setSelectedAllProducts([])
     setCurrentPage(currentPage.page)
     setLoading(true)
-
+    props.scrollToTop()
+    
     try {
         await fetchProductsAndFilters()
     } catch (error) {
@@ -162,6 +171,8 @@ const handlePageChange = async ( currentPage ) => {
         setLoading(false)
     }
 }
+
+const handleScroll = (event) => props.activeScrollBoxShadowNavbar(event);
 
 const cancelMultipleSelected = () => {
     modelMultipleSelected.value = false
@@ -177,12 +188,16 @@ const saveMultipleSelected = async () => {
     try {
         await setProductsAsFavorite({ prod_ids: [...getMultipleSelectedProducts] })
 
+        // Necessário para o componente que exibe os favoritos selecionados saber que é pra atualizar a lista
+        setIsAddingProductToFavorites(true)
+
         await fetchProductsAndFilters()
 
         notifyInfo(`${getMultipleSelectedProducts.length} produtos foram adicionados aos favoritos`)
     } catch (error) {
         console.log('Houve um erro ao salvar múltiplos favoritos', error)
     } finally {
+        setIsAddingProductToFavorites(false)
         setLoading(false) 
     }
 }
@@ -190,13 +205,14 @@ const saveMultipleSelected = async () => {
 await new Promise(resolve => setTimeout(resolve, 1000));
 
 try {
-    setParentsIDs([ partner.value?.id ])
-    setInfluencerID([ influencer.value?.id ])
+    const currentDashboardParentIDs = isDashboardCentralized.value ? 
+    getCompaniesIDsInCentralized.value : 
+    getParentsID.value;
 
     const payloadFetchProducts = {
-        parent_ids: [partner.value?.id],
+        parent_ids: [ ...currentDashboardParentIDs ],
         favorites: 0,
-        partner_ids: [influencer.value?.id],
+        partner_ids: [ influencer.value?.id ],
         page: getCurrentPage.value
     }
 
@@ -206,13 +222,23 @@ try {
 }
 </script>
 
-<style scoped>
-.platform-ios .section-products {
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+<style scoped lang="scss">
+.section-products {
+    height: 100vh;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+.mobile {
+    .section-products {
+        padding-bottom: 200px;
+        -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
+    }
 }
 
 .products-container {
     margin-top: 20px;
+    padding-bottom: 20px;
 }
 
 .section-inner {
@@ -279,8 +305,18 @@ try {
     margin: 0.5rem 0.2rem;
 }
 
+.q-list .q-item:first-child :deep(.q-icon) {
+    color: var(--primary-custom-color) !important;
+    fill: var(--primary-custom-color) !important;
+}
+
+
+.q-list .q-item:last-child :deep(.q-icon) {
+    color: rgba(214, 48, 49,1.0) !important;
+}
+
 .btn-select-all-products {
-    border: 1px solid rgba(0, 0, 0, 0.24);
+    border: 1px solid #e2e8f0;
     border-radius: 100px;
     max-width: 145px;
     display: flex;
@@ -295,8 +331,15 @@ try {
     padding: 4px 16px;
 }
 
-.btn-select-all-products span {
+.btn-select-all-products:hover {
+    background-color: #f8fafc
+}
+
+.btn-select-all-products :deep(.q-btn__content) {
     font-size: clamp(12.5px, 2.5vw, 14px);
+}
+
+.btn-select-all-products span {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 76%;
@@ -349,7 +392,22 @@ h6 {
     justify-content: start;
 }
 
+.pagination :deep(.q-btn.bg-black){
+    background: var(--primary-custom-color) !important;
+}
+
 @media ( min-width: 640px ) {
+    .section-products {
+        height: calc(var(--my-lists_q-card-height) - 100px);
+        padding-right: 10px;
+        padding-bottom: 2rem;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
     .toolbar-inner {
         display: flex;
         margin-left: auto
@@ -373,23 +431,5 @@ h6 {
     .btn-select-all-products span {
         max-width: 100%;
     }
-}
-
-@media (min-width: 1024px) {
-    .section-products {
-        padding-right: 7px;
-    }
-
-    .products {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 3rem;
-    }
-}
-</style>
-<style>
-.mobile .section-products .products-container {
-    margin-bottom: 60px;
-    padding-bottom: 60px;
-    -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
 }
 </style>

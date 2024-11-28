@@ -45,9 +45,15 @@ export default {
     noPersist: true,
   }),
 
-  docTypes: () => ({ method: "GET", url: "api/v1/partner-doc-type/list" }),
+  docTypes: () => ({
+    method: "GET",
+    url: "api/v1/partner-doc-type/list",
+    noPersist: true,
+  }),
 
   uploadDocs: () => ({ method: "POST", url: "api/v1/partner-doc" }),
+
+  deleteDocs: () => ({ method: "DELETE", url: "api/v1/partner-doc/{id}" }),
 
   params: () => ({
     method: "GET",
@@ -101,5 +107,10 @@ export default {
     method: "GET",
     url: "api/challengeExt/{type}/validate/{secret}/{hash}/{code}",
     baseURL: baseUrlXmailing,
+  }),
+
+  parameterizedRegistration: () => ({
+    method: "GET",
+    url: "api/v1/parameters/p/{slug}/{param}",
   }),
 };

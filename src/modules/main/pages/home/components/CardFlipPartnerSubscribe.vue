@@ -18,6 +18,13 @@
         </div>
       </q-item-label>
     </div>
+
+    <ModalFlipPartnerSubscribe
+      :data="data"
+      :hasDocStep="verifyIfHasParameterizedDocUpload(data.parameters)"
+      @closeThisModal="modal = false"
+      v-model="modal"
+    />
   </q-card>
   <div class="q-pa-sm" style="margin-top: -65px">
     <q-card-actions class="row q-col-gutter-sm" v-if="!isMobile">
@@ -38,10 +45,11 @@
           'col-6': hasLinkStore(),
         }"
       >
-        <ModalFlipPartnerSubscribe
-          :data="data"
-          :show="true"
-          :label="'Inscrever-se'"
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
         />
       </div>
     </q-card-actions>
@@ -61,10 +69,11 @@
         />
       </div>
       <div class="col-12">
-        <ModalFlipPartnerSubscribe
-          :data="data"
-          :show="true"
-          :label="'Inscrever-se'"
+        <q-btn
+          color="black"
+          label="Inscrever-se"
+          class="full-width"
+          @click="modal = true"
         />
       </div>
     </q-card-actions>
@@ -73,7 +82,7 @@
 
 <script setup>
 import ModalFlipPartnerSubscribe from "./ModalFlipPartnerSubscribe.vue";
-import { defineProps } from "vue";
+import { ref, defineProps } from "vue";
 import { useQuasar } from "quasar";
 
 const props = defineProps({
@@ -83,6 +92,7 @@ const props = defineProps({
   },
 });
 
+const modal = ref(false);
 const $q = useQuasar();
 const isMobile = $q.screen.width < 700;
 
@@ -96,6 +106,15 @@ const redirectToStore = () => {
     link = param.value.split("?")[0];
 
   window.open(link, "_blank");
+};
+
+const verifyIfHasParameterizedDocUpload = (parameters) => {
+  if (!parameters) return false;
+
+  const param = parameters.find((p) => p.varp == "parameterized_registration");
+  if (param) return JSON.parse(param.value).common_steps.document_step;
+
+  return false;
 };
 </script>
 

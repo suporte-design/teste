@@ -34,8 +34,28 @@ export default {
     state.current_page = payload;
   },
 
+  [types.SET_FETCHING_FILTERS](state, payload) {
+    state.is_fetching_filters = payload;
+  },
+
   [types.SET_PRODUCTS](state, payload) {
     state.products = payload;
+  },
+
+  [types.SET_SELECTED_FAVORITOS_LIST](state, payload) {
+    state.selected_favorites.products = payload;
+  },
+
+  [types.SET_CURRENT_PAGE_FAVORITE_PRODUCTS_SELECTED](state, payload) {
+    state.selected_favorites.current_page = payload;
+  },
+
+  [types.SET_SELECTED_FAVORITE_PRODUCTS_PAGINATION](state, payload) {
+    let pagination = Object.assign({ current_page: 1 }, payload);
+    
+    delete pagination.data;
+
+    state.selected_favorites.pagination = pagination;
   },
 
   [types.SET_SELECTED_ALL_PRODUCTS](state, payload) {
@@ -43,6 +63,7 @@ export default {
   },
   
   [types.SET_FILTERS](state, payload) {
+    console.log('Filtros', payload)
     state.filters = payload;
   },
 
@@ -50,6 +71,10 @@ export default {
     state.filter_price_range = payload;
   },
   
+  [types.SET_PARTNER_LANDING_LINK](state, payload) {
+    state.partner_landing_link = payload;
+  },
+
   [types.SET_SELECTED_FILTERS](state, payload) {
     state.selectedFilters = payload;
   },
@@ -80,5 +105,41 @@ export default {
 
   [types.SET_PAYLOAD_PRODUCTS](state, payload) {
     state.payloadProducts = payload;
+  },
+
+  [types.SET_IS_ADDING_PRODUCT_TO_FAVORITES](state, payload) {
+    state.is_adding_product_to_favorites = payload;
+  },
+
+  [types.SET_ALL_COMPANIES_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.all_companies = payload;
+  },
+
+  [types.SET_DASHBOARD_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.is_dashboard_centralized = payload;
+  },
+
+  [types.SET_COMPANIES_IDS_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.only_companies_ids = payload;
+  },
+
+  [types.SET_PARENT_ID_FETCH_FILTERS](state, payload) {
+    state.parent_id_to_fetch_filters = payload;
+  },
+
+  [types.SET_COMPANIES_FILTER_IN_CENTRALIZED](state, payload) {
+    state.dashboard_centralized.companies_filter = payload;
+  },
+
+  [types.SET_REQUEST_CONFIG_IN_CENTRALIZED](state, payload) {
+    state.selected_favorites.endpoint_type = payload;
+  },
+
+  [types.SET_LOADING_IN_SELECTED_FAVORITES_LIST](state, payload) {
+    state.selected_favorites.is_loading = payload;
+  },  
+
+  [types.SET_COMPANIES_IDS_IN_SELECTED_FAVORITES_LIST](state, payload) {
+    state.selected_favorites.parent_ids = payload
   },
 }

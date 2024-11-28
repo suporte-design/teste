@@ -2,9 +2,9 @@
   <q-page-sticky
     position="top-right"
     :offset="[18, 18]"
-    style="z-index: 99999; margin-top: 0; margin-right: 0;"
+    style="z-index: 99999; margin-top: 0; margin-right: 0"
   >
-    <q-card class="bg-white q-pa-sm" style="width: 210px; height: 100vh;">
+    <q-card class="bg-white q-pa-sm" style="width: 210px; height: 100vh">
       <div class="row">
         <div style="font-size: 10pt" class="text-uppercase text-grey-8">
           carrinho<br /><span style="font-size: 9pt"
@@ -57,7 +57,7 @@
       <div class="q-mt-lg">
         <p
           v-if="getCheckoutData.length > 0"
-          style="font-size: 10pt; cursor: pointer;"
+          style="font-size: 10pt; cursor: pointer"
           class="text-red q-mt-sm q-mb-sm text-center"
           @click="clearAndClose()"
         >
@@ -70,7 +70,7 @@
           class="full-width"
           icon="computer"
           label="Acessar"
-          style="font-size: 10pt;"
+          style="font-size: 10pt"
           @click="generateLink('access')"
           :loading="in_request_access"
           :disable="getCheckoutData.length === 0"
@@ -82,7 +82,7 @@
           class="copy-btn full-width q-mt-sm"
           icon="content_copy"
           label="Copiar"
-          style="font-size: 10pt;"
+          style="font-size: 10pt"
           @click="generateLink('copy')"
           :loading="in_request_copy"
           :disable="getCheckoutData.length === 0"
@@ -99,13 +99,10 @@
 </template>
 
 <script>
-import {
-  copyLink,
-  formatCheckoutByMac,
-} from "@/shared/helpers/checkoutHelpers";
+import { formatCheckoutByMac } from "@/shared/helpers/checkoutHelpers";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers, useGetters } from "vuex-composition-helpers";
-import { notifySuccess } from "@/shared/helpers/notify";
+import { notifySuccess, notifyError } from "@/shared/helpers/notify";
 import CheckoutItem from "./CheckoutItem.vue";
 import { ref } from "vue";
 
@@ -129,26 +126,18 @@ export default {
       in_request_access = ref(false),
       in_request_copy = ref(false);
 
-    const {
-        getCheckoutData,
-        getCheckoutDataSubTotal,
-        // getCheckoutLink,
-        getCheckoutUrlData,
-      } = ProductStore.useGetters([
-        "getCheckoutData",
-        "getCheckoutDataSubTotal",
-        // "getCheckoutLink",
-        "getCheckoutUrlData",
-      ]),
-      {
-        clearCheckoutData,
-        closeCheckoutSide,
-        fetchGenerateCheckoutLink,
-      } = ProductStore.useActions([
-        "clearCheckoutData",
-        "closeCheckoutSide",
-        "fetchGenerateCheckoutLink",
-      ]);
+    const { getCheckoutData, getCheckoutDataSubTotal, getCheckoutUrlData } =
+        ProductStore.useGetters([
+          "getCheckoutData",
+          "getCheckoutDataSubTotal",
+          "getCheckoutUrlData",
+        ]),
+      { clearCheckoutData, closeCheckoutSide, fetchGenerateCheckoutLink } =
+        ProductStore.useActions([
+          "clearCheckoutData",
+          "closeCheckoutSide",
+          "fetchGenerateCheckoutLink",
+        ]);
 
     const { userSlug } = useGetters({
       userSlug: "auth/userSlug",
@@ -195,6 +184,25 @@ export default {
       showCards.value = false;
       setTimeout(() => (showCards.value = true), 100);
     };
+
+    function copyLink(link) {
+      if (!link) {
+        console.error("Nenhum link fornecido para cópia.");
+        notifyError("Nenhum link fornecido para cópia.");
+        return;
+      }
+
+      // Usando a API Clipboard para copiar o texto
+      navigator.clipboard
+        .writeText(link)
+        .then(() => {
+          notifySuccess("Link copiado com sucesso!");
+        })
+        .catch((err) => {
+          console.error("Erro ao copiar o link:", err);
+          notifyError("Erro ao copiar o link.");
+        });
+    }
 
     return {
       barStyle: {
