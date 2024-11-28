@@ -139,7 +139,7 @@ const scrollTo = (title) => {
 const goToCreateStore = () => {
     const origin = isLPCentralized.value ? 
     'https://flip.net.br/cadastro/' : 
-    `https://go.flip.net.br/${childSlug}/sign-up`;
+    `https://go.flip.net.br/${childSlug}/sign-up/`;
 
     // Parâmetros UTM para rastreamento
     const utms = '&utm_source=public_landingpage&utm_medium=button&utm_campaign=create_store';
