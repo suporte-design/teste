@@ -83,13 +83,6 @@
                     </div>     
                 </div>
                  <!--- Utilizado apenas na LP da Marca --->  
-
-                <BtnCreateYourStore 
-                    v-if="isLPCentralized"
-                    :ecommCustomization="ecommCustomization"
-                    :isLPCentralized="isLPCentralized"
-                    :goToCreateStore="goToCreateStore"
-                />
             </div>
         </div>
     </div>
@@ -117,7 +110,6 @@ import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
 import MenuSearchResults from './MenuSearchResults.vue';
 import InfluHeader from './InfluHeader.vue';
-import BtnCreateYourStore from './BtnCreateYourStore.vue';
 
 
 const props = defineProps({
@@ -125,10 +117,6 @@ const props = defineProps({
     getProductsByCategories: Object,
     scrollTo: Function,
     ecommCustomization: Object,
-    goToCreateStore: {
-        type: Function,
-        required: true
-    },
     isLPCentralized: {
         required: true,
         type: Boolean,
@@ -504,10 +492,6 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
     .header.lp-centralized .header-right {
         order: 3;
-    }
-    
-    .header.lp-centralized .btn-influencer {
-        margin-left: 2rem;
     }
 }
 </style>

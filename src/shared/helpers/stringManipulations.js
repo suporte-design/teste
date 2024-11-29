@@ -49,3 +49,23 @@ export function formatCNPJ(value) {
     .replace(/(\d{4})(\d)/, "$1-$2")
     .replace(/(-\d{2})\d+?$/, "$1");
 }
+
+
+/**
+ * Retorna a primeira palavra de um texto.
+ *
+ * @param {string} text - O texto do qual se deseja extrair a primeira palavra.
+ * @returns {string} A primeira palavra do texto. Retorna uma string vazia se o texto for inválido ou vazio.
+ *
+ * @example
+ * // Retorna 'Olá,'
+ * getFirstWord('Olá, mundo!');
+ *
+ */
+export function getFirstWord(text) {
+  if (typeof text !== 'string' || !text.trim()) {
+    return ''; // Retorna vazio se não for uma string ou estiver vazio
+  }
+  
+  return text.trim().split(/\s+/)[0];
+}
