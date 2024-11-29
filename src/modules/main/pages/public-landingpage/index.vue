@@ -11,7 +11,6 @@
         :ecommCustomization="getInfluEcomCustomization?.ecomm_customization"
         :scrollTo="scrollTo"
         :isLPCentralized="isLPCentralized"
-        :goToCreateStore="goToCreateStore"
       />
     </div>
 
@@ -62,11 +61,21 @@
         Object.keys(getCompanieDetails).length
       "
     />
-
-    <div @click="goToCreateStore" class="create-store" v-if="!isLPCentralized" label="">
-      <div class="row items-center">
-        <q-icon name="store" size="sm" class="q-mr-sm" />
-        <span>Quero criar minha loja</span>
+    <div 
+      @click="goToCreateStore"
+      v-if="!shouldShowCreateStoreBox"
+      ref="refCreateStore" 
+      class="create-store" 
+    >
+      <q-btn class="btn-close-store" round @click.stop="closeCreateStoreBox">
+        <q-icon name="close" size="1rem" />
+      </q-btn>
+      <div class="create-store-content">
+        <q-img src="https://flipnet-assets.s3.sa-east-1.amazonaws.com/fronts/public/assets/ecommerce.png" />
+        <div class="create-store-inner">
+          <h4 v-text="textCreateMyStore" />
+          <a role="button">Saiba mais</a>
+        </div>
       </div>
     </div>
 
@@ -85,15 +94,17 @@ import axios from "axios";
 
 import { useActions, useGetters } from "vuex-composition-helpers";
 import { useRoute } from "vue-router";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import Footer from "./components/Footer.vue";
 import Header from "./components/Header.vue";
 import ProductsInCentralized from "./components/lp-centralized/Products.vue";
 import ProductsInDefault from "./components/lp-default/Products.vue";
 import Companies from "./components/lp-centralized/Companies.vue";
+import { getFirstWord } from "../../../../shared/helpers/stringManipulations";
 
 const route = useRoute();
 const in_request = ref(true);
+const shouldShowCreateStoreBox = ref(localStorage.getItem('public_landingpage-hidden-create-store-box'))
 
 const { childSlug, parentSlug } = route.params
 
@@ -124,6 +135,14 @@ const {
 
 
 const layout = ref(getCustomLayoutLP("_LP"));
+const refCreateStore = ref(null);
+
+
+const textCreateMyStore = computed(() => {
+  const firstName = getFirstWord(getInfluEcomCustomization.value?.ecomm_customization?.partner?.friendly_name);
+  
+  return `Quer ter uma loja igual a da ${firstName}?`
+});
 
 
 const scrollTo = (title) => {
@@ -148,6 +167,19 @@ const goToCreateStore = () => {
     const url = `${origin}${indicatedBy}${utms}`;
 
     window.open(url, '_blank');
+}
+
+
+/**
+ * Fecha a caixa "create-store ( Criar minha loja igual de fulano )", 
+ * atualizando o DOM, o estado reativo e o localStorage.
+*/
+const closeCreateStoreBox = () => {
+  refCreateStore.value.remove()
+
+  shouldShowCreateStoreBox.value = false;
+
+  localStorage.setItem('public_landingpage-hidden-create-store-box', true)
 }
 
 
@@ -205,16 +237,87 @@ onMounted(() => {
 }
 
 .create-store {
-  background-color: #f4f4f4;
+  background-color: #fff;
   bottom: 1rem;
   position: fixed;
-  right: 1rem;
-  padding: 10px 16px;
+  padding: 1.2rem;
   z-index: 10;
   cursor: pointer;
-  border-radius: 40px;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 0.0625em 0.0625em, rgba(0, 0, 0, 0.25) 0px 0.125em 0.5em, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+  border-radius: 8px;
+  box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px
 }
 
+.create-store-content {
+  display: flex;
+  align-items: center;
+  place-items: center;
+  gap: 0.5rem;
+}
 
+.create-store-inner {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.create-store-inner h4 {
+  margin: 0px;
+  font-weight: 400;
+  font-size: clamp(15.5px, 3.5vw, 16px);
+  line-height: 1.2;
+  color: #222f42;
+}
+
+.create-store a {
+  display: flex;
+  margin-left: auto;
+  color: #222f42;
+  text-decoration: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 0.4rem 1rem;
+  width: fit-content;
+  font-size: clamp(12px, 3.5vw, 13px);
+}
+
+.create-store .q-img {
+  width: 170px;
+}
+
+.btn-close-store {
+  position: absolute;
+  right: -0.5rem;
+  top: -1rem;
+  background-color: #fff;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .15);
+  min-width: 2rem;
+  min-height: 2rem;
+  z-index: 11;
+}
+
+@media ( max-width: 767.99px ) {
+  .create-store {
+    transform: translateX(-50%);
+    left: 50%;
+    width: 90%;
+  }
+}
+
+@media ( min-width: 768px ) {
+  .create-store {
+    max-width: 350px;
+    right: 1rem;
+  }
+
+  .create-store .q-img {
+    width: 150px;
+  }
+
+  .create-store a {
+    margin-top: -0.2rem;
+  }  
+
+  .create-store a:hover {
+    background-color: #f8fafc;
+  }
+}
 </style>

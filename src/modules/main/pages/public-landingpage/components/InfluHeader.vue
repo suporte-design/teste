@@ -206,7 +206,7 @@ function copyLink(link) {
 }
 
 .influ-header.lp-centralized .q-item {
-  padding: 8px 0px;
+  padding: 8px 0px 0px 0px;
 }
 
 .influ-header:not(.lp-centralized) .q-item {
