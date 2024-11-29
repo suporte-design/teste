@@ -62,20 +62,26 @@
       "
     />
     <div 
-      @click="goToCreateStore"
-      v-if="!shouldShowCreateStoreBox"
-      ref="refCreateStore" 
       class="create-store" 
+      :class="{'minimized': showCreateStoreMinimized}"
     >
-      <q-btn class="btn-close-store" round @click.stop="closeCreateStoreBox">
-        <q-icon name="close" size="1rem" />
-      </q-btn>
-      <div class="create-store-content">
-        <q-img src="https://flipnet-assets.s3.sa-east-1.amazonaws.com/fronts/public/assets/ecommerce.png" />
-        <div class="create-store-inner">
-          <h4 v-text="textCreateMyStore" />
-          <a role="button">Saiba mais</a>
+      <div class="create-store-maximized" 
+      v-if="!showCreateStoreMinimized"
+      @click="createMyStore.goToCreateStore()"
+      >
+        <q-btn class="btn-close-store" round @click.stop="createMyStore.minimized()">
+          <q-icon name="close" size="1rem" />
+        </q-btn>
+        <div class="create-store-content">
+          <q-img src="https://flipnet-assets.s3.sa-east-1.amazonaws.com/fronts/public/assets/ecommerce.png" />
+          <div class="create-store-inner">
+            <h4 v-text="textCreateMyStore" />
+            <a role="button">Saiba mais</a>
+          </div>
         </div>
+      </div>
+      <div v-else class="create-store-minimized" @click.stop="createMyStore.maximized()">
+        <q-icon name="storefront" size="1.5rem" />
       </div>
     </div>
 
@@ -111,7 +117,7 @@ import { getFirstWord } from "../../../../shared/helpers/stringManipulations";
 
 const route = useRoute();
 const in_request = ref(true);
-const shouldShowCreateStoreBox = ref(localStorage.getItem('public_landingpage-hidden-create-store-box'))
+const showCreateStoreMinimized = ref(localStorage.getItem('public_landingpage-show_create_store_minimized'))
 
 const { childSlug, parentSlug } = route.params
 
@@ -142,7 +148,6 @@ const {
 
 
 const layout = ref(getCustomLayoutLP("_LP"));
-const refCreateStore = ref(null);
 
 
 const textCreateMyStore = computed(() => {
@@ -157,36 +162,33 @@ const scrollTo = (title) => {
 };
 
 
-/** 
-  * Define a URL de cadastro com base se está ou n na LP Centralizada
-  * Adiciona parâmetros UTM para rastreamento
-  * E o slug de quem 'recomendou' o cadastro. Por fim, abre essa URL em uma nova aba.
-**/
-const goToCreateStore = () => {
+/*  Objeto com os metodos do popup 'Quero ter uma loja igual a fulano'  */
+const createMyStore = {
+  goToCreateStore() {
     const origin = isLPCentralized.value ? 
     'https://flip.net.br/cadastro/' : 
     `https://go.flip.net.br/${childSlug}/sign-up/`;
 
     // Parâmetros UTM para rastreamento
-    const utms = '&utm_source=public_landingpage&utm_medium=button&utm_campaign=create_store';
+    const utms = '&utm_source=public_landingpage&utm_medium=popup&utm_campaign=create_my_store';
     const indicatedBy = `?indicated_by=${getInfluEcomCustomization.value.ecomm_customization?.partner?.slug}`;
 
     const url = `${origin}${indicatedBy}${utms}`;
 
     window.open(url, '_blank');
-}
+  },
 
+  minimized() {
+    showCreateStoreMinimized.value = true;
 
-/**
- * Fecha a caixa "create-store ( Criar minha loja igual de fulano )", 
- * atualizando o DOM, o estado reativo e o localStorage.
-*/
-const closeCreateStoreBox = () => {
-  refCreateStore.value.remove()
+    localStorage.setItem('public_landingpage-show_create_store_minimized', true)
+  },
 
-  shouldShowCreateStoreBox.value = false;
+  maximized() {
+    showCreateStoreMinimized.value = false;
 
-  localStorage.setItem('public_landingpage-hidden-create-store-box', true)
+    localStorage.removeItem('public_landingpage-show_create_store_minimized')
+  }
 }
 
 
@@ -245,13 +247,25 @@ onMounted(() => {
 
 .create-store {
   background-color: #fff;
-  bottom: 1rem;
+  bottom: 3.8rem;
   position: fixed;
-  padding: 1.2rem;
   z-index: 10;
   cursor: pointer;
   border-radius: 8px;
   box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px
+}
+
+.create-store-maximized  {
+  padding: 1.2rem;
+  width: fit-content;
+}
+
+.create-store-minimized {
+  padding: 1rem
+}
+
+.create-store.minimized:hover {
+  background-color: #f8fafc;
 }
 
 .create-store-content {
@@ -302,10 +316,14 @@ onMounted(() => {
 }
 
 @media ( max-width: 767.99px ) {
-  .create-store {
+  .create-store:not(.minimized) {
+    width: 90%;
     transform: translateX(-50%);
     left: 50%;
-    width: 90%;
+  }
+
+  .create-store.minimized {
+    right: 1rem
   }
 }
 
