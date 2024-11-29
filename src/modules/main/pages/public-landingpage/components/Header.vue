@@ -62,7 +62,14 @@
                             <q-btn
                                 flat
                                 class="q-mt-xs full-width btn-share"
-                                @click="share(ecommCustomization?.link_to_store)"
+                                @click="
+                                    share(
+                                        sanitizeLinkWithSlug(
+                                        ecommCustomization?.link_to_store, 
+                                        ecommCustomization?.partner?.slug,
+                                        )
+                                    ) 
+                                "
                             >
                                 <q-icon name="share" size="1.1rem"/>
                                 <span class="q-ml-sm">Compartilhar</span>
@@ -192,11 +199,45 @@ const share = async (text) => {
 
 /* Vai para a o site do parceiro */
 const goToExternalStore = () => {
-    window.open(
-        props.ecommCustomization?.link_to_store,
-        '_blank'
-    )
+    const linkToStore = props.ecommCustomization?.link_to_store;
+    const influencerSlug = props.ecommCustomization?.partner?.slug;
+
+
+    if (!linkToStore || !influencerSlug) {
+        console.error("Link ou slug do parceiro não definido.");
+        return;
+    }
+
+    window.open(sanitizeLinkWithSlug(linkToStore, influencerSlug), '_blank');
 }
+
+
+/**
+ * Substitui {slug_parceiro} na URL caso exista e ajusta parâmetros bugados.
+ * @param {string} linkToStore - URL original com possíveis placeholders para o slug.
+ * @param {string} influencerSlug - Slug do influenciador que será inserido.
+ * @returns {string} - URL corrigida e sanitizada.
+ */
+ const sanitizeLinkWithSlug = (linkToStore, influencerSlug) => {
+    if (!linkToStore || !influencerSlug) {
+        throw new Error("Link ou slug do parceiro está ausente.");
+    }
+
+    // Substituir corretamente apenas {slug_parceiro}
+    const updatedLinkToStore = linkToStore.replaceAll('{slug_parceiro}', influencerSlug);
+
+    // Validar e ajustar parâmetros bugados
+    const url = new URL(updatedLinkToStore);
+    url.searchParams.forEach((value, key) => {
+        // Corrige caso algum parâmetro esteja bugado
+        if (value.includes(influencerSlug) && value !== influencerSlug) {
+            url.searchParams.set(key, influencerSlug); // Define apenas o slug
+        }
+    });
+
+    return url.toString();
+};
+
 
 const menuSearchResults = {
     open() {

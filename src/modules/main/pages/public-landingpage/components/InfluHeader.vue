@@ -315,7 +315,7 @@ function copyLink(link) {
   }
 
   .influ-header > div:last-child {
-    margin-top: 0px
+    margin-top: 0px;
   }
 }
 </style>
