@@ -80,6 +80,13 @@
     </div>
 
   </div>
+  <div v-else>
+    <q-inner-loading
+      :showing="in_request"
+      label="Carregando loja..."
+      label-style="font-size: 1.1em"
+    />
+  </div>
 </template>
 
 <script setup>
