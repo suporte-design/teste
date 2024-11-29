@@ -162,6 +162,7 @@ const scrollTo = (title) => {
 };
 
 
+/*  Objeto com os metodos do popup 'Quero ter uma loja igual a fulano'  */
 const createMyStore = {
   goToCreateStore() {
     const origin = isLPCentralized.value ? 
@@ -169,7 +170,7 @@ const createMyStore = {
     `https://go.flip.net.br/${childSlug}/sign-up/`;
 
     // Parâmetros UTM para rastreamento
-    const utms = '&utm_source=public_landingpage&utm_medium=button&utm_campaign=create_store';
+    const utms = '&utm_source=public_landingpage&utm_medium=popup&utm_campaign=create_my_store';
     const indicatedBy = `?indicated_by=${getInfluEcomCustomization.value.ecomm_customization?.partner?.slug}`;
 
     const url = `${origin}${indicatedBy}${utms}`;
