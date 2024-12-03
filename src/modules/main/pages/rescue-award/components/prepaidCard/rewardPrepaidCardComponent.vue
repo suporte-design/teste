@@ -62,7 +62,7 @@
           color="black"
           v-model="group"
           :options="options"
-          v-if="rechargeOptions.length"
+          v-if="rechargeIndexes.length && PrepaidIndexes.length"
         />
       </div>
       <prepaidRescue
@@ -181,7 +181,6 @@ const openModal = async () => {
     tipo_produto: props.allow,
   }).then(() => {
     setPrepaidAndRechargeOptions();
-    group.value = 0;
     dialog.value = true;
   });
 };
@@ -195,6 +194,11 @@ const setPrepaidAndRechargeOptions = () => {
   );
   PrepaidIndexes.value = PrePaidCardInfo.value.map((e) => e.preco);
   rechargeIndexes.value = rechargeOptions.value.map((e) => e.preco);
+
+  if (PrepaidIndexes.value.length > 0) group.value = 0;
+  else if (PrepaidIndexes.value.length == 0 && rechargeIndexes.value.length > 0)
+    group.value = 1;
+  else group.value = 0;
 };
 
 const verifyBtnPlus = (value) => {

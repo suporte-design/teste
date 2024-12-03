@@ -61,7 +61,7 @@
             v-for="(card, i) in getPrePaidCardOptions"
             :key="i"
           >
-            <q-card class="my-card">
+            <q-card class="my-card full-height">
               <img :src="card.img" class="img" />
               <q-card-section>
                 <div
@@ -140,13 +140,14 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .width-container {
-  width: 700px;
+  width: 800px;
   border-top: 7px solid #5d5d5d;
 }
 
 .my-card {
   .img {
     width: 200px;
+    height: 180px;
     margin: auto;
   }
 }
