@@ -226,7 +226,7 @@ const changeCurrentSelectedOption = (value, addOrRemove) => {
 };
 
 const onSubmit = () => {
-  if (props.disableRescue) {
+  if (!props.disableRescue) {
     loading.value = true;
     rescueReward(dataToSend.value)
       .then(() =>
