@@ -156,6 +156,13 @@ export const getPrePaidCardInfo = ({ pre_paid_card_info }) =>
   pre_paid_card_info || {};
 
 /**
+ * @param {*} pre_paid_card_options
+ * @returns
+ */
+export const getPrePaidCardOptions = ({ pre_paid_card_options }) =>
+  pre_paid_card_options || [];
+
+/**
  * @param {*} pre_paid_card_info
  * @returns
  */

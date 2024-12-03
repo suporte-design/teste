@@ -20,6 +20,10 @@ export const setPrePaidCardInfo = ({ commit }, payload) => {
   commit(types.SET_PRE_PAID_CARD_INFO, payload);
 };
 
+export const setPrePaidCardOptions = ({ commit }, payload) => {
+  commit(types.SET_PRE_PAID_CARD_OPTIONS, payload);
+};
+
 /**
  * set suppliers action
  *
@@ -156,13 +160,13 @@ export const fetchReward = ({ dispatch }) => {
         resolve();
       })
       .catch((error) => {
-          if (error.message){
-              notifyError(error.message, false);
-          }
-          if (error.errors){
-              showFailMessages(error.errors);
-              reject(error);
-          }
+        if (error.message) {
+          notifyError(error.message, false);
+        }
+        if (error.errors) {
+          showFailMessages(error.errors);
+          reject(error);
+        }
       })
       .finally(() => dispatch("setInRequest", false));
   });
@@ -388,7 +392,6 @@ export const fetchGiftCards = (
     services.rescue_award
       .giftCards(options)
       .then(({ data }) => {
-        console.log(data);
         dispatch("setGiftCards", data);
         resolve();
       })
@@ -396,7 +399,6 @@ export const fetchGiftCards = (
         notifyError();
         reject(error);
       });
-    // .finally(() => dispatch("setGiftCards", false));
   });
 };
 
@@ -482,6 +484,21 @@ export const prePaidCardRescue = ({ dispatch }, payload) => {
       .prePaidCardRescue(payload)
       .then((response) => {
         dispatch("setPrePaidCardInfo", response);
+        resolve();
+      })
+      .catch((error) => {
+        showNotifyFailToResponses(error);
+        reject(error);
+      });
+  });
+};
+
+export const fetchPrePaidCardOptions = ({ dispatch }) => {
+  return new Promise((resolve, reject) => {
+    services.rescue_award
+      .prePaidCardOptions()
+      .then((response) => {
+        dispatch("setPrePaidCardOptions", Object.values(response));
         resolve();
       })
       .catch((error) => {

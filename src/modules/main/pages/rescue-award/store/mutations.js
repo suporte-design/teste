@@ -96,4 +96,10 @@ export default {
   [types.SET_REWARD_ELEGIBLE](state, reward_elegible) {
     state.reward_elegible = reward_elegible;
   },
+
+  [types.SET_PRE_PAID_CARD_OPTIONS](state, payload) {
+    console.log("mutype");
+    console.log(payload);
+    state.pre_paid_card_options = payload;
+  },
 };
