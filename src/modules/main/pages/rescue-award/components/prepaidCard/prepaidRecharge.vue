@@ -42,7 +42,7 @@
           lazy-rules="ondemand"
           label="Número do cartão"
           mask="#### #### #### ####"
-          style="max-width: 350px;"
+          style="max-width: 350px"
           :rules="[(value) => checkPrePaidCardNumber(value)]"
         />
       </div>
@@ -56,7 +56,7 @@
         class="text-red-8 q-mt-sm q-ml-lg"
         v-html="$t('my_points.reward_gift.alerts.alert_check')"
       />
-      <div align="right">
+      <div align="right" class="q-mt-lg">
         <q-btn
           color="black"
           type="submit"
