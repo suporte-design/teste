@@ -38,7 +38,8 @@
             :data="{ amount, min_value, point }"
             :disabled="canRescueValue() === false || doc_pend.unfilled == 1"
           />
-          <rewardPrepaidCardComponent
+
+          <SelectPrepaidOption
             v-if="type == 6"
             :option="option"
             :doc_pend="doc_pend"
@@ -89,13 +90,13 @@
 </template>
 
 <script>
-import rewardPrepaidCardComponent from "./prepaidCard/rewardPrepaidCardComponent.vue";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { createNamespacedHelpers } from "vuex-composition-helpers";
 import RewardMoneyOrVoucher from "./money/RewardMoney";
 import docsPendComponent from "./docsPendComponent.vue";
 import RewardGiftModal from "./gift/RewardGiftModal.vue";
 import { ref } from "vue";
+import SelectPrepaidOption from "./prepaidCard/SelectPrepaidOption.vue";
 
 const { useGetters } = createNamespacedHelpers("rescue_award");
 
@@ -105,7 +106,7 @@ export default {
   components: {
     RewardMoneyOrVoucher,
     RewardGiftModal,
-    rewardPrepaidCardComponent,
+    SelectPrepaidOption,
     docsPendComponent,
   },
 

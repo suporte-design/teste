@@ -153,7 +153,16 @@ export default {
    */
   prePaidCardRescue: () => ({
     method: "POST",
-    url: "/api/v1/giftty/prods/card",
+    url: "/api/v1/giftty/prods/cards",
+    baseURL: baseUrlCC,
+  }),
+
+  /**
+   * @api-version 1
+   */
+  prePaidCardOptions: () => ({
+    method: "GET",
+    url: "/api/v1/giftty/prods/cards-fornec",
     baseURL: baseUrlCC,
   }),
 

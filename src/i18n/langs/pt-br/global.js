@@ -1,5 +1,6 @@
 export default {
   finish: "Finalizar",
+  see_options: "Ver opções",
   buy: "Comprar",
   buyNow: "Comprar agora",
   share: "Compartilhar",
