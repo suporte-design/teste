@@ -3,8 +3,8 @@
     <q-btn
       v-if="in_request"
       color="black"
-      :loading="in_request"
       class="full-width"
+      :loading="in_request"
       style="border-radius: 10px"
     />
     <q-btn
@@ -28,7 +28,7 @@
         :recuse_in_request="in_request"
         :data="data"
         :disableRescue="canRescueValue() === false || doc_pend.unfilled == 1"
-        :btnSelect="'global.see'"
+        :btnLabel="'global.select'"
       />
     </template>
   </div>
