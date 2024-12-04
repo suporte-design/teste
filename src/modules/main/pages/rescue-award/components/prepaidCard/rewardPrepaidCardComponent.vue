@@ -79,6 +79,7 @@
         :data="data"
         :option="option"
         :doc_pend="doc_pend"
+        :card_prefix="card_prefix"
         :indexes="rechargeIndexes"
         @submitForm="confirmModal"
         :selectedOption="currentSelectedOption"
@@ -111,6 +112,10 @@ const props = defineProps({
     required: true,
   },
   allow: {
+    type: Array,
+    required: true,
+  },
+  card_prefix: {
     type: Array,
     required: true,
   },
