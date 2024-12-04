@@ -1,4 +1,4 @@
-// import { validateLuhn } from "./numbersManipulation";
+import { validateLuhn } from "./numbersManipulation";
 import i18n from "@/i18n/wrappers/i18n";
 
 const t = i18n.global.t;
