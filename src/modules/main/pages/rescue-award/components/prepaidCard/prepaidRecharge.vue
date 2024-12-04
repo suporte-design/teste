@@ -43,7 +43,7 @@
           label="Número do cartão"
           mask="#### #### #### ####"
           style="max-width: 350px"
-          :rules="[(value) => checkPrePaidCardNumber(value)]"
+          :rules="[(value) => checkPrePaidCardNumber(value, card_prefix)]"
         />
       </div>
       <q-toggle
@@ -77,70 +77,51 @@
   </q-card-section>
 </template>
 
-<script>
+<script setup>
 import { checkPrePaidCardNumber } from "@/shared/helpers/validationHelper";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { useGetters } from "vuex-composition-helpers";
-import { ref } from "vue";
+import { ref, defineProps, defineEmits } from "vue";
 
-export default {
-  name: "prepaidRecharge",
-
-  props: {
-    option: {
-      type: Object,
-      required: true,
-    },
-    data: {
-      type: Object,
-      required: true,
-    },
-    selectedOption: {
-      type: Object,
-      required: true,
-    },
+const props = defineProps({
+  option: {
+    type: Object,
+    required: true,
   },
-
-  emits: ["submitForm"],
-
-  setup(props, { emit }) {
-    const { partner, getPrePaidCardElegible } = useGetters({
-      partner: "account/getPartnerAccount",
-      getPrePaidCardElegible: "rescue_award/getPrePaidCardElegible",
-    });
-
-    const load = ref(false),
-      cardNumber = ref(""),
-      wasRead = ref(true);
-
-    const onSubmit = (selected) => {
-      let data = {
-        quantity: 1,
-        external_id: selected.codigo,
-        amount: parseFloat(selected.preco_btdi),
-        finantial_value: parseFloat(selected.preco),
-        partner_email: partner.value.email_principal,
-        acesso_card: cardNumber.value.replace(/\s/g, ""),
-        reward_option_id: props.data.option.reward_option_id,
-      };
-
-      emit("submitForm", data);
-    };
-
-    const getTax = (preco_btdi, preco, frete) =>
-      parseFloat(preco_btdi) - (parseFloat(preco) + parseFloat(frete));
-
-    return {
-      load,
-      wasRead,
-      cardNumber,
-      toMoneyLabel,
-      checkPrePaidCardNumber,
-      getPrePaidCardElegible,
-      onSubmit,
-      getTax,
-    };
+  data: {
+    type: Object,
+    required: true,
   },
+  selectedOption: {
+    type: Object,
+    required: true,
+  },
+  card_prefix: {
+    type: Array,
+    required: true,
+  },
+});
+
+const emit = defineEmits(["submitForm"]);
+
+const { partner } = useGetters({
+  partner: "account/getPartnerAccount",
+});
+
+const cardNumber = ref(""),
+  wasRead = ref(true);
+
+const onSubmit = (selected) => {
+  let data = {
+    quantity: 1,
+    external_id: selected.codigo,
+    amount: parseFloat(selected.preco_btdi),
+    finantial_value: parseFloat(selected.preco),
+    partner_email: partner.value.email_principal,
+    acesso_card: cardNumber.value.replace(/\s/g, ""),
+    reward_option_id: props.data.option.reward_option_id,
+  };
+  emit("submitForm", data);
 };
 </script>
 

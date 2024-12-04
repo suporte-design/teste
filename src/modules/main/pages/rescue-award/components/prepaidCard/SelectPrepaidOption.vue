@@ -21,6 +21,7 @@
       <RewardPrepaidCardComponent
         v-for="(card, i) in getPrePaidCardOptions"
         :key="i"
+        :card_prefix="card.card_prefix"
         :fornecedor_nome="card.fornecedor_nome"
         :allow="card.allow"
         :option="option"
@@ -76,6 +77,7 @@
 
               <q-card-actions align="center" class="q-pt-none">
                 <RewardPrepaidCardComponent
+                  :card_prefix="card.card_prefix"
                   :fornecedor_nome="card.fornecedor_nome"
                   :allow="card.allow"
                   :option="option"
