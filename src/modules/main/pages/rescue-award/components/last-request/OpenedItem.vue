@@ -70,7 +70,7 @@ export default {
   },
 
   setup(props) {
-    const created_date = moment(get(props.reward, "created_at")).format("LL");
+    const created_date = moment(get(props.reward, "created_at")).format("LLL");
 
     const { options } = useGetters({
       options: "getRewardOptions",

@@ -37,10 +37,16 @@ defineProps({
 .q-tab {
   border-radius: 6px;
   transition: background-color 250ms ease;
+  color: #3d4c5f;
+  text-transform: initial;
+}
+
+.q-tab :deep(.q-tab__label) {
+  font-size: clamp(12px, 3.5vw, 15.4px);
 }
 
 .q-tab:hover {
-  background-color: #f4f4f4;
+  background-color: #f8fafc;
   color: var(--primary-custom-color) !important;
 }
 </style>

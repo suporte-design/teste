@@ -4,6 +4,7 @@
         :class="{ 'lp-centralized': isLPCentralized }"
     >
         <div class="header-inner">
+
             <div class="header-left">
                 <InfluHeader
                     class="influ-header"
@@ -15,8 +16,10 @@
                 <q-img 
                     v-else
                     :src="companyDetails?.logo" class="logo" 
+                    @click="goToExternalStore"
                 />
             </div>
+
             <div class="header-center">
                 <q-form @submit.prevent="menuSearchResults.open()">
                     <q-input
@@ -42,33 +45,44 @@
                     :isLPCentralized="isLPCentralized"
                 />
             </div>
-            <div 
-                class="header-right" 
-            >
+
+            <div class="header-right">
+
+              <!--- Utilizado apenas na LP da Marca ( nao na centralizada ) --->  
                 <div v-if="!isLPCentralized">
-                    <q-btn 
+                    <q-btn-dropdown
+                        split
+                        color="teal"
+                        :label="'Ir para ' + companyDetails?.name.split(',').slice(0, 2).join()"
+                        flat
                         v-if="$q.screen.width > 599" @click="goToExternalStore"
-                        flat class="external-link" 
                     >
-                        Ir para {{ companyDetails?.name.split(',').slice(0, 2).join() }}
-                    </q-btn>
+                    <q-list class="dropdown-list-lp">
+                        <q-item>
+                            <q-btn
+                                flat
+                                class="q-mt-xs full-width btn-share"
+                                @click="
+                                    share(
+                                        sanitizeLinkWithSlug(
+                                        ecommCustomization?.link_to_store, 
+                                        ecommCustomization?.partner?.slug,
+                                        )
+                                    ) 
+                                "
+                            >
+                                <q-icon name="share" size="1.1rem"/>
+                                <span class="q-ml-sm">Compartilhar</span>
+                            </q-btn>
+                        </q-item>
+                    </q-list>
+                    </q-btn-dropdown>
 
                     <div v-else>
                         <q-btn flat color="black" icon="menu" @click="setSidebarStatus(true)" />
-                    </div>
+                    </div>     
                 </div>
-                <div v-else>
-                    <q-btn
-                        flat
-                        class="q-mt-xs full-width btn-share"
-                        @click="shareStore"
-                    >
-                        <q-tooltip v-if="$q.screen.gt.sm">
-                        Compartilhar loja
-                        </q-tooltip>
-                        <q-icon name="share"/>
-                    </q-btn>
-                </div>
+                 <!--- Utilizado apenas na LP da Marca --->  
             </div>
         </div>
     </div>
@@ -88,14 +102,15 @@
 <script setup>
 import { computed, defineProps, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
 import { useActions, useGetters } from 'vuex-composition-helpers';
-import { useRoute } from "vue-router";
+import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar'; 
- import { checkIfNativeSharingIsAvailable, nativeSharing } from "@/shared/helpers/share"
+import { checkIfNativeSharingIsAvailable, nativeSharing } from '@/shared/helpers/share'
 
 import Sidebar from './Sidebar.vue';
 import Tabs from './Tabs.vue';
 import MenuSearchResults from './MenuSearchResults.vue';
-import InfluHeader from "./InfluHeader.vue";
+import InfluHeader from './InfluHeader.vue';
+
 
 const props = defineProps({
     companyDetails: Object,
@@ -116,9 +131,9 @@ const showSearchResults = ref(false);
 // Posição dinamica do Menu de produtos pesquisados, de acordo com a posição do q-input
 const searchResultsPosition = reactive({}) 
 
-
 const $q = useQuasar();
 const route = useRoute();
+const { childSlug } = route.params;
 
 const { getAllProducts, isLPCentralized, getInfluData } = useGetters({
     getAllProducts: 'public_landingpage/getAllProducts',
@@ -132,7 +147,7 @@ const { setSidebarStatus } = useActions({
 
 
 /**
- *  Exibe AS ABAS se a largura da tela for maior que 900px ,
+ *  Exibe AS TABS se a largura da tela for maior que 900px ,
  * houver produtos por categorias disponíveis,
  * e a página não estiver na LP centralizada.
 * */
@@ -154,12 +169,14 @@ const handleMenuClick = (title) => {
   });
 };
 
-const shareStore = async () => {
+
+/* Compartilha a LP do influenciador */
+const share = async (text) => {
     if ( checkIfNativeSharingIsAvailable ) {
         try {
             await nativeSharing({
-                title: props.ecommCustomization?.ecomm_customization?.highlight_text,
-                text: location.href
+                title: props.ecommCustomization?.highlight_text,
+                text: text
             })
         } catch (error) {
             console.log('Houve um erro ao compartilhar')
@@ -167,13 +184,48 @@ const shareStore = async () => {
     }
 }
 
+
 /* Vai para a o site do parceiro */
 const goToExternalStore = () => {
-    window.open(
-        props.ecommCustomization?.ecomm_customization?.link_to_store,
-        '_blank'
-    )
+    const linkToStore = props.ecommCustomization?.link_to_store;
+    const influencerSlug = props.ecommCustomization?.partner?.slug;
+
+
+    if (!linkToStore || !influencerSlug) {
+        console.error("Link ou slug do parceiro não definido.");
+        return;
+    }
+
+    window.open(sanitizeLinkWithSlug(linkToStore, influencerSlug), '_blank');
 }
+
+
+/**
+ * Substitui {slug_parceiro} na URL caso exista e ajusta parâmetros bugados.
+ * @param {string} linkToStore - URL original com possíveis placeholders para o slug.
+ * @param {string} influencerSlug - Slug do influenciador que será inserido.
+ * @returns {string} - URL corrigida e sanitizada.
+ */
+ const sanitizeLinkWithSlug = (linkToStore, influencerSlug) => {
+    if (!linkToStore || !influencerSlug) {
+        throw new Error("Link ou slug do parceiro está ausente.");
+    }
+
+    // Substituir corretamente apenas {slug_parceiro}
+    const updatedLinkToStore = linkToStore.replaceAll('{slug_parceiro}', influencerSlug);
+
+    // Validar e ajustar parâmetros bugados
+    const url = new URL(updatedLinkToStore);
+    url.searchParams.forEach((value, key) => {
+        // Corrige caso algum parâmetro esteja bugado
+        if (value.includes(influencerSlug) && value !== influencerSlug) {
+            url.searchParams.set(key, influencerSlug); // Define apenas o slug
+        }
+    });
+
+    return url.toString();
+};
+
 
 const menuSearchResults = {
     open() {
@@ -217,7 +269,7 @@ const handleEscapeKey = (event) => {
 
 /* Define valores personalizados para as variaveis, quando o parceiro é FLIPNET */
 const setCSSVariables = () => {
-    if ( route.params.childSlug === "flipnet" ) {
+    if ( childSlug === "flipnet" ) {
         const el = document.documentElement;
 
         el.style.setProperty('--width__logo-desktop', '75px');
@@ -226,7 +278,6 @@ const setCSSVariables = () => {
 }
 
 /* =============== METHODS =============== */
-
 
 
 onMounted(() => {
@@ -250,18 +301,18 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
  justify-content: normal;
 }
 
-.header.lp-centralized .header-left {
-    order: 2;
-}
-
 .header.lp-centralized .header-center {
     order: 1;
 }
 
-.header.lp-centralized .header-right {
-    display: none;
+
+.header.lp-centralized .header-left {
+    order: 2;
 }
 
+.header.lp-centralized .header-right {
+    order: 3;
+}
 
 /* FIM: Estilos aplicados apenas na LP CENTRALIZADA */
 
@@ -278,14 +329,10 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
     justify-content: center;
 }
 
-.header-right .external-link {
-    border-radius: 6px;
-    transition: background-color 250ms ease;
-    text-decoration: underline;
-}
-
-.header-right .external-link:hover {
-    background-color: #f4f4f4;
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .header-right > div .q-btn {
@@ -294,6 +341,59 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 .header-right .btn-share .q-icon {
     font-size: 1.35rem;
+}
+
+.header-right .q-btn-dropdown {
+    transition: all 250ms ease;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn) {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn .block),
+.header-right .q-btn-dropdown :deep(.q-btn .q-icon)
+{
+    color: #3d4c5f;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn:first-child) {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn:first-child:hover) {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    background-color: #f8fafc !important;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn:last-child) {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-left: 0px;
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn) {
+    color: #000;
+    text-transform: initial;
+    font-size: clamp(11px, 3.5vw, 13px);
+}
+
+.header-right .q-btn-dropdown :deep(.q-btn:last-child) {
+    background-color: #f8fafc !important;
+}
+
+
+.header-right .q-btn-dropdown .q-btn:first-child {
+    border-radius: 6px;
+    transition: background-color 250ms ease;
+
+}
+
+.header-right .q-btn-dropdown .q-btn:first-child:hover {
+    background-color: #f4f4f4;
 }
 
 .q-form {
@@ -318,6 +418,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 :deep(.q-field--outlined .q-field__control) {
     background-color: #f4f4f4;
+    border-radius: 6px;
 }
 
 :deep(.q-field--outlined .q-field__control:before) {
@@ -326,15 +427,17 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
 .logo {
     width: var(--width__logo-mobile);
-}
-
-.external-link :deep(span) {
-    text-transform: initial;
-    font-size: clamp(12px, 3.5vw, 15px);
+    cursor: pointer;
 }
 
 .external-link.text-primary {
     color: var(--primary-custom-color) !important;
+}
+
+.dropdown-list-lp .q-btn {
+    font-weight: 400;
+    text-transform: initial;
+    color: #3d4c5f;
 }
 
 @media ( max-width: 767px ) {
@@ -363,10 +466,6 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
         padding: 1rem;
     }
 
-    .header-right {
-        display: block;
-    }
-
     .logo {
         width: var(--width__logo-desktop);
     }
@@ -389,6 +488,10 @@ onUnmounted(() => document.removeEventListener('keydown', handleEscapeKey))
 
     .header.lp-centralized .header-center {
         order: 2;
+    }
+
+    .header.lp-centralized .header-right {
+        order: 3;
     }
 }
 </style>

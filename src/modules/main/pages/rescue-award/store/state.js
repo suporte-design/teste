@@ -16,4 +16,5 @@ export default {
   gift_card_departments: [],
   pre_paid_card_info: {},
   reward_elegible: {},
+  pre_paid_card_options: [],
 };

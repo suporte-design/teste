@@ -47,6 +47,7 @@ h4, p, span{
 
 h4 {
     font-size: clamp(14px, 3.9vw, 25px);
+    color: #3d4c5f;
 }
 
 h4 span:last-child {

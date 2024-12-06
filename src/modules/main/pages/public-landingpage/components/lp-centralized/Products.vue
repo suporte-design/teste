@@ -358,9 +358,9 @@ const goToStore = ( linkStore ) => {
   text-align: center;
   padding: 0.3rem 3rem;
   border-radius: 100px;
-  font-weight: 500;
+  font-weight: 400;
   color: #121212;
-  border: 1px solid rgba(7, 6, 6, 0.24);
+  border: 1px solid #cbd5e1;
   cursor: pointer;
 }
 
