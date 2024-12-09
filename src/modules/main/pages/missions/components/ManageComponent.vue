@@ -20,6 +20,7 @@
       @click="showModal('show')"
     />
   </div>
+
   <q-item-label
     lines="1"
     :class="{
@@ -44,9 +45,17 @@
       color="red-7"
       class="text-uppercase q-pa-sm"
       :label="
-        showDeadlineBadge(data.partner_start_current_step, getCurrentStep())
+        showDeadlineBadge(
+          data.partner_start_current_step,
+          getCurrentStep(),
+          data.mission.end_at
+        )
       "
-      v-if="getCurrentStep().when_date || getCurrentStep().when_integer"
+      v-if="
+        getCurrentStep().when_date ||
+        getCurrentStep().when_integer ||
+        data.mission.end_at
+      "
     />
     <q-space />
     <template v-for="(action, i) in actionsConfig()" :key="i">
