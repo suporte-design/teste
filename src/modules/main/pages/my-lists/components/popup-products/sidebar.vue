@@ -335,7 +335,12 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
 <style scoped>
 .filter {
     position: relative;
-    scrollbar-width: none
+    overflow-y: auto;
+    padding: 0px 0.2rem
+}
+
+.filter::-webkit-scrollbar {
+    width: 0.4rem;
 }
 
 .filters {
@@ -433,7 +438,6 @@ onBeforeUnmount(() => document.body.classList.add('theme-light-dark'));
     .filter {
         -webkit-overflow-scrolling: touch !important; /* Ativa a rolagem com inércia no Safari */
         height: 100%;
-        overflow: auto;
     }
 }
 

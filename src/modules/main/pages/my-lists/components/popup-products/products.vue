@@ -225,8 +225,12 @@ try {
 <style scoped lang="scss">
 .section-products {
     height: 100vh;
-    overflow: auto;
-    scrollbar-width: none;
+    overflow-y: auto;
+}
+
+
+.section-products::-webkit-scrollbar {
+    width: 0.4rem;
 }
 
 .mobile {
