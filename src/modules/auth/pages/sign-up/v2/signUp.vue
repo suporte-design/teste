@@ -93,9 +93,10 @@ const whenValidatedBlacklisted = (values) => {
   storeSignUp(values)
     .then(async () => {
       if (
-        approved_status.value == 0 ||
-        approved_status.value == "null" ||
-        approved_status.value == null
+        (approved_status.value == 0 ||
+          approved_status.value == "null" ||
+          approved_status.value == null) &&
+        "step3" in sign_up_skeleton.value.messages
       ) {
         inRequest.value = false;
         show_completed_register.value = true;
