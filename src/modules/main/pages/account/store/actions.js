@@ -397,7 +397,7 @@ export const fetchSendAndUpdateChallenge = ({ dispatch }, payload) => {
     services.account
       .sendAndUpdateChallenge({}, payload)
       .then((res) => {
-        dispatch("setChallengeCode", res.challenge_hash);
+        dispatch("setChallengeCode", res);
         resolve();
       })
       .catch((error) => {
@@ -425,8 +425,17 @@ export const fetchSendChallenge = ({ dispatch }, payload) => {
 // eslint-disable-next-line no-empty-pattern
 export const fetchValidateChallenge = ({}, payload) => {
   return new Promise((resolve, reject) => {
-    services.account
-      .validateChallenge({}, payload)
+    /**
+     * Essa lógica é usada no cenário de alteração de email, pois a key usada no back, deve ser o novo email
+     * que está encriptado na resposta do serviço /api/challenge/{type}/sendAndUpdate/
+     */
+    const hasSecret = "secret" in payload;
+
+    const validateChallengeService = hasSecret
+      ? services.account.validateChallengeWhenChange
+      : services.account.validateChallenge;
+
+    validateChallengeService({}, payload)
       .then((response) => {
         resolve(response);
       })
