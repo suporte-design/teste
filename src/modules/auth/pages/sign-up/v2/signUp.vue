@@ -92,7 +92,11 @@ const whenValidatedBlacklisted = (values) => {
   bar.value.start();
   storeSignUp(values)
     .then(async () => {
-      if (approved_status.value == 0 || approved_status.value == "null") {
+      if (
+        approved_status.value == 0 ||
+        approved_status.value == "null" ||
+        approved_status.value == null
+      ) {
         inRequest.value = false;
         show_completed_register.value = true;
       } else {
