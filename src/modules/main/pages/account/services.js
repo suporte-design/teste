@@ -91,6 +91,12 @@ export default {
     baseURL: baseUrlXmailing,
   }),
 
+  validateChallengeWhenChange: () => ({
+    method: "GET",
+    url: "api/challenge/{type}/validate/{hash}/{code}/{secret}",
+    baseURL: baseUrlXmailing,
+  }),
+
   sendChallengeExt: () => ({
     method: "GET",
     url: "api/challengeExt/{type}/send/{hash}/{value}",

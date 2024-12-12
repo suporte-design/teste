@@ -118,7 +118,11 @@ export const getMoment = (date) => moment(date, "DD/MM/YYYY"),
       ? t("missions.end_in", { value: diffDays })
       : t("missions.end_today");
 
-export const showDeadlineBadge = (start_current_step, currentStep) => {
+export const showDeadlineBadge = (
+  start_current_step,
+  currentStep,
+  missionEndAt
+) => {
   const today = moment().format("DD/MM/YYYY");
 
   if (currentStep.when_date) {
@@ -132,6 +136,12 @@ export const showDeadlineBadge = (start_current_step, currentStep) => {
         currentStep.when_integer,
         "days"
       ),
+      diffDays = getDiffDays(deadline, today);
+
+    return getBadgeMessage(diffDays);
+  }
+  if (missionEndAt) {
+    const deadline = moment(missionEndAt).format("DD/MM/YYYY"),
       diffDays = getDiffDays(deadline, today);
 
     return getBadgeMessage(diffDays);

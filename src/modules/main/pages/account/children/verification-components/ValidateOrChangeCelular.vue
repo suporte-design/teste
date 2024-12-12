@@ -47,7 +47,7 @@
             <q-card-section class="q-pt-none" v-if="!isValidCelular">
               <div
                 class="bg-red-2 q-pa-md text-justify q-mb-md"
-                style="border-radius: 5px;"
+                style="border-radius: 5px"
                 v-html="$t(errorMessage)"
               />
             </q-card-section>
@@ -68,7 +68,7 @@
             <q-card-section class="q-pt-none q-mt-md">
               <div
                 class="bg-grey-4 q-pa-md text-justify q-mb-md"
-                style="border-radius: 5px;"
+                style="border-radius: 5px"
                 v-html="
                   $t('account.validate_or_change.celular.label_step_2', {
                     value: newCelular
@@ -89,18 +89,16 @@
               >
                 <span
                   @click="resend"
-                  :style="
-                    `cursor: ${
-                      inTime > 0 ? 'wait' : 'pointer'
-                    }; font-size: 0.9em;`
-                  "
+                  :style="`cursor: ${
+                    inTime > 0 ? 'wait' : 'pointer'
+                  }; font-size: 0.9em;`"
                   >Não recebeu o código? Clique aqui para reenviar.</span
                 >
                 {{ inTime ? `(${inTime}s)` : "" }}
               </div>
             </q-card-section>
             <q-card-section class="bg-grey-3 q-ma-md default-rounded">
-              <div class="q-pa-xs text-justify" style="font-size: .95em;">
+              <div class="q-pa-xs text-justify" style="font-size: 0.95em">
                 Está com dificuldades? Envie um email para
                 <b>suporte@flip.net.br</b> e ajudaremos você.
               </div>
@@ -195,11 +193,22 @@ export default {
 
     const submit = () => {
       in_request_update.value = true;
-      fetchValidateChallenge({
-        type: "sms",
-        code: code.value,
-        hash: challenge_code.value,
-      })
+
+      const data =
+        typeof challenge_code.value == "object"
+          ? {
+              type: "sms",
+              code: code.value,
+              hash: challenge_code.value.challenge_hash,
+              secret: challenge_code.value.secret_key,
+            }
+          : {
+              type: "sms",
+              code: code.value,
+              hash: challenge_code.value,
+            };
+
+      fetchValidateChallenge(data)
         .then((res) => {
           if (res.validated == true) {
             notifySuccess(
