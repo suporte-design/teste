@@ -83,20 +83,23 @@
   </q-card-section>
 
   <q-dialog v-model="disapprovedModal">
-    <q-card>
-      <q-card-section
-        class="q-pt-none q-ma-md q-pa-md default-rounded bg-grey-4"
-      >
-        <q-card-section align="center " class="q-pa-none">
-          <q-spinner-comment color="grey-8" size="5em" />
-        </q-card-section>
-        <div class="q-mt-md q-mb-sm">
-          {{ disapprovedMsg }}
-        </div>
+    <q-card style="width: 480px !important">
+      <q-card-section class="row q-pb-none">
+        <q-img
+          :src="partner.logo"
+          class="q-mr-auto q-ml-auto"
+          style="width: 180px"
+        />
       </q-card-section>
+      <q-card-section class="q-ma-md q-pa-md default-rounded bg-grey-3">
+        <div class="q-mt-md q-mb-sm" v-html="disapprovedMsg" />
+      </q-card-section>
+      <div class="q-mt-md q-mb-sm q-ma-md">
+        Ficou com dúvidas? Entre em contato com <b class="text-blue-8">suporte@flip.net.br</b>
+      </div>
 
-      <q-card-actions align="right">
-        <q-btn flat label="OK" color="primary" v-close-popup />
+      <q-card-actions align="right" class="q-pt-none">
+        <q-btn flat label="Fechar" color="black" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -133,6 +136,7 @@ export default defineComponent({
       in_request = ref(false),
       disapprovedModal = ref(false),
       disapprovedMsg = ref(""),
+      disapprovedContact = ref(""),
       hasLoginRoute = ref(""),
       recaptchaErrorMessage = ref(false),
       hasOtherSignUp = ref("application");
@@ -176,7 +180,8 @@ export default defineComponent({
         })
         .catch((error) => {
           if ("disapproved" in error.errors) {
-            disapprovedMsg.value = error.errors.disapproved.pop();
+            disapprovedMsg.value = error.errors.disapproved[0];
+            disapprovedContact.value = error.errors.disapproved[1];
             disapprovedModal.value = true;
           } else {
             showFailMessages(error.errors);
@@ -239,6 +244,7 @@ export default defineComponent({
       initialValues,
       hasOtherSignUp,
       disapprovedMsg,
+      disapprovedContact,
       disapprovedModal,
       onSubmit,
       redirectToSignUp,
