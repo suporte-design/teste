@@ -95,7 +95,8 @@
         <div class="q-mt-md q-mb-sm" v-html="disapprovedMsg" />
       </q-card-section>
       <div class="q-mt-md q-mb-sm q-ma-md">
-        Ficou com dúvidas? Entre em contato com <b class="text-blue-8">suporte@flip.net.br</b>
+        Ficou com dúvidas? Entre em contato com
+        <b class="text-blue-8">suporte@flip.net.br</b>
       </div>
 
       <q-card-actions align="right" class="q-pt-none">
@@ -136,7 +137,6 @@ export default defineComponent({
       in_request = ref(false),
       disapprovedModal = ref(false),
       disapprovedMsg = ref(""),
-      disapprovedContact = ref(""),
       hasLoginRoute = ref(""),
       recaptchaErrorMessage = ref(false),
       hasOtherSignUp = ref("application");
@@ -179,16 +179,16 @@ export default defineComponent({
           } else router.push({ name: "dashboard" });
         })
         .catch((error) => {
-          if ("disapproved" in error.errors) {
-            disapprovedMsg.value = error.errors.disapproved[0];
-            disapprovedContact.value = error.errors.disapproved[1];
+          if ("reproved" in error.errors) {
+            disapprovedMsg.value = error.errors.reproved[0];
+            disapprovedModal.value = true;
+          } else if ("analysis" in error.errors) {
+            disapprovedMsg.value = error.errors.analysis[0];
             disapprovedModal.value = true;
           } else {
             showFailMessages(error.errors);
             actions.setFieldValue("password", "");
-
             const isRecaptchaError = error.errors?.recaptcha_response;
-
             recaptchaErrorMessage.value =
               isRecaptchaError.length > 0 &&
               isRecaptchaError[0].includes("Recaptcha")
@@ -244,7 +244,6 @@ export default defineComponent({
       initialValues,
       hasOtherSignUp,
       disapprovedMsg,
-      disapprovedContact,
       disapprovedModal,
       onSubmit,
       redirectToSignUp,
