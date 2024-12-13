@@ -56,7 +56,6 @@
             v-html="'Seleciona ao menos uma opção.'"
           />
         </template>
-        <pre>{{ field }}</pre>
       </div>
     </div>
   </div>
