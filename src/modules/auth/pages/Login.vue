@@ -83,20 +83,24 @@
   </q-card-section>
 
   <q-dialog v-model="disapprovedModal">
-    <q-card>
-      <q-card-section
-        class="q-pt-none q-ma-md q-pa-md default-rounded bg-grey-4"
-      >
-        <q-card-section align="center " class="q-pa-none">
-          <q-spinner-comment color="grey-8" size="5em" />
-        </q-card-section>
-        <div class="q-mt-md q-mb-sm">
-          {{ disapprovedMsg }}
-        </div>
+    <q-card style="width: 480px !important">
+      <q-card-section class="row q-pb-none">
+        <q-img
+          :src="partner.logo"
+          class="q-mr-auto q-ml-auto"
+          style="width: 180px"
+        />
       </q-card-section>
+      <q-card-section class="q-ma-md q-pa-md default-rounded bg-grey-3">
+        <div class="q-mt-md q-mb-sm" v-html="disapprovedMsg" />
+      </q-card-section>
+      <div class="q-mt-md q-mb-sm q-ma-md">
+        Ficou com dúvidas? Entre em contato com
+        <b class="text-blue-8">suporte@flip.net.br</b>
+      </div>
 
-      <q-card-actions align="right">
-        <q-btn flat label="OK" color="primary" v-close-popup />
+      <q-card-actions align="right" class="q-pt-none">
+        <q-btn flat label="Fechar" color="black" v-close-popup />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -175,15 +179,16 @@ export default defineComponent({
           } else router.push({ name: "dashboard" });
         })
         .catch((error) => {
-          if ("disapproved" in error.errors) {
-            disapprovedMsg.value = error.errors.disapproved.pop();
+          if ("reproved" in error.errors) {
+            disapprovedMsg.value = error.errors.reproved[0];
+            disapprovedModal.value = true;
+          } else if ("analysis" in error.errors) {
+            disapprovedMsg.value = error.errors.analysis[0];
             disapprovedModal.value = true;
           } else {
             showFailMessages(error.errors);
             actions.setFieldValue("password", "");
-
             const isRecaptchaError = error.errors?.recaptcha_response;
-
             recaptchaErrorMessage.value =
               isRecaptchaError.length > 0 &&
               isRecaptchaError[0].includes("Recaptcha")
