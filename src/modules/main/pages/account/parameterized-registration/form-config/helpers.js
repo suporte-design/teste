@@ -43,15 +43,23 @@ export function formatData(data) {
   return formattedData;
 }
 
+export const customFields = [
+  "custom_field_1",
+  "custom_field_2",
+  "custom_field_3",
+];
+
 export const formatCustomFormData = (data) => {
-  // Cria um objeto com os dados do formulário
+  // Cria um objeto com os dados do formulÃ¡rio
   const formDataObject = Object.entries(data).reduce((obj, [key, value]) => {
     if (value) {
       obj[key] =
         typeof value === "object" && !Array.isArray(value)
-          ? value.value
+          ? customFields.includes(key)
+            ? value.label
+            : value.value
           : Array.isArray(value)
-          ? value.map((item) => item)
+          ? value.map((item) => item.label).join(", ")
           : value;
     }
     return obj;
