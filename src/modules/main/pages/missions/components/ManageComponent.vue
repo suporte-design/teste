@@ -173,10 +173,13 @@ const isContentReceivedOrApproved = (currentStep) =>
 
 const uploadBtn = () => {
   const currentStep = getCurrentStep();
+  const isContentToBeImproved =
+    currentStep.content[0].status === "Content_to_be_improved";
 
   if (status.status !== "approved") return false;
   if (!Object.keys(currentStep).length) return true;
-  if (isExpired(currentStep.when_date)) return false;
+  if (isExpired(currentStep.when_date))
+    return isContentToBeImproved ? true : false;
 
   return (
     !currentStep.content.length || !isContentReceivedOrApproved(currentStep)
