@@ -73,6 +73,7 @@
               :autoinit="true"
             />
 
+            <!--
             <div
               v-if="
                 credits_under_analysis ||
@@ -108,6 +109,7 @@
                 />
               </span>
             </div>
+            -->
 
             <div
               v-if="link === 'sales'"
@@ -127,11 +129,7 @@
 
             <div
               class="text-small-info q-mt-sm"
-              v-if="
-                link !== 'sales' &&
-                !credits_under_analysis &&
-                identifier !== 'points_expired_or_expires'
-              "
+              v-if="link !== 'sales' && !credits_under_analysis"
               :style="{ color: colorFeeling[feeling] }"
             >
               <q-icon name="expand_less" />
@@ -169,7 +167,7 @@
 
 <script setup>
 import RickshawChart from "@/modules/main/pages/home/components/rickshawChart";
-import { toMoney } from "../../../../../shared/helpers/numbersManipulation";
+// import { toMoney } from "../../../../../shared/helpers/numbersManipulation";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import tooltip from "../../../components/tooltip.vue";
 import Vue3autocounter from "vue3-autocounter";

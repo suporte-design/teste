@@ -233,15 +233,15 @@ export const rewardWidgets = (state, getters, rootState, rootGetter) => {
   if (points_expired || points_expire_soon) {
     data.push({
       ...baseConf,
-      title: "dashboard.reward_points_expired",
+      title: "dashboard.reward_points_expired_soon",
       icon: "expired.png",
       identifier: "points_expired_or_expires",
       classes: ["widget-points-expired-or-expires"],
-      value: points_expired,
+      value: points_expire_soon,
       sub_label: "(nos próximos 3 meses)",
-      reward_points_expired_soon: points_expire_soon,
+      reward_points_expired_soon: "",
       type: "number",
-      tooltip_message: "dashboard.tooltip_message.reward_points_expired",
+      tooltip_message: "dashboard.tooltip_message.reward_points_expired_soon",
       button_title: "",
       button_icon: "",
     });
