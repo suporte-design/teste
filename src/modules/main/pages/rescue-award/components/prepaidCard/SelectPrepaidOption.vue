@@ -148,7 +148,7 @@ onMounted(() => {
 }
 
 .my-card {
-  min-height: 330px;
+  min-height: 325px;
 
   .img {
     width: 200px;
