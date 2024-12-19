@@ -44,11 +44,12 @@
           dense
           icon="close"
           v-close-popup
+          style="margin-top: -10px;"
           class="text-red text-weight-bolder"
         />
       </q-card-section>
 
-      <div class="text-uppercase text-grey-8 q-ml-md" style="margin-top: -30px">
+      <div class="text-uppercase text-grey-8 q-ml-md" style="margin-top: -20px">
         Selecione uma opção
       </div>
 
@@ -70,26 +71,26 @@
                   v-html="card.fornecedor_nome"
                 />
                 <div
-                  class="text-subtitle text-grey-8"
+                  class="text-subtitle text-grey-8 text-justify"
+                  style="font-size: 10pt;"
                   v-html="card.description"
                 />
               </q-card-section>
-
-              <q-card-actions align="center" class="q-pt-none">
-                <RewardPrepaidCardComponent
-                  :card_prefix="card.card_prefix"
-                  :fornecedor_nome="card.fornecedor_nome"
-                  :allow="card.allow"
-                  :option="option"
-                  :doc_pend="doc_pend"
-                  :recuse_in_request="in_request"
-                  :data="data"
-                  :disableRescue="
-                    canRescueValue() === false || doc_pend.unfilled == 1
-                  "
-                />
-              </q-card-actions>
             </q-card>
+            <div class="q-pa-md" style="margin-top: -60px">
+              <RewardPrepaidCardComponent
+                :card_prefix="card.card_prefix"
+                :fornecedor_nome="card.fornecedor_nome"
+                :allow="card.allow"
+                :option="option"
+                :doc_pend="doc_pend"
+                :recuse_in_request="in_request"
+                :data="data"
+                :disableRescue="
+                  canRescueValue() === false || doc_pend.unfilled == 1
+                "
+              />
+            </div>
           </div>
         </div>
       </q-card-section>
@@ -147,6 +148,8 @@ onMounted(() => {
 }
 
 .my-card {
+  min-height: 330px;
+
   .img {
     width: 200px;
     height: 180px;
