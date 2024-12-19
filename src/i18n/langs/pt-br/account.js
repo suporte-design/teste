@@ -60,7 +60,7 @@ export default {
     "Agora seus dados estão em análise, fique atento ao seu e-mail, pois te notificaremos assim que forem validados.",
 
   perfil_analyzing:
-    "Fique atento ao seu e-mail, pois você será notificado através dele assim que o seu cadastro for aprovado.",
+    "Estamos avaliando seus dados e em breve retornaremos. Fique atento ao seu E-mail.",
 
   validate_or_change: {
     email: {
