@@ -44,7 +44,7 @@
           dense
           icon="close"
           v-close-popup
-          style="margin-top: -10px;"
+          style="margin-top: -10px"
           class="text-red text-weight-bolder"
         />
       </q-card-section>
@@ -68,11 +68,11 @@
               <q-card-section>
                 <div
                   class="text-uppercase text-weight-bolder text-black"
-                  v-html="card.fornecedor_nome"
+                  v-html="card.card_title"
                 />
                 <div
                   class="text-subtitle text-grey-8 text-justify"
-                  style="font-size: 10pt;"
+                  style="font-size: 10pt"
                   v-html="card.description"
                 />
               </q-card-section>
