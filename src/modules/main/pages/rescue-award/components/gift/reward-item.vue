@@ -282,7 +282,7 @@
     <v-card
       :item="item"
       :data="data"
-      :disabled="data.point < item.preco"
+      :disabled="data.amount < item.preco"
       v-on:openModal="openModal"
       @click="returnButtonEnable()"
       v-on:openDetails="openDetails"
@@ -307,12 +307,9 @@ import rewardConfirmationModalComponent from "@/modules/main/components/rewardCo
 import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import VCard from "@/modules/main/components/v-card";
 import { ref, defineComponent } from "vue";
-
-const { useActions } = createNamespacedHelpers("rescue_award"),
-  { useGetters } = createNamespacedHelpers("auth");
+import { useActions, useGetters } from "vuex-composition-helpers";
 
 export default defineComponent({
   name: "RewardItem",
@@ -357,14 +354,16 @@ export default defineComponent({
       confirm = ref(""),
       ableSendButtom = ref([true, true]);
 
-    const { emailHidden, userEmail } = useGetters({
-        emailHidden: "userEmailHidden",
-        userEmail: "userEmail",
-      }),
-      { rescueReward, fetchReward } = useActions([
-        "rescueReward",
-        "fetchReward",
-      ]);
+      const { emailHidden, userEmail, getRewardInfo } = useGetters({
+        emailHidden: "auth/userEmailHidden",
+        userEmail: "auth/userEmail",
+        getRewardInfo: "rescue_award/getRewardInfo"
+      });
+
+    const { rescueReward, fetchReward } = useActions({
+      rescueReward: "rescue_award/rescueReward",
+      fetchReward: "rescue_award/fetchReward"
+    });
 
     const openModal = (item) => {
         itemSelected.value = item;
@@ -378,14 +377,20 @@ export default defineComponent({
 
     const onSubmit = () => {
       if (canRescueValue()) {
+
+        const amount = parseFloat(itemSelected.value.preco_btdi * getRewardInfo.value?.conversion_reference);
+
+        if ( !amount ) return console.error('Amount sem valor ao coletar GiftCard');
+
         let data = {
           partner_email: email.value,
           finantial_value: parseFloat(itemSelected.value.preco),
-          amount: parseFloat(itemSelected.value.preco_btdi),
+          amount: amount,
           reward_option_id: props.data.option.reward_option_id,
           external_id: itemSelected.value.codigo,
           quantity: 1,
         };
+
         rescueReward(data)
           .then(() => {
             fetchReward().then(() => {
