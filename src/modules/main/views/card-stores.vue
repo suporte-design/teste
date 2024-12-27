@@ -1,5 +1,5 @@
 <template>
-  <q-btn dense flat class="no-wrap" v-if="!isFlipnetCompany">
+  <q-btn dense flat class="no-wrap" v-if="canDisplayCardStores">
     <div class="row no-wrap items-center">
       <q-icon name="shopping_bag" />
       <template v-if="$q.screen.width > 900">
@@ -80,10 +80,11 @@ const $q = useQuasar();
 
 const tabs = ref("store_0");
 
-const { links, menu_params, isFlipnetCompany } = useGetters({
+const { links, menu_params, isFlipnetCompany, getPartnerSlug } = useGetters({
     links: "partner/getStoreLinks",
     menu_params: "views/getCardLink",
     isFlipnetCompany: "partner/isFlipnetCompany",
+    getPartnerSlug: "partner/getPartnerSlug"
   }),
   { fetchParametersByKeys } = useActions({
     fetchParametersByKeys: "views/fetchParametersByKeys",
@@ -93,6 +94,8 @@ const { links, menu_params, isFlipnetCompany } = useGetters({
 const menuOffset = computed(() => {
   return $q.screen.lt.md ? [50, 10] : [0, 10];
 });
+
+const canDisplayCardStores = computed(() => !isFlipnetCompany.value && getPartnerSlug.value !== "sodimac")
 
 const getName = (link) => {
     if (typeof link === "string") {

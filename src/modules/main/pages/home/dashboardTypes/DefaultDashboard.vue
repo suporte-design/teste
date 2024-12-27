@@ -1,6 +1,7 @@
 <template>
   <div v-if="initialized">
     <div>
+      
       <div class="q-mb-lg">
         <ClustersAndShareComponent
           v-if="showCluster && oneOrMoreEnabledPartiesCluster"
@@ -13,70 +14,75 @@
 
       <widgets-container class="q-mt-lg default-card-border" />
 
-      <div v-if="dashboard_mode === 'commission'">
-        <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+      <div v-if="partner.slug !== 'sodimac'">
+
+        <div v-if="dashboard_mode === 'commission'">
+          <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+            <div class="col-8">
+              <my-store class="full-height default-card-border" />
+            </div>
+            <div class="col-4">
+              <voucher class="full-height default-card-border" />
+            </div>
+          </div>
+          <div class="row dash-grid q-mt-lg q-col-gutter-sm">
+            <div class="col-8">
+              <products class="full-height default-card-border" />
+            </div>
+            <div class="col-4">
+              <invite class="full-height default-card-border" />
+            </div>
+          </div>
+          <div class="row dash-grid q-mt-lg q-col-gutter-sm">
+            <div :class="{ 'col-8': hasSpread, 'col-12': !hasSpread }">
+              <graph class="full-height default-card-border" />
+            </div>
+            <div class="col-4" v-if="hasSpread">
+              <share-now class="full-height default-card-border" />
+            </div>
+          </div>
+        </div>
+  
+        <div v-else>
+          <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+            <div class="col-8">
+              <my-store class="full-height default-card-border" />
+            </div>
+            <div class="col-4">
+              <voucher class="full-height default-card-border" />
+            </div>
+          </div>
+          <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
+            <div class="col-8">
+              <last-points-released />
+            </div>
+            <div class="col-4">
+              <invite class="full-height default-card-border" />
+            </div>
+          </div>
+        </div>
+  
+        <show-up
+          v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
+        />
+        <!---
+        <checklist-banner />
+      -->
+  
+        <div class="row dash-grid q-col-gutter-sm q-mt-lg" id="dash-last-row">
           <div class="col-8">
-            <my-store class="full-height default-card-border" />
+            <checklists />
+          </div>
+          <div class="col-4 hidden">
+            <drive />
           </div>
           <div class="col-4">
-            <voucher class="full-height default-card-border" />
+            <visitors-box-component />
           </div>
         </div>
-        <div class="row dash-grid q-mt-lg q-col-gutter-sm">
-          <div class="col-8">
-            <products class="full-height default-card-border" />
-          </div>
-          <div class="col-4">
-            <invite class="full-height default-card-border" />
-          </div>
-        </div>
-        <div class="row dash-grid q-mt-lg q-col-gutter-sm">
-          <div :class="{ 'col-8': hasSpread, 'col-12': !hasSpread }">
-            <graph class="full-height default-card-border" />
-          </div>
-          <div class="col-4" v-if="hasSpread">
-            <share-now class="full-height default-card-border" />
-          </div>
-        </div>
+
       </div>
 
-      <div v-else>
-        <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-          <div class="col-8">
-            <my-store class="full-height default-card-border" />
-          </div>
-          <div class="col-4">
-            <voucher class="full-height default-card-border" />
-          </div>
-        </div>
-        <div class="row dash-grid full-height q-mt-lg q-col-gutter-sm">
-          <div class="col-8">
-            <last-points-released />
-          </div>
-          <div class="col-4">
-            <invite class="full-height default-card-border" />
-          </div>
-        </div>
-      </div>
-
-      <show-up
-        v-if="partner.slug != 'insiderstore' && partner.slug != 'maccosmetics'"
-      />
-      <!---
-      <checklist-banner />
-    -->
-
-      <div class="row dash-grid q-col-gutter-sm q-mt-lg" id="dash-last-row">
-        <div class="col-8">
-          <checklists />
-        </div>
-        <div class="col-4 hidden">
-          <drive />
-        </div>
-        <div class="col-4">
-          <visitors-box-component />
-        </div>
-      </div>
     </div>
   </div>
   <firstAcessTutorial />
