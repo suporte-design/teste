@@ -45,6 +45,7 @@
           style="max-width: 350px"
           :rules="[(value) => checkPrePaidCardNumber(value, card_prefix)]"
         />
+
       </div>
       <q-toggle
         v-model="wasRead"
@@ -104,23 +105,43 @@ const props = defineProps({
 
 const emit = defineEmits(["submitForm"]);
 
-const { partner } = useGetters({
+const { partner, getRewardInfo } = useGetters({
   partner: "account/getPartnerAccount",
+  getRewardInfo: "rescue_award/getRewardInfo"
 });
 
 const cardNumber = ref(""),
   wasRead = ref(true);
 
-const onSubmit = (selected) => {
+const onSubmit = () => {
+  const conversionReference = getRewardInfo.value?.conversion_reference;
+  const { preco_btdi, preco, codigo } = props.selectedOption;
+
+  if ( !conversionReference ) return console.error('conversion_reference sem valor');
+  if ( !preco_btdi ) return console.error('preco_btdi sem valor');
+  if ( !preco ) return console.error('preco sem valor');
+  if ( !codigo ) return console.error('codigo sem valor');
+
+
+  const amount = parseFloat(preco_btdi * conversionReference);
+  const tax = parseFloat((preco_btdi - preco).toFixed(2))
+
+  if ( !amount ) return console.error('Houve um erro ao calcular amount');
+
   let data = {
     quantity: 1,
-    external_id: selected.codigo,
-    amount: parseFloat(selected.preco_btdi),
-    finantial_value: parseFloat(selected.preco),
+    external_id: codigo,
+    amount,
+    conversion: conversionReference,
+    finantial_value: parseFloat(preco),
+    tax,
     partner_email: partner.value.email_principal,
     acesso_card: cardNumber.value.replace(/\s/g, ""),
     reward_option_id: props.data.option.reward_option_id,
   };
+
+  console.log('RecarregarCartãoPréPagoPayload', data)
+
   emit("submitForm", data);
 };
 </script>

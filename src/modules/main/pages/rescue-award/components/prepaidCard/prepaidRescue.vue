@@ -89,24 +89,42 @@ const props = defineProps({
 
 const emit = defineEmits(["submitForm"]);
 
-const { partner, getPrePaidCardElegible } = useGetters({
+const { partner, getPrePaidCardElegible, getRewardInfo } = useGetters({
   partner: "account/getPartnerAccount",
   getPrePaidCardElegible: "rescue_award/getPrePaidCardElegible",
+  getRewardInfo: "rescue_award/getRewardInfo"
 });
 
 const group = ref(0),
   cardNumber = ref(""),
   wasRead = ref(true);
 
-const onSubmit = (selected) => {
+const onSubmit = () => {
+  const conversionReference = getRewardInfo.value?.conversion_reference;
+  const { codigo, preco_btdi, preco } = props.selectedOption;
+
+  if ( !conversionReference ) return console.error('conversion_reference sem valor');
+  if ( !preco_btdi ) return console.error('preco_btdi sem valor');
+  if ( !preco ) return console.error('preco sem valor');
+  if ( !codigo ) return console.error('codigo sem valor');
+
+  const amount = parseFloat(preco_btdi * conversionReference);
+  const tax = parseFloat((preco_btdi - preco).toFixed(2))
+
+  if ( !amount ) return console.error('Houve um erro ao calcular amount');
+
   let data = {
     quantity: 1,
-    external_id: selected.codigo,
-    amount: parseFloat(selected.preco_btdi),
-    finantial_value: parseFloat(selected.preco),
+    external_id: codigo,
+    amount,
+    conversion: conversionReference,
+    finantial_value: parseFloat(preco),
+    tax,
     partner_email: partner.value.email_principal,
     reward_option_id: props.data.option.reward_option_id,
   };
+
+  console.log('ReceberUmNovoCartaoPrePagoPayload', data)
 
   emit("submitForm", data);
 };

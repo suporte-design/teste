@@ -378,18 +378,29 @@ export default defineComponent({
     const onSubmit = () => {
       if (canRescueValue()) {
 
-        const amount = parseFloat(itemSelected.value.preco_btdi * getRewardInfo.value?.conversion_reference);
+        const conversionReference = getRewardInfo.value?.conversion_reference;
+        const { preco_btdi, preco, codigo } = itemSelected.value
 
-        if ( !amount ) return console.error('Amount sem valor ao coletar GiftCard');
+        if ( !conversionReference ) return console.error('conversion_reference sem valor');
+        if ( !preco_btdi ) return console.error('preco_btdi sem valor');
+        if ( !preco ) return console.error('preco sem valor');
+        if ( !codigo ) return console.error('codigo sem valor');
+
+        const amount = parseFloat(preco_btdi * conversionReference);
+
+        if ( !amount ) return console.error('Erro ao calcular Amount');
 
         let data = {
           partner_email: email.value,
-          finantial_value: parseFloat(itemSelected.value.preco),
-          amount: amount,
+          finantial_value: parseFloat(preco),
+          amount,
+          conversion: conversionReference,
           reward_option_id: props.data.option.reward_option_id,
-          external_id: itemSelected.value.codigo,
+          external_id: codigo,
           quantity: 1,
         };
+
+        console.log('Payload para trade-points', data)
 
         rescueReward(data)
           .then(() => {
