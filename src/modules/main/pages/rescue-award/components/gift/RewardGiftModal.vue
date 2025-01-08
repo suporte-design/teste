@@ -20,7 +20,7 @@
             v-html="
               $t('my_points.award.select_u_option', {
                 type: option.title,
-                value: toMoneyLabel(data.point.toFixed(2)),
+                value: toMoneyLabel(data.amount.toFixed(2)),
               })
             "
           ></div>
@@ -31,7 +31,7 @@
         </q-bar>
         <q-card-section>
           <reward-card-information
-            :data="data.point.toFixed(2)"
+            :data="option.value.toFixed(2)"
             v-if="!disabled"
           />
           <div
@@ -222,9 +222,9 @@ export default {
       text_search = ref(""),
       suplierFilter = ref(""),
       categoryFilter = ref(""),
-      valueWithTax = ref(props.data.point.toFixed(2));
+      valueWithTax = ref(props.data.amount.toFixed(2));
 
-    const searchParams = ref({ preco_ate: props.data.point.toFixed(2) });
+    const searchParams = ref({ preco_ate: props.data.amount.toFixed(2) });
 
     const filterGifts = async () => {
       loading.value = true;
@@ -307,7 +307,6 @@ export default {
       toMoneyLabel,
       suplierFilter,
       categoryFilter,
-
       getGiftCards,
       getGiftCardCategories,
       getGiftCardDepartments,

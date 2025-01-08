@@ -79,6 +79,9 @@ export const getRewardsTotalPages = ({ all_rewards }) => {
  */
 export const getRewardOptions = ({ reward_info }) => reward_info.options || [];
 
+
+export const getRewardInfo = ({ reward_info }) => reward_info;
+
 /**
  * @param {*} rewards_closed
  * @returns

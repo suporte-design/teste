@@ -282,7 +282,7 @@
     <v-card
       :item="item"
       :data="data"
-      :disabled="data.point < item.preco"
+      :disabled="data.amount < item.preco"
       v-on:openModal="openModal"
       @click="returnButtonEnable()"
       v-on:openDetails="openDetails"
@@ -307,12 +307,9 @@ import rewardConfirmationModalComponent from "@/modules/main/components/rewardCo
 import { emailMatchValidation } from "@/shared/helpers/validationHelper";
 import { toMoneyLabel } from "@/shared/helpers/numbersManipulation";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
-import { createNamespacedHelpers } from "vuex-composition-helpers";
 import VCard from "@/modules/main/components/v-card";
 import { ref, defineComponent } from "vue";
-
-const { useActions } = createNamespacedHelpers("rescue_award"),
-  { useGetters } = createNamespacedHelpers("auth");
+import { useActions, useGetters } from "vuex-composition-helpers";
 
 export default defineComponent({
   name: "RewardItem",
@@ -357,14 +354,16 @@ export default defineComponent({
       confirm = ref(""),
       ableSendButtom = ref([true, true]);
 
-    const { emailHidden, userEmail } = useGetters({
-        emailHidden: "userEmailHidden",
-        userEmail: "userEmail",
-      }),
-      { rescueReward, fetchReward } = useActions([
-        "rescueReward",
-        "fetchReward",
-      ]);
+      const { emailHidden, userEmail, getRewardInfo } = useGetters({
+        emailHidden: "auth/userEmailHidden",
+        userEmail: "auth/userEmail",
+        getRewardInfo: "rescue_award/getRewardInfo"
+      });
+
+    const { rescueReward, fetchReward } = useActions({
+      rescueReward: "rescue_award/rescueReward",
+      fetchReward: "rescue_award/fetchReward"
+    });
 
     const openModal = (item) => {
         itemSelected.value = item;
@@ -378,14 +377,31 @@ export default defineComponent({
 
     const onSubmit = () => {
       if (canRescueValue()) {
+
+        const conversionReference = getRewardInfo.value?.conversion_reference;
+        const { preco_btdi, preco, codigo } = itemSelected.value
+
+        if ( !conversionReference ) return console.error('conversion_reference sem valor');
+        if ( !preco_btdi ) return console.error('preco_btdi sem valor');
+        if ( !preco ) return console.error('preco sem valor');
+        if ( !codigo ) return console.error('codigo sem valor');
+
+        const amount = parseFloat(preco_btdi * conversionReference);
+
+        if ( !amount ) return console.error('Erro ao calcular Amount');
+
         let data = {
           partner_email: email.value,
-          finantial_value: parseFloat(itemSelected.value.preco),
-          amount: parseFloat(itemSelected.value.preco_btdi),
+          finantial_value: parseFloat(preco),
+          amount,
+          conversion: conversionReference,
           reward_option_id: props.data.option.reward_option_id,
-          external_id: itemSelected.value.codigo,
+          external_id: codigo,
           quantity: 1,
         };
+
+        console.log('Payload para trade-points', data)
+
         rescueReward(data)
           .then(() => {
             fetchReward().then(() => {

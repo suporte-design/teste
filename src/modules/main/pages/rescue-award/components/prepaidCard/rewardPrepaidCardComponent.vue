@@ -182,7 +182,7 @@ const confirmModal = (values) => {
 const openModal = async () => {
   await prePaidCardRescue({
     fornecedor_nome: props.fornecedor_nome,
-    value: props.option.total_points,
+    value: props.option.value,
     tipo_produto: props.allow,
   }).then(() => {
     setPrepaidAndRechargeOptions();
