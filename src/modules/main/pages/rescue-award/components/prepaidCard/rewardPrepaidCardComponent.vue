@@ -156,14 +156,16 @@ const { t } = useI18n(),
 
 const { getPrePaidCardInfo } = useGetters({
     getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
-  }),
-  { rescueReward, fetchReward, prePaidCardRescue, fetchCanRescuePaidCard } =
-    useActions({
+});
+
+const { 
+  rescueReward, fetchReward, prePaidCardRescue, fetchCanRescuePaidCard 
+} = useActions({
       rescueReward: "rescue_award/rescueReward",
       fetchReward: "rescue_award/fetchReward",
       prePaidCardRescue: "rescue_award/prePaidCardRescue",
       fetchCanRescuePaidCard: "rescue_award/fetchCanRescuePaidCard",
-    });
+});
 
 const options = [0, 1].map((item) => ({
   label: t(`my_points.reward_pre_paid_card.op${item}label`),
@@ -206,30 +208,27 @@ const setPrepaidAndRechargeOptions = () => {
   else group.value = 0;
 };
 
-const verifyBtnPlus = (value) => {
+  const verifyBtnPlus = (value) => {
     if (group.value == 0) return value == PrepaidIndexes.value[0];
     else return value == rechargeIndexes.value[0];
-  },
-  verifyBtnRemove = (value) => {
-    const pPaidIndexes = PrepaidIndexes.value;
-    const rIndexes = rechargeIndexes.value;
-    if (group.value == 0) return value == pPaidIndexes[pPaidIndexes.length - 1];
-    else return value == rIndexes[rIndexes.length - 1];
+  }; 
+
+  const verifyBtnRemove = () => {
+    return parseFloat(props.option.min_rescue_value) > parseFloat(currentSelectedOption.value.preco_btdi)
   };
 
 const changeCurrentSelectedOption = (value, addOrRemove) => {
+  console.log('rechargeOptions', rechargeOptions.value)
   const pPaidInfo = PrePaidCardInfo.value,
     rOptions = rechargeOptions.value;
 
   if (group.value == 0) {
     const cIndex = pPaidInfo.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add")
-      currentSelectedOption.value = pPaidInfo[cIndex + 1];
+    if (addOrRemove == "add") currentSelectedOption.value = pPaidInfo[cIndex + 1];
     else currentSelectedOption.value = pPaidInfo[cIndex - 1];
   } else {
     const cIndex = rOptions.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add")
-      currentSelectedOption.value = rOptions[cIndex + 1];
+    if (addOrRemove == "add") currentSelectedOption.value = rOptions[cIndex + 1];
     else currentSelectedOption.value = rOptions[cIndex - 1];
   }
 };
