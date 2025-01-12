@@ -35,7 +35,7 @@
             @click="
               changeCurrentSelectedOption(currentSelectedOption.preco, 'add')
             "
-            :disabled="verifyBtnRemove(currentSelectedOption.preco)"
+            :disabled="canDisableButton(currentSelectedOption.preco)"
           />
           <q-btn
             flat
@@ -199,6 +199,7 @@ const setPrepaidAndRechargeOptions = () => {
   rechargeOptions.value = getPrePaidCardInfo.value.filter(
     (e) => e.tipo_produto == "RECARGA"
   );
+
   PrepaidIndexes.value = PrePaidCardInfo.value.map((e) => e.preco);
   rechargeIndexes.value = rechargeOptions.value.map((e) => e.preco);
 
@@ -213,19 +214,44 @@ const setPrepaidAndRechargeOptions = () => {
     else return value == rechargeIndexes.value[0];
   }; 
 
-  const verifyBtnRemove = () => {
-    return parseFloat(props.option.min_rescue_value) > parseFloat(currentSelectedOption.value.preco_btdi)
+  const canDisableButton = () => {
+    const pPaidIndexes = PrepaidIndexes.value;
+    const rIndexes = rechargeIndexes.value;
+    const { preco_btdi, preco } = currentSelectedOption.value
+
+    if (group.value == 0) {
+
+      const pricePreviousOption = parseFloat(pPaidIndexes[pPaidIndexes.length - 1]);
+
+      if ( preco == pricePreviousOption ) return true;
+
+      return parseFloat(props.option.min_rescue_value) > parseFloat(preco_btdi)
+
+    } else {
+
+      const pricePreviousOption = parseFloat(rIndexes[rIndexes.length - 1]);
+      
+      if ( preco == pricePreviousOption ) return true;
+
+      return parseFloat(props.option.min_rescue_value) > parseFloat(preco_btdi)
+
+    }
   };
 
 const changeCurrentSelectedOption = (value, addOrRemove) => {
-  console.log('rechargeOptions', rechargeOptions.value)
   const pPaidInfo = PrePaidCardInfo.value,
     rOptions = rechargeOptions.value;
 
+     console.log('min_rescue_value1', value)
+
   if (group.value == 0) {
     const cIndex = pPaidInfo.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add") currentSelectedOption.value = pPaidInfo[cIndex + 1];
-    else currentSelectedOption.value = pPaidInfo[cIndex - 1];
+    if (addOrRemove == "add") {
+      currentSelectedOption.value = pPaidInfo[cIndex + 1];
+    } else {
+      currentSelectedOption.value = pPaidInfo[cIndex - 1];
+    }
+    
   } else {
     const cIndex = rOptions.findIndex((e) => e.preco == value);
     if (addOrRemove == "add") currentSelectedOption.value = rOptions[cIndex + 1];
