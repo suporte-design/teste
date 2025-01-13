@@ -242,8 +242,6 @@ const changeCurrentSelectedOption = (value, addOrRemove) => {
   const pPaidInfo = PrePaidCardInfo.value,
     rOptions = rechargeOptions.value;
 
-     console.log('min_rescue_value1', value)
-
   if (group.value == 0) {
     const cIndex = pPaidInfo.findIndex((e) => e.preco == value);
     if (addOrRemove == "add") {
