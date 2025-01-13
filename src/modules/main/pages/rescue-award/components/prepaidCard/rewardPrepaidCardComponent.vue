@@ -244,11 +244,9 @@ const changeCurrentSelectedOption = (value, addOrRemove) => {
 
   if (group.value == 0) {
     const cIndex = pPaidInfo.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add") {
-      currentSelectedOption.value = pPaidInfo[cIndex + 1];
-    } else {
-      currentSelectedOption.value = pPaidInfo[cIndex - 1];
-    }
+    
+    if (addOrRemove == "add") currentSelectedOption.value = pPaidInfo[cIndex + 1];
+    else currentSelectedOption.value = pPaidInfo[cIndex - 1];
     
   } else {
     const cIndex = rOptions.findIndex((e) => e.preco == value);
