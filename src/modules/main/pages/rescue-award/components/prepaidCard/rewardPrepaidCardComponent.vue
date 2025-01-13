@@ -35,7 +35,7 @@
             @click="
               changeCurrentSelectedOption(currentSelectedOption.preco, 'add')
             "
-            :disabled="verifyBtnRemove(currentSelectedOption.preco)"
+            :disabled="canDisableButton(currentSelectedOption.preco)"
           />
           <q-btn
             flat
@@ -156,14 +156,16 @@ const { t } = useI18n(),
 
 const { getPrePaidCardInfo } = useGetters({
     getPrePaidCardInfo: "rescue_award/getPrePaidCardInfo",
-  }),
-  { rescueReward, fetchReward, prePaidCardRescue, fetchCanRescuePaidCard } =
-    useActions({
+});
+
+const { 
+  rescueReward, fetchReward, prePaidCardRescue, fetchCanRescuePaidCard 
+} = useActions({
       rescueReward: "rescue_award/rescueReward",
       fetchReward: "rescue_award/fetchReward",
       prePaidCardRescue: "rescue_award/prePaidCardRescue",
       fetchCanRescuePaidCard: "rescue_award/fetchCanRescuePaidCard",
-    });
+});
 
 const options = [0, 1].map((item) => ({
   label: t(`my_points.reward_pre_paid_card.op${item}label`),
@@ -197,6 +199,7 @@ const setPrepaidAndRechargeOptions = () => {
   rechargeOptions.value = getPrePaidCardInfo.value.filter(
     (e) => e.tipo_produto == "RECARGA"
   );
+
   PrepaidIndexes.value = PrePaidCardInfo.value.map((e) => e.preco);
   rechargeIndexes.value = rechargeOptions.value.map((e) => e.preco);
 
@@ -206,15 +209,33 @@ const setPrepaidAndRechargeOptions = () => {
   else group.value = 0;
 };
 
-const verifyBtnPlus = (value) => {
+  const verifyBtnPlus = (value) => {
     if (group.value == 0) return value == PrepaidIndexes.value[0];
     else return value == rechargeIndexes.value[0];
-  },
-  verifyBtnRemove = (value) => {
+  }; 
+
+  const canDisableButton = () => {
     const pPaidIndexes = PrepaidIndexes.value;
     const rIndexes = rechargeIndexes.value;
-    if (group.value == 0) return value == pPaidIndexes[pPaidIndexes.length - 1];
-    else return value == rIndexes[rIndexes.length - 1];
+    const { preco_btdi, preco } = currentSelectedOption.value
+
+    if (group.value == 0) {
+
+      const pricePreviousOption = parseFloat(pPaidIndexes[pPaidIndexes.length - 1]);
+
+      if ( preco == pricePreviousOption ) return true;
+
+      return parseFloat(props.option.min_rescue_value) > parseFloat(preco_btdi)
+
+    } else {
+
+      const pricePreviousOption = parseFloat(rIndexes[rIndexes.length - 1]);
+      
+      if ( preco == pricePreviousOption ) return true;
+
+      return parseFloat(props.option.min_rescue_value) > parseFloat(preco_btdi)
+
+    }
   };
 
 const changeCurrentSelectedOption = (value, addOrRemove) => {
@@ -223,13 +244,13 @@ const changeCurrentSelectedOption = (value, addOrRemove) => {
 
   if (group.value == 0) {
     const cIndex = pPaidInfo.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add")
-      currentSelectedOption.value = pPaidInfo[cIndex + 1];
+    
+    if (addOrRemove == "add") currentSelectedOption.value = pPaidInfo[cIndex + 1];
     else currentSelectedOption.value = pPaidInfo[cIndex - 1];
+    
   } else {
     const cIndex = rOptions.findIndex((e) => e.preco == value);
-    if (addOrRemove == "add")
-      currentSelectedOption.value = rOptions[cIndex + 1];
+    if (addOrRemove == "add") currentSelectedOption.value = rOptions[cIndex + 1];
     else currentSelectedOption.value = rOptions[cIndex - 1];
   }
 };

@@ -103,6 +103,8 @@ const props = defineProps({
   },
 })
 
+console.log('rewardINfo', props.option, props.data)
+
 const emit = defineEmits(["submitForm"]);
 
 const { partner, getRewardInfo } = useGetters({
