@@ -7,9 +7,8 @@
   >
     <div
       class="q-pa-lg bg-grey-3 q-mb-md text-weight-medium text-justify"
-      v-html="$t('account.company_data.disclaimer')"
+      v-html="$t('account.company_data.info')"
     />
-
     <Form
       class="q-gutter-md q-mt-lg"
       :initial-values="initialValues"
@@ -46,11 +45,12 @@
             </template>
           </q-input>
         </Field>
+        <q-toggle v-if="isCurrentlyPartnerPF" v-model="acceptModel" :label="acceptLabel" />
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
           outline
-          color="grey"
+          color="white"
           type="submit"
           :loading="in_request"
           :disable="in_request"
@@ -61,7 +61,6 @@
     </Form>
   </q-intersection>
 </template>
-
 <script>
 import {
   build,
@@ -75,7 +74,7 @@ import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 
 export default {
   name: "CompanyData",
@@ -87,10 +86,13 @@ export default {
   },
 
   setup() {
-    const in_request = ref(false),
-      { partner } = useGetters({
-        partner: "account/getPartnerAccount",
-      });
+    const in_request = ref(false);
+    const acceptModel = ref(false);
+    const acceptLabel = "Estou ciente que ao salvar, meu cadastro será convertido de PF para PJ."
+    const { partner, getUser } = useGetters({
+      partner: "account/getPartnerAccount",
+      getUser: "auth/getUser"
+    });
 
     const fieldsDefinitions = {
       fantasy_name: "pj_fantasia",
@@ -114,12 +116,25 @@ export default {
         fetchUserAction: "auth/fetchUserAction",
       });
 
+    const isCurrentlyPartnerPF = computed(() => getUser.value?.partner?.pf_pj === "PF")
+
     const onSubmit = (values) => {
+
+      if ( !acceptModel.value && isCurrentlyPartnerPF.value ) {
+        return notifyError(
+          'Para prosseguir, confirme que está ciente da alteração de PF para PJ',
+          true,
+          'bottom'
+        )
+      }
+
       let payload = getFormValuesChanged(
         fieldsDefinitions,
         initialValues,
         values
       );
+
+      payload.pf_pj = "PJ"
 
       if (Object.keys(payload).length > 0) {
         in_request.value = true;
@@ -149,7 +164,15 @@ export default {
       structureForm,
       fieldsDefinitions,
       onSubmit,
+      acceptModel,
+      acceptLabel,
+      isCurrentlyPartnerPF
     };
   },
 };
 </script>
+<style scoped>
+  :deep(.q-toggle__label.q-anchor--skip) {
+    font-size: clamp(0.85rem, 3.5vw, 0.95rem)
+  }
+</style>
