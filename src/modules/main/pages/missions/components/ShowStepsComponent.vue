@@ -151,7 +151,7 @@
                   >
                     <p>{{ $t("missions.no_contents") }}</p>
                     <q-btn
-                      v-if="!isExpired(d.when_date)"
+                      v-if="showUploadBtn()"
                       :icon="'upload'"
                       color="primary"
                       label="Enviar Conteúdo"
@@ -170,11 +170,15 @@
 </template>
 
 <script setup>
-import { getTargetIcon, getFinishDate } from "../helpers/script_helpers";
+import {
+  getTargetIcon,
+  getFinishDate,
+  isMissionStepExpired,
+} from "../helpers/script_helpers";
 import UploadedContentComponent from "./UploadedContentComponent.vue";
 import { defineProps, defineEmits } from "vue";
 
-defineProps({
+const props = defineProps({
   data: {
     type: Array,
     required: true,
@@ -195,6 +199,10 @@ defineProps({
     type: Number,
     required: true,
   },
+  mission: {
+    type: Object,
+    required: true,
+  },
 });
 
 const emit = defineEmits(["sendContent"]);
@@ -211,17 +219,21 @@ const getIcon = (id, current) => {
 const currentStep = (id, data) => data.find((d) => d.id === id);
 const sendContent = () => emit("sendContent");
 
-function isExpired(inputDate) {
-  // Verifica se a data de entrada é null ou undefined
-  if (!inputDate) return false;
+const showUploadBtn = () => {
+  const currentStepData = currentStep(props.current, props.data);
+  const isContentToBeImproved = currentStepData.content.length
+    ? currentStepData.content[0].status === "Content_to_be_improved"
+    : false;
 
-  const inputDateTime = new Date(inputDate);
-
-  if (isNaN(inputDateTime)) return false;
-
-  const currentDateTime = new Date();
-  return inputDateTime < currentDateTime;
-}
+  return isContentToBeImproved
+    ? true
+    : isMissionStepExpired(
+        props.data.partner_start_current_step,
+        props.mission.end_at,
+        currentStepData.when_date,
+        currentStepData.when_integer
+      );
+};
 </script>
 
 <style lang="scss" scoped>
