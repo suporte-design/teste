@@ -157,3 +157,18 @@ export const getFinishDate = (date, integer, start_current_step) => {
     });
   }
 };
+
+export const isMissionStepExpired = (
+  missionStartAt,
+  missionEndAt,
+  currentStepEndAt,
+  currentStepWhenInt
+) => {
+  if (currentStepWhenInt) {
+    const deadline = moment(missionStartAt).add(currentStepWhenInt, "days");
+    return moment(deadline).isBefore(moment());
+  } else if (currentStepEndAt) {
+    return moment(currentStepEndAt).isBefore(moment());
+  }
+  return moment(missionEndAt).isBefore(moment());
+};

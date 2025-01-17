@@ -80,6 +80,7 @@
     :progressLabel="progressLabel"
     :current="data.current_mission_steps"
     :start_current_step="data.partner_start_current_step"
+    :mission="data.mission"
     @sendContent="closeModalAndSendContent()"
   />
   <exit-mission-component v-model="exitMission" :data="data" />
@@ -94,6 +95,7 @@
 
 <script setup>
 import {
+  isMissionStepExpired,
   showDeadlineBadge,
   getBadgePaticipantColor,
 } from "../helpers/script_helpers";
@@ -167,36 +169,36 @@ const getCurrentStep = () =>
     ? mission.steps.find((e) => e.id == current_mission_steps)
     : mission.steps[0];
 
-const isContentReceivedOrApproved = (currentStep) =>
-  currentStep.content[0].status === "Content_received" ||
-  currentStep.content[0].status === "Content_approved";
+const isContentReceivedOrApproved = (currentStep) => {
+  if (!currentStep.content.length) return false;
+  return (
+    currentStep.content[0].status === "Content_received" ||
+    currentStep.content[0].status === "Content_approved"
+  );
+};
 
 const uploadBtn = () => {
   const currentStep = getCurrentStep();
-  const isContentToBeImproved =
-    currentStep.content[0].status === "Content_to_be_improved";
+  const isContentToBeImproved = currentStep.content.length
+    ? currentStep.content[0].status === "Content_to_be_improved"
+    : false;
 
   if (status.status !== "approved") return false;
   if (!Object.keys(currentStep).length) return true;
-  if (isExpired(currentStep.when_date))
+  if (
+    isMissionStepExpired(
+      props.data.partner_start_current_step,
+      mission.end_at,
+      currentStep.when_date,
+      currentStep.when_integer
+    )
+  )
     return isContentToBeImproved ? true : false;
 
   return (
     !currentStep.content.length || !isContentReceivedOrApproved(currentStep)
   );
 };
-
-function isExpired(inputDate) {
-  // Verifica se a data de entrada é null ou undefined
-  if (!inputDate) return false;
-
-  const inputDateTime = new Date(inputDate);
-
-  if (isNaN(inputDateTime)) return false;
-
-  const currentDateTime = new Date();
-  return inputDateTime < currentDateTime;
-}
 
 const download_signed_term = ref(false);
 
