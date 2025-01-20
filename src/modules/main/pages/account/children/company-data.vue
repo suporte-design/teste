@@ -7,8 +7,23 @@
   >
     <div
       class="q-pa-lg bg-grey-3 q-mb-md text-weight-medium text-justify"
-      v-html="$t('account.company_data.info')"
-    />
+    > 
+
+    
+
+    <div 
+      class="card-attention text-white q-pa-md"
+    >
+      <div>
+        <q-icon name="info" size="1.3rem" />
+        <h4 class="color-white">Atenção</h4>
+      </div>
+      <p 
+        v-html="$t('account.company_data.info')" 
+      />
+    </div>
+
+    </div>
     <Form
       class="q-gutter-md q-mt-lg"
       :initial-values="initialValues"
@@ -45,6 +60,17 @@
             </template>
           </q-input>
         </Field>
+        <template v-for="(cnae, i) in cnaesGroups" :key="i">
+          <div class="q-mt-sm text-bold text-pink-4" v-html="cnae.title" />
+          <q-option-group
+            color="pink-4"
+            type="checkbox"
+            v-model="cnae.model"
+            :options="cnae.options"
+            class="option-group"
+            v-on:update:model-value="clearOtherCnaes(i)"
+          />
+        </template>
         <q-toggle v-if="isCurrentlyPartnerPF" v-model="acceptModel" :label="acceptLabel" />
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
@@ -89,9 +115,16 @@ export default {
     const in_request = ref(false);
     const acceptModel = ref(false);
     const acceptLabel = "Estou ciente que ao salvar, meu cadastro será convertido de PF para PJ."
-    const { partner, getUser } = useGetters({
+    const { partner, getUser, signup_cnaes } = useGetters({
       partner: "account/getPartnerAccount",
-      getUser: "auth/getUser"
+      getUser: "auth/getUser",
+      signup_cnaes: "getSignUpCnaes",
+    });
+
+    
+    const { updateUserPartnerAction } = useActions({
+      updateUserPartnerAction: "account/updateUserPartnerAction",
+      fetchUserAction: "auth/fetchUserAction",
     });
 
     const fieldsDefinitions = {
@@ -109,14 +142,23 @@ export default {
       partner.value
     );
 
-    const { updateUserPartnerAction } = useActions({
-        updateUserPartnerAction: "account/updateUserPartnerAction",
-      }),
-      { fetchUserAction } = useActions({
-        fetchUserAction: "auth/fetchUserAction",
-      });
-
     const isCurrentlyPartnerPF = computed(() => getUser.value?.partner?.pf_pj === "PF")
+
+    const cnaesGroups = ref(formatCnaes(signup_cnaes.value));
+
+    function formatCnaes(cnaes) {
+      return Object.values(cnaes).map((cnae, i) => {
+        return {
+          title: t("signup.cnaes." + i),
+          type: t("signup.cnaes.type." + i),
+          options: cnae.map((e) => ({
+            label: e.description,
+            value: e.external_id,
+          })),
+          model: [],
+        };
+      });
+    }
 
     const onSubmit = (values) => {
 
@@ -166,13 +208,39 @@ export default {
       onSubmit,
       acceptModel,
       acceptLabel,
-      isCurrentlyPartnerPF
+      isCurrentlyPartnerPF,
+      cnaesGroups
     };
   },
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
   :deep(.q-toggle__label.q-anchor--skip) {
     font-size: clamp(0.85rem, 3.5vw, 0.95rem)
+  }
+
+  p {
+    margin: 0px
+  }
+
+  .card-attention {
+    border-radius: 4px; 
+    background: #d63031;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 0px;
+      padding: 0px
+    }
+
+    p {
+      font-weight: 400;
+    }
   }
 </style>
