@@ -45,7 +45,7 @@ export default {
     success: "Documento enviado com sucesso!",
   },
   company_data: {
-    title: "Dados da Empresa",
+    title: "Dados da minha Empresa",
     info: `Ao preencher estes dados, seu cadastro será automaticamente alterado de Pessoa Física (PF) para Pessoa Jurídica (PJ). <strong>Essa ação não pode ser desfeita.</strong>`,
   },
   pending_docs_message:

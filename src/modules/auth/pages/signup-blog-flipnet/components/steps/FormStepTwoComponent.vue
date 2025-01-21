@@ -26,9 +26,16 @@
         </template>
       </template>
 
-      <template v-if="partnerType == 'pj'">
-        <FormCnaesComponent @getCnaes="setCnaes" />
-      </template>
+      <Suspense>
+        <template #default>
+          <FormCnaesComponent v-if="partnerType == 'pj'" @getCnaes="setCnaes" />
+        </template>
+        <template #fallback>
+          <FormCnaesSkeleton />
+        </template>
+      </Suspense>
+
+      
     </div>
     
     <ErrorMessageComponent 
@@ -57,6 +64,7 @@ import { onMounted, defineProps, watch, ref, defineEmits, defineAsyncComponent }
 
 import FormInputComponent from "../FormInputComponent.vue";
 import FormCnaesComponent from "../FormCnaesComponent.vue";
+import FormCnaesSkeleton from "@/modules/auth/pages/signup-blog-flipnet/components/skeletons/CnaesComponentSkeleton.vue"
 import FormActionsComponent from "../FormActionsComponent.vue";
 const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
 

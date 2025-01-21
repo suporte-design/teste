@@ -1,32 +1,48 @@
 <template>
-  <template v-for="(cnae, i) in cnaesGroups" :key="i">
-    <div class="q-mt-sm text-bold text-pink-4" v-html="cnae.title" />
-    <q-option-group
-      color="pink-4"
-      type="checkbox"
-      v-model="cnae.model"
-      :options="cnae.options"
-      class="option-group"
-      v-on:update:model-value="clearOtherCnaes(i)"
-    />
-  </template>
+  <div v-if="cnaesGroups">
+    <template v-for="(cnae, i) in cnaesGroups" :key="i">
+      <div class="q-mt-sm text-bold text-pink-4 list-title" v-html="cnae.title" />
+      <q-option-group
+        :color="checkboxColor"
+        type="checkbox"
+        :size="checkboxSize"
+        v-model="cnae.model"
+        :options="cnae.options"
+        class="option-group"
+        v-on:update:model-value="clearOtherCnaes(i)"
+      />
+    </template>
+  </div>
 </template>
 
 <script setup>
-import { createNamespacedHelpers } from "vuex-composition-helpers";
-import { ref, defineEmits, watch } from "vue";
+import { useActions, useGetters } from "vuex-composition-helpers";
+import { ref, defineEmits, watch, defineProps } from "vue";
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["get-cnaes"]);
+defineProps({
+  checkboxSize: {
+    type: String,
+    default: "md"
+  },
+  checkboxColor: {
+    type: String,
+    default: "pink-4"
+  },
+})
 
-const authNamespace = createNamespacedHelpers("auth");
 const { t } = useI18n();
 
-const { signup_cnaes } = authNamespace.useGetters({
-  signup_cnaes: "getSignUpCnaes",
+const { signup_cnaes } = useGetters({
+  signup_cnaes: "auth/getSignUpCnaes",
 });
 
-const cnaesGroups = ref(formatCnaes(signup_cnaes.value));
+const { fetchBlogSignUpSkeleton } = useActions({
+  fetchBlogSignUpSkeleton: "auth/fetchBlogSignUpSkeleton"
+})
+
+const cnaesGroups = ref(null);
 
 function formatCnaes(cnaes) {
   return Object.values(cnaes).map((cnae, i) => {
@@ -48,10 +64,22 @@ function clearOtherCnaes(index) {
   });
 }
 
-watch(cnaesGroups.value, (value) => {
+watch(() => signup_cnaes.value, () => {
+  cnaesGroups.value = formatCnaes(signup_cnaes.value);
+})
+
+watch(() => cnaesGroups.value, (value) => {
+  if ( !value ) return;
+
   const cnaes = value.map((cnae) => cnae.model).flat();
   emit("get-cnaes", cnaes);
-});
+}, { deep: true });
+
+try {
+  await fetchBlogSignUpSkeleton("flipnet")
+} catch (error) {
+  console.log('Houve um erro ao buscar os CNAES', error)
+}
 </script>
 
 <style lang="scss" scoped>

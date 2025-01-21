@@ -48,11 +48,10 @@ import { createNamespacedHelpers } from "vuex-composition-helpers";
 import FormTopComponent from "./FormTopComponent.vue";
 import { useReCaptcha } from "vue-recaptcha-v3";
 import { baseFrontUrl } from "@/shared/http/api";
-import { onMounted, ref, defineProps } from "vue";
+import { ref, defineProps } from "vue";
 
 const { useActions, useGetters } = createNamespacedHelpers("auth");
-const { fetchBlogSignUpSkeleton, storeSignUp } = useActions([
-  "fetchBlogSignUpSkeleton",
+const { storeSignUp } = useActions([
   "storeSignUp",
 ]);
 
@@ -185,8 +184,6 @@ const getFormStepComponent = (stepId) => {
 
   return stepComponents[stepId] || null;
 };
-
-onMounted(() => fetchBlogSignUpSkeleton("flipnet"));
 </script>
 
 <style lang="scss" scoped>

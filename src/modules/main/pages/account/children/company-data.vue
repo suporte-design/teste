@@ -9,9 +9,12 @@
       class="q-pa-lg bg-grey-3 q-mb-md text-weight-medium text-justify"
     > 
 
-    
 
+    <div v-if="isCurrentlyPartnerPF" class="q-pa-sm"> 
+      Atualizar dados da minha empresa
+    </div>
     <div 
+      v-else
       class="card-attention text-white q-pa-md"
     >
       <div>
@@ -54,24 +57,31 @@
             :counter="!!structure.maxlength"
             :maxlength="structure.maxlength"
             :stack-label="structure['stack-label']"
+            :disable="!!(structure.name == 'document_pj' && value)"
           >
             <template v-slot:before>
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
         </Field>
-        <template v-for="(cnae, i) in cnaesGroups" :key="i">
-          <div class="q-mt-sm text-bold text-pink-4" v-html="cnae.title" />
-          <q-option-group
-            color="pink-4"
-            type="checkbox"
-            v-model="cnae.model"
-            :options="cnae.options"
-            class="option-group"
-            v-on:update:model-value="clearOtherCnaes(i)"
-          />
-        </template>
-        <q-toggle v-if="isCurrentlyPartnerPF" v-model="acceptModel" :label="acceptLabel" />
+        
+        <Suspense>
+          <template #default>
+            <FormCnaesComponent checkboxSize="sm" checkboxColor="dark" @getCnaes="setCnaes" />
+          </template>
+          <template #fallback>
+            <FormCnaesSkeleton />
+          </template>
+        </Suspense>
+
+        <div class="instructions" v-if="!isCurrentlyPartnerPF">
+          <h6 class="text-subtitle1">Instruções:</h6>
+          <ul>
+            <li v-for="(instruction, index) in instructions" :key="index" v-html="instruction" />
+          </ul>
+        </div>
+
+        <!-- <q-toggle v-if="isCurrentlyPartnerPF" v-model="acceptModel" :label="acceptLabel" /> -->
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
         <q-btn
@@ -87,140 +97,169 @@
     </Form>
   </q-intersection>
 </template>
-<script>
+<script setup>
 import {
   build,
-  labels,
   getStructure,
   getMappedFields,
   buildInitialValues,
   getFormValuesChanged,
 } from "@/shared/form-presets";
-import { notifyError, notifySuccess } from "@/shared/helpers/notify";
+import { notifyError } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
-import PageTitle from "@/modules/main/components/page-title";
 import { Field, Form } from "vee-validate";
-import { ref, computed } from "vue";
+import { ref, computed, defineAsyncComponent } from "vue";
+import { useQuasar } from "quasar";
 
-export default {
-  name: "CompanyData",
+import PageTitle from "@/modules/main/components/page-title";
+import FormCnaesSkeleton from "@/modules/auth/pages/signup-blog-flipnet/components/skeletons/CnaesComponentSkeleton.vue"
+const FormCnaesComponent = defineAsyncComponent(() => 
+  import("@/modules/auth/pages/signup-blog-flipnet/components/FormCnaesComponent")
+)
+const DialogConfirmComponent = defineAsyncComponent(() => 
+  import("./company-data/DialogConfirmPFToPJChange.vue")
+);
 
-  components: {
-    PageTitle,
-    Field,
-    Form,
-  },
+const $q = useQuasar();
 
-  setup() {
-    const in_request = ref(false);
-    const acceptModel = ref(false);
-    const acceptLabel = "Estou ciente que ao salvar, meu cadastro será convertido de PF para PJ."
-    const { partner, getUser, signup_cnaes } = useGetters({
-      partner: "account/getPartnerAccount",
-      getUser: "auth/getUser",
-      signup_cnaes: "getSignUpCnaes",
-    });
+const cnaesData = ref([]);
+const in_request = ref(false);
+// const acceptModel = ref(false);
+// const acceptLabel = "Estou ciente que ao salvar, meu cadastro será convertido de PF para PJ.";
+const instructions = [
+  `Ao prosseguir, você estará convertendo a sua conta PF em PJ, esta ação não pode ser desfeita.
+  <a class="cursor-pointer" 
+  target="_blank" 
+  href="https://mag.flip.net.br/blog/vale-a-pena-abrir-seu-mei-sendo-criador-de-conteudo/">
+  Entenda os benefícios desta ação clicando aqui
+  </a>`,
+  "Caso sua empresa não atenda um ou mais requisitos, você poderá continuar recebendo como pessoa física.",
+  "A sua empresa deverá emitir nota fiscal com CNAE compatível, você pode checar a lista de CNAES clicando aqui.",
+  "Você deverá ser sócio da empresa informada, os seu nome e CPF serão usados como nome do contato principal.",
+  "É premissa para o recebimento de valores, a emissão de nota fiscal, haverá área especifica para upload ao final de cada período que será informada oportunamente.",
+  "Ao prosseguir, você deve aceitar novamente os termos de uso da plataforma.",
+  "Escolher um ou mais CNAES",
+]
 
-    
-    const { updateUserPartnerAction } = useActions({
-      updateUserPartnerAction: "account/updateUserPartnerAction",
-      fetchUserAction: "auth/fetchUserAction",
-    });
+const { partner, getUser } = useGetters({
+  partner: "account/getPartnerAccount",
+  getUser: "auth/getUser",
+});
 
-    const fieldsDefinitions = {
-      fantasy_name: "pj_fantasia",
-      social_name: "pj_razaosocial",
-      document_pj: "pj_cnpj",
-    };
+const { fetchBlogSignUpSkeleton } = useActions({
+  fetchBlogSignUpSkeleton: "auth/fetchBlogSignUpSkeleton"
+});
 
-    const structureForm = getStructure(Object.keys(fieldsDefinitions)),
-      schema = build(getMappedFields(Object.keys(fieldsDefinitions)));
-
-    let initialValues = buildInitialValues(
-      fieldsDefinitions,
-      structureForm,
-      partner.value
-    );
-
-    const isCurrentlyPartnerPF = computed(() => getUser.value?.partner?.pf_pj === "PF")
-
-    const cnaesGroups = ref(formatCnaes(signup_cnaes.value));
-
-    function formatCnaes(cnaes) {
-      return Object.values(cnaes).map((cnae, i) => {
-        return {
-          title: t("signup.cnaes." + i),
-          type: t("signup.cnaes.type." + i),
-          options: cnae.map((e) => ({
-            label: e.description,
-            value: e.external_id,
-          })),
-          model: [],
-        };
-      });
-    }
-
-    const onSubmit = (values) => {
-
-      if ( !acceptModel.value && isCurrentlyPartnerPF.value ) {
-        return notifyError(
-          'Para prosseguir, confirme que está ciente da alteração de PF para PJ',
-          true,
-          'bottom'
-        )
-      }
-
-      let payload = getFormValuesChanged(
-        fieldsDefinitions,
-        initialValues,
-        values
-      );
-
-      payload.pf_pj = "PJ"
-
-      if (Object.keys(payload).length > 0) {
-        in_request.value = true;
-
-        updateUserPartnerAction(payload)
-          .then(() => {
-            initialValues = values;
-            notifySuccess("actions.data_changed_success");
-          })
-          .catch(({ errors, message }) => {
-            const notify = (error) => notifyError(error, false);
-            if (errors) Object.values(errors).forEach(notify);
-            if (message) notify(message);
-          })
-          .finally(() => {
-            in_request.value = false;
-            fetchUserAction();
-          });
-      } else notifySuccess("actions.data_changed_success");
-    };
-
-    return {
-      labels,
-      schema,
-      in_request,
-      initialValues,
-      structureForm,
-      fieldsDefinitions,
-      onSubmit,
-      acceptModel,
-      acceptLabel,
-      isCurrentlyPartnerPF,
-      cnaesGroups
-    };
-  },
+const fieldsDefinitions = {
+  fantasy_name: "pj_fantasia",
+  social_name: "pj_razaosocial",
+  document_pj: "pj_cnpj",
 };
+
+const structureForm = getStructure(Object.keys(fieldsDefinitions));
+const schema = build(getMappedFields(Object.keys(fieldsDefinitions)));
+
+let initialValues = buildInitialValues(
+  fieldsDefinitions,
+  structureForm,
+  partner.value
+);
+
+const isCurrentlyPartnerPF = computed(() => getUser.value?.partner?.pf_pj === "PF");
+
+const validateForm = (payload) => {
+
+  if (cnaesData.value.length === 0) return Promise.reject('Para prosseguir, preencha os CNAES')
+
+  if ( Object.keys(payload).length == 0 ) return Promise.reject('Houve um erro no payload')
+
+  return Promise.resolve()
+}
+
+const onSubmit = (values) => {
+  let payload = getFormValuesChanged(fieldsDefinitions, initialValues, values);
+  payload.pf_pj = "PJ";
+
+  // updateUserPartnerAction(payload)
+  //       .then(() => {
+  //         initialValues = values;
+  //         notifySuccess("actions.data_changed_success");
+  //       })
+  //       .catch(({ errors, message }) => {
+  //         const notify = (error) => notifyError(error, false);
+  //         if (errors) Object.values(errors).forEach(notify);
+  //         if (message) notify(message);
+  //       })
+  //       .finally(() => {
+  //         in_request.value = false;
+  //         fetchUserAction();
+  //       });
+
+  validateForm(payload)
+    .then(() => {
+      $q.dialog({
+        component: DialogConfirmComponent,
+        componentProps: {
+          payload: payload
+        }
+      })
+    })
+    .catch((error) => {
+      notifyError(
+        error, true, 'bottom'
+      );
+    })
+};
+
+function setCnaes(emittedCnaes) {
+  cnaesData.value = emittedCnaes;
+}
+
+fetchBlogSignUpSkeleton("flipnet")
 </script>
 <style scoped lang="scss">
   :deep(.q-toggle__label.q-anchor--skip) {
     font-size: clamp(0.85rem, 3.5vw, 0.95rem)
   }
 
+  :deep(.q-checkbox__label) {
+    font-size: clamp(0.85rem, 3.5vw, 0.9rem)
+  }
+
+  :deep(.list-title) {
+    color: #000 !important
+  }
+
   p {
     margin: 0px
+  }
+
+  .instructions {
+    margin-top: 2rem;
+
+    h6 {
+      margin: 0px;
+    }
+
+    ul {
+      display: grid;
+      gap: 0.5rem;
+      counter-reset: item;
+      list-style: none;
+      padding-left: 0px;
+
+      li {
+        counter-increment: item;
+        padding-left: 0.2rem;
+
+        &::before {
+          content: counter(item) ")";
+          padding-right: 0.4rem;
+          font-weight: bold;
+          color: #333;
+        }
+      }
+    }
   }
 
   .card-attention {
