@@ -1,98 +1,96 @@
 <template>
-  <page-title class="q-mb-lg" :title="$t('account.company_data.title')" />
+  <page-title class="q-mb-lg" :title="$t(pageTitleFromI18n)" />
 
-  <q-intersection
-    class="full-height default-shadow default-rounded bg-white full-height-intersection"
-    transition="slide-up"
-  >
-    <div
-      class="q-pa-lg bg-grey-3 q-mb-md text-weight-medium text-justify"
-    > 
+  <q-intersection class="full-height default-shadow default-rounded bg-white full-height-intersection"
+    transition="slide-up">
+    <div class="q-px-lg q-pt-lg q-mb-none text-weight-medium text-justify">
 
 
-    <div v-if="isCurrentlyPartnerPF" class="q-pa-sm"> 
-      Atualizar dados da minha empresa
-    </div>
-    <div 
-      v-else
-      class="card-attention text-white q-pa-md"
-    >
-      <div>
-        <q-icon name="info" size="1.3rem" />
-        <h4 class="color-white">Atenção</h4>
+      <div v-if="isCurrentlyPartnerPF" class="card-attention text-white q-pa-md">
+        <q-list bordered class="rounded-borders text-dark">
+          <q-expansion-item 
+            expand-separator icon="info" 
+            label="Instruções" 
+            color="red"
+            caption="Clique para ler as instruções" 
+            header-class="text-red" 
+            @show="instructionsOpened = true"
+          >
+            <q-card>
+              <q-card-section>
+                <div class="instructions">
+                  <ul>
+                    <li v-for="(instruction, index) in instructions" :key="index" v-html="instruction" />
+                  </ul>
+                </div>
+              </q-card-section>
+            </q-card>
+          </q-expansion-item>
+        </q-list>
       </div>
-      <p 
-        v-html="$t('account.company_data.info')" 
-      />
-    </div>
+
+
 
     </div>
-    <Form
-      class="q-gutter-md q-mt-lg"
-      :initial-values="initialValues"
-      :validation-schema="schema"
+    <Form 
+      class="q-gutter-md" 
+      :initial-values="initialValues" 
+      :validation-schema="schema" 
       @submit="onSubmit"
+      @invalid-submit="onInvalidSubmit"
+      ref="refForm"
     >
       <q-card-section class="row form-inputs-content justify-between">
-        <Field
-          v-for="(structure, key) in structureForm"
-          :key="key"
+        <Field 
+          v-for="(structure, key) in structureForm" :key="key" 
           :name="structure.name"
           v-slot="{ errorMessage, value, field }"
         >
-          <q-input
-            filled
-            clearable
-            bottom-slots
-            v-bind="field"
+          <q-input 
+            filled clearable bottom-slots 
+            v-bind="field" 
             class="q-mb-sm"
             style="width: 100%"
-            :type="structure.type"
-            :mask="structure.mask"
-            :model-value="value"
+            :type="structure.type" 
+            :mask="structure.mask" 
+            :model-value="value" 
             :label="structure.label"
-            :error="!!errorMessage"
-            :error-message="errorMessage"
+            :error="!!errorMessage" 
+            :error-message="errorMessage" 
             :dense="$q.platform.is.mobile"
-            :counter="!!structure.maxlength"
-            :maxlength="structure.maxlength"
+            :counter="!!structure.maxlength" 
+            :maxlength="structure.maxlength" 
             :stack-label="structure['stack-label']"
-            :disable="!!(structure.name == 'document_pj' && value)"
+            :disable="!!(structure.name == 'document_pj' && hasCNPJFromService)"
           >
             <template v-slot:before>
               <q-icon :name="structure.icon" />
             </template>
           </q-input>
+          <span 
+            v-if="structure.name == 'document_pj' && hasCNPJFromService"
+            class="field-pj-notice"
+          >
+            Para alterar seu CNPJ, entre em contato com o nosso suporte
+          </span>
         </Field>
-        
-        <Suspense>
+
+        <q-separator />
+
+        <Suspense v-if="isCurrentlyPartnerPF">
           <template #default>
-            <FormCnaesComponent checkboxSize="sm" checkboxColor="dark" @getCnaes="setCnaes" />
+            <FormCnaesComponent checkboxSize="sm" checkboxColor="dark" @getCnaes="setCnaes" class="q-mt-md" />
           </template>
           <template #fallback>
             <FormCnaesSkeleton />
           </template>
         </Suspense>
 
-        <div class="instructions" v-if="!isCurrentlyPartnerPF">
-          <h6 class="text-subtitle1">Instruções:</h6>
-          <ul>
-            <li v-for="(instruction, index) in instructions" :key="index" v-html="instruction" />
-          </ul>
-        </div>
-
-        <!-- <q-toggle v-if="isCurrentlyPartnerPF" v-model="acceptModel" :label="acceptLabel" /> -->
       </q-card-section>
       <q-card-section class="row q-mt-none q-pt-none">
-        <q-btn
-          outline
-          color="white"
-          type="submit"
-          :loading="in_request"
-          :disable="in_request"
-          :label="$t('global.save')"
-          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg"
-        />
+        <q-btn outline color="white" type="submit" :loading="isSubmitting"
+          :label="isCurrentlyPartnerPF ? 'Continuar' : 'Atualizar'"
+          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg" />
       </q-card-section>
     </Form>
   </q-intersection>
@@ -105,7 +103,8 @@ import {
   buildInitialValues,
   getFormValuesChanged,
 } from "@/shared/form-presets";
-import { notifyError } from "@/shared/helpers/notify";
+import { scrollIntoView } from "@/shared/helpers/scroll.js";
+import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { Field, Form } from "vee-validate";
 import { ref, computed, defineAsyncComponent } from "vue";
@@ -113,26 +112,30 @@ import { useQuasar } from "quasar";
 
 import PageTitle from "@/modules/main/components/page-title";
 import FormCnaesSkeleton from "@/modules/auth/pages/signup-blog-flipnet/components/skeletons/CnaesComponentSkeleton.vue"
-const FormCnaesComponent = defineAsyncComponent(() => 
+const FormCnaesComponent = defineAsyncComponent(() =>
   import("@/modules/auth/pages/signup-blog-flipnet/components/FormCnaesComponent")
 )
-const DialogConfirmComponent = defineAsyncComponent(() => 
+const DialogConfirmComponent = defineAsyncComponent(() =>
   import("./company-data/DialogConfirmPFToPJChange.vue")
 );
 
 const $q = useQuasar();
 
+const refForm = ref(null);
+const isSubmitting = ref(false);
+const instructionsOpened = ref(false);
 const cnaesData = ref([]);
-const in_request = ref(false);
-// const acceptModel = ref(false);
-// const acceptLabel = "Estou ciente que ao salvar, meu cadastro será convertido de PF para PJ.";
 const instructions = [
-  `Ao prosseguir, você estará convertendo a sua conta PF em PJ, esta ação não pode ser desfeita.
-  <a class="cursor-pointer" 
-  target="_blank" 
-  href="https://mag.flip.net.br/blog/vale-a-pena-abrir-seu-mei-sendo-criador-de-conteudo/">
-  Entenda os benefícios desta ação clicando aqui
-  </a>`,
+  `Ao continuar, seu cadastro será alterado de Pessoa Física (PF) para Pessoa Jurídica (PJ). 
+    <strong>Essa ação não pode ser desfeita.</strong>
+   <a class="cursor-pointer" 
+        target="_blank" 
+        href="https://mag.flip.net.br/blog/vale-a-pena-abrir-seu-mei-sendo-criador-de-conteudo/"
+        style="color: #0984e3"
+      >
+        Entenda os benefícios desta ação clicando aqui
+      </a>
+  `,
   "Caso sua empresa não atenda um ou mais requisitos, você poderá continuar recebendo como pessoa física.",
   "A sua empresa deverá emitir nota fiscal com CNAE compatível, você pode checar a lista de CNAES clicando aqui.",
   "Você deverá ser sócio da empresa informada, os seu nome e CPF serão usados como nome do contato principal.",
@@ -146,8 +149,10 @@ const { partner, getUser } = useGetters({
   getUser: "auth/getUser",
 });
 
-const { fetchBlogSignUpSkeleton } = useActions({
-  fetchBlogSignUpSkeleton: "auth/fetchBlogSignUpSkeleton"
+const { fetchBlogSignUpSkeleton, updateUserPartnerAction, fetchUserAction } = useActions({
+  fetchBlogSignUpSkeleton: "auth/fetchBlogSignUpSkeleton",
+  updateUserPartnerAction: "account/updateUserPartnerAction",
+  fetchUserAction: "auth/fetchUserAction",
 });
 
 const fieldsDefinitions = {
@@ -167,49 +172,141 @@ let initialValues = buildInitialValues(
 
 const isCurrentlyPartnerPF = computed(() => getUser.value?.partner?.pf_pj === "PF");
 
-const validateForm = (payload) => {
+const pageTitleFromI18n = computed(() => {
+  return isCurrentlyPartnerPF.value ?
+    'account.company_data.title.migrate' :
+    'account.company_data.title.update'
+})
 
-  if (cnaesData.value.length === 0) return Promise.reject('Para prosseguir, preencha os CNAES')
+// const canDisabledButton = computed(() => {
 
-  if ( Object.keys(payload).length == 0 ) return Promise.reject('Houve um erro no payload')
+// })
 
-  return Promise.resolve()
+
+/* Verifica se o CNPJ já veio preenchido do serviço ( desabilita o field CNPJ ) */
+const hasCNPJFromService = computed(() => getUser.value?.partner?.pj_cnpj);
+
+
+const addAnimationInInstructionsElement = () => {
+  const instructions = document.querySelector('.card-attention');
+
+  instructions.classList.add('shake-horizontal');
+
+  instructions.addEventListener('animationend', () => {
+    instructions.classList.remove('shake-horizontal');
+  })
 }
 
-const onSubmit = (values) => {
+
+/* Função de validação para quem já é PJ */
+const validateIsAlreadyPJ = () => {
+
+  return Promise.resolve();
+};
+
+/* Função de validação para quem está migrando para PJ */
+const validateMigrateToPJ = () => {
+  if (cnaesData.value.length === 0) {
+    return Promise.reject('Para prosseguir, preencha os CNAES');
+  }
+
+  if (!instructionsOpened.value) {
+    scrollIntoView('.card-attention')
+    setTimeout(() => {
+      addAnimationInInstructionsElement()
+    }, 450);
+
+    return Promise.reject('Para prosseguir, leia atentamente as instruções');
+  }
+
+  return Promise.resolve();
+};
+
+
+// Função principal de validação
+const validateForm = async (values) => {
+  const payload = getFormValuesChanged(fieldsDefinitions, initialValues, values);
+
+  if (Object.keys(payload).length === 0) {
+    return Promise.reject('Você não alterou nenhum campo')
+  }
+
+  if (isCurrentlyPartnerPF.value) {
+    await validateMigrateToPJ();
+  } else {
+    await validateIsAlreadyPJ();
+  }
+};
+
+
+const onInvalidSubmit = ({ errors }) => {
+  const firstFieldWithError = Object.keys(errors)[0];  // Pega o primeiro campo com erro
+
+  if (firstFieldWithError) {
+    scrollIntoView(`[name="${firstFieldWithError}"]`)  // Rola até o primeiro campo com erro
+    notifyError('Por favor, preencha todos os campos corretamente.', true, 'bottom')
+  }
+}
+
+
+const onSubmit = async (values) => {
+
   let payload = getFormValuesChanged(fieldsDefinitions, initialValues, values);
-  payload.pf_pj = "PJ";
 
-  // updateUserPartnerAction(payload)
-  //       .then(() => {
-  //         initialValues = values;
-  //         notifySuccess("actions.data_changed_success");
-  //       })
-  //       .catch(({ errors, message }) => {
-  //         const notify = (error) => notifyError(error, false);
-  //         if (errors) Object.values(errors).forEach(notify);
-  //         if (message) notify(message);
-  //       })
-  //       .finally(() => {
-  //         in_request.value = false;
-  //         fetchUserAction();
-  //       });
+  payload = {
+    ...payload,
+    ...(isCurrentlyPartnerPF.value && { pf_pj: "PJ", pj_cnaes: cnaesData.value })
+  };
 
-  validateForm(payload)
-    .then(() => {
+  try {
+    await validateForm(values)
+
+    if (isCurrentlyPartnerPF.value) {
       $q.dialog({
         component: DialogConfirmComponent,
         componentProps: {
-          payload: payload
+          payload: payload,
+          canSendData: () => {
+            sendData(payload, values, true)
+          }
         }
       })
-    })
-    .catch((error) => {
-      notifyError(
-        error, true, 'bottom'
-      );
-    })
+    }
+
+    if (!isCurrentlyPartnerPF.value) {
+      sendData(payload, values)
+    }
+  } catch (error) {
+    notifyError(
+      error, true, 'bottom'
+    );
+  }
 };
+
+const sendData = (payload, values, canReload) => {
+  isSubmitting.value = true;
+
+  updateUserPartnerAction(payload)
+    .then(() => {
+      initialValues = values;
+      notifySuccess("actions.data_changed_success");
+
+      if ( canReload ) {
+        location.reload()
+      }
+
+    })
+    .catch(({ errors, message }) => {
+      const notify = (error) => notifyError(error, false);
+      if (errors) Object.values(errors).forEach(notify);
+      if (message) notify(message);
+    })
+    .finally(() => {
+      isSubmitting.value = false;
+      fetchUserAction();
+    });
+}
+
 
 function setCnaes(emittedCnaes) {
   cnaesData.value = emittedCnaes;
@@ -218,68 +315,84 @@ function setCnaes(emittedCnaes) {
 fetchBlogSignUpSkeleton("flipnet")
 </script>
 <style scoped lang="scss">
-  :deep(.q-toggle__label.q-anchor--skip) {
-    font-size: clamp(0.85rem, 3.5vw, 0.95rem)
+:deep(.q-toggle__label) {
+  font-size: clamp(0.85rem, 3.5vw, 0.95rem)
+}
+
+.cnaes :deep(.q-option-group .q-checkbox__label) {
+  font-size: clamp(0.7rem, 3.5vw, 0.8rem) !important;
+  font-weight: 500
+}
+
+.cnaes :deep(.q-option-group) {
+  gap: 0px
+}
+
+:deep(.title span) {
+  font-size: clamp(0.85rem, 4vw, 0.95rem) !important
+}
+
+:deep(.list-title) {
+  color: #000 !important
+}
+
+:deep(.q-item__label) {
+  text-align: left
+}
+
+.field-pj-notice {
+  position: relative;
+  font-size: clamp(0.8rem, 3vw, 0.9rem)
+}
+
+.mobile {
+  .field-pj-notice {
+    padding-left: 30px;
+    top: -0.4rem;
+  }
+}
+
+.desktop {
+  .field-pj-notice {
+    padding-left: 38px;
+    top: -1rem;
+  }
+}
+
+p {
+  margin: 0px
+}
+
+.instructions {
+  h6 {
+    margin: 0px;
   }
 
-  :deep(.q-checkbox__label) {
-    font-size: clamp(0.85rem, 3.5vw, 0.9rem)
-  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    counter-reset: item;
+    list-style: none;
+    padding-left: 0px;
 
-  :deep(.list-title) {
-    color: #000 !important
-  }
+    li {
+      counter-increment: item;
+      padding-left: 0.2rem;
+      font-weight: 400;
 
-  p {
-    margin: 0px
-  }
-
-  .instructions {
-    margin-top: 2rem;
-
-    h6 {
-      margin: 0px;
-    }
-
-    ul {
-      display: grid;
-      gap: 0.5rem;
-      counter-reset: item;
-      list-style: none;
-      padding-left: 0px;
-
-      li {
-        counter-increment: item;
-        padding-left: 0.2rem;
-
-        &::before {
-          content: counter(item) ")";
-          padding-right: 0.4rem;
-          font-weight: bold;
-          color: #333;
-        }
+      &::before {
+        content: counter(item) ")";
+        padding-right: 0.4rem;
+        font-weight: bold;
+        color: #333;
       }
     }
   }
+}
 
-  .card-attention {
-    border-radius: 4px; 
-    background: #d63031;
-
-    > div {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    h4 {
-      font-size: 1rem;
-      margin: 0px;
-      padding: 0px
-    }
-
-    p {
-      font-weight: 400;
-    }
-  }
+.card-attention {
+  border-radius: 4px;
+  color: #000;
+  padding: 0px 0px 16px 0px;
+}
 </style>

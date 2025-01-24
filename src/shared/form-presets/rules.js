@@ -10,7 +10,7 @@ export default {
     .required()
     .label(labels.name_default_contact),
   fantasy_name: yup.string().required().label(labels.fantasy_name),
-  social_name: yup.string().label(labels.social_name),
+  social_name: yup.string().required().label(labels.social_name),
   document_rg: yup.string().label(labels.document_rg),
   document_cpf: yup.string().cpf().required().label(labels.document_cpf),
   document_cpf_contact: yup

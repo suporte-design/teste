@@ -1,11 +1,51 @@
 <template>
-  <q-dialog id="dialog-pwa" ref="dialogRef" persistent>
-    <q-card class="q-dialog-plugin">
-      <q-form @submit="onSubmit">
-        <q-toggle v-model="acceptModel" :label="acceptLabel" />
+  <q-dialog ref="dialogRef">
+    <q-card class="q-dialog-plugin q-pa-md">
 
-        <q-btn outline color="white" type="submit" :label="$t('global.save')"
-          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg" />
+      <div class="toolbar">
+        <h6 class="text-h6">Revise seus dados</h6>
+        <q-btn flat icon="close" @click="onDialogCancel" />
+      </div>
+
+      <q-form @submit="onSubmit">
+        <div v-for="(value, key) in payload" :key="key" class="q-mt-md">
+
+          <div v-if="key && key !== 'pf_pj'">
+            <div v-if="key !== 'pj_cnaes'">
+              <strong v-html="$t(`forms.${getFieldKey(key)}`)" />
+              <p 
+                v-text="value"
+                class="text-body2 q-mb-sm"
+              />
+            </div>
+  
+            <div v-if="key == 'pj_cnaes'">
+              <strong v-html="$t(`forms.${getFieldKey(key)}`)"/>
+              <ul>
+                <li 
+                  v-for="(cnaeValue, cnaeKey) in value" :key="cnaeKey"
+                  class="text-body2"
+                >
+                  {{ getDescriptionOfSelectedCnae(cnaeValue) }}
+                </li>
+              </ul>
+            </div>
+  
+            <q-separator />
+          </div>
+
+        </div>
+
+        <q-toggle class="text-body2 q-mb-sm" color="dark" v-model="acceptModel" :label="acceptLabel" />
+        <q-btn 
+          outline 
+          color="white" 
+          type="submit" 
+          :label="$t('global.save')"
+          class="full-width bg-grey-10 q-mt-sm q-pa-sm q-pr-lg q-pl-lg round-sm"
+          :loading="isSubmitting"
+          :disable="!acceptModel" 
+        />
       </q-form>
     </q-card>
   </q-dialog>
@@ -13,8 +53,7 @@
 <script setup>
 import { useDialogPluginComponent } from 'quasar'
 import { defineEmits, defineProps, ref } from 'vue'
-import { useActions } from 'vuex-composition-helpers';
-import { notifySuccess } from "@/shared/helpers/notify";
+import { useGetters } from 'vuex-composition-helpers';
 
 defineEmits([
   ...useDialogPluginComponent.emits
@@ -24,49 +63,81 @@ const props = defineProps({
   payload: {
     required: true,
     type: Object
+  },
+  canSendData: {
+    type: Function,
+    required: true
   }
 })
 
 const { dialogRef, onDialogCancel } = useDialogPluginComponent();
 
+const isSubmitting = ref(false);
 const acceptModel = ref(false);
-const acceptLabel = "Estou ciente que ao continuar, meu cadastro será convertido de PF para PJ.";
+const acceptLabel = `
+  Estou ciente que ao continuar, meu cadastro será convertido de Pessoa Física (PF) para Pessoa Jurídica (PJ).
+`;
 
-const { updateUserPartnerAction, fetchUserAction } = useActions({
-  updateUserPartnerAction: "account/updateUserPartnerAction",
-  fetchUserAction: "auth/fetchUserAction",
+const { getCnaes } = useGetters({
+  getCnaes: "auth/getSignUpCnaes",
 });
 
-const validateForm = () => {
-   /* Prevenção para caso o objeto venha sem dados */
-  if ( !props.payload || Object.entries(props.payload).length == 0 ) {
-    return onDialogCancel()
-  }
+const { mei, me } = getCnaes.value;
+
+
+const getDescriptionOfSelectedCnae = ( cnaeSelected ) => {
+
+  // Combina todos os CNAEs disponíveis (MEI e ME)
+  const allAvailableCnaes = [...mei, ...me]
+  
+  return allAvailableCnaes.find(cnae => cnae.external_id == cnaeSelected).description
 }
+
+const getFieldKey = (fieldName) => {
+  const fieldMappings = {
+    "labels.fantasy_name": "pj_fantasia",
+    "labels.social_name": "pj_razaosocial",
+    "labels.document_pj": "pj_cnpj",
+    "tips.pj_cnaes_selected": "pj_cnaes"
+  };
+
+  // Encontra a chave cuja propriedade tem o valor igual a fieldName
+  const entry = Object.entries(fieldMappings).find(
+    ([, value]) => value === fieldName
+  );
+
+  // Retorna a chave correspondente (Propriedade do i18n)
+  return entry ? entry[0] : null; 
+};
 
 const onSubmit = () => {
-
- validateForm()
-  .then(() => {
-
-  })
-
-  updateUserPartnerAction(props.payload)
-    .then(() => {
-      notifySuccess("actions.data_changed_success");
-    })
-    .catch(({ errors, message }) => {
-      // const notify = (error) => notifyError(error, false);
-      // if (errors) Object.values(errors).forEach(notify);
-      // if (message) notify(message);
-      
-      console.log('HouveUmErro', {
-        errors,
-        message
-      })
-    })
-    .finally(() => {
-      fetchUserAction();
-    });
+  props.canSendData()
+  onDialogCancel()
 }
 </script>
+<style scoped>
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between  
+}
+
+h6 {
+  margin: 0px
+}
+
+:deep(.q-toggle__label) {
+  line-height: 1.2
+}
+
+ul {
+  padding-left: 16px;
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.q-toggle {
+  margin-top: 32px
+}
+</style>

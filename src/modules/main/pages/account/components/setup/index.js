@@ -1,9 +1,13 @@
 import i18n from "@/i18n/wrappers/i18n";
+import store from '@/store'
 
+const partner = store.getters["auth/getUser"];
 const t = i18n.global.t;
 
+const companyDataDescription = partner?.partner?.pf_pj == "PJ" ? "update" : "migrate"
+
 export const getPersonalInfosMenus = ({
-  isPF,
+  // isPF,
   routeType,
   canVerifyDocs,
   hasExternalKey,
@@ -48,11 +52,11 @@ export const getPersonalInfosMenus = ({
   {
     redirect: { name: `${routeType}.company-data` },
     icon: "domain",
-    title: t("menu.account.children.company-data"),
-    desc: t("menu.account.descriptions.company-data"),
+    title: t(`menu.account.children.company-data.${companyDataDescription}`),
+    desc: "",
     caption: t("menu.account.labels.personal_info"),
     titleColor: "text-black",
-    condition: () => isPF,
+    condition: () => true,
   },
   {
     redirect: { name: `${routeType}.address` },

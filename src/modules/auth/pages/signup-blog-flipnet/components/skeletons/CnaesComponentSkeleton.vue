@@ -1,6 +1,12 @@
 <template>
     <div>
-      <template v-for="i in 3" :key="i">
+      <q-skeleton
+        type="text"
+        class="text-bold"
+        width="200px"
+        height="24px"
+      />
+      <template v-for="i in 2" :key="i">
         <!-- Título do grupo -->
         <div class="q-mt-sm">
           <q-skeleton
@@ -13,12 +19,12 @@
         
         <!-- Simulação do q-option-group -->
         <div class="option-group q-mt-sm">
-          <template v-for="j in 4" :key="j">
+          <template v-for="j in 3" :key="j">
             <div class="q-mb-sm flex items-center">
               <q-skeleton
-                type="QCheckbox"
+                type="checkbox"
                 class="q-mr-sm"
-                size="20px"
+                size="24px"
               />
               <q-skeleton
                 type="text"

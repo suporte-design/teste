@@ -26,9 +26,15 @@
         </template>
       </template>
 
-      <Suspense>
+      <q-separator class="q-mt-md" v-show="partnerType == 'pj'" />
+
+      <Suspense v-show="partnerType == 'pj' && !isCnaesComponentLoaded">
         <template #default>
-          <FormCnaesComponent v-if="partnerType == 'pj'" @getCnaes="setCnaes" />
+          <FormCnaesComponent 
+            v-show="partnerType == 'pj'" 
+            @getCnaes="setCnaes" 
+            @componentLoaded="isCnaesComponentLoaded = true"
+          />
         </template>
         <template #fallback>
           <FormCnaesSkeleton />
@@ -64,7 +70,7 @@ import { onMounted, defineProps, watch, ref, defineEmits, defineAsyncComponent }
 
 import FormInputComponent from "../FormInputComponent.vue";
 import FormCnaesComponent from "../FormCnaesComponent.vue";
-import FormCnaesSkeleton from "@/modules/auth/pages/signup-blog-flipnet/components/skeletons/CnaesComponentSkeleton.vue"
+import FormCnaesSkeleton from "../skeletons/CnaesComponentSkeleton.vue"
 import FormActionsComponent from "../FormActionsComponent.vue";
 const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
 
@@ -91,6 +97,7 @@ const { signUpFlipPartnerTypeAction } = useActions([
   "signUpFlipPartnerTypeAction",
 ]);
 
+const isCnaesComponentLoaded = ref(false);
 const cnaes = ref([]);
 const partnerType = ref("pf");
 const stepFields = ref(getFormFieldsByStep(2).fields);
