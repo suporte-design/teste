@@ -26,26 +26,27 @@
         </template>
       </template>
 
-      <q-separator class="q-mt-md" v-show="partnerType == 'pj'" />
+      <q-separator class="q-mt-md" v-if="partnerType == 'pj'" />
 
-      <Suspense v-show="partnerType == 'pj' && !isCnaesComponentLoaded">
-        <template #default>
-          <FormCnaesComponent 
-            v-show="partnerType == 'pj'" 
-            @getCnaes="setCnaes" 
-            @componentLoaded="isCnaesComponentLoaded = true"
-          />
-        </template>
-        <template #fallback>
-          <FormCnaesSkeleton />
-        </template>
-      </Suspense>
+      <div v-show="partnerType === 'pj'">
+        <Suspense>
+          <template #default>
+            <FormCnaesComponent 
+              @getCnaes="setCnaes" 
+              @componentLoaded="isCnaesComponentLoaded = true"
+            />
+          </template>
+          <template #fallback>
+            <FormCnaesSkeleton />
+          </template>
+        </Suspense>
+      </div>
 
       
     </div>
     
     <ErrorMessageComponent 
-      v-if="errorMessage" 
+      v-if="errorMessage && partnerType == 'pj'" 
       :errorMessage="errorMessage"
     />
 

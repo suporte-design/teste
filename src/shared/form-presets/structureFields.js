@@ -117,6 +117,16 @@ const data = {
     label: labels.document_pj,
     icon: "badge",
     maxlength: "18",
+    hint: `
+      Caso precise alterar seu CNPJ, entre em contato com o suporte
+      <a 
+        href="https://forms.clickup.com/9011294536/f/8chuwa8-451/KUTIFDP8QNP6RTVUZD" 
+        target="_blank"
+        style="color: #0984e3"
+      >
+      Clicando aqui
+      </a>
+    `
   },
   document_pj_no_required: {
     mask: "##.###.###/####-##",

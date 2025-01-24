@@ -36,7 +36,18 @@
 
         </div>
 
-        <q-toggle class="text-body2 q-mb-sm" color="dark" v-model="acceptModel" :label="acceptLabel" />
+        <q-toggle class="text-body2 q-mb-sm" color="dark" v-model="acceptModel">
+          <span>
+            Ao migrar sua conta para PJ, você concorda com os
+            <a 
+              target="_blank" 
+              href="https://flip.net.br/termos_de_uso/"
+              @click.stop
+            >
+            Termos de uso da plataforma
+            </a>.
+          </span>
+        </q-toggle>
         <q-btn 
           outline 
           color="white" 
@@ -74,9 +85,6 @@ const { dialogRef, onDialogCancel } = useDialogPluginComponent();
 
 const isSubmitting = ref(false);
 const acceptModel = ref(false);
-const acceptLabel = `
-  Estou ciente que ao continuar, meu cadastro será convertido de Pessoa Física (PF) para Pessoa Jurídica (PJ).
-`;
 
 const { getCnaes } = useGetters({
   getCnaes: "auth/getSignUpCnaes",
@@ -124,6 +132,10 @@ const onSubmit = () => {
 
 h6 {
   margin: 0px
+}
+
+a {
+  color: #0984e3
 }
 
 :deep(.q-toggle__label) {

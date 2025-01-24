@@ -4,7 +4,9 @@ import store from '@/store'
 const partner = store.getters["auth/getUser"];
 const t = i18n.global.t;
 
-const companyDataDescription = partner?.partner?.pf_pj == "PJ" ? "update" : "migrate"
+const partnerType = partner?.partner?.pf_pj;
+
+const companyDataTitle = partnerType == "PJ" ? "update" : "migrate"
 
 export const getPersonalInfosMenus = ({
   // isPF,
@@ -52,11 +54,11 @@ export const getPersonalInfosMenus = ({
   {
     redirect: { name: `${routeType}.company-data` },
     icon: "domain",
-    title: t(`menu.account.children.company-data.${companyDataDescription}`),
+    title: t(`menu.account.children.company-data.${companyDataTitle}`),
     desc: "",
     caption: t("menu.account.labels.personal_info"),
     titleColor: "text-black",
-    condition: () => true,
+    condition: () => partnerType == "PF",
   },
   {
     redirect: { name: `${routeType}.address` },

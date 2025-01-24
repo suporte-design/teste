@@ -79,7 +79,7 @@ export const getPersonalInfoFields = () => ({
   juridic_type: {
     fantasy_name: "pj_fantasia",
     social_name: "pj_razaosocial",
-    document_pj_no_required: "pj_cnpj",
+    document_pj: "pj_cnpj",
     document_ie: "pj_ie",
     pf_nascimento: "pf_nascimento",
     phone: "fone",

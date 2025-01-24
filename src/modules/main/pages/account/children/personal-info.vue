@@ -100,6 +100,9 @@
             <template v-slot:before>
               <q-icon :name="structure.icon" />
             </template>
+            <template v-if="structure.hint" v-slot:hint>
+             <span class="text-dark" v-html="structure.hint" @click="handleClick" />
+            </template>
           </q-input>
         </Field>
       </q-card-section>
@@ -188,6 +191,13 @@ export default {
       fetchUserAction: "auth/fetchUserAction",
     });
 
+    const handleClick = (event) => {
+      const target = event.target;
+      if (target.tagName === 'A') {
+        event.stopPropagation();
+      }
+    }
+
     const onSubmit = (values) => {
       let payload = getFormValuesChanged(
         fieldsDefinitions,
@@ -247,6 +257,8 @@ export default {
 
         return condition;
       }
+
+      if (key === "document_pj" && value) return true
     };
 
     const verifyCpfInvalid = (errorMessage, value) => {
@@ -274,6 +286,7 @@ export default {
       donloadLastTerm,
       in_request_download,
       isFieldDisabled,
+      handleClick
     };
   },
 };

@@ -10,7 +10,7 @@
         <q-list bordered class="rounded-borders text-dark">
           <q-expansion-item 
             expand-separator icon="info" 
-            label="Instruções" 
+            label="Instruções (Leitura Obrigatória)" 
             color="red"
             caption="Clique para ler as instruções" 
             header-class="text-red" 
@@ -107,8 +107,9 @@ import { scrollIntoView } from "@/shared/helpers/scroll.js";
 import { notifyError, notifySuccess } from "@/shared/helpers/notify";
 import { useGetters, useActions } from "vuex-composition-helpers";
 import { Field, Form } from "vee-validate";
-import { ref, computed, defineAsyncComponent } from "vue";
+import { ref, computed, defineAsyncComponent, watch } from "vue";
 import { useQuasar } from "quasar";
+import { useRouter } from 'vue-router'
 
 import PageTitle from "@/modules/main/components/page-title";
 import FormCnaesSkeleton from "@/modules/auth/pages/signup-blog-flipnet/components/skeletons/CnaesComponentSkeleton.vue"
@@ -119,6 +120,7 @@ const DialogConfirmComponent = defineAsyncComponent(() =>
   import("@/modules/main/pages/account/components/DialogConfirmPFToPJChange")
 );
 
+const router = useRouter()
 const $q = useQuasar();
 
 const refForm = ref(null);
@@ -178,9 +180,17 @@ const pageTitleFromI18n = computed(() => {
     'account.company_data.title.update'
 })
 
-
 /* Verifica se o CNPJ já veio preenchido do serviço ( desabilita o field CNPJ ) */
 const hasCNPJFromService = computed(() => getUser.value?.partner?.pj_cnpj);
+
+
+/** Se o usuário já é PJ, redireciona para 'Meus dados' 
+ * Importante para caso o usuario entre pela rota direta 'account/edit/company-data'
+ * **/
+watch(() => isCurrentlyPartnerPF.value, (value) => {
+  if ( !value ) router.replace('/account/edit/personal-info')
+}, { immediate: true })
+
 
 
 const addAnimationInInstructionsElement = () => {
@@ -194,14 +204,15 @@ const addAnimationInInstructionsElement = () => {
 }
 
 
-/* Função de validação para quem já é PJ */
-const validateIsAlreadyPJ = () => {
 
-  return Promise.resolve();
-};
+/* Função de validação do form */
+const validateForm = async (values) => {
+  const payload = getFormValuesChanged(fieldsDefinitions, initialValues, values);
 
-/* Função de validação para quem está migrando para PJ */
-const validateMigrateToPJ = () => {
+  if (Object.keys(payload).length === 0) {
+    return Promise.reject('Você não alterou nenhum campo')
+  }
+
   if (cnaesData.value.length === 0) {
     return Promise.reject('Para prosseguir, preencha os CNAES');
   }
@@ -219,22 +230,7 @@ const validateMigrateToPJ = () => {
 };
 
 
-// Função principal de validação
-const validateForm = async (values) => {
-  const payload = getFormValuesChanged(fieldsDefinitions, initialValues, values);
-
-  if (Object.keys(payload).length === 0) {
-    return Promise.reject('Você não alterou nenhum campo')
-  }
-
-  if (isCurrentlyPartnerPF.value) {
-    await validateMigrateToPJ();
-  } else {
-    await validateIsAlreadyPJ();
-  }
-};
-
-
+/* Função executada quando o form tem erros */
 const onInvalidSubmit = ({ errors }) => {
   const firstFieldWithError = Object.keys(errors)[0];  // Pega o primeiro campo com erro
 
@@ -257,21 +253,16 @@ const onSubmit = async (values) => {
   try {
     await validateForm(values)
 
-    if (isCurrentlyPartnerPF.value) {
-      $q.dialog({
+    // Parceiro PF migrando para PJ: Aguarda confirmação no Dialog de Review para salvar os dados no serviço 
+    $q.dialog({
         component: DialogConfirmComponent,
         componentProps: {
-          payload: payload,
-          canSendData: () => {
-            sendData(payload, values, true)
-          }
+        payload: payload,
+        canSendData: () => {
+          sendData(payload, values, true)
         }
-      })
-    }
-
-    if (!isCurrentlyPartnerPF.value) {
-      sendData(payload, values)
-    }
+      }
+    })
   } catch (error) {
     notifyError(
       error, true, 'bottom'
@@ -288,7 +279,7 @@ const sendData = (payload, values, canReload) => {
       notifySuccess("actions.data_changed_success");
 
       if ( canReload ) {
-        location.reload()
+        location.href = "/account/edit/personal-info"
       }
 
     })
