@@ -42,8 +42,14 @@
                 <small v-text="productCategory" />
                 <h4 v-text="product.name" />
                 <p 
+                    :class="{ 'sale-price-exists': promotionalPriceIsDifferentFromTheOriginal }" 
                     class="price_ref"
                     v-text="formatPrice(product.price_ref)"
+                />
+                <p 
+                    v-if="promotionalPriceIsDifferentFromTheOriginal"
+                    class="sale-price"
+                    v-text="formatPrice(product.sale_price)"
                 />
             </div>
         </a>
@@ -113,6 +119,15 @@ const removeFavorite = async () => {
 
 
 const iconSize = computed(() => $q.screen.lt.md ? '1.1rem' : '1.3rem')
+
+// Se o preço promocional não existir ou for igual ao preço original retorna undefined ( e não é inserido no DOM )
+const promotionalPriceIsDifferentFromTheOriginal = computed(() => {
+    if ( !props.product.sale_price ) return undefined;
+
+    if ( props.product.sale_price == props.product.price_ref ) return undefined;
+
+    return true 
+})
 
 
 /**
@@ -234,11 +249,8 @@ h4 {
 }
 
 p {
-    font-weight: 500;
-}
-
-p {
     font-size: clamp(14px, 3.5vw, 14.5px);
+    font-weight: 500;
 }
 
 p.sale-price {
