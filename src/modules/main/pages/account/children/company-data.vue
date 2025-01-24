@@ -116,7 +116,7 @@ const FormCnaesComponent = defineAsyncComponent(() =>
   import("@/modules/auth/pages/signup-blog-flipnet/components/FormCnaesComponent")
 )
 const DialogConfirmComponent = defineAsyncComponent(() =>
-  import("./company-data/DialogConfirmPFToPJChange.vue")
+  import("@/modules/main/pages/account/components/DialogConfirmPFToPJChange")
 );
 
 const $q = useQuasar();
@@ -178,10 +178,6 @@ const pageTitleFromI18n = computed(() => {
     'account.company_data.title.update'
 })
 
-// const canDisabledButton = computed(() => {
-
-// })
-
 
 /* Verifica se o CNPJ já veio preenchido do serviço ( desabilita o field CNPJ ) */
 const hasCNPJFromService = computed(() => getUser.value?.partner?.pj_cnpj);
@@ -214,7 +210,7 @@ const validateMigrateToPJ = () => {
     scrollIntoView('.card-attention')
     setTimeout(() => {
       addAnimationInInstructionsElement()
-    }, 450);
+    }, 550);
 
     return Promise.reject('Para prosseguir, leia atentamente as instruções');
   }
