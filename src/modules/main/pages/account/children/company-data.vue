@@ -180,7 +180,7 @@ const pageTitleFromI18n = computed(() => {
     'account.company_data.title.update'
 })
 
-/* Verifica se o CNPJ já veio preenchido do serviço ( desabilita o field CNPJ ) */
+/* Verifica se o CNPJ já veio preenchido do serviço ( se sim, desabilita o field CNPJ ) */
 const hasCNPJFromService = computed(() => getUser.value?.partner?.pj_cnpj);
 
 

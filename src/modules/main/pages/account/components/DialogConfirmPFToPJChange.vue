@@ -12,7 +12,7 @@
 
           <div v-if="key && key !== 'pf_pj'">
             <div v-if="key !== 'pj_cnaes'">
-              <strong v-html="$t(`forms.${getFieldKey(key)}`)" />
+              <strong v-html="$t(`forms.${getI18nPathForField(key)}`)" />
               <p 
                 v-text="value"
                 class="text-body2 q-mb-sm"
@@ -20,7 +20,7 @@
             </div>
   
             <div v-if="key == 'pj_cnaes'">
-              <strong v-html="$t(`forms.${getFieldKey(key)}`)"/>
+              <strong v-html="$t(`forms.${getI18nPathForField(key)}`)"/>
               <ul>
                 <li 
                   v-for="(cnaeValue, cnaeKey) in value" :key="cnaeKey"
@@ -93,15 +93,18 @@ const { getCnaes } = useGetters({
 const { mei, me } = getCnaes.value;
 
 
+/* Obtém a descrição do CNAE selecionado */
 const getDescriptionOfSelectedCnae = ( cnaeSelected ) => {
 
-  // Combina todos os CNAEs disponíveis (MEI e ME)
+  // Combina todos os CNAEs disponíveis no getter (MEI e ME)
   const allAvailableCnaes = [...mei, ...me]
   
   return allAvailableCnaes.find(cnae => cnae.external_id == cnaeSelected).description
 }
 
-const getFieldKey = (fieldName) => {
+
+/* Mapeia um nome de campo para sua chave correspondente no i18n. */
+const getI18nPathForField = (fieldName) => {
   const fieldMappings = {
     "labels.fantasy_name": "pj_fantasia",
     "labels.social_name": "pj_razaosocial",
