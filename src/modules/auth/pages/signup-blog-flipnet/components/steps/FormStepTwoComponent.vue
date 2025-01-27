@@ -26,13 +26,27 @@
         </template>
       </template>
 
-      <template v-if="partnerType == 'pj'">
-        <FormCnaesComponent @getCnaes="setCnaes" />
-      </template>
+      <q-separator class="q-mt-md" v-if="partnerType == 'pj'" />
+
+      <div v-show="partnerType === 'pj'">
+        <Suspense>
+          <template #default>
+            <FormCnaesComponent 
+              @getCnaes="setCnaes" 
+              @componentLoaded="isCnaesComponentLoaded = true"
+            />
+          </template>
+          <template #fallback>
+            <FormCnaesSkeleton />
+          </template>
+        </Suspense>
+      </div>
+
+      
     </div>
     
     <ErrorMessageComponent 
-      v-if="errorMessage" 
+      v-if="errorMessage && partnerType == 'pj'" 
       :errorMessage="errorMessage"
     />
 
@@ -57,6 +71,7 @@ import { onMounted, defineProps, watch, ref, defineEmits, defineAsyncComponent }
 
 import FormInputComponent from "../FormInputComponent.vue";
 import FormCnaesComponent from "../FormCnaesComponent.vue";
+import FormCnaesSkeleton from "../skeletons/CnaesComponentSkeleton.vue"
 import FormActionsComponent from "../FormActionsComponent.vue";
 const ErrorMessageComponent = defineAsyncComponent(() => import('../ErrorMessage.vue'));
 
@@ -83,6 +98,7 @@ const { signUpFlipPartnerTypeAction } = useActions([
   "signUpFlipPartnerTypeAction",
 ]);
 
+const isCnaesComponentLoaded = ref(false);
 const cnaes = ref([]);
 const partnerType = ref("pf");
 const stepFields = ref(getFormFieldsByStep(2).fields);

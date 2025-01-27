@@ -27,7 +27,14 @@ export default {
       "social-account": "Redes Sociais",
       "disable-account": "Desativar Conta",
       "my-documents": "Meus Documentos",
-      "company-data": "Dados da Empresa",
+      "company-data": {
+        migrate: `
+          Migrar de Pessoa Física (PF) para Pessoa Jurídica (PJ)
+        `,
+        update: `
+          Atualize os dados da sua empresa
+        `
+      }
     },
     labels: {
       acc_and_security: "Conta&Segurança",
@@ -40,9 +47,15 @@ export default {
     descriptions: {
       change_my_space: "Altere o nome de seu espaço",
       my_docs: "Gerencie seus documentos",
-      disable_account:
-        "Novas vendas na sua loja não irão mais gerar bonicações e você não será mais pago por elas",
-      "company-data": "Informe dados da empresa onde trabalha",
+      disable_account: "Novas vendas na sua loja não irão mais gerar bonicações e você não será mais pago por elas",
+      "company-data": {
+        migrate: `
+          Migrar de Pessoa Física (PF) para Pessoa Jurídica (PJ)
+        `,
+        update: `
+          Atualize os dados da sua empresa
+        `
+      }
     },
   },
 };

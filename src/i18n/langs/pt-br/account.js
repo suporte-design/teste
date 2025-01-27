@@ -45,8 +45,14 @@ export default {
     success: "Documento enviado com sucesso!",
   },
   company_data: {
-    title: "Dados da Empresa",
-    disclaimer: `Informações da empresa onde você trabalha. Essas informações serão utilizadas para fins de validação de seu cadastro.`,
+    title: {
+      migrate: `
+        Migrar de Pessoa Física (PF) para Pessoa Jurídica (PJ)
+      `,
+      update: `
+        Atualize os dados da sua empresa
+      `
+    }
   },
   pending_docs_message:
     "Olá, Seja bem-vindo(a)! Para prosseguir, será necessário enviar seus documentos para que possamos validar seu cadastro.",

@@ -38,11 +38,11 @@ export const notifyInfo = (message, translate = true) => {
   Notify.create(getMessage(message, translate));
 };
 
-export const notifyError = (message = "notify.error", translate = true) => {
+export const notifyError = (message = "notify.error", translate = true, position = "top-right") => {
   Notify.create({
     message: getMessage(message, translate),
     html: true,
-    position: "top-right",
+    position: position,
     color: "red",
     icon: "fas fa-exclamation",
   });

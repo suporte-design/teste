@@ -238,9 +238,13 @@ export const fetchSignUpSkeletonAction = async ({ dispatch }, payload) => {
 
 export const fetchBlogSignUpSkeleton = async ({ dispatch }, slug) => {
   const binds = { slug };
-  await services.auth.signUpSkeleton(null, binds).then(async (response) => {
-    await dispatch("setSignUpSkeleton", response.data || {});
-  });
+  const response = await services.auth.signUpSkeleton(null, binds)
+
+  if ( !response.data ) {
+    throw new Error("Houve um erro em fetchBlogSignUpSkeleton, a propriedade 'data' não existe")
+  }
+
+  dispatch("setSignUpSkeleton", response.data || {});
 };
 
 /**

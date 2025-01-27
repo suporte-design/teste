@@ -114,5 +114,6 @@ export default {
     network_link: "Link do perfil na rede ou site",
     select_network: "Selecione a rede social",
     case_site: "Caso você tenha um site, selecione a opção 'Site'",
+    pj_cnaes_selected: "Cnaes selecionados"
   },
 };

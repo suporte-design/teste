@@ -313,7 +313,7 @@ yup.addMethod(yup.string, "cnpj", function (errorMessage) {
     } else {
       console.log("cnpj", value.length);
       const errorMessage =
-        value.length == 18 ? messages.cnpjIncorrect : "Verificando...";
+        value.length == 18 ? messages.cnpjIncorrect : "Digite o CNPJ completo";
       return createError({ path, message: errorMessage });
     }
   });

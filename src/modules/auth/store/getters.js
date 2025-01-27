@@ -96,7 +96,7 @@ export const getSignUpSkeletonChallengeCodes = ({ sign_up_skeleton }) =>
   sign_up_skeleton.challenge_links || {};
 
 export const getSignUpCnaes = ({ sign_up_skeleton }) =>
-  sign_up_skeleton.cnaes || {};
+  sign_up_skeleton?.cnaes || {};
 
 export const getSignUpPartnerTypes = ({ sign_up_skeleton }) =>
   sign_up_skeleton.partner_types || {};

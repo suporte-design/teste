@@ -1,5 +1,6 @@
 @import url(./base.css);
 @import url(./utils.css);
+@import url(./animations.css);
 @import url(../modules/public-landingpage.css);
 
 nav {
