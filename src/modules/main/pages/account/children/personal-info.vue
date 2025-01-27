@@ -68,6 +68,7 @@
             :disable="isFieldDisabled(key, value, errorMessage)"
             style="width: 100%"
             class="q-mb-sm"
+            :class="{ 'q-mb-lg': structure.label == 'CNPJ' }"
             filled
             bottom-slots
             :dense="$q.platform.is.mobile"
