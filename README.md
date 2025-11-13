@@ -59,3 +59,4 @@ docker run [nome_da_imagem]
 
 [@vue/cli-plugin-pwa]: versão máxima suportada 4.5.17
 
+# teste
